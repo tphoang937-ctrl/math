@@ -1,0 +1,126 @@
+# Danh mục nguồn của môn Cấu trúc rời rạc. KHÔNG chứa file, chỉ tên file và môn.
+# id có tiền tố "cau-truc-roi-rac-"; mon suy ra từ tên file.
+# Tên file trong Drive ghi ở cuối trường ten (khung dùng trường file cho tên file danh mục).
+# Mọi mục ở đây là tài liệu của giảng viên/nhà trường do chủ dự án lưu trong Drive
+# (so_huu: chia-se): chỉ ghi tên file, không ghi liên kết, không ghi tên hay email người soạn.
+# trang_thai: da-xac-minh = đã đối chiếu tên file trực tiếp trong Drive của chủ dự án.
+
+# ---------- Bài giảng (mục lục giáo trình chính của học phần 858004) ----------
+- id: cau-truc-roi-rac-bg-c1
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 1: Logic mệnh đề – file: CTRR_C1.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c2
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 2: Các phép chứng minh trong toán học – file: CTRR-C2.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c3
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 3: Lý thuyết tập hợp – Quan hệ – file: CTRR-C3.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c3b
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 3B: Ánh xạ – file: CTRR-C3B.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c3c
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 3C: Quy tắc của phép đếm – file: CTRR-C3C.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c4
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 4: Những vấn đề cơ bản của đại số Boole – file: CTRR-C4.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-bg-c5
+  ten: "Bài giảng Cấu trúc rời rạc (858004), Chương 5: Lý thuyết đồ thị – file: CTRR-C5.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+
+# ---------- Sách tham khảo do bài giảng liệt kê (chưa có bản trong Drive) ----------
+- id: cau-truc-roi-rac-sach-rosen
+  ten: "Toán rời rạc ứng dụng trong tin học – bản dịch tiếng Việt của Discrete Mathematics and Its Applications (K. H. Rosen)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Tài liệu tham khảo [3] trong bài giảng chương 1. Vị trí ghi theo tên chương/mục, không theo số trang.
+- id: cau-truc-roi-rac-sach-toan-roi-rac
+  ten: "Toán rời rạc, NXB Giáo dục (tài liệu tham khảo [1] của bài giảng)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Vị trí ghi theo tên chương/mục, không theo số trang.
+
+# ---------- Đề thi (thư mục "04 - Đề thi và đề cương") ----------
+- id: cau-truc-roi-rac-de-gk-2023-2024
+  ten: "Đề kiểm tra giữa kỳ Cấu trúc rời rạc, năm học 2023–2024 – file: Đề kiểm tra giữa kỳ Cấu trúc rời rạc (2023-2024).pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-gk-2024-2025
+  ten: "Đề kiểm tra giữa kỳ Cấu trúc rời rạc, năm học 2024–2025 – file: Đề kiểm tra giữa kỳ Cấu trúc rời rạc (2024-2025).pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-2023-2024-hk2-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK2 2023–2024, đề số 2 – file: Đề thi cuối kỳ Cấu trúc rời rạc - HK2 (2023-2024) - Đề 2.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-2024-2025-hk2-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK2 2024–2025, đề số 02 – file: Đề thi cuối kỳ Cấu trúc rời rạc - HK2 (2024-2025) - Đề 02.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK2 2025–2026, đề số 02 – file: Đề thi cuối kỳ Cấu trúc rời rạc - HK2 (2025-2026) - Đề 02.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-clc-2023-2024-hk1-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc (lớp chất lượng cao), HK1 2023–2024, đề số 2 – file: Đề thi cuối kỳ Cấu trúc rời rạc CLC - HK1 (2023-2024) - Đề 2.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Trong Drive có thêm bản trùng nội dung tên "23-24 HK1 D2 CLC.pdf".
+- id: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK1 2023–2024, đề số 2 – file: 23-24 HK1 D2.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-2025-2026-hk1
+  ten: "Đề thi học phần Cấu trúc rời rạc, HK1 2025–2026 (phục dựng từ bản chép tay) – file: 25-26 HK1.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Bản trong Drive ghi rõ là phục dựng từ bản chép tay, không phải bản in chính thức.
+- id: cau-truc-roi-rac-de-gk-2026-2027-hk1-d1
+  ten: "Đề kiểm tra giữa kỳ Cấu trúc rời rạc, HK1 2026–2027, đề 01 – file: 26-27 GK HK1 D1.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-gk-2026-2027-hk1-d2
+  ten: "Đề kiểm tra giữa kỳ Cấu trúc rời rạc, HK1 2026–2027, đề 02 – file: 26-27 GK HK1 D2.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-2022-2023-hk1-d1
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK1 2022–2023, đề số 1 – file: 22-23 HK1 D1.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-clc-2022-2023-hk1-d2
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc (lớp chất lượng cao), HK1 2022–2023, đề số 2 – file: 22-23 HK1 D2 CLC.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+  ten: "Đề thi kết thúc học phần Cấu trúc rời rạc, HK1 2020–2021, đề số 1 – file: 20-21 HK1 D1.pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
