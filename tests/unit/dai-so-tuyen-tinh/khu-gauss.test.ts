@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { tuSo, sangSo } from '../../../src/components/dai-so-tuyen-tinh/lib/ma-tran';
-import { ps, toText } from '../../../src/components/dai-so-tuyen-tinh/lib/phan-so';
-import { apDung, moTaPhep, khuGauss, laBacThang, laBacThangRutGon, phanLoaiNghiem } from '../../../src/components/dai-so-tuyen-tinh/lib/khu-gauss';
+import { tuSo, sangSo } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/ma-tran';
+import { ps, toText } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/phan-so';
+import { apDung, moTaPhep, khuGauss, laBacThang, laBacThangRutGon, phanLoaiNghiem } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/khu-gauss';
 
 describe('ba phép biến đổi sơ cấp hàng', () => {
   const M = tuSo([
