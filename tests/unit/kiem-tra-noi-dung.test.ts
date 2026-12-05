@@ -181,7 +181,7 @@ describe('bài học', () => {
   it('frontmatter thiếu nguồn hoặc nguồn không có trong danh mục', () => {
     const f = base();
     f['src/content/bai/mon-a/c1/b1.mdx'] = f['src/content/bai/mon-a/c1/b1.mdx']!.replace('tai_lieu: tl-a', 'tai_lieu: tl-khong-co');
-    expect(msgs(f).join('\n')).toMatch(/nguồn "tl-khong-co" không có trong tai-lieu.yaml/);
+    expect(msgs(f).join('\n')).toMatch(/nguồn "tl-khong-co" không có trong danh mục nguồn/);
   });
 });
 
@@ -277,7 +277,7 @@ describe('quyền riêng tư và bản quyền', () => {
   it('liên kết Drive không được nằm rải trong bài học', () => {
     const f = base();
     f['src/content/bai/mon-a/c1/b1.mdx'] += '\n[sách](https://drive.google.com/file/d/123/view)\n';
-    expect(msgs(f).join('\n')).toMatch(/liên kết Drive chỉ được ghi trong tai-lieu.yaml/);
+    expect(msgs(f).join('\n')).toMatch(/liên kết Drive chỉ được ghi trong danh mục/);
   });
 });
 

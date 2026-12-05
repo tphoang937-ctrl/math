@@ -1,5 +1,8 @@
 import { defineCollection } from 'astro:content';
-import { glob, file } from 'astro/loaders';
+import { glob, type Loader } from 'astro/loaders';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { mergeSources } from './lib/nguon';
 import { z } from 'astro/zod';
 import { MUC_DO, LOAI_KY_THI } from './lib/levels';
 
@@ -54,12 +57,40 @@ const bai = defineCollection({
   }),
 });
 
+/**
+ * Gộp mọi file trong src/content/nguon/ (mỗi môn một file <mon>.yaml, cộng tai-lieu.yaml dùng chung).
+ * Trùng id hoặc sai tiền tố thì build lỗi. Logic gộp: src/lib/nguon.ts (có test).
+ */
+function nguonLoader(): Loader {
+  const dir = join(process.cwd(), 'src/content/nguon');
+  return {
+    name: 'nguon-theo-mon',
+    load: async ({ store, parseData, watcher }) => {
+      const sync = async () => {
+        const files: Record<string, string> = {};
+        for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) files[f] = readFileSync(join(dir, f), 'utf8');
+        const { entries, errors } = mergeSources(files);
+        if (errors.length) throw new Error(`Danh mục nguồn lỗi:\n${errors.join('\n')}`);
+        store.clear();
+        for (const { id, ...rest } of entries) {
+          const data = await parseData({ id, data: rest });
+          store.set({ id, data });
+        }
+      };
+      await sync();
+      watcher?.add(dir);
+      watcher?.on('change', (p) => p.startsWith(dir) && sync());
+      watcher?.on('add', (p) => p.startsWith(dir) && sync());
+    },
+  };
+}
+
 /** Danh mục tài liệu trong Google Drive (chỉ tên + liên kết, không chứa file). */
 const taiLieu = defineCollection({
-  loader: file('./src/content/nguon/tai-lieu.yaml'),
+  loader: nguonLoader(),
   schema: z.object({
-    id: z.string(),
     mon: z.string(),
+    file: z.string(),
     ten: z.string(),
     loai: z.enum(['giao-trinh', 'bai-giang', 'sach', 'bai-tap', 'de-thi', 'khac']),
     /** chu-du-an: file của chính chủ dự án (được ghi liên kết); chia-se: thư viện người khác chia sẻ (chỉ ghi tên) */

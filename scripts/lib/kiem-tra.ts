@@ -5,6 +5,7 @@
  */
 import { parse as parseYaml } from 'yaml';
 import { MUC_DO, MUC_BAI_HOC } from '../../src/lib/levels.ts';
+import { mergeSources } from '../../src/lib/nguon.ts';
 
 export type Files = Record<string, string>;
 export interface Problem {
@@ -27,7 +28,7 @@ const P_MON = 'src/content/mon/';
 const P_BAI = 'src/content/bai/';
 const P_DE = 'src/content/de-thi/';
 const P_CAU = 'src/content/cau-thi/';
-const P_TL = 'src/content/nguon/tai-lieu.yaml';
+const P_NGUON = 'src/content/nguon/';
 
 /** Lời giải tối thiểu: ít nhất ngần này ký tự chữ và 2 dòng (hoặc dùng <CacBuoc>). */
 const MIN_LOI_GIAI = 60;
@@ -79,25 +80,24 @@ export function checkContent(files: Files): Problem[] {
   const warn = (file: string, message: string) => out.push({ file, message, level: 'canh-bao' });
   const paths = Object.keys(files).sort();
 
-  // ---------- Danh mục tài liệu ----------
+  // ---------- Danh mục tài liệu (gộp mọi file trong src/content/nguon/) ----------
   const docs = new Map<string, Obj>();
-  if (files[P_TL] !== undefined) {
-    let list: unknown;
-    try {
-      list = parseYaml(files[P_TL]!);
-    } catch (e) {
-      err(P_TL, `YAML lỗi: ${(e as Error).message}`);
+  {
+    const srcFiles: Record<string, string> = {};
+    for (const p of paths.filter((x) => x.startsWith(P_NGUON) && /\.ya?ml$/.test(x))) srcFiles[p.slice(P_NGUON.length)] = files[p]!;
+    const { entries, errors } = mergeSources(srcFiles);
+    for (const e of errors) {
+      const [f, ...rest] = e.split(': ');
+      err(P_NGUON + f, rest.join(': '));
     }
-    for (const d of (Array.isArray(list) ? list : []) as Obj[]) {
-      const id = String(d.id ?? '');
-      if (!id) err(P_TL, 'có mục thiếu id');
-      if (docs.has(id)) err(P_TL, `tài liệu "${id}" bị trùng id`);
-      docs.set(id, d);
-      for (const k of ['mon', 'ten', 'loai', 'so_huu', 'trang_thai']) {
-        if (d[k] === undefined) err(P_TL, `tài liệu "${id}": thiếu ${k}`);
+    for (const d of entries) {
+      const file = P_NGUON + d.file;
+      docs.set(d.id, d);
+      for (const k of ['ten', 'loai', 'so_huu', 'trang_thai']) {
+        if (d[k] === undefined) err(file, `tài liệu "${d.id}": thiếu ${k}`);
       }
       if (d.lien_ket && d.so_huu !== 'chu-du-an') {
-        err(P_TL, `tài liệu "${id}": không được ghi liên kết Drive cho tài liệu không thuộc chủ dự án (so_huu: ${String(d.so_huu)})`);
+        err(file, `tài liệu "${d.id}": không được ghi liên kết Drive cho tài liệu không thuộc chủ dự án (so_huu: ${String(d.so_huu)})`);
       }
     }
   }
@@ -169,7 +169,7 @@ export function checkContent(files: Files): Problem[] {
     const nguon = (fm.nguon ?? []) as Obj[];
     if (!Array.isArray(nguon) || nguon.length === 0) err(p, 'frontmatter thiếu nguon (ít nhất một tài liệu)');
     for (const n of nguon) {
-      if (!docs.has(String(n.tai_lieu))) err(p, `nguồn "${String(n.tai_lieu)}" không có trong tai-lieu.yaml`);
+      if (!docs.has(String(n.tai_lieu))) err(p, `nguồn "${String(n.tai_lieu)}" không có trong danh mục nguồn src/content/nguon/`);
       if (!n.vi_tri) err(p, `nguồn "${String(n.tai_lieu)}": thiếu vi_tri (chương/mục/trang)`);
     }
 
@@ -229,7 +229,7 @@ export function checkContent(files: Files): Problem[] {
     }
     if (d.mon && String(d.mon) !== id.split('/')[0]) err(p, `mon "${String(d.mon)}" không khớp thư mục "${id.split('/')[0]}"`);
     if (d.mon && subjects.size && !subjects.has(String(d.mon))) err(p, `môn "${String(d.mon)}" không tồn tại`);
-    if (d.tai_lieu && !docs.has(String(d.tai_lieu))) err(p, `tài liệu nguồn "${String(d.tai_lieu)}" không có trong tai-lieu.yaml`);
+    if (d.tai_lieu && !docs.has(String(d.tai_lieu))) err(p, `tài liệu nguồn "${String(d.tai_lieu)}" không có trong danh mục nguồn src/content/nguon/`);
   }
 
   // ---------- Câu thi ----------
@@ -265,7 +265,7 @@ export function checkContent(files: Files): Problem[] {
     const s = files[p]!;
     if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(s)) err(p, 'có địa chỉ email – không đưa email của bất kỳ ai vào repo');
     if (/(^|[\s"'`(])(\/Users\/|\/home\/[a-z]|[A-Z]:\\Users\\)/m.test(s)) err(p, 'có đường dẫn tuyệt đối trên máy – dùng đường dẫn tương đối hoặc mô tả');
-    if (p !== P_TL && /(drive|docs)\.google\.com/.test(s)) err(p, 'liên kết Drive chỉ được ghi trong tai-lieu.yaml (và chỉ cho file của chủ dự án)');
+    if (!p.startsWith(P_NGUON) && /(drive|docs)\.google\.com/.test(s)) err(p, 'liên kết Drive chỉ được ghi trong danh mục src/content/nguon/ (tai-lieu.yaml hoặc <mon>.yaml), và chỉ cho file của chủ dự án');
   }
   return out;
 }
