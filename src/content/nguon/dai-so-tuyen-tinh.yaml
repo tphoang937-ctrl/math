@@ -1,0 +1,48 @@
+# Danh mục nguồn của môn Đại số tuyến tính (mã học phần 858003).
+# Chỉ ghi tên file và vị trí; không đưa file vào repo.
+# Các file dưới đây nằm trong thư mục môn trên Drive của chủ dự án (so_huu: chu-du-an),
+# đã đối chiếu trực tiếp trên Drive ngày 2026-12-06.
+- id: dai-so-tuyen-tinh-bai-giang
+  ten: "Bai-giang-ĐSTT-KHDL-S.pdf (Bài giảng Đại số tuyến tính, TP. HCM, 2025)"
+  loai: bai-giang
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1QPQff8yK2yyjzwAZ8VOU2JCgVOxTyLBo/view
+  trang_thai: da-xac-minh
+  ghi_chu: "Bài giảng chính của học phần; 4 chương: Ma trận và định thức, Hệ phương trình tuyến tính, Không gian véc-tơ, Ánh xạ tuyến tính (kèm giá trị riêng và chéo hoá)."
+- id: dai-so-tuyen-tinh-gk-2023-2024
+  ten: "Giữa kì 2023-2024.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1E3oFxWOaOifCPDJJXMfyT_A7aADp4ECT/view
+  trang_thai: da-xac-minh
+- id: dai-so-tuyen-tinh-ck-2023-2024
+  ten: "Cuối kì 2023-2024.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1ydLdzXdp1s2upG-6eITJnc_Pnj8nzx_j/view
+  trang_thai: da-xac-minh
+- id: dai-so-tuyen-tinh-gk-2024-2025
+  ten: "Giữa kì 2024-2025.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/17HxiecnXqxy-4wTcQA8duGd7f7qE5VSp/view
+  trang_thai: da-xac-minh
+- id: dai-so-tuyen-tinh-ck-2024-2025
+  ten: "Cuối kì 2024-2025.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1LRu7tcV4iv2qYEPzy138Y83A5a_cNn7R/view
+  trang_thai: da-xac-minh
+- id: dai-so-tuyen-tinh-gk-2026-2027
+  ten: "Giữa kì 2026-2027.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1eaQbvnrXGpdUE2nlXExTwdnHMEGBxAnz/view
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản đánh máy ghi mã học phần kèm dấu [CẦN KIỂM TRA] và ngày 10/07/2025; câu 1, 2 trùng đề giữa kỳ 2023-2024, câu 3 khác ở hệ số của x3 trong phương trình thứ hai."
+- id: dai-so-tuyen-tinh-strang
+  ten: "Gilbert Strang, Introduction to Linear Algebra (5th ed., Wellesley-Cambridge Press, 2016)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: "Sách tham khảo cho chương mở rộng (tích vô hướng, bình phương tối thiểu, dạng toàn phương, SVD), phần bài giảng của học phần không trình bày. Không có trong Drive."
