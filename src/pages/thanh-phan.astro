@@ -1,0 +1,73 @@
+---
+/** Trưng bày thư viện thành phần: mỗi thành phần chạy thật kèm cách viết trong MDX. */
+import Base from '../layouts/Base.astro';
+import { coBan as C } from '../components/mdx/co-ban';
+---
+<Base title="Thành phần tương tác">
+  <h1>Thư viện thành phần</h1>
+  <p>Mọi thành phần dưới đây dùng được trực tiếp trong file MDX của bài học, không cần import. Tài liệu đầy đủ: <code>docs/thanh-phan-tuong-tac.md</code>.</p>
+
+  <h2>Đồ thị tổng quát có tham số</h2>
+  <pre><code>{`<DoThiHam bieu_thuc={["a*sin(b*x)", "a"]} tham_so={{ a: { min: 0, max: 2, value: 1 }, b: { min: 0.5, max: 3, value: 1 } }} diem />`}</code></pre>
+  <C.DoThiHam bieu_thuc={['a*sin(b*x)', 'a']} tham_so={{ a: { min: 0, max: 2, value: 1 }, b: { min: 0.5, max: 3, value: 1 } }} diem tieu_de="y = a·sin(bx)" />
+
+  <h2>Giới hạn hàm số</h2>
+  <pre><code>{`<GioiHanHamSo preset="lo-hong" />   // preset: lo-hong | sinx-x | nhay | dau | dao-dong | vo-cuc | can`}</code></pre>
+  <C.GioiHanHamSo preset="sinx-x" />
+
+  <h2>ε–δ</h2>
+  <pre><code>{`<EpsilonDelta preset="binh-phuong" presets={["tuyen-tinh", "binh-phuong", "nhay"]} />`}</code></pre>
+  <C.EpsilonDelta preset="tuyen-tinh" />
+
+  <h2>Giới hạn dãy số</h2>
+  <pre><code>{`<GioiHanDaySo preset="so-e" />`}</code></pre>
+  <C.GioiHanDaySo preset="so-e" />
+
+  <h2>Cát tuyến – tiếp tuyến</h2>
+  <pre><code>{`<CatTuyenTiepTuyen preset="sin" />`}</code></pre>
+  <C.CatTuyenTiepTuyen preset="sin" />
+
+  <h2>Tổng Riemann</h2>
+  <pre><code>{`<TongRiemann preset="sin" />`}</code></pre>
+  <C.TongRiemann preset="sin" />
+
+  <h2>Biến đổi tuyến tính 2D</h2>
+  <pre><code>{`<BienDoiTuyenTinh preset="quay-30" />`}</code></pre>
+  <C.BienDoiTuyenTinh preset="quay-30" />
+
+  <h2>Phân phối nhị thức</h2>
+  <pre><code>{`<PhanPhoiNhiThuc n={20} p={0.5} />`}</code></pre>
+  <C.PhanPhoiNhiThuc n={20} p={0.5} />
+
+  <h2>Bài tập, đáp số, trắc nghiệm, lời giải</h2>
+  <pre><code>{`<BaiTap id="bt-1" muc="nhan-biet">
+Tính $1 + 1$.
+<DapSo gia_tri="2" />
+<LoiGiai>
+Bước 1: ...
+Bước 2: ...
+</LoiGiai>
+</BaiTap>`}</code></pre>
+  <C.BaiTap id="vd-1" muc="nhan-biet">
+    <p>Tính 1/2 + 1/3.</p>
+    <C.DapSo gia_tri="5/6" />
+    <C.LoiGiai><p>Quy đồng mẫu số chung 6: 1/2 = 3/6 và 1/3 = 2/6.</p><p>Cộng tử số: 3/6 + 2/6 = 5/6.</p></C.LoiGiai>
+  </C.BaiTap>
+  <C.BaiTap id="vd-2" muc="thong-hieu">
+    <p>Số nào là số nguyên tố?</p>
+    <C.TracNghiem lua_chon={['21', '27', '29', '33']} dung={2} />
+    <C.LoiGiai><p>21 = 3·7, 27 = 3³, 33 = 3·11 đều là hợp số.</p><p>29 không chia hết cho 2, 3, 5 (các số nguyên tố ≤ √29) nên là số nguyên tố.</p></C.LoiGiai>
+  </C.BaiTap>
+
+  <h2>Trình bày từng bước và hộp nội dung</h2>
+  <C.CacBuoc tieu_de="Giải x² − 5x + 6 = 0">
+    <C.Buoc>Δ = 25 − 24 = 1.</C.Buoc>
+    <C.Buoc>x = (5 ± 1)/2.</C.Buoc>
+    <C.Buoc>x = 2 hoặc x = 3.</C.Buoc>
+  </C.CacBuoc>
+  <C.DinhNghia tieu_de="ví dụ"><p>Nội dung định nghĩa.</p></C.DinhNghia>
+  <C.DinhLy><p>Nội dung định lý.</p></C.DinhLy>
+  <C.ViDu><p>Nội dung ví dụ.</p></C.ViDu>
+  <C.LuuY><p>Nội dung lưu ý.</p></C.LuuY>
+  <C.SaiLam><p>Nội dung sai lầm.</p></C.SaiLam>
+</Base>

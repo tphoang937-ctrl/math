@@ -1,0 +1,23 @@
+---
+de_thi: giai-tich-1/giu-cho-ck-2024-2025-hk1-01
+so_cau: 3
+diem: 3
+bai: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-1/day-so/gioi-han-day-so]
+muc: van-dung
+loai_loi_giai: tu-soan
+giu_cho: true
+---
+
+Tính $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\left(\frac{i}{n}\right)^{2}$ bằng cách nhận ra đây là một tổng Riemann.
+
+<LoiGiai>
+
+**Bước 1.** Chia $[0,1]$ thành $n$ đoạn đều, $\Delta x = \frac1n$, chọn $\xi_i = \frac in$ (đầu mút phải). Tổng đã cho là $\sum_{i=1}^n f(\xi_i)\Delta x$ với $f(x) = x^2$.
+
+**Bước 2.** $f$ liên tục trên $[0,1]$ nên khả tích, và khi $n \to \infty$ tổng Riemann tiến tới $\int_0^1 x^2\,dx$.
+
+**Bước 3.** Tính trực tiếp không cần nguyên hàm: $\sum_{i=1}^n i^2 = \dfrac{n(n+1)(2n+1)}{6}$, nên tổng bằng $\dfrac{(n+1)(2n+1)}{6n^2} \to \dfrac{2}{6} = \dfrac13$.
+
+**Kết luận.** Giới hạn bằng $\dfrac13$.
+
+</LoiGiai>

@@ -1,0 +1,39 @@
+---
+/**
+ * Đồ thị phụ thuộc giữa các bài (mũi tên: học bài gốc trước bài đích).
+ * Đỉnh tô màu theo tiến độ trên trình duyệt (script TienDoClient).
+ */
+import { layoutGraph, type GNode } from '../../lib/graph-layout';
+interface Props {
+  nodes: GNode[];
+  edges: [string, string][];
+  dir?: 'LR' | 'TB';
+  label: string;
+}
+const { nodes, edges, dir = 'LR', label } = Astro.props;
+const g = layoutGraph(nodes, edges, dir);
+const path = (pts: { x: number; y: number }[]) =>
+  pts.map((p, i) => `${i ? 'L' : 'M'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+---
+<div class="khung-do-thi">
+  <svg class="do-thi-phu-thuoc" width={g.width} height={g.height} viewBox={`0 0 ${g.width} ${g.height}`} role="img" aria-label={label}>
+    <defs>
+      <marker id="mui-ten" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="var(--nhat)" />
+      </marker>
+    </defs>
+    {g.edges.map((e) => <path class="canh" d={path(e.points)} marker-end="url(#mui-ten)" />)}
+    {g.nodes.map((n) => {
+      const body = (
+        <g class={`dinh ${n.classes ?? ''}`} data-dinh={n.id}>
+          <rect x={n.x - n.w / 2} y={n.y - n.h / 2} width={n.w} height={n.h} rx="7" />
+          {n.lines.map((l, i) => (
+            <text x={n.x} y={n.y - n.h / 2 + 17 + i * 15} text-anchor="middle">{l}</text>
+          ))}
+          {n.sub && <text class="mon" x={n.x} y={n.y + n.h / 2 - 7} text-anchor="middle">{n.sub}</text>}
+        </g>
+      );
+      return n.href ? <a href={n.href} data-lesson-id={n.id}><title>{n.label}</title>{body}</a> : body;
+    })}
+  </svg>
+</div>

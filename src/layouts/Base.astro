@@ -1,0 +1,47 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import { href } from '../lib/url';
+interface Props {
+  title: string;
+  description?: string;
+  wide?: boolean;
+}
+const { title, description = 'Hệ thống tự học toán có trực quan và tương tác.', wide = false } = Astro.props;
+const nav = [
+  ['', 'Lộ trình'],
+  ['lo-trinh/do-thi/', 'Đồ thị kiến thức'],
+  ['de-thi/', 'Đề thi'],
+  ['tien-do/', 'Tiến độ'],
+  ['on-tap/', 'Ôn tập'],
+  ['thanh-phan/', 'Thành phần'],
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
+    <title>{title} · Tự học toán</title>
+  </head>
+  <body>
+    <a class="bo-qua" href="#noi-dung">Bỏ qua tới nội dung</a>
+    <header class="dau-trang">
+      <a class="logo" href={href()}>∑ Tự học toán</a>
+      <nav aria-label="Điều hướng chính">
+        {nav.map(([p, t]) => (
+          <a href={href(p)} aria-current={here === href(p) ? 'page' : undefined}>{t}</a>
+        ))}
+      </nav>
+    </header>
+    <main id="noi-dung" class={wide ? 'rong' : ''}>
+      <slot />
+    </main>
+    <footer class="chan-trang">
+      <p>Nội dung bài học do dự án tự soạn. Đề thi thuộc về đơn vị ra đề; tài liệu gốc không lưu trong repo. Tiến độ học chỉ lưu trên trình duyệt của bạn.</p>
+    </footer>
+  </body>
+</html>

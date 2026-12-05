@@ -1,0 +1,65 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadCurriculum } from '../lib/curriculum';
+import { lessonHref } from '../lib/url';
+const { subjects } = await loadCurriculum();
+---
+<Base title="Tiến độ">
+  <h1>Tiến độ học</h1>
+  <p>Dữ liệu chỉ lưu trong trình duyệt này (localStorage). Muốn chuyển sang máy khác: xuất ra JSON rồi nhập lại.</p>
+  <p id="tong-ket" aria-live="polite"></p>
+  <div class="tt-buttons">
+    <button type="button" id="xuat">Xuất JSON</button>
+    <label class="tt-toggle">Nhập JSON <input type="file" id="nhap" accept="application/json" /></label>
+    <button type="button" id="xoa">Xoá toàn bộ tiến độ</button>
+  </div>
+  {subjects.map((s) => (
+    <section>
+      <h2>{s.data.ten}</h2>
+      <table class="bang">
+        <thead><tr><th>Bài</th><th>Trạng thái</th><th>Bài tập đã làm được</th></tr></thead>
+        <tbody>
+          {s.lessons.filter((l) => l.written).map((l) => (
+            <tr data-tien-do-bai={l.id}>
+              <td><a href={lessonHref(l.id)}>{l.title}</a></td>
+              <td data-o="trang-thai">Chưa học</td>
+              <td data-o="bai-tap">0</td>
+            </tr>
+          ))}
+          {s.lessons.every((l) => !l.written) && <tr><td colspan="3">Môn chưa có bài nào có nội dung.</td></tr>}
+        </tbody>
+      </table>
+    </section>
+  ))}
+</Base>
+<script>
+  import { load, subscribe, resetAll, exportJson, importJson, type ProgressState } from '../lib/progress';
+  const render = (s: ProgressState) => {
+    let done = 0;
+    for (const row of document.querySelectorAll<HTMLElement>('[data-tien-do-bai]')) {
+      const id = row.dataset.tienDoBai!;
+      const st = s.lessons[id]?.status;
+      if (st === 'da-hoc') done++;
+      row.querySelector('[data-o="trang-thai"]')!.textContent = st === 'da-hoc' ? 'Đã học' : st === 'dang-hoc' ? 'Đang học' : 'Chưa học';
+      const ex = Object.entries(s.exercises).filter(([k]) => k.startsWith(`${id}#`));
+      row.querySelector('[data-o="bai-tap"]')!.textContent = `${ex.filter(([, v]) => v.solved).length}/${ex.length} đã thử`;
+    }
+    const due = Object.values(s.reviews).filter((c) => c.due <= Date.now()).length;
+    document.getElementById('tong-ket')!.textContent = `${done} bài đã học · ${Object.keys(s.exercises).length} bài tập đã làm · ${due} thẻ ôn tập đến hạn.`;
+  };
+  render(load());
+  subscribe(render);
+  document.getElementById('xuat')!.addEventListener('click', () => {
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([exportJson()], { type: 'application/json' }));
+    a.download = 'tien-do-hoc-toan.json';
+    a.click();
+  });
+  document.getElementById('nhap')!.addEventListener('change', async (e) => {
+    const f = (e.target as HTMLInputElement).files?.[0];
+    if (f) importJson(await f.text());
+  });
+  document.getElementById('xoa')!.addEventListener('click', () => {
+    if (confirm('Xoá toàn bộ tiến độ học trên trình duyệt này?')) resetAll();
+  });
+</script>

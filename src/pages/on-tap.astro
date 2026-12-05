@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import { href } from '../lib/url';
+---
+<Base title="Ôn tập">
+  <h1>Ôn tập ngắt quãng</h1>
+  <p>
+    Mỗi lần bạn làm một bài tập (chấm tự động hoặc tự đánh giá sau khi xem lời giải), bài đó được xếp lịch ôn lại theo thuật toán SM-2:
+    nhớ tốt thì khoảng cách giãn dần (1 ngày → 6 ngày → …), quên thì quay về 1 ngày.
+  </p>
+  <p><em>Đây là khung: hiện mới liệt kê bài tập đến hạn và dẫn về đúng bài học. Chế độ ôn tập theo thẻ sẽ làm sau (xem AGENTS.md).</em></p>
+  <h2>Đến hạn ôn</h2>
+  <ul id="den-han"><li>Đang tải…</li></ul>
+  <h2>Sắp tới</h2>
+  <ul id="sap-toi"></ul>
+</Base>
+<script>
+  import { load } from '../lib/progress';
+  import { dueCards } from '../lib/srs';
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const link = (id: string) => {
+    const [lesson, ex] = id.split('#');
+    if (lesson!.startsWith('de-thi:')) return `<a href="${base}/de-thi/">${id}</a>`;
+    return `<a href="${base}/bai/${lesson}/#${ex}">${lesson} – ${ex}</a>`;
+  };
+  const s = load();
+  const all = Object.values(s.reviews);
+  const due = dueCards(all);
+  const later = all.filter((c) => c.due > Date.now()).sort((a, b) => a.due - b.due).slice(0, 20);
+  document.getElementById('den-han')!.innerHTML = due.length
+    ? due.map((c) => `<li>${link(c.id)}</li>`).join('')
+    : '<li>Không có bài nào đến hạn. Làm thêm bài tập trong các bài học để có thẻ ôn.</li>';
+  document.getElementById('sap-toi')!.innerHTML = later
+    .map((c) => `<li>${link(c.id)} – ${new Date(c.due).toLocaleDateString('vi-VN')}</li>`)
+    .join('');
+</script>

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import DoThiPhuThuoc from '../../components/lo-trinh/DoThiPhuThuoc.astro';
+import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
+import { loadCurriculum } from '../../lib/curriculum';
+import { lessonHref } from '../../lib/url';
+const { lessons } = await loadCurriculum();
+const nodes = lessons.map((l) => ({ id: l.id, label: l.title, sub: l.subjectName, href: lessonHref(l.id), classes: l.written ? 'co-noi-dung' : '' }));
+const edges = lessons.flatMap((l) => l.prereqs.map((p) => [p, l.id] as [string, string]));
+---
+<Base title="Đồ thị kiến thức" wide>
+  <h1>Đồ thị kiến thức</h1>
+  <p>Toàn bộ {lessons.length} bài của mọi môn. Mũi tên A → B: học A trước B. Cuộn ngang/dọc để xem; bấm vào bài để mở.</p>
+  <div class="chu-giai"><span>Viền xanh đậm: có nội dung</span><span>Nền xanh lá: đã học</span></div>
+  <DoThiPhuThuoc nodes={nodes} edges={edges} dir="LR" label="Đồ thị phụ thuộc toàn bộ các bài" />
+  <TienDoClient />
+</Base>
