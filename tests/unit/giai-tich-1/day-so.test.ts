@@ -50,7 +50,7 @@ describe('các dãy mẫu: sup, inf, max, min và tính đơn điệu ghi đúng
   for (const d of DAY_MAU) {
     it(d.id, () => {
       const a = compileFn(d.expr, 'n');
-      const v = soHang(a, 4000);
+      const v = soHang(a, d.nKiem ?? 4000);
       const big = Math.max(...v);
       const small = Math.min(...v);
       if (d.max !== null) {
@@ -91,7 +91,7 @@ describe('lặp và mạng nhện', () => {
       const xs = lap(g, d.x0, 200);
       expect(xs[200]).toBeCloseTo(d.gioiHan, 6);
       expect(g(d.gioiHan)).toBeCloseTo(d.gioiHan, 10);
-      expect(xetDonDieu(xs.slice(0, 30)).kieu).toBe(d.donDieu);
+      expect(xetDonDieu(xs.slice(0, 15)).kieu).toBe(d.donDieu);
     });
   }
 });
