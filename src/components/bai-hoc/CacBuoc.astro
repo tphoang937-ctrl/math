@@ -1,0 +1,39 @@
+---
+/**
+ * Trình bày từng bước: chỉ hiện bước đầu, bấm "Bước tiếp" để hiện dần.
+ * Mỗi bước là một <Buoc>. Không có JavaScript thì mọi bước đều hiện.
+ */
+interface Props {
+  tieu_de?: string;
+}
+const { tieu_de } = Astro.props;
+---
+<div class="cac-buoc" data-cac-buoc>
+  {tieu_de && <p class="cac-buoc-tieu-de"><strong>{tieu_de}</strong></p>}
+  <ol><slot /></ol>
+  <div class="cac-buoc-dieu-khien" hidden>
+    <button type="button" data-lui>◀ Bước trước</button>
+    <span data-dem></span>
+    <button type="button" data-tien>Bước tiếp ▶</button>
+    <button type="button" data-tat-ca>Hiện tất cả</button>
+  </div>
+</div>
+<script>
+  for (const box of document.querySelectorAll<HTMLElement>('[data-cac-buoc]')) {
+    if (box.dataset.ready) continue;
+    box.dataset.ready = '1';
+    const steps = [...box.querySelectorAll<HTMLElement>(':scope > ol > li')];
+    const ctl = box.querySelector<HTMLElement>('.cac-buoc-dieu-khien')!;
+    const dem = ctl.querySelector<HTMLElement>('[data-dem]')!;
+    let k = 1;
+    const show = () => {
+      steps.forEach((s, i) => (s.hidden = i >= k));
+      dem.textContent = `${k}/${steps.length}`;
+    };
+    ctl.hidden = false;
+    ctl.querySelector('[data-tien]')!.addEventListener('click', () => { k = Math.min(steps.length, k + 1); show(); });
+    ctl.querySelector('[data-lui]')!.addEventListener('click', () => { k = Math.max(1, k - 1); show(); });
+    ctl.querySelector('[data-tat-ca]')!.addEventListener('click', () => { k = steps.length; show(); });
+    show();
+  }
+</script>

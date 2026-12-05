@@ -1,0 +1,12 @@
+---
+/** Chấm tự động đáp số. gia_tri: một biểu thức ("7", "1/2", "sqrt(2)") hoặc mảng nhiều đáp số đúng. */
+import AnswerCheck from './AnswerCheck';
+interface Props {
+  gia_tri: string | number | (string | number)[];
+  sai_so?: number;
+  don_vi?: string;
+}
+const { gia_tri, sai_so, don_vi } = Astro.props;
+const values = (Array.isArray(gia_tri) ? gia_tri : [gia_tri]).map(String);
+---
+<AnswerCheck client:visible values={values} tol={sai_so} unit={don_vi} />

@@ -1,0 +1,44 @@
+{
+  "name": "math",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "kiem-tra-noi-dung": "node scripts/kiem-tra-noi-dung.ts",
+    "verify": "npm run kiem-tra-noi-dung && npm run lint && npm run check && npm test && npm run build"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^8.1.6",
+    "@astrojs/preact": "^6.1.6",
+    "@dagrejs/dagre": "^3.1.4",
+    "astro": "^7.4.14",
+    "katex": "^0.19.1",
+    "preact": "^11.3.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "^1.65.2",
+    "@testing-library/preact": "^3.2.6",
+    "@types/node": "^26.6.11",
+    "eslint": "^10.16.0",
+    "eslint-plugin-astro": "^3.2.3",
+    "jsdom": "^31.0.1",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

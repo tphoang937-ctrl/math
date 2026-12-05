@@ -1,0 +1,34 @@
+ten: Cấu trúc rời rạc
+ten_ngan: Rời rạc
+mo_ta: Phép đếm, hệ thức truy hồi, lý thuyết đồ thị và đại số Boole.
+thu_tu: 3
+nhom: dai-so-roi-rac
+chuong:
+  - id: dem
+    ten: Bài toán đếm
+    do_kho: 1
+    bai:
+      - { id: nguyen-ly-dem, ten: Quy tắc cộng và quy tắc nhân, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
+      - { id: hoan-vi-to-hop, ten: Hoán vị, chỉnh hợp và tổ hợp, do_kho: 1, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
+      - { id: nguyen-ly-chuong-bo-cau, ten: Nguyên lý chuồng bồ câu, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
+      - { id: bao-ham-loai-tru, ten: Nguyên lý bao hàm – loại trừ, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+  - id: truy-hoi
+    ten: Hệ thức truy hồi và hàm sinh
+    do_kho: 2
+    bai:
+      - { id: he-thuc-truy-hoi, ten: Hệ thức truy hồi tuyến tính, do_kho: 2, tien_quyet: [co-so-toan/logic/quy-nap, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: ham-sinh, ten: Hàm sinh, do_kho: 3, tien_quyet: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi] }
+  - id: do-thi
+    ten: Lý thuyết đồ thị
+    do_kho: 2
+    bai:
+      - { id: khai-niem-do-thi, ten: Đồ thị và các khái niệm cơ bản, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/quan-he] }
+      - { id: duong-di-chu-trinh, ten: Đường đi, chu trình Euler và Hamilton, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/khai-niem-do-thi] }
+      - { id: cay, ten: Cây và cây khung, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh] }
+      - { id: duong-di-ngan-nhat, ten: Bài toán đường đi ngắn nhất, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh] }
+  - id: dai-so-bool
+    ten: Đại số Boole
+    do_kho: 2
+    bai:
+      - { id: dai-so-bool, ten: Đại số Boole và hàm Boole, do_kho: 2, tien_quyet: [co-so-toan/logic/menh-de] }
+      - { id: toi-thieu-hoa, ten: Tối thiểu hoá hàm Boole bằng bìa Karnaugh, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dai-so-bool/dai-so-bool] }

@@ -1,0 +1,48 @@
+ten: Giải tích hàm một biến
+ten_ngan: Giải tích 1
+mo_ta: Dãy số, giới hạn, liên tục, đạo hàm, tích phân và chuỗi của hàm một biến thực.
+thu_tu: 2
+nhom: giai-tich
+chuong:
+  - id: day-so
+    ten: Dãy số thực
+    do_kho: 1
+    bai:
+      - { id: day-so-va-tinh-chat, ten: Dãy số và các tính chất cơ bản, do_kho: 1, tien_quyet: [co-so-toan/so-thuc/truong-so-thuc] }
+      - { id: gioi-han-day-so, ten: Giới hạn của dãy số, do_kho: 1, tien_quyet: [giai-tich-1/day-so/day-so-va-tinh-chat, co-so-toan/logic/luong-tu] }
+      - { id: tieu-chuan-hoi-tu, ten: Dãy đơn điệu, dãy con và tiêu chuẩn Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so] }
+  - id: gioi-han
+    ten: Giới hạn và liên tục của hàm số
+    do_kho: 1
+    bai:
+      - { id: gioi-han-ham-so, ten: Giới hạn của hàm số, do_kho: 1, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so, co-so-toan/anh-xa/anh-xa] }
+      - { id: gioi-han-co-ban, ten: Các giới hạn cơ bản và vô cùng bé tương đương, do_kho: 2, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
+      - { id: lien-tuc, ten: Hàm số liên tục, do_kho: 2, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
+      - { id: lien-tuc-tren-doan, ten: Tính chất của hàm liên tục trên đoạn, do_kho: 3, tien_quyet: [giai-tich-1/gioi-han/lien-tuc, giai-tich-1/day-so/tieu-chuan-hoi-tu] }
+  - id: dao-ham
+    ten: Đạo hàm và vi phân
+    do_kho: 2
+    bai:
+      - { id: khai-niem-dao-ham, ten: Khái niệm đạo hàm, do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so, giai-tich-1/gioi-han/lien-tuc] }
+      - { id: quy-tac-tinh-dao-ham, ten: Quy tắc tính đạo hàm và vi phân, do_kho: 1, tien_quyet: [giai-tich-1/dao-ham/khai-niem-dao-ham] }
+      - { id: dinh-ly-gia-tri-trung-binh, ten: Định lý Rolle, Lagrange và Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham, giai-tich-1/gioi-han/lien-tuc-tren-doan] }
+      - { id: quy-tac-lhopital, ten: Quy tắc L'Hôpital, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh, giai-tich-1/gioi-han/gioi-han-co-ban] }
+      - { id: khao-sat-ham-so, ten: Khảo sát hàm số, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: khai-trien-taylor, ten: Công thức Taylor, do_kho: 3, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+  - id: tich-phan
+    ten: Tích phân
+    do_kho: 2
+    bai:
+      - { id: nguyen-ham, ten: Nguyên hàm và tích phân bất định, do_kho: 1, tien_quyet: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham] }
+      - { id: tich-phan-xac-dinh, ten: Tích phân xác định và tổng Riemann, do_kho: 2, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so, giai-tich-1/gioi-han/lien-tuc] }
+      - { id: dinh-ly-co-ban, ten: Định lý cơ bản của giải tích, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-1/tich-phan/nguyen-ham, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: ung-dung-tich-phan, ten: Ứng dụng của tích phân, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban] }
+      - { id: tich-phan-suy-rong, ten: Tích phân suy rộng, do_kho: 3, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban] }
+  - id: chuoi
+    ten: Chuỗi số và chuỗi luỹ thừa
+    do_kho: 3
+    bai:
+      - { id: chuoi-so, ten: Chuỗi số và điều kiện hội tụ, do_kho: 2, tien_quyet: [giai-tich-1/day-so/tieu-chuan-hoi-tu] }
+      - { id: chuoi-duong, ten: Các tiêu chuẩn hội tụ cho chuỗi dương, do_kho: 2, tien_quyet: [giai-tich-1/chuoi/chuoi-so, giai-tich-1/tich-phan/tich-phan-suy-rong] }
+      - { id: chuoi-dan-dau, ten: Chuỗi đan dấu và hội tụ tuyệt đối, do_kho: 2, tien_quyet: [giai-tich-1/chuoi/chuoi-duong] }
+      - { id: chuoi-luy-thua, ten: Chuỗi luỹ thừa và chuỗi Taylor, do_kho: 3, tien_quyet: [giai-tich-1/chuoi/chuoi-dan-dau, giai-tich-1/dao-ham/khai-trien-taylor] }

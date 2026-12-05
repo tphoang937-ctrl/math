@@ -1,0 +1,21 @@
+---
+/** Hộp nội dung: định nghĩa, định lý, ví dụ, lưu ý, sai lầm. */
+interface Props {
+  loai: 'dinh-nghia' | 'dinh-ly' | 'vi-du' | 'luu-y' | 'sai-lam' | 'tinh-chat' | 'he-qua';
+  tieu_de?: string;
+}
+const TEN = {
+  'dinh-nghia': 'Định nghĩa',
+  'dinh-ly': 'Định lý',
+  'vi-du': 'Ví dụ',
+  'luu-y': 'Lưu ý',
+  'sai-lam': 'Sai lầm thường gặp',
+  'tinh-chat': 'Tính chất',
+  'he-qua': 'Hệ quả',
+} as const;
+const { loai, tieu_de } = Astro.props;
+---
+<aside class={`hop hop-${loai}`}>
+  <p class="hop-nhan"><strong>{TEN[loai]}</strong>{tieu_de && <span> ({tieu_de})</span>}</p>
+  <slot />
+</aside>

@@ -1,0 +1,18 @@
+---
+/** Đồ thị tổng quát: <DoThiHam bieu_thuc={["a*sin(x)"]} tham_so={{ a: { min: 0, max: 2, value: 1 } }} /> */
+import C from '../tuong-tac/demos/FunctionPlot';
+import type { ParamSpec } from '../tuong-tac/demos/FunctionPlot';
+interface Props {
+  bieu_thuc: string[];
+  tham_so?: Record<string, ParamSpec>;
+  x?: [number, number];
+  y?: [number, number];
+  diem?: boolean;
+  tieu_de?: string;
+  ghi_chu?: string;
+}
+const p = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="DoThiHam">
+  <C client:visible exprs={p.bieu_thuc} params={p.tham_so} x={p.x} y={p.y} point={p.diem} title={p.tieu_de} note={p.ghi_chu} />
+</div>

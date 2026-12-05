@@ -1,0 +1,25 @@
+ten: Giải tích hàm biến thực
+ten_ngan: Hàm biến thực
+mo_ta: Không gian metric, độ đo, hàm đo được và tích phân Lebesgue.
+thu_tu: 8
+nhom: giai-tich
+chuong:
+  - id: khong-gian-metric
+    ten: Không gian metric
+    do_kho: 2
+    bai:
+      - { id: khong-gian-metric, ten: Không gian metric, tập mở, tập đóng, do_kho: 2, tien_quyet: [giai-tich-2/khong-gian-rn/khong-gian-rn] }
+      - { id: day-du-compact, ten: Không gian đầy đủ và tập compact, do_kho: 3, tien_quyet: [giai-tich-thuc/khong-gian-metric/khong-gian-metric, giai-tich-1/day-so/tieu-chuan-hoi-tu] }
+  - id: do-do
+    ten: Độ đo
+    do_kho: 3
+    bai:
+      - { id: sigma-dai-so, ten: σ-đại số và độ đo, do_kho: 3, tien_quyet: [co-so-toan/anh-xa/luc-luong, giai-tich-1/chuoi/chuoi-duong] }
+      - { id: do-do-lebesgue, ten: Độ đo Lebesgue trên R, do_kho: 3, tien_quyet: [giai-tich-thuc/do-do/sigma-dai-so] }
+  - id: tich-phan-lebesgue
+    ten: Tích phân Lebesgue
+    do_kho: 3
+    bai:
+      - { id: ham-do-duoc, ten: Hàm đo được, do_kho: 3, tien_quyet: [giai-tich-thuc/do-do/do-do-lebesgue] }
+      - { id: tich-phan-lebesgue, ten: Tích phân Lebesgue, do_kho: 3, tien_quyet: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc, giai-tich-1/tich-phan/tich-phan-xac-dinh] }
+      - { id: dinh-ly-hoi-tu, ten: Các định lý qua giới hạn dưới dấu tích phân, do_kho: 3, tien_quyet: [giai-tich-thuc/tich-phan-lebesgue/tich-phan-lebesgue] }

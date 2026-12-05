@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+test-results/
+playwright-report/
+.DS_Store
+*.log
+# Không commit tài liệu gốc từ Drive (bản quyền, dung lượng)
+*.pdf
+*.djvu
+*.epub
+nguon-goc/

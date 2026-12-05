@@ -1,0 +1,30 @@
+ten: Toán cho khoa học dữ liệu và học máy
+ten_ngan: Toán cho ML
+mo_ta: Nối các môn nền tảng với khoa học dữ liệu – vectơ hoá dữ liệu, PCA, gradient, tối ưu và mô hình xác suất.
+thu_tu: 10
+nhom: ung-dung
+chuong:
+  - id: dai-so-tuyen-tinh-ml
+    ten: Đại số tuyến tính cho dữ liệu
+    do_kho: 1
+    bai:
+      - { id: du-lieu-la-ma-tran, ten: Dữ liệu dưới dạng vectơ và ma trận, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan] }
+      - { id: pca, ten: Phân tích thành phần chính (PCA), do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/svd, thong-ke/thong-ke-mo-ta/mau-thong-ke-mo-ta, toan-cho-ml/dai-so-tuyen-tinh-ml/du-lieu-la-ma-tran] }
+  - id: giai-tich-ml
+    ten: Giải tích cho học máy
+    do_kho: 2
+    bai:
+      - { id: gradient-dao-ham-ma-tran, ten: Gradient và đạo hàm theo vectơ/ma trận, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient] }
+      - { id: lan-truyen-nguoc, ten: Quy tắc dây chuyền và lan truyền ngược, do_kho: 2, tien_quyet: [toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran, giai-tich-2/dao-ham-rieng/dao-ham-ham-hop] }
+  - id: toi-uu
+    ten: Tối ưu
+    do_kho: 2
+    bai:
+      - { id: ham-loi, ten: Tập lồi và hàm lồi, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
+      - { id: gradient-descent, ten: Thuật toán hướng giảm gradient, do_kho: 2, tien_quyet: [toan-cho-ml/toi-uu/ham-loi, toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran] }
+  - id: xac-suat-ml
+    ten: Mô hình xác suất trong học máy
+    do_kho: 3
+    bai:
+      - { id: mle-ham-mat-mat, ten: Hợp lý cực đại và hàm mất mát, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/hop-ly-cuc-dai] }
+      - { id: hoi-quy-tuyen-tinh-ml, ten: Hồi quy tuyến tính – ba góc nhìn, do_kho: 3, tien_quyet: [toan-cho-ml/xac-suat-ml/mle-ham-mat-mat, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa, toan-cho-ml/toi-uu/gradient-descent] }

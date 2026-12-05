@@ -1,0 +1,41 @@
+ten: Lý thuyết xác suất
+ten_ngan: Xác suất
+mo_ta: Biến cố và xác suất, biến ngẫu nhiên rời rạc và liên tục, vectơ ngẫu nhiên, luật số lớn và định lý giới hạn trung tâm.
+thu_tu: 5
+nhom: xac-suat-thong-ke
+chuong:
+  - id: bien-co-xac-suat
+    ten: Biến cố và xác suất
+    do_kho: 1
+    bai:
+      - { id: khong-gian-mau-bien-co, ten: Phép thử, không gian mẫu và biến cố, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
+      - { id: dinh-nghia-xac-suat, ten: Các định nghĩa xác suất, do_kho: 1, tien_quyet: [xac-suat/bien-co-xac-suat/khong-gian-mau-bien-co, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: xac-suat-co-dieu-kien, ten: Xác suất có điều kiện và tính độc lập, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat] }
+      - { id: cong-thuc-bayes, ten: Công thức xác suất toàn phần và Bayes, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/xac-suat-co-dieu-kien] }
+  - id: bien-ngau-nhien-roi-rac
+    ten: Biến ngẫu nhiên rời rạc
+    do_kho: 2
+    bai:
+      - { id: bien-ngau-nhien-roi-rac, ten: Biến ngẫu nhiên rời rạc và bảng phân phối, do_kho: 1, tien_quyet: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat] }
+      - { id: ky-vong-phuong-sai, ten: Kỳ vọng và phương sai, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/bien-ngau-nhien-roi-rac] }
+      - { id: phan-phoi-nhi-thuc, ten: Phân phối nhị thức, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/xac-suat-co-dieu-kien, xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai] }
+      - { id: phan-phoi-poisson, ten: Phân phối Poisson, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc, giai-tich-1/chuoi/chuoi-luy-thua] }
+  - id: bien-ngau-nhien-lien-tuc
+    ten: Biến ngẫu nhiên liên tục
+    do_kho: 2
+    bai:
+      - { id: ham-mat-do, ten: Hàm phân phối và hàm mật độ, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai, giai-tich-1/tich-phan/tich-phan-suy-rong] }
+      - { id: phan-phoi-deu-mu, ten: Phân phối đều và phân phối mũ, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do] }
+      - { id: phan-phoi-chuan, ten: Phân phối chuẩn, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do] }
+  - id: vecto-ngau-nhien
+    ten: Vectơ ngẫu nhiên
+    do_kho: 3
+    bai:
+      - { id: phan-phoi-dong-thoi, ten: Phân phối đồng thời và phân phối biên, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do, giai-tich-2/tich-phan-boi/tich-phan-kep] }
+      - { id: hiep-phuong-sai, ten: Hiệp phương sai và hệ số tương quan, do_kho: 3, tien_quyet: [xac-suat/vecto-ngau-nhien/phan-phoi-dong-thoi] }
+  - id: dinh-ly-gioi-han
+    ten: Các định lý giới hạn
+    do_kho: 3
+    bai:
+      - { id: luat-so-lon, ten: Bất đẳng thức Chebyshev và luật số lớn, do_kho: 3, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai, giai-tich-1/day-so/gioi-han-day-so] }
+      - { id: dinh-ly-gioi-han-trung-tam, ten: Định lý giới hạn trung tâm, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan] }
