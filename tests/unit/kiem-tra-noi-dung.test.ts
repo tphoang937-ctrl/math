@@ -280,3 +280,40 @@ describe('quyền riêng tư và bản quyền', () => {
     expect(msgs(f).join('\n')).toMatch(/liên kết Drive chỉ được ghi trong tai-lieu.yaml/);
   });
 });
+
+describe('danh mục nguồn tách theo môn', () => {
+  it('đọc nguồn từ file của môn', () => {
+    const f = base();
+    f['src/content/nguon/mon-a.yaml'] = `- id: mon-a-bai-giang
+  ten: Bài giảng A.pdf
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+`;
+    f['src/content/bai/mon-a/c1/b1.mdx'] = f['src/content/bai/mon-a/c1/b1.mdx']!.replace('tai_lieu: tl-a', 'tai_lieu: mon-a-bai-giang');
+    expect(msgs(f)).toEqual([]);
+  });
+  it('báo lỗi trùng id và thiếu tiền tố', () => {
+    const f = base();
+    f['src/content/nguon/mon-a.yaml'] = `- id: tl-a
+  ten: X.pdf
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+`;
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/"tl-a" bị trùng/);
+    expect(m).toMatch(/phải bắt đầu bằng "mon-a-"/);
+  });
+  it('liên kết Drive trong file môn cũng chỉ cho tài liệu của chủ dự án', () => {
+    const f = base();
+    f['src/content/nguon/mon-a.yaml'] = `- id: mon-a-x
+  ten: X.pdf
+  loai: bai-giang
+  so_huu: chia-se
+  lien_ket: https://drive.google.com/file/d/1/view
+  trang_thai: chua-xac-minh
+`;
+    expect(msgs(f).join('\n')).toMatch(/mon-a-x.*không được ghi liên kết/);
+  });
+});
