@@ -1,0 +1,59 @@
+# Lộ trình môn Đại số tuyến tính (file thuộc nhánh nội dung ĐSTT; khung không sửa file này).
+# Bám theo bài giảng ĐSTT-KHDL của chủ dự án (4 chương), cộng chương 6 mở rộng
+# (không gian Euclid, dạng toàn phương, SVD) theo đề cương học phần có nhắc SVD.
+# Đề cương chi tiết, phụ thuộc khái niệm và minh hoạ dự kiến: docs/mon/dai-so-tuyen-tinh/de-cuong.md
+# Giữ nguyên các id mà môn khác hoặc bài mẫu của khung đang tham chiếu:
+#   ma-tran/ma-tran-va-phep-toan, ma-tran/he-phuong-trinh-tuyen-tinh, dinh-thuc/dinh-thuc,
+#   khong-gian-vecto/co-so-so-chieu, anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d (bài mẫu của khung),
+#   anh-xa-tuyen-tinh/hat-nhan-anh, khong-gian-euclid/truc-giao-hoa, khong-gian-euclid/svd.
+ten: Đại số tuyến tính
+ten_ngan: ĐSTT
+mo_ta: Ma trận, hệ phương trình, định thức, không gian vectơ, ánh xạ tuyến tính, trị riêng và chéo hoá; mở rộng tới tích vô hướng, bình phương tối thiểu, dạng toàn phương và SVD.
+thu_tu: 3
+nhom: dai-so-roi-rac
+chuong:
+  - id: ma-tran
+    ten: Ma trận và hệ phương trình tuyến tính
+    do_kho: 1
+    bai:
+      - { id: ma-tran-va-phep-toan, ten: Ma trận và các phép toán, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
+      - { id: he-phuong-trinh-tuyen-tinh, ten: Hệ phương trình tuyến tính và phép khử Gauss, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan] }
+      - { id: hang-ma-tran, ten: Hạng của ma trận và biện luận hệ phương trình, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh] }
+      - { id: ma-tran-nghich-dao, ten: Ma trận nghịch đảo, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh] }
+  - id: dinh-thuc
+    ten: Định thức
+    do_kho: 1
+    bai:
+      - { id: dinh-thuc, ten: Định thức và cách tính, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan] }
+      - { id: tinh-chat-dinh-thuc, ten: Tính chất định thức, ma trận phụ hợp và quy tắc Cramer, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/dinh-thuc/dinh-thuc, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao, dai-so-tuyen-tinh/ma-tran/hang-ma-tran] }
+  - id: khong-gian-vecto
+    ten: Không gian vectơ
+    do_kho: 2
+    bai:
+      - { id: khong-gian-vecto, ten: Không gian vectơ và không gian con, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh] }
+      - { id: doc-lap-tuyen-tinh, ten: Tổ hợp tuyến tính, hệ sinh và độc lập tuyến tính, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/khong-gian-vecto/khong-gian-vecto, dai-so-tuyen-tinh/ma-tran/hang-ma-tran] }
+      - { id: co-so-so-chieu, ten: Cơ sở, số chiều và toạ độ, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/khong-gian-vecto/doc-lap-tuyen-tinh, dai-so-tuyen-tinh/dinh-thuc/tinh-chat-dinh-thuc] }
+      - { id: co-so-khong-gian-con, ten: Cơ sở và số chiều của không gian con, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu] }
+  - id: anh-xa-tuyen-tinh
+    ten: Ánh xạ tuyến tính
+    do_kho: 2
+    bai:
+      - { id: bien-doi-tuyen-tinh-2d, ten: Ánh xạ tuyến tính và ma trận – trực quan trong mặt phẳng, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc, co-so-toan/anh-xa/anh-xa] }
+      - { id: anh-xa-tuyen-tinh, ten: Ánh xạ tuyến tính giữa các không gian vectơ, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d, dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu] }
+      - { id: hat-nhan-anh, ten: Hạt nhân, ảnh và định lý số chiều, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh, dai-so-tuyen-tinh/khong-gian-vecto/co-so-khong-gian-con] }
+      - { id: ma-tran-doi-co-so, ten: Ma trận của ánh xạ tuyến tính, đổi cơ sở và ma trận đồng dạng, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao] }
+  - id: tri-rieng
+    ten: Trị riêng và chéo hoá
+    do_kho: 3
+    bai:
+      - { id: tri-rieng-vecto-rieng, ten: Trị riêng và vectơ riêng, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d, dai-so-tuyen-tinh/dinh-thuc/tinh-chat-dinh-thuc, dai-so-tuyen-tinh/khong-gian-vecto/co-so-khong-gian-con] }
+      - { id: cheo-hoa, ten: Chéo hoá ma trận, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/tri-rieng/tri-rieng-vecto-rieng, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/ma-tran-doi-co-so] }
+  - id: khong-gian-euclid
+    ten: Không gian Euclid, dạng toàn phương và SVD
+    do_kho: 3
+    bai:
+      - { id: tich-vo-huong, ten: Tích vô hướng, độ dài và góc, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu] }
+      - { id: truc-giao-hoa, ten: Trực giao hoá Gram–Schmidt và phép chiếu trực giao, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong, dai-so-tuyen-tinh/khong-gian-vecto/co-so-khong-gian-con] }
+      - { id: binh-phuong-toi-thieu, ten: Bình phương tối thiểu và hồi quy tuyến tính, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao] }
+      - { id: dang-toan-phuong, ten: Ma trận đối xứng và dạng toàn phương, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/tri-rieng/cheo-hoa, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa] }
+      - { id: svd, ten: Phân tích giá trị kỳ dị (SVD) và nhập môn PCA, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong, dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu] }
