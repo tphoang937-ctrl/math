@@ -22,7 +22,7 @@ Hai câu hỏi, mỗi câu hai đáp án, cho đúng bốn công thức. Phần 
 
 ## Minh hoạ tương tác
 
-Chọn $n$ nhỏ (chẳng hạn $n = 4$, $k = 2$), bật tắt hai công tắc và đếm các bộ được liệt kê. Hãy tự trả lời trước khi nhìn số: khi bỏ thứ tự, mỗi bộ có thứ tự bị gộp lại theo nhóm bao nhiêu? (Gợi ý: so số cách khi bật và tắt "Có phân biệt thứ tự" với $k!$.)
+Chọn $n$ nhỏ (chẳng hạn $n = 4$, $k = 2$), bật tắt hai công tắc và đếm các bộ được liệt kê. Hãy tự trả lời trước khi nhìn số: khi bỏ thứ tự, mỗi bộ có thứ tự bị gộp lại theo nhóm bao nhiêu? (Gợi ý: để tắt "Có hoàn lại", so số cách khi bật và tắt "Có phân biệt thứ tự" với $k!$.) Rồi bật "Có hoàn lại" và làm lại: với $n = 4$, $k = 2$ có $16$ bộ có thứ tự nhưng $10$ bộ không thứ tự, tỉ số không còn là $2! = 2$, vì bộ $(1, 1)$ chỉ ứng với một bộ có thứ tự còn $\{1, 2\}$ ứng với hai. Đó là lý do tổ hợp lặp không tính bằng $n^k / k!$.
 
 <BonCachLayMau client:visible n={4} k={2} />
 
@@ -191,7 +191,7 @@ Chia 10 viên kẹo giống hệt nhau cho 3 em bé (có em có thể không đ�
 
 <BaiTap id="bt-5" muc="van-dung">
 
-Một hộp có 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên đồng thời 3 bi. Tính số cách lấy được **ít nhất một bi xanh**, rồi suy ra xác suất của biến cố đó.
+Một hộp có 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên đồng thời 3 bi. Tính số cách lấy được **ít nhất một bi xanh**, rồi suy ra xác suất của biến cố đó. Nhập xác suất.
 
 <DapSo gia_tri="5/6" />
 
@@ -286,8 +286,6 @@ quy ước $C_a^b = 0$ khi $b > a$. Suy ra $\displaystyle\sum_{k=0}^{n} \left(C_
 </BaiTap>
 
 ## Thực chiến
-
-Đề thi Lý thuyết xác suất thường không hỏi riêng phần đếm; kỹ năng đếm xuất hiện bên trong các câu tính xác suất cổ điển, chẳng hạn chọn 2 sản phẩm từ một kiện hàng.
 
 <ThucChien />
 

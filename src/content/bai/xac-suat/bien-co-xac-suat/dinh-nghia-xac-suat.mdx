@@ -32,7 +32,9 @@ Bấm "Tung thêm" nhiều lần và quan sát tần suất: lúc đầu nó nh�
 <DinhNghia tieu_de="xác suất cổ điển">
 
 Nếu phép thử có hữu hạn kết quả **đồng khả năng**, $\Omega = \{\omega_1, \dots, \omega_n\}$, thì với mọi biến cố $A \subset \Omega$:
-$$P(A) = \frac{|A|}{|\Omega|} = \frac{\text{số kết quả thuận lợi cho } A}{\text{số kết quả có thể}}.$$
+$$P(A) = \frac{|A|}{|\Omega|},$$
+
+tức số kết quả thuận lợi cho $A$ chia cho số kết quả có thể.
 
 </DinhNghia>
 
@@ -44,8 +46,10 @@ Lặp lại phép thử $n$ lần trong cùng điều kiện, biến cố $A$ xu
 
 <DinhNghia tieu_de="xác suất hình học">
 
-Nếu kết quả của phép thử là một điểm được chọn ngẫu nhiên đều trong miền $\Omega \subset \mathbb R^d$ có độ đo (độ dài, diện tích, thể tích) hữu hạn dương, thì với miền con $A$:
-$$P(A) = \frac{\text{độ đo}(A)}{\text{độ đo}(\Omega)}.$$
+Nếu kết quả của phép thử là một điểm được chọn ngẫu nhiên đều trong miền $\Omega \subset \mathbb R^d$ có độ đo (độ dài, diện tích, thể tích) hữu hạn dương, thì với miền con $A \subset \Omega$ đo được:
+$$P(A) = \frac{\operatorname{mes}(A)}{\operatorname{mes}(\Omega)},$$
+
+trong đó $\operatorname{mes}$ là độ đo tương ứng (độ dài, diện tích hay thể tích).
 
 </DinhNghia>
 
@@ -85,6 +89,12 @@ Với mọi biến cố $A, B$ trong không gian xác suất $(\Omega, \mathcal 
 4. $B = A \cup (B\setminus A)$, hai tập rời nhau, nên $P(B) = P(A) + P(B \setminus A) \ge P(A)$ theo tiên đề 1.
 5. $A \cup B = A \cup (B\overline{A})$ rời nhau và $B = AB \cup B\overline{A}$ rời nhau. Từ đó $P(A\cup B) = P(A) + P(B\overline{A}) = P(A) + P(B) - P(AB)$.
 
+**Tính chất 6** chứng minh bằng quy nạp theo $n$, mỗi bước áp dụng công thức cộng cho $A_1 \cup \dots \cup A_{n-1}$ và $A_n$; bài tập công thức cộng cho ba biến cố dưới đây là bước $n = 3$.
+
+**Chứng minh tính chất 7.** Trường hợp dãy tăng: đặt $B_1 = A_1$ và $B_n = A_n \setminus A_{n-1}$ với $n \ge 2$. Các $B_n$ đôi một xung khắc, $B_1 \cup \dots \cup B_n = A_n$ và $\bigcup_n B_n = \bigcup_n A_n$. Theo tiên đề 3 rồi tính chất 2,
+$$P\Big(\bigcup_n A_n\Big) = \sum_{k=1}^\infty P(B_k) = \lim_{n\to\infty}\sum_{k=1}^n P(B_k) = \lim_{n\to\infty} P(A_n).$$
+Trường hợp dãy giảm: các biến cố đối $\overline{A_n}$ lập thành dãy tăng, và theo De Morgan $\overline{\bigcap_n A_n} = \bigcup_n \overline{A_n}$. Áp dụng trường hợp dãy tăng và tính chất 3: $1 - P\big(\bigcap_n A_n\big) = \lim_n \big(1 - P(A_n)\big)$.
+
 ## Ví dụ
 
 <ViDu tieu_de="cổ điển – hai xúc xắc">
@@ -107,7 +117,8 @@ Hai người hẹn gặp nhau trong khoảng từ 7 giờ đến 8 giờ. Mỗi 
 
 Hai người gặp nhau khi $|x - y| \le 15$. Phần bù gồm hai tam giác vuông cân cạnh $45$ (ở hai góc hình vuông), tổng diện tích $2\cdot \tfrac12\cdot 45^2 = 2025$.
 
-$$P(\text{gặp}) = 1 - \frac{2025}{3600} = 1 - \frac{9}{16} = \frac{7}{16} = 0{,}4375.$$
+Gọi $G$ là biến cố "hai người gặp nhau":
+$$P(G) = 1 - \frac{2025}{3600} = 1 - \frac{9}{16} = \frac{7}{16} = 0{,}4375.$$
 
 </ViDu>
 
@@ -156,7 +167,7 @@ Cho $P(A) = 0{,}6$, $P(B) = 0{,}5$, $P(AB) = 0{,}3$. Tính $P(A \cup B)$.
 
 <BaiTap id="bt-3" muc="thong-hieu">
 
-Với số liệu bài 2, tính xác suất để **cả hai** biến cố $A$, $B$ đều không xảy ra, và xác suất để **chỉ** $A$ xảy ra.
+Cho $P(A) = 0{,}6$, $P(B) = 0{,}5$, $P(AB) = 0{,}3$ (như bài tập trước). Tính xác suất để **cả hai** biến cố $A$, $B$ đều không xảy ra, và xác suất để **chỉ** $A$ xảy ra.
 
 <DapSo gia_tri={["0.2"]} />
 
@@ -164,7 +175,7 @@ Với số liệu bài 2, tính xác suất để **cả hai** biến cố $A$, 
 
 <LoiGiai>
 
-**Bước 1.** Theo De Morgan, "cả hai không xảy ra" là $\overline{A}\,\overline{B} = \overline{A \cup B}$, nên $P(\overline{A}\,\overline{B}) = 1 - P(A \cup B) = 1 - 0{,}8 = 0{,}2$.
+**Bước 1.** Theo De Morgan, "cả hai không xảy ra" là $\overline{A}\,\overline{B} = \overline{A \cup B}$. Theo công thức cộng $P(A \cup B) = 0{,}6 + 0{,}5 - 0{,}3 = 0{,}8$, nên $P(\overline{A}\,\overline{B}) = 1 - P(A \cup B) = 1 - 0{,}8 = 0{,}2$.
 
 **Bước 2.** "Chỉ $A$ xảy ra" là $A\overline{B} = A \setminus AB$, với $AB \subset A$: $P(A\overline{B}) = P(A) - P(AB) = 0{,}6 - 0{,}3 = 0{,}3$.
 
@@ -200,12 +211,12 @@ Một lớp có 30 sinh viên, trong đó 12 nữ. Chọn ngẫu nhiên 3 sinh v
 
 **Bước 1 – không gian mẫu.** Ghi ngày sinh của 23 người theo thứ tự: $|\Omega| = 365^{23}$ bộ đồng khả năng.
 
-**Bước 2 – biến cố đối.** "Không ai trùng ngày" = bộ 23 ngày đôi một khác nhau: $A_{365}^{23} = 365\cdot364\cdots343$ bộ.
+**Bước 2 – biến cố đối.** Gọi $A$ là biến cố "có ít nhất hai người trùng ngày sinh". Biến cố đối $\overline{A}$ "không ai trùng ngày" = bộ 23 ngày đôi một khác nhau: $A_{365}^{23} = 365\cdot364\cdots343$ bộ.
 
 **Bước 3.**
-$$P(\text{không trùng}) = \frac{365\cdot364\cdots343}{365^{23}} = \prod_{i=0}^{22}\Big(1 - \frac{i}{365}\Big) \approx 0{,}4927.$$
+$$P(\overline{A}) = \frac{365\cdot364\cdots343}{365^{23}} = \prod_{i=0}^{22}\Big(1 - \frac{i}{365}\Big) \approx 0{,}4927.$$
 
-**Bước 4.** $P(\text{có ít nhất hai người trùng}) = 1 - 0{,}4927 \approx 0{,}5073$, nghĩa là chỉ cần 23 người là đã có hơn một nửa khả năng trùng ngày sinh.
+**Bước 4.** $P(A) = 1 - 0{,}4927 \approx 0{,}5073$, nghĩa là chỉ cần 23 người là đã có hơn một nửa khả năng trùng ngày sinh.
 
 </LoiGiai>
 
@@ -264,7 +275,7 @@ $$P(A_1A_2\cdots A_n) \ge 1 - \sum_{i=1}^n P(\overline{A_i}).$$
 **(b)** Theo De Morgan, $\overline{A_1\cdots A_n} = \overline{A_1} \cup \dots \cup \overline{A_n}$. Ta có bất đẳng thức Boole $P(\bigcup_i B_i) \le \sum_i P(B_i)$ (quy nạp từ $P(B_1 \cup B_2) = P(B_1) + P(B_2) - P(B_1B_2) \le P(B_1) + P(B_2)$). Do đó
 $$P(A_1\cdots A_n) = 1 - P\Big(\bigcup_i \overline{A_i}\Big) \ge 1 - \sum_i P(\overline{A_i}).$$
 
-**(c)** Gọi $A_i$: "linh kiện $i$ tốt", $P(\overline{A_i}) \le 0{,}01$. Theo (b): $P(\text{mọi linh kiện tốt}) \ge 1 - 10\cdot 0{,}01 = 0{,}9$. Kết luận đúng mà không cần giả thiết độc lập.
+**(c)** Gọi $A_i$: "linh kiện $i$ tốt", $P(\overline{A_i}) \le 0{,}01$. Biến cố "mọi linh kiện đều tốt" là $A_1A_2\cdots A_{10}$. Theo (b): $P(A_1\cdots A_{10}) \ge 1 - 10\cdot 0{,}01 = 0{,}9$. Kết luận đúng mà không cần giả thiết độc lập.
 
 </LoiGiai>
 
@@ -285,7 +296,7 @@ $$P(A_1\cdots A_n) = 1 - P\Big(\bigcup_i \overline{A_i}\Big) \ge 1 - \sum_i P(\o
 **Bước 3.**
 $$P(A_1\cup A_2\cup A_3\cup A_4) = \frac{1}{1!} - \frac{1}{2!} + \frac{1}{3!} - \frac{1}{4!} = 1 - \frac12 + \frac16 - \frac1{24} = \frac{15}{24}.$$
 
-**Bước 4.** $P(\text{không lá nào đúng}) = 1 - \dfrac{15}{24} = \dfrac{9}{24} = \dfrac38$. (Kiểm tra bằng liệt kê: có đúng 9 hoán vị không có điểm bất động của 4 phần tử.)
+**Bước 4.** Biến cố "không lá nào đúng" là $\overline{A_1\cup A_2\cup A_3\cup A_4}$, nên xác suất của nó là $1 - \dfrac{15}{24} = \dfrac{9}{24} = \dfrac38$. (Kiểm tra bằng liệt kê: có đúng 9 hoán vị không có điểm bất động của 4 phần tử.)
 
 Với $n$ lá thư, cùng lập luận cho $\sum_{k=0}^n \frac{(-1)^k}{k!} \to e^{-1} \approx 0{,}3679$.
 

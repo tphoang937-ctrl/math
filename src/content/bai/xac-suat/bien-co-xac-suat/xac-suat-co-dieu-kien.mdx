@@ -70,11 +70,11 @@ $$P(A_{i_1}A_{i_2}\cdots A_{i_k}) = P(A_{i_1})P(A_{i_2})\cdots P(A_{i_k}).$$
 1. Nếu $A$, $B$ độc lập thì các cặp $(A, \overline{B})$, $(\overline{A}, B)$, $(\overline{A}, \overline{B})$ cũng độc lập.
 2. Nếu $A_1, \dots, A_n$ độc lập thì
 $$P(A_1\cup\dots\cup A_n) = 1 - P(\overline{A_1})\cdots P(\overline{A_n}).$$
-3. Độc lập toàn phần kéo theo độc lập từng đôi; chiều ngược lại **sai** (Ví dụ 4).
+3. Độc lập toàn phần kéo theo độc lập từng đôi; chiều ngược lại **sai** (ví dụ tứ diện Bernstein dưới đây).
 
 </TinhChat>
 
-Chứng minh tính chất 1 cho cặp $(A, \overline B)$: $P(A\overline{B}) = P(A) - P(AB) = P(A) - P(A)P(B) = P(A)\big(1 - P(B)\big) = P(A)P(\overline{B})$. Tính chất 2 suy ra từ De Morgan $\overline{\bigcup A_i} = \bigcap \overline{A_i}$ và tính độc lập của các $\overline{A_i}$.
+Chứng minh tính chất 1 cho cặp $(A, \overline B)$: $P(A\overline{B}) = P(A) - P(AB) = P(A) - P(A)P(B) = P(A)\big(1 - P(B)\big) = P(A)P(\overline{B})$. Lập luận này mở rộng cho $n$ biến cố: nếu $A_1, \dots, A_n$ độc lập thì thay $A_1$ bằng $\overline{A_1}$ vẫn được một họ độc lập, vì với $C$ là giao của một số biến cố khác trong họ, $P(\overline{A_1}C) = P(C) - P(A_1C) = P(C) - P(A_1)P(C) = P(\overline{A_1})P(C)$, và $P(C)$ tách thành tích theo giả thiết. Thay lần lượt từng biến cố ta được $\overline{A_1}, \dots, \overline{A_n}$ độc lập. Tính chất 2 suy ra từ đó và De Morgan $\overline{\bigcup A_i} = \bigcap \overline{A_i}$.
 
 ## Ví dụ
 
@@ -179,7 +179,7 @@ Tung một xúc xắc cân đối 4 lần. Tính xác suất có ít nhất mộ
 
 **Bước 1.** Gọi $A_i$: "lần thứ $i$ ra mặt 6". Các lần tung độc lập, $P(\overline{A_i}) = \tfrac56$.
 
-**Bước 2.** $P(\text{ít nhất một lần 6}) = 1 - P(\overline{A_1}\,\overline{A_2}\,\overline{A_3}\,\overline{A_4}) = 1 - \left(\tfrac56\right)^4 = 1 - \tfrac{625}{1296} \approx 0{,}5177$.
+**Bước 2.** Biến cố "có ít nhất một lần ra mặt 6" là $A_1 \cup A_2 \cup A_3 \cup A_4$, nên $P(A_1 \cup \dots \cup A_4) = 1 - P(\overline{A_1}\,\overline{A_2}\,\overline{A_3}\,\overline{A_4}) = 1 - \left(\tfrac56\right)^4 = 1 - \tfrac{625}{1296} \approx 0{,}5177$.
 
 </LoiGiai>
 
@@ -286,7 +286,7 @@ Nếu $P(C) = 1$ thì $P(\overline{C}) = 0$, nên theo trên $\overline{C}$ đ�
 
 <SaiLam tieu_de="nhầm P(A | B) với P(B | A)">
 
-"99% người bệnh có xét nghiệm dương tính" là $P(\text{dương}\mid\text{bệnh})$; điều này **không** nói rằng người có kết quả dương tính bị bệnh với xác suất 99%. Hai đại lượng có thể khác nhau rất xa khi bệnh hiếm; cách chuyển từ cái này sang cái kia là công thức Bayes ở bài sau.
+"99% người bệnh có xét nghiệm dương tính" là $P(D \mid B) = 0{,}99$, với $D$ là "xét nghiệm dương tính" và $B$ là "bị bệnh"; điều này **không** nói rằng người có kết quả dương tính bị bệnh với xác suất 99%. Hai đại lượng có thể khác nhau rất xa khi bệnh hiếm; cách chuyển từ cái này sang cái kia là công thức Bayes ở bài sau.
 
 </SaiLam>
 

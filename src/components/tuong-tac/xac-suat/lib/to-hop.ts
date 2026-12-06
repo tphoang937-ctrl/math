@@ -47,6 +47,8 @@ export function listSamples(n: number, k: number, { ordered, replace }: CachLay,
 
 /** Công thức (LaTeX) ứng với kiểu lấy mẫu, theo ký hiệu giáo trình Việt Nam. */
 export function formulaLatex(n: number, k: number, { ordered, replace }: CachLay): string {
+  // Không hoàn lại mà k > n: không có cách nào; (n − k)! với n − k < 0 không xác định.
+  if (!replace && k > n) return `${ordered ? 'A' : 'C'}_{${n}}^{${k}} = 0 \\quad (k > n)`;
   if (ordered && !replace) return `A_{${n}}^{${k}} = \\dfrac{${n}!}{(${n}-${k})!}`;
   if (!ordered && !replace) return `C_{${n}}^{${k}} = \\dfrac{${n}!}{${k}!\\,(${n}-${k})!}`;
   if (ordered && replace) return `\\overline{A}_{${n}}^{${k}} = ${n}^{${k}}`;
