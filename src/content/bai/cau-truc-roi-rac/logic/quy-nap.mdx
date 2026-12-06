@@ -1,0 +1,372 @@
+---
+mo_ta: Nguyên lý quy nạp toán học (bước cơ sở, giả thiết quy nạp, bước quy nạp), quy nạp bắt đầu từ n₀, quy nạp mạnh; chứng minh công thức tổng, bất đẳng thức, tính chia hết; các lỗi làm hỏng một chứng minh quy nạp.
+thoi_luong: 80
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c2
+    vi_tri: "Chương 2, §2.3 Chứng minh qui nạp (Định lý 3.1, các Ví dụ 3.1–3.6), slide 24–32"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Mục Quy nạp toán học và Quy nạp mạnh"
+  - tai_lieu: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+    vi_tri: "Câu 3a (dùng trong mục Thực chiến)"
+cap_nhat: 2026-12-06
+---
+
+import QuyNapDomino from '../../../../components/tuong-tac/cau-truc-roi-rac/QuyNapDomino.astro';
+
+## Trực giác
+
+Xếp một hàng domino dài vô tận. Muốn chắc chắn **mọi** quân đều đổ, chỉ cần hai điều:
+
+1. quân **đầu tiên** đổ (bước cơ sở);
+2. **bất kỳ** quân nào đổ cũng làm quân **kế tiếp** đổ (bước quy nạp).
+
+Không cần đẩy từng quân. Quy nạp toán học là đúng ý tưởng đó cho các mệnh đề $P(1), P(2), P(3), \dots$:
+chứng minh $P(1)$ đúng, rồi chứng minh "**nếu** $P(k)$ đúng **thì** $P(k+1)$ đúng" cho một $k$ tuỳ ý. Hai việc hữu hạn đó đủ cho vô hạn mệnh đề.
+
+Hai bước đều không thể bỏ. Thiếu bước cơ sở: chuỗi domino "đổ dây chuyền" nhưng không ai đẩy quân đầu. Thiếu bước quy nạp: kiểm tra
+$P(1), \dots, P(1000)$ đều đúng vẫn không chắc $P(1001)$ đúng. Trong khoa học máy tính, quy nạp là cách chứng minh một vòng lặp hay một hàm đệ quy cho kết quả đúng
+(bất biến vòng lặp), và là công cụ chính cho hệ thức truy hồi ở chương sau.
+
+## Minh hoạ tương tác
+
+Chọn mệnh đề $P(n)$, điểm bắt đầu $n_0$ rồi bấm "Đẩy quân đầu". Quân xanh là $P(n)$ đúng, quân đỏ là $P(n)$ sai; chuỗi đổ tới đâu thì dừng ở đó.
+Thử ba tình huống: (1) $2^n > n^2$ bắt đầu từ $n_0 = 1$ rồi từ $n_0 = 5$; (2) "công thức" $(n^2 + n + 2)/2$ — bước quy nạp đúng nhưng bước cơ sở hỏng;
+(3) $n^2 + n + 41$ là số nguyên tố — đúng 39 lần liền rồi gãy ở $n = 40$.
+
+<QuyNapDomino preset="hai-mu-n" bat_dau={1} den={12} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="nguyên lý quy nạp toán học">
+
+Cho $n_0$ là số nguyên và $P(n)$ là vị từ xác định với mọi số nguyên $n \ge n_0$. Nếu
+
+1. **(bước cơ sở)** $P(n_0)$ đúng, và
+2. **(bước quy nạp)** với mọi số nguyên $k \ge n_0$: nếu $P(k)$ đúng thì $P(k+1)$ đúng,
+
+thì $P(n)$ đúng với mọi số nguyên $n \ge n_0$. Trong bước 2, giả sử "$P(k)$ đúng" gọi là **giả thiết quy nạp**.
+
+</DinhLy>
+
+Viết bằng ký hiệu: $\big[P(n_0) \land \forall k \ge n_0\, (P(k) \to P(k+1))\big] \to \forall n \ge n_0\, P(n)$.
+
+**Vì sao nguyên lý đúng?** Giả sử phản chứng có $m \ge n_0$ với $P(m)$ sai. Tập các số như vậy khác rỗng nên có phần tử nhỏ nhất $m_0$ (mọi tập con khác rỗng
+của $\{n_0, n_0 + 1, \dots\}$ có phần tử nhỏ nhất). Vì $P(n_0)$ đúng nên $m_0 > n_0$, do đó $m_0 - 1 \ge n_0$ và $P(m_0 - 1)$ đúng (do $m_0$ nhỏ nhất).
+Theo bước quy nạp $P(m_0)$ đúng: mâu thuẫn.
+
+<DinhLy tieu_de="quy nạp mạnh">
+
+Nếu $P(n_0)$ đúng, và với mọi $k \ge n_0$: từ "$P(n_0), P(n_0 + 1), \dots, P(k)$ đều đúng" suy ra $P(k+1)$ đúng, thì $P(n)$ đúng với mọi $n \ge n_0$.
+
+</DinhLy>
+
+Quy nạp mạnh tiện khi $P(k+1)$ phụ thuộc vào một giá trị nhỏ hơn bất kỳ (không chỉ $P(k)$), chẳng hạn phân tích thừa số nguyên tố hay dãy truy hồi cấp 2
+(khi đó bước cơ sở có thể phải kiểm tra hai giá trị đầu).
+
+<TinhChat tieu_de="khuôn trình bày một chứng minh quy nạp">
+
+1. Phát biểu rõ $P(n)$ và miền $n \ge n_0$.
+2. Bước cơ sở: tính riêng hai vế tại $n = n_0$.
+3. Bước quy nạp: "Giả sử $P(k)$ đúng với một $k \ge n_0$, tức là … (viết ra). Ta chứng minh $P(k+1)$, tức là … (viết ra)."
+   Biến đổi một vế của $P(k+1)$ sao cho **xuất hiện vế trái của $P(k)$**, rồi dùng giả thiết quy nạp.
+4. Kết luận: theo nguyên lý quy nạp, $P(n)$ đúng với mọi $n \ge n_0$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="công thức tổng">
+
+Chứng minh $1 + 3 + 5 + \dots + (2n - 1) = n^2$ với mọi $n \ge 1$.
+
+**Lời giải.** $P(n)$: $\sum_{i=1}^{n} (2i - 1) = n^2$.
+
+- Cơ sở: $n = 1$: vế trái $= 1 = 1^2$.
+- Quy nạp: giả sử $\sum_{i=1}^{k} (2i - 1) = k^2$. Khi đó
+  $\sum_{i=1}^{k+1} (2i - 1) = k^2 + (2(k+1) - 1) = k^2 + 2k + 1 = (k+1)^2$, tức $P(k+1)$ đúng.
+
+Kết luận: $P(n)$ đúng với mọi $n \ge 1$. (Hình ảnh: thêm một "góc" $2k+1$ ô vuông biến hình vuông $k \times k$ thành $(k+1) \times (k+1)$.)
+
+</ViDu>
+
+<ViDu tieu_de="bất đẳng thức bắt đầu từ n₀">
+
+Chứng minh $2^n > n^2$ với mọi $n \ge 5$.
+
+**Lời giải.**
+
+- Cơ sở: $n = 5$: $2^5 = 32 > 25 = 5^2$.
+- Quy nạp: giả sử $2^k > k^2$ với một $k \ge 5$. Khi đó $2^{k+1} = 2 \cdot 2^k > 2k^2$. Ta cần $2k^2 \ge (k+1)^2$, tương đương $k^2 - 2k - 1 \ge 0$, tức $(k - 1)^2 \ge 2$,
+  đúng khi $k \ge 3$ (nên đúng với $k \ge 5$). Vậy $2^{k+1} > 2k^2 \ge (k+1)^2$.
+
+Kết luận đúng với mọi $n \ge 5$. Lưu ý mệnh đề sai với $n = 2, 3, 4$ ($4 = 4$, $8 < 9$, $16 = 16$): bước quy nạp vẫn đúng từ $k \ge 3$ nhưng không có cơ sở đúng ở $n = 3$ hay $4$; minh hoạ cho thấy chuỗi chỉ chạy khi bắt đầu từ $5$.
+
+</ViDu>
+
+<ViDu tieu_de="tính chia hết">
+
+Chứng minh $4^n - 1$ chia hết cho 3 với mọi $n \ge 1$.
+
+**Lời giải.**
+
+- Cơ sở: $4^1 - 1 = 3$ chia hết cho 3.
+- Quy nạp: giả sử $4^k - 1 = 3m$ với $m$ nguyên. Khi đó $4^{k+1} - 1 = 4 \cdot 4^k - 1 = 4(3m + 1) - 1 = 12m + 3 = 3(4m + 1)$, chia hết cho 3.
+
+Kết luận đúng với mọi $n \ge 1$. (Cách khác không quy nạp: $4 \equiv 1 \pmod 3$ nên $4^n \equiv 1$.)
+
+</ViDu>
+
+<ViDu tieu_de="quy nạp mạnh: phân tích thừa số nguyên tố">
+
+Chứng minh mọi số nguyên $n \ge 2$ đều viết được thành tích của các số nguyên tố.
+
+**Lời giải.** $P(n)$: "$n$ là tích các số nguyên tố" (một số nguyên tố cũng là tích của một thừa số).
+
+- Cơ sở: $n = 2$ là số nguyên tố.
+- Quy nạp mạnh: giả sử $P(2), \dots, P(k)$ đúng. Xét $k + 1$. Nếu $k + 1$ nguyên tố thì xong. Nếu không, $k + 1 = ab$ với $2 \le a, b \le k$.
+  Theo giả thiết quy nạp, $a$ và $b$ đều là tích các số nguyên tố, nên $ab$ cũng vậy.
+
+Ở đây cần $P(a), P(b)$ với $a, b$ có thể nhỏ hơn $k$ nhiều, nên quy nạp thường (chỉ dùng $P(k)$) không đủ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khi chứng minh $P(n)$: "$1 + 2 + \dots + n = \dfrac{n(n+1)}{2}$" bằng quy nạp, giả thiết quy nạp là gì?
+
+<TracNghiem lua_chon={['1 + 2 + … + n = n(n+1)/2 với mọi n', '1 + 2 + … + k = k(k+1)/2 với một k ≥ 1', '1 + 2 + … + (k+1) = (k+1)(k+2)/2', '1 = 1·2/2']} dung={1} />
+
+<LoiGiai>
+
+Giả thiết quy nạp là "$P(k)$ đúng **với một** $k \ge 1$ nào đó": $1 + \dots + k = \dfrac{k(k+1)}{2}$. Đáp án: B.
+
+A là điều cần chứng minh (dùng nó làm giả thiết là lập luận vòng quanh); C là điều phải suy ra trong bước quy nạp; D là bước cơ sở.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $P(n)$: $1^2 + 2^2 + \dots + n^2 = \dfrac{n(n+1)(2n+1)}{6}$. Tính vế trái của $P(5)$ để kiểm tra công thức.
+
+<DapSo gia_tri="55" />
+
+<LoiGiai>
+
+**Bước 1.** Vế trái: $1 + 4 + 9 + 16 + 25 = 55$.
+
+**Bước 2.** Vế phải: $\dfrac{5 \cdot 6 \cdot 11}{6} = 55$. Hai vế bằng nhau, $P(5)$ đúng.
+
+Lưu ý: kiểm tra một giá trị chỉ là thử, không phải chứng minh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chứng minh bằng quy nạp: $1 + 2 + 2^2 + \dots + 2^{n} = 2^{n+1} - 1$ với mọi $n \ge 0$.
+
+<LoiGiai>
+
+$P(n)$: $\sum_{i=0}^{n} 2^i = 2^{n+1} - 1$, $n \ge 0$.
+
+**Cơ sở.** $n = 0$: vế trái $= 2^0 = 1$, vế phải $= 2^1 - 1 = 1$.
+
+**Quy nạp.** Giả sử $\sum_{i=0}^{k} 2^i = 2^{k+1} - 1$ với một $k \ge 0$. Khi đó
+
+$$
+\sum_{i=0}^{k+1} 2^i = (2^{k+1} - 1) + 2^{k+1} = 2 \cdot 2^{k+1} - 1 = 2^{k+2} - 1,
+$$
+
+đúng là $P(k+1)$.
+
+**Kết luận.** $P(n)$ đúng với mọi $n \ge 0$. (Trong tin học: số nguyên không dấu $n + 1$ bit lớn nhất là $2^{n+1} - 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh bằng quy nạp: $n^3 - n$ chia hết cho 6 với mọi $n \ge 1$.
+
+<LoiGiai>
+
+**Cơ sở.** $n = 1$: $1 - 1 = 0$ chia hết cho 6.
+
+**Quy nạp.** Giả sử $k^3 - k = 6m$ ($m$ nguyên). Khi đó
+
+$$
+(k+1)^3 - (k+1) = k^3 + 3k^2 + 3k + 1 - k - 1 = (k^3 - k) + 3k(k+1) = 6m + 3k(k+1).
+$$
+
+Vì $k(k+1)$ là tích hai số nguyên liên tiếp nên chẵn, đặt $k(k+1) = 2t$; ta được $6m + 6t = 6(m + t)$, chia hết cho 6.
+
+**Kết luận.** $6 \mid n^3 - n$ với mọi $n \ge 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+"Công thức" $1 + 2 + \dots + n = \dfrac{n^2 + n + 2}{2}$ có bước quy nạp đúng không? Bước cơ sở đúng không? Với bao nhiêu $n \in \{1, 2, \dots, 10\}$ công thức đúng?
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước quy nạp.** Giả sử $1 + \dots + k = \dfrac{k^2 + k + 2}{2}$. Khi đó $1 + \dots + (k+1) = \dfrac{k^2 + k + 2}{2} + k + 1 = \dfrac{k^2 + 3k + 4}{2}$,
+và vế phải của $P(k+1)$ là $\dfrac{(k+1)^2 + (k+1) + 2}{2} = \dfrac{k^2 + 3k + 4}{2}$. Hai biểu thức bằng nhau: bước quy nạp **đúng**.
+
+**Bước cơ sở.** $n = 1$: vế trái $1$, vế phải $\dfrac{4}{2} = 2$. **Sai**.
+
+**Kết luận.** Vế phải luôn lớn hơn công thức đúng $\dfrac{n(n+1)}{2}$ đúng $1$ đơn vị, nên công thức sai với **mọi** $n$: đáp số $0$. Bước quy nạp đúng không cứu được một bước cơ sở sai (xem minh hoạ).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh bất đẳng thức Bernoulli: với $x > -1$ và mọi $n \ge 1$, $(1 + x)^n \ge 1 + nx$.
+
+<LoiGiai>
+
+**Cơ sở.** $n = 1$: $(1 + x)^1 = 1 + x$, dấu bằng xảy ra.
+
+**Quy nạp.** Giả sử $(1 + x)^k \ge 1 + kx$ với một $k \ge 1$. Vì $x > -1$ nên $1 + x > 0$; nhân hai vế với số dương $1 + x$ giữ chiều bất đẳng thức:
+
+$$
+(1 + x)^{k+1} \ge (1 + kx)(1 + x) = 1 + (k+1)x + kx^2 \ge 1 + (k+1)x,
+$$
+
+vì $kx^2 \ge 0$.
+
+**Kết luận.** Bất đẳng thức đúng với mọi $n \ge 1$. Điều kiện $x > -1$ được dùng đúng một lần: để nhân hai vế với $1 + x$ mà không đổi chiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $1^3 + 2^3 + \dots + n^3 = \left(\dfrac{n(n+1)}{2}\right)^2$ với mọi $n \ge 1$. Tính $1^3 + 2^3 + \dots + 10^3$.
+
+<DapSo gia_tri="3025" />
+
+<LoiGiai>
+
+**Cơ sở.** $n = 1$: $1 = \left(\frac{1 \cdot 2}{2}\right)^2 = 1$.
+
+**Quy nạp.** Giả sử $\sum_{i=1}^{k} i^3 = \dfrac{k^2(k+1)^2}{4}$. Khi đó
+
+$$
+\sum_{i=1}^{k+1} i^3 = \frac{k^2(k+1)^2}{4} + (k+1)^3 = \frac{(k+1)^2\left(k^2 + 4k + 4\right)}{4} = \frac{(k+1)^2 (k+2)^2}{4},
+$$
+
+đúng là $P(k+1)$.
+
+**Áp dụng.** $n = 10$: $\left(\dfrac{10 \cdot 11}{2}\right)^2 = 55^2 = 3025$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Dãy $(a_n)$ cho bởi $a_1 = 1$, $a_2 = 3$, $a_n = a_{n-1} + 2a_{n-2}$ với $n \ge 3$. Dùng quy nạp mạnh chứng minh $a_n = \dfrac{2^{n+1} + (-1)^n}{3}$. Tính $a_6$.
+
+<DapSo gia_tri="43" />
+
+<LoiGiai>
+
+**Cơ sở (hai giá trị, vì công thức truy hồi dùng hai số hạng trước).** $n = 1$: $\dfrac{4 - 1}{3} = 1 = a_1$. $n = 2$: $\dfrac{8 + 1}{3} = 3 = a_2$.
+
+**Quy nạp mạnh.** Giả sử công thức đúng với mọi chỉ số từ $1$ tới $k$, với $k \ge 2$. Khi đó
+
+$$
+a_{k+1} = a_k + 2a_{k-1} = \frac{2^{k+1} + (-1)^k}{3} + \frac{2\left(2^{k} + (-1)^{k-1}\right)}{3} = \frac{2^{k+2} + (-1)^k - 2(-1)^k}{3} = \frac{2^{k+2} + (-1)^{k+1}}{3}.
+$$
+
+Đó là công thức tại $n = k + 1$.
+
+**Tính $a_6$.** Theo công thức $a_6 = \dfrac{2^7 + 1}{3} = \dfrac{129}{3} = 43$. Kiểm tra bằng truy hồi: $a_3 = 3 + 2 = 5$, $a_4 = 5 + 6 = 11$, $a_5 = 11 + 10 = 21$, $a_6 = 21 + 22 = 43$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tìm lỗi trong "chứng minh" sau: "Mọi con ngựa cùng màu. $P(n)$: trong mọi nhóm $n$ con ngựa, các con cùng màu. $P(1)$ hiển nhiên đúng.
+Giả sử $P(k)$ đúng; xét nhóm $k + 1$ con. Bỏ con thứ nhất, $k$ con còn lại cùng màu; bỏ con cuối, $k$ con còn lại cùng màu. Hai nhóm có chung các con ở giữa nên cả $k + 1$ con cùng màu."
+
+<LoiGiai>
+
+**Bước 1.** Bước cơ sở $P(1)$ đúng.
+
+**Bước 2.** Bước quy nạp phải đúng với **mọi** $k \ge 1$. Lập luận dựa vào việc hai nhóm $\{2, \dots, k+1\}$ và $\{1, \dots, k\}$ có **phần chung khác rỗng** (các con ở giữa) để "truyền" màu.
+
+**Bước 3.** Với $k = 1$ (đi từ $P(1)$ sang $P(2)$): hai nhóm là $\{2\}$ và $\{1\}$, **không có phần tử chung**. Không thể kết luận con 1 và con 2 cùng màu.
+
+**Kết luận.** Mệnh đề $P(1) \to P(2)$ không được chứng minh, nên chuỗi domino gãy ngay giữa quân 1 và quân 2. Lập luận chỉ đúng với $k \ge 2$. Bài học: kiểm tra bước quy nạp với $k$ nhỏ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Bài toán tháp Hà Nội: chuyển $n$ đĩa từ cọc A sang cọc C (dùng cọc B trung gian), mỗi lần chuyển một đĩa, không đặt đĩa lớn lên đĩa nhỏ.
+Gọi $h_n$ là số lần chuyển ít nhất. Chứng minh $h_n = 2^n - 1$. Với $n = 10$ cần bao nhiêu lần chuyển?
+
+<DapSo gia_tri="1023" />
+
+<LoiGiai>
+
+**Bước 1 (hệ thức).** Muốn chuyển đĩa lớn nhất, $n - 1$ đĩa trên phải nằm hết ở cọc B (cần ít nhất $h_{n-1}$ lần). Chuyển đĩa lớn: 1 lần. Rồi đưa $n - 1$ đĩa từ B sang C: ít nhất $h_{n-1}$ lần.
+Cách làm này đạt được, nên $h_n = 2h_{n-1} + 1$ với $n \ge 2$, và $h_1 = 1$.
+
+**Bước 2 (quy nạp).** $P(n)$: $h_n = 2^n - 1$.
+Cơ sở: $h_1 = 1 = 2^1 - 1$. Quy nạp: nếu $h_k = 2^k - 1$ thì $h_{k+1} = 2(2^k - 1) + 1 = 2^{k+1} - 1$.
+
+**Kết luận.** $h_n = 2^n - 1$; với $n = 10$: $h_{10} = 1024 - 1 = 1023$ lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="bỏ qua bước cơ sở">
+
+Bước quy nạp đúng chưa đủ (Bài tập 5). Luôn tính riêng hai vế tại $n_0$; nếu đề cho "$n \ge 5$" thì cơ sở là $n = 5$, không phải $n = 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng điều cần chứng minh làm giả thiết">
+
+Giả thiết quy nạp là "$P(k)$ đúng **với một** $k$", không phải "$P(n)$ đúng với mọi $n$". Viết "giả sử công thức đúng với mọi $n$" là lập luận vòng quanh.
+
+</SaiLam>
+
+<SaiLam tieu_de="biến đổi P(k+1) như một đẳng thức đã biết">
+
+Không được viết $P(k+1)$ rồi biến đổi hai vế "cho tới khi được điều đúng". Hãy xuất phát từ **một vế** của $P(k+1)$, dùng giả thiết quy nạp, biến đổi tới vế kia.
+
+</SaiLam>
+
+<SaiLam tieu_de="bước quy nạp không đúng với k nhỏ nhất">
+
+Lập luận ở bước quy nạp phải đúng với **mọi** $k \ge n_0$ (Bài tập 9). Thử lập luận với $k = n_0$ trước khi kết luận.
+
+</SaiLam>

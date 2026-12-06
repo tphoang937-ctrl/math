@@ -5,8 +5,8 @@ import BangChanTri from '../../../src/components/tuong-tac/cau-truc-roi-rac/Bang
 
 afterEach(() => cleanup());
 
-const bodyRows = (c: HTMLElement) => [...c.querySelectorAll('tbody tr')] as HTMLTableRowElement[];
-const lastCells = (c: HTMLElement) => bodyRows(c).map((r) => r.lastElementChild!.textContent);
+const bodyRows = (c: Element) => [...c.querySelectorAll('tbody tr')] as HTMLTableRowElement[];
+const lastCells = (c: Element) => bodyRows(c).map((r) => r.lastElementChild!.textContent);
 
 describe('BangChanTri', () => {
   it('tự sinh bảng chân trị cho biểu thức ban đầu', () => {

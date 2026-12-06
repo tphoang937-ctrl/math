@@ -82,7 +82,7 @@ export default function QuyNapDomino({ preset = 'tong-n', bat_dau, den = 10, tie
             const lop = `domino ${x.dung ? 'dung' : 'sai'} ${day && x.do ? 'do' : ''}`;
             return (
               <g key={x.n}>
-                <rect class={lop} x={cx} y="22" width="10" height="48" rx="2" style={{ transitionDelay: `${i * 60}ms` }} />
+                <rect class={lop} x={cx} y="22" width="10" height="48" rx="2" transform={day && x.do ? `rotate(62 ${cx + 10} 70)` : undefined} />
                 <text x={cx + 5} y="86" text-anchor="middle">
                   {x.n}
                 </text>
