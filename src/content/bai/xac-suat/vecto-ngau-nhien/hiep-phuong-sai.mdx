@@ -1,0 +1,457 @@
+---
+mo_ta: Hiệp phương sai, hệ số tương quan và bất đẳng thức Cauchy–Schwarz; phương sai của tổng, ma trận hiệp phương sai, dự báo tuyến tính tốt nhất; không tương quan khác độc lập.
+thoi_luong: 90
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 4, mục 4.3 Variance of sums of independent r.v.'s, tr. 89–93"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, §1.4 Các số đặc trưng của biến ngẫu nhiên (các bất đẳng thức moment)"
+cap_nhat: 2026-12-06
+---
+
+import DamMayTuongQuan from '../../../../components/tuong-tac/xac-suat/DamMayTuongQuan.tsx';
+import BangDongThoi from '../../../../components/tuong-tac/xac-suat/BangDongThoi.tsx';
+
+## Trực giác
+
+Phân phối đồng thời chứa mọi thông tin về quan hệ giữa $X$ và $Y$, nhưng thường ta muốn **một con số** tóm tắt: "$X$ lớn thì $Y$ có xu hướng lớn hay nhỏ?".
+
+Ý tưởng: đo độ lệch của mỗi biến khỏi trung bình của nó, rồi nhân lại. Nếu $X$ trên trung bình thường đi cùng $Y$ trên trung bình (và dưới đi với dưới) thì tích $(X - EX)(Y - EY)$ phần lớn **dương**; nếu trên đi với dưới thì tích phần lớn **âm**. Trung bình của tích đó là **hiệp phương sai**.
+
+- Hiệp phương sai phụ thuộc đơn vị đo: đổi cân nặng từ kg sang g thì nó tăng 1000 lần. Chia cho tích hai độ lệch chuẩn được **hệ số tương quan** $\rho$, không có đơn vị và luôn nằm trong $[-1; 1]$.
+- $\rho = \pm 1$ đúng khi $Y$ là hàm **bậc nhất** của $X$. $\rho = 0$ chỉ nói rằng không có xu hướng **tuyến tính**; $Y$ vẫn có thể phụ thuộc hoàn toàn vào $X$ theo kiểu phi tuyến.
+- Hiệp phương sai là thứ còn thiếu trong công thức phương sai của tổng: $D(X + Y) = D(X) + D(Y) + 2\,\mathrm{cov}(X, Y)$. Hai khoản đầu tư biến động ngược chiều thì tổng ít rủi ro hơn: đó là nguyên lý **đa dạng hoá**.
+
+Trong khoa học dữ liệu, ma trận hiệp phương sai của các đặc trưng là đầu vào của phân tích thành phần chính (PCA); ma trận tương quan giúp phát hiện đặc trưng trùng lặp (đa cộng tuyến) trước khi chạy hồi quy; hệ số góc của hồi quy tuyến tính một biến chính là $\mathrm{cov}(X, Y)/D(X)$.
+
+## Minh hoạ tương tác
+
+Kéo $\rho$ từ $-1$ đến $1$ và nhìn đám mây 300 điểm của một cặp chuẩn hai chiều: từ dốc xuống, tròn đều ($\rho = 0$) tới dốc lên; khi $|\rho| = 1$ mọi điểm nằm trên một đường thẳng. Bấm "Lượt mô phỏng khác" để thấy hệ số tương quan **mẫu** $r$ dao động quanh $\rho$. Bật "Quan hệ phi tuyến": $Y \approx X^2$ phụ thuộc chặt vào $X$, nhưng $r \approx 0$.
+
+<DamMayTuongQuan client:visible rho={0.7} n={300} hat_giong={1} />
+
+Bảng dưới (cùng bảng với bài trước) tính hiệp phương sai và hệ số tương quan từ một bảng phân phối đồng thời. Chỉnh các ô để làm $\mathrm{cov}$ đổi dấu; bấm "Làm cho độc lập" để thấy $\mathrm{cov} = 0$.
+
+<BangDongThoi client:visible />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hiệp phương sai">
+
+Cho $X, Y$ có phương sai hữu hạn. **Hiệp phương sai** của $X$ và $Y$ là
+
+$$
+\mathrm{cov}(X, Y) = E\big[(X - EX)(Y - EY)\big] .
+$$
+
+Công thức tính: $\mathrm{cov}(X, Y) = E(XY) - E(X)\, E(Y)$, trong đó $E(XY) = \sum_{i,j} x_i y_j p_{ij}$ hoặc $\iint xy\, f(x, y)\, dx\, dy$.
+
+</DinhNghia>
+
+**Chứng minh công thức tính.** Khai triển và dùng tính tuyến tính của kỳ vọng, với $m_X = EX$, $m_Y = EY$ là hằng số:
+
+$$
+E\big[XY - m_Y X - m_X Y + m_X m_Y\big] = E(XY) - m_Y m_X - m_X m_Y + m_X m_Y = E(XY) - m_X m_Y .
+$$
+
+(Kỳ vọng $E(XY)$ hữu hạn vì $|XY| \le \tfrac12(X^2 + Y^2)$.)
+
+<TinhChat tieu_de="của hiệp phương sai">
+
+Với $X, Y, Z$ có phương sai hữu hạn và hằng số $a, b, c, d$:
+
+1. $\mathrm{cov}(X, X) = D(X)$ và $\mathrm{cov}(X, Y) = \mathrm{cov}(Y, X)$.
+2. $\mathrm{cov}(aX + b,\ cY + d) = ac\, \mathrm{cov}(X, Y)$; hằng số cộng thêm không ảnh hưởng.
+3. $\mathrm{cov}(X + Y, Z) = \mathrm{cov}(X, Z) + \mathrm{cov}(Y, Z)$ (song tuyến tính).
+4. Nếu $X, Y$ độc lập thì $\mathrm{cov}(X, Y) = 0$. **Điều ngược lại sai.**
+5. $D(X \pm Y) = D(X) + D(Y) \pm 2\,\mathrm{cov}(X, Y)$; tổng quát $D\left(\sum_{i=1}^n X_i\right) = \sum_{i=1}^n D(X_i) + 2\sum_{i < j} \mathrm{cov}(X_i, X_j)$.
+
+</TinhChat>
+
+**Chứng minh.** 1–3 suy trực tiếp từ định nghĩa và tính tuyến tính của kỳ vọng; chẳng hạn ở 2, $aX + b - E(aX + b) = a(X - EX)$. Ở 4, độc lập cho $E(XY) = E(X)E(Y)$ (bài trước). Ở 5, $D(X + Y) = \mathrm{cov}(X + Y, X + Y)$, khai triển bằng 3 thành $\mathrm{cov}(X, X) + 2\,\mathrm{cov}(X, Y) + \mathrm{cov}(Y, Y)$; trường hợp $n$ biến tương tự: $\mathrm{cov}\left(\sum_i X_i, \sum_j X_j\right) = \sum_{i,j} \mathrm{cov}(X_i, X_j)$.
+
+<DinhNghia tieu_de="hệ số tương quan">
+
+Nếu $D(X) > 0$ và $D(Y) > 0$, **hệ số tương quan** của $X$ và $Y$ là
+
+$$
+\rho(X, Y) = \frac{\mathrm{cov}(X, Y)}{\sqrt{D(X)\, D(Y)}} = \frac{\mathrm{cov}(X, Y)}{\sigma_X \sigma_Y} .
+$$
+
+$X, Y$ gọi là **không tương quan** nếu $\mathrm{cov}(X, Y) = 0$.
+
+</DinhNghia>
+
+Nói cách khác, $\rho(X, Y) = \mathrm{cov}(X^*, Y^*)$ với $X^* = \dfrac{X - EX}{\sigma_X}$, $Y^* = \dfrac{Y - EY}{\sigma_Y}$ là các biến đã **chuẩn hoá** (kỳ vọng 0, phương sai 1). Theo tính chất 2, $\rho(aX + b, cY + d) = \rho(X, Y)$ nếu $ac > 0$ và $= -\rho(X, Y)$ nếu $ac < 0$: hệ số tương quan không đổi khi đổi đơn vị đo.
+
+<DinhLy tieu_de="bất đẳng thức Cauchy–Schwarz">
+
+Với $U, V$ có $E(U^2), E(V^2)$ hữu hạn: $\quad \big(E(UV)\big)^2 \le E(U^2)\, E(V^2)$.
+
+Dấu bằng xảy ra khi và chỉ khi có hằng số $t$ sao cho $V = tU$ hoặc $U = tV$ với xác suất 1.
+
+</DinhLy>
+
+**Chứng minh.** Nếu $E(U^2) = 0$ thì $U = 0$ với xác suất 1, hai vế bằng 0. Nếu $E(U^2) > 0$, với mọi số thực $t$:
+
+$$
+0 \le E\big[(V - tU)^2\big] = E(V^2) - 2t\, E(UV) + t^2 E(U^2) .
+$$
+
+Tam thức bậc hai theo $t$ không âm với mọi $t$ nên biệt thức $\Delta' = \big(E(UV)\big)^2 - E(U^2) E(V^2) \le 0$. Dấu bằng $\Delta' = 0$ xảy ra khi và chỉ khi tam thức có nghiệm $t_0$, tức $E[(V - t_0 U)^2] = 0$, tức $V = t_0 U$ với xác suất 1.
+
+<DinhLy tieu_de="miền giá trị của hệ số tương quan">
+
+1. $-1 \le \rho(X, Y) \le 1$.
+2. $|\rho(X, Y)| = 1$ khi và chỉ khi $Y = aX + b$ với xác suất 1, với $a \ne 0$ cùng dấu với $\rho$.
+
+</DinhLy>
+
+**Chứng minh.** Áp dụng Cauchy–Schwarz cho $U = X - EX$, $V = Y - EY$: $\mathrm{cov}(X, Y)^2 \le D(X) D(Y)$, tức $\rho^2 \le 1$. Dấu bằng khi $Y - EY = t(X - EX)$ với xác suất 1 ($t \ne 0$ vì $D(Y) > 0$), tức $Y = tX + (EY - tEX)$; khi đó $\mathrm{cov}(X, Y) = t D(X)$ cùng dấu với $t$. Ngược lại nếu $Y = aX + b$ thì $\rho = \dfrac{a D(X)}{|a| D(X)} = \pm 1$.
+
+Cách nhìn khác: $0 \le D(X^* \pm Y^*) = 1 + 1 \pm 2\rho$, cho ngay $-1 \le \rho \le 1$.
+
+<DinhNghia tieu_de="ma trận hiệp phương sai">
+
+Với vectơ ngẫu nhiên $\mathbf X = (X_1, \dots, X_n)$, **ma trận hiệp phương sai** là $\Sigma = \big(\mathrm{cov}(X_i, X_j)\big)_{i, j = 1}^{n}$. Đường chéo là các phương sai.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của ma trận hiệp phương sai">
+
+$\Sigma$ đối xứng và **nửa xác định dương**: với mọi $\mathbf t = (t_1, \dots, t_n) \in \mathbb R^n$,
+
+$$
+\mathbf t^{\top} \Sigma\, \mathbf t = \sum_{i,j} t_i t_j\, \mathrm{cov}(X_i, X_j) = D\left(\sum_i t_i X_i\right) \ge 0 .
+$$
+
+</TinhChat>
+
+Đây là lý do PCA tìm được các trục chính bằng cách chéo hoá $\Sigma$: các giá trị riêng là phương sai của dữ liệu dọc theo các trục đó, và chúng không âm.
+
+<DinhLy tieu_de="dự báo tuyến tính tốt nhất">
+
+Trong mọi hàm bậc nhất $aX + b$, sai số bình phương trung bình $E\big[(Y - aX - b)^2\big]$ nhỏ nhất khi
+
+$$
+a^* = \frac{\mathrm{cov}(X, Y)}{D(X)}, \qquad b^* = EY - a^* EX ,
+$$
+
+và giá trị nhỏ nhất bằng $D(Y)\,(1 - \rho^2)$.
+
+</DinhLy>
+
+**Chứng minh.** Với $a$ cố định, $E[(Y - aX - b)^2]$ là kỳ vọng bình phương độ lệch của $W = Y - aX$ khỏi hằng số $b$, vì $E(W - b)^2 = D(W) + (EW - b)^2$ (khai triển $W - b = (W - EW) + (EW - b)$, số hạng chéo có kỳ vọng 0); giá trị nhỏ nhất đạt tại $b = EW$ và bằng $D(W)$. Còn lại cực tiểu hoá theo $a$:
+
+$$
+D(Y - aX) = D(Y) - 2a\, \mathrm{cov}(X, Y) + a^2 D(X),
+$$
+
+tam thức bậc hai đạt cực tiểu tại $a^* = \mathrm{cov}(X, Y)/D(X)$ với giá trị $D(Y) - \dfrac{\mathrm{cov}(X, Y)^2}{D(X)} = D(Y)(1 - \rho^2)$.
+
+Ý nghĩa: $\rho^2$ là **tỉ lệ phương sai của $Y$ được giải thích** bởi một hàm tuyến tính của $X$ (chính là $R^2$ của hồi quy tuyến tính một biến). Đường thẳng trong minh hoạ là phiên bản mẫu của $y = a^* x + b^*$.
+
+## Ví dụ
+
+<ViDu tieu_de="hiệp phương sai từ bảng phân phối đồng thời">
+
+Bảng của minh hoạ: $p_{00} = 0{,}1$, $p_{01} = 0{,}2$, $p_{02} = 0{,}1$, $p_{10} = 0{,}2$, $p_{11} = 0{,}1$, $p_{12} = 0{,}3$ (hàng là $X \in \{0, 1\}$, cột là $Y \in \{0, 1, 2\}$).
+
+**Bước 1 – biên.** $X$: $(0{,}4;\ 0{,}6)$, nên $EX = 0{,}6$, $D(X) = 0{,}6 - 0{,}36 = 0{,}24$. $Y$: $(0{,}3;\ 0{,}3;\ 0{,}4)$, nên $EY = 0{,}3 + 0{,}8 = 1{,}1$, $E(Y^2) = 0{,}3 + 1{,}6 = 1{,}9$, $D(Y) = 1{,}9 - 1{,}21 = 0{,}69$.
+
+**Bước 2 – $E(XY)$.** Chỉ các ô có $x, y \ne 0$ đóng góp: $E(XY) = 1 \cdot 1 \cdot 0{,}1 + 1 \cdot 2 \cdot 0{,}3 = 0{,}7$.
+
+**Bước 3.** $\mathrm{cov}(X, Y) = 0{,}7 - 0{,}6 \cdot 1{,}1 = 0{,}04$ (khớp minh hoạ) và
+
+$$
+\rho = \frac{0{,}04}{\sqrt{0{,}24 \cdot 0{,}69}} \approx \frac{0{,}04}{0{,}4069} \approx 0{,}0983 .
+$$
+
+Tương quan dương nhưng rất yếu, dù $X, Y$ không độc lập.
+
+</ViDu>
+
+<ViDu tieu_de="không tương quan nhưng không độc lập">
+
+$X$ nhận các giá trị $-1, 0, 1$ với xác suất $\tfrac13$ mỗi giá trị, và $Y = X^2$.
+
+- $E(X) = 0$, $E(XY) = E(X^3) = \tfrac13(-1 + 0 + 1) = 0$, nên $\mathrm{cov}(X, Y) = 0 - 0 \cdot E(Y) = 0$.
+- Nhưng $Y$ là hàm của $X$: $P(X = 0, Y = 0) = \tfrac13$, trong khi $P(X = 0)\, P(Y = 0) = \tfrac13 \cdot \tfrac13 = \tfrac19$. Không độc lập.
+
+Hiệp phương sai bằng 0 vì quan hệ đối xứng: phần $X < 0$ (tích độ lệch âm) triệt tiêu phần $X > 0$ (tích dương). Đây là bản rời rạc của chế độ "phi tuyến" trong minh hoạ.
+
+</ViDu>
+
+<ViDu tieu_de="hiệp phương sai của mật độ liên tục">
+
+$(X, Y)$ có mật độ $f(x, y) = x + y$ trên $[0; 1]^2$ (bài trước: $f_X(x) = x + \tfrac12$).
+
+- $EX = \int_0^1 x\left(x + \tfrac12\right) dx = \tfrac13 + \tfrac14 = \tfrac{7}{12}$; tương tự $EY = \tfrac{7}{12}$.
+- $E(X^2) = \int_0^1 x^2\left(x + \tfrac12\right) dx = \tfrac14 + \tfrac16 = \tfrac{5}{12}$, nên $D(X) = \tfrac{5}{12} - \tfrac{49}{144} = \tfrac{11}{144}$; tương tự $D(Y)$.
+- $E(XY) = \int_0^1\!\int_0^1 xy(x + y)\, dy\, dx = \int_0^1 \left(\tfrac{x^2}{2} + \tfrac{x}{3}\right) dx = \tfrac16 + \tfrac16 = \tfrac13$.
+- $\mathrm{cov}(X, Y) = \tfrac13 - \tfrac{49}{144} = -\tfrac{1}{144}$ và $\rho = \dfrac{-1/144}{11/144} = -\dfrac{1}{11} \approx -0{,}0909$.
+
+Giá trị $-0{,}0069$ của hiệp phương sai cũng hiện trong minh hoạ mật độ đồng thời của bài trước.
+
+</ViDu>
+
+<ViDu tieu_de="bốc bi không hoàn lại và phương sai siêu bội">
+
+Hộp 3 đỏ, 2 xanh, bốc lần lượt 2 bi không hoàn lại; $X_1, X_2$ là chỉ thị "bi thứ nhất / thứ hai đỏ" (bảng ở bài trước). Số bi đỏ là $S = X_1 + X_2$.
+
+- $E X_i = \tfrac35$, $D(X_i) = \tfrac35 \cdot \tfrac25 = 0{,}24$.
+- $\mathrm{cov}(X_1, X_2) = P(X_1 = 1, X_2 = 1) - \tfrac35 \cdot \tfrac35 = 0{,}3 - 0{,}36 = -0{,}06$; $\rho = \dfrac{-0{,}06}{0{,}24} = -\dfrac14$. Bốc được đỏ trước thì lần sau khó được đỏ hơn: tương quan âm.
+- $D(S) = 0{,}24 + 0{,}24 + 2(-0{,}06) = 0{,}36$.
+
+Kiểm tra bằng công thức phương sai siêu bội: $n \dfrac{K}{N}\left(1 - \dfrac KN\right)\dfrac{N - n}{N - 1} = 2 \cdot 0{,}6 \cdot 0{,}4 \cdot \dfrac34 = 0{,}36$. Hệ số $\dfrac{N - n}{N - 1} < 1$ chính là do hiệp phương sai âm giữa các lần bốc.
+
+</ViDu>
+
+<ViDu tieu_de="đa dạng hoá danh mục đầu tư">
+
+Lợi suất hai cổ phiếu có độ lệch chuẩn $\sigma_X = 0{,}2$, $\sigma_Y = 0{,}3$ và hệ số tương quan $\rho = -0{,}5$. Chia đôi vốn: lợi suất danh mục $R = 0{,}5X + 0{,}5Y$.
+
+$$
+D(R) = 0{,}25 \cdot 0{,}04 + 0{,}25 \cdot 0{,}09 + 2 \cdot 0{,}25 \cdot (-0{,}5 \cdot 0{,}2 \cdot 0{,}3) = 0{,}01 + 0{,}0225 - 0{,}015 = 0{,}0175 .
+$$
+
+$\sigma_R = \sqrt{0{,}0175} \approx 0{,}132$: **nhỏ hơn cả** độ lệch chuẩn của từng cổ phiếu. Nếu $\rho = 1$ thì $\sigma_R = 0{,}5 \cdot 0{,}2 + 0{,}5 \cdot 0{,}3 = 0{,}25$, không giảm được rủi ro.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $E(X) = 2$, $E(Y) = 3$, $E(XY) = 7$. Tính $\mathrm{cov}(X, Y)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{cov}(X, Y) = E(XY) - E(X)E(Y)$.
+
+**Bước 2.** $= 7 - 2 \cdot 3 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $D(X) = 4$, $D(Y) = 9$, $\mathrm{cov}(X, Y) = -3$. Tính $\rho(X, Y)$.
+
+<DapSo gia_tri="-0.5" />
+
+<LoiGiai>
+
+**Bước 1.** $\sigma_X = 2$, $\sigma_Y = 3$.
+
+**Bước 2.** $\rho = \dfrac{-3}{2 \cdot 3} = -0{,}5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với số liệu ở bài 2, tính $D(2X - Y)$.
+
+<DapSo gia_tri="37" />
+
+<LoiGiai>
+
+**Bước 1.** $D(aX + bY) = a^2 D(X) + b^2 D(Y) + 2ab\, \mathrm{cov}(X, Y)$ với $a = 2$, $b = -1$.
+
+**Bước 2.** $D(2X - Y) = 4 \cdot 4 + 1 \cdot 9 + 2 \cdot 2 \cdot (-1) \cdot (-3) = 16 + 9 + 12 = 37$.
+
+**Lưu ý.** Nếu quên hiệp phương sai sẽ được $25$; hiệp phương sai âm làm $X$ và $-Y$ biến động **cùng** chiều nên phương sai tăng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+$(X, Y)$ có bảng phân phối đồng thời
+
+| $X \backslash Y$ | $-1$ | $1$ |
+|---|---|---|
+| 0 | 0,1 | 0,3 |
+| 1 | 0,4 | 0,2 |
+
+Tính hệ số tương quan $\rho(X, Y)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="-0.4082" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1 – biên.** $P(X = 1) = 0{,}6$ nên $EX = 0{,}6$, $D(X) = 0{,}24$. $P(Y = -1) = 0{,}5$, $P(Y = 1) = 0{,}5$ nên $EY = 0$, $D(Y) = E(Y^2) = 1$.
+
+**Bước 2 – $E(XY)$.** Hàng $X = 0$ không đóng góp: $E(XY) = 1 \cdot (-1) \cdot 0{,}4 + 1 \cdot 1 \cdot 0{,}2 = -0{,}2$.
+
+**Bước 3.** $\mathrm{cov} = -0{,}2 - 0{,}6 \cdot 0 = -0{,}2$; $\rho = \dfrac{-0{,}2}{\sqrt{0{,}24 \cdot 1}} \approx -0{,}4082$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Khẳng định nào **luôn đúng** (với $X, Y$ có phương sai hữu hạn, dương)?
+
+<TracNghiem lua_chon={["Nếu cov(X, Y) = 0 thì X, Y độc lập", "D(X − Y) = D(X) − D(Y)", "Nếu X, Y độc lập thì D(X − Y) = D(X) + D(Y)", "ρ(2X, Y) = 2ρ(X, Y)"]} dung={2} />
+
+<LoiGiai>
+
+**Phương án 1 sai.** Ví dụ $Y = X^2$ với $X$ đều trên $\{-1, 0, 1\}$: không tương quan nhưng phụ thuộc.
+
+**Phương án 2 sai.** $D(X - Y) = D(X) + D(Y) - 2\,\mathrm{cov}(X, Y)$; với $X, Y$ độc lập cùng phân phối, vế phải của phương án 2 bằng 0 trong khi $D(X - Y) = 2D(X) > 0$.
+
+**Phương án 3 đúng.** Độc lập nên $\mathrm{cov} = 0$, và $D(-Y) = (-1)^2 D(Y)$.
+
+**Phương án 4 sai.** Hệ số tương quan không đổi khi nhân một biến với số dương: $\rho(2X, Y) = \rho(X, Y)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Biết $\rho(X, Y) = 0{,}6$. Đặt $U = 2X + 3$ và $V = 1 - 5Y$. Tính $\rho(U, V)$.
+
+<DapSo gia_tri="-0.6" />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{cov}(U, V) = 2 \cdot (-5)\, \mathrm{cov}(X, Y) = -10\, \mathrm{cov}(X, Y)$; $\sigma_U = 2\sigma_X$, $\sigma_V = 5\sigma_Y$.
+
+**Bước 2.** $\rho(U, V) = \dfrac{-10\, \mathrm{cov}(X, Y)}{10\, \sigma_X \sigma_Y} = -\rho(X, Y) = -0{,}6$. Chỉ dấu của tích hệ số $2 \cdot (-5)$ có ảnh hưởng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$(X, Y)$ có mật độ $f(x, y) = 2$ trên tam giác $0 \le y \le x \le 1$. Tính $\rho(X, Y)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 – biên (bài trước).** $f_X(x) = 2x$, $f_Y(y) = 2(1 - y)$ trên $[0; 1]$.
+
+**Bước 2 – các moment.** $EX = \int_0^1 2x^2\, dx = \tfrac23$, $E(X^2) = \int_0^1 2x^3\, dx = \tfrac12$, $D(X) = \tfrac12 - \tfrac49 = \tfrac{1}{18}$. $EY = \int_0^1 2y(1 - y)\, dy = \tfrac13$, $E(Y^2) = \int_0^1 2y^2(1 - y)\, dy = \tfrac16$, $D(Y) = \tfrac16 - \tfrac19 = \tfrac{1}{18}$.
+
+**Bước 3 – $E(XY)$.** $E(XY) = \int_0^1\!\int_0^x 2xy\, dy\, dx = \int_0^1 x^3\, dx = \tfrac14$.
+
+**Bước 4.** $\mathrm{cov} = \tfrac14 - \tfrac23 \cdot \tfrac13 = \tfrac{1}{36}$; $\rho = \dfrac{1/36}{\sqrt{1/18 \cdot 1/18}} = \dfrac{1/36}{1/18} = \dfrac12$.
+
+**Kiểm tra bằng trực giác.** Biết $X = x$ thì $Y \sim U[0; x]$, $E(Y \mid X = x) = \tfrac x2$ tăng theo $x$: tương quan dương là hợp lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $EX = 1$, $EY = 2$, $D(X) = 4$, $D(Y) = 9$, $\mathrm{cov}(X, Y) = 3$. Tìm hàm bậc nhất $aX + b$ dự báo $Y$ tốt nhất theo nghĩa bình phương trung bình, và tính sai số bình phương trung bình nhỏ nhất.
+
+<DapSo gia_tri="6.75" />
+
+<LoiGiai>
+
+**Bước 1.** $a^* = \dfrac{\mathrm{cov}(X, Y)}{D(X)} = \dfrac34$, $b^* = EY - a^* EX = 2 - \dfrac34 = \dfrac54$. Dự báo: $\hat Y = 0{,}75X + 1{,}25$.
+
+**Bước 2.** $\rho = \dfrac{3}{2 \cdot 3} = 0{,}5$; sai số nhỏ nhất $= D(Y)(1 - \rho^2) = 9 \cdot 0{,}75 = 6{,}75$.
+
+**Kiểm tra trực tiếp.** $D(Y - 0{,}75X) = 9 - 2 \cdot 0{,}75 \cdot 3 + 0{,}5625 \cdot 4 = 9 - 4{,}5 + 2{,}25 = 6{,}75$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Xếp ngẫu nhiên $n \ge 2$ lá thư vào $n$ phong bì (mỗi cách xếp có xác suất như nhau). Gọi $S$ là số lá thư vào đúng phong bì của nó. Tính $D(S)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 – chỉ thị.** $S = X_1 + \dots + X_n$, với $X_i = 1$ nếu thư $i$ vào đúng phong bì. $P(X_i = 1) = \tfrac1n$, nên $D(X_i) = \tfrac1n\left(1 - \tfrac1n\right)$.
+
+**Bước 2 – hiệp phương sai.** Với $i \ne j$: $P(X_i = 1, X_j = 1) = \dfrac{(n - 2)!}{n!} = \dfrac{1}{n(n - 1)}$, nên
+
+$$
+\mathrm{cov}(X_i, X_j) = \frac{1}{n(n - 1)} - \frac{1}{n^2} = \frac{1}{n^2(n - 1)} .
+$$
+
+**Bước 3 – phương sai của tổng.** Có $n(n - 1)$ cặp có thứ tự $(i, j)$, $i \ne j$:
+
+$$
+D(S) = n \cdot \frac1n\left(1 - \frac1n\right) + n(n - 1) \cdot \frac{1}{n^2(n - 1)} = 1 - \frac1n + \frac1n = 1 .
+$$
+
+**Nhận xét.** $E(S) = n \cdot \tfrac1n = 1$ cũng không phụ thuộc $n$. Các $X_i$ phụ thuộc nhau, nhưng tính tuyến tính của kỳ vọng và công thức phương sai của tổng vẫn dùng được. Kiểm tra $n = 2$: $S = 2$ hoặc $0$ với xác suất $\tfrac12$, $D(S) = 2 - 1 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $X, Y$ có cùng phương sai hữu hạn. Chứng minh $U = X + Y$ và $V = X - Y$ không tương quan. Cho ví dụ để thấy $U, V$ có thể không độc lập.
+
+<LoiGiai>
+
+**Bước 1 – không tương quan.** Theo tính song tuyến tính và đối xứng:
+
+$$
+\mathrm{cov}(X + Y, X - Y) = \mathrm{cov}(X, X) - \mathrm{cov}(X, Y) + \mathrm{cov}(Y, X) - \mathrm{cov}(Y, Y) = D(X) - D(Y) = 0 .
+$$
+
+**Bước 2 – ví dụ.** Lấy $X, Y$ độc lập, mỗi biến bằng 0 hoặc 1 với xác suất $\tfrac12$. Khi đó $U \in \{0, 1, 2\}$, $V \in \{-1, 0, 1\}$.
+
+**Bước 3 – không độc lập.** $U = 0$ buộc $X = Y = 0$, nên $V = 0$: $P(U = 0, V = 1) = 0$. Nhưng $P(U = 0) = \tfrac14$ và $P(V = 1) = P(X = 1, Y = 0) = \tfrac14$, tích bằng $\tfrac{1}{16} \ne 0$. Vậy $U, V$ không tương quan nhưng không độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="không tương quan nên độc lập">
+
+$\mathrm{cov}(X, Y) = 0$ chỉ loại trừ xu hướng **tuyến tính**. $Y = X^2$ với $X$ đối xứng quanh 0 là phản ví dụ kinh điển. (Riêng với cặp có phân phối chuẩn hai chiều thì không tương quan tương đương độc lập; đó là tính chất của phân phối chuẩn, không phải quy tắc chung.)
+
+</SaiLam>
+
+<SaiLam tieu_de="trừ phương sai">
+
+$D(X - Y) = D(X) + D(Y) - 2\,\mathrm{cov}(X, Y)$, không phải $D(X) - D(Y)$. Với $X, Y$ độc lập, độ bất định của hiệu là **tổng** độ bất định: phương sai không bao giờ âm.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc hệ số tương quan như độ dốc">
+
+$\rho = 0{,}9$ không có nghĩa "$X$ tăng 1 thì $Y$ tăng 0,9". Độ dốc của đường hồi quy là $a^* = \rho \dfrac{\sigma_Y}{\sigma_X}$; $\rho$ đo **mức độ tập trung** quanh đường thẳng. Hai đám mây cùng $\rho$ có thể có độ dốc rất khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hiệp phương sai khi tính phương sai của tổng các biến phụ thuộc">
+
+Số bi đỏ khi bốc không hoàn lại không có phương sai $nKN^{-1}(1 - KN^{-1})$ như nhị thức: các lần bốc tương quan âm. Chỉ bỏ được tổng $2\sum_{i<j}\mathrm{cov}$ khi các biến đôi một không tương quan.
+
+</SaiLam>
+
+<SaiLam tieu_de="tương quan là nhân quả">
+
+Số kem bán ra và số người đuối nước tương quan dương vì cùng tăng vào mùa hè, không phải vì kem gây đuối nước. Hệ số tương quan chỉ mô tả quan hệ thống kê; kết luận nhân quả cần thiết kế thí nghiệm hoặc mô hình nhân quả.
+
+</SaiLam>
