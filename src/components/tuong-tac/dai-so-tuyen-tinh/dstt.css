@@ -1,0 +1,19 @@
+/* Kiểu riêng cho minh hoạ môn Đại số tuyến tính (tiền tố dstt-). Dùng biến màu của khung. */
+.dstt-mt { border-collapse: separate; border-spacing: 0; margin: 4px 0; border-left: 2px solid var(--chu-nhat); border-right: 2px solid var(--chu-nhat); border-radius: 8px; font-variant-numeric: tabular-nums; }
+.dstt-mt td { padding: 4px 10px; text-align: center; min-width: 2.4em; border: 2px solid transparent; }
+.dstt-mt td.dstt-vach { border-left: 1.5px solid var(--chu-nhat); }
+.dstt-mt td[data-to='hang'] { background: color-mix(in srgb, var(--chinh) 18%, transparent); }
+.dstt-mt td[data-to='cot'] { background: color-mix(in srgb, var(--phu) 18%, transparent); }
+.dstt-mt td[data-to='chon'] { background: color-mix(in srgb, var(--nhan) 22%, transparent); }
+.dstt-mt td[data-to='truc'] { border-color: var(--chinh); border-radius: 6px; font-weight: 700; }
+.dstt-mt tr.dstt-hang-doi td { background: color-mix(in srgb, var(--tot) 16%, transparent); }
+.dstt-o { font: inherit; background: none; border: 1px dashed var(--vien); border-radius: 4px; padding: 2px 6px; cursor: pointer; color: inherit; min-width: 2.2em; }
+.dstt-o[aria-pressed='true'] { border-style: solid; border-color: var(--nhan); }
+.dstt-nhan { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; overflow-x: auto; }
+.dstt-ten { font-weight: 700; font-style: italic; text-align: center; }
+.dstt-dau { font-size: 1.4rem; }
+.dstt-gauss { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; overflow-x: auto; }
+.dstt-gauss .tt-plot { max-width: 560px; }
+.dstt-tu-lam { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
+.dstt-tu-lam label { display: flex; flex-direction: column; font-size: 0.9rem; }
+.dstt-tex-khoi { display: block; overflow-x: auto; }

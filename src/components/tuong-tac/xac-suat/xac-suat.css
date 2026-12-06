@@ -1,0 +1,16 @@
+/* Kiểu riêng cho minh hoạ môn Xác suất thống kê (tiền tố xs-), dùng biến màu của khung. */
+.xs-danh-sach { display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow-y: auto; padding: 4px; }
+.xs-bo { font-family: ui-monospace, monospace; font-size: 0.9rem; padding: 2px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); }
+.xs-them { font-style: italic; color: var(--chu-nhat); padding: 2px 4px; }
+.xs-tex .katex { font-size: 1.05em; }
+.xs-luoi { display: grid; gap: 3px; max-width: 420px; margin: 0 auto; }
+.xs-o { aspect-ratio: 1; border: 1px solid var(--vien); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; background: var(--nen); color: var(--chu-nhat); }
+.xs-o.xs-chon { background: var(--chinh); color: #fff; border-color: var(--chinh); }
+.xs-o.xs-chon-2 { background: var(--phu); color: #fff; border-color: var(--phu); }
+.xs-o.xs-mo { opacity: 0.25; }
+.xs-hang { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.xs-bang { border-collapse: collapse; margin: 6px 0; font-size: 0.9rem; }
+.xs-bang th, .xs-bang td { border: 1px solid var(--vien); padding: 3px 8px; text-align: center; }
+.xs-bang input { width: 4.2em; }
+.xs-canh-bao { color: var(--xau); font-weight: 600; }
+.xs-tot { color: var(--tot); font-weight: 600; }

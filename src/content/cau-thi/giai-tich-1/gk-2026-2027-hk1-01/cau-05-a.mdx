@@ -1,0 +1,29 @@
+---
+de_thi: giai-tich-1/gk-2026-2027-hk1-01
+so_cau: 5
+y: a
+bai: [giai-tich-1/day-so/day-so-va-tinh-chat]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Cho dãy số $(x_n)$ sao cho $x_n = \dfrac{e^n + \ln n}{4^n}$, $\forall n \in \mathbb{N}$. Khảo sát tính đơn
+điệu của dãy số $(x_n)$.
+
+<LoiGiai>
+
+**Bước 1 (đưa về so sánh).** Mọi $x_n > 0$. Ta có
+$$x_{n+1} < x_n \iff \frac{e^{n+1} + \ln(n+1)}{4^{n+1}} < \frac{e^n + \ln n}{4^n} \iff e^{n+1} + \ln(n+1) < 4e^n + 4\ln n.$$
+
+**Bước 2 (chứng minh bất đẳng thức).** Chuyển vế, cần
+$$(4 - e)e^n + 4\ln n - \ln(n + 1) > 0.$$
+- $4 - e > 1$ nên $(4 - e)e^n > e^n \ge 1 + n > \ln(n + 1)$ (dùng $e^t \ge 1 + t$ và $\ln(1 + t) < t$
+  với $t > 0$; ở đây $\ln(n+1) < n < n + 1$).
+- $4\ln n \ge 0$ vì $n \ge 1$.
+
+Cộng lại: vế trái $> \ln(n+1) - \ln(n+1) + 0 = 0$. Vậy $x_{n+1} < x_n$ với mọi $n$.
+
+**Kết luận.** $(x_n)$ giảm ngặt. Kiểm số: $x_1 = \tfrac e4 \approx 0{,}680$, $x_2 = \tfrac{e^2 + \ln 2}{16} \approx 0{,}505$,
+$x_3 = \tfrac{e^3 + \ln 3}{64} \approx 0{,}331$.
+
+</LoiGiai>

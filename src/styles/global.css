@@ -112,6 +112,7 @@ details.loi-giai[open] > summary .an { display: inline; }
 .dong-ho { position: sticky; top: 52px; z-index: 4; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--nen-hop); border: 1px solid var(--vien); border-radius: var(--bo); padding: 8px 14px; }
 .dong-ho .so { font: 700 1.6rem/1 ui-monospace, monospace; }
 .dong-ho.het-gio .so { color: var(--xau); }
+.dong-ho .tu-dat input { width: 6em; }
 
 /* ---------- Minh hoạ tương tác ---------- */
 .tt-dao { margin: 20px 0; }

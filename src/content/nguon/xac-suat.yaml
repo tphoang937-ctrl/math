@@ -1,0 +1,49 @@
+# Danh mục nguồn của môn Lý thuyết xác suất (id bắt đầu bằng "xac-suat-").
+# Mọi mục dưới đây thuộc thư viện Drive (của chủ dự án hoặc do người khác chia sẻ) nhưng chưa
+# đối chiếu với DANH-MUC-DRIVE.md, nên ghi so_huu: chia-se (chỉ tên file và môn, không liên kết)
+# và trang_thai: chua-xac-minh. Tên file đã được đọc trực tiếp trên Drive ngày 2026-12-06.
+- id: xac-suat-durrett-elementary
+  ten: "Elementary Probability for Applications (R. Durrett) – file \"Elementary Probability for Applications.pdf\""
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-durrett-pte
+  ten: "Probability: Theory and Examples (R. Durrett) – file \"Probability- Theory and Examples.pdf\""
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-on-tap-2025-2026
+  ten: "Ghi chú \"Ôn tập của 2025-2026\" – học phần Lý thuyết xác suất (dặn dò cấu trúc đề thi)"
+  loai: khac
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-ck-2025-2026
+  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2025–2026, đề số 1 – file \"Cuối kì 2025-2026.pdf\""
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-ck-2024-2025
+  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2024–2025, đề số 2 – file \"cuối kì 2024-2025.jpg\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-gk-2024-2025
+  ten: "Đề kiểm tra giữa kỳ Lý thuyết xác suất 2024–2025 – file \"giữa kì 2024-2025\" (ảnh, thư mục LÝ THUYẾT XÁC SUẤT)"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-ck-2023-2024
+  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2023–2024, đề số 2 – file \"Cuối kì - 2023-2024.jpg\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-gk-2023-2024
+  ten: "Đề kiểm tra giữa kỳ Lý thuyết xác suất 2023–2024 – file \"Giữa kì -2023-2024.png\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: xac-suat-de-xstk-ck-2022-2023
+  ten: "Đề thi kết thúc học phần Xác suất và thống kê Toán, HK2 2022–2023, đề số 02 – hai ảnh trang 1, 2 trong thư mục XÁC SUẤT THỐNG KÊ / TOÁN ỨNG DỤNG"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh

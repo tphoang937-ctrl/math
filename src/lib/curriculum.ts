@@ -3,7 +3,6 @@
  * dùng cho trang: danh sách phẳng, tra cứu theo id, bài trước/sau, đồ thị phụ thuộc.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { TEN_LOAI_KY_THI } from './levels';
 
 export interface LessonNode {
   /** mon/chuong/bai */
@@ -88,14 +87,4 @@ export function subjectEdges(lessons: LessonNode[]): [string, string][] {
   return [...set].map((s) => s.split('>') as [string, string]);
 }
 
-/** Nhãn nguồn của câu thi, ví dụ "Cuối kỳ Cấu trúc rời rạc HK2 2024-2025, đề 02, câu 3". */
-export function examLabel(
-  de: CollectionEntry<'deThi'>['data'],
-  subjectName: string,
-  cau?: { so_cau: number; y?: string },
-): string {
-  const hk = de.hoc_ky === 3 ? 'HK hè' : `HK${de.hoc_ky}`;
-  let s = `${TEN_LOAI_KY_THI[de.loai_ky_thi]} ${subjectName} ${hk} ${de.nam_hoc}, đề ${de.ma_de}`;
-  if (cau) s += `, câu ${cau.so_cau}${cau.y ? cau.y : ''}`;
-  return s;
-}
+export { examLabel } from './exam-label';

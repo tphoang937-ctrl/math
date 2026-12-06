@@ -1,0 +1,318 @@
+---
+mo_ta: Định nghĩa xác suất cổ điển, thống kê, hình học và hệ tiên đề Kolmogorov; các tính chất cơ bản và công thức cộng.
+thoi_luong: 70
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 1, mục 1.1.1 Axioms of Probability Theory và 1.1.2 Basic Properties of P(A), tr. 4–7; mục 2.4 Probabilities of Unions, tr. 43–49"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 1, mục 1.1 Probability Spaces (độ đo xác suất, tính liên tục)"
+cap_nhat: 2026-12-06
+---
+
+import TanSuatHoiTu from '../../../../components/tuong-tac/xac-suat/TanSuatHoiTu.tsx';
+
+## Trực giác
+
+Có ba cách tự nhiên để gán một con số cho "khả năng xảy ra":
+
+1. **Đối xứng.** Xúc xắc cân đối thì sáu mặt như nhau, mỗi mặt có khả năng $\tfrac16$. Đếm số kết quả thuận lợi rồi chia cho tổng số kết quả: đó là **xác suất cổ điển**.
+2. **Kinh nghiệm.** Không ai tính được bằng đối xứng xác suất một bóng đèn hỏng trước 1000 giờ. Nhưng thử 10 000 bóng, thấy 230 bóng hỏng, ta nói xác suất khoảng $0{,}023$. Đó là **xác suất thống kê** (tần suất).
+3. **Đo kích thước.** Chọn ngẫu nhiên một điểm trong hình vuông thì khả năng rơi vào một miền tỉ lệ với diện tích miền: **xác suất hình học**.
+
+Ba cách khác nhau nhưng cùng tuân theo vài quy tắc: không âm, cả không gian mẫu có xác suất 1, và xác suất của hợp các biến cố rời nhau bằng tổng các xác suất. Kolmogorov lấy chính các quy tắc này làm **tiên đề**; mọi tính chất khác đều suy ra từ đó.
+
+## Minh hoạ tương tác
+
+Bấm "Tung thêm" nhiều lần và quan sát tần suất: lúc đầu nó nhảy lung tung, càng về sau càng bám sát đường ngang $p$. Thử với cả ba phép thử, rồi bấm "Lượt mô phỏng khác" để thấy đường đi thay đổi nhưng điểm đến thì không. Đây là nội dung trực giác của luật số lớn (chương 6) và là lý do định nghĩa thống kê có ý nghĩa.
+
+<TanSuatHoiTu client:visible hat_giong={2026} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="xác suất cổ điển">
+
+Nếu phép thử có hữu hạn kết quả **đồng khả năng**, $\Omega = \{\omega_1, \dots, \omega_n\}$, thì với mọi biến cố $A \subset \Omega$:
+$$P(A) = \frac{|A|}{|\Omega|} = \frac{\text{số kết quả thuận lợi cho } A}{\text{số kết quả có thể}}.$$
+
+</DinhNghia>
+
+<DinhNghia tieu_de="xác suất thống kê">
+
+Lặp lại phép thử $n$ lần trong cùng điều kiện, biến cố $A$ xuất hiện $n_A$ lần. Tỉ số $f_n(A) = n_A / n$ là **tần suất** của $A$. Khi $n$ lớn, $f_n(A)$ ổn định quanh một số; số đó được lấy làm xác suất của $A$ (luật số lớn Bernoulli ở chương 6 cho cơ sở toán học của điều này).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="xác suất hình học">
+
+Nếu kết quả của phép thử là một điểm được chọn ngẫu nhiên đều trong miền $\Omega \subset \mathbb R^d$ có độ đo (độ dài, diện tích, thể tích) hữu hạn dương, thì với miền con $A$:
+$$P(A) = \frac{\text{độ đo}(A)}{\text{độ đo}(\Omega)}.$$
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hệ tiên đề Kolmogorov – không gian xác suất">
+
+Cho không gian đo được $(\Omega, \mathcal F)$. Hàm $P: \mathcal F \to \mathbb R$ là một **độ đo xác suất** nếu
+
+1. $P(A) \ge 0$ với mọi $A \in \mathcal F$;
+2. $P(\Omega) = 1$;
+3. (cộng tính đếm được) nếu $A_1, A_2, \ldots \in \mathcal F$ đôi một xung khắc thì $P\Big(\bigcup_{n=1}^\infty A_n\Big) = \sum_{n=1}^\infty P(A_n)$.
+
+Bộ ba $(\Omega, \mathcal F, P)$ gọi là **không gian xác suất**.
+
+</DinhNghia>
+
+Xác suất cổ điển và hình học đều thoả ba tiên đề này, nên là các trường hợp riêng.
+
+<DinhLy tieu_de="các tính chất cơ bản">
+
+Với mọi biến cố $A, B$ trong không gian xác suất $(\Omega, \mathcal F, P)$:
+
+1. $P(\varnothing) = 0$.
+2. (cộng tính hữu hạn) Nếu $A_1, \dots, A_n$ đôi một xung khắc thì $P(A_1 \cup \dots \cup A_n) = \sum_{i=1}^n P(A_i)$.
+3. $P(\overline{A}) = 1 - P(A)$.
+4. Nếu $A \subset B$ thì $P(B \setminus A) = P(B) - P(A)$, do đó $P(A) \le P(B)$; nói riêng $0 \le P(A) \le 1$.
+5. (công thức cộng) $P(A \cup B) = P(A) + P(B) - P(AB)$.
+6. (bao hàm – loại trừ) $P\big(\bigcup_{i=1}^n A_i\big) = \sum_i P(A_i) - \sum_{i<j}P(A_iA_j) + \sum_{i<j<k}P(A_iA_jA_k) - \dots + (-1)^{n+1}P(A_1\cdots A_n)$.
+7. (tính liên tục) Nếu $A_1 \subset A_2 \subset \cdots$ thì $P\big(\bigcup_n A_n\big) = \lim_{n\to\infty}P(A_n)$; nếu $A_1 \supset A_2 \supset \cdots$ thì $P\big(\bigcap_n A_n\big) = \lim_{n\to\infty} P(A_n)$.
+
+</DinhLy>
+
+**Chứng minh các tính chất 1–5.**
+
+1. Lấy $A_n = \varnothing$ với mọi $n$ (đôi một xung khắc). Tiên đề 3 cho $P(\varnothing) = \sum_n P(\varnothing)$; một số thực không âm bằng tổng vô hạn các bản sao của nó chỉ khi bằng 0.
+2. Bổ sung $A_{n+1} = A_{n+2} = \dots = \varnothing$ rồi dùng tiên đề 3 và tính chất 1.
+3. $A$ và $\overline{A}$ xung khắc, hợp là $\Omega$: $P(A) + P(\overline{A}) = P(\Omega) = 1$.
+4. $B = A \cup (B\setminus A)$, hai tập rời nhau, nên $P(B) = P(A) + P(B \setminus A) \ge P(A)$ theo tiên đề 1.
+5. $A \cup B = A \cup (B\overline{A})$ rời nhau và $B = AB \cup B\overline{A}$ rời nhau. Từ đó $P(A\cup B) = P(A) + P(B\overline{A}) = P(A) + P(B) - P(AB)$.
+
+## Ví dụ
+
+<ViDu tieu_de="cổ điển – hai xúc xắc">
+
+Tung hai xúc xắc cân đối. Tính xác suất (a) tổng hai mặt bằng 8; (b) có ít nhất một mặt 6.
+
+**Lời giải.** $\Omega$ gồm 36 cặp có thứ tự đồng khả năng.
+
+(a) $A = \{(2,6),(3,5),(4,4),(5,3),(6,2)\}$, nên $P(A) = \dfrac{5}{36} \approx 0{,}1389$.
+
+(b) Biến cố đối "không có mặt 6" gồm các cặp mà cả hai mặt thuộc $\{1,\dots,5\}$: $5\cdot5 = 25$ cặp. Vậy $P(B) = 1 - \dfrac{25}{36} = \dfrac{11}{36} \approx 0{,}3056$.
+
+</ViDu>
+
+<ViDu tieu_de="hình học – bài toán hẹn gặp">
+
+Hai người hẹn gặp nhau trong khoảng từ 7 giờ đến 8 giờ. Mỗi người đến vào một thời điểm ngẫu nhiên trong khoảng đó, độc lập với người kia, và đợi người kia tối đa 15 phút rồi đi. Tính xác suất hai người gặp nhau.
+
+**Lời giải.** Gọi $x, y$ (phút sau 7 giờ) là thời điểm đến của hai người. Kết quả là điểm $(x, y)$ chọn đều trong hình vuông $[0, 60]^2$, diện tích $3600$.
+
+Hai người gặp nhau khi $|x - y| \le 15$. Phần bù gồm hai tam giác vuông cân cạnh $45$ (ở hai góc hình vuông), tổng diện tích $2\cdot \tfrac12\cdot 45^2 = 2025$.
+
+$$P(\text{gặp}) = 1 - \frac{2025}{3600} = 1 - \frac{9}{16} = \frac{7}{16} = 0{,}4375.$$
+
+</ViDu>
+
+<ViDu tieu_de="công thức cộng">
+
+Chọn ngẫu nhiên một số nguyên từ 1 đến 100. Tính xác suất số đó chia hết cho 2 hoặc cho 3.
+
+**Lời giải.** Gọi $A$: "chia hết cho 2", $B$: "chia hết cho 3". Có 50 bội của 2, 33 bội của 3 và 16 bội của 6 (chính là $AB$) trong $\{1, \dots, 100\}$.
+$$P(A \cup B) = \frac{50}{100} + \frac{33}{100} - \frac{16}{100} = \frac{67}{100} = 0{,}67.$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Gieo một xúc xắc cân đối. Tính xác suất xuất hiện mặt có số chấm là số nguyên tố.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+$\Omega = \{1, 2, 3, 4, 5, 6\}$, sáu kết quả đồng khả năng. Các số nguyên tố trong đó là $2, 3, 5$ (số 1 không phải số nguyên tố).
+
+$P = \dfrac{3}{6} = \dfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $P(A) = 0{,}6$, $P(B) = 0{,}5$, $P(AB) = 0{,}3$. Tính $P(A \cup B)$.
+
+<DapSo gia_tri="0.8" />
+
+<LoiGiai>
+
+**Bước 1.** $A$ và $B$ không xung khắc ($P(AB) = 0{,}3 > 0$), nên không được cộng thẳng $P(A) + P(B)$: phần $AB$ sẽ bị đếm hai lần.
+
+**Bước 2.** Theo công thức cộng: $P(A\cup B) = P(A) + P(B) - P(AB) = 0{,}6 + 0{,}5 - 0{,}3 = 0{,}8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với số liệu bài 2, tính xác suất để **cả hai** biến cố $A$, $B$ đều không xảy ra, và xác suất để **chỉ** $A$ xảy ra.
+
+<DapSo gia_tri={["0.2"]} />
+
+(Ô đáp số dành cho xác suất cả hai không xảy ra.)
+
+<LoiGiai>
+
+**Bước 1.** Theo De Morgan, "cả hai không xảy ra" là $\overline{A}\,\overline{B} = \overline{A \cup B}$, nên $P(\overline{A}\,\overline{B}) = 1 - P(A \cup B) = 1 - 0{,}8 = 0{,}2$.
+
+**Bước 2.** "Chỉ $A$ xảy ra" là $A\overline{B} = A \setminus AB$, với $AB \subset A$: $P(A\overline{B}) = P(A) - P(AB) = 0{,}6 - 0{,}3 = 0{,}3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một lớp có 30 sinh viên, trong đó 12 nữ. Chọn ngẫu nhiên 3 sinh viên. Tính xác suất chọn được đúng 2 nữ (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0.2926" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** Chọn 3 trong 30 người, không thứ tự: $|\Omega| = C_{30}^3 = 4060$ kết quả đồng khả năng.
+
+**Bước 2.** Chọn 2 nữ trong 12 nữ và 1 nam trong 18 nam: $C_{12}^2\cdot C_{18}^1 = 66 \cdot 18 = 1188$.
+
+**Bước 3.** $P = \dfrac{1188}{4060} \approx 0{,}2926$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+**Bài toán ngày sinh.** Trong một nhóm 23 người, tính xác suất có ít nhất hai người trùng ngày sinh (giả sử năm có 365 ngày, ngày sinh mỗi người là ngẫu nhiên đồng khả năng và độc lập với người khác). Làm tròn 4 chữ số thập phân.
+
+<DapSo gia_tri="0.5073" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1 – không gian mẫu.** Ghi ngày sinh của 23 người theo thứ tự: $|\Omega| = 365^{23}$ bộ đồng khả năng.
+
+**Bước 2 – biến cố đối.** "Không ai trùng ngày" = bộ 23 ngày đôi một khác nhau: $A_{365}^{23} = 365\cdot364\cdots343$ bộ.
+
+**Bước 3.**
+$$P(\text{không trùng}) = \frac{365\cdot364\cdots343}{365^{23}} = \prod_{i=0}^{22}\Big(1 - \frac{i}{365}\Big) \approx 0{,}4927.$$
+
+**Bước 4.** $P(\text{có ít nhất hai người trùng}) = 1 - 0{,}4927 \approx 0{,}5073$, nghĩa là chỉ cần 23 người là đã có hơn một nửa khả năng trùng ngày sinh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chọn ngẫu nhiên hai số $x, y$ trong đoạn $[0, 1]$ (độc lập, đều). Tính $P\big(|x - y| < \tfrac13\big)$.
+
+<DapSo gia_tri="5/9" />
+
+<LoiGiai>
+
+**Bước 1.** Kết quả là điểm $(x, y)$ chọn đều trong hình vuông đơn vị, diện tích 1, nên xác suất bằng diện tích miền.
+
+**Bước 2.** Miền $|x - y| \ge \tfrac13$ gồm hai tam giác vuông cân ở góc trên trái và góc dưới phải, mỗi tam giác có cạnh góc vuông $1 - \tfrac13 = \tfrac23$, tổng diện tích $2\cdot\tfrac12\cdot\left(\tfrac23\right)^2 = \tfrac49$.
+
+**Bước 3.** $P\big(|x - y| < \tfrac13\big) = 1 - \tfrac49 = \tfrac59 \approx 0{,}5556$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Từ công thức cộng cho hai biến cố, chứng minh công thức cho ba biến cố:
+$$P(A\cup B\cup C) = P(A)+P(B)+P(C) - P(AB) - P(AC) - P(BC) + P(ABC).$$
+
+<LoiGiai>
+
+**Bước 1.** Coi $A \cup B$ là một biến cố và áp dụng công thức cộng cho $A \cup B$ và $C$:
+$$P(A\cup B\cup C) = P(A\cup B) + P(C) - P\big((A\cup B)C\big).$$
+
+**Bước 2.** $P(A \cup B) = P(A) + P(B) - P(AB)$.
+
+**Bước 3.** Theo luật phân phối $(A \cup B)C = AC \cup BC$, và $(AC)(BC) = ABC$, nên
+$$P\big((A\cup B)C\big) = P(AC) + P(BC) - P(ABC).$$
+
+**Bước 4.** Thay vào bước 1:
+$$P(A\cup B\cup C) = P(A) + P(B) + P(C) - P(AB) - P(AC) - P(BC) + P(ABC).$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+**Bất đẳng thức Bonferroni.** (a) Chứng minh $P(AB) \ge P(A) + P(B) - 1$. (b) Suy ra với mọi biến cố $A_1, \dots, A_n$:
+$$P(A_1A_2\cdots A_n) \ge 1 - \sum_{i=1}^n P(\overline{A_i}).$$
+(c) Áp dụng: một hệ thống gồm 10 linh kiện, mỗi linh kiện hỏng với xác suất không quá $0{,}01$ (không biết các linh kiện có độc lập hay không). Chứng minh xác suất mọi linh kiện đều tốt ít nhất là $0{,}9$.
+
+<LoiGiai>
+
+**(a)** Từ công thức cộng, $P(AB) = P(A) + P(B) - P(A\cup B)$, và $P(A \cup B) \le 1$. Vậy $P(AB) \ge P(A) + P(B) - 1$.
+
+**(b)** Theo De Morgan, $\overline{A_1\cdots A_n} = \overline{A_1} \cup \dots \cup \overline{A_n}$. Ta có bất đẳng thức Boole $P(\bigcup_i B_i) \le \sum_i P(B_i)$ (quy nạp từ $P(B_1 \cup B_2) = P(B_1) + P(B_2) - P(B_1B_2) \le P(B_1) + P(B_2)$). Do đó
+$$P(A_1\cdots A_n) = 1 - P\Big(\bigcup_i \overline{A_i}\Big) \ge 1 - \sum_i P(\overline{A_i}).$$
+
+**(c)** Gọi $A_i$: "linh kiện $i$ tốt", $P(\overline{A_i}) \le 0{,}01$. Theo (b): $P(\text{mọi linh kiện tốt}) \ge 1 - 10\cdot 0{,}01 = 0{,}9$. Kết luận đúng mà không cần giả thiết độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+**Bài toán trùng khớp.** Bỏ ngẫu nhiên 4 lá thư vào 4 phong bì đã ghi địa chỉ (mỗi phong bì một lá, mọi cách bỏ đồng khả năng). Dùng công thức bao hàm – loại trừ, tính xác suất không lá thư nào vào đúng phong bì của nó.
+
+<DapSo gia_tri="3/8" />
+
+<LoiGiai>
+
+**Bước 1.** $\Omega$ là tập các hoán vị của 4 lá thư, $|\Omega| = 4! = 24$. Gọi $A_i$: "lá thư $i$ vào đúng phong bì".
+
+**Bước 2.** Với $k$ chỉ số cố định $i_1 < \dots < i_k$, biến cố $A_{i_1}\cdots A_{i_k}$ gồm các hoán vị giữ nguyên $k$ lá đó, các lá còn lại tuỳ ý: $(4-k)!$ hoán vị. Vậy $P(A_{i_1}\cdots A_{i_k}) = \dfrac{(4-k)!}{4!}$, và có $C_4^k$ bộ chỉ số như vậy. Tổng tương ứng trong công thức bao hàm – loại trừ là $C_4^k\dfrac{(4-k)!}{4!} = \dfrac{1}{k!}$.
+
+**Bước 3.**
+$$P(A_1\cup A_2\cup A_3\cup A_4) = \frac{1}{1!} - \frac{1}{2!} + \frac{1}{3!} - \frac{1}{4!} = 1 - \frac12 + \frac16 - \frac1{24} = \frac{15}{24}.$$
+
+**Bước 4.** $P(\text{không lá nào đúng}) = 1 - \dfrac{15}{24} = \dfrac{9}{24} = \dfrac38$. (Kiểm tra bằng liệt kê: có đúng 9 hoán vị không có điểm bất động của 4 phần tử.)
+
+Với $n$ lá thư, cùng lập luận cho $\sum_{k=0}^n \frac{(-1)^k}{k!} \to e^{-1} \approx 0{,}3679$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng xác suất cổ điển khi các kết quả không đồng khả năng">
+
+"Ngày mai trời mưa hoặc không mưa, nên xác suất mưa là $\tfrac12$" là sai: hai kết quả không đồng khả năng. Công thức $|A|/|\Omega|$ chỉ đúng khi mọi kết quả trong $\Omega$ có cùng khả năng; hãy luôn tự hỏi không gian mẫu mình chọn có tính đối xứng đó không.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng xác suất của các biến cố không xung khắc">
+
+$P(A\cup B) = P(A) + P(B)$ chỉ đúng khi $AB = \varnothing$. Ví dụ: chọn số từ 1 đến 100, xác suất chia hết cho 2 hoặc 3 không phải $0{,}5 + 0{,}33 = 0{,}83$ mà là $0{,}67$, vì các bội của 6 bị đếm hai lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="xác suất bằng 0 không có nghĩa là không thể">
+
+Trong xác suất hình học, chọn một điểm trên đoạn $[0,1]$ thì xác suất trúng đúng điểm $0{,}5$ bằng $0$, nhưng biến cố đó vẫn có thể xảy ra. Tương tự $P(A) = 1$ không có nghĩa $A = \Omega$. Đừng suy từ $P(A) = 0$ ra $A = \varnothing$.
+
+</SaiLam>

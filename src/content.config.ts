@@ -109,9 +109,12 @@ const deThi = defineCollection({
     mon: z.string(),
     loai_ky_thi: z.enum(LOAI_KY_THI),
     nam_hoc: z.string().regex(/^\d{4}-\d{4}$/),
-    hoc_ky: z.union([z.literal(1), z.literal(2), z.literal(3)]),
-    ma_de: z.string(),
-    thoi_gian: z.number().int().positive(),
+    /** bỏ trống nếu đề gốc không ghi (không suy đoán) */
+    hoc_ky: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+    /** bỏ trống nếu đề gốc không ghi */
+    ma_de: z.string().optional(),
+    /** phút; bỏ trống nếu đề gốc không ghi – trang luyện đề khi đó đếm xuôi */
+    thoi_gian: z.number().int().positive().optional(),
     tai_lieu: z.string(),
     giu_cho: z.boolean().default(false),
     ghi_chu: z.string().optional(),
