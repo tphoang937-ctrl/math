@@ -86,7 +86,7 @@ export default function HuongGiamGradient({ preset = 'bat-det', presets, diem }:
           </p>
         </>
       }
-      note={`Kéo điểm xuất phát x₀. Mỗi đoạn là một bước theo hướng −∇f, vuông góc với đường mức tại điểm đầu đoạn. Hình phải là đường mất mát log₁₀(f(x_k) − f*) theo k. ${M.ghiChu}`}
+      note={`Kéo điểm xuất phát x₀. Mỗi đoạn là một bước theo hướng −∇f, vuông góc với đường mức tại điểm đầu đoạn. Hình thứ hai (bên phải trên màn rộng, bên dưới trên điện thoại) là đường mất mát log₁₀(f(x_k) − f*) theo k. ${M.ghiChu}`}
     >
       <div class="mc-doi">
         <BanDoDuongMuc luoi={luoi} x={M.x} y={M.y} z={M.z} soMuc={M.soMuc} nhan={`Quỹ đạo hướng giảm gradient trên đường mức của ${M.ten}`}>
