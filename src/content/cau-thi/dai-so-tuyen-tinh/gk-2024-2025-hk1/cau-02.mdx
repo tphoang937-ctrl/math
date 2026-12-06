@@ -1,0 +1,39 @@
+---
+de_thi: dai-so-tuyen-tinh/gk-2024-2025-hk1
+so_cau: 2
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Tính hạng của ma trận sau:
+
+$$
+A = \begin{pmatrix} -2 & -8 & 5 & 1 \\ 3 & 5 & -2 & 4 \\ 1 & -3 & 3 & 5 \\ -3 & 1 & -1 & 2 \end{pmatrix}.
+$$
+
+<LoiGiai>
+
+**Bước 1.** Đưa hàng 3 (phần tử đầu bằng 1) lên đầu ($h_1 \leftrightarrow h_3$), rồi khử cột 1:
+
+$$
+A \xrightarrow{h_1 \leftrightarrow h_3}
+\begin{pmatrix} 1 & -3 & 3 & 5 \\ 3 & 5 & -2 & 4 \\ -2 & -8 & 5 & 1 \\ -3 & 1 & -1 & 2 \end{pmatrix}
+\xrightarrow[h_4 \to h_4 + 3h_1]{h_2 \to h_2 - 3h_1,\ h_3 \to h_3 + 2h_1}
+\begin{pmatrix} 1 & -3 & 3 & 5 \\ 0 & 14 & -11 & -11 \\ 0 & -14 & 11 & 11 \\ 0 & -8 & 8 & 17 \end{pmatrix}.
+$$
+
+**Bước 2.** Hàng 3 là số đối của hàng 2: $h_3 \to h_3 + h_2$ cho hàng 0. Với hàng 4, thay bằng $7h_4 + 4h_2$:
+
+$$
+\xrightarrow[h_4 \to 7h_4 + 4h_2]{h_3 \to h_3 + h_2}
+\begin{pmatrix} 1 & -3 & 3 & 5 \\ 0 & 14 & -11 & -11 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 12 & 75 \end{pmatrix}
+\xrightarrow{h_3 \leftrightarrow h_4}
+\begin{pmatrix} 1 & -3 & 3 & 5 \\ 0 & 14 & -11 & -11 \\ 0 & 0 & 12 & 75 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+(Hàng 4: $7 \cdot (-8, 8, 17) + 4 \cdot (14, -11, -11) = (0, 12, 75)$ ở các cột 2–4.)
+
+**Bước 3.** Ma trận bậc thang có 3 hàng khác 0, nên $r(A) = 3$.
+
+</LoiGiai>

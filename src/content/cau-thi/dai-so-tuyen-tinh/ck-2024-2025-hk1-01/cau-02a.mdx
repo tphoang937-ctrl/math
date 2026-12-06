@@ -1,0 +1,45 @@
+---
+de_thi: dai-so-tuyen-tinh/ck-2024-2025-hk1-01
+so_cau: 2
+y: a
+diem: 2.5
+bai: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho hệ phương trình
+
+$$
+\begin{cases} 2x_1 + mx_2 + 5x_3 = -3 \\ 3x_1 - 2x_2 + 4mx_3 = -8 \\ x_1 + 4x_2 + 6x_3 = 2 \end{cases}
+$$
+
+trong đó $m$ là tham số.
+
+a) Giải hệ phương trình trên khi $m = 1$.
+
+*(Điểm 2,5 ghi trên đề là của cả câu 2, gồm ý a và ý b.)*
+
+<LoiGiai>
+
+**Bước 1.** Với $m = 1$, đưa phương trình thứ ba (hệ số $x_1$ bằng 1) lên đầu:
+
+$$
+\left(\begin{array}{ccc|c} 2 & 1 & 5 & -3 \\ 3 & -2 & 4 & -8 \\ 1 & 4 & 6 & 2 \end{array}\right)
+\xrightarrow{h_1 \leftrightarrow h_3}
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 3 & -2 & 4 & -8 \\ 2 & 1 & 5 & -3 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - 2h_1]{h_2 \to h_2 - 3h_1}
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 0 & -14 & -14 & -14 \\ 0 & -7 & -7 & -7 \end{array}\right).
+$$
+
+**Bước 2.** $h_2 \to -\tfrac{1}{14}h_2$ được $(0, 1, 1 \mid 1)$; rồi $h_3 \to h_3 + 7h_2$ được hàng $0$:
+
+$$
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{array}\right).
+$$
+
+**Bước 3.** Hai trụ, ba ẩn, không có hàng $0 = c \ne 0$: vô số nghiệm, ẩn tự do $x_3 = t$. Hàng 2: $x_2 = 1 - t$. Hàng 1: $x_1 = 2 - 4(1 - t) - 6t = -2 - 2t$.
+
+**Bước 4.** Nghiệm tổng quát $(x_1, x_2, x_3) = (-2 - 2t,\ 1 - t,\ t)$, $t \in \mathbb{R}$. Thử $t = 0$: $(-2, 1, 0)$: $-4 + 1 + 0 = -3$; $-6 - 2 + 0 = -8$; $-2 + 4 + 0 = 2$.
+
+</LoiGiai>
