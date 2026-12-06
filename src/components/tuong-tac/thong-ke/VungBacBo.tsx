@@ -86,7 +86,7 @@ export default function VungBacBo({
           )}
         </>
       }
-      note="Vùng đỏ: miền bác bỏ, diện tích đúng bằng α (xác suất sai lầm loại I). Vùng xanh dương: p-value, diện tích phần đuôi tính từ giá trị quan sát theo chiều của H₁. Giá trị quan sát rơi vào miền đỏ ⇔ p-value < α. Khi bật H₁: vùng cam dưới đường cong thứ hai là β (sai lầm loại II)."
+      note="Vùng đỏ: miền bác bỏ, diện tích đúng bằng α (xác suất sai lầm loại I). Vùng xanh dương: p-value, diện tích phần đuôi tính từ giá trị quan sát theo chiều của H₁. Giá trị quan sát rơi vào miền đỏ ⇔ p-value < α. Khi bật H₁: vùng tím dưới đường cong nét đứt là β (sai lầm loại II)."
     >
       <Plot x={[-L, L]} y={[0, yMax]} width={560} height={240} label="Phân phối của thống kê kiểm định" xLabel={ky} yLabel="">
         {phia !== 'phai' && <Polygon points={vung(f, -L, phia === 'hai' ? -c : c)} tone="xau" opacity={0.4} />}

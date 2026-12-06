@@ -3,7 +3,6 @@ import { Demo, Plot, Polygon, FunctionGraph, Slider, Select } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { binomialPmf, normalPdf } from '../xac-suat/lib/phan-phoi';
 import { nhiThucChinhXac, zTiLe, type Phia } from './lib/kiem-dinh';
-import { phanVi } from './lib/bang-tra';
 import './thong-ke.css';
 
 /**
@@ -44,7 +43,7 @@ export default function NhiThucDuoi({ n: n0 = 400, p0: p00 = 0.7, k: k0 = 260, p
       readout={
         <>
           <p class="tk-so">
-            p̂ = {kk}/{n} = {fmt(kk / n, 4)}; khi H₀: p = {fmt(p0, 2)} đúng, X ~ B({n}; {fmt(p0, 2)}), E(X) = {fmt(m, 2)}.
+            Tỉ lệ mẫu k/n = {kk}/{n} = {fmt(kk / n, 4)}; khi H₀: p = {fmt(p0, 2)} đúng, X ~ B({n}; {fmt(p0, 2)}), E(X) = {fmt(m, 2)}.
           </p>
           <p>
             <strong>
@@ -52,12 +51,12 @@ export default function NhiThucDuoi({ n: n0 = 400, p0: p00 = 0.7, k: k0 = 260, p
             </strong>
           </p>
           <p class="tk-so">
-            Xấp xỉ chuẩn: z = {fmt(z.z, 3)} (bằng (p̂ − p₀)/√(p₀(1 − p₀)/n)), p-value ≈ {fmt(pz, 4)}
+            Xấp xỉ chuẩn: z = {fmt(z.z, 3)} (bằng (k/n − p₀)/√(p₀(1 − p₀)/n)), p-value ≈ {fmt(pz, 4)}
             {dk ? '' : ' (không dùng được: cần np₀ ≥ 5 và n(1 − p₀) ≥ 5)'}
           </p>
         </>
       }
-      note={`Mỗi cột là P(X = x). Cột đỏ thuộc đuôi được cộng vào p-value. Đường cong là mật độ chuẩn N(np₀; np₀(1 − p₀)) dùng cho xấp xỉ. Với z_{0,05} = ${fmt(phanVi('z', 0.95), 3)}: n nhỏ hoặc p₀ gần 0, 1 thì xấp xỉ kém.`}
+      note="Mỗi cột là P(X = x). Cột đỏ thuộc đuôi được cộng vào p-value. Đường cong là mật độ chuẩn N(np₀; np₀(1 − p₀)) dùng cho xấp xỉ: khi n nhỏ hoặc p₀ gần 0 hay 1, đường cong lệch khỏi các cột và hai p-value khác nhau rõ."
     >
       <Plot x={[lo - 0.5, hi + 0.5]} y={[0, yMax]} width={560} height={230} label="Phân phối nhị thức khi H₀ đúng" xLabel="x" yLabel="">
         {Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).map((x) => {

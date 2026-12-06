@@ -1,0 +1,361 @@
+---
+mo_ta: Kiểm định giả thuyết về trung bình tổng thể – kiểm định z khi biết σ, kiểm định t một mẫu khi chưa biết σ, điều kiện áp dụng; đọc và tự tính lại bảng One-Sample Statistics và One-Sample Test của SPSS.
+thoi_luong: 80
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương IV, §2 Kiểm định giả thuyết về trung bình, tr. 94–103"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 02 Kiểm định trung bình một mẫu One-Sample T Test; Bài thực hành / Bài 02, Bài 03, Bài 04; Chỉ số / 04, 05, 07, 08, 09, 10"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Phần kiểm định giả thuyết về trị trung bình của tổng thể (One-Sample T-test)"
+cap_nhat: 2026-12-06
+---
+
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+import VungBacBo from '../../../../components/tuong-tac/thong-ke/VungBacBo.tsx';
+
+## Trực giác
+
+Muốn biết trung bình tổng thể $\mu$ có bằng một giá trị $\mu_0$ (con số trong báo cáo, thông số thiết kế…) hay không, ta xem trung bình mẫu $\bar x$ cách $\mu_0$ bao xa. Nhưng "xa" phải đo bằng thước của sai số lấy mẫu: chênh 4 giây là nhiều nếu $\bar x$ chỉ dao động cỡ 0,5 giây giữa các mẫu, là ít nếu nó dao động cỡ 5 giây.
+
+Thước đó là **sai số chuẩn** $S/\sqrt n$. Thống kê kiểm định
+
+$$
+t = \frac{\bar x - \mu_0}{S/\sqrt n}
+$$
+
+cho biết $\bar x$ lệch khỏi $\mu_0$ bao nhiêu **lần** sai số chuẩn. Lệch khoảng 2 lần trở lên thì thường đã hiếm khi $H_0$ đúng (ở mức 5%).
+
+Bảng One-Sample Test của SPSS chỉ là phép tính này, kèm p-value và khoảng tin cậy. Hầu hết các ô có thể tính lại bằng tay từ bảng One-Sample Statistics.
+
+## Minh hoạ tương tác
+
+**Đọc bảng SPSS.** Bảng dựng từ số liệu tóm tắt của thời gian chờ ở quầy tính tiền ($n = 100$, $\bar x = 44{,}2$, $S = 22{,}749$), giá trị kiểm định 30 giây. Bấm vào từng ô để xem ô đó là gì, công thức và phép thay số; ô Mean, Std. Deviation cần dữ liệu gốc, các ô còn lại tính được từ bảng thứ nhất.
+
+<BangSPSS client:visible mau="one-sample-t" so_lieu={{ ten: 'Thời gian chờ', n: 100, mean: 44.2, s: 22.749, mu0: 30 }} />
+
+**Tự tính rồi kiểm tra.** Thời gian ngủ (phút) của 120 sinh viên, giá trị kiểm định 420 phút. Các ô "?" bị che: tự tính sai số chuẩn, $t$, Mean Difference và khoảng tin cậy rồi bấm để so.
+
+<BangSPSS client:visible mau="one-sample-t" so_lieu={{ ten: 'Thời gian ngủ', n: 120, mean: 410.2333, s: 47.543, mu0: 420 }} an={['se', 't', 'df', 'md', 'ci']} tieu_de="Luyện tập: tự điền các ô bị che" />
+
+**Đặt $t$ lên phân phối.** Với $t = -2{,}250$, df $= 119$: chọn đối thuyết phía trái ("ngủ ít hơn 7 giờ") và so p-value với hai phía.
+
+<VungBacBo client:visible phan_phoi="t" df={119} phia="trai" alpha={0.05} gia_tri={-2.25} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kiểm định z cho trung bình (đã biết σ)">
+
+Tổng thể chuẩn, hoặc $n \ge 30$, đã biết $\sigma$. Kiểm định $H_0: \mu = \mu_0$ dùng
+
+$$
+Z = \frac{\bar X - \mu_0}{\sigma/\sqrt n} \sim N(0; 1) \quad \text{khi } H_0 \text{ đúng}.
+$$
+
+Miền bác bỏ mức $\alpha$: $\lvert z\rvert > z_{\alpha/2}$ (hai phía), $z < -z_\alpha$ (trái), $z > z_\alpha$ (phải).
+
+</DinhLy>
+
+<DinhLy tieu_de="kiểm định t một mẫu (chưa biết σ)">
+
+Tổng thể chuẩn (hoặc $n$ đủ lớn), chưa biết $\sigma$. Khi $H_0: \mu = \mu_0$ đúng,
+
+$$
+T = \frac{\bar X - \mu_0}{S/\sqrt n} \sim t(n - 1).
+$$
+
+Miền bác bỏ mức $\alpha$: $\lvert t\rvert > t_{\alpha/2;\,n-1}$ (hai phía), $t < -t_{\alpha;\,n-1}$ (trái), $t > t_{\alpha;\,n-1}$ (phải). p-value tính từ phân phối $t(n-1)$.
+
+</DinhLy>
+
+<LuuY tieu_de="điều kiện áp dụng">
+
+- $n < 30$: cần tổng thể (xấp xỉ) chuẩn. Kiểm tra bằng biểu đồ hoặc Shapiro–Wilk (Sig. $> 0{,}05$ thì chưa bác bỏ tính chuẩn). Dữ liệu lệch mạnh, mẫu nhỏ thì dùng kiểm định phi tham số cho trung vị.
+- $n \ge 30$: nhờ định lý giới hạn trung tâm, $\bar X$ xấp xỉ chuẩn, kiểm định $t$ dùng được kể cả khi Shapiro–Wilk bác bỏ tính chuẩn (trừ khi dữ liệu có ngoại lai cực đoan).
+- Các quan sát phải độc lập (mẫu ngẫu nhiên).
+- Với $n$ lớn, $t_{\alpha/2;\,n-1} \approx z_{\alpha/2}$ (ví dụ $t_{0{,}025;\,99} = 1{,}984$ so với $1{,}960$).
+
+</LuuY>
+
+<TinhChat tieu_de="các ô của bảng One-Sample Test">
+
+Từ $n$, $\bar x$, $S$ và Test Value $\mu_0$:
+
+| Ô SPSS | Công thức |
+|---|---|
+| Std. Error Mean | $\mathrm{SE} = S/\sqrt n$ |
+| Mean Difference | $\bar x - \mu_0$ |
+| t | $\text{Mean Difference}/\mathrm{SE}$ |
+| df | $n - 1$ |
+| Sig. (2-tailed) | $P(\lvert T\rvert \ge \lvert t\rvert)$, $T \sim t(n-1)$, cần bảng hoặc máy |
+| 95% CI of the Difference | $\text{Mean Difference} \pm t_{0{,}025;\,n-1}\cdot \mathrm{SE}$ |
+
+Khoảng tin cậy trong bảng là cho $\mu - \mu_0$; cộng $\mu_0$ vào hai đầu để được khoảng cho $\mu$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Đọc và kiểm tra bảng One-Sample (giá trị kiểm định 30)">
+
+Bảng ở minh hoạ thứ nhất: $n = 100$, Mean $= 44{,}20$, Std. Deviation $= 22{,}749$, Std. Error Mean $= 2{,}275$; Test Value $= 30$: $t = 6{,}242$, df $= 99$, Sig. $= .000$, Mean Difference $= 14{,}200$, CI $(9{,}69;\ 18{,}71)$. Báo cáo nói thời gian chờ trung bình là 30 giây. Kiểm định ở mức 5%.
+
+**Nguồn gốc.** $\mathrm{SE} = 22{,}749/\sqrt{100} = 2{,}2749$; $\text{MD} = 44{,}2 - 30 = 14{,}2$; $t = 14{,}2/2{,}2749 = 6{,}242$; df $= 99$; $t_{0{,}025;\,99} = 1{,}984$, CI $= 14{,}2 \pm 1{,}984 \cdot 2{,}2749 = 14{,}2 \pm 4{,}51 = (9{,}69;\ 18{,}71)$.
+
+**Bước 1.** $H_0: \mu = 30$; $H_1: \mu \ne 30$.
+
+**Bước 2.** $n = 100 \ge 30$: kiểm định $t$ dùng được dù thời gian chờ không chuẩn (Shapiro–Wilk của dữ liệu này cho Sig. $= 0{,}009$).
+
+**Bước 3.** Sig. $< 0{,}001 < 0{,}05$; khoảng tin cậy của hiệu nằm hẳn trên 0.
+
+**Bước 4.** Bác bỏ $H_0$: thời gian chờ trung bình khác 30 giây; cụ thể cao hơn, khoảng tin cậy 95% của $\mu$ là $(39{,}69;\ 48{,}71)$ giây. Báo cáo không đáng tin.
+
+</ViDu>
+
+<ViDu tieu_de="2. Tính tay từ dữ liệu gốc">
+
+Nhãn ghi mỗi hộp sữa có 20 g đường. Đo 10 hộp được (g): 20,6; 19,8; 21,2; 20,9; 20,4; 21,5; 20,1; 20,8; 19,9; 21,0. Giả sử lượng đường có phân phối chuẩn. Ở mức 5%, lượng đường trung bình có **nhiều hơn** nhãn ghi không?
+
+**Bước 1.** $H_0: \mu = 20$; $H_1: \mu > 20$.
+
+**Bước 2.** $n = 10$ nhỏ, tổng thể chuẩn, chưa biết $\sigma$: kiểm định $t$ với df $= 9$.
+
+**Bước 3.** $\bar x = 206{,}2/10 = 20{,}62$. $\sum (x_i - \bar x)^2 = 2{,}876$, $S^2 = 2{,}876/9 = 0{,}31956$, $S = 0{,}5653$. $\mathrm{SE} = 0{,}5653/\sqrt{10} = 0{,}17876$.
+
+$$
+t = \frac{20{,}62 - 20}{0{,}17876} = 3{,}468 .
+$$
+
+**Bước 4.** $t_{0{,}05;\,9} = 1{,}833$; $3{,}468 > 1{,}833$ nên bác bỏ $H_0$. (p-value một phía $= 0{,}0035$; SPSS sẽ in Sig. (2-tailed) $= .007$.) Kết luận: ở mức 5%, lượng đường trung bình nhiều hơn 20 g.
+
+</ViDu>
+
+<ViDu tieu_de="3. Một phía từ bảng SPSS (thời gian ngủ)">
+
+Thời gian ngủ của 120 sinh viên: Mean $= 410{,}23$ phút, Std. Deviation $= 47{,}543$. Có ý kiến cho rằng sinh viên ngủ trung bình **ít hơn 7 giờ** (420 phút). Kiểm định ở mức 5%.
+
+**Bước 1.** $H_0: \mu = 420$; $H_1: \mu < 420$.
+
+**Bước 2.** $n = 120$ lớn, kiểm định $t$, df $= 119$.
+
+**Bước 3.** $\mathrm{SE} = 47{,}543/\sqrt{120} = 4{,}340$; $\text{MD} = -9{,}767$; $t = -9{,}767/4{,}340 = -2{,}250$. SPSS in Sig. (2-tailed) $= .026$. $t < 0$ đúng chiều $H_1$ nên $p_1 = 0{,}026/2 = 0{,}013 < 0{,}05$. (Hoặc: $t_{0{,}05;\,119} = 1{,}658$, $-2{,}250 < -1{,}658$.)
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, sinh viên ngủ trung bình ít hơn 7 giờ mỗi đêm. Khoảng tin cậy 95% của hiệu là $(-18{,}36;\ -1{,}17)$, tức trung bình thấp hơn 420 phút khoảng 1 tới 18 phút.
+
+</ViDu>
+
+<ViDu tieu_de="4. Ô nào tính được, ô nào không">
+
+Một đề cho bảng One-Sample Test với $t = 1{,}846$, df $= 99$, Mean Difference $= 4{,}2$, Test Value $= 40$ nhưng **che** bảng Statistics. Khôi phục những gì có thể.
+
+**Bước 1.** $n = \text{df} + 1 = 100$; $\bar x = \mu_0 + \text{MD} = 44{,}2$.
+
+**Bước 2.** $\mathrm{SE} = \text{MD}/t = 4{,}2/1{,}846 = 2{,}275$; $S = \mathrm{SE}\cdot\sqrt n = 2{,}275 \cdot 10 = 22{,}75$.
+
+**Bước 3.** Khoảng tin cậy: $4{,}2 \pm 1{,}984 \cdot 2{,}275 = (-0{,}31;\ 8{,}71)$.
+
+Ngược lại, Sig. thì chỉ đọc bảng $t$ được một khoảng ($t_{0{,}05;\,99} = 1{,}660 < 1{,}846 < 1{,}984 = t_{0{,}025;\,99}$ nên $0{,}05 < p_2 < 0{,}10$), giá trị chính xác $0{,}068$ cần máy tính.
+
+</ViDu>
+
+<ViDu tieu_de="5. Biết σ hay không: z hay t">
+
+Một dây chuyền cho thanh thép dài trung bình 120 cm, máy đo cho biết độ lệch chuẩn $\sigma = 0{,}8$ cm (ổn định từ lâu). Sau bảo trì, đo 16 thanh có $\bar x = 120{,}45$ cm, $S = 1{,}1$ cm. Kiểm định $H_0: \mu = 120$, $H_1: \mu \ne 120$ ở mức 5%, tổng thể chuẩn.
+
+**Cách 1 (tin $\sigma = 0{,}8$ vẫn đúng sau bảo trì).** $z = \frac{0{,}45}{0{,}8/4} = 2{,}25 > 1{,}96$: bác bỏ $H_0$.
+
+**Cách 2 (không tin, dùng $S$).** $t = \frac{0{,}45}{1{,}1/4} = 1{,}636 < t_{0{,}025;\,15} = 2{,}131$: chưa bác bỏ $H_0$.
+
+**Nhận xét.** Bảo trì có thể làm thay đổi cả độ phân tán ($S = 1{,}1$ lớn hơn hẳn 0,8), nên giả định "đã biết σ" khó đứng vững; cách 2 an toàn hơn. SPSS One-Sample T Test luôn dùng $S$ (cách 2).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+One-Sample T Test trên mẫu 25 quan sát. Cột df của bảng One-Sample Test bằng bao nhiêu?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm định $t$ một mẫu có $\mathrm{df} = n - 1$ (mất một bậc tự do khi ước lượng $\mu$ bằng $\bar x$ để tính $S$).
+
+**Bước 2.** $\mathrm{df} = 25 - 1 = 24$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Mẫu $n = 36$ có độ lệch chuẩn $S = 12$. Tính ô Std. Error Mean.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = S/\sqrt n$.
+
+**Bước 2.** $\mathrm{SE} = 12/\sqrt{36} = 12/6 = 2$.
+
+**Lưu ý.** SE đo độ dao động của trung bình mẫu, nhỏ hơn $S$ (độ phân tán của từng quan sát) $\sqrt n$ lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Mẫu $n = 36$, $\bar x = 52{,}4$, $S = 6$. Tính thống kê $t$ cho $H_0: \mu = 50$.
+
+<DapSo gia_tri="2,4" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = 6/\sqrt{36} = 1$; $\text{Mean Difference} = 52{,}4 - 50 = 2{,}4$.
+
+**Bước 2.** $t = 2{,}4/1 = 2{,}4$, df $= 35$.
+
+**Bước 3.** So sánh: $t_{0{,}025;\,35} = 2{,}030 < 2{,}4$, nên kiểm định hai phía bác bỏ $H_0$ ở mức 5% (p-value $\approx 0{,}022$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Mẫu 12 quan sát về thu nhập, biểu đồ cho thấy lệch phải rất mạnh, Shapiro–Wilk Sig. $= 0{,}003$. Lựa chọn hợp lý để kiểm định về mức thu nhập điển hình là:
+
+<TracNghiem lua_chon={["Vẫn dùng One-Sample T Test vì SPSS luôn chạy được", "Dùng kiểm định z vì đã có S", "Dùng kiểm định phi tham số cho trung vị (hoặc tăng cỡ mẫu)", "Bỏ các quan sát lớn rồi dùng kiểm định t"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm định $t$ cần tổng thể xấp xỉ chuẩn khi $n < 30$. Ở đây $n = 12$ và Sig. Shapiro–Wilk $= 0{,}003 < 0{,}05$: bác bỏ tính chuẩn.
+
+**Bước 2.** Mẫu nhỏ nên không dựa vào định lý giới hạn trung tâm được; $Z$ với $S$ cũng không cứu được vì vấn đề nằm ở phân phối của $\bar X$.
+
+**Bước 3.** Xoá quan sát "khó chịu" là sai phương pháp. Hợp lý là kiểm định phi tham số cho trung vị (bài Kiểm định phi tham số) hoặc thu thêm dữ liệu.
+
+**Kết luận.** Đáp án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Huyết áp tâm thu (mmHg) của 8 bệnh nhân sau khi dùng một loại thuốc: 118, 125, 131, 122, 128, 135, 120, 127. Giả sử tổng thể chuẩn. Ở mức 5%, huyết áp trung bình có **cao hơn** 120 mmHg không? Tính giá trị $t$ (3 chữ số thập phân) và kết luận.
+
+<DapSo gia_tri="2,853" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: \mu = 120$; $H_1: \mu > 120$. Tổng thể chuẩn, $n = 8$, chưa biết $\sigma$: kiểm định $t$, df $= 7$.
+
+**Bước 2.** $\bar x = 1006/8 = 125{,}75$. Các độ lệch $x_i - \bar x$: $-7{,}75;\ -0{,}75;\ 5{,}25;\ -3{,}75;\ 2{,}25;\ 9{,}25;\ -5{,}75;\ 1{,}25$; tổng bình phương $= 227{,}5$. $S^2 = 227{,}5/7 = 32{,}5$, $S = 5{,}701$.
+
+**Bước 3.** $\mathrm{SE} = 5{,}701/\sqrt 8 = 2{,}0156$; $t = 5{,}75/2{,}0156 = 2{,}853$.
+
+**Bước 4.** $t_{0{,}05;\,7} = 1{,}895 < 2{,}853$: bác bỏ $H_0$ (p-value một phía $\approx 0{,}012$). Ở mức 5%, huyết áp tâm thu trung bình cao hơn 120 mmHg.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Bảng One-Sample Statistics: $N = 50$, Mean $= 72{,}6$, Std. Deviation $= 8{,}4$; Test Value $= 70$. Tính ô $t$ (3 chữ số thập phân), cận dưới của 95% CI và kết luận kiểm định hai phía ở mức 5% (cho $t_{0{,}025;\,49} = 2{,}010$).
+
+<DapSo gia_tri="2,189" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = 8{,}4/\sqrt{50} = 1{,}1879$; Mean Difference $= 72{,}6 - 70 = 2{,}6$; df $= 49$.
+
+**Bước 2.** $t = 2{,}6/1{,}1879 = 2{,}189$.
+
+**Bước 3.** 95% CI: $2{,}6 \pm 2{,}010 \cdot 1{,}1879 = 2{,}6 \pm 2{,}387 = (0{,}21;\ 4{,}99)$; cận dưới $\approx 0{,}21$.
+
+**Bước 4.** $\lvert t\rvert = 2{,}189 > 2{,}010$ và khoảng không chứa 0: bác bỏ $H_0: \mu = 70$ (p-value hai phía $\approx 0{,}033$). Trung bình tổng thể khác 70, cụ thể lớn hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Một bảng One-Sample Test bị mất bảng Statistics, chỉ còn $t = 2{,}5$, df $= 24$, Mean Difference $= 3$. Tìm độ lệch chuẩn mẫu $S$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $n = \mathrm{df} + 1 = 25$.
+
+**Bước 2.** $t = \text{MD}/\mathrm{SE}$ nên $\mathrm{SE} = 3/2{,}5 = 1{,}2$.
+
+**Bước 3.** $\mathrm{SE} = S/\sqrt n$ nên $S = 1{,}2 \cdot \sqrt{25} = 6$.
+
+**Kiểm tra.** $t = 3/(6/5) = 2{,}5$. Đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Bảng One-Sample Test ($n = 120$) chỉ còn đọc được khoảng tin cậy 95% của hiệu: $(1{,}64;\ 18{,}83)$. Cho $t_{0{,}025;\,119} = 1{,}980$. Khôi phục Mean Difference, sai số chuẩn và giá trị $t$ (2 chữ số thập phân).
+
+<DapSo gia_tri="2,36" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** Khoảng đối xứng quanh Mean Difference: $\text{MD} = (1{,}64 + 18{,}83)/2 = 10{,}235$.
+
+**Bước 2.** Nửa độ rộng $= (18{,}83 - 1{,}64)/2 = 8{,}595 = 1{,}980 \cdot \mathrm{SE}$, nên $\mathrm{SE} = 8{,}595/1{,}980 = 4{,}341$.
+
+**Bước 3.** $t = 10{,}235/4{,}341 = 2{,}36$, df $= 119$.
+
+**Bước 4.** Đối chiếu: đây là thời gian ngủ với Test Value 400 (bảng gốc in $t = 2{,}358$; chênh nhỏ do hai đầu khoảng đã làm tròn). Khoảng không chứa 0 nên kiểm định hai phía bác bỏ $H_0$ ở mức 5%.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm Std. Deviation với Std. Error Mean">
+
+$t$ chia cho **sai số chuẩn** $S/\sqrt n$, không chia cho $S$. Chia cho $S$ làm $t$ nhỏ đi $\sqrt n$ lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng df = n">
+
+Kiểm định $t$ một mẫu có df $= n - 1$. Ngược lại, gặp bảng chỉ có df thì $n = \text{df} + 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc khoảng tin cậy của hiệu như khoảng của μ">
+
+95% CI of the Difference là khoảng cho $\mu - \mu_0$. Khoảng $(9{,}69;\ 18{,}71)$ với Test Value 30 nghĩa là $\mu \in (39{,}69;\ 48{,}71)$, không phải $\mu \in (9{,}69;\ 18{,}71)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="bỏ qua điều kiện khi mẫu nhỏ">
+
+Với $n < 30$ phải nói tổng thể (xấp xỉ) chuẩn; không có điều kiện này thì kết luận của kiểm định $t$ có thể sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận không có ngữ cảnh">
+
+"Bác bỏ $H_0$" chưa phải kết luận. Viết lại bằng lời của đề: "ở mức 5%, thời gian chờ trung bình cao hơn 30 giây; báo cáo không đáng tin".
+
+</SaiLam>
