@@ -1,0 +1,494 @@
+---
+mo_ta: Tích phân trên khoảng vô hạn (loại 1) và tích phân của hàm không bị chặn (loại 2) định nghĩa bằng giới hạn của tích phân thường. Tích phân mẫu ∫ dx/xᵖ, tiêu chuẩn so sánh, so sánh giới hạn, hội tụ tuyệt đối và bán hội tụ.
+thoi_luong: 110
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 2, §2 Tích phân suy rộng, mục 2.1–2.2 (tr. 51–58)"
+cap_nhat: 2026-12-06
+---
+
+import TichPhanSuyRong from '../../../../components/tuong-tac/giai-tich-1/TichPhanSuyRong.astro';
+
+## Trực giác
+
+Tích phân Riemann chỉ được định nghĩa cho hàm **bị chặn** trên **đoạn** $[a; b]$. Nhưng nhiều câu hỏi tự nhiên vượt ra ngoài khuôn khổ đó:
+
+- Miền dưới đồ thị $y = e^{-x}$ kéo dài vô tận sang phải. Nó có diện tích hữu hạn không?
+- Hàm $\frac{1}{\sqrt x}$ vọt lên vô cùng khi $x \to 0^+$. Miền dưới đồ thị trên $(0; 1]$ có diện tích hữu hạn không?
+
+Cách làm chung: tính tích phân trên phần "an toàn" $[a; b]$ hoặc $[\varepsilon; 1]$, rồi cho $b \to +\infty$ hoặc $\varepsilon \to 0^+$. Nếu giá trị ổn định về một số hữu hạn, ta nói tích phân **hội tụ**; nếu không, **phân kỳ**. Điều thú vị là diện tích của một miền **không bị chặn** vẫn có thể hữu hạn: chỉ cần đồ thị tiến về $0$ (hoặc vọt lên) **đủ nhanh**. Tích phân $\int dx/x^p$ là thước đo "đủ nhanh" đó.
+
+Trong xác suất, gần như mọi tích phân đều là tích phân suy rộng: điều kiện $\int_{-\infty}^{+\infty}f(x)\,dx = 1$ của hàm mật độ, kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x f(x)\,dx$, hàm Gamma trong phân phối Gamma và chi bình phương. Có những phân phối mà kỳ vọng **không tồn tại** vì tích phân phân kỳ (ví dụ 6).
+
+## Minh hoạ tương tác
+
+Chọn $\int_1^{+\infty}dx/x^p$, đặt "Số mũ p" rồi kéo "Cận b" ra xa (thanh trượt theo thang log, tới $10^5$). Đồ thị dưới vẽ giá trị $I(b)$ theo $\lg b$: với $p > 1$ nó nằm ngang dần về đường nét đứt (giới hạn $\frac{1}{p - 1}$); với $p \le 1$ nó tăng mãi. Chuyển sang $\int_0^1dx/x^p$ và kéo "Cận ε" về $0$: lần này hội tụ khi $p < 1$, ngược với loại 1. Mẫu $\ln x$ cho thấy hàm không bị chặn vẫn có thể có tích phân hội tụ.
+
+<TichPhanSuyRong preset="p-loai-1" />
+
+## Định nghĩa
+
+### Tích phân suy rộng loại 1: khoảng vô hạn
+
+<DinhNghia tieu_de="tích phân suy rộng loại 1">
+
+1. Cho $f$ khả tích trên mọi đoạn $[a; b]$ với $b > a$. Nếu giới hạn
+$$
+\int_a^{+\infty}f(x)\,dx = \lim_{b\to+\infty}\int_a^b f(x)\,dx
+$$
+tồn tại hữu hạn, ta nói tích phân suy rộng $\int_a^{+\infty}f(x)\,dx$ **hội tụ** và có giá trị bằng giới hạn đó. Ngược lại (giới hạn vô hạn hoặc không tồn tại), tích phân **phân kỳ**.
+2. Tương tự $\displaystyle\int_{-\infty}^b f(x)\,dx = \lim_{a\to-\infty}\int_a^b f(x)\,dx$.
+3. $\displaystyle\int_{-\infty}^{+\infty}f(x)\,dx$ hội tụ nếu **cả hai** tích phân $\int_{-\infty}^c f$ và $\int_c^{+\infty}f$ hội tụ (với một $c$ nào đó, khi đó với mọi $c$), và khi đó $\int_{-\infty}^{+\infty}f = \int_{-\infty}^c f + \int_c^{+\infty}f$.
+
+</DinhNghia>
+
+Nếu $G$ là một nguyên hàm của $f$ liên tục trên $[a; +\infty)$, thì $\int_a^b f = G(b) - G(a)$, nên $\int_a^{+\infty}f$ hội tụ khi và chỉ khi $G(+\infty) := \lim_{b\to+\infty}G(b)$ hữu hạn, và khi đó $\int_a^{+\infty}f = G(+\infty) - G(a)$ (Newton–Leibniz mở rộng).
+
+<DinhLy tieu_de="tích phân mẫu loại 1">
+
+$$
+\int_1^{+\infty}\frac{dx}{x^p}\ \text{ hội tụ} \iff p > 1, \qquad\text{và khi đó}\quad \int_1^{+\infty}\frac{dx}{x^p} = \frac{1}{p - 1} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Với $p \ne 1$: $\displaystyle\int_1^b\frac{dx}{x^p} = \frac{b^{1-p} - 1}{1 - p}$. Nếu $p > 1$ thì $b^{1-p} \to 0$, giới hạn là $\frac{1}{p - 1}$. Nếu $p < 1$ thì $b^{1-p} \to +\infty$: phân kỳ. Với $p = 1$: $\int_1^b\frac{dx}{x} = \ln b \to +\infty$: phân kỳ. $\square$
+
+Ranh giới nằm đúng ở $p = 1$: $\frac1x$ tiến về $0$ nhưng **chưa đủ nhanh**, trong khi $\frac{1}{x^{1{,}01}}$ thì đủ.
+
+### Tích phân suy rộng loại 2: hàm không bị chặn
+
+<DinhNghia tieu_de="tích phân suy rộng loại 2">
+
+1. Cho $f$ khả tích trên mọi đoạn $[a; b - \varepsilon]$ ($0 < \varepsilon < b - a$) và không bị chặn gần $b$ (điểm $b$ gọi là **điểm bất thường**). Nếu giới hạn
+$$
+\int_a^b f(x)\,dx = \lim_{\varepsilon\to0^+}\int_a^{b - \varepsilon}f(x)\,dx
+$$
+tồn tại hữu hạn, tích phân **hội tụ**; ngược lại **phân kỳ**.
+2. Tương tự khi điểm bất thường là $a$: $\displaystyle\int_a^b f = \lim_{\varepsilon\to0^+}\int_{a+\varepsilon}^b f$.
+3. Nếu điểm bất thường $c$ nằm **bên trong** $(a; b)$: $\int_a^b f$ hội tụ khi cả $\int_a^c f$ và $\int_c^b f$ cùng hội tụ, và bằng tổng của chúng.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tích phân mẫu loại 2">
+
+$$
+\int_0^1\frac{dx}{x^p}\ \text{ hội tụ} \iff p < 1, \qquad\text{và khi đó}\quad \int_0^1\frac{dx}{x^p} = \frac{1}{1 - p} .
+$$
+
+Tổng quát hơn, $\displaystyle\int_a^b\frac{dx}{(x - a)^p}$ và $\displaystyle\int_a^b\frac{dx}{(b - x)^p}$ hội tụ khi và chỉ khi $p < 1$.
+
+</DinhLy>
+
+**Chứng minh.** Với $p \ne 1$: $\displaystyle\int_\varepsilon^1\frac{dx}{x^p} = \frac{1 - \varepsilon^{1-p}}{1 - p}$. Nếu $p < 1$, $\varepsilon^{1-p} \to 0$ và giới hạn là $\frac{1}{1 - p}$. Nếu $p > 1$, $\varepsilon^{1-p} \to +\infty$. Với $p = 1$: $\int_\varepsilon^1\frac{dx}{x} = -\ln\varepsilon \to +\infty$. Trường hợp tổng quát đổi biến $t = x - a$ hoặc $t = b - x$. $\square$
+
+Chú ý chiều ngược nhau: ở vô cực cần $p > 1$ (hàm nhỏ đi nhanh), gần điểm bất thường cần $p < 1$ (hàm lớn lên chậm). Với $p = 1$ thì phân kỳ ở cả hai phía.
+
+### Tiêu chuẩn hội tụ
+
+Các tiêu chuẩn dưới đây phát biểu cho loại 1 trên $[a; +\infty)$; với loại 2 (điểm bất thường $b$) chỉ cần thay "$x \to +\infty$" bằng "$x \to b^-$".
+
+<DinhLy tieu_de="tiêu chuẩn so sánh">
+
+Giả sử $0 \le f(x) \le g(x)$ với mọi $x \ge a$, và $f, g$ khả tích trên mọi đoạn $[a; b]$.
+
+1. Nếu $\int_a^{+\infty}g$ hội tụ thì $\int_a^{+\infty}f$ hội tụ (và $\int_a^{+\infty}f \le \int_a^{+\infty}g$).
+2. Nếu $\int_a^{+\infty}f$ phân kỳ thì $\int_a^{+\infty}g$ phân kỳ.
+
+</DinhLy>
+
+**Chứng minh.** Vì $f \ge 0$, hàm $F(b) = \int_a^b f$ **tăng** theo $b$. Hàm tăng có giới hạn hữu hạn khi $b \to +\infty$ khi và chỉ khi nó bị chặn trên (tương tự định lý về dãy đơn điệu bị chặn). Nếu $\int_a^{+\infty}g$ hội tụ thì $F(b) \le \int_a^b g \le \int_a^{+\infty}g$ với mọi $b$, nên $F$ bị chặn: (1) đúng. (2) là phản đảo của (1). $\square$
+
+Điều kiện "$0 \le f \le g$" chỉ cần đúng **khi $x$ đủ lớn**, vì tích phân trên một đoạn hữu hạn $[a; x_0]$ không ảnh hưởng tới sự hội tụ.
+
+<DinhLy tieu_de="tiêu chuẩn so sánh giới hạn">
+
+Giả sử $f(x) \ge 0$, $g(x) > 0$ khi $x$ đủ lớn và $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)} = k$.
+
+1. Nếu $0 < k < +\infty$: $\int_a^{+\infty}f$ và $\int_a^{+\infty}g$ **cùng hội tụ hoặc cùng phân kỳ**.
+2. Nếu $k = 0$ và $\int_a^{+\infty}g$ hội tụ thì $\int_a^{+\infty}f$ hội tụ.
+3. Nếu $k = +\infty$ và $\int_a^{+\infty}g$ phân kỳ thì $\int_a^{+\infty}f$ phân kỳ.
+
+</DinhLy>
+
+**Chứng minh (1).** Từ định nghĩa giới hạn với $\varepsilon = \frac k2$: khi $x$ đủ lớn, $\frac k2 < \frac{f(x)}{g(x)} < \frac{3k}{2}$, tức $\frac k2g(x) \le f(x) \le \frac{3k}{2}g(x)$. Áp dụng tiêu chuẩn so sánh hai lần. (2), (3) tương tự với một vế. $\square$
+
+Trong thực hành: thay $f$ bằng một **vô cùng bé (hoặc vô cùng lớn) tương đương** dạng $\frac{C}{x^p}$ rồi đối chiếu với tích phân mẫu. Ví dụ $\frac{x + 1}{x^3 + 2} \sim \frac{1}{x^2}$ khi $x \to +\infty$, nên $\int_1^{+\infty}\frac{x + 1}{x^3 + 2}\,dx$ hội tụ.
+
+<DinhNghia tieu_de="hội tụ tuyệt đối, bán hội tụ">
+
+$\int_a^{+\infty}f$ **hội tụ tuyệt đối** nếu $\int_a^{+\infty}|f|$ hội tụ. Nếu $\int_a^{+\infty}f$ hội tụ nhưng $\int_a^{+\infty}|f|$ phân kỳ, ta nói nó **bán hội tụ** (hội tụ có điều kiện).
+
+</DinhNghia>
+
+<DinhLy tieu_de="hội tụ tuyệt đối thì hội tụ">
+
+Nếu $\int_a^{+\infty}|f(x)|\,dx$ hội tụ thì $\int_a^{+\infty}f(x)\,dx$ hội tụ, và $\left|\int_a^{+\infty}f\right| \le \int_a^{+\infty}|f|$.
+
+</DinhLy>
+
+**Chứng minh.** $0 \le f + |f| \le 2|f|$, nên theo tiêu chuẩn so sánh $\int_a^{+\infty}(f + |f|)$ hội tụ. Khi đó $f = (f + |f|) - |f|$ là hiệu của hai hàm có tích phân hội tụ, nên $\int_a^{+\infty}f$ hội tụ (giới hạn của hiệu). Bất đẳng thức có được bằng cách qua giới hạn trong $\left|\int_a^b f\right| \le \int_a^b|f|$. $\square$
+
+Các tiêu chuẩn so sánh chỉ dùng cho hàm **không âm**. Với hàm đổi dấu, trước hết xét $|f|$; nếu $\int|f|$ phân kỳ thì phải lập luận khác (bài tập 14 với $\frac{\sin x}{x}$).
+
+## Ví dụ
+
+<ViDu tieu_de="hàm mũ: tổng xác suất và kỳ vọng">
+
+Tính $\displaystyle\int_0^{+\infty}e^{-x}\,dx$ và $\displaystyle\int_0^{+\infty}xe^{-x}\,dx$.
+
+**Lời giải.** $\int_0^b e^{-x}\,dx = 1 - e^{-b} \to 1$. Từng phần: $\int_0^b xe^{-x}\,dx = -xe^{-x}\Big|_0^b + \int_0^b e^{-x}\,dx = -be^{-b} + 1 - e^{-b} \to 1$ (vì $be^{-b} \to 0$). Cả hai hội tụ và bằng $1$.
+
+Ý nghĩa: $p(x) = e^{-x}$ ($x \ge 0$) là hàm mật độ của phân phối mũ tham số $1$ (tổng xác suất bằng $1$), và kỳ vọng của nó là $E(X) = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="trên cả trục số: phải xét hai nửa riêng">
+
+Tính $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{1 + x^2}$. Tích phân $\displaystyle\int_{-\infty}^{+\infty}x\,dx$ có hội tụ không?
+
+**Lời giải.** $\int_0^b\frac{dx}{1 + x^2} = \arctan b \to \frac\pi2$, và tương tự $\int_{-\infty}^0 = \frac\pi2$. Cả hai nửa hội tụ, nên tích phân bằng $\pi$.
+
+Với $\int_{-\infty}^{+\infty}x\,dx$: nửa phải $\int_0^b x\,dx = \frac{b^2}{2} \to +\infty$ phân kỳ, nên tích phân **phân kỳ**, dù $\int_{-R}^R x\,dx = 0$ với mọi $R$. Lấy giới hạn **đối xứng** (cùng một $R$ cho hai phía) không phải là định nghĩa.
+
+</ViDu>
+
+<ViDu tieu_de="dùng so sánh và so sánh giới hạn">
+
+Xét sự hội tụ của (a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2 + \sqrt x}$, (b) $\displaystyle\int_2^{+\infty}\frac{dx}{\ln x}$, (c) $\displaystyle\int_1^{+\infty}\frac{\sqrt x\,dx}{x^2 + 3x + 1}$.
+
+**Lời giải.** (a) $0 < \frac{1}{x^2 + \sqrt x} \le \frac{1}{x^2}$ và $\int_1^{+\infty}\frac{dx}{x^2}$ hội tụ: hội tụ.
+
+(b) Với $x \ge 2$: $0 < \ln x < x$ nên $\frac{1}{\ln x} > \frac1x$, mà $\int_2^{+\infty}\frac{dx}{x}$ phân kỳ: phân kỳ.
+
+(c) $\frac{\sqrt x}{x^2 + 3x + 1} \sim \frac{x^{1/2}}{x^2} = \frac{1}{x^{3/2}}$ khi $x \to +\infty$ (tỉ số $\to 1$). Vì $p = \frac32 > 1$: hội tụ.
+
+</ViDu>
+
+<ViDu tieu_de="loại 2: tính trực tiếp và so sánh">
+
+(a) Tính $\displaystyle\int_0^1\ln x\,dx$ và $\displaystyle\int_0^1\frac{dx}{\sqrt{1 - x^2}}$. (b) Xét sự hội tụ của $\displaystyle\int_0^1\frac{dx}{\sin x}$.
+
+**Lời giải.** (a) $\ln x \to -\infty$ khi $x \to 0^+$: điểm bất thường $0$. $\int_\varepsilon^1\ln x\,dx = (x\ln x - x)\Big|_\varepsilon^1 = -1 - \varepsilon\ln\varepsilon + \varepsilon \to -1$ (vì $\varepsilon\ln\varepsilon \to 0$). Hội tụ, bằng $-1$.
+
+Điểm bất thường của $\frac{1}{\sqrt{1 - x^2}}$ là $1$: $\int_0^{1-\varepsilon}\frac{dx}{\sqrt{1 - x^2}} = \arcsin(1 - \varepsilon) \to \frac\pi2$. Hội tụ, bằng $\frac\pi2$.
+
+(b) Khi $x \to 0^+$: $\sin x \sim x$, nên $\frac{1}{\sin x} \sim \frac1x$. Tích phân mẫu $\int_0^1\frac{dx}{x}$ phân kỳ ($p = 1$), nên theo so sánh giới hạn, $\int_0^1\frac{dx}{\sin x}$ phân kỳ.
+
+</ViDu>
+
+<ViDu tieu_de="điểm bất thường nằm bên trong đoạn">
+
+Xét $\displaystyle\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}$ và $\displaystyle\int_{-1}^{1}\frac{dx}{x^2}$.
+
+**Lời giải.** Cả hai có điểm bất thường $0$ bên trong, phải tách tại $0$.
+
+(a) $\int_0^1 x^{-1/3}\,dx$ hội tụ ($p = \frac13 < 1$), bằng $\frac32$; $\int_{-1}^0x^{-1/3}\,dx = -\frac32$ (hàm lẻ). Hội tụ, giá trị $0$.
+
+(b) $\int_0^1\frac{dx}{x^2}$ phân kỳ ($p = 2 \ge 1$), nên $\int_{-1}^1\frac{dx}{x^2}$ **phân kỳ**. Áp dụng máy móc Newton–Leibniz cho $-\frac1x$ được $-2$: sai, vì $-\frac1x$ không phải nguyên hàm trên cả $[-1; 1]$.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối Cauchy không có kỳ vọng">
+
+Hàm $p(x) = \dfrac{1}{\pi(1 + x^2)}$ là một hàm mật độ (theo ví dụ 2, $\int_{-\infty}^{+\infty}p = 1$). Kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x\,p(x)\,dx$ có tồn tại không?
+
+**Lời giải.** Xét nửa phải: $\dfrac{x}{\pi(1 + x^2)} \sim \dfrac{1}{\pi x}$ khi $x \to +\infty$, nên $\int_0^{+\infty}\frac{x\,dx}{\pi(1 + x^2)}$ phân kỳ (trực tiếp: $\frac{1}{2\pi}\ln(1 + b^2) \to +\infty$). Vậy $E(X)$ **không tồn tại**, dù đồ thị đối xứng qua $0$.
+
+Hệ quả thực tế: trung bình mẫu của dữ liệu Cauchy không hội tụ về đâu khi cỡ mẫu tăng (luật số lớn không áp dụng được). Đuôi phân phối giảm như $\frac{1}{x^2}$ là quá "dày" để có kỳ vọng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\int_1^{+\infty}\frac{dx}{x^3}$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\displaystyle\int_1^b x^{-3}\,dx = -\frac{1}{2x^2}\Big|_1^b = \frac12 - \frac{1}{2b^2}$.
+
+**Bước 2.** Cho $b \to +\infty$: giới hạn $\frac12$. (Khớp công thức $\frac{1}{p - 1}$ với $p = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\displaystyle\int_0^1\frac{dx}{\sqrt x}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Điểm bất thường $0$. $\displaystyle\int_\varepsilon^1 x^{-1/2}\,dx = 2\sqrt x\Big|_\varepsilon^1 = 2 - 2\sqrt\varepsilon$.
+
+**Bước 2.** Cho $\varepsilon \to 0^+$: giới hạn $2$. (Công thức $\frac{1}{1 - p}$ với $p = \frac12$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Tích phân nào **hội tụ**?
+
+<TracNghiem lua_chon={["∫₁^{+∞} dx/√x", "∫₁^{+∞} dx/x", "∫₁^{+∞} dx/x^1,01", "∫₀¹ dx/x²"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Loại 1, $\int_1^{+\infty}dx/x^p$ hội tụ khi và chỉ khi $p > 1$: $p = \frac12$ và $p = 1$ phân kỳ, $p = 1{,}01$ hội tụ (giá trị $\frac{1}{0{,}01} = 100$).
+
+**Bước 2.** Loại 2, $\int_0^1 dx/x^p$ hội tụ khi và chỉ khi $p < 1$: $p = 2$ phân kỳ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\int_0^{+\infty}xe^{-x^2}\,dx$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Nguyên hàm: đặt $u = x^2$, $\int xe^{-x^2}\,dx = -\frac12e^{-x^2} + C$.
+
+**Bước 2.** $\displaystyle\int_0^b xe^{-x^2}\,dx = \frac12\left(1 - e^{-b^2}\right) \to \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{x^2 + 2x + 2}$.
+
+<DapSo gia_tri="pi" />
+
+<LoiGiai>
+
+**Bước 1.** $x^2 + 2x + 2 = (x + 1)^2 + 1$, nguyên hàm $\arctan(x + 1)$.
+
+**Bước 2.** Tách tại $c = -1$: $\int_{-1}^b = \arctan(b + 1) \to \frac\pi2$; $\int_a^{-1} = -\arctan(a + 1) \to \frac\pi2$ khi $a \to -\infty$.
+
+**Bước 3.** Cả hai hội tụ, tổng bằng $\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tính $\displaystyle\int_e^{+\infty}\frac{dx}{x\ln^2 x}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = \ln x$, $du = \frac{dx}{x}$: $\int\frac{dx}{x\ln^2 x} = -\frac{1}{\ln x} + C$.
+
+**Bước 2.** $\displaystyle\int_e^b\frac{dx}{x\ln^2 x} = 1 - \frac{1}{\ln b} \to 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{\sin^2 x}{x^2}\,dx$ và $\displaystyle\int_1^{+\infty}\frac{2 + \cos x}{\sqrt x}\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** $0 \le \dfrac{\sin^2 x}{x^2} \le \dfrac{1}{x^2}$, và $\int_1^{+\infty}\frac{dx}{x^2}$ hội tụ. Theo so sánh: tích phân thứ nhất **hội tụ**.
+
+**Bước 2.** $2 + \cos x \ge 1$ nên $\dfrac{2 + \cos x}{\sqrt x} \ge \dfrac{1}{\sqrt x} > 0$, và $\int_1^{+\infty}\frac{dx}{\sqrt x}$ phân kỳ ($p = \frac12$). Theo so sánh: tích phân thứ hai **phân kỳ**.
+
+**Nhận xét.** Không dùng được so sánh giới hạn ở đây vì tỉ số với $\frac{1}{x^2}$ hay $\frac{1}{\sqrt x}$ dao động, không có giới hạn; so sánh trực tiếp bằng bất đẳng thức là đủ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{x + 2}{x^3 + x + 1}\,dx$ và $\displaystyle\int_1^{+\infty}\frac{x^2\,dx}{x^3 + 1}$.
+
+<LoiGiai>
+
+**Bước 1.** Cả hai hàm dương trên $[1; +\infty)$. Khi $x \to +\infty$: $\dfrac{x + 2}{x^3 + x + 1} \sim \dfrac{x}{x^3} = \dfrac{1}{x^2}$ (tỉ số $\dfrac{(x + 2)x^2}{x^3 + x + 1} \to 1$).
+
+**Bước 2.** $\int_1^{+\infty}\frac{dx}{x^2}$ hội tụ, nên tích phân thứ nhất **hội tụ**.
+
+**Bước 3.** $\dfrac{x^2}{x^3 + 1} \sim \dfrac1x$ và $\int_1^{+\infty}\frac{dx}{x}$ phân kỳ, nên tích phân thứ hai **phân kỳ**. (Trực tiếp: $\int_1^b\frac{x^2\,dx}{x^3 + 1} = \frac13\ln\frac{b^3 + 1}{2} \to +\infty$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Xét sự hội tụ của $\displaystyle\int_0^1\frac{dx}{e^x - 1}$ và $\displaystyle\int_0^1\frac{dx}{\sqrt{\sin x}}$.
+
+<LoiGiai>
+
+**Bước 1.** Cả hai có điểm bất thường $x = 0$ (mẫu $\to 0$) và hàm dương trên $(0; 1]$.
+
+**Bước 2.** $e^x - 1 \sim x$ khi $x \to 0$, nên $\dfrac{1}{e^x - 1} \sim \dfrac1x$. Tích phân mẫu $\int_0^1\frac{dx}{x}$ phân kỳ: tích phân thứ nhất **phân kỳ**.
+
+**Bước 3.** $\sqrt{\sin x} \sim \sqrt x$, nên $\dfrac{1}{\sqrt{\sin x}} \sim \dfrac{1}{x^{1/2}}$; $p = \frac12 < 1$: tích phân thứ hai **hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Tích phân $\displaystyle\int_0^2\frac{dx}{(x - 1)^2}$:
+
+<TracNghiem lua_chon={["bằng −2 theo Newton–Leibniz", "hội tụ về 2", "phân kỳ", "bằng 0 vì đối xứng qua x = 1"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Hàm $\frac{1}{(x - 1)^2}$ không bị chặn gần $x = 1 \in (0; 2)$: điểm bất thường bên trong, phải tách $\int_0^1 + \int_1^2$.
+
+**Bước 2.** $\int_1^2\frac{dx}{(x - 1)^2}$: đặt $t = x - 1$, thành $\int_0^1\frac{dt}{t^2}$, phân kỳ ($p = 2 \ge 1$).
+
+**Bước 3.** Một nửa phân kỳ nên cả tích phân **phân kỳ**. Phương án "$-2$" là áp dụng sai Newton–Leibniz qua điểm bất thường (hàm dương mà tích phân âm là vô lý).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung">
+
+Tính $\displaystyle\int_0^{+\infty}x^2e^{-x}\,dx$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Theo bài Phương pháp tính tích phân (bài tập 6), $\int x^2e^{-x}\,dx = -(x^2 + 2x + 2)e^{-x} + C$.
+
+**Bước 2.** $\displaystyle\int_0^b x^2e^{-x}\,dx = 2 - (b^2 + 2b + 2)e^{-b}$.
+
+**Bước 3.** Vì $b^ke^{-b} \to 0$ khi $b \to +\infty$ (hàm mũ tăng nhanh hơn mọi đa thức), giới hạn bằng $2$. Đây là $E(X^2)$ của phân phối mũ tham số $1$, nên phương sai $D(X) = E(X^2) - (EX)^2 = 2 - 1 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Tìm mọi $p$ để $\displaystyle\int_2^{+\infty}\frac{dx}{x(\ln x)^p}$ hội tụ.
+
+<LoiGiai>
+
+**Bước 1.** Đổi biến $u = \ln x$, $du = \frac{dx}{x}$; $x = 2 \mapsto u = \ln 2$, $x = b \mapsto u = \ln b \to +\infty$:
+
+$$
+\int_2^b\frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{\ln b}\frac{du}{u^p} .
+$$
+
+**Bước 2.** Vế phải hội tụ khi $b \to +\infty$ khi và chỉ khi $\int_{\ln 2}^{+\infty}\frac{du}{u^p}$ hội tụ, tức $p > 1$ (tích phân mẫu loại 1; cận dưới $\ln 2 > 0$ không ảnh hưởng).
+
+**Kết luận.** Hội tụ khi và chỉ khi $p > 1$. Với $p = 1$, $\int_2^b\frac{dx}{x\ln x} = \ln\ln b - \ln\ln 2$ tăng tới vô cùng **cực kỳ chậm**: phân kỳ nhưng gần như không nhìn thấy được bằng tính số.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Hàm Gamma $\Gamma(s) = \displaystyle\int_0^{+\infty}x^{s-1}e^{-x}\,dx$. Chứng minh tích phân hội tụ khi $s > 0$, rằng $\Gamma(s + 1) = s\,\Gamma(s)$, và $\Gamma(n + 1) = n!$ với $n \in \mathbb{N}$.
+
+<LoiGiai>
+
+**Bước 1 (tách hai loại).** Tích phân suy rộng ở $+\infty$, và khi $s < 1$ còn ở $0$. Xét riêng $\int_0^1$ và $\int_1^{+\infty}$.
+
+**Bước 2 (gần 0).** Trên $(0; 1]$: $0 < x^{s-1}e^{-x} \le x^{s-1} = \dfrac{1}{x^{1-s}}$, và $\int_0^1\frac{dx}{x^{1-s}}$ hội tụ khi $1 - s < 1$, tức $s > 0$.
+
+**Bước 3 (gần $+\infty$).** $x^{s+1}e^{-x} \to 0$, nên khi $x$ đủ lớn $x^{s-1}e^{-x} \le \dfrac{1}{x^2}$; $\int^{+\infty}\frac{dx}{x^2}$ hội tụ. Vậy $\Gamma(s)$ hội tụ với mọi $s > 0$.
+
+**Bước 4 (truy hồi).** Từng phần trên $[\varepsilon; b]$ với $u = x^s$, $dv = e^{-x}dx$:
+
+$$
+\int_\varepsilon^b x^se^{-x}\,dx = -x^se^{-x}\Big|_\varepsilon^b + s\int_\varepsilon^b x^{s-1}e^{-x}\,dx .
+$$
+
+Khi $\varepsilon \to 0^+$, $b \to +\infty$: $\varepsilon^se^{-\varepsilon} \to 0$ (vì $s > 0$), $b^se^{-b} \to 0$. Do đó $\Gamma(s + 1) = s\,\Gamma(s)$.
+
+**Bước 5.** $\Gamma(1) = \int_0^{+\infty}e^{-x}\,dx = 1$. Quy nạp: $\Gamma(n + 1) = n\,\Gamma(n) = n\cdot(n - 1)! = n!$. (Kiểm tra: ví dụ 1 và bài tập 11 cho $\Gamma(2) = 1$, $\Gamma(3) = 2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-14" muc="van-dung-cao">
+
+Chứng minh $\displaystyle\int_1^{+\infty}\frac{\sin x}{x}\,dx$ hội tụ nhưng không hội tụ tuyệt đối (bán hội tụ).
+
+<LoiGiai>
+
+**Bước 1 (hội tụ, từng phần).** Với $u = \frac1x$, $dv = \sin x\,dx$:
+
+$$
+\int_1^b\frac{\sin x}{x}\,dx = -\frac{\cos x}{x}\Big|_1^b - \int_1^b\frac{\cos x}{x^2}\,dx = \cos 1 - \frac{\cos b}{b} - \int_1^b\frac{\cos x}{x^2}\,dx .
+$$
+
+$\left|\frac{\cos b}{b}\right| \le \frac1b \to 0$; và $\left|\frac{\cos x}{x^2}\right| \le \frac{1}{x^2}$ nên $\int_1^{+\infty}\frac{\cos x}{x^2}\,dx$ hội tụ tuyệt đối, do đó hội tụ. Vậy vế trái có giới hạn hữu hạn.
+
+**Bước 2 (không hội tụ tuyệt đối).** $|\sin x| \ge \sin^2 x = \dfrac{1 - \cos 2x}{2}$, nên
+
+$$
+\int_1^b\frac{|\sin x|}{x}\,dx \ge \frac12\int_1^b\frac{dx}{x} - \frac12\int_1^b\frac{\cos 2x}{x}\,dx .
+$$
+
+**Bước 3.** Tích phân $\int_1^{+\infty}\frac{\cos 2x}{x}\,dx$ hội tụ (từng phần như bước 1), còn $\frac12\int_1^b\frac{dx}{x} = \frac12\ln b \to +\infty$. Vậy vế phải $\to +\infty$, nên $\int_1^{+\infty}\frac{|\sin x|}{x}\,dx$ phân kỳ.
+
+**Ý nghĩa.** Tích phân hội tụ nhờ các phần dương và âm triệt tiêu lẫn nhau, không phải nhờ hàm nhỏ đi đủ nhanh. Chương Chuỗi có hiện tượng tương tự (chuỗi đan dấu).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="không nhận ra điểm bất thường bên trong">
+
+$\int_{-1}^1\frac{dx}{x^2}$ trông như tích phân thường, nhưng hàm không bị chặn tại $0$. Luôn kiểm tra mẫu số bằng $0$, logarit của $0$… trong đoạn lấy tích phân trước khi dùng Newton–Leibniz.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy giới hạn đối xứng trên cả trục số">
+
+$\lim_{R\to+\infty}\int_{-R}^R x\,dx = 0$ không có nghĩa $\int_{-\infty}^{+\infty}x\,dx = 0$. Định nghĩa đòi hỏi hai nửa hội tụ **độc lập**.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm chiều của tích phân mẫu">
+
+Ở $+\infty$: $\int^{+\infty}\frac{dx}{x^p}$ hội tụ khi $p > 1$. Gần $0$: $\int_0\frac{dx}{x^p}$ hội tụ khi $p < 1$. Với $p = 1$, phân kỳ cả hai phía. Nhớ bằng minh hoạ: ở xa cần hàm nhỏ **nhanh**, ở gần điểm bất thường cần hàm lớn **chậm**.
+
+</SaiLam>
+
+<SaiLam tieu_de="f(x) → 0 thì tích phân hội tụ">
+
+$\frac1x \to 0$ khi $x \to +\infty$ nhưng $\int_1^{+\infty}\frac{dx}{x}$ phân kỳ. Điều kiện $f \to 0$ chưa đủ; cần tốc độ.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng tiêu chuẩn so sánh cho hàm đổi dấu">
+
+So sánh $\frac{\sin x}{x}$ với $\frac1x$ để kết luận phân kỳ là sai: tiêu chuẩn so sánh chỉ áp dụng cho hàm không âm. Với hàm đổi dấu, xét hội tụ tuyệt đối trước; nếu $\int|f|$ phân kỳ, cần lập luận riêng (bài tập 14).
+
+</SaiLam>

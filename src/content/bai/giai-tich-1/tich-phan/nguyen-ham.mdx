@@ -1,0 +1,455 @@
+---
+mo_ta: Nguyên hàm là phép ngược của đạo hàm. Trên một khoảng, hai nguyên hàm của cùng một hàm chỉ sai khác một hằng số; từ đó có tích phân bất định, bảng nguyên hàm cơ bản và tính chất tuyến tính.
+thoi_luong: 70
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 1, §1, mục 1.1–1.5 và Hệ quả 1.1.8 (tr. 8–12)"
+cap_nhat: 2026-12-06
+---
+
+import HoNguyenHam from '../../../../components/tuong-tac/giai-tich-1/HoNguyenHam.astro';
+
+## Trực giác
+
+Đạo hàm trả lời câu hỏi: biết một đại lượng, nó **thay đổi nhanh thế nào**? Nguyên hàm trả lời câu hỏi ngược lại: biết **tốc độ thay đổi**, tìm lại chính đại lượng đó. Biết vận tốc của xe tại mọi thời điểm, ta tìm được quãng đường; biết số lượt truy cập mỗi giờ, ta tìm được tổng số lượt truy cập.
+
+Có một điều mất đi khi đi ngược: đạo hàm "xoá" hằng số. Hai chiếc xe chạy cùng vận tốc nhưng xuất phát ở hai cột mốc khác nhau có vị trí khác nhau một khoảng không đổi. Vì vậy nguyên hàm không phải một hàm mà là cả một **họ** hàm $F(x) + C$. Chỉ cần thêm một thông tin (vị trí lúc đầu) là chọn ra được đúng một hàm trong họ.
+
+Về hình học: mọi đồ thị trong họ $F + C$ là bản tịnh tiến theo phương thẳng đứng của nhau. Tại cùng một hoành độ $x$, các tiếp tuyến của chúng song song, cùng hệ số góc $f(x)$.
+
+## Minh hoạ tương tác
+
+Kéo "Hằng số C" để chọn một đồ thị trong họ $F + C$ (các đường mờ là những hằng số khác), rồi kéo "Điểm x". Hệ số góc của tiếp tuyến (nét đứt) luôn bằng độ cao $f(x)$ ở đồ thị dưới, dù $C$ là bao nhiêu. Chọn hàm $1/x$: miền xác định có hai khoảng rời nhau, nên hai nhánh có hai hằng số độc lập $C_1$, $C_2$.
+
+<HoNguyenHam preset="x2" />
+
+## Định nghĩa
+
+Trong cả bài, $I$ là một **khoảng** (có thể là đoạn, nửa khoảng, hoặc cả $\mathbb{R}$). Tại đầu mút thuộc $I$ (nếu có), đạo hàm hiểu là đạo hàm một phía.
+
+<DinhNghia tieu_de="nguyên hàm">
+
+Cho hàm $f$ xác định trên khoảng $I$. Hàm $F$ được gọi là một **nguyên hàm** của $f$ trên $I$ nếu $F$ khả vi trên $I$ và
+
+$$
+F'(x) = f(x) \quad \text{với mọi } x \in I .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="hai nguyên hàm sai khác một hằng số">
+
+Nếu $F$ là một nguyên hàm của $f$ trên khoảng $I$ thì:
+
+1. với mọi hằng số $C$, $F + C$ cũng là nguyên hàm của $f$ trên $I$;
+2. ngược lại, mọi nguyên hàm $G$ của $f$ trên $I$ đều có dạng $G = F + C$ với một hằng số $C$ nào đó.
+
+</DinhLy>
+
+**Chứng minh.** (1) $(F + C)' = F' + 0 = f$.
+
+(2) Đặt $H = G - F$. Khi đó $H$ khả vi trên $I$ và $H'(x) = f(x) - f(x) = 0$ với mọi $x \in I$. Lấy hai điểm bất kỳ $x_1 < x_2$ trong $I$. Vì $I$ là khoảng nên $[x_1; x_2] \subset I$; theo định lý Lagrange có $c \in (x_1; x_2)$ với
+
+$$
+H(x_2) - H(x_1) = H'(c)(x_2 - x_1) = 0 .
+$$
+
+Vậy $H$ nhận cùng một giá trị $C$ tại mọi điểm của $I$, tức $G = F + C$. $\square$
+
+<LuuY tieu_de="vì sao phải là một khoảng">
+
+Chứng minh trên dùng $[x_1; x_2] \subset I$. Nếu miền xác định gồm nhiều khoảng rời nhau, mỗi khoảng có một hằng số riêng. Ví dụ trên $\mathbb{R}\setminus\{0\}$, hàm
+
+$$
+G(x) = \begin{cases} \ln|x| + 1, & x < 0,\\ \ln|x| - 2, & x > 0 \end{cases}
+$$
+
+có $G'(x) = \frac1x$ ở mọi điểm, nhưng $G - \ln|x|$ không phải hằng số. Định lý Lagrange được học ở bài <LienKetBai id="giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh">Định lý Fermat, Rolle, Lagrange và Cauchy</LienKetBai>.
+
+</LuuY>
+
+<DinhNghia tieu_de="tích phân bất định">
+
+Nếu $F$ là một nguyên hàm của $f$ trên khoảng $I$, tập hợp mọi nguyên hàm $\{F + C : C \in \mathbb{R}\}$ được gọi là **tích phân bất định** của $f$ trên $I$, ký hiệu
+
+$$
+\int f(x)\,dx = F(x) + C .
+$$
+
+Dấu $\int$ là dấu tích phân, $f$ là hàm dưới dấu tích phân, $f(x)\,dx$ là biểu thức dưới dấu tích phân, $x$ là biến lấy tích phân.
+
+</DinhNghia>
+
+Ký hiệu $dx$ không chỉ để trang trí: $f(x)\,dx$ chính là vi phân $dF = F'(x)\,dx$ của nguyên hàm. Vì vậy "tìm $\int f(x)\,dx$" là tìm hàm $F$ có vi phân bằng $f(x)\,dx$. Cách nhìn này giúp đổi biến dễ dàng ở bài sau.
+
+<DinhLy tieu_de="sự tồn tại nguyên hàm">
+
+Mọi hàm **liên tục** trên khoảng $I$ đều có nguyên hàm trên $I$.
+
+</DinhLy>
+
+Định lý này được chứng minh ở bài <LienKetBai id="giai-tich-1/tich-phan/dinh-ly-co-ban">Định lý cơ bản của giải tích</LienKetBai>: nguyên hàm là $F(x) = \int_a^x f(t)\,dt$. Hai lưu ý:
+
+- Liên tục là điều kiện **đủ**, không cần. Hàm $F(x) = x^2\sin\frac1x$ ($x \ne 0$), $F(0) = 0$ khả vi trên $\mathbb{R}$, nên $F'$ có nguyên hàm, dù $F'(x) = 2x\sin\frac1x - \cos\frac1x$ gián đoạn tại $0$.
+- Có nguyên hàm không có nghĩa là nguyên hàm viết được bằng **hàm sơ cấp**. Các hàm $e^{-x^2}$, $\frac{\sin x}{x}$, $\frac{1}{\ln x}$ liên tục (trên miền của chúng) nên có nguyên hàm, nhưng người ta đã chứng minh các nguyên hàm này không sơ cấp. Nguyên hàm của $e^{-x^2/2}$ chính là hàm phân phối của phân phối chuẩn, thứ phải tra bảng hoặc tính số trong thống kê.
+
+<TinhChat tieu_de="của tích phân bất định">
+
+Với $f, g$ có nguyên hàm trên khoảng $I$:
+
+1. $\left(\int f(x)\,dx\right)' = f(x)$, và $d\!\int f(x)\,dx = f(x)\,dx$.
+2. $\int F'(x)\,dx = F(x) + C$ (với $F$ khả vi trên $I$).
+3. $\int k f(x)\,dx = k\int f(x)\,dx$ với hằng số $k \ne 0$.
+4. $\int \big(f(x) \pm g(x)\big)\,dx = \int f(x)\,dx \pm \int g(x)\,dx$.
+
+</TinhChat>
+
+Các đẳng thức 3, 4 là đẳng thức giữa hai **họ** hàm (sai khác hằng số): nếu $F' = f$, $G' = g$ thì $(kF \pm G)' = kf \pm g$. Không có quy tắc tương tự cho tích hay thương: $\int fg \ne \int f\cdot\int g$.
+
+### Bảng nguyên hàm cơ bản
+
+Mỗi dòng kiểm tra được bằng cách lấy đạo hàm vế phải. Các công thức có $\ln|\cdot|$ hay mẫu số đúng trên từng khoảng mà biểu thức xác định.
+
+$$
+\begin{array}{ll}
+\displaystyle\int x^\alpha\,dx = \frac{x^{\alpha+1}}{\alpha+1} + C\ \ (\alpha \ne -1) & \displaystyle\int \frac{dx}{x} = \ln|x| + C \\[10pt]
+\displaystyle\int a^x\,dx = \frac{a^x}{\ln a} + C\ \ (0 < a \ne 1) & \displaystyle\int e^x\,dx = e^x + C \\[10pt]
+\displaystyle\int \cos x\,dx = \sin x + C & \displaystyle\int \sin x\,dx = -\cos x + C \\[10pt]
+\displaystyle\int \frac{dx}{\cos^2 x} = \tan x + C & \displaystyle\int \frac{dx}{\sin^2 x} = -\cot x + C \\[10pt]
+\displaystyle\int \tan x\,dx = -\ln|\cos x| + C & \displaystyle\int \cot x\,dx = \ln|\sin x| + C \\[10pt]
+\displaystyle\int \frac{dx}{a^2 + x^2} = \frac1a\arctan\frac xa + C & \displaystyle\int \frac{dx}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x - a}{x + a}\right| + C \\[10pt]
+\displaystyle\int \frac{dx}{\sqrt{a^2 - x^2}} = \arcsin\frac xa + C & \displaystyle\int \frac{dx}{\sqrt{x^2 + k}} = \ln\left|x + \sqrt{x^2 + k}\right| + C
+\end{array}
+$$
+
+(ở đây $a > 0$, $k \ne 0$). Trường hợp riêng: $\int\frac{dx}{\sqrt x} = 2\sqrt x + C$, $\int \frac{dx}{1 + x^2} = \arctan x + C$, $\int\frac{dx}{\sqrt{1 - x^2}} = \arcsin x + C$.
+
+<HeQua tieu_de="hàm của ax + b">
+
+Nếu $\int f(x)\,dx = F(x) + C$ thì với $a \ne 0$:
+
+$$
+\int f(ax + b)\,dx = \frac1a F(ax + b) + C .
+$$
+
+</HeQua>
+
+**Chứng minh.** Theo quy tắc đạo hàm hàm hợp, $\left(\frac1a F(ax + b)\right)' = \frac1a\,F'(ax + b)\cdot a = f(ax + b)$. $\square$
+
+Ví dụ: $\int e^{3x - 1}\,dx = \frac13 e^{3x - 1} + C$, $\int \cos 5x\,dx = \frac15\sin 5x + C$, $\int \frac{dx}{2x + 1} = \frac12\ln|2x + 1| + C$.
+
+## Ví dụ
+
+<ViDu tieu_de="dùng tính tuyến tính và bảng">
+
+Tính $\displaystyle\int \left(3x^2 - \frac4x + e^x\right)dx$ trên mỗi khoảng $(-\infty; 0)$, $(0; +\infty)$.
+
+**Lời giải.** Tách từng số hạng và dùng bảng:
+
+$$
+\int 3x^2\,dx - 4\int\frac{dx}{x} + \int e^x\,dx = x^3 - 4\ln|x| + e^x + C .
+$$
+
+Kiểm tra: $(x^3 - 4\ln|x| + e^x)' = 3x^2 - \frac4x + e^x$.
+
+</ViDu>
+
+<ViDu tieu_de="biến đổi về luỹ thừa trước khi lấy nguyên hàm">
+
+Tính $\displaystyle\int \frac{(x + 1)^2}{\sqrt x}\,dx$ với $x > 0$.
+
+**Lời giải.** Khai triển và viết mỗi số hạng thành luỹ thừa của $x$:
+
+$$
+\frac{x^2 + 2x + 1}{x^{1/2}} = x^{3/2} + 2x^{1/2} + x^{-1/2} .
+$$
+
+Áp dụng $\int x^\alpha\,dx = \frac{x^{\alpha + 1}}{\alpha + 1} + C$ cho $\alpha = \frac32, \frac12, -\frac12$:
+
+$$
+\int \frac{(x + 1)^2}{\sqrt x}\,dx = \frac25 x^{5/2} + \frac43 x^{3/2} + 2x^{1/2} + C .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="dùng đẳng thức lượng giác">
+
+Tính $\displaystyle\int \tan^2 x\,dx$ và $\displaystyle\int \sin^2 x\,dx$.
+
+**Lời giải.** Vì $\tan^2 x = \dfrac{1}{\cos^2 x} - 1$ nên trên mỗi khoảng $\cos x \ne 0$:
+
+$$
+\int\tan^2 x\,dx = \tan x - x + C .
+$$
+
+Hạ bậc $\sin^2 x = \dfrac{1 - \cos 2x}{2}$, rồi dùng hệ quả cho $\cos 2x$:
+
+$$
+\int \sin^2 x\,dx = \frac x2 - \frac{\sin 2x}{4} + C .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="tách phân thức thành hiệu">
+
+Tính $\displaystyle\int \frac{dx}{x^2 - 4}$.
+
+**Lời giải.** Vì $\dfrac{1}{x - 2} - \dfrac{1}{x + 2} = \dfrac{4}{x^2 - 4}$ nên $\dfrac{1}{x^2 - 4} = \dfrac14\left(\dfrac{1}{x - 2} - \dfrac{1}{x + 2}\right)$. Do đó, trên mỗi khoảng không chứa $\pm 2$:
+
+$$
+\int\frac{dx}{x^2 - 4} = \frac14\big(\ln|x - 2| - \ln|x + 2|\big) + C = \frac14\ln\left|\frac{x - 2}{x + 2}\right| + C ,
+$$
+
+khớp với công thức trong bảng khi $a = 2$.
+
+</ViDu>
+
+<ViDu tieu_de="chọn hằng số theo điều kiện ban đầu">
+
+Tìm hàm $F$ trên $\mathbb{R}$ thoả $F'(x) = 2x + \cos x$ và $F(0) = 1$.
+
+**Lời giải.** Mọi nguyên hàm có dạng $F(x) = x^2 + \sin x + C$ (định lý về hai nguyên hàm, vì $\mathbb{R}$ là một khoảng). Điều kiện $F(0) = 0 + 0 + C = 1$ cho $C = 1$. Vậy $F(x) = x^2 + \sin x + 1$, và đây là hàm **duy nhất** thoả cả hai điều kiện.
+
+Cùng ý tưởng đó: trong xác suất, hàm phân phối $F$ của một biến ngẫu nhiên là một nguyên hàm của hàm mật độ, và điều kiện $F(x) \to 0$ khi $x \to -\infty$ chọn ra đúng một hằng số.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$\displaystyle\int (4x^3 - 2x + 5)\,dx$ bằng:
+
+<TracNghiem lua_chon={["12x² − 2 + C", "x⁴ − x² + 5x + C", "x⁴ − 2x² + 5x + C", "4x⁴ − x² + 5 + C"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Tách theo tính tuyến tính: $4\int x^3\,dx - 2\int x\,dx + 5\int dx$.
+
+**Bước 2.** Dùng $\int x^\alpha dx = \frac{x^{\alpha+1}}{\alpha+1} + C$: $4\cdot\frac{x^4}{4} - 2\cdot\frac{x^2}{2} + 5x + C = x^4 - x^2 + 5x + C$.
+
+**Kiểm tra.** $(x^4 - x^2 + 5x)' = 4x^3 - 2x + 5$. Phương án đầu là đạo hàm, không phải nguyên hàm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Chứng minh $F(x) = \ln\left(x + \sqrt{x^2 + 1}\right)$ là một nguyên hàm của $f(x) = \dfrac{1}{\sqrt{x^2 + 1}}$ trên $\mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1.** $x + \sqrt{x^2 + 1} > x + |x| \ge 0$ nên $F$ xác định và khả vi trên $\mathbb{R}$.
+
+**Bước 2.** Đạo hàm hàm hợp:
+
+$$
+F'(x) = \frac{1 + \dfrac{x}{\sqrt{x^2 + 1}}}{x + \sqrt{x^2 + 1}} = \frac{\dfrac{\sqrt{x^2 + 1} + x}{\sqrt{x^2 + 1}}}{x + \sqrt{x^2 + 1}} = \frac{1}{\sqrt{x^2 + 1}} .
+$$
+
+**Kết luận.** $F' = f$ trên $\mathbb{R}$, đúng với dòng cuối của bảng khi $k = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\int \frac{(x^2 + 1)^2}{x^2}\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Khai triển rồi chia: $\dfrac{x^4 + 2x^2 + 1}{x^2} = x^2 + 2 + x^{-2}$.
+
+**Bước 2.** Lấy nguyên hàm từng số hạng: $\dfrac{x^3}{3} + 2x + \dfrac{x^{-1}}{-1} + C = \dfrac{x^3}{3} + 2x - \dfrac1x + C$.
+
+**Lưu ý.** Hàm xác định trên $(-\infty; 0) \cup (0; +\infty)$; công thức đúng trên mỗi khoảng (hằng số hai bên có thể khác nhau).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\int \cos^2\frac x2\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Hạ bậc: $\cos^2\dfrac x2 = \dfrac{1 + \cos x}{2}$.
+
+**Bước 2.** $\displaystyle\int \frac{1 + \cos x}{2}\,dx = \frac x2 + \frac{\sin x}{2} + C$.
+
+**Kiểm tra.** $\left(\frac x2 + \frac{\sin x}{2}\right)' = \frac{1 + \cos x}{2} = \cos^2\frac x2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên $\mathbb{R}\setminus\{0\}$ xét $G(x) = \ln|x| + 1$ khi $x < 0$ và $G(x) = \ln|x| - 2$ khi $x > 0$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["G không là nguyên hàm của 1/x vì G − ln|x| không phải hằng số", "G là một nguyên hàm của 1/x trên ℝ∖{0}", "G là nguyên hàm của 1/x chỉ trên (0; +∞)", "G không khả vi tại mọi điểm"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Với $x < 0$: $G(x) = \ln(-x) + 1$, $G'(x) = \dfrac{-1}{-x} = \dfrac1x$. Với $x > 0$: $G'(x) = \dfrac1x$.
+
+**Bước 2.** Vậy $G'(x) = \dfrac1x$ tại mọi điểm của $\mathbb{R}\setminus\{0\}$: $G$ là nguyên hàm.
+
+**Bước 3.** Định lý "hai nguyên hàm sai khác một hằng số" chỉ áp dụng trên **một khoảng**. Miền ở đây gồm hai khoảng, nên mỗi khoảng có hằng số riêng ($1$ và $-2$). Phương án đầu áp dụng sai định lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\int \frac{2^x + 3^x}{6^x}\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Tách: $\dfrac{2^x}{6^x} + \dfrac{3^x}{6^x} = \left(\dfrac13\right)^x + \left(\dfrac12\right)^x$.
+
+**Bước 2.** Dùng $\int a^x\,dx = \dfrac{a^x}{\ln a} + C$ với $a = \frac13$, $a = \frac12$, chú ý $\ln\frac13 = -\ln 3$, $\ln\frac12 = -\ln 2$:
+
+$$
+\int\frac{2^x + 3^x}{6^x}\,dx = -\frac{3^{-x}}{\ln 3} - \frac{2^{-x}}{\ln 2} + C .
+$$
+
+**Kiểm tra.** $\left(-\frac{3^{-x}}{\ln 3}\right)' = -\frac{3^{-x}\cdot(-\ln 3)}{\ln 3} = 3^{-x}$, tương tự cho số hạng thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\int \frac{dx}{\sin^2 x\cos^2 x}$.
+
+<LoiGiai>
+
+**Bước 1.** Viết $1 = \sin^2 x + \cos^2 x$ ở tử:
+
+$$
+\frac{\sin^2 x + \cos^2 x}{\sin^2 x\cos^2 x} = \frac{1}{\cos^2 x} + \frac{1}{\sin^2 x} .
+$$
+
+**Bước 2.** Dùng bảng: $\displaystyle\int\frac{dx}{\sin^2 x\cos^2 x} = \tan x - \cot x + C$ trên mỗi khoảng mà $\sin x\cos x \ne 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Gọi $F$ là nguyên hàm của $f(x) = \dfrac{1}{1 + x^2}$ trên $\mathbb{R}$ thoả $F(1) = \dfrac\pi2$. Tính $F(\sqrt3)$.
+
+<DapSo gia_tri="7*pi/12" />
+
+<LoiGiai>
+
+**Bước 1.** Mọi nguyên hàm có dạng $F(x) = \arctan x + C$.
+
+**Bước 2.** $F(1) = \dfrac\pi4 + C = \dfrac\pi2$ nên $C = \dfrac\pi4$.
+
+**Bước 3.** $F(\sqrt3) = \dfrac\pi3 + \dfrac\pi4 = \dfrac{7\pi}{12}$.
+
+**Kiểm tra bằng cách khác.** $F(\sqrt3) - F(1) = \arctan\sqrt3 - \arctan 1 = \frac\pi3 - \frac\pi4 = \frac{\pi}{12}$ không phụ thuộc $C$; cộng với $F(1) = \frac{6\pi}{12}$ được $\frac{7\pi}{12}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Một vật chuyển động thẳng với vận tốc $v(t) = 3t^2 - 2t$ (m/s), vị trí lúc $t = 0$ là $s(0) = 1$ (m). Tìm vị trí $s(2)$ (m).
+
+<DapSo gia_tri="5" don_vi="m" />
+
+<LoiGiai>
+
+**Bước 1.** Vị trí là nguyên hàm của vận tốc: $s'(t) = v(t)$, nên $s(t) = t^3 - t^2 + C$.
+
+**Bước 2.** $s(0) = C = 1$, vậy $s(t) = t^3 - t^2 + 1$.
+
+**Bước 3.** $s(2) = 8 - 4 + 1 = 5$ (m).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tìm một nguyên hàm của $f(x) = |x|$ trên $\mathbb{R}$, và chứng minh đúng là nguyên hàm (kể cả tại $x = 0$).
+
+<LoiGiai>
+
+**Bước 1 (đoán).** Trên $(0; +\infty)$, $f(x) = x$ có nguyên hàm $\frac{x^2}{2}$; trên $(-\infty; 0)$, $f(x) = -x$ có nguyên hàm $-\frac{x^2}{2}$. Ghép lại: $F(x) = \dfrac{x|x|}{2}$.
+
+**Bước 2 (kiểm tra khi $x \ne 0$).** Với $x > 0$: $F'(x) = x = |x|$. Với $x < 0$: $F(x) = -\frac{x^2}{2}$, $F'(x) = -x = |x|$.
+
+**Bước 3 (kiểm tra tại 0, theo định nghĩa).** $\dfrac{F(h) - F(0)}{h} = \dfrac{h|h|}{2h} = \dfrac{|h|}{2} \to 0 = f(0)$ khi $h \to 0$.
+
+**Kết luận.** $F'(x) = |x|$ với mọi $x \in \mathbb{R}$, và $\int|x|\,dx = \frac{x|x|}{2} + C$. (Phải chọn **cùng** hằng số hai bên để $F$ liên tục tại $0$; nếu không, $F$ không khả vi tại $0$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Chứng minh hàm dấu $\operatorname{sgn} x$ ($= 1$ nếu $x > 0$, $= 0$ nếu $x = 0$, $= -1$ nếu $x < 0$) **không có** nguyên hàm trên $\mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử có $F$ khả vi trên $\mathbb{R}$ với $F' = \operatorname{sgn}$.
+
+**Bước 2.** Trên khoảng $(0; +\infty)$, $F'(x) = 1 = (x)'$, nên theo định lý hai nguyên hàm, $F(x) = x + C_1$. Tương tự trên $(-\infty; 0)$, $F(x) = -x + C_2$.
+
+**Bước 3.** $F$ khả vi nên liên tục tại $0$: $C_1 = \lim_{x\to0^+}F(x) = F(0) = \lim_{x\to0^-}F(x) = C_2$. Vậy $F(x) = |x| + F(0)$ với mọi $x$.
+
+**Bước 4.** Nhưng $|x|$ không khả vi tại $0$ (đạo hàm phải $1$, đạo hàm trái $-1$), mâu thuẫn với giả thiết $F$ khả vi trên $\mathbb{R}$.
+
+**Nhận xét.** Kết quả tổng quát (định lý Darboux): đạo hàm của một hàm khả vi trên khoảng luôn có tính chất giá trị trung gian, nên không thể có bước nhảy. Hàm có bước nhảy không có nguyên hàm, dù nó vẫn khả tích (bài Tích phân xác định).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hằng số C">
+
+$\int 2x\,dx = x^2$ là thiếu: kết quả là cả họ $x^2 + C$. Quên $C$ sẽ sai ngay khi có điều kiện ban đầu (ví dụ 5, bài tập 9).
+
+</SaiLam>
+
+<SaiLam tieu_de="nguyên hàm của tích bằng tích các nguyên hàm">
+
+$\int x\cdot x\,dx = \frac{x^3}{3} + C$, trong khi $\int x\,dx\cdot\int x\,dx = \frac{x^4}{4} + \dots$. Tích phân chỉ tách được qua tổng, hiệu và hằng số nhân; tích cần phương pháp từng phần (bài sau).
+
+</SaiLam>
+
+<SaiLam tieu_de="viết ln x thay cho ln|x|">
+
+$\int\frac{dx}{x} = \ln x + C$ chỉ đúng khi $x > 0$. Với $x < 0$, $(\ln(-x))' = \frac1x$, nên công thức đúng trên cả hai khoảng là $\ln|x| + C$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hệ số 1/a khi đối số là ax + b">
+
+$\int\frac{dx}{2x + 1} \ne \ln|2x + 1| + C$; đạo hàm vế phải là $\frac{2}{2x + 1}$. Đúng là $\frac12\ln|2x + 1| + C$. Luôn kiểm tra bằng cách đạo hàm lại.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức luỹ thừa cho α = −1">
+
+$\int x^{-1}\,dx = \frac{x^0}{0}$ là vô nghĩa. Trường hợp $\alpha = -1$ riêng: $\ln|x| + C$.
+
+</SaiLam>

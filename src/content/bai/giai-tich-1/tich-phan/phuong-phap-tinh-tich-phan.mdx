@@ -1,0 +1,571 @@
+---
+mo_ta: Hai công cụ chính để tìm nguyên hàm là đổi biến (đảo ngược quy tắc hàm hợp) và tích phân từng phần (đảo ngược quy tắc đạo hàm của tích). Từ đó có cách tính tích phân của hàm hữu tỷ, hàm lượng giác và một số hàm vô tỷ.
+thoi_luong: 120
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 1, §1 mục 1.6–1.7 (tr. 11–15); §2 Tích phân các hàm số hữu tỷ (tr. 15–20); §3 Tích phân các hàm số vô tỷ (tr. 20–26); §4 Tích phân hàm lượng giác (tr. 26–28)"
+cap_nhat: 2026-12-06
+---
+
+import DoiBien from '../../../../components/tuong-tac/giai-tich-1/DoiBien.astro';
+
+## Trực giác
+
+Bảng nguyên hàm chỉ chứa vài chục hàm. Mọi hàm khác phải được **biến đổi** về các hàm trong bảng. Có hai công cụ, mỗi công cụ là một quy tắc đạo hàm đọc theo chiều ngược lại:
+
+- **Đổi biến** đảo ngược quy tắc hàm hợp $\big(F(u(x))\big)' = F'(u(x))\,u'(x)$. Khi thấy trong biểu thức một hàm $u(x)$ **cùng với** đạo hàm $u'(x)$ của nó, ta gom $u'(x)\,dx$ thành $du$ và tích phân chỉ còn theo $u$.
+- **Từng phần** đảo ngược quy tắc đạo hàm của tích $(uv)' = u'v + uv'$. Nó chuyển việc lấy nguyên hàm của $u\,v'$ sang $u'\,v$: có lợi khi đạo hàm làm $u$ đơn giản đi (đa thức hạ bậc, $\ln x$ thành $\frac1x$, $\arctan x$ thành phân thức).
+
+Hai công cụ này đủ để tính nguyên hàm của mọi hàm hữu tỷ, và nhờ các phép đổi biến thích hợp, của nhiều hàm lượng giác và vô tỷ.
+
+Trong học máy, từng phần xuất hiện khi tính kỳ vọng và phương sai của các phân phối (ví dụ $\int x^2e^{-x}\,dx$), còn đổi biến là nền của công thức đổi biến cho hàm mật độ khi biến đổi một biến ngẫu nhiên.
+
+## Minh hoạ tương tác
+
+Mỗi mẫu là một phép đổi biến $u = g(t)$. Đồ thị trên là $f(g(t))\,g'(t)$ theo $t$, đồ thị dưới là $f(u)$ theo $u$. Kéo "Cận trên β": hai miền có hình dạng rất khác nhau nhưng diện tích có dấu luôn bằng nhau (phần xanh trừ phần đỏ). Chú ý khoảng của $u$ đổi theo: với mẫu $u = \cos t$, cận của $u$ chạy **ngược** từ $1$ xuống.
+
+<DoiBien preset="cos-t2" />
+
+## Định nghĩa
+
+### Phương pháp đổi biến
+
+<DinhLy tieu_de="đổi biến dạng 1: đặt u = φ(x)">
+
+Giả sử $\int f(u)\,du = F(u) + C$ trên khoảng $J$, và $u = \varphi(x)$ khả vi trên khoảng $I$ với $\varphi(I) \subset J$. Khi đó trên $I$:
+
+$$
+\int f\big(\varphi(x)\big)\,\varphi'(x)\,dx = F\big(\varphi(x)\big) + C .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Theo quy tắc hàm hợp, $\big(F(\varphi(x))\big)' = F'(\varphi(x))\,\varphi'(x) = f(\varphi(x))\,\varphi'(x)$. $\square$
+
+Trong thực hành: thấy $u = \varphi(x)$ và $\varphi'(x)\,dx$, viết $du = \varphi'(x)\,dx$, tính $\int f(u)\,du$, rồi thay $u = \varphi(x)$ trở lại.
+
+<DinhLy tieu_de="đổi biến dạng 2: đặt x = φ(t)">
+
+Cho $x = \varphi(t)$ có đạo hàm **liên tục và khác $0$** trên khoảng $T$, với $\varphi(T) = I$. Nếu $G(t)$ là một nguyên hàm của $f(\varphi(t))\,\varphi'(t)$ trên $T$ thì $G\big(\varphi^{-1}(x)\big)$ là một nguyên hàm của $f$ trên $I$:
+
+$$
+\int f(x)\,dx = \left.\int f\big(\varphi(t)\big)\varphi'(t)\,dt\,\right|_{t = \varphi^{-1}(x)} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** $\varphi'$ liên tục và khác $0$ trên khoảng $T$ nên không đổi dấu (định lý giá trị trung gian), do đó $\varphi$ đơn điệu ngặt, có hàm ngược $t = \varphi^{-1}(x)$ khả vi với $\dfrac{dt}{dx} = \dfrac{1}{\varphi'(t)}$. Theo quy tắc hàm hợp,
+
+$$
+\frac{d}{dx}G\big(\varphi^{-1}(x)\big) = G'(t)\cdot\frac{1}{\varphi'(t)} = \frac{f(\varphi(t))\,\varphi'(t)}{\varphi'(t)} = f(\varphi(t)) = f(x) . \quad\square
+$$
+
+Điều kiện $\varphi' \ne 0$ bảo đảm đổi ngược được từ $t$ về $x$ ở bước cuối. Các phép đặt thường gặp:
+
+| Biểu thức chứa | Đặt | Khoảng của $t$ |
+|---|---|---|
+| $\sqrt{a^2 - x^2}$ | $x = a\sin t$ | $\left[-\frac\pi2; \frac\pi2\right]$ |
+| $\sqrt{a^2 + x^2}$ | $x = a\tan t$ | $\left(-\frac\pi2; \frac\pi2\right)$ |
+| $\sqrt{x^2 - a^2}$ | $x = \dfrac{a}{\cos t}$ | $\left[0; \frac\pi2\right)$ (khi $x \ge a$) |
+| $\sqrt[n]{ax + b}$ | $t = \sqrt[n]{ax + b}$ | |
+
+### Tích phân từng phần
+
+<DinhLy tieu_de="công thức tích phân từng phần">
+
+Cho $u, v$ khả vi trên khoảng $I$ và $u'v$ có nguyên hàm trên $I$. Khi đó $uv'$ cũng có nguyên hàm và
+
+$$
+\int u\,dv = uv - \int v\,du, \qquad\text{tức là}\qquad \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Gọi $H$ là một nguyên hàm của $u'v$. Khi đó $(uv - H)' = u'v + uv' - u'v = uv'$, nên $uv - H$ là nguyên hàm của $uv'$. $\square$
+
+Chọn $u$ và $dv$ sao cho $\int v\,du$ dễ hơn tích phân ban đầu. Với $P(x)$ là đa thức:
+
+- $\int P(x)\,e^{ax}\,dx$, $\int P(x)\sin ax\,dx$, $\int P(x)\cos ax\,dx$: đặt $u = P(x)$ (mỗi lần từng phần, bậc giảm $1$).
+- $\int P(x)\ln x\,dx$, $\int P(x)\arctan x\,dx$, $\int P(x)\arcsin x\,dx$: đặt $u = \ln x$ (hoặc $\arctan x$, $\arcsin x$), $dv = P(x)\,dx$ (đạo hàm biến hàm siêu việt thành hàm đại số).
+- $\int e^{ax}\cos bx\,dx$, $\int e^{ax}\sin bx\,dx$: từng phần hai lần, tích phân ban đầu xuất hiện lại ở vế phải; giải phương trình để tìm nó.
+
+### Tích phân hàm hữu tỷ
+
+Hàm hữu tỷ là thương $\dfrac{P(x)}{Q(x)}$ của hai đa thức. Nếu $\deg P \ge \deg Q$, chia đa thức để được đa thức cộng một **phân thức thực sự** (bậc tử nhỏ hơn bậc mẫu). Đa thức thì lấy nguyên hàm từng số hạng; còn lại phân thức thực sự.
+
+<DinhLy tieu_de="phân tích thành phân thức đơn giản">
+
+Mọi đa thức thực $Q$ phân tích được thành tích các thừa số bậc nhất $(x - a)$ và bậc hai $(x^2 + px + q)$ với $p^2 - 4q < 0$. Nếu
+
+$$
+Q(x) = c\,(x - a)^r\cdots(x^2 + px + q)^k\cdots
+$$
+
+thì mọi phân thức thực sự $\dfrac{P}{Q}$ viết được **duy nhất** dưới dạng tổng các phân thức đơn giản, trong đó thừa số $(x - a)^r$ góp
+
+$$
+\frac{A_1}{x - a} + \frac{A_2}{(x - a)^2} + \dots + \frac{A_r}{(x - a)^r},
+$$
+
+và thừa số $(x^2 + px + q)^k$ góp
+
+$$
+\frac{B_1x + C_1}{x^2 + px + q} + \dots + \frac{B_kx + C_k}{(x^2 + px + q)^k} .
+$$
+
+</DinhLy>
+
+(Định lý này thuộc đại số đa thức; ở đây ta dùng nó mà không chứng minh.) Các hệ số tìm bằng cách quy đồng rồi đồng nhất hệ số, hoặc thay các giá trị $x$ thuận lợi (nghiệm của mẫu). Mỗi phân thức đơn giản đều có nguyên hàm sơ cấp:
+
+$$
+\int\frac{dx}{x - a} = \ln|x - a| + C, \qquad \int\frac{dx}{(x - a)^m} = \frac{-1}{(m - 1)(x - a)^{m - 1}} + C\ \ (m \ge 2) .
+$$
+
+Với $\dfrac{Bx + C}{x^2 + px + q}$: tách tử thành $\dfrac B2(2x + p) + \left(C - \dfrac{Bp}{2}\right)$. Phần thứ nhất là $\frac{B}{2}\cdot\frac{(x^2 + px + q)'}{x^2 + px + q}$, nguyên hàm $\frac B2\ln(x^2 + px + q)$. Phần thứ hai, sau khi viết $x^2 + px + q = \left(x + \frac p2\right)^2 + m^2$ với $m^2 = q - \frac{p^2}{4} > 0$, cho $\frac1m\arctan\frac{x + p/2}{m}$. Luỹ thừa cao $(x^2 + px + q)^k$ dùng công thức truy hồi (bài tập 11).
+
+### Tích phân hàm lượng giác
+
+Xét $\int R(\sin x, \cos x)\,dx$ với $R$ là biểu thức hữu tỷ của $\sin x$, $\cos x$.
+
+- **Đặt tổng quát** $t = \tan\dfrac x2$ trên $(-\pi; \pi)$: $\sin x = \dfrac{2t}{1 + t^2}$, $\cos x = \dfrac{1 - t^2}{1 + t^2}$, $dx = \dfrac{2\,dt}{1 + t^2}$. Luôn đưa được về tích phân hàm hữu tỷ của $t$, nhưng thường dài.
+- Nếu $R(-\sin x, \cos x) = -R(\sin x, \cos x)$ (lẻ theo $\sin$): đặt $t = \cos x$.
+- Nếu $R(\sin x, -\cos x) = -R(\sin x, \cos x)$ (lẻ theo $\cos$): đặt $t = \sin x$.
+- Nếu $R(-\sin x, -\cos x) = R(\sin x, \cos x)$: đặt $t = \tan x$.
+- $\int\sin^m x\cos^n x\,dx$ với $m, n$ chẵn không âm: hạ bậc bằng $\sin^2 x = \frac{1 - \cos 2x}{2}$, $\cos^2 x = \frac{1 + \cos 2x}{2}$.
+
+### Tích phân hàm vô tỷ
+
+Ý tưởng chung: chọn phép đổi biến làm mất căn để được hàm hữu tỷ.
+
+- $\int R\left(x, \sqrt[n]{ax + b}\right)dx$: đặt $t = \sqrt[n]{ax + b}$, tức $x = \frac{t^n - b}{a}$. Nếu có nhiều căn $\sqrt[n_1]{ax + b}, \sqrt[n_2]{ax + b}, \dots$, lấy $n$ là bội chung nhỏ nhất của $n_1, n_2, \dots$
+- $\int R\left(x, \sqrt{ax^2 + bx + c}\right)dx$: đưa tam thức về dạng chính tắc $a\left[\left(x + \frac{b}{2a}\right)^2 \pm m^2\right]$, đặt $t = x + \frac{b}{2a}$, rồi dùng phép đặt lượng giác trong bảng ở trên hoặc các công thức $\int\frac{dt}{\sqrt{t^2 + k}}$, $\int\frac{dt}{\sqrt{m^2 - t^2}}$ của bảng nguyên hàm.
+
+## Ví dụ
+
+<ViDu tieu_de="đổi biến dạng 1: nhận ra u và du">
+
+Tính $\displaystyle\int \frac{\ln x}{x}\,dx$, $\displaystyle\int\frac{x\,dx}{x^2 + 1}$ và $\displaystyle\int e^{\sin x}\cos x\,dx$.
+
+**Lời giải.**
+
+- Đặt $u = \ln x$, $du = \frac{dx}{x}$: $\int u\,du = \frac{u^2}{2} + C = \frac{\ln^2 x}{2} + C$ (với $x > 0$).
+- Đặt $u = x^2 + 1$, $du = 2x\,dx$: $\int\frac{x\,dx}{x^2 + 1} = \frac12\int\frac{du}{u} = \frac12\ln(x^2 + 1) + C$ (không cần trị tuyệt đối vì $x^2 + 1 > 0$).
+- Đặt $u = \sin x$, $du = \cos x\,dx$: $\int e^u\,du = e^{\sin x} + C$.
+
+</ViDu>
+
+<ViDu tieu_de="đổi biến dạng 2: đặt lượng giác">
+
+Tính $\displaystyle\int\sqrt{4 - x^2}\,dx$ trên $[-2; 2]$.
+
+**Lời giải.** Đặt $x = 2\sin t$, $t \in \left[-\frac\pi2; \frac\pi2\right]$, khi đó $dx = 2\cos t\,dt$ và $\sqrt{4 - x^2} = 2|\cos t| = 2\cos t$ (vì $\cos t \ge 0$ trên khoảng này).
+
+$$
+\int\sqrt{4 - x^2}\,dx = \int 4\cos^2 t\,dt = \int 2(1 + \cos 2t)\,dt = 2t + \sin 2t + C .
+$$
+
+Trả về $x$: $t = \arcsin\frac x2$, $\sin 2t = 2\sin t\cos t = 2\cdot\frac x2\cdot\frac{\sqrt{4 - x^2}}{2} = \frac{x\sqrt{4 - x^2}}{2}$. Vậy
+
+$$
+\int\sqrt{4 - x^2}\,dx = 2\arcsin\frac x2 + \frac{x\sqrt{4 - x^2}}{2} + C .
+$$
+
+(Lấy giá trị tại $2$ trừ giá trị tại $-2$ được $2\pi$: đúng diện tích nửa hình tròn bán kính $2$.)
+
+</ViDu>
+
+<ViDu tieu_de="từng phần: đa thức nhân hàm mũ, hàm arctan">
+
+Tính $\displaystyle\int x e^x\,dx$ và $\displaystyle\int x\arctan x\,dx$.
+
+**Lời giải.** (1) Đặt $u = x$, $dv = e^x dx$: $du = dx$, $v = e^x$.
+
+$$
+\int xe^x\,dx = xe^x - \int e^x\,dx = (x - 1)e^x + C .
+$$
+
+(2) Đặt $u = \arctan x$, $dv = x\,dx$: $du = \frac{dx}{1 + x^2}$. Chọn $v = \frac{x^2 + 1}{2}$ (cũng là một nguyên hàm của $x$; chọn khéo hằng số để rút gọn):
+
+$$
+\int x\arctan x\,dx = \frac{x^2 + 1}{2}\arctan x - \int\frac{x^2 + 1}{2}\cdot\frac{dx}{1 + x^2} = \frac{x^2 + 1}{2}\arctan x - \frac x2 + C .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="từng phần hai lần: tích phân quay lại">
+
+Tính $\displaystyle I = \int e^x\cos x\,dx$.
+
+**Lời giải.** Lần 1, $u = \cos x$, $dv = e^x dx$: $I = e^x\cos x + \int e^x\sin x\,dx$.
+
+Lần 2, $u = \sin x$, $dv = e^x dx$: $\int e^x\sin x\,dx = e^x\sin x - \int e^x\cos x\,dx = e^x\sin x - I$.
+
+Thay vào: $I = e^x\cos x + e^x\sin x - I$, nên $2I = e^x(\sin x + \cos x)$ (sai khác hằng số), và
+
+$$
+\int e^x\cos x\,dx = \frac{e^x(\sin x + \cos x)}{2} + C .
+$$
+
+Kiểm tra: đạo hàm vế phải bằng $\frac{e^x(\sin x + \cos x) + e^x(\cos x - \sin x)}{2} = e^x\cos x$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm hữu tỷ: nghiệm thực và tam thức vô nghiệm">
+
+Tính $\displaystyle\int\frac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)}\,dx$ và $\displaystyle\int\frac{2x + 3}{x^2 + 2x + 5}\,dx$.
+
+**Lời giải.** (1) Phân tích $\dfrac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)} = \dfrac{A}{x - 1} + \dfrac{Bx + C}{x^2 + 1}$, tức
+
+$$
+x^2 + 2x + 3 = A(x^2 + 1) + (Bx + C)(x - 1) .
+$$
+
+Thay $x = 1$: $6 = 2A$, $A = 3$. Đồng nhất hệ số $x^2$: $1 = A + B$, $B = -2$. Hệ số tự do: $3 = A - C$, $C = 0$. (Kiểm tra hệ số $x$: $2 = -B + C = 2$.) Vậy
+
+$$
+\int\frac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)}\,dx = \int\left(\frac{3}{x - 1} - \frac{2x}{x^2 + 1}\right)dx = 3\ln|x - 1| - \ln(x^2 + 1) + C .
+$$
+
+(2) Mẫu $x^2 + 2x + 5 = (x + 1)^2 + 4$ vô nghiệm. Tách tử theo đạo hàm của mẫu: $2x + 3 = (2x + 2) + 1$.
+
+$$
+\int\frac{2x + 3}{x^2 + 2x + 5}\,dx = \int\frac{(2x + 2)\,dx}{x^2 + 2x + 5} + \int\frac{dx}{(x + 1)^2 + 2^2} = \ln(x^2 + 2x + 5) + \frac12\arctan\frac{x + 1}{2} + C .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="lượng giác: luỹ thừa lẻ và đặt tổng quát">
+
+Tính $\displaystyle\int\sin^3 x\,dx$ và $\displaystyle\int\frac{dx}{\sin x}$.
+
+**Lời giải.** (1) Luỹ thừa lẻ của $\sin$: tách $\sin^3 x = (1 - \cos^2 x)\sin x$, đặt $t = \cos x$, $dt = -\sin x\,dx$:
+
+$$
+\int\sin^3 x\,dx = -\int(1 - t^2)\,dt = -t + \frac{t^3}{3} + C = -\cos x + \frac{\cos^3 x}{3} + C .
+$$
+
+(2) Trên $(0; \pi)$ đặt $t = \tan\frac x2 > 0$: $\sin x = \frac{2t}{1 + t^2}$, $dx = \frac{2\,dt}{1 + t^2}$, nên
+
+$$
+\int\frac{dx}{\sin x} = \int\frac{1 + t^2}{2t}\cdot\frac{2\,dt}{1 + t^2} = \int\frac{dt}{t} = \ln\left|\tan\frac x2\right| + C .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="vô tỷ: khử căn bằng đổi biến">
+
+Tính $\displaystyle\int\frac{dx}{1 + \sqrt x}$ với $x \ge 0$.
+
+**Lời giải.** Đặt $t = \sqrt x \ge 0$, $x = t^2$, $dx = 2t\,dt$:
+
+$$
+\int\frac{2t\,dt}{1 + t} = 2\int\left(1 - \frac{1}{1 + t}\right)dt = 2t - 2\ln(1 + t) + C = 2\sqrt x - 2\ln\left(1 + \sqrt x\right) + C .
+$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$\displaystyle\int x(x^2 + 1)^4\,dx$ bằng:
+
+<TracNghiem lua_chon={["(x² + 1)⁵/5 + C", "(x² + 1)⁵/10 + C", "x²(x² + 1)⁵/10 + C", "2x(x² + 1)⁵ + C"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x^2 + 1$, $du = 2x\,dx$, tức $x\,dx = \frac{du}{2}$.
+
+**Bước 2.** $\displaystyle\int x(x^2 + 1)^4\,dx = \frac12\int u^4\,du = \frac{u^5}{10} + C = \frac{(x^2 + 1)^5}{10} + C$.
+
+**Kiểm tra.** $\left(\frac{(x^2+1)^5}{10}\right)' = \frac{5(x^2+1)^4\cdot 2x}{10} = x(x^2+1)^4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+$\displaystyle\int x\cos x\,dx$ bằng:
+
+<TracNghiem lua_chon={["x sin x − cos x + C", "x sin x + cos x + C", "(x²/2) sin x + C", "−x sin x + cos x + C"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x$, $dv = \cos x\,dx$: $du = dx$, $v = \sin x$.
+
+**Bước 2.** $\displaystyle\int x\cos x\,dx = x\sin x - \int\sin x\,dx = x\sin x + \cos x + C$.
+
+**Kiểm tra.** $(x\sin x + \cos x)' = \sin x + x\cos x - \sin x = x\cos x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$ ($x > 0$).
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = \sqrt x$, $du = \dfrac{dx}{2\sqrt x}$, tức $\dfrac{dx}{\sqrt x} = 2\,du$.
+
+**Bước 2.** $\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx = 2\int e^u\,du = 2e^{\sqrt x} + C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\int\ln x\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = \ln x$, $dv = dx$: $du = \frac{dx}{x}$, $v = x$.
+
+**Bước 2.** $\displaystyle\int\ln x\,dx = x\ln x - \int x\cdot\frac{dx}{x} = x\ln x - x + C$.
+
+**Kiểm tra.** $(x\ln x - x)' = \ln x + 1 - 1 = \ln x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\int\frac{dx}{x^2 - 3x + 2}$.
+
+<LoiGiai>
+
+**Bước 1.** $x^2 - 3x + 2 = (x - 1)(x - 2)$. Tìm $A, B$ với $\dfrac{1}{(x - 1)(x - 2)} = \dfrac{A}{x - 1} + \dfrac{B}{x - 2}$, tức $1 = A(x - 2) + B(x - 1)$.
+
+**Bước 2.** Thay $x = 1$: $A = -1$. Thay $x = 2$: $B = 1$.
+
+**Bước 3.** $\displaystyle\int\frac{dx}{x^2 - 3x + 2} = -\ln|x - 1| + \ln|x - 2| + C = \ln\left|\frac{x - 2}{x - 1}\right| + C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\int x^2e^{-x}\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x^2$, $dv = e^{-x}dx$: $du = 2x\,dx$, $v = -e^{-x}$.
+
+$$
+\int x^2e^{-x}\,dx = -x^2e^{-x} + 2\int xe^{-x}\,dx .
+$$
+
+**Bước 2.** Lại từng phần với $u = x$, $dv = e^{-x}dx$: $\int xe^{-x}\,dx = -xe^{-x} + \int e^{-x}\,dx = -xe^{-x} - e^{-x} + C$.
+
+**Bước 3.** Ghép lại:
+
+$$
+\int x^2e^{-x}\,dx = -x^2e^{-x} - 2xe^{-x} - 2e^{-x} + C = -(x^2 + 2x + 2)e^{-x} + C .
+$$
+
+**Kiểm tra.** Đạo hàm: $-(2x + 2)e^{-x} + (x^2 + 2x + 2)e^{-x} = x^2e^{-x}$. (Cho $x$ chạy từ $0$ tới $+\infty$, bài Tích phân suy rộng sẽ cho giá trị $2$: đó là $E(X^2)$ của phân phối mũ tham số $1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\int\frac{x + 1}{x^2 + 4x + 8}\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Mẫu $x^2 + 4x + 8 = (x + 2)^2 + 4$ vô nghiệm thực; đạo hàm của mẫu là $2x + 4$. Tách tử: $x + 1 = \frac12(2x + 4) - 1$.
+
+**Bước 2.**
+
+$$
+\int\frac{x + 1}{x^2 + 4x + 8}\,dx = \frac12\int\frac{(2x + 4)\,dx}{x^2 + 4x + 8} - \int\frac{dx}{(x + 2)^2 + 2^2} .
+$$
+
+**Bước 3.** Tích phân thứ nhất là $\ln(x^2 + 4x + 8)$; tích phân thứ hai là $\frac12\arctan\frac{x + 2}{2}$. Vậy
+
+$$
+\int\frac{x + 1}{x^2 + 4x + 8}\,dx = \frac12\ln(x^2 + 4x + 8) - \frac12\arctan\frac{x + 2}{2} + C .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\int\sin^2 x\cos^3 x\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Luỹ thừa của $\cos$ lẻ: tách $\cos^3 x = (1 - \sin^2 x)\cos x$ và đặt $t = \sin x$, $dt = \cos x\,dx$.
+
+**Bước 2.** $\displaystyle\int\sin^2 x\cos^3 x\,dx = \int t^2(1 - t^2)\,dt = \frac{t^3}{3} - \frac{t^5}{5} + C$.
+
+**Bước 3.** $\displaystyle\int\sin^2 x\cos^3 x\,dx = \frac{\sin^3 x}{3} - \frac{\sin^5 x}{5} + C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\displaystyle\int\frac{dx}{x(x + 1)^2}$.
+
+<LoiGiai>
+
+**Bước 1.** Mẫu có nghiệm đơn $0$ và nghiệm kép $-1$:
+
+$$
+\frac{1}{x(x + 1)^2} = \frac Ax + \frac{B}{x + 1} + \frac{C}{(x + 1)^2}, \qquad 1 = A(x + 1)^2 + Bx(x + 1) + Cx .
+$$
+
+**Bước 2.** $x = 0$: $A = 1$. $x = -1$: $1 = -C$, $C = -1$. Hệ số $x^2$: $0 = A + B$, $B = -1$. (Thử $x = 1$: $\frac14 = 1 - \frac12 - \frac14$, đúng.)
+
+**Bước 3.**
+
+$$
+\int\frac{dx}{x(x + 1)^2} = \ln|x| - \ln|x + 1| + \frac{1}{x + 1} + C = \ln\left|\frac{x}{x + 1}\right| + \frac{1}{x + 1} + C .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Tính $\displaystyle\int\frac{\sqrt x}{1 + x}\,dx$ ($x \ge 0$).
+
+<LoiGiai>
+
+**Bước 1.** Đặt $t = \sqrt x$, $x = t^2$, $dx = 2t\,dt$: tích phân thành $\displaystyle\int\frac{2t^2}{1 + t^2}\,dt$.
+
+**Bước 2.** Chia: $\dfrac{2t^2}{1 + t^2} = 2 - \dfrac{2}{1 + t^2}$, nên tích phân bằng $2t - 2\arctan t + C$.
+
+**Bước 3.** $\displaystyle\int\frac{\sqrt x}{1 + x}\,dx = 2\sqrt x - 2\arctan\sqrt x + C$.
+
+**Kiểm tra.** $\left(2\sqrt x - 2\arctan\sqrt x\right)' = \frac{1}{\sqrt x} - \frac{2}{1 + x}\cdot\frac{1}{2\sqrt x} = \frac{1}{\sqrt x}\cdot\frac{x}{1 + x} = \frac{\sqrt x}{1 + x}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Với $I_n = \displaystyle\int\frac{dx}{(x^2 + a^2)^n}$ ($a > 0$, $n \ge 1$), chứng minh công thức truy hồi
+
+$$
+I_{n+1} = \frac{x}{2na^2(x^2 + a^2)^n} + \frac{2n - 1}{2na^2}\,I_n ,
+$$
+
+rồi tính $\displaystyle\int\frac{dx}{(x^2 + 1)^2}$.
+
+<LoiGiai>
+
+**Bước 1 (từng phần cho $I_n$).** Đặt $u = (x^2 + a^2)^{-n}$, $dv = dx$: $du = -2nx(x^2 + a^2)^{-n-1}dx$, $v = x$.
+
+$$
+I_n = \frac{x}{(x^2 + a^2)^n} + 2n\int\frac{x^2\,dx}{(x^2 + a^2)^{n+1}} .
+$$
+
+**Bước 2.** Viết $x^2 = (x^2 + a^2) - a^2$: $\displaystyle\int\frac{x^2\,dx}{(x^2 + a^2)^{n+1}} = I_n - a^2I_{n+1}$. Do đó $I_n = \dfrac{x}{(x^2 + a^2)^n} + 2nI_n - 2na^2I_{n+1}$.
+
+**Bước 3.** Giải theo $I_{n+1}$: $2na^2I_{n+1} = \dfrac{x}{(x^2 + a^2)^n} + (2n - 1)I_n$, chính là công thức cần chứng minh.
+
+**Bước 4 (áp dụng $a = 1$, $n = 1$).** $I_1 = \arctan x + C$, nên
+
+$$
+\int\frac{dx}{(x^2 + 1)^2} = \frac{x}{2(x^2 + 1)} + \frac12\arctan x + C .
+$$
+
+**Kiểm tra bằng cách khác.** Đặt $x = \tan t$: $\int\frac{dx}{(1 + x^2)^2} = \int\cos^2 t\,dt = \frac t2 + \frac{\sin 2t}{4}$, và $\sin 2t = \frac{2\tan t}{1 + \tan^2 t} = \frac{2x}{1 + x^2}$: cùng kết quả.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Với $J_n = \displaystyle\int(\ln x)^n\,dx$ ($x > 0$, $n \ge 1$), chứng minh $J_n = x(\ln x)^n - nJ_{n-1}$ (quy ước $J_0 = x + C$), rồi tính $J_3$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = (\ln x)^n$, $dv = dx$: $du = n(\ln x)^{n-1}\frac{dx}{x}$, $v = x$. Từng phần:
+
+$$
+J_n = x(\ln x)^n - \int x\cdot n(\ln x)^{n-1}\frac{dx}{x} = x(\ln x)^n - nJ_{n-1} .
+$$
+
+**Bước 2.** $J_1 = x\ln x - x$; $J_2 = x\ln^2 x - 2J_1 = x\ln^2 x - 2x\ln x + 2x$.
+
+**Bước 3.** $J_3 = x\ln^3 x - 3J_2 = x\left(\ln^3 x - 3\ln^2 x + 6\ln x - 6\right) + C$.
+
+**Kiểm tra.** Đạo hàm của $x(\ln^3 x - 3\ln^2 x + 6\ln x - 6)$ là $(\ln^3 x - 3\ln^2 x + 6\ln x - 6) + (3\ln^2 x - 6\ln x + 6) = \ln^3 x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Tính $\displaystyle\int\frac{dx}{2 + \cos x}$ trên khoảng $(-\pi; \pi)$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $t = \tan\frac x2$ (song ánh từ $(-\pi; \pi)$ lên $\mathbb{R}$): $\cos x = \dfrac{1 - t^2}{1 + t^2}$, $dx = \dfrac{2\,dt}{1 + t^2}$.
+
+**Bước 2.** $2 + \cos x = \dfrac{2 + 2t^2 + 1 - t^2}{1 + t^2} = \dfrac{3 + t^2}{1 + t^2}$, nên
+
+$$
+\int\frac{dx}{2 + \cos x} = \int\frac{1 + t^2}{3 + t^2}\cdot\frac{2\,dt}{1 + t^2} = \int\frac{2\,dt}{t^2 + (\sqrt3)^2} = \frac{2}{\sqrt3}\arctan\frac{t}{\sqrt3} + C .
+$$
+
+**Bước 3.** Trên $(-\pi; \pi)$: $\displaystyle\int\frac{dx}{2 + \cos x} = \frac{2}{\sqrt3}\arctan\left(\frac{1}{\sqrt3}\tan\frac x2\right) + C$.
+
+**Lưu ý.** Hàm $\frac{1}{2 + \cos x}$ liên tục trên cả $\mathbb{R}$, nhưng công thức trên chỉ là nguyên hàm trên từng khoảng $((2k - 1)\pi; (2k + 1)\pi)$, vì $\tan\frac x2$ không xác định tại $x = \pm\pi$. Muốn một nguyên hàm trên cả $\mathbb{R}$ phải cộng thêm $\frac{2\pi}{\sqrt3}k$ trên khoảng thứ $k$ để ghép liên tục.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đổi biến nhưng quên đổi dx">
+
+Đặt $u = x^2 + 1$ rồi viết $\int x(x^2 + 1)^4\,dx = \int x\,u^4\,dx$ là trộn hai biến. Phải thay **cả** $dx$: $du = 2x\,dx$, nên $x\,dx = \frac{du}{2}$, và trong tích phân mới không còn $x$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên trả về biến cũ">
+
+Kết quả của tích phân bất định theo $x$ phải là hàm của $x$. Sau khi tính $\int 2ue^u\,du = 2(u - 1)e^u + C$, phải thay $u = \arctan x$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn u, dv ngược">
+
+Với $\int xe^x\,dx$, nếu đặt $u = e^x$, $dv = x\,dx$ thì được $\frac{x^2}{2}e^x - \int\frac{x^2}{2}e^x\,dx$: khó hơn bài ban đầu. Quy tắc: $u$ là phần mà đạo hàm làm đơn giản đi.
+
+</SaiLam>
+
+<SaiLam tieu_de="phân tích phân thức thiếu số hạng">
+
+Với mẫu $x(x + 1)^2$, viết $\frac Ax + \frac{B}{(x + 1)^2}$ là thiếu $\frac{C}{x + 1}$; hệ phương trình sẽ vô nghiệm. Với tam thức vô nghiệm, tử phải là $Bx + C$ chứ không chỉ một hằng số.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện của phép đặt lượng giác">
+
+Đặt $x = 2\sin t$ thì $\sqrt{4 - x^2} = 2|\cos t|$. Chỉ bỏ được trị tuyệt đối khi đã chọn $t \in \left[-\frac\pi2; \frac\pi2\right]$, nơi $\cos t \ge 0$.
+
+</SaiLam>

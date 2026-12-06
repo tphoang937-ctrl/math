@@ -1,64 +1,191 @@
 ---
-mo_ta: Tích phân xác định là giới hạn của tổng Riemann – diện tích có dấu dưới đồ thị, xấp xỉ bằng các hình chữ nhật ngày càng mảnh.
-thoi_luong: 50
+mo_ta: Tích phân xác định định nghĩa bằng tổng Darboux dưới và trên (hai xấp xỉ kẹp diện tích từ dưới và từ trên), tương đương với giới hạn của tổng Riemann. Hàm liên tục, hàm đơn điệu đều khả tích; tích phân có tính tuyến tính, cộng tính, đơn điệu và định lý giá trị trung bình.
+thoi_luong: 100
 nguon:
-  - tai_lieu: giu-cho-giai-tich-1
-    vi_tri: "Chương Tích phân – mục Tích phân xác định (chờ đối chiếu danh mục Drive)"
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 2, §1 Tích phân Riemann, mục 1.1–1.12 (tr. 39–47)"
 cap_nhat: 2026-12-06
 ---
 
+import TongDarboux from '../../../../components/tuong-tac/giai-tich-1/TongDarboux.astro';
+
 ## Trực giác
 
-Muốn tính diện tích miền dưới đồ thị $y = f(x)$ trên $[a, b]$, ta cắt $[a,b]$ thành nhiều đoạn nhỏ, trên mỗi đoạn thay miền cong bằng một hình chữ nhật cao $f(\xi_i)$ tại một điểm $\xi_i$ nào đó trong đoạn. Tổng diện tích các hình chữ nhật là một **xấp xỉ**. Chia càng mịn, xấp xỉ càng tốt; giới hạn của các tổng đó là **tích phân**.
+Muốn tính diện tích miền dưới đồ thị $y = f(x)$ trên $[a; b]$, ta cắt $[a; b]$ thành nhiều đoạn nhỏ, trên mỗi đoạn thay miền cong bằng một hình chữ nhật. Có hai cách chọn chiều cao an toàn:
+
+- lấy chiều cao **thấp nhất** của $f$ trên đoạn: các hình chữ nhật nằm gọn dưới đồ thị, tổng diện tích là một xấp xỉ **thiếu**;
+- lấy chiều cao **cao nhất**: các hình chữ nhật phủ kín miền, tổng là một xấp xỉ **thừa**.
+
+Diện tích thật bị kẹp giữa hai số đó. Chia càng mịn, khoảng kẹp càng hẹp. Nếu khoảng kẹp co về $0$, chỉ còn một số duy nhất bị kẹp: đó là **tích phân**. Nếu chọn chiều cao tại một điểm tuỳ ý trong đoạn (tổng Riemann), xấp xỉ nằm giữa hai tổng trên nên cũng dồn về cùng số đó.
 
 Phần đồ thị nằm dưới trục hoành cho hình chữ nhật có "chiều cao âm": tích phân là **diện tích có dấu**.
 
+Ý tưởng "thay tích phân bằng tổng hữu hạn" có mặt khắp nơi trong khoa học dữ liệu: diện tích dưới đường cong ROC (AUC) được tính bằng tổng các hình thang; kỳ vọng $E[g(X)] = \int g(x)f(x)\,dx$ được xấp xỉ bằng tổng hoặc bằng trung bình mẫu (Monte Carlo).
+
 ## Minh hoạ tương tác
 
-Tăng số đoạn chia $n$ (hoặc bấm “Nhân đôi n”) và đổi cách chọn điểm đại diện. Sai số $S_n - I$ co về $0$ với mọi cách chọn. Ví dụ $x^3 - 2x$ có phần âm (tô đỏ) được trừ đi.
+Minh hoạ thứ nhất là tổng Riemann: tăng số đoạn chia $n$ (hoặc bấm “Nhân đôi n”) và đổi cách chọn điểm đại diện; sai số $S_n - I$ co về $0$ với mọi cách chọn. Ví dụ $x^3 - 2x$ có phần âm (tô đỏ) được trừ đi.
 
 <TongRiemann preset="x2" />
 
+Minh hoạ thứ hai là tổng Darboux: phần xanh là tổng dưới $L(P)$, phần xanh cộng phần đỏ là tổng trên $U(P)$; tổng diện tích phần đỏ chính là $U - L$. Tăng $n$ để thấy phần đỏ mỏng dần. Chọn hàm bậc thang: dù hàm gián đoạn, phần đỏ chỉ còn một cột nhỏ quanh điểm nhảy. Bật "Hiện giá trị trung bình" để xem đường ngang $y = \mu$ có cùng diện tích với miền dưới đồ thị.
+
+<TongDarboux preset="sin" />
+
 ## Định nghĩa
 
-<DinhNghia tieu_de="phân hoạch và tổng Riemann">
+Trong mục này $f$ là một hàm **bị chặn** trên đoạn $[a; b]$ (chưa cần liên tục).
 
-Cho $f$ xác định và bị chặn trên $[a, b]$.
+### Tổng Darboux và tích phân
 
-- Một **phân hoạch** $P$ của $[a,b]$ là dãy điểm $a = x_0 < x_1 < \dots < x_n = b$. Đặt $\Delta x_i = x_i - x_{i-1}$ và **đường kính** $\lambda(P) = \max_i \Delta x_i$.
-- Chọn điểm $\xi_i \in [x_{i-1}, x_i]$. **Tổng Riemann** là $\displaystyle S(P, \xi) = \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i$.
+<DinhNghia tieu_de="phân hoạch, tổng Darboux">
+
+- Một **phân hoạch** $P$ của $[a; b]$ là một dãy hữu hạn điểm $a = x_0 < x_1 < \dots < x_n = b$. Đặt $\Delta x_i = x_i - x_{i-1}$ và **đường kính** $\lambda(P) = \max_i \Delta x_i$.
+- Trên mỗi đoạn con đặt $m_i = \inf\limits_{[x_{i-1}; x_i]} f$ và $M_i = \sup\limits_{[x_{i-1}; x_i]} f$ (tồn tại vì $f$ bị chặn).
+- **Tổng Darboux dưới** và **tổng Darboux trên** của $f$ ứng với $P$:
+
+$$
+L(f, P) = \sum_{i=1}^{n} m_i\,\Delta x_i, \qquad U(f, P) = \sum_{i=1}^{n} M_i\,\Delta x_i .
+$$
 
 </DinhNghia>
 
-<DinhNghia tieu_de="tích phân xác định">
+Hiển nhiên $L(f, P) \le U(f, P)$. Phân hoạch $P'$ gọi là **mịn hơn** $P$ nếu $P'$ chứa mọi điểm của $P$.
 
-$f$ **khả tích (Riemann)** trên $[a,b]$ nếu có số $I$ sao cho
+<TinhChat tieu_de="của tổng Darboux">
+
+1. Nếu $P'$ mịn hơn $P$ thì $L(f, P) \le L(f, P') \le U(f, P') \le U(f, P)$: chia mịn thêm, tổng dưới tăng, tổng trên giảm.
+2. Với hai phân hoạch **bất kỳ** $P_1, P_2$: $L(f, P_1) \le U(f, P_2)$.
+
+</TinhChat>
+
+**Chứng minh.** (1) Chỉ cần xét $P'$ có thêm **một** điểm $c \in (x_{i-1}; x_i)$, rồi quy nạp. Trên $[x_{i-1}; c]$ và $[c; x_i]$, infimum của $f$ không nhỏ hơn $m_i$ (infimum trên tập nhỏ hơn lớn hơn hoặc bằng), nên phần đóng góp mới vào tổng dưới là $\inf_{[x_{i-1};c]}f\cdot(c - x_{i-1}) + \inf_{[c;x_i]}f\cdot(x_i - c) \ge m_i\Delta x_i$. Các đoạn khác không đổi, vậy $L$ không giảm. Lập luận tương tự với sup cho $U$.
+
+(2) Gọi $P = P_1 \cup P_2$ (gộp các điểm), mịn hơn cả hai. Theo (1): $L(f, P_1) \le L(f, P) \le U(f, P) \le U(f, P_2)$. $\square$
+
+Theo (2), tập các tổng dưới bị chặn trên bởi bất kỳ tổng trên nào. Do đó tồn tại
 
 $$
-\forall\varepsilon>0,\ \exists\delta>0:\ \lambda(P) < \delta \ \Longrightarrow\ |S(P,\xi) - I| < \varepsilon \ \text{ với mọi cách chọn } \xi_i .
+\underline{I} = \sup_P L(f, P) \quad\text{(tích phân dưới)}, \qquad \overline{I} = \inf_P U(f, P) \quad\text{(tích phân trên)}, \qquad \underline I \le \overline I .
 $$
 
-Khi đó viết $I = \displaystyle\int_a^b f(x)\,dx$.
+<DinhNghia tieu_de="hàm khả tích Riemann, tích phân xác định">
+
+Hàm bị chặn $f$ được gọi là **khả tích (Riemann)** trên $[a; b]$ nếu $\underline I = \overline I$. Giá trị chung đó gọi là **tích phân xác định** của $f$ trên $[a; b]$:
+
+$$
+\int_a^b f(x)\,dx = \sup_P L(f, P) = \inf_P U(f, P) .
+$$
+
+Quy ước: $\int_a^a f(x)\,dx = 0$ và $\int_b^a f(x)\,dx = -\int_a^b f(x)\,dx$.
 
 </DinhNghia>
 
-<DinhLy tieu_de="điều kiện đủ để khả tích">
+Biến lấy tích phân là biến câm: $\int_a^b f(x)\,dx = \int_a^b f(t)\,dt$. Với $f \ge 0$ liên tục, tích phân là diện tích hình thang cong giới hạn bởi đồ thị, trục hoành và hai đường $x = a$, $x = b$.
 
-Hàm **liên tục** trên $[a,b]$ thì khả tích trên $[a,b]$. Hàm bị chặn chỉ có hữu hạn điểm gián đoạn cũng khả tích.
+<DinhLy tieu_de="tiêu chuẩn khả tích">
 
-Với $f$ khả tích, có thể tính tích phân bằng giới hạn của tổng Riemann với phân hoạch đều: $\Delta x = \frac{b-a}{n}$, $x_i = a + i\Delta x$,
+Hàm bị chặn $f$ khả tích trên $[a; b]$ khi và chỉ khi với mọi $\varepsilon > 0$ tồn tại phân hoạch $P$ sao cho
 
 $$
-\int_a^b f(x)\,dx = \lim_{n\to\infty} \sum_{i=1}^n f(x_i)\,\frac{b-a}{n}.
+U(f, P) - L(f, P) < \varepsilon .
 $$
 
 </DinhLy>
 
-<TinhChat>
+**Chứng minh.** ($\Leftarrow$) Với $P$ như trên, $L(f, P) \le \underline I \le \overline I \le U(f, P)$, nên $0 \le \overline I - \underline I < \varepsilon$. Vì $\varepsilon$ tuỳ ý, $\underline I = \overline I$.
 
-Tuyến tính: $\int_a^b (\alpha f + \beta g) = \alpha\int_a^b f + \beta\int_a^b g$. Cộng tính theo khoảng: $\int_a^b f = \int_a^c f + \int_c^b f$. Đơn điệu: $f \le g$ trên $[a,b]$ thì $\int_a^b f \le \int_a^b g$.
+($\Rightarrow$) Gọi $I$ là tích phân. Theo định nghĩa sup và inf, có $P_1$ với $L(f, P_1) > I - \frac\varepsilon2$ và $P_2$ với $U(f, P_2) < I + \frac\varepsilon2$. Với $P = P_1 \cup P_2$, theo tính chất (1): $U(f, P) - L(f, P) \le U(f, P_2) - L(f, P_1) < \varepsilon$. $\square$
+
+### Tổng Riemann
+
+<DinhNghia tieu_de="tổng Riemann">
+
+Với phân hoạch $P$, chọn trên mỗi đoạn con một điểm $\xi_i \in [x_{i-1}; x_i]$. **Tổng Riemann** là
+
+$$
+S(f, P, \xi) = \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i .
+$$
+
+</DinhNghia>
+
+Vì $m_i \le f(\xi_i) \le M_i$ nên luôn có $L(f, P) \le S(f, P, \xi) \le U(f, P)$: tổng Riemann bị kẹp giữa hai tổng Darboux.
+
+<DinhLy tieu_de="tích phân là giới hạn của tổng Riemann">
+
+Hàm bị chặn $f$ khả tích trên $[a; b]$ và $\int_a^b f = I$ khi và chỉ khi
+
+$$
+\forall\varepsilon>0,\ \exists\delta>0:\ \lambda(P) < \delta \ \Longrightarrow\ |S(f, P, \xi) - I| < \varepsilon \ \text{ với mọi cách chọn } \xi_i .
+$$
+
+</DinhLy>
+
+(Chứng minh dựa trên việc $L(f, P) \to \underline I$ và $U(f, P) \to \overline I$ khi $\lambda(P) \to 0$; xem giáo trình, Định lý 2.1.11.) Hệ quả dùng nhiều nhất: nếu $f$ khả tích thì có thể tính tích phân bằng **một** dãy phân hoạch đều và **một** cách chọn điểm, chẳng hạn đầu mút phải:
+
+$$
+\int_a^b f(x)\,dx = \lim_{n\to\infty} \frac{b - a}{n}\sum_{i=1}^n f\!\left(a + i\,\frac{b - a}{n}\right).
+$$
+
+### Lớp hàm khả tích
+
+<DinhLy tieu_de="hàm liên tục và hàm đơn điệu khả tích">
+
+1. Hàm **liên tục** trên $[a; b]$ thì khả tích trên $[a; b]$.
+2. Hàm **đơn điệu** trên $[a; b]$ thì khả tích trên $[a; b]$.
+3. Hàm bị chặn trên $[a; b]$ và chỉ có **hữu hạn** điểm gián đoạn thì khả tích trên $[a; b]$.
+
+</DinhLy>
+
+**Chứng minh (1).** Theo định lý Cantor (bài <LienKetBai id="giai-tich-1/gioi-han/lien-tuc-tren-doan">Tính chất của hàm liên tục trên đoạn</LienKetBai>), $f$ liên tục đều trên $[a; b]$: với $\varepsilon > 0$ có $\delta > 0$ sao cho $|x - y| < \delta \Rightarrow |f(x) - f(y)| < \frac{\varepsilon}{b - a}$. Chọn phân hoạch có $\lambda(P) < \delta$. Theo định lý Weierstrass, trên mỗi đoạn con $f$ đạt $M_i$ và $m_i$ tại hai điểm cách nhau dưới $\delta$, nên $M_i - m_i < \frac{\varepsilon}{b - a}$. Do đó
+
+$$
+U(f, P) - L(f, P) = \sum (M_i - m_i)\Delta x_i < \frac{\varepsilon}{b - a}\sum\Delta x_i = \varepsilon ,
+$$
+
+và tiêu chuẩn khả tích cho kết luận.
+
+**Chứng minh (2).** Giả sử $f$ tăng (trường hợp giảm tương tự). Với phân hoạch đều $n$ đoạn, $m_i = f(x_{i-1})$, $M_i = f(x_i)$, nên tổng **lồng nhau** (telescoping):
+
+$$
+U - L = \frac{b - a}{n}\sum_{i=1}^n \big(f(x_i) - f(x_{i-1})\big) = \frac{(b - a)\big(f(b) - f(a)\big)}{n} \xrightarrow[n\to\infty]{} 0 .
+$$
+
+Phần (3) chứng minh bằng cách nhốt mỗi điểm gián đoạn trong một đoạn con rất ngắn (đóng góp nhỏ vào $U - L$ vì $f$ bị chặn) và dùng (1) trên phần còn lại. $\square$
+
+Hàm đơn điệu có thể có vô hạn điểm gián đoạn (nhảy) mà vẫn khả tích. Ngược lại, hàm bị chặn nhưng gián đoạn **tại mọi điểm** như hàm Dirichlet thì không khả tích (ví dụ 4).
+
+### Tính chất của tích phân
+
+<TinhChat tieu_de="tuyến tính, cộng tính, đơn điệu">
+
+Cho $f, g$ khả tích trên $[a; b]$, $k \in \mathbb{R}$.
+
+1. **Tuyến tính:** $kf$ và $f + g$ khả tích, $\int_a^b (kf + g) = k\int_a^b f + \int_a^b g$.
+2. **Cộng tính theo khoảng:** với $c \in (a; b)$, $f$ khả tích trên $[a; c]$ và $[c; b]$, và $\int_a^b f = \int_a^c f + \int_c^b f$. (Nhờ quy ước về cận, đẳng thức đúng với mọi thứ tự của $a, b, c$ khi các tích phân tồn tại.)
+3. **Đơn điệu:** nếu $f \le g$ trên $[a; b]$ thì $\int_a^b f \le \int_a^b g$. Đặc biệt $f \ge 0 \Rightarrow \int_a^b f \ge 0$.
+4. **Trị tuyệt đối:** $|f|$ khả tích và $\left|\int_a^b f\right| \le \int_a^b |f|$.
+5. **Chặn:** nếu $m \le f(x) \le M$ trên $[a; b]$ thì $m(b - a) \le \int_a^b f \le M(b - a)$.
 
 </TinhChat>
+
+Tính chất 3 suy từ $L(f, P) \le L(g, P)$ với mọi $P$. Tính chất 4 suy từ 3 áp dụng cho $-|f| \le f \le |f|$. Tính chất 5 là 3 áp dụng cho hàm hằng.
+
+<DinhLy tieu_de="giá trị trung bình của tích phân">
+
+Nếu $f$ liên tục trên $[a; b]$ thì tồn tại $c \in [a; b]$ sao cho
+
+$$
+\int_a^b f(x)\,dx = f(c)\,(b - a) .
+$$
+
+Số $\mu = \dfrac{1}{b - a}\displaystyle\int_a^b f(x)\,dx$ gọi là **giá trị trung bình** của $f$ trên $[a; b]$.
+
+</DinhLy>
+
+**Chứng minh.** Theo định lý Weierstrass, $f$ đạt giá trị nhỏ nhất $m$ và lớn nhất $M$ trên $[a; b]$. Theo tính chất 5, $m \le \mu \le M$. Theo định lý giá trị trung gian, hàm liên tục $f$ nhận mọi giá trị giữa $m$ và $M$, nên có $c \in [a; b]$ với $f(c) = \mu$. $\square$
+
+Về hình học: hình chữ nhật đáy $[a; b]$, chiều cao $\mu$ có cùng diện tích (có dấu) với miền dưới đồ thị. Về thống kê: $\mu$ là trung bình "liên tục" của các giá trị $f(x)$ khi $x$ chạy đều trên $[a; b]$, tức kỳ vọng $E[f(X)]$ với $X$ phân phối đều trên $[a; b]$.
 
 ## Ví dụ
 
@@ -70,7 +197,7 @@ $$
 S_n = \sum_{i=1}^n \frac in\cdot\frac1n = \frac{1}{n^2}\cdot\frac{n(n+1)}{2} = \frac{n+1}{2n} \xrightarrow[n\to\infty]{} \frac12 .
 $$
 
-Khớp với diện tích tam giác vuông cạnh $1$.
+Hàm $x$ liên tục nên khả tích, và tích phân bằng $\frac12$: khớp với diện tích tam giác vuông cạnh $1$.
 
 </ViDu>
 
@@ -78,13 +205,43 @@ Khớp với diện tích tam giác vuông cạnh $1$.
 
 $\Delta x = \frac2n$, $\xi_i = \frac{2i}{n}$: $S_n = \displaystyle\sum_{i=1}^n \frac{4i^2}{n^2}\cdot\frac2n = \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} \to \frac{8\cdot2}{6} = \frac83$.
 
-Trong minh hoạ, với $n = 4$ và đầu mút trái: $S_4 = (0 + 0{,}25 + 1 + 2{,}25)\cdot 0{,}5 = 1{,}75$.
+Trong minh hoạ tổng Riemann, với $n = 4$ và đầu mút trái: $S_4 = (0 + 0{,}25 + 1 + 2{,}25)\cdot 0{,}5 = 1{,}75$, cũng chính là tổng Darboux dưới $L(P)$ vì $x^2$ tăng trên $[0; 2]$.
 
 </ViDu>
 
-<ViDu tieu_de="một hàm không khả tích">
+<ViDu tieu_de="tổng Darboux của sin x với phân hoạch ba đoạn">
 
-Hàm Dirichlet $D(x) = 1$ nếu $x$ hữu tỉ, $0$ nếu $x$ vô tỉ. Trên $[0,1]$, với mọi phân hoạch, chọn tất cả $\xi_i$ hữu tỉ được tổng $1$, chọn tất cả vô tỉ được tổng $0$. Tổng Riemann không dồn về một số nào: $D$ không khả tích Riemann.
+Cho $f(x) = \sin x$ trên $[0; \pi]$ và $P: 0 < \frac\pi3 < \frac{2\pi}{3} < \pi$. Tính $L(f, P)$, $U(f, P)$.
+
+**Lời giải.** Mỗi đoạn con dài $\frac\pi3$.
+
+- $\left[0; \frac\pi3\right]$: $\sin$ tăng, $m_1 = 0$, $M_1 = \frac{\sqrt3}{2}$.
+- $\left[\frac\pi3; \frac{2\pi}{3}\right]$: chứa $\frac\pi2$, $m_2 = \frac{\sqrt3}{2}$ (tại hai đầu mút), $M_2 = 1$ (tại $\frac\pi2$, **bên trong** đoạn).
+- $\left[\frac{2\pi}{3}; \pi\right]$: $\sin$ giảm, $m_3 = 0$, $M_3 = \frac{\sqrt3}{2}$.
+
+$$
+L = \frac\pi3\cdot\frac{\sqrt3}{2} = \frac{\pi\sqrt3}{6} \approx 0{,}907, \qquad U = \frac\pi3\left(\frac{\sqrt3}{2} + 1 + \frac{\sqrt3}{2}\right) = \frac{\pi(1 + \sqrt3)}{3} \approx 2{,}861 .
+$$
+
+Giá trị đúng $\int_0^\pi\sin x\,dx = 2$ (tính ở bài sau) nằm giữa. Chú ý $M_2$ không đạt ở đầu mút: với hàm không đơn điệu, phải tìm sup thật sự trên đoạn con.
+
+</ViDu>
+
+<ViDu tieu_de="hàm Dirichlet không khả tích">
+
+Hàm Dirichlet $D(x) = 1$ nếu $x$ hữu tỉ, $0$ nếu $x$ vô tỉ. Trên $[0; 1]$, mỗi đoạn con có độ dài dương nên chứa cả số hữu tỉ lẫn vô tỉ, do đó $m_i = 0$, $M_i = 1$ với **mọi** phân hoạch. Suy ra $L(D, P) = 0$, $U(D, P) = 1$, nên $\underline I = 0 \ne 1 = \overline I$: $D$ không khả tích Riemann. Theo ngôn ngữ tổng Riemann: chọn mọi $\xi_i$ hữu tỉ được tổng $1$, mọi $\xi_i$ vô tỉ được tổng $0$.
+
+</ViDu>
+
+<ViDu tieu_de="giá trị trung bình và ước lượng tích phân">
+
+(a) Tìm giá trị trung bình của $f(x) = x^2$ trên $[0; 3]$ và điểm $c$ trong định lý giá trị trung bình, biết $\int_0^3 x^2\,dx = 9$.
+
+(b) Chứng minh $1 \le \displaystyle\int_0^1 e^{x^2}\,dx \le e$.
+
+**Lời giải.** (a) $\mu = \frac{9}{3} = 3$; $c^2 = 3$ với $c \in [0; 3]$ cho $c = \sqrt3 \approx 1{,}732$.
+
+(b) Trên $[0; 1]$, $0 \le x^2 \le 1$ nên $1 \le e^{x^2} \le e$. Theo tính chất chặn với $b - a = 1$: $1 \le \int_0^1 e^{x^2}\,dx \le e$. (Hàm $e^{x^2}$ không có nguyên hàm sơ cấp, nên ước lượng kiểu này rất hữu ích; giá trị số là $\approx 1{,}4627$.)
 
 </ViDu>
 
@@ -98,9 +255,9 @@ Tính $\displaystyle\int_0^3 2\,dx$.
 
 <LoiGiai>
 
-**Bước 1.** Với hàm hằng $f(x) = 2$, mọi tổng Riemann đều bằng $\sum 2\,\Delta x_i = 2\sum\Delta x_i = 2(3 - 0)$.
+**Bước 1.** Với hàm hằng $f(x) = 2$, trên mọi đoạn con $m_i = M_i = 2$, nên với mọi phân hoạch $L = U = \sum 2\,\Delta x_i = 2(3 - 0)$.
 
-**Bước 2.** Vậy tích phân bằng $6$ – đúng là diện tích hình chữ nhật $3 \times 2$.
+**Bước 2.** Vậy tích phân dưới và trên cùng bằng $6$: tích phân bằng $6$, đúng là diện tích hình chữ nhật $3 \times 2$.
 
 </LoiGiai>
 
@@ -108,7 +265,7 @@ Tính $\displaystyle\int_0^3 2\,dx$.
 
 <BaiTap id="bt-2" muc="nhan-biet">
 
-Tính tổng Riemann **trái** với $n = 4$ đoạn đều cho $f(x) = x$ trên $[0, 2]$.
+Tính tổng Riemann **trái** với $n = 4$ đoạn đều cho $f(x) = x$ trên $[0; 2]$.
 
 <DapSo gia_tri="1.5" />
 
@@ -118,7 +275,7 @@ Tính tổng Riemann **trái** với $n = 4$ đoạn đều cho $f(x) = x$ trên
 
 **Bước 2.** $S_4 = (0 + 0{,}5 + 1 + 1{,}5)\cdot 0{,}5 = 3\cdot0{,}5 = 1{,}5$.
 
-**Nhận xét.** Giá trị đúng $\int_0^2 x\,dx = 2$; tổng trái nhỏ hơn vì $f$ tăng.
+**Nhận xét.** Giá trị đúng $\int_0^2 x\,dx = 2$; tổng trái nhỏ hơn vì $f$ tăng (tổng trái chính là tổng Darboux dưới).
 
 </LoiGiai>
 
@@ -126,13 +283,13 @@ Tính tổng Riemann **trái** với $n = 4$ đoạn đều cho $f(x) = x$ trên
 
 <BaiTap id="bt-3" muc="thong-hieu">
 
-Tính tổng Riemann theo **điểm giữa** với $n = 2$ đoạn đều cho $f(x) = x^2$ trên $[0,2]$.
+Tính tổng Riemann theo **điểm giữa** với $n = 2$ đoạn đều cho $f(x) = x^2$ trên $[0; 2]$.
 
 <DapSo gia_tri="2.5" />
 
 <LoiGiai>
 
-**Bước 1.** $\Delta x = 1$; hai đoạn $[0,1]$ và $[1,2]$ có điểm giữa $0{,}5$ và $1{,}5$.
+**Bước 1.** $\Delta x = 1$; hai đoạn $[0; 1]$ và $[1; 2]$ có điểm giữa $0{,}5$ và $1{,}5$.
 
 **Bước 2.** $S_2 = (0{,}5^2 + 1{,}5^2)\cdot 1 = 0{,}25 + 2{,}25 = 2{,}5$.
 
@@ -152,7 +309,45 @@ Dùng ý nghĩa hình học, tính $\displaystyle\int_{-1}^{1}\sqrt{1-x^2}\,dx$.
 
 **Bước 1.** $y = \sqrt{1-x^2} \ge 0$ tương đương $x^2 + y^2 = 1,\ y \ge 0$: nửa trên của đường tròn bán kính $1$.
 
-**Bước 2.** Hàm không âm nên tích phân là diện tích nửa hình tròn: $\dfrac{\pi\cdot1^2}{2} = \dfrac\pi2$.
+**Bước 2.** Hàm liên tục, không âm nên tích phân là diện tích nửa hình tròn: $\dfrac{\pi\cdot1^2}{2} = \dfrac\pi2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="thong-hieu">
+
+Với $f(x) = x$ trên $[0; 1]$ và phân hoạch đều $P_n$ gồm $n$ đoạn, tính $L(f, P_n)$, $U(f, P_n)$ và suy ra $f$ khả tích. Tính $U(f, P_n) - L(f, P_n)$ khi $n = 10$.
+
+<DapSo gia_tri="0.1" />
+
+<LoiGiai>
+
+**Bước 1.** $f$ tăng nên trên $\left[\frac{i-1}{n}; \frac in\right]$: $m_i = \frac{i-1}{n}$, $M_i = \frac in$; $\Delta x_i = \frac1n$.
+
+**Bước 2.** $L = \dfrac1{n^2}\displaystyle\sum_{i=1}^n (i - 1) = \dfrac{(n-1)n}{2n^2} = \dfrac{n - 1}{2n}$, $\quad U = \dfrac{1}{n^2}\displaystyle\sum_{i=1}^n i = \dfrac{n + 1}{2n}$.
+
+**Bước 3.** $U - L = \dfrac1n \to 0$: theo tiêu chuẩn khả tích, $f$ khả tích; và vì $L \le \int_0^1 x\,dx \le U$ với mọi $n$, cho $n\to\infty$ được tích phân bằng $\frac12$.
+
+**Bước 4.** Khi $n = 10$: $U - L = \frac{1}{10} = 0{,}1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="thong-hieu">
+
+Không tính trực tiếp, cho biết $I = \displaystyle\int_0^1 e^{x^2}\,dx$ thuộc đoạn nào?
+
+<TracNghiem lua_chon={["[0; 1]", "[1; e]", "[e; e²]", "[−1; 0]"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Trên $[0; 1]$: $0 \le x^2 \le 1$, và hàm mũ tăng nên $e^0 \le e^{x^2} \le e^1$.
+
+**Bước 2.** Tính chất chặn: $1\cdot(1 - 0) \le I \le e\cdot(1 - 0)$, tức $I \in [1; e]$.
+
+**Nhận xét.** Có thể làm chặt hơn: $e^{x^2} \ge 1 + x^2$ nên $I \ge 1 + \frac13 = \frac43$. Giá trị số $I \approx 1{,}4627$.
 
 </LoiGiai>
 
@@ -186,7 +381,7 @@ Tính $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\left(\frac in\rig
 
 <LoiGiai>
 
-**Bước 1.** Đây là tổng Riemann phải của $f(x) = x^3$ trên $[0,1]$ với $n$ đoạn đều, nên giới hạn là $\int_0^1 x^3\,dx$.
+**Bước 1.** Đây là tổng Riemann phải của $f(x) = x^3$ trên $[0; 1]$ với $n$ đoạn đều, nên giới hạn là $\int_0^1 x^3\,dx$.
 
 **Bước 2.** Tính trực tiếp: $\dfrac1n\sum_{i=1}^n\dfrac{i^3}{n^3} = \dfrac{1}{n^4}\cdot\dfrac{n^2(n+1)^2}{4} = \dfrac{(n+1)^2}{4n^2}$.
 
@@ -196,19 +391,101 @@ Tính $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\left(\frac in\rig
 
 </BaiTap>
 
+<BaiTap id="bt-10" muc="van-dung">
+
+Tìm giá trị trung bình $\mu$ của $f(x) = \sqrt{1 - x^2}$ trên $[-1; 1]$ và điểm $c \in [0; 1]$ có $f(c) = \mu$.
+
+<DapSo gia_tri="sqrt(1 - pi^2/16)" />
+
+<LoiGiai>
+
+**Bước 1.** Theo bài tập 4, $\int_{-1}^1\sqrt{1 - x^2}\,dx = \frac\pi2$, nên $\mu = \dfrac{\pi/2}{1 - (-1)} = \dfrac\pi4 \approx 0{,}785$.
+
+**Bước 2.** Giải $\sqrt{1 - c^2} = \frac\pi4$: $1 - c^2 = \frac{\pi^2}{16}$, $c = \sqrt{1 - \frac{\pi^2}{16}}$ (lấy $c \ge 0$).
+
+**Bước 3.** Số: $\frac{\pi^2}{16} \approx 0{,}6169$, $c \approx \sqrt{0{,}3831} \approx 0{,}619$. Có hai điểm như vậy, $\pm 0{,}619$, đối xứng vì $f$ chẵn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung">
+
+Với $f(x) = x^3$ trên $[0; 1]$ và phân hoạch đều $n$ đoạn, tìm số $n$ nhỏ nhất bảo đảm $U(f, P_n) - L(f, P_n) < 0{,}01$.
+
+<DapSo gia_tri="101" />
+
+<LoiGiai>
+
+**Bước 1.** $f$ tăng, nên theo chứng minh về hàm đơn điệu: $U - L = \dfrac{(b - a)\big(f(b) - f(a)\big)}{n} = \dfrac{1\cdot(1 - 0)}{n} = \dfrac1n$.
+
+**Bước 2.** $\dfrac1n < 0{,}01 \iff n > 100$.
+
+**Bước 3.** Số nhỏ nhất là $n = 101$ (với $n = 100$ thì $U - L = 0{,}01$, không nhỏ hơn ngặt).
+
+**Ý nghĩa.** Khi đó mọi tổng Riemann với phân hoạch này sai lệch so với tích phân $\frac14$ không quá $0{,}01$, vì cả hai cùng nằm trong $[L; U]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung">
+
+Tính $\displaystyle\lim_{n\to\infty}\frac1n\sum_{i=1}^n\sqrt{1 - \left(\frac in\right)^2}$.
+
+<DapSo gia_tri="pi/4" />
+
+<LoiGiai>
+
+**Bước 1.** Đây là tổng Riemann phải của $f(x) = \sqrt{1 - x^2}$ trên $[0; 1]$ với $n$ đoạn đều ($\Delta x = \frac1n$, $\xi_i = \frac in$).
+
+**Bước 2.** $f$ liên tục trên $[0; 1]$ nên khả tích, do đó giới hạn bằng $\int_0^1\sqrt{1 - x^2}\,dx$.
+
+**Bước 3.** Tích phân này là diện tích một phần tư hình tròn bán kính $1$: $\frac\pi4$.
+
+**Kiểm tra số.** Với $n = 1000$, tổng $\approx 0{,}7849$, còn $\frac\pi4 \approx 0{,}7854$ (tổng phải nhỏ hơn vì $f$ giảm).
+
+</LoiGiai>
+
+</BaiTap>
+
 <BaiTap id="bt-7" muc="van-dung-cao">
 
-Chứng minh hàm Dirichlet ($D(x) = 1$ nếu $x\in\mathbb{Q}$, $D(x) = 0$ nếu $x\notin\mathbb Q$) không khả tích Riemann trên $[0,1]$.
+Chứng minh hàm Dirichlet ($D(x) = 1$ nếu $x\in\mathbb{Q}$, $D(x) = 0$ nếu $x\notin\mathbb Q$) không khả tích Riemann trên $[0; 1]$, dùng định nghĩa qua tổng Riemann.
 
 <LoiGiai>
 
 **Bước 1.** Giả sử $D$ khả tích với tích phân $I$. Lấy $\varepsilon = \frac12$: có $\delta>0$ sao cho mọi phân hoạch $\lambda(P)<\delta$ và **mọi** cách chọn $\xi$ đều cho $|S(P,\xi) - I| < \frac12$.
 
-**Bước 2.** Cố định một phân hoạch $P$ với $\lambda(P) < \delta$. Mỗi đoạn $[x_{i-1}, x_i]$ có độ dài dương nên chứa cả số hữu tỉ lẫn số vô tỉ (tính trù mật).
+**Bước 2.** Cố định một phân hoạch $P$ với $\lambda(P) < \delta$. Mỗi đoạn $[x_{i-1}; x_i]$ có độ dài dương nên chứa cả số hữu tỉ lẫn số vô tỉ (tính trù mật).
 
 **Bước 3.** Chọn mọi $\xi_i$ hữu tỉ: $S = \sum 1\cdot\Delta x_i = 1$. Chọn mọi $\xi_i$ vô tỉ: $S = 0$.
 
 **Bước 4.** Khi đó $|1 - I| < \frac12$ và $|0 - I| < \frac12$, suy ra $1 = |1 - 0| \le |1 - I| + |I - 0| < 1$, mâu thuẫn. Vậy $D$ không khả tích Riemann.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Cho $f$ liên tục, $f(x) \ge 0$ trên $[a; b]$ và $\displaystyle\int_a^b f(x)\,dx = 0$. Chứng minh $f(x) = 0$ với mọi $x \in [a; b]$. Kết luận còn đúng không nếu bỏ giả thiết liên tục?
+
+<LoiGiai>
+
+**Bước 1 (phản chứng).** Giả sử có $x_0 \in [a; b]$ với $f(x_0) > 0$. Đặt $\varepsilon = \frac{f(x_0)}{2}$.
+
+**Bước 2.** Vì $f$ liên tục tại $x_0$, có một đoạn $[\alpha; \beta] \subset [a; b]$ chứa $x_0$, độ dài $\beta - \alpha > 0$, trên đó $f(x) > f(x_0) - \varepsilon = \frac{f(x_0)}{2}$.
+
+**Bước 3.** Theo cộng tính và đơn điệu (dùng $f \ge 0$ trên phần còn lại):
+
+$$
+\int_a^b f \ \ge\ \int_\alpha^\beta f \ \ge\ \frac{f(x_0)}{2}(\beta - \alpha) > 0,
+$$
+
+mâu thuẫn với $\int_a^b f = 0$. Vậy $f \equiv 0$.
+
+**Bước 4 (bỏ liên tục).** Không còn đúng: $f(x) = 0$ khi $x \ne \frac12$, $f\left(\frac12\right) = 1$ trên $[0; 1]$ có $f \ge 0$, khả tích (một điểm gián đoạn) với tích phân $0$ (mọi tổng Darboux dưới bằng $0$, còn tổng trên không vượt quá tổng độ dài các đoạn con chứa $\frac12$, tức $\le 2\lambda(P) \to 0$), nhưng $f \not\equiv 0$.
 
 </LoiGiai>
 
@@ -228,12 +505,24 @@ Tích phân là diện tích **có dấu**: $\int_{-1}^2(x^3 - 2x)\,dx = \frac34
 
 <SaiLam tieu_de="chỉ kiểm tra một cách chọn ξ">
 
-Định nghĩa đòi hỏi tổng Riemann dồn về $I$ với **mọi** cách chọn $\xi_i$. Hàm Dirichlet có những cách chọn cho tổng luôn bằng $0$, nhưng vẫn không khả tích.
+Định nghĩa qua tổng Riemann đòi hỏi tổng dồn về $I$ với **mọi** cách chọn $\xi_i$. Hàm Dirichlet có những cách chọn cho tổng luôn bằng $0$, nhưng vẫn không khả tích. (Khi đã biết $f$ khả tích, ví dụ vì liên tục, thì một cách chọn là đủ để tính.)
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy sup, inf ở đầu mút cho mọi hàm">
+
+$M_i = f(x_i)$, $m_i = f(x_{i-1})$ chỉ đúng khi $f$ tăng trên đoạn con. Với $\sin x$ trên $\left[\frac\pi3; \frac{2\pi}{3}\right]$, sup bằng $1$ đạt ở bên trong (ví dụ 3).
 
 </SaiLam>
 
 <SaiLam tieu_de="n lớn là đủ, quên đường kính phân hoạch">
 
-Với phân hoạch không đều, cần $\lambda(P) \to 0$ (đoạn dài nhất co lại), không chỉ số đoạn $n \to\infty$.
+Với phân hoạch không đều, cần $\lambda(P) \to 0$ (đoạn dài nhất co lại), không chỉ số đoạn $n \to\infty$: chia nhỏ mãi nửa trái mà giữ nguyên nửa phải thì tổng không tiến về tích phân.
+
+</SaiLam>
+
+<SaiLam tieu_de="khả tích nghĩa là liên tục">
+
+Liên tục là điều kiện đủ, không cần: hàm bậc thang, hàm đơn điệu có bước nhảy đều khả tích. Ngược lại, khả tích không kéo theo có nguyên hàm: hàm dấu khả tích trên $[-1; 1]$ nhưng không có nguyên hàm (bài Nguyên hàm, bài tập 11).
 
 </SaiLam>
