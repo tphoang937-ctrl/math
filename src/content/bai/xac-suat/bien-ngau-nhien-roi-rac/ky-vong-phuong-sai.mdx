@@ -1,0 +1,353 @@
+---
+mo_ta: Kỳ vọng là trung bình dài hạn và điểm cân bằng của phân phối; phương sai, độ lệch chuẩn đo độ phân tán (rủi ro). Tính chất tuyến tính, kỳ vọng của g(X), phương pháp biến chỉ báo.
+thoi_luong: 75
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 1, mục 1.4 Random variables, Expected value, tr. 15–18; Chương 3, mục 3.3 Means and medians, tr. 65; Chương 4, mục 4.1 Moments, Variance và 4.2–4.3, tr. 81–92"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, mục 1.4 Các số đặc trưng của biến ngẫu nhiên (kỳ vọng, phương sai, mode)"
+cap_nhat: 2026-12-06
+---
+
+import DiemCanBang from '../../../../components/tuong-tac/xac-suat/DiemCanBang.tsx';
+
+## Trực giác
+
+Chơi một trò chơi may rủi rất nhiều lần thì **trung bình** số tiền thắng mỗi ván sẽ ổn định quanh một con số. Con số đó tính trước được từ bảng phân phối: lấy mỗi giá trị nhân với xác suất của nó rồi cộng lại. Đó là **kỳ vọng** $E(X)$.
+
+- **Hình ảnh vật lý.** Đặt các quả cân khối lượng $p_i$ tại vị trí $x_i$ trên một thanh cứng. Thanh nằm thăng bằng khi kê đúng tại $E(X)$: kỳ vọng là **trọng tâm** của phân phối.
+- **Kỳ vọng chưa đủ.** Hai dự án có cùng lãi trung bình, nhưng một dự án lãi đều đặn còn dự án kia lúc lãi to lúc lỗ nặng. Để phân biệt, ta đo khoảng cách bình phương trung bình tới kỳ vọng: **phương sai** $D(X)$. Căn bậc hai của nó, **độ lệch chuẩn** $\sigma(X)$, có cùng đơn vị với $X$ và thường được dùng làm thước đo **rủi ro**.
+
+Trong học máy, hàm mất mát trung bình (sai số bình phương trung bình, entropy chéo trung bình) là kỳ vọng; còn "phân rã độ lệch – phương sai" chính là công thức $E(X-a)^2 = D(X) + (E X - a)^2$ ở cuối bài.
+
+## Minh hoạ tương tác
+
+Ở chế độ "Tự chỉnh trọng số", kéo các thanh để đổi khối lượng tại $0, 1, \dots, 5$; tam giác đỏ (điểm kê) luôn nằm ở $E(X)$, dải xanh là $[E(X) - \sigma;\ E(X) + \sigma]$. Thử dồn khối lượng ra hai đầu: kỳ vọng có thể không đổi nhưng dải xanh rộng ra. Sau đó chọn "Lãi dự án X" và "Lãi dự án Y" (số liệu của một đề thi cuối kỳ) để so lãi trung bình và độ rủi ro.
+
+<DiemCanBang client:visible mau="tu-chinh" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="kỳ vọng">
+
+Cho $X$ rời rạc với bảng phân phối $P(X = x_i) = p_i$. **Kỳ vọng** (giá trị trung bình) của $X$ là
+
+$$
+E(X) = \sum_i x_i\, p_i ,
+$$
+
+với điều kiện chuỗi hội tụ tuyệt đối ($\sum_i |x_i| p_i < \infty$) khi $X$ có vô hạn giá trị. Nếu chuỗi đó phân kỳ, ta nói $X$ không có kỳ vọng hữu hạn.
+
+</DinhNghia>
+
+<DinhLy tieu_de="kỳ vọng của hàm một biến ngẫu nhiên">
+
+Với mọi hàm $g$ (sao cho chuỗi hội tụ tuyệt đối),
+
+$$
+E\big(g(X)\big) = \sum_i g(x_i)\, p_i .
+$$
+
+Không cần lập bảng phân phối của $g(X)$ trước.
+
+</DinhLy>
+
+<TinhChat tieu_de="của kỳ vọng">
+
+Với $a, b, c$ là hằng số và $X, Y$ có kỳ vọng hữu hạn:
+
+1. $E(c) = c$; $E(aX + b) = a E(X) + b$.
+2. $E(X + Y) = E(X) + E(Y)$, **luôn đúng**, kể cả khi $X, Y$ phụ thuộc nhau.
+3. Nếu $X \le Y$ (với mọi kết quả) thì $E(X) \le E(Y)$.
+4. Nếu $X, Y$ độc lập thì $E(XY) = E(X)\, E(Y)$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="phương sai và độ lệch chuẩn">
+
+**Phương sai** của $X$ (ký hiệu $D(X)$ hoặc $\mathrm{Var}(X)$) là
+
+$$
+D(X) = E\big[(X - E X)^2\big] = E(X^2) - \big(E X\big)^2 .
+$$
+
+**Độ lệch chuẩn** là $\sigma(X) = \sqrt{D(X)}$.
+
+</DinhNghia>
+
+Công thức thứ hai có được bằng cách khai triển $(X - m)^2 = X^2 - 2mX + m^2$ với $m = E X$ rồi dùng tính tuyến tính: $E(X^2) - 2m^2 + m^2$.
+
+<TinhChat tieu_de="của phương sai">
+
+1. $D(X) \ge 0$; $D(X) = 0$ khi và chỉ khi $X$ bằng một hằng số với xác suất 1.
+2. $D(c) = 0$; $D(aX + b) = a^2 D(X)$, do đó $\sigma(aX + b) = |a|\, \sigma(X)$.
+3. Nếu $X, Y$ độc lập thì $D(X + Y) = D(X) + D(Y)$ và $D(X - Y) = D(X) + D(Y)$.
+
+</TinhChat>
+
+<DinhLy tieu_de="phương pháp biến chỉ báo">
+
+Với biến cố $A$, biến chỉ báo $\mathbf 1_A$ bằng 1 nếu $A$ xảy ra, bằng 0 nếu không. Khi đó $E(\mathbf 1_A) = P(A)$. Nếu $X = \mathbf 1_{A_1} + \dots + \mathbf 1_{A_n}$ đếm số biến cố xảy ra thì
+
+$$
+E(X) = P(A_1) + \dots + P(A_n),
+$$
+
+dù các $A_i$ có độc lập hay không.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="một con xúc xắc">
+
+$X$ là số chấm khi tung một con xúc xắc cân đối.
+
+- $E(X) = \dfrac{1 + 2 + \dots + 6}{6} = 3{,}5$. Kỳ vọng không nhất thiết là một giá trị $X$ nhận được.
+- $E(X^2) = \dfrac{1 + 4 + 9 + 16 + 25 + 36}{6} = \dfrac{91}{6}$.
+- $D(X) = \dfrac{91}{6} - 3{,}5^2 = \dfrac{91}{6} - \dfrac{49}{4} = \dfrac{35}{12} \approx 2{,}9167$, $\sigma(X) \approx 1{,}7078$.
+
+</ViDu>
+
+<ViDu tieu_de="bảo hiểm xe máy">
+
+Một công ty thu phí bảo hiểm 200 nghìn đồng mỗi xe mỗi năm; nếu xe gặp tai nạn (xác suất $0{,}02$ mỗi năm) công ty chi trả 5 triệu đồng. Lợi nhuận $L$ (nghìn đồng) của công ty trên một xe:
+
+| $L$ | $200 - 5000 = -4800$ | $200$ |
+|---|---|---|
+| $P$ | $0{,}02$ | $0{,}98$ |
+
+$E(L) = -4800 \cdot 0{,}02 + 200 \cdot 0{,}98 = -96 + 196 = 100$ nghìn đồng. Cách nhanh hơn: $L = 200 - 5000\,\mathbf 1_{\text{tai nạn}}$, nên $E(L) = 200 - 5000 \cdot 0{,}02 = 100$.
+
+Phương sai: $D(L) = 5000^2 \cdot D(\mathbf 1_{\text{tai nạn}}) = 25\,000\,000 \cdot 0{,}02 \cdot 0{,}98 = 490\,000$, $\sigma(L) = 700$ nghìn đồng. Mỗi hợp đồng rủi ro cao, nhưng bán cho rất nhiều xe thì lợi nhuận trung bình mỗi xe ổn định quanh 100 nghìn (luật số lớn, chương 6).
+
+</ViDu>
+
+<ViDu tieu_de="số thư bỏ đúng phong bì">
+
+Bỏ ngẫu nhiên $n$ lá thư vào $n$ phong bì đã ghi địa chỉ, mỗi phong bì một lá. $X$ là số thư vào đúng phong bì. Lập bảng phân phối của $X$ rất khó, nhưng kỳ vọng thì dễ: gọi $A_i$ là "thư thứ $i$ vào đúng phong bì", $P(A_i) = \tfrac1n$. Theo phương pháp biến chỉ báo,
+
+$$
+E(X) = n \cdot \frac1n = 1 ,
+$$
+
+với **mọi** $n$. Các $A_i$ không độc lập, nhưng tính tuyến tính của kỳ vọng không cần điều đó.
+
+</ViDu>
+
+<ViDu tieu_de="chọn phương án theo kỳ vọng và độ lệch chuẩn">
+
+Hai phương án đầu tư cho lãi $X$, $Y$ (triệu đồng):
+
+| $X$ | $-1$ | 2 | 4 |
+|---|---|---|---|
+| $P$ | $0{,}2$ | $0{,}5$ | $0{,}3$ |
+
+| $Y$ | $-3$ | 2 | 6 |
+|---|---|---|---|
+| $P$ | $0{,}2$ | $0{,}5$ | $0{,}3$ |
+
+- $E(X) = -0{,}2 + 1 + 1{,}2 = 2$; $E(X^2) = 0{,}2 + 2 + 4{,}8 = 7$; $D(X) = 7 - 4 = 3$, $\sigma(X) \approx 1{,}73$.
+- $E(Y) = -0{,}6 + 1 + 1{,}8 = 2{,}2$; $E(Y^2) = 1{,}8 + 2 + 10{,}8 = 14{,}6$; $D(Y) = 14{,}6 - 4{,}84 = 9{,}76$, $\sigma(Y) \approx 3{,}12$.
+
+$Y$ lãi trung bình cao hơn một chút nhưng rủi ro gần gấp đôi. Không có câu trả lời "đúng" duy nhất: người ngại rủi ro chọn $X$. Khi một phương án vừa lãi kỳ vọng cao hơn vừa rủi ro thấp hơn thì chọn nó là hiển nhiên.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X$ có bảng phân phối
+
+| $X$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P$ | $0{,}1$ | $0{,}2$ | $0{,}4$ | $0{,}3$ |
+
+Tính $E(X)$.
+
+<DapSo gia_tri="1.9" />
+
+<LoiGiai>
+
+**Bước 1.** $E(X) = \sum x_i p_i = 0 \cdot 0{,}1 + 1 \cdot 0{,}2 + 2 \cdot 0{,}4 + 3 \cdot 0{,}3$.
+
+**Bước 2.** $= 0 + 0{,}2 + 0{,}8 + 0{,}9 = 1{,}9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $X$ ở bài 1, tính $D(X)$.
+
+<DapSo gia_tri="0.89" />
+
+<LoiGiai>
+
+**Bước 1.** $E(X^2) = 0 \cdot 0{,}1 + 1 \cdot 0{,}2 + 4 \cdot 0{,}4 + 9 \cdot 0{,}3 = 0{,}2 + 1{,}6 + 2{,}7 = 4{,}5$.
+
+**Bước 2.** $D(X) = E(X^2) - (E X)^2 = 4{,}5 - 1{,}9^2 = 4{,}5 - 3{,}61 = 0{,}89$.
+
+**Kiểm tra theo định nghĩa.** $\sum (x_i - 1{,}9)^2 p_i = 3{,}61 \cdot 0{,}1 + 0{,}81 \cdot 0{,}2 + 0{,}01 \cdot 0{,}4 + 1{,}21 \cdot 0{,}3 = 0{,}361 + 0{,}162 + 0{,}004 + 0{,}363 = 0{,}89$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Với $X$ ở bài 1, tính $E(3X - 2)$ và $D(3X - 2)$. Nhập $D(3X - 2)$.
+
+<DapSo gia_tri="8.01" />
+
+<LoiGiai>
+
+**Bước 1.** $E(3X - 2) = 3 E(X) - 2 = 3 \cdot 1{,}9 - 2 = 3{,}7$.
+
+**Bước 2.** $D(3X - 2) = 3^2 D(X) = 9 \cdot 0{,}89 = 8{,}01$. Hằng số $-2$ chỉ dịch phân phối, không làm thay đổi độ phân tán.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một vé số giá 10 nghìn đồng. Với mỗi vé, xác suất trúng giải 1 triệu đồng là $0{,}001$, xác suất trúng giải 100 nghìn đồng là $0{,}01$, ngoài ra không trúng gì. Tính tiền lời kỳ vọng (nghìn đồng) khi mua một vé.
+
+<DapSo gia_tri="-8" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $L$ là tiền lời (nghìn đồng): $L = 1000 - 10 = 990$ với xác suất $0{,}001$; $L = 100 - 10 = 90$ với xác suất $0{,}01$; $L = -10$ với xác suất $0{,}989$.
+
+**Bước 2.** $E(L) = 990 \cdot 0{,}001 + 90 \cdot 0{,}01 - 10 \cdot 0{,}989 = 0{,}99 + 0{,}9 - 9{,}89 = -8$.
+
+**Cách nhanh.** Tiền thưởng kỳ vọng $1000 \cdot 0{,}001 + 100 \cdot 0{,}01 = 2$, trừ giá vé 10: $-8$ nghìn đồng. Trung bình mỗi vé người mua mất 8 nghìn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X$ và $Y$ độc lập, $D(X) = 4$, $D(Y) = 9$. Tính $D(2X - Y)$.
+
+<DapSo gia_tri="25" />
+
+<LoiGiai>
+
+**Bước 1.** Vì $2X$ và $-Y$ độc lập: $D(2X - Y) = D(2X) + D(-Y)$.
+
+**Bước 2.** $D(2X) = 4 D(X) = 16$, $D(-Y) = (-1)^2 D(Y) = 9$. Vậy $D(2X - Y) = 25$, độ lệch chuẩn bằng 5. Chú ý dấu trừ không làm phương sai giảm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tung hai con xúc xắc cân đối, $S$ là tổng số chấm. Tính $E(S)$ và $D(S)$. Nhập $D(S)$.
+
+<DapSo gia_tri="35/6" />
+
+<LoiGiai>
+
+**Bước 1.** $S = X_1 + X_2$ với $X_1, X_2$ là số chấm của từng con, độc lập, mỗi biến có $E = 3{,}5$ và $D = \tfrac{35}{12}$ (ví dụ đầu bài).
+
+**Bước 2.** $E(S) = 3{,}5 + 3{,}5 = 7$; $D(S) = \tfrac{35}{12} + \tfrac{35}{12} = \tfrac{35}{6} \approx 5{,}8333$.
+
+**Kiểm tra trực tiếp.** $E(S^2) = \sum_{s} s^2 P(S = s) = \tfrac{1974}{36}$ (cộng $s^2 (6 - |s - 7|)$ với $s = 2, \dots, 12$), nên $D(S) = \tfrac{1974}{36} - 49 = \tfrac{210}{36} = \tfrac{35}{6}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một người có 4 chìa khoá, chỉ một chìa mở được cửa. Tính số lần thử trung bình trong hai cách: (a) thử lần lượt, chìa sai bỏ ra; (b) mỗi lần chọn ngẫu nhiên một trong 4 chìa (có thể chọn lại chìa đã thử). Nhập kết quả câu (a).
+
+<DapSo gia_tri="2.5" />
+
+<LoiGiai>
+
+**Bước 1 (a).** Số lần thử $X$ có phân phối đều trên $\{1, 2, 3, 4\}$ (xem bài trước), nên $E(X) = \tfrac{1 + 2 + 3 + 4}{4} = 2{,}5$.
+
+**Bước 2 (b).** Mỗi lần thử độc lập, mở được với xác suất $\tfrac14$: $P(Y = k) = \left(\tfrac34\right)^{k-1} \tfrac14$, $k \ge 1$. Dùng $\sum_{k \ge 1} k q^{k-1} = \tfrac{1}{(1-q)^2}$ với $q = \tfrac34$: $E(Y) = \tfrac14 \cdot 16 = 4$.
+
+**Bước 3.** Không loại chìa sai thì trung bình phải thử thêm $1{,}5$ lần. Phân phối của $Y$ là phân phối hình học (bài 3.5).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một lớp có 30 sinh viên. Giả sử ngày sinh của mỗi người độc lập và đều trên 365 ngày. Tính số cặp sinh viên trùng ngày sinh trung bình (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="1.1918" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** Có $C_{30}^2 = 435$ cặp sinh viên. Với mỗi cặp $(i, j)$, gọi $A_{ij}$ là "hai người cùng ngày sinh": $P(A_{ij}) = \tfrac{1}{365}$.
+
+**Bước 2.** Số cặp trùng ngày sinh là $X = \sum_{i < j} \mathbf 1_{A_{ij}}$. Theo phương pháp biến chỉ báo:
+
+$$
+E(X) = 435 \cdot \frac{1}{365} = \frac{87}{73} \approx 1{,}1918 .
+$$
+
+**Bước 3.** Các biến cố $A_{ij}$ không độc lập (nếu $A_{12}$ và $A_{13}$ xảy ra thì $A_{23}$ chắc chắn xảy ra), nhưng tính tuyến tính của kỳ vọng không cần độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Một trò chơi: tung đồng xu cân đối tối đa 10 lần. Nếu mặt ngửa xuất hiện **lần đầu** ở lần tung thứ $k$ ($k \le 10$) thì người chơi nhận $2^k$ nghìn đồng và trò chơi dừng; nếu cả 10 lần đều sấp thì không nhận gì. Tính số tiền nhận được trung bình. Nếu bỏ giới hạn 10 lần thì sao?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $T$ là số tiền nhận (nghìn đồng). $P(T = 2^k) = \left(\tfrac12\right)^k$ với $k = 1, \dots, 10$ (sấp $k - 1$ lần rồi ngửa) và $P(T = 0) = \left(\tfrac12\right)^{10}$.
+
+**Bước 2.** $E(T) = \sum_{k=1}^{10} 2^k \cdot 2^{-k} + 0 = \sum_{k=1}^{10} 1 = 10$ nghìn đồng.
+
+**Bước 3.** Nếu không giới hạn số lần tung thì $E(T) = \sum_{k=1}^{\infty} 1 = +\infty$: $T$ không có kỳ vọng hữu hạn, dù $T$ luôn là một số hữu hạn. Với giới hạn $N$ lần, kỳ vọng là $N$ nghìn đồng, tăng rất chậm so với số tiền lớn nhất $2^N$. Đây là "nghịch lý St. Petersburg": kỳ vọng vô hạn không có nghĩa là trò chơi đáng trả bất kỳ giá nào.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="viết D(X − Y) = D(X) − D(Y)">
+
+Với $X, Y$ độc lập, $D(X - Y) = D(X) + D(-Y) = D(X) + D(Y)$ vì $(-1)^2 = 1$. Thêm một nguồn ngẫu nhiên thì độ phân tán chỉ tăng, kể cả khi đem trừ đi.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết D(aX + b) = aD(X) + b">
+
+Đúng là $D(aX + b) = a^2 D(X)$: hằng số $b$ chỉ tịnh tiến, còn hệ số $a$ phóng to khoảng cách tới kỳ vọng lên $|a|$ lần, nên phương sai (đơn vị bình phương) tăng $a^2$ lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng D(X + Y) = D(X) + D(Y) khi không có độc lập">
+
+Công thức cộng phương sai cần $X, Y$ độc lập (hoặc ít nhất không tương quan, chương 5). Ví dụ $Y = X$: $D(2X) = 4D(X)$ chứ không phải $2D(X)$. Ngược lại, $E(X + Y) = E(X) + E(Y)$ thì **luôn** đúng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm E(X²) với (E X)²">
+
+$E(X^2) \ge (E X)^2$, hiệu của chúng chính là phương sai. Ví dụ xúc xắc: $E(X^2) = \tfrac{91}{6} \approx 15{,}17$ còn $(E X)^2 = 12{,}25$. Tương tự, nói chung $E\big(g(X)\big) \ne g\big(E X\big)$.
+
+</SaiLam>

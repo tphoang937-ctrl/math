@@ -1,0 +1,41 @@
+---
+de_thi: xac-suat/ck-2024-2025-hk2-02
+so_cau: 2
+y: a
+trang: "trang 1"
+bai: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Giả sử $X$ và $Y$ (đơn vị: ngàn đồng) lần lượt là biến ngẫu nhiên chỉ lợi nhuận thu được trên một triệu đồng vốn đầu tư khi đầu tư vào dự án A và dự án B. Dưới đây là bảng phân phối xác suất của $X$ và của $Y$:
+
+| $X$ | $-200$ | $-100$ | $100$ | $300$ |
+|---|---|---|---|---|
+| $\mathbb P$ | $0{,}2$ | $0{,}1$ | $0{,}2$ | $0{,}5$ |
+
+| $Y$ | $-200$ | $-100$ | $200$ | $400$ |
+|---|---|---|---|---|
+| $\mathbb P$ | $0{,}3$ | $0{,}2$ | $0{,}1$ | $0{,}4$ |
+
+a. Dựa vào hai tiêu chí ưu tiên là tăng lợi nhuận và giảm độ rủi ro, nếu bạn là nhà đầu tư, bạn nên chọn đầu tư vào dự án nào, tại sao?
+
+<LoiGiai>
+
+**Bước 1 – lợi nhuận kỳ vọng.**
+
+$$\mathbb E X = -200 \cdot 0{,}2 - 100 \cdot 0{,}1 + 100 \cdot 0{,}2 + 300 \cdot 0{,}5 = -40 - 10 + 20 + 150 = 120,$$
+
+$$\mathbb E Y = -200 \cdot 0{,}3 - 100 \cdot 0{,}2 + 200 \cdot 0{,}1 + 400 \cdot 0{,}4 = -60 - 20 + 20 + 160 = 100.$$
+
+**Bước 2 – độ rủi ro (phương sai).**
+
+$$\mathbb E X^2 = 40000 \cdot 0{,}2 + 10000 \cdot 0{,}1 + 10000 \cdot 0{,}2 + 90000 \cdot 0{,}5 = 56000, \quad \operatorname{Var} X = 56000 - 120^2 = 41600,$$
+
+$$\mathbb E Y^2 = 40000 \cdot 0{,}3 + 10000 \cdot 0{,}2 + 40000 \cdot 0{,}1 + 160000 \cdot 0{,}4 = 82000, \quad \operatorname{Var} Y = 82000 - 100^2 = 72000.$$
+
+Độ lệch chuẩn: $\sigma_X = \sqrt{41600} \approx 203{,}9608$, $\sigma_Y = \sqrt{72000} \approx 268{,}3282$ (ngàn đồng).
+
+**Bước 3 – kết luận.** Dự án A có lợi nhuận kỳ vọng cao hơn ($120 > 100$ ngàn đồng trên một triệu vốn) **và** phương sai nhỏ hơn ($41600 < 72000$), tức vừa lãi hơn vừa ít rủi ro hơn. Theo cả hai tiêu chí, nên chọn dự án A.
+
+</LoiGiai>
