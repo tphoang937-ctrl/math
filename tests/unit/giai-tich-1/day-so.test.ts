@@ -14,8 +14,8 @@ import {
   mangNhen,
   DAY_MAU,
   DAY_TRUY_HOI_MAU,
-} from '../../../src/components/mon/giai-tich-1/lib/day-so';
-import { HAM_NGUOC_MAU } from '../../../src/components/mon/giai-tich-1/lib/ham-nguoc';
+} from '../../../src/components/tuong-tac/giai-tich-1/lib/day-so';
+import { HAM_NGUOC_MAU } from '../../../src/components/tuong-tac/giai-tich-1/lib/ham-nguoc';
 
 describe('chặn trên, chặn dưới, phần tử vượt', () => {
   const v = [0.5, 0.8, 0.9, 0.95];

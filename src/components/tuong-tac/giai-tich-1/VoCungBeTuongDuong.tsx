@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Plot, FunctionGraph, Segment, HBand, Slider, Select, Demo } from '../../tuong-tac/core';
+import { Plot, FunctionGraph, Segment, HBand, Slider, Select, Demo } from '../core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
 import { CAP_VCB } from './lib/gioi-han';

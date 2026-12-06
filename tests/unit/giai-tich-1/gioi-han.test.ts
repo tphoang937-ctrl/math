@@ -6,7 +6,7 @@ import {
   HAM_GHEP_MAU,
   danhGiaHamGhep,
   chiaDoi,
-} from '../../../src/components/mon/giai-tich-1/lib/gioi-han';
+} from '../../../src/components/tuong-tac/giai-tich-1/lib/gioi-han';
 
 describe('cặp vô cùng bé mẫu', () => {
   for (const c of CAP_VCB) {

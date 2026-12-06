@@ -2,11 +2,11 @@
 /** Test cho minh hoạ chương 1–2 của Giải tích 1 (viết trước mã). */
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
-import SupInfTrenTrucSo from '../../../src/components/mon/giai-tich-1/SupInfTrenTrucSo';
-import HamNguoc from '../../../src/components/mon/giai-tich-1/HamNguoc';
-import DonDieuBiChan from '../../../src/components/mon/giai-tich-1/DonDieuBiChan';
-import MangNhen from '../../../src/components/mon/giai-tich-1/MangNhen';
-import { chiSoDuoi } from '../../../src/components/mon/giai-tich-1/lib/hien-thi';
+import SupInfTrenTrucSo from '../../../src/components/tuong-tac/giai-tich-1/SupInfTrenTrucSo';
+import HamNguoc from '../../../src/components/tuong-tac/giai-tich-1/HamNguoc';
+import DonDieuBiChan from '../../../src/components/tuong-tac/giai-tich-1/DonDieuBiChan';
+import MangNhen from '../../../src/components/tuong-tac/giai-tich-1/MangNhen';
+import { chiSoDuoi } from '../../../src/components/tuong-tac/giai-tich-1/lib/hien-thi';
 
 afterEach(() => cleanup());
 

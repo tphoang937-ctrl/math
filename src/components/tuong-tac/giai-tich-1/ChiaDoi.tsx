@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Plot, FunctionGraph, Point, Segment, VBand, Slider, Select, Demo } from '../../tuong-tac/core';
+import { Plot, FunctionGraph, Point, Segment, VBand, Slider, Select, Demo } from '../core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
 import { CHIA_DOI_MAU, chiaDoi } from './lib/gioi-han';

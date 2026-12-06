@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Plot, Point, Segment, Slider, Select, Toggle, Demo } from '../../tuong-tac/core';
+import { Plot, Point, Segment, Slider, Select, Toggle, Demo } from '../core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
 import { DAY_MAU, soHang, xetDonDieu } from './lib/day-so';

@@ -3,10 +3,10 @@
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import { compileFn } from '../../../src/lib/expr';
-import VoCungBeTuongDuong from '../../../src/components/mon/giai-tich-1/VoCungBeTuongDuong';
-import HamGhepThamSo from '../../../src/components/mon/giai-tich-1/HamGhepThamSo';
-import ChiaDoi from '../../../src/components/mon/giai-tich-1/ChiaDoi';
-import { CHIA_DOI_MAU } from '../../../src/components/mon/giai-tich-1/lib/gioi-han';
+import VoCungBeTuongDuong from '../../../src/components/tuong-tac/giai-tich-1/VoCungBeTuongDuong';
+import HamGhepThamSo from '../../../src/components/tuong-tac/giai-tich-1/HamGhepThamSo';
+import ChiaDoi from '../../../src/components/tuong-tac/giai-tich-1/ChiaDoi';
+import { CHIA_DOI_MAU } from '../../../src/components/tuong-tac/giai-tich-1/lib/gioi-han';
 
 afterEach(() => cleanup());
 
