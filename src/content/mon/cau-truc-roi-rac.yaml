@@ -45,7 +45,7 @@ chuong:
     do_kho: 2
     bai:
       - { id: he-thuc-truy-hoi, ten: Hệ thức truy hồi tuyến tính, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/quy-nap, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
-      - { id: ham-sinh, ten: Hàm sinh, do_kho: 3, tien_quyet: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi, cau-truc-roi-rac/dem/to-hop-lap] }
+      - { id: ham-sinh, ten: Hàm sinh, do_kho: 3, tien_quyet: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi, cau-truc-roi-rac/dem/to-hop-lap, cau-truc-roi-rac/dem/bao-ham-loai-tru] }
   - id: dai-so-bool
     ten: Đại số Boole
     do_kho: 2
