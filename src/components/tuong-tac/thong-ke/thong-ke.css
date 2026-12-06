@@ -5,3 +5,20 @@
 .tk-nhat { color: var(--chu-nhat); }
 .tk-tot { color: var(--tot); font-weight: 600; }
 .tk-xau { color: var(--xau); font-weight: 600; }
+.tk-spss-khung { overflow-x: auto; margin: 6px 0 10px; }
+.tk-spss { border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; background: var(--nen); }
+.tk-spss caption { font-weight: 700; text-align: center; padding: 4px; caption-side: top; }
+.tk-spss th, .tk-spss td { border: 1px solid var(--vien); padding: 2px 6px; }
+.tk-spss th { font-weight: 600; text-align: center; background: color-mix(in srgb, var(--vien) 25%, transparent); }
+.tk-spss td.tk-nhan { text-align: left; white-space: nowrap; }
+.tk-spss td.tk-so-o { text-align: right; padding: 0; }
+.tk-o { all: unset; box-sizing: border-box; display: block; width: 100%; padding: 3px 6px; text-align: right; cursor: pointer; border-radius: 3px; }
+.tk-o:hover, .tk-o:focus-visible { background: color-mix(in srgb, var(--chinh) 18%, transparent); outline: none; }
+.tk-o.tk-chon { background: var(--chinh); color: #fff; }
+.tk-o.tk-an { color: var(--xau); font-weight: 700; text-align: center; }
+.tk-o.tk-cung { background: color-mix(in srgb, var(--chinh) 12%, transparent); }
+.tk-spss .tk-chu-thich { font-style: italic; text-align: left; font-size: 0.8rem; border: none; padding-top: 4px; }
+.tk-giai-thich { border-left: 4px solid var(--chinh); padding: 6px 10px; margin-top: 6px; }
+.tk-giai-thich h4 { margin: 0 0 4px; font-size: 1rem; }
+.tk-giai-thich p { margin: 4px 0; }
+.tk-hang-sang td { background: color-mix(in srgb, var(--tot) 14%, transparent); }
