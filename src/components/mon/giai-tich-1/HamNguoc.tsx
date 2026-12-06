@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from 'preact/hooks';
-import { Plot, FunctionGraph, Point, Segment, DraggablePoint, Select, Toggle, Demo } from '../core';
+import { Plot, FunctionGraph, Point, Segment, DraggablePoint, Select, Toggle, Demo } from '../../tuong-tac/core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
 import { HAM_NGUOC_MAU } from './lib/ham-nguoc';

@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect } from 'preact/hooks';
-import { Plot, FunctionGraph, Point, Segment, DraggablePoint, Slider, Select, Demo } from '../core';
+import { Plot, FunctionGraph, Point, Segment, DraggablePoint, Slider, Select, Demo } from '../../tuong-tac/core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
 import { DAY_TRUY_HOI_MAU, lap, mangNhen, xetDonDieu } from './lib/day-so';
