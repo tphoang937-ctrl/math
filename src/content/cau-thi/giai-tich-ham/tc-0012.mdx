@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-ham/toan-tu/ba-nguyen-ly]
+muc: van-dung-cao
+diem: 3
+nguon_noi_bo: giai-tich-ham-de-ck-3
+---
+
+Cho $(X, \|\cdot\|_X)$ là một không gian định chuẩn, $M$ là không gian vectơ con của $X$, $x_0 \in X$ và $x_0 \notin M$. Trên $X$ cho không gian định chuẩn con $M' = \{x + \lambda x_0 \mid x \in M, \lambda \in \mathbb{R}\}$.
+
+a) Chứng minh rằng quy tắc $f$ cho bởi $f(x + \lambda x_0) = \lambda$, $\forall\lambda \in \mathbb{R}$, $\forall x \in M$ là ánh xạ tuyến tính liên tục từ $M'$ vào $\mathbb{R}$.
+
+b) Giả sử tồn tại $\delta > 0$ sao cho $\|x - x_0\|_X > \delta$, $\forall x \in M$. Chứng minh rằng tồn tại phiếm hàm tuyến tính liên tục $F$ trên $X$ sao cho $F(x) = 0$, $\forall x \in M$ và $F(x_0) = 1$.
+
+<LoiGiai>
+
+**a) Bước 1 ($f$ xác định).** Nếu $x + \lambda x_0 = x' + \lambda' x_0$ với $x, x' \in M$ thì $(\lambda - \lambda')x_0 = x' - x \in M$. Nếu $\lambda \ne \lambda'$ thì $x_0 = \frac{x' - x}{\lambda - \lambda'} \in M$, trái giả thiết. Vậy $\lambda = \lambda'$ (và $x = x'$): biểu diễn duy nhất, $f$ xác định.
+
+**Bước 2 (tuyến tính).** $\alpha(x + \lambda x_0) + \beta(y + \mu x_0) = (\alpha x + \beta y) + (\alpha\lambda + \beta\mu)x_0$ với $\alpha x + \beta y \in M$, nên $f$ của nó bằng $\alpha\lambda + \beta\mu$.
+
+**Bước 3 (liên tục).** Đặt $d = \inf_{m \in M}\|x_0 - m\|_X$. Với $y = x + \lambda x_0$ và $\lambda \ne 0$:
+
+$$
+\|y\|_X = |\lambda|\,\Big\|x_0 - \Big(-\frac{x}{\lambda}\Big)\Big\|_X \ge |\lambda|\,d ,
+$$
+
+vì $-\frac x\lambda \in M$. Nếu $d > 0$ thì $|f(y)| = |\lambda| \le \frac1d\|y\|_X$ (cũng đúng khi $\lambda = 0$): $f$ bị chặn, nên liên tục, và $\|f\| \le \frac1d$.
+
+**Lưu ý về giả thiết.** Bước 3 cần $d > 0$, điều này có khi $M$ đóng (vì $x_0 \notin M$) hoặc dưới giả thiết của câu b) ($d \ge \delta$). Nếu $x_0$ thuộc bao đóng của $M$ thì có $m_k \in M$ với $m_k \to x_0$, khi đó $y_k = x_0 - m_k \to 0$ mà $f(y_k) = 1$: $f$ không liên tục. Vậy câu a) cần hiểu với $M$ đóng hoặc với giả thiết của câu b).
+
+**b) Bước 4.** Theo giả thiết, $d = \inf_{m \in M}\|x_0 - m\|_X \ge \delta > 0$. Theo a), $f$ là phiếm hàm tuyến tính liên tục trên $M'$, $\|f\| \le \frac1\delta$, với $f(x) = 0$ khi $x \in M$ (ứng với $\lambda = 0$) và $f(x_0) = 1$.
+
+**Bước 5 (Hahn–Banach).** Theo định lý Hahn–Banach, có $F \in X^*$ mở rộng $f$ với $\|F\| = \|f\|$. Khi đó $F(x) = f(x) = 0$ với mọi $x \in M$ và $F(x_0) = f(x_0) = 1$.
+
+**Kết luận.** $F$ là phiếm hàm cần tìm. (Thực ra $\|F\| = \frac1d$; xem hệ quả "tách một điểm khỏi không gian con" trong bài.)
+
+</LoiGiai>

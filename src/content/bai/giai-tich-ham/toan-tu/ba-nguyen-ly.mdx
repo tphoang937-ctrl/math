@@ -1,0 +1,410 @@
+---
+mo_ta: Ba trụ cột của giải tích hàm. Định lý Hahn–Banach (mở rộng phiếm hàm giữ nguyên chuẩn, tách điểm khỏi không gian con, siêu phẳng tách), bổ đề Baire và nguyên lý bị chặn đều (Banach–Steinhaus), định lý ánh xạ mở và ánh xạ ngược bị chặn; vì sao trong hữu hạn chiều chúng hiển nhiên còn trong vô hạn chiều cần tính đầy đủ.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 4, mục 4.2–4.3 (Hahn–Banach), 4.7 (bị chặn đều, bổ đề Baire), 4.9 (hội tụ của công thức cầu phương), 4.12–4.13 (ánh xạ mở, đồ thị đóng)"
+cap_nhat: 2026-12-06
+---
+
+import MoRongHahnBanach from '../../../../components/tuong-tac/giai-tich-ham/MoRongHahnBanach.astro';
+
+## Trực giác
+
+Trong $\mathbb{R}^n$, ba câu sau đúng gần như hiển nhiên:
+
+1. **Mở rộng.** Một phiếm hàm tuyến tính cho trên một không gian con luôn mở rộng được lên cả không gian (bổ sung cơ sở rồi gán giá trị tuỳ ý trên các vectơ thêm vào), và chọn được sao cho chuẩn không tăng.
+2. **Bị chặn đều.** Một họ ma trận $\{A_\alpha\}$ mà $\{A_\alpha x\}$ bị chặn với từng $x$ thì bị chặn đều: chỉ cần xét $x$ là $n$ vectơ cơ sở.
+3. **Ngược liên tục.** Ma trận khả nghịch thì ma trận nghịch đảo cũng là ánh xạ tuyến tính, nên liên tục.
+
+Trong không gian vô hạn chiều, cả ba đều cần lập luận thật sự, và hai câu sau còn **sai** nếu không gian không đầy đủ. Ba định lý tương ứng (Hahn–Banach, bị chặn đều, ánh xạ mở) là xương sống của giải tích hàm: gần như mọi định lý lớn về sau dùng ít nhất một trong ba.
+
+Với người làm dữ liệu, chúng có những gương mặt quen thuộc:
+
+- Hahn–Banach dạng hình học nói hai tập lồi rời nhau (một tập mở) luôn được tách bởi một **siêu phẳng**: nền tảng của SVM và của đối ngẫu trong tối ưu lồi.
+- Nguyên lý bị chặn đều giải thích vì sao có công thức tính gần đúng tích phân (cầu phương) hội tụ với mọi đa thức mà vẫn hỏng với một hàm liên tục nào đó (Ví dụ 5).
+- Định lý ánh xạ ngược bị chặn nói: nếu một bài toán tuyến tính $Ax = y$ giữa hai không gian Banach có nghiệm duy nhất với mọi $y$, thì nghiệm **tự động phụ thuộc liên tục** vào dữ liệu (bài toán ổn định).
+
+### Nhắc lại cần dùng
+
+Phiếm hàm tuyến tính liên tục, chuẩn toán tử, không gian đối ngẫu $X^* = L(X, \mathbb{R})$ (<LienKetBai id="giai-tich-ham/toan-tu/toan-tu-bi-chan" />). Không gian metric đầy đủ, hình cầu đóng, tập có phần trong (<LienKetBai id="giai-tich-thuc/khong-gian-metric/day-du-compact" />). Trong cả bài, không gian là không gian định chuẩn **thực** (các định lý vẫn đúng cho trường phức, với chứng minh dài hơn một chút).
+
+## Minh hoạ tương tác
+
+Phiếm hàm $f$ cho trên đường thẳng $M$ (nét đứt) có chuẩn 1. Mỗi giá trị của **s** là một mở rộng $F$ lên cả mặt phẳng; đường thẳng đậm là tập mức $F = 1$, luôn đi qua điểm $u$. Kéo $s$: $\|F\| = 1$ đúng khi đường $F = 1$ chỉ **tựa** vào hình cầu đơn vị. Bấm **Chọn mở rộng giữ chuẩn** để thấy định lý Hahn–Banach. Chọn hình thoi, góc 0°: cả một khoảng $s$ đều giữ chuẩn (mở rộng không duy nhất); với hình tròn chỉ có một.
+
+<MoRongHahnBanach p="2" goc={30} s={0.8} />
+
+## Định nghĩa
+
+### Định lý Hahn–Banach
+
+<DinhLy tieu_de="Hahn–Banach, dạng định chuẩn">
+
+Cho $X$ là không gian định chuẩn, $M$ là không gian con của $X$ và $f : M \to \mathbb{R}$ là phiếm hàm tuyến tính bị chặn trên $M$. Khi đó tồn tại $F \in X^*$ sao cho
+
+$$
+F(m) = f(m)\ \ \forall m \in M \qquad\text{và}\qquad \|F\|_{X^*} = \|f\|_{M^*} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Nếu $f = 0$ lấy $F = 0$. Ngược lại, chia $f$ cho $\|f\|$, có thể giả sử $\|f\| = 1$, tức $f(m) \le \|m\|$ với mọi $m \in M$.
+
+*Bước 1 (thêm một chiều).* Giả sử $x_1 \notin M$ và $M_1 = \{m + tx_1 : m \in M, t \in \mathbb{R}\}$. Mỗi phần tử của $M_1$ viết duy nhất dạng $m + tx_1$ (vì $x_1 \notin M$), nên với mỗi số $c$, công thức $F(m + tx_1) = f(m) + tc$ xác định một mở rộng tuyến tính của $f$ lên $M_1$. Ta chọn $c$ sao cho $F(y) \le \|y\|$ với mọi $y \in M_1$. Với mọi $m, m' \in M$:
+
+$$
+f(m') + f(m) = f(m' + m) \le \|m' + m\| \le \|m' - x_1\| + \|m + x_1\| ,
+$$
+
+nên $f(m') - \|m' - x_1\| \le \|m + x_1\| - f(m)$. Lấy sup theo $m'$ ở vế trái và inf theo $m$ ở vế phải: có số $c$ nằm giữa, tức
+
+$$
+f(m') - \|m' - x_1\| \le c \le \|m + x_1\| - f(m) \qquad \forall m, m' \in M .
+$$
+
+Với $t > 0$: $f(m) + tc = t\big(f(\tfrac mt) + c\big) \le t\,\|\tfrac mt + x_1\| = \|m + tx_1\|$ (dùng vế phải với $\tfrac mt$). Với $t = -\tau < 0$: $f(m) - \tau c = \tau\big(f(\tfrac m\tau) - c\big) \le \tau\|\tfrac m\tau - x_1\| = \|m + tx_1\|$ (dùng vế trái). Với $t = 0$ là giả thiết. Vậy $F(y) \le \|y\|$ trên $M_1$; áp dụng cho $-y$ được $|F(y)| \le \|y\|$, tức $\|F\| \le 1$, và $\|F\| \ge \|f\| = 1$ vì $F$ mở rộng $f$.
+
+*Bước 2 (thêm mọi chiều: bổ đề Zorn).* Xét họ $\mathcal{E}$ các cặp $(N, g)$: $N$ là không gian con chứa $M$, $g$ tuyến tính trên $N$, $g = f$ trên $M$, $g(y) \le \|y\|$ trên $N$. Thứ tự: $(N, g) \preceq (N', g')$ nếu $N \subset N'$ và $g'$ mở rộng $g$. Mỗi xích $\{(N_i, g_i)\}$ có cận trên là $\big(\bigcup N_i, g\big)$ với $g = g_i$ trên $N_i$ (hợp của một xích không gian con là không gian con; $g$ xác định nhất quán vì các $g_i$ mở rộng nhau). Theo bổ đề Zorn, $\mathcal{E}$ có phần tử tối đại $(N, F)$. Nếu $N \ne X$, Bước 1 với $x_1 \notin N$ cho một phần tử lớn hơn thật sự, mâu thuẫn. Vậy $N = X$, và như cuối Bước 1, $\|F\| = 1$. $\blacksquare$
+
+Khi $X$ khả li (có tập con đếm được trù mật, như $\mathbb{R}^n$, $C[a, b]$, $\ell^p$ với $p < \infty$) có thể tránh bổ đề Zorn: lặp Bước 1 theo một dãy trù mật rồi mở rộng bằng tính liên tục.
+
+<HeQua tieu_de="phiếm hàm chuẩn hoá và công thức đối ngẫu của chuẩn">
+
+1. Với mỗi $x_0 \ne 0$ trong $X$ có $F \in X^*$ với $\|F\| = 1$ và $F(x_0) = \|x_0\|$.
+2. Với mọi $x \in X$: $\|x\| = \max_{F \in X^*,\ \|F\| \le 1}|F(x)|$ (max đạt được). Đặc biệt, nếu $F(x) = 0$ với mọi $F \in X^*$ thì $x = 0$: $X^*$ "tách" các điểm của $X$.
+
+</HeQua>
+
+**Chứng minh.** (1) Trên $M = \operatorname{span}\{x_0\}$ đặt $f(tx_0) = t\|x_0\|$; $|f(tx_0)| = \|tx_0\|$ nên $\|f\| = 1$. Mở rộng bằng Hahn–Banach. (2) Với $\|F\| \le 1$: $|F(x)| \le \|x\|$. Với $x \ne 0$, phiếm hàm ở (1) đạt dấu bằng; với $x = 0$ hiển nhiên. $\blacksquare$
+
+<HeQua tieu_de="tách một điểm khỏi không gian con">
+
+Cho $M$ là không gian con của $X$, $x_0 \in X$ với $d = \inf_{m \in M}\|x_0 - m\| > 0$. Khi đó có $F \in X^*$ với $F = 0$ trên $M$, $F(x_0) = 1$ và $\|F\| = \frac1d$.
+
+</HeQua>
+
+**Chứng minh.** Bài Thực chiến của bài này đi theo đúng hướng: trên $M_1 = \{m + tx_0\}$ (biểu diễn duy nhất vì $x_0 \notin M$, do $d > 0$) đặt $f(m + tx_0) = t$. Với $t \ne 0$: $\|m + tx_0\| = |t|\,\|x_0 - (-\tfrac mt)\| \ge |t|\,d$, nên $|f(y)| \le \frac1d\|y\|$. Ngược lại, chọn $m_k \in M$ với $\|x_0 - m_k\| \to d$: $f(x_0 - m_k) = 1$, nên $\|f\| \ge \frac{1}{\|x_0 - m_k\|} \to \frac1d$. Mở rộng $f$ bằng Hahn–Banach. $\blacksquare$
+
+Nếu $M$ là không gian con **đóng** và $x_0 \notin M$ thì tự động $d > 0$. Hệ quả: một không gian con $M$ trù mật trong $X$ khi và chỉ khi phiếm hàm liên tục nào triệt tiêu trên $M$ cũng triệt tiêu trên $X$. Đây là cách thường dùng để chứng minh một họ hàm (đa thức, tổ hợp các hàm kernel, các nơ-ron) **xấp xỉ được** mọi hàm liên tục.
+
+<LuuY tieu_de="dạng hình học: siêu phẳng tách">
+
+Phiếm hàm $F \ne 0$ xác định họ **siêu phẳng** $\{x : F(x) = c\}$. Dạng hình học của Hahn–Banach: nếu $A, B$ là hai tập lồi khác rỗng, rời nhau trong $X$ và $A$ mở, thì có $F \in X^*$ và số $c$ với $F(a) < c \le F(b)$ cho mọi $a \in A$, $b \in B$. Trong $\mathbb{R}^n$, đó là định lý siêu phẳng tách của tối ưu lồi; bộ phân lớp SVM tìm một siêu phẳng như vậy với lề lớn nhất. Trong minh hoạ, đường $F = 1$ khi giữ chuẩn là một siêu phẳng tách hình cầu đơn vị mở khỏi điểm $u$ (đúng hơn: khỏi nửa mặt phẳng $F > 1$).
+
+</LuuY>
+
+### Bổ đề Baire và nguyên lý bị chặn đều
+
+<DinhLy tieu_de="bổ đề Baire">
+
+Nếu không gian metric đầy đủ, khác rỗng $X$ là hợp của đếm được các tập đóng $F_1, F_2, \ldots$ thì ít nhất một $F_n$ chứa một hình cầu mở.
+
+</DinhLy>
+
+**Chứng minh.** Giả sử không $F_n$ nào chứa hình cầu mở. Khi đó $X \setminus F_1$ mở và khác rỗng (nếu rỗng thì $F_1 = X$ chứa mọi hình cầu), nên chứa một hình cầu đóng $\bar B_1 = \bar B(c_1, r_1)$ với $r_1 < 1$. Hình cầu mở $B(c_1, r_1)$ không nằm trong $F_2$, nên tập mở $B(c_1, r_1) \setminus F_2$ khác rỗng và chứa một $\bar B_2 = \bar B(c_2, r_2)$ với $r_2 < \frac12$. Tiếp tục, được dãy hình cầu đóng lồng nhau $\bar B_1 \supset \bar B_2 \supset \cdots$, $r_n < \frac1n$, $\bar B_n \cap F_n = \emptyset$. Với $m > n$, $c_m \in \bar B_n$ nên $d(c_m, c_n) \le r_n < \frac1n$: dãy tâm là dãy Cauchy, hội tụ về $x \in X$ (đầy đủ). Vì $c_m \in \bar B_n$ với mọi $m \ge n$ và $\bar B_n$ đóng, $x \in \bar B_n$ với mọi $n$, nên $x \notin F_n$ với mọi $n$, trái với $X = \bigcup F_n$. $\blacksquare$
+
+<DinhLy tieu_de="nguyên lý bị chặn đều (Banach–Steinhaus)">
+
+Cho $X$ là không gian **Banach**, $Y$ là không gian định chuẩn và $\{T_\alpha\}_{\alpha \in I} \subset L(X, Y)$ là một họ bất kỳ. Nếu với mỗi $x \in X$, $\sup_\alpha \|T_\alpha x\| < \infty$ (bị chặn từng điểm), thì $\sup_\alpha\|T_\alpha\| < \infty$ (bị chặn đều).
+
+</DinhLy>
+
+**Chứng minh.** Đặt $F_n = \{x \in X : \|T_\alpha x\| \le n\ \ \forall\alpha\}$. Mỗi $F_n = \bigcap_\alpha\{x : \|T_\alpha x\| \le n\}$ là giao của các tập đóng (do $T_\alpha$ liên tục) nên đóng; theo giả thiết, $X = \bigcup_n F_n$. Theo bổ đề Baire, có $N$ và hình cầu $\bar B(x_0, r) \subset F_N$ (thu nhỏ bán kính hình cầu mở để lấy hình cầu đóng). Với $\|z\| \le r$: $x_0 + z \in F_N$, nên
+
+$$
+\|T_\alpha z\| \le \|T_\alpha(x_0 + z)\| + \|T_\alpha x_0\| \le 2N .
+$$
+
+Với $x$ bất kỳ khác 0, áp dụng cho $z = \frac{r}{\|x\|}x$: $\|T_\alpha x\| \le \frac{2N}{r}\|x\|$. Vậy $\|T_\alpha\| \le \frac{2N}{r}$ với mọi $\alpha$. $\blacksquare$
+
+Giả thiết $X$ đầy đủ không bỏ được (Ví dụ 3).
+
+### Ánh xạ mở và ánh xạ ngược bị chặn
+
+<DinhLy tieu_de="ánh xạ mở và ánh xạ ngược bị chặn">
+
+Cho $X, Y$ là các không gian **Banach** và $T \in L(X, Y)$.
+
+1. (**Ánh xạ mở**) Nếu $T$ toàn ánh thì $T$ biến mỗi tập mở của $X$ thành một tập mở của $Y$.
+2. (**Ánh xạ ngược bị chặn**) Nếu $T$ song ánh thì $T^{-1}$ bị chặn, tức có $c > 0$ để $\|Tx\| \ge c\|x\|$ với mọi $x$.
+
+</DinhLy>
+
+**Chứng minh (2) từ (1).** $T^{-1}$ tuyến tính (nghịch đảo của song ánh tuyến tính). Với $U$ mở trong $X$, tạo ảnh của $U$ qua $T^{-1}$ là $T(U)$, mở theo (1). Vậy $T^{-1}$ liên tục, do đó bị chặn; lấy $c = 1/\|T^{-1}\|$. $\blacksquare$
+
+Chứng minh (1) dùng bổ đề Baire cho $Y = \bigcup_n \overline{T(B(0, n))}$, tương tự nguyên lý bị chặn đều nhưng dài hơn; xem sách tham khảo (Kreyszig, mục 4.12). Một hệ quả tương đương là **định lý đồ thị đóng**: toán tử tuyến tính $T : X \to Y$ giữa hai không gian Banach có đồ thị $\{(x, Tx)\}$ đóng trong $X \times Y$ thì bị chặn.
+
+<LuuY tieu_de="bài toán ổn định và bài toán đặt không chỉnh">
+
+Ánh xạ ngược bị chặn nói: nếu $Tx = y$ có nghiệm duy nhất với **mọi** $y \in Y$, thì nghiệm phụ thuộc liên tục vào $y$. Nhiều bài toán ngược trong khoa học dữ liệu (khử mờ ảnh, chụp cắt lớp, giải chập) là toán tử $T$ đơn ánh nhưng ảnh **không đóng**, không phủ hết $Y$: khi đó $T^{-1}$ trên ảnh không bị chặn, sai số dữ liệu nhỏ có thể cho nghiệm sai lớn tuỳ ý. Đó là lý do phải dùng **điều chuẩn** (Tikhonov, tức ridge trong vô hạn chiều): thay $T^{-1}$ bằng $(T^*T + \lambda I)^{-1}T^*$, có chuẩn hữu hạn.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="mở rộng không duy nhất với chuẩn 1">
+
+Trên $(\mathbb{R}^2, \|\cdot\|_1)$, $M = \operatorname{span}\{(1, 0)\}$, $f(t, 0) = t$. Tìm mọi mở rộng giữ chuẩn.
+
+**Bước 1.** $\|(t, 0)\|_1 = |t|$ nên $\|f\| = 1$.
+
+**Bước 2.** Mọi mở rộng tuyến tính có dạng $F(x) = x_1 + sx_2$. Chuẩn của $F$ đối với $\|\cdot\|_1$: $|x_1 + sx_2| \le \max(1, |s|)(|x_1| + |x_2|)$, dấu bằng tại $e_1$ hoặc $e_2$, nên $\|F\| = \max(1, |s|) = \|(1, s)\|_\infty$.
+
+**Bước 3.** $\|F\| = 1 \iff |s| \le 1$: có vô số mở rộng giữ chuẩn, $F(x) = x_1 + sx_2$ với $s \in [-1, 1]$. Về hình học, đường $x_1 + sx_2 = 1$ đi qua đỉnh $(1, 0)$ của hình thoi và tựa vào hình thoi với mọi độ nghiêng nằm giữa hai cạnh kề.
+
+**So sánh.** Với $\|\cdot\|_2$: $\|F\| = \sqrt{1 + s^2} = 1 \iff s = 0$, duy nhất (hình tròn có duy nhất tiếp tuyến tại mỗi điểm).
+
+</ViDu>
+
+<ViDu tieu_de="phiếm hàm chuẩn hoá trên C[0, 1]">
+
+Với $x_0(t) = 2t - t^2$ trong $C[0, 1]$, tìm $F \in C[0, 1]^*$ có $\|F\| = 1$ và $F(x_0) = \|x_0\|$.
+
+**Bước 1.** $x_0' = 2 - 2t \ge 0$ trên $[0, 1]$ nên $x_0$ tăng, $\|x_0\| = x_0(1) = 1$.
+
+**Bước 2.** Lấy $F = \delta_1$, $F(x) = x(1)$: $\|F\| = 1$ (bài trước) và $F(x_0) = 1 = \|x_0\|$.
+
+**Nhận xét.** Trong $C[a, b]$, phiếm hàm chuẩn hoá có thể lấy là $\pm\delta_{t_0}$ tại một điểm $t_0$ mà $|x_0|$ đạt max. Hahn–Banach bảo đảm sự tồn tại ở mọi không gian, kể cả khi không có công thức tường minh.
+
+</ViDu>
+
+<ViDu tieu_de="bị chặn từng điểm mà không bị chặn đều">
+
+Trên $c_{00}$ (dãy chỉ có hữu hạn số hạng khác 0) với chuẩn $\|x\|_\infty$, xét $f_n(x) = n\,\xi_n$.
+
+**Bước 1 (bị chặn từng điểm).** Với $x \in c_{00}$ cố định, $\xi_n = 0$ khi $n$ vượt quá chỉ số cuối cùng khác 0, nên dãy $(f_n(x))_n$ chỉ có hữu hạn số hạng khác 0, bị chặn.
+
+**Bước 2 (không bị chặn đều).** $|f_n(x)| \le n\|x\|_\infty$, dấu bằng tại $x = e_n$, nên $\|f_n\| = n \to \infty$.
+
+**Kết luận.** Nguyên lý bị chặn đều sai trên $c_{00}$, phù hợp với việc $c_{00}$ không đầy đủ (bài Không gian Banach). Bổ đề Baire hỏng: $c_{00} = \bigcup_n \operatorname{span}\{e_1, \ldots, e_n\}$, hợp đếm được các không gian con hữu hạn chiều (đóng), không cái nào chứa hình cầu.
+
+</ViDu>
+
+<ViDu tieu_de="hai chuẩn so sánh được, cùng đầy đủ thì tương đương">
+
+Trên $C[0, 1]$ có $\|x\|_1 \le \|x\|_\infty$ và $(C[0, 1], \|\cdot\|_\infty)$ là Banach. Dùng định lý ánh xạ ngược bị chặn chứng minh lại $(C[0, 1], \|\cdot\|_1)$ không là Banach.
+
+**Bước 1.** Giả sử $(C[0, 1], \|\cdot\|_1)$ là Banach. Ánh xạ đồng nhất $I : (C, \|\cdot\|_\infty) \to (C, \|\cdot\|_1)$ tuyến tính, song ánh, bị chặn vì $\|x\|_1 \le \|x\|_\infty$.
+
+**Bước 2.** Hai đầu đều Banach nên $I^{-1}$ bị chặn: có $C$ với $\|x\|_\infty \le C\|x\|_1$ cho mọi $x$.
+
+**Bước 3.** Với $x_n(t) = t^n$: $1 \le \frac{C}{n + 1}$ với mọi $n$, vô lý. Vậy giả sử sai.
+
+**Ý nghĩa.** Kết quả trùng với bài Không gian Banach, nhưng chứng minh ở đây không cần dựng dãy Cauchy cụ thể: đầy đủ + so sánh được ⇒ tương đương (Bài tập 8).
+
+</ViDu>
+
+<ViDu tieu_de="vì sao công thức cầu phương có thể hỏng">
+
+Một công thức cầu phương trên $[0, 1]$ có dạng $Q_n(x) = \sum_{k=1}^{m_n} w_{n,k}\,x(t_{n,k})$, các nút $t_{n,k}$ khác nhau. Chứng minh: nếu $Q_n(x) \to \int_0^1 x(t)\,dt$ với mọi $x \in C[0, 1]$ thì $\sup_n\sum_k|w_{n,k}| < \infty$.
+
+**Bước 1 (chuẩn của $Q_n$).** $|Q_n(x)| \le \sum_k|w_{n,k}|\,\|x\|$. Lấy $x$ tuyến tính từng khúc, bằng $\operatorname{sign}(w_{n,k})$ tại mỗi nút và hằng ở hai đầu: $\|x\| \le 1$ và $Q_n(x) = \sum_k|w_{n,k}|$. Vậy $\|Q_n\| = \sum_k|w_{n,k}|$.
+
+**Bước 2 (bị chặn từng điểm).** Với mỗi $x$, dãy số $Q_n(x)$ hội tụ nên bị chặn.
+
+**Bước 3.** $C[0, 1]$ Banach; theo nguyên lý bị chặn đều, $\sup_n\|Q_n\| = \sup_n\sum_k|w_{n,k}| < \infty$.
+
+**Ý nghĩa.** Công thức Newton–Cotes bậc cao (nút cách đều) có trọng số đổi dấu với $\sum|w_{n,k}| \to \infty$; theo kết quả trên, có hàm liên tục mà Newton–Cotes **không** hội tụ, dù nó chính xác với mọi đa thức bậc thấp. Cầu phương Gauss có trọng số dương, $\sum|w_{n,k}| = \sum w_{n,k} = 1$, nên hội tụ với mọi hàm liên tục (chiều ngược lại của định lý cần thêm: hội tụ trên một tập trù mật, như tập đa thức).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Kết quả nào sau đây **cần** giả thiết không gian (miền xác định) đầy đủ?
+
+<TracNghiem lua_chon={["Định lý Hahn–Banach (dạng định chuẩn)", "Nguyên lý bị chặn đều", "‖AB‖ ≤ ‖A‖‖B‖", "Mọi toán tử tuyến tính trên ℝⁿ đều bị chặn"]} dung={1} />
+
+<LoiGiai>
+
+**Phương án 1.** Hahn–Banach đúng trên mọi không gian định chuẩn (chứng minh chỉ dùng bất đẳng thức tam giác và bổ đề Zorn).
+
+**Phương án 2.** Cần $X$ Banach; Ví dụ 3 cho phản ví dụ trên $c_{00}$. Đúng.
+
+**Phương án 3.** Suy trực tiếp từ định nghĩa chuẩn toán tử, không cần đầy đủ.
+
+**Phương án 4.** Đúng trong mọi không gian hữu hạn chiều (vốn luôn đầy đủ, nhưng chứng minh dùng chuẩn tương đương).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong $(\mathbb{R}^2, \|\cdot\|_2)$, $M = \operatorname{span}\{(3, 4)\}$ và $f(t(3, 4)) = 10t$. Tính $\|f\|$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\|t(3, 4)\|_2 = 5|t|$.
+
+**Bước 2.** $\frac{|f(t(3,4))|}{\|t(3,4)\|_2} = \frac{10|t|}{5|t|} = 2$ với mọi $t \ne 0$. Vậy $\|f\| = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với $f$ như Bài tập 2, tìm mở rộng giữ chuẩn $F(x) = ax_1 + bx_2$ trên $(\mathbb{R}^2, \|\cdot\|_2)$ và cho biết $F(1, 0)$.
+
+<DapSo gia_tri="6/5" />
+
+<LoiGiai>
+
+**Bước 1.** Với chuẩn 2, $\|F\| = \|(a, b)\|_2$ (Cauchy–Schwarz, dấu bằng tại $x = (a, b)$).
+
+**Bước 2 (điều kiện mở rộng).** $F(3, 4) = 3a + 4b = 10$.
+
+**Bước 3 (giữ chuẩn).** Cần $\sqrt{a^2 + b^2} = 2$. Theo Cauchy–Schwarz, $10 = 3a + 4b \le 5\sqrt{a^2 + b^2} = 10$: dấu bằng nên $(a, b)$ cùng hướng $(3, 4)$, $(a, b) = \frac25(3, 4) = (\frac65, \frac85)$. Mở rộng giữ chuẩn là duy nhất.
+
+**Kết luận.** $F(1, 0) = a = \frac65$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong $(\mathbb{R}^2, \|\cdot\|_1)$, $M = \operatorname{span}\{(1, 1)\}$, $f(t, t) = t$. Tìm $\|f\|$ và mọi mở rộng giữ chuẩn $F(x) = ax_1 + bx_2$; cho biết $F(1, 0)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\|(t, t)\|_1 = 2|t|$ nên $\|f\| = \frac12$.
+
+**Bước 2.** Mở rộng: $a + b = 1$. Với chuẩn 1, $\|F\| = \max(|a|, |b|)$ (tổng cột của ma trận hàng $(a\ b)$).
+
+**Bước 3.** $\max(|a|, |b|) \ge \frac{|a| + |b|}{2} \ge \frac{|a + b|}{2} = \frac12$, dấu bằng khi và chỉ khi $a = b = \frac12$. Mở rộng giữ chuẩn duy nhất: $F(x) = \frac{x_1 + x_2}{2}$, và $F(1, 0) = \frac12$.
+
+**Nhận xét.** Hình thoi có cạnh, nên mở rộng không duy nhất khi $u$ là **đỉnh** (Ví dụ 1); ở đây $u = (\frac12, \frac12)$ nằm giữa một cạnh, chỉ có một đường tựa: chính cạnh đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính chuẩn của phiếm hàm $Q(x) = x(0) - 2x\big(\tfrac12\big) + x(1)$ trên $C[0, 1]$ (chuẩn sup).
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 (chặn trên).** $|Q(x)| \le |x(0)| + 2|x(\frac12)| + |x(1)| \le 4\|x\|$.
+
+**Bước 2 (đạt).** Lấy $x$ tuyến tính từng khúc với $x(0) = 1$, $x(\frac12) = -1$, $x(1) = 1$: $\|x\| = 1$, $Q(x) = 1 + 2 + 1 = 4$.
+
+**Kết luận.** $\|Q\| = 4 = \sum|w_k|$, đúng công thức chuẩn của phiếm hàm "tổng có trọng số các giá trị tại điểm" (Ví dụ 5). Đây là sai phân cấp hai, xấp xỉ $\frac14x''(\frac12)$: chuẩn của các công thức sai phân lớn dần khi bước nhỏ lại, phản ánh việc đạo hàm không bị chặn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh với mọi không gian định chuẩn $X$ và $F \in X^*$: $\|F\| = \sup_{\|x\| \le 1}|F(x)|$; còn với $x \in X$: $\|x\| = \sup_{\|F\| \le 1}|F(x)|$. Trong công thức thứ hai sup luôn đạt; trong công thức thứ nhất thì không nhất thiết. Cho ví dụ.
+
+<LoiGiai>
+
+**Bước 1.** Công thức thứ nhất là định nghĩa chuẩn phiếm hàm.
+
+**Bước 2.** Công thức thứ hai: "$\ge$" vì $|F(x)| \le \|F\|\,\|x\| \le \|x\|$; "$\le$" và đạt được nhờ hệ quả của Hahn–Banach: với $x \ne 0$ có $F$, $\|F\| = 1$, $F(x) = \|x\|$.
+
+**Bước 3 (ví dụ sup không đạt).** Trên $C[0, 1]$, $F(x) = \int_0^1 x(t)\,dt - x(\frac12)$ có $\|F\| = 2$ nhưng không $x$ nào với $\|x\| \le 1$ cho $|F(x)| = 2$ (bài trước, Bài tập 6). Một ví dụ khác trên $c_0$ (dãy tiến về 0, chuẩn sup): $F(x) = \sum_n 2^{-n}\xi_n$ có $\|F\| = \sum 2^{-n} = 1$, nhưng $|F(x)| = 1$ đòi $|\xi_n| = 1$ với mọi $n$, không thuộc $c_0$.
+
+**Ý nghĩa.** Sự bất đối xứng này là một trong những khác biệt giữa $X$ và $X^*$; trong không gian Hilbert (chương 3) cả hai sup đều đạt.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $X$ Banach, $Y$ định chuẩn, $T_n \in L(X, Y)$ và với mọi $x$, dãy $T_nx$ hội tụ trong $Y$; đặt $Tx = \lim T_nx$. Chứng minh $T \in L(X, Y)$ và $\|T\| \le \liminf_n\|T_n\|$.
+
+<LoiGiai>
+
+**Bước 1 (tuyến tính).** $T(\alpha x + \beta y) = \lim(\alpha T_nx + \beta T_ny) = \alpha Tx + \beta Ty$ (giới hạn bảo toàn phép cộng và nhân số).
+
+**Bước 2 (bị chặn từng điểm).** Với mỗi $x$, dãy $(T_nx)$ hội tụ nên bị chặn.
+
+**Bước 3 (bị chặn đều).** $X$ Banach, theo nguyên lý bị chặn đều $K = \sup_n\|T_n\| < \infty$. Do đó $\|T_nx\| \le K\|x\|$, cho $n \to \infty$ (chuẩn liên tục): $\|Tx\| \le K\|x\|$. Vậy $T$ bị chặn.
+
+**Bước 4 (đánh giá tốt hơn).** Với mỗi $x$: $\|Tx\| = \lim_n\|T_nx\| = \liminf_n\|T_nx\| \le \liminf_n\|T_n\|\,\|x\|$. Lấy sup theo $\|x\| \le 1$.
+
+**Chú ý.** Không có kết luận $\|T_n - T\| \to 0$: ví dụ trên $\ell^2$, $T_nx = (\xi_1, \ldots, \xi_n, 0, \ldots) \to x$ với mọi $x$ nhưng $\|T_n - I\| = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $X$ là không gian vectơ với hai chuẩn $\|\cdot\|_a$, $\|\cdot\|_b$, cả hai đều làm $X$ thành không gian Banach, và có $C$ với $\|x\|_a \le C\|x\|_b$ cho mọi $x$. Chứng minh hai chuẩn tương đương.
+
+<LoiGiai>
+
+**Bước 1.** Ánh xạ đồng nhất $I : (X, \|\cdot\|_b) \to (X, \|\cdot\|_a)$ tuyến tính, song ánh, và bị chặn: $\|Ix\|_a \le C\|x\|_b$.
+
+**Bước 2.** Cả hai không gian là Banach; theo định lý ánh xạ ngược bị chặn, $I^{-1} : (X, \|\cdot\|_a) \to (X, \|\cdot\|_b)$ bị chặn: có $C'$ với $\|x\|_b \le C'\|x\|_a$.
+
+**Kết luận.** $\frac1C\|x\|_a \le \|x\|_b \le C'\|x\|_a$: tương đương. Giả thiết đầy đủ ở **cả hai** chuẩn là cần: Ví dụ 4 dùng điều này để chỉ ra chuẩn tích phân không đầy đủ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh một không gian Banach vô hạn chiều không thể có cơ sở (đại số) đếm được, tức không thể là $\operatorname{span}\{e_1, e_2, \ldots\}$ với các tổ hợp tuyến tính **hữu hạn**.
+
+<LoiGiai>
+
+**Bước 1 (giả sử ngược lại).** $X = \bigcup_{n} M_n$ với $M_n = \operatorname{span}\{e_1, \ldots, e_n\}$.
+
+**Bước 2 ($M_n$ đóng).** Không gian con hữu hạn chiều luôn đóng (bài Không gian Banach).
+
+**Bước 3 ($M_n$ không chứa hình cầu).** Giả sử $B(x_0, r) \subset M_n$. Vì $M_n$ là không gian con, với mọi $z$ có $\|z\| < r$: $z = (x_0 + z) - x_0 \in M_n$, nên $M_n$ chứa $B(0, r)$, và do co giãn, $M_n = X$. Khi đó $X$ hữu hạn chiều, trái giả thiết.
+
+**Bước 4.** $X$ đầy đủ là hợp đếm được các tập đóng không chứa hình cầu nào: trái bổ đề Baire.
+
+**Hệ quả.** Không gian đa thức (có cơ sở đếm được $1, t, t^2, \ldots$) không thể là Banach với **bất kỳ** chuẩn nào, và $c_{00}$ cũng vậy. Các "cơ sở" dùng trong không gian Banach, Hilbert (như hệ Fourier ở chương 3) phải cho phép tổng **vô hạn**.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nghĩ Hahn–Banach cho mở rộng duy nhất">
+
+Hahn–Banach chỉ khẳng định **tồn tại**. Với chuẩn 1 hoặc chuẩn ∞ (hình cầu có đỉnh và cạnh) thường có vô số mở rộng giữ chuẩn (Ví dụ 1); với chuẩn Euclid thì duy nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng nguyên lý bị chặn đều trên không gian không đầy đủ">
+
+Phải kiểm tra miền xác định $X$ là Banach. Trên $c_{00}$ hoặc trên đa thức với chuẩn sup, họ bị chặn từng điểm có thể không bị chặn đều (Ví dụ 3).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm 'bị chặn từng điểm' với 'hội tụ theo chuẩn'">
+
+Banach–Steinhaus cho $\sup\|T_n\| < \infty$ và giới hạn từng điểm $T$ bị chặn; **không** cho $\|T_n - T\| \to 0$ (Bài tập 7).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện khoảng cách dương khi tách điểm">
+
+Để có $F$ triệt tiêu trên $M$ và $F(x_0) = 1$, cần $x_0$ cách $M$ một khoảng dương (chẳng hạn $M$ đóng và $x_0 \notin M$). Nếu $x_0$ nằm trong bao đóng của $M$ thì mọi $F$ liên tục triệt tiêu trên $M$ cũng triệt tiêu tại $x_0$.
+
+</SaiLam>
