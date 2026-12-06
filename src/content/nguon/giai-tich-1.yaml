@@ -1,0 +1,49 @@
+# Danh mục nguồn của môn Giải tích hàm một biến (giai-tich-1). Không chứa file.
+# Quy ước: xem tai-lieu.yaml của khung. Tài liệu từ thư viện người khác chia sẻ
+# (so_huu: chia-se) chỉ ghi tên file và môn, không ghi liên kết.
+- id: giai-tich-1-gt-phan-1
+  mon: giai-tich-1
+  ten: "GT1 - 1.pdf (Giải tích Toán học I – Phần 1: số thực, dãy số, giới hạn và liên tục, phép tính vi phân)"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Giáo trình chính của học phần 858001. Bài học bám theo mục lục, lời văn tự soạn.
+- id: giai-tich-1-gt-phan-2
+  mon: giai-tich-1
+  ten: "GT1 -2.pdf (Giải tích Toán học I – Phần 2: tích phân bất định, tích phân xác định và suy rộng, chuỗi số, chuỗi hàm)"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: giai-tich-1-de-gk-2023-2024
+  mon: giai-tich-1
+  ten: "Giữa kì 2023-2024.pdf (đề kiểm tra giữa kỳ 858001, năm học 2023–2024)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: Bản gốc là bản chép tay do sinh viên ghi lại sau buổi thi; chủ dự án đã gõ lại.
+- id: giai-tich-1-de-ck-2023-2024
+  mon: giai-tich-1
+  ten: "Cuối kì 2023-2024.pdf (đề thi kết thúc học phần 858001, HK1 2023–2024, đề số 1)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: Đối chiếu với ảnh chụp đề in.
+- id: giai-tich-1-de-gk-2024-2025
+  mon: giai-tich-1
+  ten: "Giữa kì 2024-2025.pdf (đề kiểm tra giữa kỳ 858001, năm học 2024–2025, 60 phút)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: Bản gốc là ảnh chụp đề viết trên bảng.
+- id: giai-tich-1-de-ck-2024-2025
+  mon: giai-tich-1
+  ten: "Cuối kì 2024-2025.pdf (đề thi kết thúc học phần 858001, HK1 2024–2025, đề số 1)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+- id: giai-tich-1-de-gk-2026-2027
+  mon: giai-tich-1
+  ten: "Giữa kì 2026-2027.pdf (đề kiểm tra giữa kỳ 858001, năm học 2026–2027)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh

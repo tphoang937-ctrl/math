@@ -64,4 +64,4 @@ Quy trình (TDD):
 4. Bọc `.astro` trong `src/components/mdx/` (`<C client:visible {...props} />` trong `<div class="tt-dao" data-thanh-phan="Ten">`), đăng ký trong `co-ban.ts`, thêm vào trang `/thanh-phan/` và bảng ở trên.
 5. Thêm kiểm tra e2e nếu minh hoạ có tương tác quan trọng.
 
-Thành phần chỉ một môn dùng: đặt ở `src/components/mon/<mon>/` và import trực tiếp trong MDX (xem AGENTS.md).
+Thành phần chỉ một môn dùng: đặt ở `src/components/tuong-tac/<mon>/` và import trực tiếp trong MDX (xem AGENTS.md).

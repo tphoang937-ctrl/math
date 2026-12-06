@@ -106,17 +106,17 @@ Mục "Nguồn tham khảo" do trang tự sinh từ frontmatter `nguon`.
 
 ### Ranh giới sở hữu file (làm song song nhiều agent)
 
-- Mỗi worker nội dung sở hữu **file lộ trình** `src/content/mon/<mon>.yaml`, **file nguồn** `src/content/nguon/<mon>.yaml`, thư mục `src/content/bai/<mon>/`, `src/content/de-thi/<mon>/`, `src/content/cau-thi/<mon>/` và `src/components/mon/<mon>/` của môn mình.
+- Mỗi worker nội dung sở hữu **file lộ trình** `src/content/mon/<mon>.yaml`, **file nguồn** `src/content/nguon/<mon>.yaml`, thư mục `src/content/bai/<mon>/`, `src/content/de-thi/<mon>/`, `src/content/cau-thi/<mon>/` và `src/components/tuong-tac/<mon>/` của môn mình.
 - Khung **không** sửa file lộ trình của các môn đã giao cho worker: giai-tich-1, giai-tich-2, dai-so-tuyen-tinh, cau-truc-roi-rac, xac-suat, thong-ke, giai-tich-so. Worker giữ nguyên các id mà bài mẫu và câu thi giữ chỗ đang tham chiếu.
-- File dùng chung (`src/components/**` ngoài `mon/`, `src/lib/**`, `scripts/**`, `src/content.config.ts`, `templates/`, `AGENTS.md`) chỉ sửa qua pull request của khung.
+- File dùng chung (`src/components/**` ngoài các thư mục `tuong-tac/<mon>/`, `src/lib/**`, `scripts/**`, `src/content.config.ts`, `templates/`, `AGENTS.md`) chỉ sửa qua pull request của khung.
 - Thứ tự mục bài học giữ nguyên: Bài tập → Thực chiến → Sai lầm thường gặp → Nguồn tham khảo.
 
 ### Thành phần riêng của một môn
 
-Thành phần chỉ một môn dùng (ví dụ đồ thị 3D mặt $z = f(x,y)$ cho Giải tích 2) đặt trong `src/components/mon/<mon>/` và import trực tiếp trong MDX:
+Thành phần chỉ một môn dùng (ví dụ đồ thị 3D mặt $z = f(x,y)$ cho Giải tích 2) đặt trong `src/components/tuong-tac/<mon>/` và import trực tiếp trong MDX:
 
 ```mdx
-import MatCong from '../../../../components/mon/giai-tich-2/MatCong.astro';
+import MatCong from '../../../../components/tuong-tac/giai-tich-2/MatCong.astro';
 
 <MatCong bieu_thuc="x^2 - y^2" />
 ```
@@ -219,3 +219,4 @@ Không ghi tên riêng của người khác (tác giả bài giảng nội bộ,
 ## 11. Nhật ký thay đổi (phá vỡ tương thích)
 
 - 2026-12-06: danh mục nguồn chuyển từ một file `tai-lieu.yaml` sang gộp mọi file `src/content/nguon/*.yaml` (mỗi môn một file, id có tiền tố môn). `tai-lieu.yaml` vẫn dùng được cho mục dùng chung (phải ghi `mon`). Trường mới bắt buộc: `so_huu`.
+- 2026-12-06: thư mục thành phần riêng của môn thống nhất là `src/components/tuong-tac/<mon>/` (theo cách worker Giải tích 1 đã dùng), thay cho `src/components/mon/<mon>/` ghi trong bản nháp trước.

@@ -1,15 +1,23 @@
+# Lộ trình môn Lý thuyết xác suất (do nhánh nội dung Xác suất thống kê sở hữu).
+# Thứ tự trong file là thứ tự học, đi từ dễ tới khó. Giữ nguyên các id đã có
+# (bài mẫu của khung: bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc). Đề cương: docs/xac-suat-thong-ke/de-cuong.md
 ten: Lý thuyết xác suất
 ten_ngan: Xác suất
-mo_ta: Biến cố và xác suất, biến ngẫu nhiên rời rạc và liên tục, vectơ ngẫu nhiên, luật số lớn và định lý giới hạn trung tâm.
+mo_ta: Giải tích tổ hợp, biến cố và xác suất, biến ngẫu nhiên rời rạc và liên tục, vectơ ngẫu nhiên, các dạng hội tụ, luật số lớn và định lý giới hạn trung tâm.
 thu_tu: 5
 nhom: xac-suat-thong-ke
 chuong:
+  - id: giai-tich-to-hop
+    ten: Giải tích tổ hợp
+    do_kho: 1
+    bai:
+      - { id: dem-va-to-hop, ten: Quy tắc đếm, hoán vị, chỉnh hợp và tổ hợp, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
   - id: bien-co-xac-suat
     ten: Biến cố và xác suất
     do_kho: 1
     bai:
       - { id: khong-gian-mau-bien-co, ten: Phép thử, không gian mẫu và biến cố, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
-      - { id: dinh-nghia-xac-suat, ten: Các định nghĩa xác suất, do_kho: 1, tien_quyet: [xac-suat/bien-co-xac-suat/khong-gian-mau-bien-co, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: dinh-nghia-xac-suat, ten: Các định nghĩa xác suất, do_kho: 1, tien_quyet: [xac-suat/bien-co-xac-suat/khong-gian-mau-bien-co, cau-truc-roi-rac/dem/hoan-vi-to-hop, xac-suat/giai-tich-to-hop/dem-va-to-hop] }
       - { id: xac-suat-co-dieu-kien, ten: Xác suất có điều kiện và tính độc lập, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat] }
       - { id: cong-thuc-bayes, ten: Công thức xác suất toàn phần và Bayes, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/xac-suat-co-dieu-kien] }
   - id: bien-ngau-nhien-roi-rac
@@ -20,6 +28,7 @@ chuong:
       - { id: ky-vong-phuong-sai, ten: Kỳ vọng và phương sai, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/bien-ngau-nhien-roi-rac] }
       - { id: phan-phoi-nhi-thuc, ten: Phân phối nhị thức, do_kho: 2, tien_quyet: [xac-suat/bien-co-xac-suat/xac-suat-co-dieu-kien, xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai] }
       - { id: phan-phoi-poisson, ten: Phân phối Poisson, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc, giai-tich-1/chuoi/chuoi-luy-thua] }
+      - { id: phan-phoi-hinh-hoc-sieu-boi, ten: Phân phối hình học và phân phối siêu bội, do_kho: 2, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc] }
   - id: bien-ngau-nhien-lien-tuc
     ten: Biến ngẫu nhiên liên tục
     do_kho: 2
@@ -38,4 +47,6 @@ chuong:
     do_kho: 3
     bai:
       - { id: luat-so-lon, ten: Bất đẳng thức Chebyshev và luật số lớn, do_kho: 3, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai, giai-tich-1/day-so/gioi-han-day-so] }
-      - { id: dinh-ly-gioi-han-trung-tam, ten: Định lý giới hạn trung tâm, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan] }
+      - { id: hoi-tu-bien-ngau-nhien, ten: Các dạng hội tụ của dãy biến ngẫu nhiên, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do] }
+      - { id: ham-dac-trung, ten: Hàm đặc trưng, do_kho: 3, tien_quyet: [xac-suat/vecto-ngau-nhien/hiep-phuong-sai, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan] }
+      - { id: dinh-ly-gioi-han-trung-tam, ten: Định lý giới hạn trung tâm, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan, xac-suat/dinh-ly-gioi-han/hoi-tu-bien-ngau-nhien, xac-suat/dinh-ly-gioi-han/ham-dac-trung] }

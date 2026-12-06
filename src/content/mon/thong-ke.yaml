@@ -1,6 +1,9 @@
+# Lộ trình môn Toán thống kê (do nhánh nội dung Xác suất thống kê sở hữu).
+# Thứ tự trong file là thứ tự học, đi từ dễ tới khó. Giữ nguyên các id đã có
+# (toan-cho-ml tham chiếu thong-ke-mo-ta/mau-thong-ke-mo-ta và uoc-luong/hop-ly-cuc-dai).
 ten: Toán thống kê
 ten_ngan: Thống kê
-mo_ta: Mẫu và thống kê mô tả, ước lượng tham số, kiểm định giả thuyết, tương quan và hồi quy.
+mo_ta: Mẫu và thống kê mô tả, phân phối mẫu, ước lượng tham số, kiểm định giả thuyết, tương quan và hồi quy tuyến tính đơn.
 thu_tu: 6
 nhom: xac-suat-thong-ke
 chuong:
@@ -9,18 +12,20 @@ chuong:
     do_kho: 1
     bai:
       - { id: mau-thong-ke-mo-ta, ten: Mẫu ngẫu nhiên và các đặc trưng mẫu, do_kho: 1, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai] }
+      - { id: phan-phoi-mau, ten: Phân phối mẫu – khi bình phương, Student và Fisher, do_kho: 2, tien_quyet: [thong-ke/thong-ke-mo-ta/mau-thong-ke-mo-ta, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan, xac-suat/dinh-ly-gioi-han/dinh-ly-gioi-han-trung-tam] }
   - id: uoc-luong
     ten: Ước lượng tham số
     do_kho: 2
     bai:
       - { id: uoc-luong-diem, ten: Ước lượng điểm, do_kho: 2, tien_quyet: [thong-ke/thong-ke-mo-ta/mau-thong-ke-mo-ta, xac-suat/dinh-ly-gioi-han/luat-so-lon] }
-      - { id: khoang-tin-cay, ten: Khoảng tin cậy, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/uoc-luong-diem, xac-suat/dinh-ly-gioi-han/dinh-ly-gioi-han-trung-tam] }
+      - { id: khoang-tin-cay, ten: Khoảng tin cậy, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/uoc-luong-diem, xac-suat/dinh-ly-gioi-han/dinh-ly-gioi-han-trung-tam, thong-ke/thong-ke-mo-ta/phan-phoi-mau] }
       - { id: hop-ly-cuc-dai, ten: Ước lượng hợp lý cực đại, do_kho: 3, tien_quyet: [thong-ke/uoc-luong/uoc-luong-diem, giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
   - id: kiem-dinh
     ten: Kiểm định giả thuyết
     do_kho: 2
     bai:
       - { id: kiem-dinh-gia-thuyet, ten: Kiểm định giả thuyết về trung bình và tỉ lệ, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/khoang-tin-cay] }
+      - { id: so-sanh-hai-mau, ten: So sánh hai trung bình và hai tỉ lệ, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet] }
       - { id: kiem-dinh-chi-binh-phuong, ten: Kiểm định khi bình phương, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet] }
   - id: hoi-quy
     ten: Tương quan và hồi quy

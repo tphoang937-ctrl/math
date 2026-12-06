@@ -51,7 +51,7 @@ export function layoutGraph(nodes: GNode[], edges: [string, string][], dir: 'LR'
     const p = g.node(n.id);
     return { ...n, x: p.x, y: p.y };
   });
-  const laidEdges = g.edges().map((e) => ({ from: e.v, to: e.w, points: (g.edge(e).points ?? []).map((p) => ({ x: p.x, y: p.y })) }));
+  const laidEdges = g.edges().map((e) => ({ from: e.v, to: e.w, points: (g.edge(e).points ?? []).map((p: { x: number; y: number }) => ({ x: p.x, y: p.y })) }));
   const M = 12;
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   for (const n of laidNodes) {
@@ -66,7 +66,7 @@ export function layoutGraph(nodes: GNode[], edges: [string, string][], dir: 'LR'
   const dy = M - y0;
   return {
     nodes: laidNodes.map((n) => ({ ...n, x: n.x + dx, y: n.y + dy })),
-    edges: laidEdges.map((e) => ({ ...e, points: e.points.map((p) => ({ x: p.x + dx, y: p.y + dy })) })),
+    edges: laidEdges.map((e) => ({ ...e, points: e.points.map((p: { x: number; y: number }) => ({ x: p.x + dx, y: p.y + dy })) })),
     width: Math.ceil(x1 - x0 + 2 * M),
     height: Math.ceil(y1 - y0 + 2 * M),
   };

@@ -1,21 +1,32 @@
+# Cấu trúc môn: chương → bài. Thứ tự trong file là thứ tự học, đi từ dễ tới khó
+# (do_kho của chương trong môn, và của bài trong chương, không được giảm).
+# Bám theo mục lục giáo trình "Giải tích Toán học I" (phần 1 và 2). Xem thêm
+# src/content/bai/giai-tich-1/DE-CUONG.md (khái niệm, minh hoạ, câu thi của từng bài).
+# Giữ nguyên các id bài đã có vì môn khác đang tham chiếu tới.
 ten: Giải tích hàm một biến
 ten_ngan: Giải tích 1
-mo_ta: Dãy số, giới hạn, liên tục, đạo hàm, tích phân và chuỗi của hàm một biến thực.
+mo_ta: Số thực, dãy số, giới hạn, liên tục, đạo hàm, tích phân và chuỗi của hàm một biến thực.
 thu_tu: 2
 nhom: giai-tich
 chuong:
+  - id: so-thuc
+    ten: Số thực và hàm số
+    do_kho: 1
+    bai:
+      - { id: can-tren-can-duoi, ten: Cận trên đúng và cận dưới đúng, do_kho: 1, tien_quyet: [co-so-toan/so-thuc/truong-so-thuc] }
+      - { id: ham-so-so-cap, ten: Hàm số và các hàm sơ cấp cơ bản, do_kho: 1, tien_quyet: [giai-tich-1/so-thuc/can-tren-can-duoi, co-so-toan/anh-xa/don-toan-song-anh] }
   - id: day-so
     ten: Dãy số thực
     do_kho: 1
     bai:
-      - { id: day-so-va-tinh-chat, ten: Dãy số và các tính chất cơ bản, do_kho: 1, tien_quyet: [co-so-toan/so-thuc/truong-so-thuc] }
+      - { id: day-so-va-tinh-chat, ten: Dãy số đơn điệu và dãy bị chặn, do_kho: 1, tien_quyet: [giai-tich-1/so-thuc/can-tren-can-duoi] }
       - { id: gioi-han-day-so, ten: Giới hạn của dãy số, do_kho: 1, tien_quyet: [giai-tich-1/day-so/day-so-va-tinh-chat, co-so-toan/logic/luong-tu] }
-      - { id: tieu-chuan-hoi-tu, ten: Dãy đơn điệu, dãy con và tiêu chuẩn Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so] }
+      - { id: tieu-chuan-hoi-tu, ten: Dãy đơn điệu, số e, dãy con và tiêu chuẩn Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so] }
   - id: gioi-han
     ten: Giới hạn và liên tục của hàm số
     do_kho: 1
     bai:
-      - { id: gioi-han-ham-so, ten: Giới hạn của hàm số, do_kho: 1, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so, co-so-toan/anh-xa/anh-xa] }
+      - { id: gioi-han-ham-so, ten: Giới hạn của hàm số, do_kho: 1, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so, giai-tich-1/so-thuc/ham-so-so-cap] }
       - { id: gioi-han-co-ban, ten: Các giới hạn cơ bản và vô cùng bé tương đương, do_kho: 2, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
       - { id: lien-tuc, ten: Hàm số liên tục, do_kho: 2, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
       - { id: lien-tuc-tren-doan, ten: Tính chất của hàm liên tục trên đoạn, do_kho: 3, tien_quyet: [giai-tich-1/gioi-han/lien-tuc, giai-tich-1/day-so/tieu-chuan-hoi-tu] }
@@ -25,7 +36,7 @@ chuong:
     bai:
       - { id: khai-niem-dao-ham, ten: Khái niệm đạo hàm, do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so, giai-tich-1/gioi-han/lien-tuc] }
       - { id: quy-tac-tinh-dao-ham, ten: Quy tắc tính đạo hàm và vi phân, do_kho: 1, tien_quyet: [giai-tich-1/dao-ham/khai-niem-dao-ham] }
-      - { id: dinh-ly-gia-tri-trung-binh, ten: Định lý Rolle, Lagrange và Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham, giai-tich-1/gioi-han/lien-tuc-tren-doan] }
+      - { id: dinh-ly-gia-tri-trung-binh, ten: Định lý Fermat, Rolle, Lagrange và Cauchy, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham, giai-tich-1/gioi-han/lien-tuc-tren-doan] }
       - { id: quy-tac-lhopital, ten: Quy tắc L'Hôpital, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh, giai-tich-1/gioi-han/gioi-han-co-ban] }
       - { id: khao-sat-ham-so, ten: Khảo sát hàm số, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
       - { id: khai-trien-taylor, ten: Công thức Taylor, do_kho: 3, tien_quyet: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
@@ -34,8 +45,9 @@ chuong:
     do_kho: 2
     bai:
       - { id: nguyen-ham, ten: Nguyên hàm và tích phân bất định, do_kho: 1, tien_quyet: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham] }
+      - { id: phuong-phap-tinh-tich-phan, ten: Đổi biến, từng phần và tích phân hàm hữu tỷ, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/nguyen-ham] }
       - { id: tich-phan-xac-dinh, ten: Tích phân xác định và tổng Riemann, do_kho: 2, tien_quyet: [giai-tich-1/day-so/gioi-han-day-so, giai-tich-1/gioi-han/lien-tuc] }
-      - { id: dinh-ly-co-ban, ten: Định lý cơ bản của giải tích, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-1/tich-phan/nguyen-ham, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: dinh-ly-co-ban, ten: Định lý cơ bản của giải tích, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-1/tich-phan/phuong-phap-tinh-tich-phan, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
       - { id: ung-dung-tich-phan, ten: Ứng dụng của tích phân, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban] }
       - { id: tich-phan-suy-rong, ten: Tích phân suy rộng, do_kho: 3, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban] }
   - id: chuoi

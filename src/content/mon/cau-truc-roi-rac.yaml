@@ -1,34 +1,65 @@
+# Lộ trình môn Cấu trúc rời rạc (xem đề cương: src/content/bai/cau-truc-roi-rac/DE-CUONG.md).
+# Thứ tự trong file là thứ tự học; do_kho của chương và của bài trong chương không giảm.
+# Giữ nguyên các id đã được nơi khác tham chiếu (ví dụ dem/hoan-vi-to-hop dùng ở môn Xác suất).
 ten: Cấu trúc rời rạc
 ten_ngan: Rời rạc
-mo_ta: Phép đếm, hệ thức truy hồi, lý thuyết đồ thị và đại số Boole.
+mo_ta: Logic và chứng minh, tập hợp – ánh xạ – quan hệ, phép đếm, hệ thức truy hồi, đại số Boole và lý thuyết đồ thị.
 thu_tu: 3
 nhom: dai-so-roi-rac
 chuong:
+  - id: logic
+    ten: Logic mệnh đề, vị từ và chứng minh
+    do_kho: 1
+    bai:
+      - { id: menh-de, ten: "Mệnh đề, phép toán logic và bảng chân trị", do_kho: 1 }
+      - { id: tuong-duong-logic, ten: Tương đương logic và các luật logic, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
+      - { id: vi-tu-luong-tu, ten: Vị từ và lượng từ, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
+      - { id: quy-tac-suy-luan, ten: Quy tắc suy luận, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/tuong-duong-logic] }
+      - { id: phuong-phap-chung-minh, ten: Các phương pháp chứng minh, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/quy-tac-suy-luan, cau-truc-roi-rac/logic/vi-tu-luong-tu] }
+      - { id: quy-nap, ten: Quy nạp toán học, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/phuong-phap-chung-minh] }
+  - id: tap-hop-anh-xa
+    ten: Tập hợp và ánh xạ
+    do_kho: 1
+    bai:
+      - { id: tap-hop, ten: Tập hợp và các phép toán tập hợp, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
+      - { id: anh-xa, ten: "Ánh xạ, ảnh và nghịch ảnh", do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
+      - { id: don-toan-song-anh, ten: "Đơn ánh, toàn ánh, song ánh; ánh xạ hợp và ánh xạ ngược", do_kho: 2, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/anh-xa] }
   - id: dem
     ten: Bài toán đếm
     do_kho: 1
     bai:
-      - { id: nguyen-ly-dem, ten: Quy tắc cộng và quy tắc nhân, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
-      - { id: hoan-vi-to-hop, ten: Hoán vị, chỉnh hợp và tổ hợp, do_kho: 1, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
-      - { id: nguyen-ly-chuong-bo-cau, ten: Nguyên lý chuồng bồ câu, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
-      - { id: bao-ham-loai-tru, ten: Nguyên lý bao hàm – loại trừ, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: nguyen-ly-dem, ten: Quy tắc cộng và quy tắc nhân, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
+      - { id: hoan-vi-to-hop, ten: "Hoán vị, chỉnh hợp và tổ hợp", do_kho: 1, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
+      - { id: to-hop-lap, ten: "Hoán vị lặp, tổ hợp lặp và phương trình nghiệm nguyên", do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: nguyen-ly-chuong-bo-cau, ten: Nguyên lý Dirichlet (chuồng bồ câu), do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
+      - { id: bao-ham-loai-tru, ten: Nguyên lý bù trừ (bao hàm – loại trừ), do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/hoan-vi-to-hop, cau-truc-roi-rac/dem/to-hop-lap] }
+  - id: quan-he
+    ten: Quan hệ
+    do_kho: 2
+    bai:
+      - { id: quan-he-hai-ngoi, ten: Quan hệ hai ngôi và các tính chất, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
+      - { id: quan-he-tuong-duong, ten: Quan hệ tương đương và phân hoạch, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi] }
+      - { id: quan-he-thu-tu, ten: Quan hệ thứ tự và biểu đồ Hasse, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi] }
   - id: truy-hoi
     ten: Hệ thức truy hồi và hàm sinh
     do_kho: 2
     bai:
-      - { id: he-thuc-truy-hoi, ten: Hệ thức truy hồi tuyến tính, do_kho: 2, tien_quyet: [co-so-toan/logic/quy-nap, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
-      - { id: ham-sinh, ten: Hàm sinh, do_kho: 3, tien_quyet: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi] }
-  - id: do-thi
-    ten: Lý thuyết đồ thị
-    do_kho: 2
-    bai:
-      - { id: khai-niem-do-thi, ten: Đồ thị và các khái niệm cơ bản, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/quan-he] }
-      - { id: duong-di-chu-trinh, ten: Đường đi, chu trình Euler và Hamilton, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/khai-niem-do-thi] }
-      - { id: cay, ten: Cây và cây khung, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh] }
-      - { id: duong-di-ngan-nhat, ten: Bài toán đường đi ngắn nhất, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh] }
+      - { id: he-thuc-truy-hoi, ten: Hệ thức truy hồi tuyến tính, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/quy-nap, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: ham-sinh, ten: Hàm sinh, do_kho: 3, tien_quyet: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi, cau-truc-roi-rac/dem/to-hop-lap] }
   - id: dai-so-bool
     ten: Đại số Boole
     do_kho: 2
     bai:
-      - { id: dai-so-bool, ten: Đại số Boole và hàm Boole, do_kho: 2, tien_quyet: [co-so-toan/logic/menh-de] }
+      - { id: dai-so-bool, ten: Đại số Boole và hàm Boole, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/tuong-duong-logic, cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
+      - { id: mach-logic, ten: Cổng logic và mạch tổ hợp, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dai-so-bool/dai-so-bool] }
       - { id: toi-thieu-hoa, ten: Tối thiểu hoá hàm Boole bằng bìa Karnaugh, do_kho: 2, tien_quyet: [cau-truc-roi-rac/dai-so-bool/dai-so-bool] }
+  - id: do-thi
+    ten: Lý thuyết đồ thị
+    do_kho: 2
+    bai:
+      - { id: khai-niem-do-thi, ten: Đồ thị và các khái niệm cơ bản, do_kho: 1, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi] }
+      - { id: lien-thong-duyet, ten: "Đường đi, liên thông và duyệt đồ thị", do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/khai-niem-do-thi] }
+      - { id: duong-di-chu-trinh, ten: Chu trình Euler và chu trình Hamilton, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/lien-thong-duyet] }
+      - { id: duong-di-ngan-nhat, ten: Bài toán đường đi ngắn nhất, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/lien-thong-duyet] }
+      - { id: cay, ten: Cây và cây khung nhỏ nhất, do_kho: 2, tien_quyet: [cau-truc-roi-rac/do-thi/lien-thong-duyet] }
+      - { id: to-mau-do-thi, ten: Đồ thị phẳng và tô màu đồ thị, do_kho: 3, tien_quyet: [cau-truc-roi-rac/do-thi/cay] }
