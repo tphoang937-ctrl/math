@@ -1,0 +1,455 @@
+---
+mo_ta: Cực trị của hàm nhiều biến khi các biến bị ràng buộc, phương pháp khử biến, phương pháp nhân tử Lagrange (∇f = λ∇g, chứng minh qua định lý hàm ẩn), điều kiện đủ qua vi phân cấp hai trên ràng buộc và định thức Hesse viền, ý nghĩa của nhân tử, bài toán Cobb–Douglas và liên hệ với PCA.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 3, §1.III–IV. Cực trị có điều kiện, cách tìm cực trị có điều kiện, tr. 111–122"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Mục 14.8. Lagrange Multipliers"
+cap_nhat: 2026-12-06
+---
+
+import RangBuocTiepXuc from '../../../../components/tuong-tac/giai-tich-2/RangBuocTiepXuc.astro';
+
+## Trực giác
+
+Bạn đi trên một con đường mòn vắt qua sườn núi và muốn biết điểm cao nhất **trên con đường** (không phải đỉnh núi). Bản đồ có các đường đồng mức của độ cao $f$ và con đường là đường cong $g(x, y) = c$. Tại một điểm mà con đường **cắt ngang** đường đồng mức, đi tiếp một chiều là lên, chiều kia là xuống: chưa phải chỗ cao nhất. Chỗ cao nhất (hay thấp nhất) chỉ có thể là nơi con đường **tiếp xúc** với một đường đồng mức.
+
+Tiếp xúc nghĩa là hai đường có chung tiếp tuyến. Gradient vuông góc với đường mức, nên $\nabla f$ vuông góc với đường đồng mức, $\nabla g$ vuông góc với con đường; chung tiếp tuyến thì hai vectơ pháp tuyến **cùng phương**:
+
+$$
+\nabla f = \lambda \nabla g.
+$$
+
+Số $\lambda$ gọi là **nhân tử Lagrange**. Điều kiện này cùng với $g = c$ cho đủ phương trình để tìm các điểm nghi ngờ, mà không cần giải $y$ theo $x$ từ ràng buộc.
+
+Bài toán có ràng buộc xuất hiện khắp nơi: tối đa sản lượng với ngân sách cố định (kinh tế), tìm điểm gần nhất trên một mặt (hình học), tìm hướng $w$ với $\lVert w\rVert = 1$ làm phương sai của dữ liệu chiếu lên lớn nhất (phân tích thành phần chính, PCA, ví dụ 5).
+
+## Minh hoạ tương tác
+
+Kéo thanh $t$ để điểm $P$ chạy trên đường ràng buộc (màu xanh). Đường mức đậm là đường $f = f(P)$ đi qua $P$; mũi tên xanh lá là $\nabla f$, mũi tên cam là $\nabla g$. Quan sát: ở hầu hết vị trí hai mũi tên lệch nhau và đường mức cắt ngang ràng buộc; chỉ tại đỉnh và đáy của đồ thị $\varphi(t) = f(r(t))$ (hình giữa) hai mũi tên cùng phương. Hình 3D cho thấy đó là điểm cao nhất, thấp nhất của đường cong nằm trên mặt $z = f(x, y)$ phía trên ràng buộc.
+
+<RangBuocTiepXuc />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="cực trị có điều kiện">
+
+Cho $f, g$ xác định trên tập mở $D \subset \mathbb R^2$ và $S = \{(x, y) \in D : g(x, y) = 0\}$. Điểm $M_0 \in S$ là điểm **cực đại có điều kiện** của $f$ (với điều kiện $g = 0$) nếu có một lân cận $U$ của $M_0$ sao cho
+
+$$
+f(M) \le f(M_0) \quad \text{với mọi } M \in U \cap S.
+$$
+
+Tương tự cho **cực tiểu có điều kiện** ($\ge$). Ràng buộc dạng $g(x, y) = c$ đưa về dạng trên bằng cách thay $g$ bởi $g - c$.
+
+</DinhNghia>
+
+So với cực trị tự do, ta chỉ so sánh $f(M_0)$ với giá trị của $f$ tại các điểm **trên ràng buộc**. Một điểm có thể là cực đại có điều kiện mà không là cực trị tự do (ví dụ $f = x + y$ trên đường tròn đơn vị: $f$ không có cực trị tự do nào).
+
+### Cách 1: khử biến
+
+Nếu giải được một biến theo biến kia từ ràng buộc, chẳng hạn $y = \varphi(x)$, thì bài toán trở thành cực trị **tự do** của hàm một biến $h(x) = f(x, \varphi(x))$. Tương tự nếu tham số hoá được ràng buộc: $x = x(t)$, $y = y(t)$. Cách này gọn khi ràng buộc tuyến tính hay là đường tròn, nhưng thường bất khả thi.
+
+### Cách 2: nhân tử Lagrange
+
+<DinhLy tieu_de="điều kiện cần (nhân tử Lagrange)">
+
+Cho $f, g$ có các đạo hàm riêng liên tục trong một lân cận của $M_0 = (x_0, y_0)$, $g(M_0) = 0$ và $\nabla g(M_0) \ne 0$. Nếu $f$ đạt cực trị có điều kiện $g = 0$ tại $M_0$ thì tồn tại số $\lambda_0$ sao cho
+
+$$
+\nabla f(M_0) = \lambda_0 \nabla g(M_0).
+$$
+
+Nói cách khác, $(x_0, y_0, \lambda_0)$ là điểm dừng của **hàm Lagrange** $L(x, y, \lambda) = f(x, y) - \lambda\, g(x, y)$: $L_x = L_y = 0$ và $L_\lambda = -g = 0$.
+
+</DinhLy>
+
+*Chứng minh.* Vì $\nabla g(M_0) \ne 0$, một trong hai đạo hàm riêng khác 0; giả sử $g_y(M_0) \ne 0$ (trường hợp $g_x \ne 0$ đổi vai trò $x, y$). Theo định lý hàm ẩn, có khoảng mở $I \ni x_0$, lân cận $V$ của $M_0$ và hàm $\varphi$ khả vi liên tục trên $I$ với $\varphi(x_0) = y_0$ sao cho $S \cap V = \{(x, \varphi(x)) : x \in I\}$ và $\varphi'(x) = -g_x/g_y$ tại $(x, \varphi(x))$.
+
+Hàm một biến $h(x) = f(x, \varphi(x))$ đạt cực trị (thường) tại $x_0$, nên theo quy tắc dây chuyền và định lý Fermat:
+
+$$
+0 = h'(x_0) = f_x(M_0) + f_y(M_0)\varphi'(x_0) = f_x(M_0) - f_y(M_0)\frac{g_x(M_0)}{g_y(M_0)}.
+$$
+
+Đặt $\lambda_0 = f_y(M_0)/g_y(M_0)$. Khi đó $f_y(M_0) = \lambda_0 g_y(M_0)$, và đẳng thức trên cho $f_x(M_0) = \lambda_0 g_x(M_0)$. $\square$
+
+Sách giáo trình viết $L = f + \lambda g$; khi đó $\lambda$ đổi dấu, các điểm dừng và mọi kết luận không đổi.
+
+<DinhLy tieu_de="điều kiện đủ (vi phân cấp hai trên ràng buộc)">
+
+Cho $f, g$ thuộc lớp $C^2$ quanh $M_0$, $\nabla g(M_0) \ne 0$ và $(M_0, \lambda_0)$ là điểm dừng của $L = f - \lambda g$. Xét
+
+$$
+d^2 L(M_0) = L_{xx}\,dx^2 + 2L_{xy}\,dx\,dy + L_{yy}\,dy^2 \quad (\text{tính với } \lambda = \lambda_0)
+$$
+
+trên các $(dx, dy) \ne (0, 0)$ thoả $g_x(M_0)\,dx + g_y(M_0)\,dy = 0$ (hướng tiếp xúc với ràng buộc).
+
+- Nếu $d^2L(M_0) > 0$ trên các hướng đó: $M_0$ là cực tiểu có điều kiện.
+- Nếu $d^2L(M_0) \lt 0$: $M_0$ là cực đại có điều kiện.
+
+Tương đương, với **định thức Hesse viền**
+
+$$
+\bar\Delta = \begin{vmatrix} 0 & g_x & g_y \\ g_x & L_{xx} & L_{xy} \\ g_y & L_{xy} & L_{yy} \end{vmatrix}_{(M_0, \lambda_0)}:
+$$
+
+$\bar\Delta \lt 0$ thì cực tiểu, $\bar\Delta > 0$ thì cực đại, $\bar\Delta = 0$ thì chưa kết luận.
+
+</DinhLy>
+
+*Chứng minh.* Giả sử $g_y(M_0) \ne 0$ và dùng lại $\varphi$, $h(x) = f(x, \varphi(x))$ như trên. Trên ràng buộc $g = 0$ nên $h(x) = L(x, \varphi(x), \lambda_0)$. Đạo hàm hai lần theo quy tắc dây chuyền:
+
+$$
+h''(x_0) = L_{xx} + 2L_{xy}\varphi' + L_{yy}(\varphi')^2 + L_y\varphi'' = L_{xx} + 2L_{xy}\varphi' + L_{yy}(\varphi')^2,
+$$
+
+vì $L_y(M_0, \lambda_0) = 0$. Đây chính là $d^2L(M_0)$ tại $(dx, dy) = (1, \varphi'(x_0))$, một vectơ thoả $g_x + g_y\varphi' = 0$. Các hướng tiếp xúc đều là bội của vectơ này nên $d^2L$ trên chúng cùng dấu với $h''(x_0)$; kết luận suy ra từ dấu đạo hàm cấp hai của hàm một biến $h$ tại điểm dừng $x_0$.
+
+Về $\bar\Delta$: khai triển theo hàng đầu, $\bar\Delta = -\big(L_{xx}g_y^2 - 2L_{xy}g_xg_y + L_{yy}g_x^2\big) = -\,d^2L(v)$ với $v = (g_y, -g_x)$ là một hướng tiếp xúc. Vậy $\bar\Delta \lt 0 \iff d^2L > 0$ trên ràng buộc. $\square$
+
+<LuuY tieu_de="nhiều biến, nhiều ràng buộc">
+
+Với $f(x_1, \dots, x_n)$ và $m \lt n$ ràng buộc $g_1 = \dots = g_m = 0$ mà các vectơ $\nabla g_1(M_0), \dots, \nabla g_m(M_0)$ **độc lập tuyến tính**, điều kiện cần là
+
+$$
+\nabla f(M_0) = \lambda_1\nabla g_1(M_0) + \dots + \lambda_m\nabla g_m(M_0),
+$$
+
+tức $M_0$ là điểm dừng của $L = f - \sum_i \lambda_i g_i$. Chứng minh giống trên, dùng định lý hàm ẩn cho hệ phương trình. Điều kiện đủ: xét dấu $d^2L$ trên các hướng $dx$ thoả $dg_1 = \dots = dg_m = 0$.
+
+</LuuY>
+
+<LuuY tieu_de="ý nghĩa của nhân tử λ">
+
+Gọi $f^*(c)$ là giá trị tối ưu của $f$ với ràng buộc $g = c$, đạt tại $M(c)$ phụ thuộc khả vi vào $c$. Đạo hàm $f(M(c))$ theo $c$: $\dfrac{df^*}{dc} = \nabla f\cdot M'(c) = \lambda\,\nabla g\cdot M'(c) = \lambda\dfrac{d}{dc}g(M(c)) = \lambda$, vì $g(M(c)) = c$. Vậy $\lambda$ đo giá trị tối ưu thay đổi bao nhiêu khi nới ràng buộc thêm một đơn vị. Trong kinh tế, đó là sản lượng tăng thêm khi có thêm một đồng ngân sách ("giá bóng"); trong học máy, nhân tử Lagrange là nền của bài toán đối ngẫu (máy vectơ hỗ trợ SVM).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="khử biến và Lagrange cho cùng một bài">
+
+Tìm cực trị của $f = xy$ với điều kiện $x + y = 10$.
+
+**Lời giải.** **Khử biến.** $y = 10 - x$, $h(x) = 10x - x^2$, $h'(x) = 10 - 2x = 0$ tại $x = 5$, $h'' = -2 \lt 0$: cực đại có điều kiện tại $(5, 5)$, $f = 25$.
+
+**Lagrange.** $L = xy - \lambda(x + y - 10)$: $L_x = y - \lambda = 0$, $L_y = x - \lambda = 0$, nên $x = y = \lambda$; thay vào ràng buộc: $x = y = 5$, $\lambda = 5$. Hướng tiếp xúc: $dx + dy = 0$; $d^2L = 2\,dx\,dy = -2\,dx^2 \lt 0$: cực đại.
+
+**Ý nghĩa λ.** Với ràng buộc $x + y = c$, $f^* = c^2/4$ và $\frac{df^*}{dc} = \frac c2 = 5 = \lambda$ khi $c = 10$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm tuyến tính trên đường tròn">
+
+Tìm cực trị của $f = 3x + 4y$ với điều kiện $x^2 + y^2 = 1$.
+
+**Lời giải.** **Hệ điểm dừng.** $L = 3x + 4y - \lambda(x^2 + y^2 - 1)$: $3 = 2\lambda x$, $4 = 2\lambda y$. Vì vế trái khác 0 nên $\lambda \ne 0$: $x = \frac{3}{2\lambda}$, $y = \frac{2}{\lambda}$. Thay vào ràng buộc: $\frac{9}{4\lambda^2} + \frac{4}{\lambda^2} = 1$, $\lambda^2 = \frac{25}{4}$, $\lambda = \pm\frac52$.
+
+- $\lambda = \frac52$: $M_1\left(\frac35, \frac45\right)$, $f = 5$.
+- $\lambda = -\frac52$: $M_2\left(-\frac35, -\frac45\right)$, $f = -5$.
+
+**Hesse viền.** $L_{xx} = L_{yy} = -2\lambda$, $L_{xy} = 0$, $g_x = 2x$, $g_y = 2y$:
+
+$$
+\bar\Delta = -\big(L_{xx}g_y^2 + L_{yy}g_x^2\big) = 2\lambda\cdot 4(x^2 + y^2) = 8\lambda.
+$$
+
+Tại $M_1$: $\bar\Delta = 20 > 0$, cực đại; tại $M_2$: $\bar\Delta = -20 \lt 0$, cực tiểu.
+
+**Kiểm tra.** Theo Cauchy–Schwarz $\lvert 3x + 4y\rvert \le \sqrt{9 + 16}\sqrt{x^2 + y^2} = 5$, dấu bằng khi $(x, y)$ cùng phương $(3, 4)$: đúng $M_1$, $M_2$. Hình học: đường mức $3x + 4y = c$ là các đường thẳng vuông góc với $(3, 4)$, tiếp xúc đường tròn tại $\pm\frac{(3, 4)}{5}$.
+
+</ViDu>
+
+<ViDu tieu_de="bài toán Cobb–Douglas tổng quát">
+
+Một hãng sản xuất với sản lượng $f(x, y) = Ax^a y^b$ ($A, a, b > 0$) từ $x$ đơn vị lao động giá $p$ và $y$ đơn vị vốn giá $q$, ngân sách $px + qy = M$. Tìm phương án tối ưu.
+
+**Lời giải.** **Hệ điểm dừng** với $x, y > 0$: $L = Ax^ay^b - \lambda(px + qy - M)$,
+
+$$
+L_x = aAx^{a-1}y^b - \lambda p = 0, \qquad L_y = bAx^ay^{b-1} - \lambda q = 0.
+$$
+
+Nhân phương trình đầu với $x$, phương trình sau với $y$: $a f = \lambda px$ và $b f = \lambda qy$. Chia vế: $\frac{px}{qy} = \frac ab$. Thay $qy = \frac ba px$ vào ngân sách: $px\left(1 + \frac ba\right) = M$, nên
+
+$$
+x^* = \frac{a}{a + b}\cdot\frac Mp, \qquad y^* = \frac{b}{a + b}\cdot\frac Mq.
+$$
+
+**Đọc kết quả.** Tỉ lệ ngân sách dành cho lao động là $\frac{a}{a + b}$, cho vốn là $\frac{b}{a + b}$, không phụ thuộc giá. Cộng $af = \lambda px$ và $bf = \lambda qy$: $(a + b)f^* = \lambda M$, nên $\lambda = \frac{(a + b)f^*}{M}$.
+
+**Cực đại.** Trên đoạn ngân sách $x, y \ge 0$ (đóng, bị chặn), $f$ liên tục, bằng 0 tại hai đầu mút và dương bên trong, nên đạt giá trị lớn nhất tại một điểm bên trong; điểm đó phải là điểm dừng duy nhất tìm được. Vậy $(x^*, y^*)$ là điểm cực đại (và là giá trị lớn nhất).
+
+</ViDu>
+
+<ViDu tieu_de="ba biến: khoảng cách tới mặt phẳng">
+
+Tìm điểm trên mặt phẳng $x + 2y + 2z = 9$ gần gốc toạ độ nhất.
+
+**Lời giải.** Cực tiểu $f = x^2 + y^2 + z^2$ (bình phương khoảng cách) với $g = x + 2y + 2z = 9$. $L = f - \lambda(g - 9)$:
+
+$$
+2x = \lambda, \quad 2y = 2\lambda, \quad 2z = 2\lambda \ \Longrightarrow\ (x, y, z) = \left(\tfrac\lambda2, \lambda, \lambda\right).
+$$
+
+Thay vào: $\frac\lambda2 + 2\lambda + 2\lambda = 9$, $\lambda = 2$, điểm $(1, 2, 2)$, $f = 9$, khoảng cách $3$. Đây là cực tiểu: $d^2L = 2(dx^2 + dy^2 + dz^2) > 0$ với mọi hướng khác 0.
+
+**Kiểm tra.** Điều kiện $\nabla f = \lambda\nabla g$ nói $(x, y, z)$ cùng phương với pháp tuyến $(1, 2, 2)$ của mặt phẳng: đúng là chân đường vuông góc. Công thức khoảng cách: $\frac{\lvert 0 + 0 + 0 - 9\rvert}{\sqrt{1 + 4 + 4}} = 3$.
+
+</ViDu>
+
+<ViDu tieu_de="hướng có phương sai lớn nhất (nền của PCA)">
+
+Dữ liệu hai chiều đã trừ trung bình có ma trận hiệp phương sai $\Sigma = \begin{bmatrix} 2 & 1 \\ 1 & 2\end{bmatrix}$. Phương sai của dữ liệu chiếu lên hướng đơn vị $w = (x, y)$ là $f(w) = w^{\mathsf T}\Sigma w = 2x^2 + 2xy + 2y^2$. Tìm hướng có phương sai lớn nhất, nhỏ nhất.
+
+**Lời giải.** Ràng buộc $g = x^2 + y^2 = 1$. $L = 2x^2 + 2xy + 2y^2 - \lambda(x^2 + y^2 - 1)$:
+
+$$
+L_x = 4x + 2y - 2\lambda x = 0, \quad L_y = 2x + 4y - 2\lambda y = 0 \iff \Sigma w = \lambda w.
+$$
+
+Vậy điều kiện Lagrange chính là: $w$ là **vectơ riêng** của $\Sigma$, $\lambda$ là trị riêng. $\det(\Sigma - \lambda I) = (2 - \lambda)^2 - 1 = 0$ cho $\lambda = 3$ (vectơ riêng $\frac{(1, 1)}{\sqrt2}$) và $\lambda = 1$ (vectơ riêng $\frac{(1, -1)}{\sqrt2}$). Tại điểm dừng, $f(w) = w^{\mathsf T}\Sigma w = \lambda w^{\mathsf T}w = \lambda$.
+
+**Kết luận.** Hướng $\pm\frac{(1, 1)}{\sqrt2}$ cho phương sai lớn nhất $3$ (thành phần chính thứ nhất), hướng $\pm\frac{(1, -1)}{\sqrt2}$ cho phương sai nhỏ nhất $1$. Đường tròn đơn vị đóng, bị chặn nên $f$ đạt GTLN, GTNN, và chúng phải nằm trong các điểm dừng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f, g$ khả vi liên tục, $\nabla g(M_0) \ne 0$ và $M_0$ là điểm cực trị của $f$ với điều kiện $g = 0$. Khẳng định nào chắc chắn đúng?
+
+<TracNghiem lua_chon={["∇f(M₀) cùng phương với ∇g(M₀)", "∇f(M₀) = 0", "∇f(M₀) vuông góc với ∇g(M₀)", "∇g(M₀) = 0"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý nhân tử Lagrange, có $\lambda$ với $\nabla f(M_0) = \lambda\nabla g(M_0)$: hai vectơ cùng phương (kể cả khi $\lambda = 0$, lúc đó $\nabla f(M_0) = 0$).
+
+**Bước 2.** $\nabla f(M_0) = 0$ không bắt buộc: $f = x + y$ trên đường tròn đơn vị có cực đại tại $\left(\frac{\sqrt2}{2}, \frac{\sqrt2}{2}\right)$ nhưng $\nabla f = (1, 1) \ne 0$. Vuông góc với $\nabla g$ là phương của **tiếp tuyến** ràng buộc, nơi $\nabla f$ có thành phần bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm giá trị nhỏ nhất của $x^2 + y^2$ với điều kiện $x + y = 2$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1. Khử biến.** $y = 2 - x$: $h(x) = x^2 + (2 - x)^2 = 2x^2 - 4x + 4$.
+
+**Bước 2.** $h'(x) = 4x - 4 = 0$ tại $x = 1$; $h'' = 4 > 0$. Vì $h$ là parabol quay lên, đây là giá trị nhỏ nhất: $h(1) = 2$, đạt tại $(1, 1)$.
+
+**Kiểm tra bằng Lagrange.** $2x = \lambda$, $2y = \lambda$ nên $x = y = 1$, $\lambda = 2$. Hình học: khoảng cách từ gốc tới đường thẳng $x + y = 2$ là $\frac{2}{\sqrt2} = \sqrt2$, bình phương bằng 2.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm giá trị lớn nhất của $f = x + 2y$ với điều kiện $x^2 + y^2 = 5$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $L = x + 2y - \lambda(x^2 + y^2 - 5)$: $1 = 2\lambda x$, $2 = 2\lambda y$, nên $\lambda \ne 0$, $x = \frac{1}{2\lambda}$, $y = \frac1\lambda$, tức $y = 2x$.
+
+**Bước 2.** Thay vào: $x^2 + 4x^2 = 5$, $x = \pm 1$. Hai điểm $(1, 2)$ với $f = 5$, $(-1, -2)$ với $f = -5$.
+
+**Bước 3.** Đường tròn đóng, bị chặn, $f$ liên tục nên đạt GTLN, GTNN tại các điểm dừng của $L$. So sánh: GTLN $= 5$ tại $(1, 2)$.
+
+**Kiểm tra.** Cauchy–Schwarz: $x + 2y \le \sqrt{1 + 4}\sqrt{5} = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm giá trị lớn nhất của $f = xy$ trên elip $x^2 + 4y^2 = 8$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $L = xy - \lambda(x^2 + 4y^2 - 8)$: $y = 2\lambda x$ và $x = 8\lambda y$.
+
+**Bước 2.** Nếu $x = 0$ thì $y = 0$, không thuộc elip. Vậy $x \ne 0$; thế: $x = 8\lambda\cdot 2\lambda x$, nên $16\lambda^2 = 1$, $\lambda = \pm\frac14$.
+
+- $\lambda = \frac14$: $y = \frac x2$, $x^2 + x^2 = 8$, $x = \pm 2$: $(2, 1)$, $(-2, -1)$ với $f = 2$.
+- $\lambda = -\frac14$: $y = -\frac x2$: $(2, -1)$, $(-2, 1)$ với $f = -2$.
+
+**Bước 3.** Elip compact, nên GTLN $= 2$ (tại $\pm(2, 1)$), GTNN $= -2$.
+
+**Kiểm tra.** Bất đẳng thức AM–GM: $8 = x^2 + 4y^2 \ge 2\sqrt{x^2\cdot 4y^2} = 4\lvert xy\rvert$, nên $xy \le 2$, dấu bằng khi $x^2 = 4y^2 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Sản lượng $f(x, y) = \sqrt{xy}$, giá lao động 2, giá vốn 8, ngân sách $2x + 8y = 16$. Tìm phương án tối ưu và nhân tử $\lambda$. Dùng $\lambda$, ước lượng sản lượng tối đa tăng thêm bao nhiêu khi ngân sách tăng từ 16 lên 17.
+
+<DapSo gia_tri="1/8" />
+
+<LoiGiai>
+
+**Bước 1. Phương án tối ưu.** Công thức Cobb–Douglas với $a = b = \frac12$: $x^* = \frac12\cdot\frac{16}{2} = 4$, $y^* = \frac12\cdot\frac{16}{8} = 1$, $f^* = \sqrt4 = 2$.
+
+**Bước 2. Nhân tử.** $L_x = \frac12\sqrt{y/x} - 2\lambda = 0$ tại $(4, 1)$: $\frac12\cdot\frac12 = 2\lambda$, $\lambda = \frac18$. (Kiểm tra bằng $L_y$: $\frac12\sqrt{x/y} = 1 = 8\lambda$.)
+
+**Bước 3. Ý nghĩa.** $\frac{df^*}{dM} = \lambda = \frac18$, nên tăng ngân sách 1 đơn vị thì sản lượng tối đa tăng khoảng $\frac18 = 0{,}125$.
+
+**Kiểm tra.** Với ngân sách $M$: $x^* = \frac M4$, $y^* = \frac{M}{16}$, $f^* = \sqrt{\frac{M^2}{64}} = \frac M8$. Đúng $f^*(17) - f^*(16) = \frac18$ (ở đây $f^*$ tuyến tính theo $M$ nên ước lượng là chính xác).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cần làm một hộp chữ nhật **không nắp** có thể tích $32\ \text{dm}^3$. Kích thước nào làm tổng diện tích tôn (đáy và bốn mặt bên) nhỏ nhất? Diện tích nhỏ nhất bằng bao nhiêu $\text{dm}^2$?
+
+<DapSo gia_tri="48" />
+
+<LoiGiai>
+
+**Bước 1.** Đáy $x \times y$, cao $z$ ($x, y, z > 0$). Cực tiểu $S = xy + 2xz + 2yz$ với $g = xyz = 32$.
+
+**Bước 2. Lagrange.** $y + 2z = \lambda yz$, $x + 2z = \lambda xz$, $2x + 2y = \lambda xy$. Nhân lần lượt với $x$, $y$, $z$: $xy + 2xz = \lambda xyz = xy + 2yz = 2xz + 2yz$.
+
+**Bước 3.** Từ hai biểu thức đầu: $2xz = 2yz$, nên $x = y$. Từ biểu thức thứ hai và thứ ba: $xy = 2xz$, nên $y = 2z$. Vậy $x = y = 2z$; $xyz = 4z^3 = 32$, $z = 2$, $x = y = 4$.
+
+**Bước 4.** $S = 16 + 16 + 16 = 48$. Đây là nhỏ nhất: khi một kích thước dần về 0 hoặc ra vô cùng (với $xyz = 32$) thì $S \to +\infty$, nên $S$ đạt giá trị nhỏ nhất tại một điểm dừng, và điểm dừng là duy nhất.
+
+**Kiểm tra bằng khử biến.** Với $x = y$: $z = \frac{32}{x^2}$, $S = x^2 + \frac{128}{x}$, $S' = 2x - \frac{128}{x^2} = 0$ tại $x = 4$, $S(4) = 16 + 32 = 48$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm giá trị lớn nhất của $f = 5x^2 + 4xy + 2y^2$ trên đường tròn $x^2 + y^2 = 1$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $f = w^{\mathsf T}Aw$ với $A = \begin{bmatrix} 5 & 2 \\ 2 & 2\end{bmatrix}$, $w = (x, y)$. Điều kiện Lagrange $L_x = 10x + 4y - 2\lambda x = 0$, $L_y = 4x + 4y - 2\lambda y = 0$ tương đương $Aw = \lambda w$.
+
+**Bước 2.** $\det(A - \lambda I) = (5 - \lambda)(2 - \lambda) - 4 = \lambda^2 - 7\lambda + 6 = 0$: $\lambda = 6$ hoặc $\lambda = 1$.
+
+**Bước 3.** Tại điểm dừng, $f = w^{\mathsf T}Aw = \lambda\lVert w\rVert^2 = \lambda$. Vậy GTLN $= 6$, đạt tại vectơ riêng đơn vị $\pm\frac{(2, 1)}{\sqrt5}$ (kiểm tra: $A(2, 1) = (12, 6) = 6(2, 1)$); GTNN $= 1$.
+
+**Kiểm tra số.** Tại $\left(\frac{2}{\sqrt5}, \frac{1}{\sqrt5}\right)$: $f = \frac{20 + 8 + 2}{5} = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm giá trị nhỏ nhất của $x^2 + y^2 + z^2$ với hai điều kiện $x + y + z = 1$ và $x + 2y + 3z = 6$.
+
+<DapSo gia_tri="25/3" />
+
+<LoiGiai>
+
+**Bước 1.** Hai pháp tuyến $(1, 1, 1)$ và $(1, 2, 3)$ không cùng phương (độc lập tuyến tính), nên dùng được $L = x^2 + y^2 + z^2 - \lambda(x + y + z - 1) - \mu(x + 2y + 3z - 6)$.
+
+**Bước 2.** $L_x = 2x - \lambda - \mu = 0$, $L_y = 2y - \lambda - 2\mu = 0$, $L_z = 2z - \lambda - 3\mu = 0$. Đặt $a = \frac\lambda2$, $b = \frac\mu2$: $x = a + b$, $y = a + 2b$, $z = a + 3b$.
+
+**Bước 3. Thế vào ràng buộc.** $3a + 6b = 1$ và $6a + 14b = 6$. Nhân phương trình đầu với 2 rồi trừ: $2b = 4$, $b = 2$, $a = \frac{1 - 12}{3} = -\frac{11}{3}$.
+
+**Bước 4.** $(x, y, z) = \left(-\frac53, \frac13, \frac73\right)$. Kiểm tra ràng buộc: $\frac{-5 + 1 + 7}{3} = 1$, $-\frac53 + \frac23 + 7 = 6$. Giá trị $\frac{25 + 1 + 49}{9} = \frac{75}{9} = \frac{25}{3}$.
+
+**Bước 5.** Tập ràng buộc là một đường thẳng; trên đó $x^2 + y^2 + z^2 \to +\infty$ khi đi ra xa nên đạt nhỏ nhất, và điểm dừng duy nhất chính là điểm đó: khoảng cách từ gốc tới đường thẳng là $\frac{5}{\sqrt3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tìm giá trị nhỏ nhất của $f = x$ trên đường cong $y^2 = x^3$. Phương pháp nhân tử Lagrange (với $g = y^2 - x^3$) có tìm được điểm này không?
+
+<TracNghiem lua_chon={["Min bằng 0 tại (0; 0), nhưng không có λ nào thoả ∇f = λ∇g ở đó", "Min bằng 0 tại (0; 0) và λ = 0", "Không có giá trị nhỏ nhất", "Min đạt tại điểm có ∇f = λ∇g với λ = 1"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Trên đường cong $x^3 = y^2 \ge 0$ nên $x \ge 0$; $x = 0$ khi $y = 0$. GTNN của $f$ là $0$ tại $(0, 0)$.
+
+**Bước 2.** $\nabla f = (1, 0)$, $\nabla g = (-3x^2, 2y)$. Tại $(0, 0)$: $\nabla g = (0, 0)$, nên $\lambda\nabla g = 0 \ne \nabla f$ với mọi $\lambda$.
+
+**Bước 3.** Ở các điểm khác của đường cong, $\nabla f = \lambda\nabla g$ đòi $2\lambda y = 0$ và $-3\lambda x^2 = 1$, nên $\lambda \ne 0$, $y = 0$, kéo theo $x = 0$: mâu thuẫn. Hệ Lagrange **vô nghiệm**.
+
+**Bài học.** Định lý chỉ áp dụng ở điểm có $\nabla g \ne 0$. Đường cong $y^2 = x^3$ có điểm lùi (mũi nhọn) tại gốc, nơi $\nabla g = 0$; điểm như vậy phải được xét riêng như một ứng viên.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Dùng phương pháp nhân tử Lagrange chứng minh bất đẳng thức AM–GM cho ba số: với $x, y, z \ge 0$,
+
+$$
+\sqrt[3]{xyz} \le \frac{x + y + z}{3}.
+$$
+
+<LoiGiai>
+
+**Bước 1. Đưa về bài toán cực trị.** Nếu $x + y + z = 0$ thì cả ba bằng 0, hiển nhiên. Ngược lại, vì hai vế cùng thuần nhất bậc 1, chỉ cần chứng minh khi $x + y + z = s > 0$ cố định: $xyz \le \left(\frac s3\right)^3$. Xét $f = xyz$ trên $T = \{x, y, z \ge 0,\ x + y + z = s\}$.
+
+**Bước 2. Tồn tại GTLN.** $T$ là tam giác đóng, bị chặn trong $\mathbb R^3$, $f$ liên tục nên đạt GTLN tại một điểm $M_0 \in T$ (Weierstrass). Trên biên của $T$ (một toạ độ bằng 0) thì $f = 0$, còn tại $\left(\frac s3, \frac s3, \frac s3\right)$ thì $f > 0$; vậy $M_0$ có cả ba toạ độ dương.
+
+**Bước 3. Điều kiện cần.** Gần $M_0$, tập $T$ trùng với mặt phẳng $x + y + z = s$, nên $M_0$ là cực đại có điều kiện của $f$ với $g = x + y + z - s$, $\nabla g = (1, 1, 1) \ne 0$. Theo định lý Lagrange: $yz = \lambda$, $xz = \lambda$, $xy = \lambda$ tại $M_0$.
+
+**Bước 4. Giải.** Từ $yz = xz$ và $z > 0$: $x = y$; từ $xz = xy$ và $x > 0$: $y = z$. Vậy $M_0 = \left(\frac s3, \frac s3, \frac s3\right)$ và $\max_T f = \left(\frac s3\right)^3$.
+
+**Kết luận.** $xyz \le \left(\frac{x + y + z}{3}\right)^3$ với mọi $x, y, z \ge 0$; lấy căn bậc ba được điều phải chứng minh. Dấu bằng khi và chỉ khi $x = y = z$ (vì cực đại chỉ đạt tại $M_0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho biểu thức có thể bằng 0">
+
+Từ $2y = 2\lambda y$ mà "giản ước $y$" để có $\lambda = 1$ là bỏ sót trường hợp $y = 0$ (câu Thực chiến về $y^2 + x$ trên đường tròn có hai điểm cực tiểu nằm ở trường hợp này). Luôn viết $y(1 - \lambda) = 0$ rồi xét từng nhánh.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Hesse tự do để phân loại">
+
+Phân loại cực trị có điều kiện dựa vào dấu $d^2L$ **chỉ trên các hướng tiếp xúc** với ràng buộc (hoặc định thức Hesse viền), không phải ma trận Hesse của $f$ hay của $L$ trên mọi hướng. Ví dụ 1: Hesse của $L = xy - \lambda(\dots)$ là $\begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$, không xác định dấu, nhưng trên hướng $dx + dy = 0$ thì $d^2L \lt 0$: vẫn là cực đại có điều kiện.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điểm có ∇g = 0 và đầu mút">
+
+Định lý Lagrange chỉ bắt được các điểm có $\nabla g \ne 0$ nằm bên trong tập ràng buộc. Điểm kỳ dị của ràng buộc (bài tập 9) và đầu mút khi ràng buộc kèm điều kiện như $x, y \ge 0$ phải xét riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="điểm dừng của L chưa chắc là cực trị">
+
+$\nabla f = \lambda\nabla g$ chỉ là điều kiện **cần**. Phải kết luận bằng điều kiện đủ ($d^2L$, $\bar\Delta$), bằng cách khử biến, hoặc bằng lập luận GTLN–GTNN trên tập compact (so sánh giá trị các điểm dừng).
+
+</SaiLam>

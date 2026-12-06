@@ -1,0 +1,391 @@
+---
+mo_ta: Thuật toán hướng giảm gradient x_{k+1} = x_k − η∇f(x_k), vì sao −∇f là hướng giảm nhanh nhất, điều kiện tốc độ học η < 2/λ_max trên hàm bậc hai, số điều kiện và hiện tượng zig-zag, điểm yên ngựa và nhiều cực tiểu; liên hệ với huấn luyện mô hình học máy.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 3, §6.III. Đạo hàm theo hướng (hướng tăng nhanh nhất), tr. 163–165"
+  - tai_lieu: giai-tich-2-deep-learning
+    vi_tri: "Mục 4.3. Tối ưu dựa trên gradient"
+cap_nhat: 2026-12-06
+---
+
+import HuongGiamGradient from '../../../../components/tuong-tac/giai-tich-2/HuongGiamGradient.astro';
+
+## Trực giác
+
+Bạn đứng trên sườn núi trong sương mù dày, muốn xuống thung lũng. Không nhìn thấy đáy, bạn chỉ cảm nhận được độ dốc dưới chân. Cách tự nhiên: dò xem hướng nào dốc xuống mạnh nhất, bước một bước theo hướng đó, rồi dò lại. Đó là toàn bộ ý tưởng của **hướng giảm gradient** (gradient descent).
+
+Ở bài đạo hàm theo hướng ta đã biết $\nabla f$ chỉ hướng $f$ **tăng** nhanh nhất. Vậy $-\nabla f$ chỉ hướng $f$ **giảm** nhanh nhất, và một bước là
+
+$$
+x_{k+1} = x_k - \eta \nabla f(x_k).
+$$
+
+Số $\eta > 0$ là độ dài bước, trong học máy gọi là **tốc độ học**. Chọn $\eta$ là cả một nghệ thuật: quá nhỏ thì đi mãi không tới, quá lớn thì bước vọt qua đáy thung lũng sang sườn bên kia, cao hơn chỗ cũ, rồi văng ra xa.
+
+Vì sao không giải luôn $\nabla f = 0$ như bài cực trị? Trong học máy, $f$ là **hàm mất mát** đo độ sai của mô hình trên dữ liệu, biến số là các tham số của mô hình, có thể tới hàng triệu, hàng tỉ biến. Hệ $\nabla f = 0$ không giải được bằng tay; nhưng tính $\nabla f$ tại một điểm thì làm được (bằng quy tắc dây chuyền, tức thuật toán lan truyền ngược). Hướng giảm gradient chỉ cần đúng điều đó.
+
+## Minh hoạ tương tác
+
+Chọn hàm, kéo điểm xuất phát $x_0$ và chỉnh tốc độ học $\eta$. Với **bát dẹt** $x^2 + 8y^2$, tăng dần $\eta$ qua ngưỡng $0{,}125$ hiện trong khung số liệu: quỹ đạo từ đi vòng zig-zag chuyển sang dao động ngày càng rộng rồi phân kỳ. Với **hai hố**, kéo $x_0$ qua trục $Oy$ để thấy thuật toán rơi vào cực tiểu khác. Đồ thị bên phải là "đường mất mát" $\log_{10}(f(x_k) - f^*)$: hội tụ nhanh thì đường dốc xuống thẳng.
+
+<HuongGiamGradient />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="thuật toán hướng giảm gradient">
+
+Cho $f: \mathbb R^n \to \mathbb R$ khả vi, điểm xuất phát $x_0$ và số $\eta > 0$ (**tốc độ học**, hay bước). Dãy lặp
+
+$$
+x_{k+1} = x_k - \eta \nabla f(x_k), \qquad k = 0, 1, 2, \dots
+$$
+
+gọi là dãy **hướng giảm gradient** (với bước cố định). Thực hành thường dừng khi $\lVert \nabla f(x_k)\rVert$ nhỏ hơn một ngưỡng cho trước, hoặc khi đã đủ số bước.
+
+</DinhNghia>
+
+Nếu dãy hội tụ về $x^*$ và $\nabla f$ liên tục thì qua giới hạn hai vế: $x^* = x^* - \eta\nabla f(x^*)$, tức $\nabla f(x^*) = 0$. Vậy điểm giới hạn (nếu có) luôn là **điểm dừng**, chưa chắc là cực tiểu.
+
+<DinhLy tieu_de="−∇f là hướng giảm nhanh nhất">
+
+Cho $f$ khả vi tại $x$ và $\nabla f(x) \ne 0$. Trong mọi vectơ đơn vị $u$, đạo hàm theo hướng $D_u f(x)$ nhỏ nhất khi $u = -\dfrac{\nabla f(x)}{\lVert \nabla f(x)\rVert}$, và giá trị nhỏ nhất đó bằng $-\lVert \nabla f(x)\rVert$.
+
+</DinhLy>
+
+*Chứng minh.* Vì $f$ khả vi, $D_u f(x) = \nabla f(x)\cdot u$. Theo bất đẳng thức Cauchy–Schwarz, $\nabla f(x)\cdot u \ge -\lVert\nabla f(x)\rVert\,\lVert u\rVert = -\lVert\nabla f(x)\rVert$, dấu bằng xảy ra khi và chỉ khi $u$ cùng phương, ngược chiều với $\nabla f(x)$, tức $u = -\nabla f(x)/\lVert\nabla f(x)\rVert$. $\square$
+
+<DinhLy tieu_de="bước đủ ngắn thì f giảm">
+
+Cho $f$ khả vi tại $x$ với $\nabla f(x) \ne 0$. Khi đó tồn tại $\bar\eta > 0$ sao cho $f\big(x - \eta\nabla f(x)\big) \lt f(x)$ với mọi $0 \lt \eta \lt \bar\eta$.
+
+</DinhLy>
+
+*Chứng minh.* Đặt $g = \nabla f(x)$ và $\varphi(\eta) = f(x - \eta g)$. Theo quy tắc dây chuyền (hàm hợp của $f$ khả vi tại $x$ với một đường thẳng), $\varphi'(0) = \nabla f(x)\cdot(-g) = -\lVert g\rVert^2 \lt 0$. Theo định nghĩa đạo hàm, $\dfrac{\varphi(\eta) - \varphi(0)}{\eta} \to -\lVert g\rVert^2$ khi $\eta \to 0^+$, nên có $\bar\eta > 0$ để tỉ số này âm với mọi $0 \lt \eta \lt \bar\eta$; nhân với $\eta > 0$ được $\varphi(\eta) \lt \varphi(0)$. $\square$
+
+Định lý chỉ nói bước **đủ ngắn**; nó không cho biết ngắn bao nhiêu. Với hàm bậc hai, câu trả lời chính xác như sau.
+
+<DinhLy tieu_de="hướng giảm gradient trên hàm bậc hai">
+
+Cho $f(x) = \frac12 x^{\mathsf T} H x - b^{\mathsf T}x + c$ với $H$ là ma trận đối xứng xác định dương cấp $n$, các trị riêng $0 \lt m = \lambda_1 \le \dots \le \lambda_n = M$. Khi đó $f$ có điểm cực tiểu duy nhất $x^* = H^{-1}b$ và:
+
+1. $x_{k+1} - x^* = (I - \eta H)(x_k - x^*)$.
+2. Dãy hội tụ về $x^*$ với **mọi** điểm xuất phát khi và chỉ khi $0 \lt \eta \lt \dfrac{2}{M}$.
+3. Khi đó $\lVert x_k - x^*\rVert \le \rho^k \lVert x_0 - x^*\rVert$ với $\rho = \max_i \lvert 1 - \eta\lambda_i\rvert = \max\big(\lvert 1 - \eta m\rvert, \lvert 1 - \eta M\rvert\big)$. Hệ số $\rho$ nhỏ nhất khi $\eta = \dfrac{2}{m + M}$, lúc đó $\rho = \dfrac{\kappa - 1}{\kappa + 1}$ với $\kappa = \dfrac{M}{m}$ là **số điều kiện** của $H$.
+
+</DinhLy>
+
+*Chứng minh.* $\nabla f(x) = Hx - b = H(x - x^*)$ vì $Hx^* = b$. Do đó $x_{k+1} - x^* = x_k - x^* - \eta H(x_k - x^*) = (I - \eta H)(x_k - x^*)$, được (1).
+
+Vì $H$ đối xứng, có ma trận trực giao $Q$ với $H = Q\Lambda Q^{\mathsf T}$, $\Lambda = \mathrm{diag}(\lambda_1, \dots, \lambda_n)$ (định lý phổ). Đặt $z_k = Q^{\mathsf T}(x_k - x^*)$, tức toạ độ của sai số theo cơ sở trực chuẩn gồm các vectơ riêng; phép trực giao giữ nguyên độ dài nên $\lVert z_k\rVert = \lVert x_k - x^*\rVert$. Nhân (1) với $Q^{\mathsf T}$: $z_{k+1} = (I - \eta\Lambda)z_k$, tức từng toạ độ biến đổi độc lập:
+
+$$
+z_{k+1, i} = (1 - \eta\lambda_i)\, z_{k, i}, \qquad z_{k, i} = (1 - \eta\lambda_i)^k z_{0, i}.
+$$
+
+Mọi toạ độ dần về 0 với mọi $z_0$ khi và chỉ khi $\lvert 1 - \eta\lambda_i\rvert \lt 1$ với mọi $i$, tức $0 \lt \eta\lambda_i \lt 2$ với mọi $i$, tức $0 \lt \eta \lt 2/M$ (điều kiện chặt nhất ứng với trị riêng lớn nhất). Nếu $\eta \ge 2/M$, chọn $x_0 - x^*$ là vectơ riêng ứng với $M$ thì $\lvert z_{k,n}\rvert = \lvert 1 - \eta M\rvert^k \lvert z_{0,n}\rvert \not\to 0$. Được (2).
+
+Với (3): $\lVert z_k\rVert^2 = \sum_i (1 - \eta\lambda_i)^{2k} z_{0,i}^2 \le \rho^{2k}\lVert z_0\rVert^2$, và $\lvert 1 - \eta\lambda\rvert$ là hàm lồi theo $\lambda$ nên lớn nhất tại hai đầu $m$ hoặc $M$. Hàm $\eta \mapsto \max(\lvert 1 - \eta m\rvert, \lvert 1 - \eta M\rvert)$ nhỏ nhất khi hai giá trị bằng nhau: $1 - \eta m = \eta M - 1$, tức $\eta = 2/(m + M)$, và khi đó $\rho = 1 - \frac{2m}{m + M} = \frac{M - m}{M + m} = \frac{\kappa - 1}{\kappa + 1}$. $\square$
+
+<LuuY tieu_de="vì sao hàm bậc hai quan trọng">
+
+Gần một điểm cực tiểu $x^*$ có Hesse xác định dương, công thức Taylor cho $f(x) \approx f(x^*) + \frac12 (x - x^*)^{\mathsf T} H (x - x^*)$ với $H = \nabla^2 f(x^*)$. Vì thế định lý trên mô tả đúng hành vi của hướng giảm gradient **ở giai đoạn cuối** cho hàm trơn bất kỳ: tốc độ học phải nhỏ hơn khoảng $2/\lambda_{\max}$ của Hesse, và số điều kiện càng lớn thì càng chậm. Trị riêng và chéo hoá ma trận đối xứng được học kỹ ở <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong">Ma trận đối xứng và dạng toàn phương</LienKetBai>.
+
+</LuuY>
+
+<LuuY tieu_de="số điều kiện và zig-zag">
+
+Khi $\kappa = M/m$ lớn, đường mức là các elip rất dẹt. Gradient vuông góc với đường mức nên gần như chỉ ngang qua thung lũng hẹp, không dọc theo đáy; $\eta$ bị giới hạn bởi hướng dốc ($\eta \lt 2/M$) nên theo hướng thoải mỗi bước chỉ giảm sai số một tỉ lệ $1 - \eta m \ge 1 - 2/\kappa$, gần 1. Quỹ đạo đi zig-zag và rất chậm. Trong học máy, **chuẩn hoá đặc trưng** (đưa các cột dữ liệu về cùng thang đo) làm giảm $\kappa$ của Hesse hàm mất mát, nên huấn luyện nhanh hơn hẳn.
+
+</LuuY>
+
+<LuuY tieu_de="hàm không lồi: điểm dừng chưa chắc là cực tiểu">
+
+Với hàm có nhiều điểm dừng, dãy (nếu hội tụ) chỉ tới **một điểm dừng**: có thể là cực tiểu địa phương nào đó tuỳ điểm xuất phát, và trong trường hợp đặc biệt có thể là điểm yên ngựa (ví dụ 4). Hàm mất mát của mạng nơ-ron không lồi, nên kết quả huấn luyện phụ thuộc cách khởi tạo tham số.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="hai bước bằng tay">
+
+Cho $f(x, y) = x^2 + 4y^2$, $x_0 = (2; 1)$, $\eta = 0{,}1$. Tính $x_1, x_2$ và $f(x_0), f(x_1), f(x_2)$.
+
+**Lời giải.** $\nabla f = (2x; 8y)$.
+
+- $\nabla f(x_0) = (4; 8)$, $x_1 = (2 - 0{,}4;\ 1 - 0{,}8) = (1{,}6;\ 0{,}2)$.
+- $\nabla f(x_1) = (3{,}2;\ 1{,}6)$, $x_2 = (1{,}6 - 0{,}32;\ 0{,}2 - 0{,}16) = (1{,}28;\ 0{,}04)$.
+- $f(x_0) = 4 + 4 = 8$, $f(x_1) = 2{,}56 + 0{,}16 = 2{,}72$, $f(x_2) = 1{,}6384 + 0{,}0064 = 1{,}6448$.
+
+Tổng quát: $x_{k+1} = (1 - 2\eta)x_k = 0{,}8\,x_k$ và $y_{k+1} = (1 - 8\eta) y_k = 0{,}2\,y_k$, nên $x_k = 2 \cdot 0{,}8^k$, $y_k = 0{,}2^k$: toạ độ $y$ (hướng dốc) về 0 rất nhanh, toạ độ $x$ (hướng thoải) chậm hơn.
+
+</ViDu>
+
+<ViDu tieu_de="ngưỡng tốc độ học và bước tối ưu">
+
+Với $f = x^2 + 4y^2$ ở ví dụ trên, tìm các $\eta$ để dãy hội tụ với mọi điểm xuất phát, bước tối ưu và hệ số co tương ứng. Điều gì xảy ra với $\eta = 0{,}3$?
+
+**Lời giải.** $f = \frac12 x^{\mathsf T}Hx$ với $H = \mathrm{diag}(2; 8)$, $m = 2$, $M = 8$.
+
+- Hội tụ với mọi $x_0$ khi và chỉ khi $0 \lt \eta \lt 2/8 = 0{,}25$.
+- Bước tối ưu $\eta^* = 2/(2 + 8) = 0{,}2$, khi đó hai hệ số $1 - 2\eta^* = 0{,}6$ và $1 - 8\eta^* = -0{,}6$ có cùng độ lớn, $\rho = 0{,}6 = (\kappa - 1)/(\kappa + 1)$ với $\kappa = 4$.
+- Với $\eta = 0{,}3$: $y_{k+1} = (1 - 2{,}4)y_k = -1{,}4\,y_k$. Nếu $y_0 \ne 0$, $\lvert y_k\rvert = 1{,}4^k\lvert y_0\rvert \to \infty$, dấu đổi liên tục: điểm nhảy qua lại hai bên trục $Ox$ và văng ra xa (dù theo $x$ vẫn co với hệ số $0{,}4$).
+
+</ViDu>
+
+<ViDu tieu_de="hồi quy tuyến tính bằng hướng giảm gradient">
+
+Khớp đường thẳng $y = ax + b$ với ba điểm $(0; 1), (1; 3), (2; 4)$ bằng cách cực tiểu hàm mất mát trung bình bình phương
+
+$$
+L(a, b) = \frac13\sum_{i=1}^{3}(ax_i + b - y_i)^2.
+$$
+
+Tính một bước từ $(0; 0)$ với $\eta = 0{,}3$, và tìm ngưỡng tốc độ học.
+
+**Lời giải.** **Gradient.** $L_a = \frac23\sum x_i(ax_i + b - y_i)$, $L_b = \frac23\sum(ax_i + b - y_i)$. Tại $(0; 0)$: $L_a = \frac23(0 - 3 - 8) = -\frac{22}{3}$, $L_b = \frac23(-1 - 3 - 4) = -\frac{16}{3}$.
+
+**Một bước.** $(a_1; b_1) = \left(0 + 0{,}3\cdot\frac{22}{3};\ 0 + 0{,}3\cdot\frac{16}{3}\right) = (2{,}2;\ 1{,}6)$.
+
+**Điểm cực tiểu.** $L_a = 0$, $L_b = 0$ tương đương $5a + 3b = 11$, $3a + 3b = 8$, nên $a = \frac32$, $b = \frac76$ (như bài tập hồi quy ở bài cực trị).
+
+**Hesse.** $L$ là hàm bậc hai với $H = \frac23\begin{bmatrix}\sum x_i^2 & \sum x_i \\ \sum x_i & 3\end{bmatrix} = \begin{bmatrix}10/3 & 2 \\ 2 & 2\end{bmatrix}$. Phương trình đặc trưng $\lambda^2 - \frac{16}{3}\lambda + \frac83 = 0$ cho $\lambda = \frac{8 \pm 2\sqrt{10}}{3}$, tức $m \approx 0{,}558$, $M \approx 4{,}775$.
+
+**Kết luận.** Hội tụ với mọi điểm xuất phát khi $\eta \lt \frac{2}{M} = \frac{6}{8 + 2\sqrt{10}} \approx 0{,}419$. Với $\eta = 0{,}3$, chạy lặp (bằng máy) thì $(a_k; b_k) \to (1{,}5;\ 1{,}1\overline{6})$; với $\eta = 0{,}45$ thì phân kỳ. Số điều kiện $\kappa \approx 8{,}55$.
+
+</ViDu>
+
+<ViDu tieu_de="kẹt ở điểm yên ngựa">
+
+Cho $f(x, y) = (x^2 - 1)^2 + y^2$ với $0 \lt \eta \lt 1$. Chạy hướng giảm gradient từ $(0; 1)$ và từ $(\varepsilon; 1)$ với $\varepsilon > 0$ nhỏ.
+
+**Lời giải.** $\nabla f = \big(4x(x^2 - 1);\ 2y\big)$. Điểm dừng: $(0; 0)$, $(\pm1; 0)$. Hesse $\mathrm{diag}(12x^2 - 4;\ 2)$: tại $(\pm1; 0)$ là $\mathrm{diag}(8; 2)$, cực tiểu; tại gốc là $\mathrm{diag}(-4; 2)$, điểm yên ngựa.
+
+- Từ $(0; 1)$: thành phần thứ nhất của gradient bằng $4\cdot 0\cdot(0 - 1) = 0$, nên $x_k = 0$ mãi mãi; $y_{k+1} = (1 - 2\eta)y_k \to 0$ vì $\lvert 1 - 2\eta\rvert \lt 1$. Dãy hội tụ về **điểm yên ngựa** $(0; 0)$.
+- Từ $(\varepsilon; 1)$: gần $x = 0$ có $x_{k+1} = x_k - 4\eta x_k(x_k^2 - 1) \approx (1 + 4\eta)x_k$, nên $x_k$ lớn dần, thoát khỏi gốc và đi về cực tiểu $(1; 0)$.
+
+Điểm yên ngựa "hút" theo hướng $y$ nhưng "đẩy" theo hướng $x$; chỉ một tập điểm xuất phát rất mỏng (đường $x = 0$) mới kẹt lại. Thử trong minh hoạ với hàm hai hố.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với $f(x, y) = x^2 + y^2$, $x_0 = (1; 2)$ và $\eta = 0{,}25$, điểm $x_1$ của hướng giảm gradient là
+
+<TracNghiem lua_chon={["(0,5; 1)", "(1,5; 3)", "(0,75; 1,5)", "(0; 0)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2x; 2y)$, nên $\nabla f(1; 2) = (2; 4)$.
+
+**Bước 2.** $x_1 = (1; 2) - 0{,}25\,(2; 4) = (1 - 0{,}5;\ 2 - 1) = (0{,}5;\ 1)$.
+
+(Đáp án $(1{,}5; 3)$ là lỗi cộng thay vì trừ, tức đi theo hướng tăng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f(x, y) = x^2 y$. Tại điểm $(1; 2)$, tốc độ giảm lớn nhất của $f$ (tức $-\min_{\lVert u\rVert = 1} D_u f$) bằng bao nhiêu?
+
+<DapSo gia_tri="sqrt(17)" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = 2xy = 4$, $f_y = x^2 = 1$ tại $(1; 2)$, nên $\nabla f(1; 2) = (4; 1)$.
+
+**Bước 2.** Theo định lý hướng giảm nhanh nhất, $\min_u D_u f = -\lVert\nabla f\rVert = -\sqrt{16 + 1}$, đạt tại $u = -(4; 1)/\sqrt{17}$.
+
+**Kết luận.** Tốc độ giảm lớn nhất là $\sqrt{17} \approx 4{,}123$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với $f(x, y) = 3x^2 + y^2$, hướng giảm gradient bước cố định hội tụ với mọi điểm xuất phát khi và chỉ khi $0 \lt \eta \lt \eta_0$. Tìm $\eta_0$.
+
+<DapSo gia_tri="1/3" />
+
+<LoiGiai>
+
+**Bước 1.** $f = \frac12 x^{\mathsf T}Hx$ với $H = \mathrm{diag}(6; 2)$ (Hesse của $f$), trị riêng $6$ và $2$.
+
+**Bước 2.** Ngưỡng $\eta_0 = 2/\lambda_{\max} = 2/6 = \frac13$.
+
+**Kiểm tra trực tiếp.** $x_{k+1} = (1 - 6\eta)x_k$, $y_{k+1} = (1 - 2\eta)y_k$. Cần $\lvert 1 - 6\eta\rvert \lt 1$ và $\lvert 1 - 2\eta\rvert \lt 1$, tức $0 \lt \eta \lt \frac13$ và $0 \lt \eta \lt 1$: giao là $0 \lt \eta \lt \frac13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với $f(x, y) = x^2 + 4y^2$, $x_0 = (1; 1)$ và $\eta = 0{,}2$, tính $f(x_2)$.
+
+<DapSo gia_tri="0,648" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2x; 8y)$, nên $x_{k+1} = (1 - 0{,}4)x_k = 0{,}6\,x_k$ và $y_{k+1} = (1 - 1{,}6)y_k = -0{,}6\,y_k$.
+
+**Bước 2.** $x_1 = (0{,}6;\ -0{,}6)$, $x_2 = (0{,}36;\ 0{,}36)$.
+
+**Bước 3.** $f(x_2) = 0{,}1296 + 4\cdot 0{,}1296 = 0{,}648$.
+
+**Kiểm tra.** $f(x_0) = 5$ và $f(x_k) = 0{,}36^k\cdot 5$ (cả hai toạ độ đều nhân với $\pm 0{,}6$ mỗi bước), nên $f(x_2) = 0{,}1296\cdot 5 = 0{,}648$. Đây là bước tối ưu $\eta^* = 2/(2 + 8)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chạy hướng giảm gradient cho $f(x, y) = (x^2 - 1)^2 + y^2$ từ $x_0 = (0; 0{,}5)$ với $\eta = 0{,}1$. Dãy hội tụ về đâu?
+
+<TracNghiem lua_chon={["(0; 0), một điểm yên ngựa", "(1; 0), một cực tiểu", "(−1; 0), một cực tiểu", "Dãy phân kỳ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = \big(4x(x^2 - 1);\ 2y\big)$. Tại mọi điểm có $x = 0$, thành phần thứ nhất bằng 0.
+
+**Bước 2.** Quy nạp: $x_k = 0$ với mọi $k$, và $y_{k+1} = y_k - 0{,}1\cdot 2y_k = 0{,}8\,y_k$, nên $y_k = 0{,}5\cdot 0{,}8^k \to 0$.
+
+**Bước 3.** Giới hạn $(0; 0)$ có Hesse $\mathrm{diag}(-4; 2)$, $\Delta = -8 \lt 0$: điểm yên ngựa. Thuật toán chỉ đảm bảo tới điểm dừng, không đảm bảo cực tiểu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x, y) = x^2 + 9y^2$. Tìm tốc độ học $\eta^*$ làm hệ số co $\rho = \max\big(\lvert 1 - 2\eta\rvert, \lvert 1 - 18\eta\rvert\big)$ nhỏ nhất. Hệ số co khi đó bằng bao nhiêu, và cần khoảng bao nhiêu bước để sai số giảm $10^6$ lần?
+
+<DapSo gia_tri="1/10" />
+
+<LoiGiai>
+
+**Bước 1.** $H = \mathrm{diag}(2; 18)$, $m = 2$, $M = 18$, $\kappa = 9$.
+
+**Bước 2.** $\eta^* = \frac{2}{m + M} = \frac{2}{20} = \frac{1}{10}$. Kiểm tra: $1 - 2\cdot 0{,}1 = 0{,}8$ và $1 - 18\cdot 0{,}1 = -0{,}8$, cùng độ lớn.
+
+**Bước 3.** $\rho = \frac{\kappa - 1}{\kappa + 1} = \frac{8}{10} = 0{,}8$.
+
+**Bước 4.** Cần $0{,}8^k \le 10^{-6}$, tức $k \ge \frac{6\ln 10}{-\ln 0{,}8} \approx \frac{13{,}82}{0{,}223} \approx 61{,}9$: khoảng 62 bước. So với bát tròn $x^2 + y^2$ ($\kappa = 1$, $\eta = 0{,}5$ cho $\rho = 0$, một bước là tới), độ dẹt làm chậm đi rất nhiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f(x, y) = x^2 + xy + y^2$. Tìm ngưỡng $\eta_0$ sao cho hướng giảm gradient hội tụ với mọi điểm xuất phát khi và chỉ khi $0 \lt \eta \lt \eta_0$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** Hesse $H = \begin{bmatrix} 2 & 1 \\ 1 & 2\end{bmatrix}$, và $f = \frac12 x^{\mathsf T}Hx$ (kiểm tra: $\frac12(2x^2 + 2xy + 2y^2) = f$).
+
+**Bước 2.** Phương trình đặc trưng $(2 - \lambda)^2 - 1 = 0$ cho $\lambda = 1$ và $\lambda = 3$ (vectơ riêng $(1; -1)$ và $(1; 1)$). $H$ xác định dương.
+
+**Bước 3.** $\eta_0 = 2/\lambda_{\max} = \frac23$.
+
+**Kiểm tra.** Theo hướng $(1; 1)$: $x_0 = (1; 1)$ cho $\nabla f = (3; 3)$, $x_1 = (1 - 3\eta)(1; 1)$; với $\eta = \frac23$ thì $x_1 = -(1; 1)$, dãy dao động $\pm(1; 1)$ mãi, không hội tụ, đúng như ngưỡng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với dữ liệu $(1; 2), (2; 3)$ và mô hình $y = wx$ (một tham số), hàm mất mát là $L(w) = \frac12\big[(w - 2)^2 + (2w - 3)^2\big]$. Tìm $w^*$ cực tiểu, và ngưỡng $\eta_0$ để $w_{k+1} = w_k - \eta L'(w_k)$ hội tụ với mọi $w_0$.
+
+<DapSo gia_tri="2/5" />
+
+<LoiGiai>
+
+**Bước 1.** $L'(w) = (w - 2) + 2(2w - 3) = 5w - 8$, nên $w^* = \frac85$; $L''(w) = 5 > 0$, cực tiểu.
+
+**Bước 2.** $w_{k+1} - w^* = w_k - w^* - \eta\cdot 5(w_k - w^*) = (1 - 5\eta)(w_k - w^*)$.
+
+**Bước 3.** Hội tụ với mọi $w_0$ khi và chỉ khi $\lvert 1 - 5\eta\rvert \lt 1$, tức $0 \lt \eta \lt \frac25$. Vậy $\eta_0 = \frac25$ (đây là $2/L''$, trường hợp một chiều của $2/\lambda_{\max}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f: \mathbb R^n \to \mathbb R$ thuộc lớp $C^1$ và gradient **Lipschitz** với hằng số $L > 0$: $\lVert\nabla f(x) - \nabla f(y)\rVert \le L\lVert x - y\rVert$ với mọi $x, y$.
+
+a) Chứng minh $f(y) \le f(x) + \nabla f(x)\cdot(y - x) + \frac{L}{2}\lVert y - x\rVert^2$.
+
+b) Suy ra nếu $0 \lt \eta \le \frac1L$ thì mỗi bước hướng giảm gradient thoả $f(x_{k+1}) \le f(x_k) - \frac{\eta}{2}\lVert\nabla f(x_k)\rVert^2$.
+
+c) Nếu thêm $f$ bị chặn dưới, chứng minh $\nabla f(x_k) \to 0$.
+
+<LoiGiai>
+
+**a) Bước 1.** Đặt $d = y - x$ và $\varphi(t) = f(x + td)$, $t \in [0; 1]$. Theo quy tắc dây chuyền $\varphi'(t) = \nabla f(x + td)\cdot d$, liên tục vì $f \in C^1$. Theo định lý cơ bản của giải tích:
+
+$$
+f(y) - f(x) = \varphi(1) - \varphi(0) = \int_0^1 \nabla f(x + td)\cdot d\,dt.
+$$
+
+**a) Bước 2.** Trừ $\nabla f(x)\cdot d = \int_0^1 \nabla f(x)\cdot d\,dt$ và dùng Cauchy–Schwarz cùng điều kiện Lipschitz:
+
+$$
+f(y) - f(x) - \nabla f(x)\cdot d = \int_0^1 \big(\nabla f(x + td) - \nabla f(x)\big)\cdot d\,dt \le \int_0^1 L\,t\,\lVert d\rVert^2\,dt = \frac L2\lVert d\rVert^2.
+$$
+
+**b)** Áp dụng a) với $x = x_k$, $y = x_{k+1} = x_k - \eta g$, $g = \nabla f(x_k)$:
+
+$$
+f(x_{k+1}) \le f(x_k) - \eta\lVert g\rVert^2 + \frac{L\eta^2}{2}\lVert g\rVert^2 = f(x_k) - \eta\Big(1 - \frac{L\eta}{2}\Big)\lVert g\rVert^2.
+$$
+
+Với $\eta \le \frac1L$ thì $1 - \frac{L\eta}{2} \ge \frac12$, nên $f(x_{k+1}) \le f(x_k) - \frac\eta2\lVert g\rVert^2$.
+
+**c)** Cộng các bất đẳng thức ở b) từ $k = 0$ tới $N - 1$: $\frac\eta2\sum_{k=0}^{N-1}\lVert\nabla f(x_k)\rVert^2 \le f(x_0) - f(x_N) \le f(x_0) - \inf f$. Vế phải không phụ thuộc $N$, nên chuỗi số dương $\sum\lVert\nabla f(x_k)\rVert^2$ hội tụ, kéo theo số hạng tổng quát $\lVert\nabla f(x_k)\rVert^2 \to 0$.
+
+**Nhận xét.** Với $f$ bậc hai, $L = \lambda_{\max}$: điều kiện $\eta \le 1/L$ an toàn hơn ngưỡng chính xác $2/\lambda_{\max}$. Kết quả c) chỉ nói gradient dần về 0, không nói dãy hội tụ hay tới cực tiểu.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đi theo +∇f">
+
+Bước là $x_k - \eta\nabla f(x_k)$, dấu **trừ**. Cộng gradient là đi lên dốc (hướng tăng nhanh nhất), dùng khi muốn cực **đại** hoá (gradient ascent).
+
+</SaiLam>
+
+<SaiLam tieu_de="tốc độ học càng lớn càng nhanh">
+
+Chỉ đúng tới một ngưỡng. Với hàm bậc hai, $\eta \ge 2/\lambda_{\max}$ làm thành phần theo hướng dốc nhất bị nhân với số có trị tuyệt đối $\ge 1$ mỗi bước: dãy dao động hoặc phân kỳ. Đường mất mát tăng vọt khi huấn luyện thường là dấu hiệu $\eta$ quá lớn.
+
+</SaiLam>
+
+<SaiLam tieu_de="hội tụ là tới cực tiểu">
+
+Giới hạn của dãy (nếu có) chỉ là điểm dừng: có thể là cực tiểu địa phương, có thể là điểm yên ngựa (ví dụ 4, bài tập 5). Muốn kết luận cực tiểu phải kiểm tra thêm, ví dụ bằng Hesse như bài cực trị.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhìn trị riêng của H mà quên hệ số ½">
+
+Ngưỡng $2/\lambda_{\max}$ dùng trị riêng của **Hesse** $\nabla^2 f$. Với $f = x^2 + 4y^2$, Hesse là $\mathrm{diag}(2; 8)$, không phải $\mathrm{diag}(1; 4)$: ngưỡng là $0{,}25$ chứ không phải $0{,}5$.
+
+</SaiLam>

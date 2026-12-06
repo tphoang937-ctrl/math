@@ -1,0 +1,400 @@
+---
+mo_ta: Giá trị lớn nhất, nhỏ nhất của hàm nhiều biến trên một miền, định lý Weierstrass trên tập đóng và bị chặn, quy trình xét điểm dừng bên trong, các cạnh của biên (khử biến hoặc nhân tử Lagrange) và các đỉnh, cách xử lý miền mở hoặc không bị chặn.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 3, §2. Giá trị nhỏ nhất và giá trị lớn nhất, tr. 122–128"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Mục 14.7. Maximum and Minimum Values (Absolute maximum and minimum values)"
+cap_nhat: 2026-12-06
+---
+
+import GtlnTrenMien from '../../../../components/tuong-tac/giai-tich-2/GtlnTrenMien.astro';
+
+## Trực giác
+
+Một khu vườn có hàng rào bao quanh, mặt đất lồi lõm. Điểm cao nhất của khu vườn ở đâu? Hoặc là một **đỉnh đồi bên trong** vườn (nơi mặt đất nằm ngang, $\nabla f = 0$), hoặc là một điểm **trên hàng rào** (đứng sát rào, đi tiếp lên thì phải vượt rào). Trên hàng rào, điểm cao nhất lại là chỗ cao nhất **dọc theo rào**: một điểm tới hạn của bài toán một biến, hoặc một **góc rào** nơi hai đoạn rào gặp nhau.
+
+Vậy chỉ cần lập danh sách một ít ứng viên (điểm dừng bên trong, điểm tới hạn trên từng cạnh, các góc) rồi so sánh giá trị. Không cần đạo hàm cấp hai, không cần phân loại: so sánh trực tiếp là đủ. Điều kiện để cách làm này đúng là **giá trị lớn nhất, nhỏ nhất tồn tại**, được đảm bảo khi khu vườn đóng (có cả hàng rào) và bị chặn.
+
+Trong học máy, tham số thường bị giới hạn: xác suất nằm trong $[0; 1]$, trọng số bị chặn bởi một ngân sách điều chuẩn. Tối ưu khi đó là tối ưu trên một miền, và nghiệm rất hay nằm **trên biên** (đó là lý do điều chuẩn kiểu $\lVert w\rVert_1 \le t$ cho nghiệm thưa).
+
+## Minh hoạ tương tác
+
+Chọn hàm và miền, rồi đi qua ba bước bằng ô "Bước": bước 1 chỉ hiện điểm dừng nằm hẳn bên trong miền; bước 2 thêm các điểm tới hạn trên từng cạnh (cam) và các đỉnh (tím); bước 3 tô xanh lá nơi đạt giá trị lớn nhất, đỏ nơi đạt giá trị nhỏ nhất. Kéo điểm dò để đọc giá trị $f$ và tự kiểm tra rằng không chỗ nào trong miền cao hơn điểm xanh lá. Hình 3D chỉ vẽ phần mặt nằm trên miền: với hình chữ nhật, giá trị nhỏ nhất đạt tại hai điểm trên biên, còn điểm dừng bên trong không phải nơi thấp nhất.
+
+<GtlnTrenMien />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="giá trị lớn nhất, nhỏ nhất">
+
+Cho $f$ xác định trên $D \subset \mathbb R^n$. Số $M$ là **giá trị lớn nhất** (GTLN) của $f$ trên $D$ nếu $f(x) \le M$ với mọi $x \in D$ và có $x_0 \in D$ với $f(x_0) = M$; ký hiệu $M = \max_D f$. Tương tự cho **giá trị nhỏ nhất** (GTNN) $\min_D f$.
+
+</DinhNghia>
+
+Khác với cực trị (khái niệm địa phương, so sánh với điểm lân cận), GTLN, GTNN so sánh với **mọi** điểm của $D$; chúng còn được gọi là cực trị toàn cục.
+
+<DinhLy tieu_de="Weierstrass">
+
+Nếu $D \subset \mathbb R^n$ là tập **đóng và bị chặn** (tập compact) và $f$ liên tục trên $D$, thì $f$ đạt giá trị lớn nhất và giá trị nhỏ nhất trên $D$.
+
+</DinhLy>
+
+Định lý đã được phát biểu ở bài giới hạn và liên tục; nó mở rộng định lý về hàm liên tục trên đoạn $[a; b]$ của Giải tích 1. Bỏ một giả thiết là có thể sai: $f = x$ trên $D = (0; 1) \times (0; 1)$ (không đóng) không có GTLN; $f = x$ trên $D = [0; +\infty) \times [0; 1]$ (không bị chặn) cũng vậy.
+
+<DinhLy tieu_de="nơi đạt GTLN, GTNN">
+
+Cho $f$ liên tục trên tập đóng, bị chặn $D$ và $x_0 \in D$ là điểm đạt GTLN (hay GTNN). Khi đó xảy ra một trong hai trường hợp:
+
+1. $x_0$ là **điểm trong** của $D$: khi đó $x_0$ là điểm cực trị địa phương của $f$, nên hoặc $\nabla f(x_0) = 0$, hoặc $f$ không có đạo hàm riêng tại $x_0$.
+2. $x_0$ thuộc **biên** của $D$: khi đó $x_0$ là nơi đạt GTLN (GTNN) của $f$ thu hẹp trên biên.
+
+</DinhLy>
+
+*Chứng minh.* Nếu $x_0$ là điểm trong, có quả cầu $B(x_0, r) \subset D$, và $f(x) \le f(x_0)$ với mọi $x$ trong quả cầu đó: $x_0$ là cực đại địa phương, nên theo định lý Fermat (bài cực trị) $\nabla f(x_0) = 0$ nếu các đạo hàm riêng tồn tại. Nếu $x_0$ thuộc biên thì vì $f(x_0) \ge f(x)$ với mọi $x \in D$, đặc biệt với mọi $x$ thuộc biên, $x_0$ là nơi đạt GTLN trên biên. $\square$
+
+Từ đó ra quy trình.
+
+<CacBuoc>
+
+<Buoc>
+
+**Kiểm tra sự tồn tại.** $D$ đóng, bị chặn và $f$ liên tục: GTLN, GTNN tồn tại (Weierstrass). Nếu không, phải lập luận riêng (xem ví dụ 4).
+
+</Buoc>
+
+<Buoc>
+
+**Điểm dừng bên trong.** Giải $\nabla f = 0$, chỉ giữ nghiệm nằm **hẳn bên trong** $D$; thêm các điểm trong mà $f$ không có đạo hàm riêng.
+
+</Buoc>
+
+<Buoc>
+
+**Biên.** Chia biên thành các cạnh. Trên mỗi cạnh, hoặc tham số hoá (đưa về hàm một biến trên một đoạn, tìm điểm tới hạn bên trong đoạn), hoặc dùng nhân tử Lagrange với phương trình của cạnh.
+
+</Buoc>
+
+<Buoc>
+
+**Đỉnh.** Thêm các đầu mút của các cạnh (góc của miền).
+
+</Buoc>
+
+<Buoc>
+
+**So sánh.** Tính $f$ tại mọi ứng viên. Số lớn nhất là GTLN, số nhỏ nhất là GTNN. Không cần xét đạo hàm cấp hai.
+
+</Buoc>
+
+</CacBuoc>
+
+<LuuY tieu_de="vì sao không cần điều kiện đủ">
+
+Bước 1 bảo đảm GTLN đạt tại **một điểm nào đó**; định lý trên bảo đảm điểm đó nằm trong danh sách ứng viên. Vì vậy ứng viên có giá trị lớn nhất chính là GTLN, kể cả khi ta không biết nó là cực đại địa phương hay không. Nếu bỏ bước 1 (miền không compact), lập luận này sụp đổ: danh sách ứng viên có thể không chứa GTLN vì GTLN không tồn tại.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="miền chữ nhật">
+
+Tìm GTLN, GTNN của $f = x^2 - 2xy + 2y$ trên $D = [0; 3] \times [0; 2]$.
+
+**Lời giải.** **Tồn tại.** $D$ đóng, bị chặn; $f$ là đa thức nên liên tục.
+
+**Bên trong.** $f_x = 2x - 2y = 0$, $f_y = -2x + 2 = 0$: $(1, 1)$, nằm trong $D$, $f(1, 1) = 1$.
+
+**Bốn cạnh.**
+
+- $y = 0$, $0 \le x \le 3$: $f = x^2$, chỉ có tới hạn tại đầu mút $x = 0$.
+- $x = 3$, $0 \le y \le 2$: $f = 9 - 4y$, đơn điệu, không có tới hạn bên trong.
+- $y = 2$, $0 \le x \le 3$: $f = x^2 - 4x + 4 = (x - 2)^2$, tới hạn tại $x = 2$: $f(2, 2) = 0$.
+- $x = 0$, $0 \le y \le 2$: $f = 2y$, đơn điệu.
+
+**Đỉnh.** $f(0, 0) = 0$, $f(3, 0) = 9$, $f(3, 2) = 1$, $f(0, 2) = 4$.
+
+**So sánh.** Các giá trị $1, 0, 0, 9, 1, 4$: $\max_D f = 9$ tại $(3, 0)$; $\min_D f = 0$ tại $(0, 0)$ và $(2, 2)$. Điểm dừng bên trong $(1, 1)$ (một điểm yên ngựa, $\Delta = 2\cdot 0 - 4 \lt 0$) không phải nơi đạt GTLN hay GTNN.
+
+</ViDu>
+
+<ViDu tieu_de="hình tròn: biên bằng tham số hoá và bằng Lagrange">
+
+Tìm GTLN, GTNN của $f = x^2 + 2y^2 - x$ trên hình tròn $D: x^2 + y^2 \le 1$.
+
+**Lời giải.** **Bên trong.** $f_x = 2x - 1 = 0$, $f_y = 4y = 0$: $\left(\frac12, 0\right)$, $\frac14 \lt 1$ nên nằm trong; $f = \frac14 - \frac12 = -\frac14$.
+
+**Biên, cách 1 (tham số hoá).** $x = \cos t$, $y = \sin t$, $t \in [0; 2\pi]$:
+
+$$
+\varphi(t) = \cos^2 t + 2\sin^2 t - \cos t = 2 - \cos^2 t - \cos t, \qquad \varphi'(t) = \sin t\,(2\cos t + 1).
+$$
+
+$\varphi' = 0$ khi $\sin t = 0$ ($t = 0$: điểm $(1, 0)$, $f = 0$; $t = \pi$: điểm $(-1, 0)$, $f = 2$) hoặc $\cos t = -\frac12$ (điểm $\left(-\frac12, \pm\frac{\sqrt3}{2}\right)$, $f = \frac14 + \frac32 + \frac12 = \frac94$).
+
+**Biên, cách 2 (Lagrange).** $L = f - \lambda(x^2 + y^2 - 1)$: $2x - 1 = 2\lambda x$, $4y = 2\lambda y$. Phương trình hai: $y = 0$ hoặc $\lambda = 2$. Với $y = 0$: $x = \pm 1$. Với $\lambda = 2$: $2x - 1 = 4x$, $x = -\frac12$, $y = \pm\frac{\sqrt3}{2}$. Cùng bốn điểm.
+
+**So sánh** $\left\{-\frac14, 0, 2, \frac94\right\}$: $\min_D f = -\frac14$ tại $\left(\frac12, 0\right)$; $\max_D f = \frac94$ tại $\left(-\frac12, \pm\frac{\sqrt3}{2}\right)$.
+
+</ViDu>
+
+<ViDu tieu_de="miền tam giác">
+
+Tìm GTLN, GTNN của $f = x^2 + y^2 - xy + x + y$ trên tam giác $D$ giới hạn bởi $x = 0$, $y = 0$, $x + y = -3$.
+
+**Lời giải.** $D = \{x \le 0, y \le 0, x + y \ge -3\}$, đỉnh $O(0, 0)$, $A(-3, 0)$, $B(0, -3)$.
+
+**Bên trong.** $f_x = 2x - y + 1 = 0$, $f_y = 2y - x + 1 = 0$. Trừ hai phương trình: $3x - 3y = 0$, $x = y$, rồi $x + 1 = 0$: $(-1, -1)$, nằm trong ($x + y = -2 > -3$); $f = 1 + 1 - 1 - 1 - 1 = -1$.
+
+**Cạnh $OA$** ($y = 0$, $-3 \le x \le 0$): $f = x^2 + x$, tới hạn $x = -\frac12$: $f = -\frac14$.
+
+**Cạnh $OB$** ($x = 0$): đối xứng, $\left(0, -\frac12\right)$ với $f = -\frac14$.
+
+**Cạnh $AB$** ($y = -3 - x$, $-3 \le x \le 0$): $f = x^2 + (x + 3)^2 + x(x + 3) + x - 3 - x = 3x^2 + 9x + 6$, tới hạn $x = -\frac32$: $f\left(-\frac32, -\frac32\right) = \frac{27}{4} - \frac{27}{2} + 6 = -\frac34$.
+
+**Đỉnh.** $f(O) = 0$, $f(A) = 9 - 3 = 6$, $f(B) = 6$.
+
+**So sánh.** $\max_D f = 6$ tại $A$ và $B$; $\min_D f = -1$ tại $(-1, -1)$.
+
+</ViDu>
+
+<ViDu tieu_de="miền mở, không bị chặn: đưa về tập compact">
+
+Tìm GTNN của $f(x, y) = x + y + \dfrac{1}{xy}$ trên $D = \{x > 0, y > 0\}$.
+
+**Lời giải.** $D$ không đóng, không bị chặn, nên không dùng ngay Weierstrass được.
+
+**Điểm dừng.** $f_x = 1 - \frac{1}{x^2y} = 0$, $f_y = 1 - \frac{1}{xy^2} = 0$: $x^2y = xy^2 = 1$, suy ra $x = y$ và $x^3 = 1$: điểm $(1, 1)$, $f(1, 1) = 3$.
+
+**Thu về tập compact.** Xét $K = \{(x, y): 0 \lt x \le 3,\ 0 \lt y \le 3,\ xy \ge \tfrac13\}$. Ngoài $K$ (trong $D$): nếu $x > 3$ hoặc $y > 3$ thì $f > 3$; nếu $xy \lt \frac13$ thì $\frac{1}{xy} > 3$, cũng có $f > 3$. Tập $K$ đóng (điều kiện $xy \ge \frac13$ buộc $x \ge \frac19$, $y \ge \frac19$), bị chặn, nên $f$ đạt GTNN trên $K$ tại một điểm $M_0$, với $f(M_0) \le f(1, 1) = 3$.
+
+**Định vị.** Trên biên của $K$ ($x = 3$, $y = 3$ hoặc $xy = \frac13$) có $f > 3$ (lập luận như trên, bất đẳng thức chặt vì các số hạng còn lại dương). Vậy $M_0$ là điểm trong của $K$, nên là điểm dừng: $M_0 = (1, 1)$. Cuối cùng, mọi điểm của $D$ ngoài $K$ có $f > 3$.
+
+**Kết luận.** $\min_D f = 3$ tại $(1, 1)$; $f$ không có GTLN ($f \to +\infty$ khi $x \to +\infty$). **Kiểm tra** bằng AM–GM: $x + y + \frac{1}{xy} \ge 3\sqrt[3]{x\cdot y\cdot\frac{1}{xy}} = 3$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm $f$ liên tục trên tập $D$ nào dưới đây **chắc chắn** đạt cả GTLN và GTNN?
+
+<TracNghiem lua_chon={["D = {x² + y² ≤ 4}", "D = {x² + y² < 4}", "D = {x ≥ 0, y ≥ 0}", "D = {0 < x < 1, 0 ≤ y ≤ 1}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Weierstrass đòi $D$ đóng và bị chặn. Hình tròn $x^2 + y^2 \le 4$ chứa cả biên (đóng) và nằm trong quả cầu bán kính 2 (bị chặn).
+
+**Bước 2.** Các tập còn lại: hình tròn mở không đóng ($f = x$ không có GTLN trên đó); góc phần tư không bị chặn ($f = x$); tập thứ tư thiếu hai cạnh $x = 0$, $x = 1$ nên không đóng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm GTLN của $f = 2x - y$ trên hình vuông $[0; 1] \times [0; 1]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2, -1) \ne 0$: không có điểm dừng, GTLN đạt trên biên.
+
+**Bước 2.** Trên mỗi cạnh $f$ là hàm bậc nhất một biến nên lớn nhất tại đầu mút: chỉ cần so sánh bốn đỉnh $f(0, 0) = 0$, $f(1, 0) = 2$, $f(1, 1) = 1$, $f(0, 1) = -1$.
+
+**Kết luận.** $\max f = 2$ tại $(1, 0)$. (Hàm tuyến tính trên đa giác luôn đạt GTLN, GTNN tại đỉnh: đó là ý tưởng của quy hoạch tuyến tính.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f = x^2 + y^2 - 2x$ trên $D = [0; 2] \times [-1; 1]$. Tính $\max_D f - \min_D f$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1. Bên trong.** $f_x = 2x - 2 = 0$, $f_y = 2y = 0$: $(1, 0)$, $f = -1$.
+
+**Bước 2. Cạnh.** $x = 0$: $f = y^2$, tới hạn $y = 0$: $f(0, 0) = 0$. $x = 2$: $f = y^2$, tới hạn: $f(2, 0) = 0$. $y = \pm1$: $f = (x - 1)^2$, tới hạn $x = 1$: $f(1, \pm1) = 1 + 1 - 2 = 0$.
+
+**Bước 3. Đỉnh.** $f(0, \pm 1) = 1$, $f(2, \pm 1) = 4 + 1 - 4 = 1$.
+
+**Bước 4.** $\max = 1$ (bốn đỉnh), $\min = -1$ tại $(1, 0)$. Hiệu bằng $2$.
+
+**Kiểm tra.** $f = (x - 1)^2 + y^2 - 1$: nhỏ nhất $-1$ tại tâm; lớn nhất khi $(x - 1)^2 + y^2$ lớn nhất trên hình chữ nhật, tức ở góc, bằng $1 + 1 = 2$, cho $f = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm GTLN của $f = xy$ trên hình tròn $x^2 + y^2 \le 2$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1. Bên trong.** $f_x = y = 0$, $f_y = x = 0$: $(0, 0)$, $f = 0$.
+
+**Bước 2. Biên.** $x = \sqrt2\cos t$, $y = \sqrt2\sin t$: $f = 2\sin t\cos t = \sin 2t$, lớn nhất bằng 1 khi $t = \frac\pi4, \frac{5\pi}{4}$, tức $(1, 1)$ và $(-1, -1)$; nhỏ nhất $-1$ tại $(1, -1)$, $(-1, 1)$.
+
+**Bước 3.** So sánh $\{0, 1, -1\}$: $\max f = 1$, $\min f = -1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tìm GTLN của $f = x^2 + y^2 - 2x + 4y$ trên hình tròn $x^2 + y^2 \le 9$.
+
+<DapSo gia_tri="9 + 6*sqrt(5)" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1. Bên trong.** $f_x = 2x - 2 = 0$, $f_y = 2y + 4 = 0$: $(1, -2)$, $1 + 4 = 5 \lt 9$ nên nằm trong; $f = 1 + 4 - 2 - 8 = -5$.
+
+**Bước 2. Biên.** Trên $x^2 + y^2 = 9$: $f = 9 - 2x + 4y$. Lagrange cho $h = -2x + 4y$: $-2 = 2\lambda x$, $4 = 2\lambda y$, nên $(x, y)$ cùng phương $(-1, 2)$: $(x, y) = \pm\frac{3}{\sqrt5}(-1, 2)$.
+
+- Dấu $+$: $h = \frac{3}{\sqrt5}(2 + 8) = 6\sqrt5$, $f = 9 + 6\sqrt5$.
+- Dấu $-$: $f = 9 - 6\sqrt5 \approx -4{,}42$.
+
+**Bước 3.** So sánh $\{-5;\ 9 + 6\sqrt5;\ 9 - 6\sqrt5\}$: $\max f = 9 + 6\sqrt5 \approx 22{,}42$ tại $\left(-\frac{3}{\sqrt5}, \frac{6}{\sqrt5}\right)$; $\min f = -5$ tại $(1, -2)$.
+
+**Kiểm tra.** $f = (x - 1)^2 + (y + 2)^2 - 5$ là bình phương khoảng cách tới $C(1, -2)$ trừ 5. Điểm xa $C$ nhất trên hình tròn cách $C$ một khoảng $3 + \sqrt5$; $(3 + \sqrt5)^2 - 5 = 9 + 6\sqrt5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Lợi nhuận (đơn vị: triệu đồng) khi bán $x$ tấn hàng A và $y$ tấn hàng B là $P = 4x + 6y - x^2 - y^2$. Kho chỉ chứa được tối đa 4 tấn ($x, y \ge 0$, $x + y \le 4$). Tìm lợi nhuận lớn nhất.
+
+<DapSo gia_tri="25/2" />
+
+<LoiGiai>
+
+**Bước 1. Miền.** Tam giác đỉnh $O(0, 0)$, $A(4, 0)$, $B(0, 4)$: đóng, bị chặn.
+
+**Bước 2. Bên trong.** $P_x = 4 - 2x = 0$, $P_y = 6 - 2y = 0$: $(2, 3)$, nhưng $2 + 3 = 5 > 4$: nằm ngoài miền, loại.
+
+**Bước 3. Cạnh.**
+
+- $y = 0$: $P = 4x - x^2$, tới hạn $x = 2$: $P = 4$.
+- $x = 0$: $P = 6y - y^2$, tới hạn $y = 3$: $P = 9$.
+- $x + y = 4$: $y = 4 - x$, $P = 4x + 24 - 6x - x^2 - (4 - x)^2 = -2x^2 + 6x + 8$, tới hạn $x = \frac32$: $P = -\frac92 + 9 + 8 = \frac{25}{2}$ tại $\left(\frac32, \frac52\right)$.
+
+**Bước 4. Đỉnh.** $P(O) = 0$, $P(A) = 0$, $P(B) = 24 - 16 = 8$.
+
+**Kết luận.** Lợi nhuận lớn nhất $\frac{25}{2} = 12{,}5$ triệu đồng khi bán $1{,}5$ tấn A và $2{,}5$ tấn B. Nghiệm nằm trên biên vì điểm dừng tự do $(2, 3)$ vi phạm ràng buộc kho.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm GTLN của $f = xyz$ trên hình cầu $x^2 + y^2 + z^2 \le 3$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1. Tồn tại.** Hình cầu đóng, bị chặn; $f$ liên tục.
+
+**Bước 2. Bên trong.** $\nabla f = (yz, xz, xy) = 0$ đòi ít nhất hai toạ độ bằng 0, khi đó $f = 0$.
+
+**Bước 3. Biên.** $L = xyz - \lambda(x^2 + y^2 + z^2 - 3)$: $yz = 2\lambda x$, $xz = 2\lambda y$, $xy = 2\lambda z$. Nhân lần lượt với $x, y, z$: $xyz = 2\lambda x^2 = 2\lambda y^2 = 2\lambda z^2$.
+
+- Nếu $\lambda = 0$: $yz = xz = xy = 0$, hai toạ độ bằng 0, $f = 0$.
+- Nếu $\lambda \ne 0$: $x^2 = y^2 = z^2 = 1$, $f = xyz = \pm 1$.
+
+**Bước 4.** So sánh: $\max f = 1$, đạt tại $(1, 1, 1)$ và các điểm có đúng hai toạ độ bằng $-1$; $\min f = -1$.
+
+**Kiểm tra.** AM–GM: $\sqrt[3]{x^2y^2z^2} \le \frac{x^2 + y^2 + z^2}{3} \le 1$, nên $\lvert xyz\rvert \le 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm GTNN của $f = xy + \dfrac1x + \dfrac1y$ trên miền $x > 0$, $y > 0$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** $f_x = y - \frac{1}{x^2} = 0$, $f_y = x - \frac{1}{y^2} = 0$: $y = \frac{1}{x^2}$, thế vào: $x = x^4$, với $x > 0$ được $x = 1$, $y = 1$; $f(1, 1) = 3$.
+
+**Bước 2. Chứng minh là GTNN.** Theo AM–GM cho ba số dương:
+
+$$
+xy + \frac1x + \frac1y \ge 3\sqrt[3]{xy\cdot\frac1x\cdot\frac1y} = 3,
+$$
+
+dấu bằng khi $xy = \frac1x = \frac1y$, tức $x = y = 1$.
+
+**Kết luận.** $\min f = 3$ tại $(1, 1)$. (Có thể lập luận như ví dụ 4: ngoài một tập compact thích hợp thì $f > 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh hàm $f(x, y) = (x + y)e^{-(x^2 + y^2)}$ đạt GTLN trên toàn $\mathbb R^2$ và tìm giá trị đó.
+
+<DapSo gia_tri="e^(-1/2)" />
+
+<LoiGiai>
+
+**Bước 1. Tồn tại.** Đặt $r = \sqrt{x^2 + y^2}$. Theo Cauchy–Schwarz $\lvert x + y\rvert \le \sqrt2\,r$, nên $\lvert f\rvert \le \sqrt2\,re^{-r^2}$. Vì $re^{-r^2} \to 0$ khi $r \to \infty$, có $R \ge \frac{1}{\sqrt2}$ để $\lvert f\rvert \lt \frac12 e^{-1/2}$ khi $r > R$. Trên hình tròn đóng $r \le R$ (compact, chứa điểm $\left(\frac12, \frac12\right)$ vì điểm này có $r = \frac{1}{\sqrt2}$), $f$ đạt GTLN tại một điểm $M_0$, với $f(M_0) \ge f\left(\frac12, \frac12\right) = e^{-1/2} > \frac12 e^{-1/2}$. Vậy $f(M_0)$ lớn hơn mọi giá trị ngoài hình tròn: đó là GTLN trên $\mathbb R^2$, và $M_0$ là điểm trong, nên là điểm dừng.
+
+**Bước 2. Điểm dừng.** $f_x = e^{-(x^2 + y^2)}\big(1 - 2x(x + y)\big)$, $f_y = e^{-(x^2 + y^2)}\big(1 - 2y(x + y)\big)$. Cho bằng 0: $2x(x + y) = 1 = 2y(x + y)$. Vì $x + y \ne 0$ (nếu không thì vế trái bằng 0), suy ra $x = y$ và $4x^2 = 1$: $x = y = \pm\frac12$.
+
+**Bước 3.** $f\left(\frac12, \frac12\right) = e^{-1/2}$, $f\left(-\frac12, -\frac12\right) = -e^{-1/2}$.
+
+**Kết luận.** $\max_{\mathbb R^2} f = e^{-1/2} \approx 0{,}6065$ tại $\left(\frac12, \frac12\right)$ (tương tự GTNN là $-e^{-1/2}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="giữ điểm dừng nằm ngoài miền">
+
+Điểm dừng tự do có thể nằm ngoài $D$ (bài tập 6: $(2, 3)$ vi phạm $x + y \le 4$) hoặc trên biên (câu Thực chiến trên hình chữ nhật). Luôn kiểm tra điểm dừng có thuộc $D$ không, và điểm trên biên thì xếp vào bước xét biên.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên đỉnh">
+
+Trên mỗi cạnh, hàm một biến đạt GTLN, GTNN có thể tại đầu mút, nơi đạo hàm không bằng 0. Bỏ sót các góc của miền là lỗi rất hay gặp (ví dụ 1: GTLN đạt tại đỉnh $(3, 0)$).
+
+</SaiLam>
+
+<SaiLam tieu_de="phân loại bằng Hesse rồi kết luận GTLN">
+
+Một cực đại địa phương chưa chắc là GTLN, và GTLN trên biên thường không phải cực trị tự do. Với bài toán GTLN–GTNN trên miền compact, chỉ cần **so sánh giá trị** các ứng viên.
+
+</SaiLam>
+
+<SaiLam tieu_de="áp dụng quy trình cho miền không compact">
+
+Trên miền mở hay không bị chặn, GTLN, GTNN có thể không tồn tại, nên "ứng viên lớn nhất" chưa chắc là GTLN. Phải lập luận thêm: chỉ ra ngoài một tập compact thì $f$ lớn hơn (hay nhỏ hơn) giá trị tại một điểm đã biết (ví dụ 4, bài tập 9), hoặc dùng bất đẳng thức.
+
+</SaiLam>

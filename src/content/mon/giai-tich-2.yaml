@@ -33,7 +33,7 @@ chuong:
     ten: Tối ưu – hướng giảm gradient, cực trị có điều kiện, giá trị lớn nhất và nhỏ nhất
     do_kho: 2
     bai:
-      - { id: gradient-descent, ten: Nhập môn phương pháp hướng giảm gradient, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-theo-huong, giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
+      - { id: gradient-descent, ten: Nhập môn phương pháp hướng giảm gradient, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-theo-huong, giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien, dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong] }
       - { id: cuc-tri-co-dieu-kien, ten: Cực trị có điều kiện và phương pháp nhân tử Lagrange, do_kho: 3, tien_quyet: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien, giai-tich-2/dao-ham-rieng/ham-an] }
       - { id: gtln-gtnn, ten: Giá trị lớn nhất và nhỏ nhất trên miền đóng và bị chặn, do_kho: 3, tien_quyet: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien, giai-tich-1/gioi-han/lien-tuc-tren-doan] }
   - id: tich-phan-boi

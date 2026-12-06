@@ -1,0 +1,37 @@
+---
+bai: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 4
+nguon_noi_bo: giai-tich-2-ck-2023-2024
+---
+Tìm cực trị của hàm số: $z = 3x^{\frac23}y^{\frac13}$, thoả mãn điều kiện $2x + y = 6$ $(x, y > 0)$.
+
+<LoiGiai>
+
+**Bước 1. Hàm Lagrange.** Đặt $g(x, y) = 2x + y$ và $L(x, y, \lambda) = 3x^{2/3}y^{1/3} - \lambda(2x + y - 6)$. Với $x, y > 0$:
+
+$$
+z_x = 2x^{-1/3}y^{1/3}, \qquad z_y = x^{2/3}y^{-2/3}.
+$$
+
+**Bước 2. Hệ điểm dừng.** $L_x = 2x^{-1/3}y^{1/3} - 2\lambda = 0$, $L_y = x^{2/3}y^{-2/3} - \lambda = 0$, $2x + y = 6$. Từ hai phương trình đầu: $\lambda = x^{-1/3}y^{1/3} = x^{2/3}y^{-2/3}$. Nhân hai vế với $x^{1/3}y^{2/3} > 0$: $y = x$. Thay vào ràng buộc: $3x = 6$, nên $x = y = 2$, $\lambda = 1$.
+
+**Bước 3. Vi phân cấp hai trên ràng buộc.** Tại $(2, 2)$:
+
+$$
+L_{xx} = -\tfrac23 x^{-4/3}y^{1/3} = -\tfrac13,\quad L_{xy} = \tfrac23 x^{-1/3}y^{-2/3} = \tfrac13,\quad L_{yy} = -\tfrac23 x^{2/3}y^{-5/3} = -\tfrac13.
+$$
+
+Ràng buộc cho $2\,dx + dy = 0$, tức $dy = -2\,dx$. Khi đó
+
+$$
+d^2L = -\tfrac13 dx^2 + 2\cdot\tfrac13\,dx\,(-2\,dx) - \tfrac13(4\,dx^2) = -3\,dx^2 \lt 0 \quad (dx \ne 0).
+$$
+
+**Bước 4. Kiểm tra bằng cách khử biến.** $y = 6 - 2x$, $0 \lt x \lt 3$: $h(x) = 3x^{2/3}(6 - 2x)^{1/3}$, $h'(x) = 2x^{-1/3}(6 - 2x)^{-2/3}(6 - 3x)$, dương khi $x \lt 2$, âm khi $x > 2$. Vậy $x = 2$ là điểm cực đại (và là giá trị lớn nhất trên đoạn ràng buộc).
+
+**Kết luận.** Hàm đạt cực đại có điều kiện tại $(2, 2)$, $z_{\text{CĐ}} = 3\cdot 2^{2/3}\cdot 2^{1/3} = 6$; không có cực tiểu có điều kiện.
+
+</LoiGiai>

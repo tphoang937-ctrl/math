@@ -1,0 +1,32 @@
+---
+bai: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-3
+---
+Tìm cực trị của hàm số $f(x, y) = y^2 + x$ với điều kiện $x^2 + y^2 = 1$.
+
+<LoiGiai>
+
+**Bước 1. Hàm Lagrange.** $L(x, y, \lambda) = y^2 + x - \lambda(x^2 + y^2 - 1)$.
+
+**Bước 2. Hệ điểm dừng.**
+
+$$
+L_x = 1 - 2\lambda x = 0, \qquad L_y = 2y - 2\lambda y = 2y(1 - \lambda) = 0, \qquad x^2 + y^2 = 1.
+$$
+
+- Nếu $y = 0$ thì $x = \pm 1$; từ $L_x = 0$: $\lambda = \tfrac{1}{2x}$. Được $(1, 0)$ với $\lambda = \tfrac12$ và $(-1, 0)$ với $\lambda = -\tfrac12$.
+- Nếu $\lambda = 1$ thì $x = \tfrac12$, $y^2 = \tfrac34$: được $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$.
+
+**Bước 3. Vi phân cấp hai trên ràng buộc.** $L_{xx} = -2\lambda$, $L_{xy} = 0$, $L_{yy} = 2 - 2\lambda$; ràng buộc cho $x\,dx + y\,dy = 0$.
+
+- $(1, 0)$, $\lambda = \tfrac12$: $dx = 0$, $d^2L = (2 - 1)dy^2 = dy^2 > 0$: cực tiểu, $f = 1$.
+- $(-1, 0)$, $\lambda = -\tfrac12$: $dx = 0$, $d^2L = 3\,dy^2 > 0$: cực tiểu, $f = -1$.
+- $\left(\tfrac12, \pm\tfrac{\sqrt3}2\right)$, $\lambda = 1$: $L_{yy} = 0$, $dx = \mp\sqrt3\,dy \ne 0$, $d^2L = -2\,dx^2 \lt 0$: cực đại, $f = \tfrac34 + \tfrac12 = \tfrac54$.
+
+**Bước 4. Kiểm tra bằng tham số hoá.** $x = \cos t$, $y = \sin t$: $\varphi(t) = \sin^2 t + \cos t$, $\varphi'(t) = \sin t\,(2\cos t - 1)$, $\varphi''(t) = \cos t\,(2\cos t - 1) - 2\sin^2 t$. Tại $t = 0$: $\varphi'' = 1 > 0$; tại $t = \pi$: $\varphi'' = 3 > 0$; tại $\cos t = \tfrac12$: $\varphi'' = -\tfrac32 \lt 0$. Khớp với bước 3.
+
+**Kết luận.** Cực tiểu có điều kiện tại $(1, 0)$ ($f = 1$) và $(-1, 0)$ ($f = -1$); cực đại có điều kiện tại $\left(\tfrac12, \pm\tfrac{\sqrt3}{2}\right)$ ($f = \tfrac54$). Trên cả đường tròn, giá trị lớn nhất là $\tfrac54$, nhỏ nhất là $-1$.
+
+</LoiGiai>
