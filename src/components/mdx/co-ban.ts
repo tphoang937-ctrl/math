@@ -14,6 +14,7 @@ import HeQua from '../bai-hoc/HeQua.astro';
 import ViDu from '../bai-hoc/ViDu.astro';
 import LuuY from '../bai-hoc/LuuY.astro';
 import SaiLam from '../bai-hoc/SaiLam.astro';
+import CongThuc from '../bai-hoc/CongThuc.astro';
 import CacBuoc from '../bai-hoc/CacBuoc.astro';
 import Buoc from '../bai-hoc/Buoc.astro';
 import LienKetBai from '../bai-hoc/LienKetBai.astro';
@@ -38,6 +39,7 @@ export const coBan = {
   ViDu,
   LuuY,
   SaiLam,
+  CongThuc,
   CacBuoc,
   Buoc,
   LienKetBai,

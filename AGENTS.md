@@ -11,7 +11,7 @@ Repo này là khung tự học toán: trang tĩnh Astro, bài viết bằng MDX,
 | Cấu trúc lộ trình `src/content/mon/<mon>.yaml` (`chuong[].bai[]`, `do_kho`, `tien_quyet`) | **Ổn định** | |
 | `<BaiTap id muc>`, `<LoiGiai>`, `<DapSo gia_tri sai_so don_vi>`, `<TracNghiem lua_chon dung>` | **Ổn định** | |
 | `<ThucChien />`, mô hình câu Thực chiến / bộ luyện (mục 6) | **Ổn định** | Đổi 2026-12-06, xem mục 11. |
-| Hộp nội dung `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` (prop `tieu_de`) | **Ổn định** | |
+| Hộp nội dung `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam> <CongThuc>` (prop `tieu_de`) | **Ổn định** | `<CongThuc>` thêm 2026-12-06 (mục 3). |
 | `<CacBuoc>/<Buoc>`, `<LienKetBai id>` | **Ổn định** | |
 | Id neo đầu mục (`#bai-tap`, `#vi-du`…) và thanh mục lục bài học (mục 3) | **Ổn định** | Tự sinh, không cần khai báo. |
 | Danh mục nguồn `src/content/nguon/<mon>.yaml` (mục 5) | **Ổn định** | |
@@ -107,6 +107,26 @@ Trang bài học có thanh mục lục (màn rộng: dính ở lề phải; đi�
 - MDX: ký tự `<` và `{` ngoài công thức sẽ bị hiểu là JSX; viết trong `$...$` hoặc dùng `&lt;`.
 - Trong thẻ thành phần (`<BaiTap>`, `<LoiGiai>`, hộp…), để **dòng trống** sau thẻ mở và trước thẻ đóng thì Markdown bên trong mới được xử lý.
 - Kiểm tra lại mọi định nghĩa, ví dụ, đáp số. Bài tập có `<DapSo>` thì tính lại đáp số bằng cách thứ hai.
+
+### Trình bày nhiều công thức
+
+Công thức rời nhau đặt cạnh nhau làm bài khó đọc. Quy ước (script kiểm tra cảnh báo các vi phạm (b), (c)):
+
+- **(a) Danh sách công thức cần nhớ** (bảng đạo hàm, nguyên hàm cơ bản, khai triển Maclaurin, VCB tương đương, tính chất định thức, công thức phân phối…): đặt trong khung `<CongThuc tieu_de="…">`, bên trong là danh sách Markdown, **mỗi chấm một công thức**, có thể kèm tên ngắn hoặc điều kiện. `tieu_de` là chữ thường, không chứa `$…$`. Mục dài tự cuộn ngang trong khung (không làm tràn trang trên điện thoại). Danh sách ngắn trong lời giải (hai, ba công thức) có thể chỉ là danh sách chấm, không cần khung.
+
+  ```mdx
+  <CongThuc tieu_de="khai triển Maclaurin khi x → 0">
+
+  - $e^x = 1 + x + \dfrac{x^2}{2!} + \dots + \dfrac{x^n}{n!} + o(x^n)$
+  - $\dfrac{1}{1 - x} = 1 + x + x^2 + \dots + x^n + o(x^n)$
+  - $\dfrac{1}{1 + x^2} = 1 - x^2 + x^4 - \dots$, khi $|x| < 1$
+
+  </CongThuc>
+  ```
+
+- **(b) Không nhét công thức cao vào giữa câu văn**: một dòng văn chứa từ hai công thức cao trở lên (`\dfrac`, `\displaystyle`, tổng/tích phân dạng display) thì tách mỗi công thức ra dòng `$$ … $$` riêng hoặc thành mục danh sách; công thức phụ trong câu thì viết cỡ dòng (`\frac`, `\sum` không `\displaystyle`). Trong mục danh sách mỗi chấm một công thức, `\dfrac` dùng thoải mái.
+- **(c) Dấu câu không rơi xuống dòng riêng**: dấu chấm, phẩy sau công thức khối viết **bên trong** `$$ … $$` (`x = 1 .`), không để thành một dòng riêng sau `$$`.
+- **(d) Khối căn hàng** (`aligned`, `gathered`, `array` nhiều dòng) chỉ dùng cho **một** chuỗi biến đổi liên tiếp (dòng sau suy ra từ dòng trước, thường căn ở `=`, `\iff`) hoặc cho ma trận, hệ phương trình. Không dùng để gom các công thức độc lập: dùng (a). Hai công thức đi đôi (cận dưới/cận trên, hai đạo hàm riêng) vẫn có thể đứng chung một dòng `$$` cách nhau `\qquad`.
 
 ## 4. Lộ trình: thêm môn / chương / bài
 
@@ -264,7 +284,7 @@ Kiểu dùng chung nằm ở `src/styles/global.css`, dựng theo nguyên tắc 
 | Chữ | `--chu`, `--chu-nhat` (chữ phụ, vẫn ≥ 4,5:1) | |
 | Đường kẻ | `--vien` (phân cách), `--vien-dieu-khien` (ô nhập, nút, ≥ 3:1), `--nhat` (nét phụ đồ thị, ≥ 3:1) | |
 | Ngữ nghĩa | `--chinh` (nhấn, liên kết), `--tren-chinh` (chữ trên nền `--chinh`/`--tot`/`--xau`/`--phu`), `--tot` (đúng), `--xau` (sai), `--phu`, `--nhan` (màu thứ hai, ba của đồ thị), `--vong-focus` | Đừng tô chữ `#fff` trên nền token: dùng `--tren-chinh`. |
-| Loại khối | `--mau-dinh-nghia`, `--mau-dinh-ly` (cả Tính chất, Hệ quả), `--mau-vi-du`, `--mau-luu-y`, `--mau-sai-lam`, `--mau-thuc-chien` | |
+| Loại khối | `--mau-dinh-nghia`, `--mau-dinh-ly` (cả Tính chất, Hệ quả), `--mau-vi-du`, `--mau-luu-y`, `--mau-sai-lam`, `--mau-thuc-chien`, `--mau-cong-thuc` | |
 | Chữ | `--font`, `--font-mono`, `--co-chu-nho` 13px, `--co-chu-phu` 15px, `--co-chu` 17px, `--co-h3`, `--co-h2`, `--co-h1`, `--dong-chu` | Không dùng cỡ nhỏ hơn 13px cho chữ đọc. |
 | Khoảng cách | `--k-1` … `--k-8` = 4, 8, 12, 16, 24, 32, 48, 64px | |
 | Bán kính, bóng | `--bo-nho` 6px, `--bo` 10px, `--bo-lon` 14px, `--bo-tron`; `--bong-the`, `--bong-noi` | Bóng rất nhẹ; không dùng hiệu ứng kính mờ cho nội dung đọc. |
@@ -282,7 +302,7 @@ Một cơ chế: `:root { color-scheme: light dark }` theo hệ thống; ngườ
 ### Các khối trình bày (bài viết không phải làm gì thêm)
 
 - **Đầu bài** (tự sinh): môn › chương, nút Bài trước/Bài sau, tiêu đề, `mo_ta`, chip độ khó, thời lượng (`thoi_luong`), ngày cập nhật, trạng thái học, "Cần học trước".
-- **Hộp** `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>`: nhãn loại nhỏ có màu, `tieu_de` hiện như tiêu đề in đậm cạnh nhãn (viết ngắn, không cần ngoặc). `<ViDu>` tự đánh số "Ví dụ 1, 2…" theo thứ tự trong bài.
+- **Hộp** `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` và khung `<CongThuc>` (danh sách công thức, mục 3): nhãn loại nhỏ có màu, `tieu_de` hiện như tiêu đề in đậm cạnh nhãn (viết ngắn, không cần ngoặc). `<ViDu>` tự đánh số "Ví dụ 1, 2…" theo thứ tự trong bài.
 - **Thẻ bài tập** `<BaiTap>`: tự đánh số "Bài tập 1, 2…", mức độ hiện bằng chữ kèm thang 4 vạch. Câu Thực chiến trong bài: "Thực chiến 1, 2…". Số do plugin `src/lib/rehype-danh-so.ts` điền; muốn số khác thì ghi `so="…"` (hiếm khi cần). Số không phải id: thêm, bớt bài tập làm đổi số nhưng không đổi `id`.
 - **Lời giải** `<LoiGiai>`: nút "Hiện/Ẩn lời giải" cao 44px, có `aria-expanded`, mở mượt (tắt khi giảm chuyển động), chạy cả khi không có JavaScript.
 - **Minh hoạ** dựng bằng `Demo` của lõi: khung bề mặt nâng, nhãn nhỏ "Tương tác" trên tiêu đề.

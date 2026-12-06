@@ -32,7 +32,7 @@ const tron = (mau: string, nen: string, p: number) =>
 
 const NEN = ['nen', 'nen-hop', 'nen-2'];
 const CHU = ['chu', 'chu-nhat', 'chinh', 'tot', 'xau', 'phu', 'nhan'];
-const LOAI_HOP = ['mau-dinh-nghia', 'mau-dinh-ly', 'mau-vi-du', 'mau-luu-y', 'mau-sai-lam', 'mau-thuc-chien'];
+const LOAI_HOP = ['mau-dinh-nghia', 'mau-dinh-ly', 'mau-vi-du', 'mau-luu-y', 'mau-sai-lam', 'mau-thuc-chien', 'mau-cong-thuc'];
 const CHE_DO = [
   ['sáng', 0],
   ['tối', 1],

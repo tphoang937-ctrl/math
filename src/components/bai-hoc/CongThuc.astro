@@ -1,0 +1,12 @@
+---
+/**
+ * Khung "Công thức": gom các công thức ĐỘC LẬP cần nhớ (bảng đạo hàm, khai triển Maclaurin, VCB tương đương…).
+ * Bên trong viết danh sách Markdown, mỗi mục một công thức, có thể kèm tên ngắn hoặc điều kiện (AGENTS.md mục 3).
+ * Kiểu: src/styles/global.css (.hop-cong-thuc): mục dài cuộn ngang trong mục, không làm tràn trang ở màn hẹp.
+ */
+import Hop from './Hop.astro';
+interface Props {
+  tieu_de?: string;
+}
+---
+<Hop loai="cong-thuc" tieu_de={Astro.props.tieu_de}><slot /></Hop>
