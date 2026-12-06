@@ -208,6 +208,8 @@ Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ 
 - Dùng ngay trong MDX, không cần import: `<DoThiHam>`, `<GioiHanHamSo>`, `<EpsilonDelta>`, `<GioiHanDaySo>`, `<CatTuyenTiepTuyen>`, `<TongRiemann>`, `<BienDoiTuyenTinh>`, `<PhanPhoiNhiThuc>`.
 - Hàm số truyền dưới dạng **chuỗi biểu thức** (`"sin(x)/x"`, `"x < 1 ? x : x + 1"`), vì props phải tuần tự hoá được. Cú pháp: `src/lib/expr.ts`.
 - Minh hoạ mới: viết TSX trong `src/components/tuong-tac/demos/` từ các khối lõi (`Plot`, `FunctionGraph`, `DraggablePoint`, `Slider`, `usePlayer`…), viết test trước, bọc `.astro` trong `src/components/mdx/`, đăng ký trong `src/components/mdx/co-ban.ts`.
+- Thành phần riêng của môn (mục 4) nằm trong `src/components/tuong-tac/<mon>/`, import trực tiếp trong MDX, test trong `tests/unit/<mon>/`. Hiện có ở: cau-truc-roi-rac, co-so-toan, dai-so-tuyen-tinh, giai-tich-1, giai-tich-2, giai-tich-so, xac-suat. Trang `/thanh-phan/` chỉ trình diễn thành phần dùng chung; trước khi viết mới, xem thư mục các môn khác để dùng lại (ví dụ nhiều môn đã có `Tex.tsx` dựng KaTeX phía trình duyệt).
+- Công thức dòng dài (≥ 50 ký tự TeX) tự được bọc trong khung cuộn ngang (`src/lib/rehype-cong-thuc-dai.mjs`); bảng trong bài cũng tự cuộn. Không cần chèn thủ công.
 
 ## 8. Tiến độ và ôn tập
 
