@@ -9,17 +9,18 @@ import remarkParse from 'remark-parse';
 import remarkRehype from 'remark-rehype';
 import { unified } from 'unified';
 import { VFile } from 'vfile';
+import type {} from 'mdast-util-mdx'; // khai báo kiểu nút MDX cho passThrough
 import { demXong, mucDangDoc, slugMucLuc, type MucLuc } from '../../src/lib/muc-luc';
 import rehypeMucLuc from '../../src/lib/rehype-muc-luc';
 
-const MDX_NODES = ['mdxFlowExpression', 'mdxJsxFlowElement', 'mdxJsxTextElement', 'mdxTextExpression', 'mdxjsEsm'];
+const MDX_NODES = ['mdxFlowExpression', 'mdxJsxFlowElement', 'mdxJsxTextElement', 'mdxTextExpression', 'mdxjsEsm'] as const;
 
 type Node = { type: string; tagName?: string; properties?: Record<string, unknown>; children?: Node[] };
 
 /** Chạy giống pipeline MDX của Astro (remark-mdx + remark-math → hast), rồi plugin mục lục. */
 async function chay(mdx: string) {
   const file = new VFile({ value: mdx, path: 'bai.mdx' });
-  const proc = unified().use(remarkParse).use(remarkMdx).use(remarkMath).use(remarkRehype, { passThrough: MDX_NODES }).use(rehypeMucLuc);
+  const proc = unified().use(remarkParse).use(remarkMdx).use(remarkMath).use(remarkRehype, { passThrough: [...MDX_NODES] }).use(rehypeMucLuc);
   const tree = (await proc.run(proc.parse(file), file)) as Node;
   const astro = (file.data as { astro?: { frontmatter?: { mucLuc?: MucLuc[] } } }).astro;
   return { tree, mucLuc: astro?.frontmatter?.mucLuc ?? [] };

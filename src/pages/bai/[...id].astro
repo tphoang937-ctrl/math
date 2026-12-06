@@ -8,6 +8,9 @@ import { mdxComponents } from '../../components/mdx';
 import NguonThamKhao from '../../components/bai-hoc/NguonThamKhao.astro';
 import LessonStatus from '../../components/bai-hoc/LessonStatus';
 import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
+import MucLuc from '../../components/bai-hoc/MucLuc.astro';
+import { getCollection } from 'astro:content';
+import { ID_NGUON, type MucLuc as MucLucMuc } from '../../lib/muc-luc';
 
 export async function getStaticPaths() {
   const { lessons } = await loadCurriculum();
@@ -20,6 +23,9 @@ const { prev, next } = neighbours(subject, lesson.id);
 const entry = lesson.written ? await getEntry('bai', lesson.id) : undefined;
 const rendered = entry ? await render(entry) : undefined;
 const Content = rendered?.Content;
+// thanh mục lục: đầu mục do plugin src/lib/rehype-muc-luc.ts trích lúc build
+const mucLuc = (rendered?.remarkPluginFrontmatter?.mucLuc ?? []) as MucLucMuc[];
+const cauThucChien = entry ? (await getCollection('cauThi', (c) => c.data.bai.includes(lesson.id))).map((c) => `de-thi:${c.id}`) : [];
 const prereqs = lesson.prereqs.map((p) => byId.get(p)!).filter(Boolean);
 const after = dependents(lessons, lesson.id);
 ---
@@ -27,6 +33,8 @@ const after = dependents(lessons, lesson.id);
   <p class="vun-banh">
     <a href={href()}>Lộ trình</a> / <a href={subjectHref(subject.id)}>{subject.data.ten}</a> / {lesson.chapterName}
   </p>
+  <div class="bo-cuc-bai">
+  {entry && <MucLuc muc={mucLuc} bai={lesson.id} thucChien={cauThucChien} coNguon />}
   <article>
     <h1>{lesson.title}</h1>
     <div class="thong-tin-bai">
@@ -49,7 +57,7 @@ const after = dependents(lessons, lesson.id);
     {Content && entry ? (
       <>
         <Content components={mdxComponents} />
-        <h2>Nguồn tham khảo</h2>
+        <h2 id={ID_NGUON}>Nguồn tham khảo</h2>
         <NguonThamKhao nguon={entry.data.nguon} />
         <LessonStatus client:load lessonId={lesson.id} />
       </>
@@ -69,5 +77,6 @@ const after = dependents(lessons, lesson.id);
       {next && <a href={lessonHref(next.id)}>{next.title} →</a>}
     </nav>
   </article>
+  </div>
   <TienDoClient />
 </Base>

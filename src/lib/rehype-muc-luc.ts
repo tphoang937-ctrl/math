@@ -11,7 +11,7 @@
  *
  * Không cần sửa bài: bài thiếu mục nào thì mục lục không có mục đó.
  */
-import { capId, chuNhan, ID_NGUON, slugMucLuc, type DoanNhan, type MucLuc } from './muc-luc';
+import { capId, chuNhan, ID_NGUON, slugMucLuc, type DoanNhan, type MucLuc } from './muc-luc.ts';
 
 interface Nut {
   type: string;
