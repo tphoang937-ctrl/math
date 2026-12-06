@@ -1,0 +1,399 @@
+---
+mo_ta: Tổng thể và mẫu, tham số và thống kê; bảng tần số; trung bình, trung vị, mốt; phương sai mẫu, độ lệch chuẩn, hệ số biến thiên; tứ phân vị, IQR, biểu đồ hộp, ngoại lai; độ lệch, độ nhọn; đọc bảng Descriptives của SPSS.
+thoi_luong: 75
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương I Thống kê mô tả: §1 Một vài khái niệm cơ bản, §2 Trình bày một mẫu, §4 Các giá trị đặc trưng của một mẫu, tr. 9–26"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 01 Thống kê mô tả; Chỉ số / 01 N, 02 Mean, 03 Std Deviation, 04 Std Error Mean; Bài thực hành / Bài 01 (bảng Descriptives)"
+  - tai_lieu: thong-ke-practical-statistics
+    vi_tri: "Chapter 1 Exploratory Data Analysis: estimates of location, estimates of variability, exploring the data distribution"
+cap_nhat: 2026-12-06
+---
+
+import DuLieuMau from '../../../../components/tuong-tac/thong-ke/DuLieuMau.tsx';
+
+## Trực giác
+
+Muốn biết thời gian chờ trung bình ở quầy tính tiền của một siêu thị, ta không thể bấm giờ **mọi** lượt khách từ trước tới nay (đó là **tổng thể**). Ta chỉ bấm giờ, chẳng hạn, 100 lượt (một **mẫu**) rồi dùng mẫu để nói về tổng thể. Cả môn thống kê xoay quanh câu hỏi: từ mẫu nói được gì về tổng thể, và tin được tới đâu.
+
+Bước đầu tiên luôn là **mô tả** mẫu bằng vài con số, trả lời ba câu hỏi:
+
+- **Trung tâm ở đâu?** Trung bình $\bar x$ (điểm cân bằng), trung vị (giá trị đứng giữa), mốt (giá trị gặp nhiều nhất).
+- **Phân tán bao nhiêu?** Độ lệch chuẩn $S$ (độ lệch "điển hình" so với $\bar x$), khoảng tứ phân vị IQR (độ rộng của nửa giữa dữ liệu).
+- **Hình dạng thế nào?** Đối xứng hay lệch, có giá trị bất thường (ngoại lai) không.
+
+Trung bình và độ lệch chuẩn dùng **mọi** giá trị nên rất nhạy với ngoại lai; trung vị và IQR chỉ dựa vào thứ tự nên "bền". Với dữ liệu lệch (thu nhập, thời gian chờ, giá nhà), các nhà khoa học dữ liệu thường báo cáo trung vị kèm IQR thay vì trung bình kèm độ lệch chuẩn.
+
+Trong đề thi đọc bảng SPSS, bảng thống kê mô tả có mặt ở gần như mọi câu: hiểu đúng N, Mean, Std. Deviation, Std. Error Mean là điều kiện để làm mọi ý phía sau.
+
+## Minh hoạ tương tác
+
+Mười giá trị là thời gian chờ (phút) của mười khách. Kéo từng chấm (hoặc chọn chấm rồi dùng phím mũi tên) và quan sát: kéo giá trị lớn nhất (30) về gần nhóm còn lại thì $\bar x$ và $S$ giảm mạnh còn trung vị $\mathrm{Me}$ không đổi; kéo một giá trị ở giữa sang bên kia trung vị thì trung vị nhảy. Thử dồn mọi điểm sát nhau để thấy $S$ và IQR co lại.
+
+<DuLieuMau client:visible du_lieu={[2, 4, 4, 5, 7, 8, 9, 10, 12, 30]} mien={[0, 40]} ten_bien="thời gian chờ (phút)" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="tổng thể, mẫu, tham số, thống kê">
+
+- **Tổng thể** là tập hợp mọi đối tượng cần nghiên cứu; đặc tính quan tâm là một biến ngẫu nhiên $X$ với phân phối chưa biết.
+- **Mẫu ngẫu nhiên cỡ $n$** là bộ $(X_1, X_2, \ldots, X_n)$ gồm $n$ biến ngẫu nhiên **độc lập**, **cùng phân phối** với $X$. Sau khi quan sát ta được một **mẫu cụ thể** $(x_1, \ldots, x_n)$ là các con số.
+- **Tham số** là một số đặc trưng của tổng thể (thường chưa biết): kỳ vọng $\mu = E(X)$, phương sai $\sigma^2 = D(X)$, tỉ lệ $p$.
+- **Thống kê** là một hàm của mẫu, không chứa tham số chưa biết: $\bar X$, $S^2$, tỉ lệ mẫu $\hat p$… Thống kê là biến ngẫu nhiên (đổi mẫu thì đổi giá trị).
+
+Biến **định lượng** nhận giá trị số có ý nghĩa đo đếm (thời gian, chiều cao); biến **định tính** chỉ phân loại (giới tính, có hút thuốc hay không), có thể có thứ bậc (mức hài lòng thấp/vừa/cao).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="các đặc trưng trung tâm">
+
+Cho mẫu $x_1, \ldots, x_n$; khi dữ liệu cho dạng bảng tần số (giá trị $x_i$ xuất hiện $n_i$ lần, $\sum n_i = n$):
+
+$$
+\bar x = \frac{1}{n}\sum_{i=1}^{n} x_i = \frac{1}{n}\sum_i n_i x_i .
+$$
+
+**Trung vị** $\mathrm{Me}$: sắp mẫu tăng dần $x_{(1)} \le \cdots \le x_{(n)}$; $\mathrm{Me} = x_{((n+1)/2)}$ nếu $n$ lẻ, $\mathrm{Me} = \frac{1}{2}\big(x_{(n/2)} + x_{(n/2+1)}\big)$ nếu $n$ chẵn.
+
+**Mốt** $\mathrm{Mo}$: giá trị có tần số lớn nhất (có thể có nhiều mốt).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="các đặc trưng phân tán">
+
+**Phương sai mẫu** và **độ lệch chuẩn mẫu** (SPSS: *Variance*, *Std. Deviation*):
+
+$$
+S^2 = \frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar x)^2 = \frac{n}{n-1}\left(\overline{x^2} - \bar x^2\right), \qquad S = \sqrt{S^2},
+$$
+
+trong đó $\overline{x^2} = \frac1n\sum x_i^2$. **Hệ số biến thiên** $\mathrm{CV} = S/\bar x$ (so sánh độ phân tán của các biến khác đơn vị). **Khoảng biến thiên** (*Range*) $= x_{(n)} - x_{(1)}$.
+
+**Sai số chuẩn của trung bình** (SPSS: *Std. Error Mean*, cột *Std. Error* cạnh Mean): $\mathrm{SE} = S/\sqrt{n}$. Đây **không** phải độ phân tán của dữ liệu mà là độ phân tán của $\bar x$ khi lấy mẫu lặp lại (bài sau).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân vị, tứ phân vị, biểu đồ hộp">
+
+**Phân vị mức $p$** ($0 < p < 1$) theo cách SPSS tính (*weighted average*): đặt $w = (n+1)p$, $k = \lfloor w \rfloor$; nếu $1 \le k < n$ thì
+
+$$
+Q_p = x_{(k)} + (w - k)\big(x_{(k+1)} - x_{(k)}\big),
+$$
+
+($w < 1$ thì lấy $x_{(1)}$, $w \ge n$ thì lấy $x_{(n)}$). **Tứ phân vị** $Q_1 = Q_{0,25}$, $Q_2 = \mathrm{Me}$, $Q_3 = Q_{0,75}$; **khoảng tứ phân vị** $\mathrm{IQR} = Q_3 - Q_1$.
+
+**Biểu đồ hộp**: hộp từ $Q_1$ tới $Q_3$, vạch ở trung vị; giá trị nằm ngoài **rào** $[Q_1 - 1{,}5\,\mathrm{IQR};\ Q_3 + 1{,}5\,\mathrm{IQR}]$ gọi là **ngoại lai**; râu kéo tới giá trị xa nhất còn trong rào.
+
+</DinhNghia>
+
+<LuuY tieu_de="nhiều cách tính tứ phân vị">
+
+Sách giáo khoa phổ thông, Excel, numpy và SPSS dùng các quy tắc nội suy khác nhau nên $Q_1$, $Q_3$ có thể lệch nhau chút ít với mẫu nhỏ; với mẫu lớn khác biệt không đáng kể. Trên trang này dùng quy tắc của SPSS ở trên để khớp bảng kết quả trong đề.
+
+</LuuY>
+
+<DinhNghia tieu_de="độ lệch và độ nhọn (Skewness, Kurtosis)">
+
+Với $z_i = (x_i - \bar x)/S$, SPSS in
+
+$$
+\text{Skewness} = \frac{n}{(n-1)(n-2)}\sum z_i^3, \qquad
+\text{Kurtosis} = \frac{n(n+1)}{(n-1)(n-2)(n-3)}\sum z_i^4 - \frac{3(n-1)^2}{(n-2)(n-3)} .
+$$
+
+- Skewness $> 0$: **lệch phải** (đuôi bên phải dài, vài giá trị rất lớn kéo $\bar x$ lên trên $\mathrm{Me}$); $< 0$: lệch trái; $\approx 0$: gần đối xứng.
+- Kurtosis đã trừ 3 nên phân phối chuẩn có Kurtosis $\approx 0$; $> 0$: đuôi dày, nhọn hơn chuẩn; $< 0$: bẹt hơn.
+- Cột *Std. Error* cạnh hai chỉ số này dùng để đánh giá thô: nếu $|\text{Skewness}| < 2\cdot\text{Std. Error}$ thì độ lệch chưa đáng kể.
+
+</DinhNghia>
+
+<TinhChat tieu_de="tác động của phép biến đổi tuyến tính">
+
+Nếu $y_i = a x_i + b$ thì $\bar y = a\bar x + b$, $\mathrm{Me}_y = a\,\mathrm{Me}_x + b$, $S_y = |a|\,S_x$, $\mathrm{IQR}_y = |a|\,\mathrm{IQR}_x$. Cộng một hằng số dời vị trí nhưng không đổi độ phân tán; đổi đơn vị (phút sang giây) nhân cả vị trí lẫn độ phân tán.
+
+</TinhChat>
+
+### Bảng Descriptives / Explore của SPSS
+
+| Dòng trong bảng | Ý nghĩa | Công thức |
+|---|---|---|
+| N | cỡ mẫu (số quan sát hợp lệ) | $n$ |
+| Mean, cột Std. Error | trung bình mẫu và sai số chuẩn của nó | $\bar x$, $S/\sqrt n$ |
+| 95% Confidence Interval for Mean | khoảng tin cậy cho $\mu$ (chương 2) | $\bar x \pm t_{0{,}025;\,n-1}\, S/\sqrt n$ |
+| 5% Trimmed Mean | trung bình sau khi bỏ 5% giá trị nhỏ nhất và 5% lớn nhất | |
+| Median, Variance, Std. Deviation | trung vị, $S^2$, $S$ | |
+| Minimum, Maximum, Range, Interquartile Range | nhỏ nhất, lớn nhất, $x_{(n)} - x_{(1)}$, $Q_3 - Q_1$ | |
+| Skewness, Kurtosis (kèm Std. Error) | độ lệch, độ nhọn | xem trên |
+
+## Ví dụ
+
+<ViDu tieu_de="tính tay các đặc trưng của một mẫu nhỏ">
+
+Số giờ tự học trong một tuần của 8 bạn: $12,\ 15,\ 9,\ 18,\ 15,\ 21,\ 11,\ 15$. Tính $\bar x$, $\mathrm{Me}$, $\mathrm{Mo}$, $S^2$, $S$, $Q_1$, $Q_3$.
+
+**Trung bình.** $\sum x_i = 116$, nên $\bar x = 116/8 = 14{,}5$ giờ.
+
+**Sắp xếp.** $9,\ 11,\ 12,\ 15,\ 15,\ 15,\ 18,\ 21$. $n = 8$ chẵn nên $\mathrm{Me} = \frac{x_{(4)} + x_{(5)}}{2} = \frac{15 + 15}{2} = 15$; $\mathrm{Mo} = 15$ (xuất hiện 3 lần).
+
+**Phương sai.** Các độ lệch $x_i - \bar x$: $-5{,}5;\ -3{,}5;\ -2{,}5;\ 0{,}5;\ 0{,}5;\ 0{,}5;\ 3{,}5;\ 6{,}5$ (tổng bằng 0, đúng như phải thế). Tổng bình phương: $30{,}25 + 12{,}25 + 6{,}25 + 3\cdot 0{,}25 + 12{,}25 + 42{,}25 = 104$. Vậy
+
+$$
+S^2 = \frac{104}{8 - 1} = 14{,}857, \qquad S = \sqrt{14{,}857} \approx 3{,}854 \text{ giờ}.
+$$
+
+**Tứ phân vị.** $Q_1$: $w = 9\cdot 0{,}25 = 2{,}25$, $Q_1 = x_{(2)} + 0{,}25\,(x_{(3)} - x_{(2)}) = 11 + 0{,}25 = 11{,}25$. $Q_3$: $w = 6{,}75$, $Q_3 = x_{(6)} + 0{,}75\,(x_{(7)} - x_{(6)}) = 15 + 0{,}75\cdot 3 = 17{,}25$. $\mathrm{IQR} = 6$.
+
+</ViDu>
+
+<ViDu tieu_de="dữ liệu cho dạng bảng tần số">
+
+Số lần một người dùng mở ứng dụng trong ngày, khảo sát 50 người:
+
+| Số lần $x_i$ | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| Số người $n_i$ | 5 | 12 | 18 | 10 | 5 |
+
+**Trung bình.** $\sum n_i x_i = 0 + 12 + 36 + 30 + 20 = 98$, $\bar x = 98/50 = 1{,}96$.
+
+**Phương sai** bằng công thức tính nhanh: $\sum n_i x_i^2 = 0 + 12 + 72 + 90 + 80 = 254$, $\overline{x^2} = 254/50 = 5{,}08$;
+
+$$
+S^2 = \frac{50}{49}\left(5{,}08 - 1{,}96^2\right) = \frac{50}{49}\cdot 1{,}2384 \approx 1{,}2637, \qquad S \approx 1{,}124 .
+$$
+
+**Trung vị.** $n = 50$, cần $x_{(25)}$ và $x_{(26)}$. Tần số tích luỹ: 5, 17, 35, … nên giá trị thứ 18 tới 35 đều bằng 2; $\mathrm{Me} = 2$. Mốt cũng là 2.
+
+</ViDu>
+
+<ViDu tieu_de="ngoại lai: trung bình hay trung vị?">
+
+Dữ liệu của minh hoạ: $2, 4, 4, 5, 7, 8, 9, 10, 12, 30$ ($n = 10$). Ta có $\bar x = 9{,}1$, $\mathrm{Me} = 7{,}5$.
+
+**Rào.** $Q_1$: $w = 2{,}75$, $Q_1 = 4 + 0{,}75\cdot 0 = 4$; $Q_3$: $w = 8{,}25$, $Q_3 = 10 + 0{,}25\cdot 2 = 10{,}5$; $\mathrm{IQR} = 6{,}5$. Rào trên $= 10{,}5 + 1{,}5\cdot 6{,}5 = 20{,}25$, nên $30$ là ngoại lai.
+
+**Ảnh hưởng.** Bỏ giá trị 30: $\bar x = 61/9 \approx 6{,}78$ (giảm hơn 2 phút), còn trung vị thành $7$ (giảm $0{,}5$). Một giá trị bất thường kéo trung bình lệch khỏi "khách điển hình"; trung vị mô tả khách điển hình tốt hơn. Trước khi bỏ ngoại lai cần tìm nguyên nhân (lỗi nhập liệu hay một trường hợp thật).
+
+</ViDu>
+
+<ViDu tieu_de="đọc bảng Descriptives của SPSS">
+
+Thời gian chờ (giây) của 100 lượt khách ở quầy tính tiền, SPSS (Explore) in:
+
+| Thời gian chờ | Statistic | Std. Error |
+|---|---:|---:|
+| Mean | 44.20 | 2.275 |
+| Median | 40.00 | |
+| Variance | 517.535 | |
+| Std. Deviation | 22.749 | |
+| Minimum / Maximum | 0 / 90 | |
+| Range | 90 | |
+| Interquartile Range | 30 | |
+| Skewness | .222 | .241 |
+| Kurtosis | -.577 | .478 |
+
+**Giải thích.** Mẫu 100 lượt, thời gian chờ trung bình $\bar x = 44{,}20$ giây; một nửa số lượt chờ không quá 40 giây (trung vị). Độ lệch chuẩn $S = 22{,}749$ giây: thời gian chờ dao động khá mạnh quanh trung bình (CV $\approx 51\%$). Nửa giữa của dữ liệu trải rộng 30 giây (IQR).
+
+**Kiểm tra số.** $\mathrm{SE} = S/\sqrt n = 22{,}749/10 = 2{,}2749 \approx 2{,}275$ ✓; $S^2 = 22{,}749^2 \approx 517{,}52$, khớp $517{,}535$ trong giới hạn làm tròn (SPSS tính $S^2$ từ dữ liệu gốc rồi mới làm tròn $S$); Range $= 90 - 0 = 90$ ✓.
+
+**Hình dạng.** Skewness $= 0{,}222 > 0$ và $\bar x > \mathrm{Me}$: hơi lệch phải, nhưng $0{,}222 < 2\cdot 0{,}241$ nên độ lệch chưa đáng kể; Kurtosis $= -0{,}577 < 0$: bẹt hơn phân phối chuẩn một chút.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh độ phân tán bằng hệ số biến thiên">
+
+Hai dây chuyền đóng gói: dây chuyền I đóng gói 500 g có $\bar x = 502$ g, $S = 4$ g; dây chuyền II đóng túi 50 g có $\bar x = 50{,}6$ g, $S = 1{,}2$ g. Dây chuyền nào ổn định hơn?
+
+So $S$ trực tiếp là sai vì hai đại lượng khác cỡ. Dùng CV: $\mathrm{CV}_I = 4/502 \approx 0{,}8\%$, $\mathrm{CV}_{II} = 1{,}2/50{,}6 \approx 2{,}37\%$. Dây chuyền I ổn định hơn (sai lệch tương đối nhỏ hơn), dù độ lệch chuẩn tuyệt đối lớn hơn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khảo sát 200 khách hàng, gọi $\mu$ là thời gian chờ trung bình của **mọi** khách hàng của siêu thị. Đại lượng nào dưới đây là một **thống kê**?
+
+<TracNghiem lua_chon={["μ", "Phương sai σ² của thời gian chờ mọi khách", "Thời gian chờ trung bình x̄ của 200 khách được khảo sát", "Tỉ lệ p của mọi khách phải chờ quá 1 phút"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Thống kê là đại lượng tính được từ mẫu, không phụ thuộc tham số chưa biết.
+
+**Bước 2.** $\mu$, $\sigma^2$, $p$ mô tả **mọi** khách hàng (tổng thể) nên là tham số, thường chưa biết.
+
+**Bước 3.** $\bar x$ tính từ 200 khách trong mẫu nên là thống kê. Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho mẫu $3, 5, 7, 9, 11$. Tính trung bình mẫu $\bar x$.
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1 – công thức.** $\bar x = \dfrac{1}{n}\sum_{i=1}^{n} x_i$ với $n = 5$ giá trị.
+
+**Bước 2 – cộng các giá trị.** $\sum x_i = 3 + 5 + 7 + 9 + 11 = 35$.
+
+**Bước 3 – chia cho cỡ mẫu.** $\bar x = 35/5 = 7$. Mẫu đối xứng quanh 7 nên trung vị cũng bằng 7.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với mẫu $3, 5, 7, 9, 11$ ở bài trên, tính phương sai mẫu $S^2$ (công thức chia $n - 1$ như SPSS).
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Độ lệch so với $\bar x = 7$: $-4, -2, 0, 2, 4$.
+
+**Bước 2.** Tổng bình phương: $16 + 4 + 0 + 4 + 16 = 40$.
+
+**Bước 3.** $S^2 = \dfrac{40}{5 - 1} = 10$ (nếu chia cho $n$ sẽ được 8: đó là phương sai "chệch", không phải số SPSS in).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Điểm đánh giá (thang 1–4) của 10 khách: giá trị 1, 2, 3, 4 có tần số lần lượt 2, 3, 4, 1. Tính điểm trung bình.
+
+<DapSo gia_tri="2,4" />
+
+<LoiGiai>
+
+**Bước 1.** $n = 2 + 3 + 4 + 1 = 10$.
+
+**Bước 2.** $\sum n_i x_i = 1\cdot 2 + 2\cdot 3 + 3\cdot 4 + 4\cdot 1 = 2 + 6 + 12 + 4 = 24$.
+
+**Bước 3.** $\bar x = 24/10 = 2{,}4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho mẫu đã sắp xếp $4, 7, 8, 10, 12, 13, 15, 21$. Tính khoảng tứ phân vị IQR theo quy tắc của SPSS (vị trí $(n+1)p$).
+
+<DapSo gia_tri="7,25" />
+
+<LoiGiai>
+
+**Bước 1.** $n = 8$. $Q_1$: $w = 9\cdot 0{,}25 = 2{,}25$, nên $Q_1 = x_{(2)} + 0{,}25\,(x_{(3)} - x_{(2)}) = 7 + 0{,}25\cdot 1 = 7{,}25$.
+
+**Bước 2.** $Q_3$: $w = 9\cdot 0{,}75 = 6{,}75$, nên $Q_3 = x_{(6)} + 0{,}75\,(x_{(7)} - x_{(6)}) = 13 + 0{,}75\cdot 2 = 14{,}5$.
+
+**Bước 3.** $\mathrm{IQR} = 14{,}5 - 7{,}25 = 7{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Thời gian (phút) hoàn thành một bài trắc nghiệm của 10 người: $12, 14, 15, 15, 16, 17, 18, 19, 20, 41$. Tính rào trên $Q_3 + 1{,}5\,\mathrm{IQR}$ và cho biết có giá trị ngoại lai không.
+
+<DapSo gia_tri="26" />
+
+<LoiGiai>
+
+**Bước 1.** $Q_1$: $w = 11\cdot 0{,}25 = 2{,}75$, $Q_1 = 14 + 0{,}75\,(15 - 14) = 14{,}75$.
+
+**Bước 2.** $Q_3$: $w = 8{,}25$, $Q_3 = 19 + 0{,}25\,(20 - 19) = 19{,}25$; $\mathrm{IQR} = 4{,}5$.
+
+**Bước 3.** Rào trên $= 19{,}25 + 1{,}5\cdot 4{,}5 = 26$; rào dưới $= 14{,}75 - 6{,}75 = 8$.
+
+**Kết luận.** $41 > 26$ là ngoại lai (có thể người này bị gián đoạn khi làm bài); không có giá trị nào dưới 8.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Bảng One-Sample Statistics của SPSS cho thời gian ngủ (phút) của sinh viên: $N = 120$, Mean $= 410{,}23$, Std. Deviation $= 47{,}543$; ô Std. Error Mean bị che. Tính lại ô đó và giải thích nó khác Std. Deviation ở chỗ nào.
+
+<DapSo gia_tri="4,34" sai_so={0.005} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = \dfrac{S}{\sqrt{n}} = \dfrac{47{,}543}{\sqrt{120}} = \dfrac{47{,}543}{10{,}954} \approx 4{,}340$ phút.
+
+**Bước 2 – ý nghĩa.** $S = 47{,}543$ phút đo độ phân tán của thời gian ngủ giữa các **sinh viên**; $\mathrm{SE} = 4{,}340$ phút đo độ dao động của **trung bình mẫu** nếu lặp lại việc khảo sát 120 sinh viên khác. SE nhỏ hơn $S$ gấp $\sqrt{120} \approx 11$ lần: trung bình của nhiều người ổn định hơn từng người.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Lớp A có 20 bạn với số giờ tự học $\bar x_1 = 6$, $S_1 = 1$; lớp B có 30 bạn với $\bar x_2 = 7$, $S_2 = 2$. Gộp hai lớp thành một mẫu 50 bạn. Tính phương sai mẫu $S^2$ của mẫu gộp.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1 – trung bình gộp.** $\bar x = \dfrac{20\cdot 6 + 30\cdot 7}{50} = \dfrac{330}{50} = 6{,}6$.
+
+**Bước 2 – khôi phục $\sum x^2$ của từng lớp.** Từ $S^2 = \dfrac{\sum x^2 - n\bar x^2}{n-1}$ suy ra $\sum x^2 = (n-1)S^2 + n\bar x^2$:
+lớp A: $19\cdot 1 + 20\cdot 36 = 739$; lớp B: $29\cdot 4 + 30\cdot 49 = 1586$.
+
+**Bước 3 – mẫu gộp.** $\sum x^2 = 739 + 1586 = 2325$, nên
+
+$$
+S^2 = \frac{2325 - 50\cdot 6{,}6^2}{49} = \frac{2325 - 2178}{49} = \frac{147}{49} = 3 .
+$$
+
+**Nhận xét.** $S^2 = 3$ lớn hơn cả hai phương sai riêng tính theo trọng số ($\frac{19\cdot1 + 29\cdot4}{48} \approx 2{,}81$) vì còn cộng thêm phần chênh lệch giữa hai trung bình lớp: đây chính là ý tưởng phân tích phương sai (ANOVA) ở chương 4.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho n khi tính phương sai mẫu">
+
+SPSS, Excel (`VAR.S`, `STDEV.S`) và đề thi dùng $S^2 = \frac{1}{n-1}\sum (x_i - \bar x)^2$. Chia cho $n$ cho phương sai "chệch" nhỏ hơn (bài Ước lượng điểm giải thích vì sao). Với numpy, `np.std(x)` mặc định chia $n$; phải viết `np.std(x, ddof=1)`.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm Std. Deviation với Std. Error Mean">
+
+$S$ mô tả dữ liệu ("mỗi khách chờ lệch khỏi trung bình khoảng 23 giây"); $\mathrm{SE} = S/\sqrt n$ mô tả độ chính xác của $\bar x$ khi ước lượng $\mu$. Viết "độ lệch chuẩn là 2,275" khi đọc cột Std. Error Mean là sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="báo cáo trung bình cho dữ liệu lệch hoặc có ngoại lai">
+
+Thu nhập, thời gian chờ, giá nhà thường lệch phải: vài giá trị rất lớn kéo $\bar x$ lên. Khi Skewness lớn hoặc có ngoại lai, nên báo cáo thêm (hoặc thay bằng) trung vị và IQR.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu ngược chiều lệch">
+
+"Lệch phải" (Skewness $> 0$) nghĩa là **đuôi** bên phải dài; phần lớn dữ liệu lại dồn về bên **trái** và $\bar x > \mathrm{Me}$. Đừng đọc thành "dữ liệu dồn về bên phải".
+
+</SaiLam>
+
+<SaiLam tieu_de="quên rằng Kurtosis của SPSS đã trừ 3">
+
+Phân phối chuẩn có độ nhọn (mômen chuẩn hoá bậc 4) bằng 3, nhưng SPSS in Kurtosis $= G_2$ đã trừ 3, nên chuẩn ứng với 0. Kurtosis $= -0{,}577$ nghĩa là bẹt hơn chuẩn, không phải "độ nhọn âm vô nghĩa".
+
+</SaiLam>

@@ -1,0 +1,344 @@
+---
+mo_ta: Trung bình mẫu là biến ngẫu nhiên – kỳ vọng, phương sai, sai số chuẩn, phân phối xấp xỉ chuẩn; phân phối khi bình phương, Student, Fisher; định lý về mẫu chuẩn; bậc tự do; tra phân vị bằng bảng sống.
+thoi_luong: 80
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương II, §5 Một số định lí quan trọng dùng trong thống kê, tr. 60–63; Phụ lục, Bảng 1–4 (phân bố chuẩn, Student, khi bình phương, Fisher), tr. 256–263"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Chỉ số / 04 Std Error Mean, 08 df – Bậc tự do; Tổng quan / 04 Bảng công thức (giá trị t tới hạn hay dùng)"
+cap_nhat: 2026-12-06
+---
+
+import LayMauLap from '../../../../components/tuong-tac/thong-ke/LayMauLap.tsx';
+import BangTra from '../../../../components/tuong-tac/thong-ke/BangTra.tsx';
+
+## Trực giác
+
+Bấm giờ 100 lượt khách được $\bar x = 44{,}2$ giây. Một nhóm khác bấm giờ 100 lượt **khác** sẽ được một số khác, chẳng hạn 41,8 hay 46,5. Vậy $\bar X$ là một **biến ngẫu nhiên**: nó có phân phối riêng, gọi là **phân phối mẫu**. Mọi kết luận suy diễn (khoảng tin cậy, kiểm định) đều dựa vào việc biết phân phối này.
+
+Ba sự thật cần nhớ:
+
+1. $\bar X$ dao động quanh đúng $\mu$ (không chệch).
+2. Độ dao động của $\bar X$ là $\sigma/\sqrt n$: lấy mẫu gấp 4 lần thì sai số giảm một nửa. Con số $S/\sqrt n$ chính là cột **Std. Error Mean** của SPSS.
+3. Khi $n$ đủ lớn, $\bar X$ xấp xỉ **chuẩn**, bất kể tổng thể có hình dạng gì (định lý giới hạn trung tâm).
+
+Khi chưa biết $\sigma$ và phải thay bằng $S$, thương $\frac{\bar X - \mu}{S/\sqrt n}$ không còn chuẩn tắc mà có **phân phối Student** với đuôi dày hơn, vì $S$ cũng là một đại lượng ngẫu nhiên. Phân phối khi bình phương mô tả $S^2$, phân phối Fisher mô tả tỉ số hai phương sai (dùng trong Levene, ANOVA). Ba phân phối này là "bảng tra" của cả môn học.
+
+## Minh hoạ tương tác
+
+**Lấy mẫu lặp.** Chọn tổng thể "Lệch phải" (giống thời gian chờ), để $n = 2$ rồi bấm "Lấy 100 mẫu" vài lần: histogram của $\bar x$ còn lệch. Tăng $n$ lên 10, 30, 100 (mỗi lần đổi $n$ các mẫu cũ bị xoá): histogram hẹp dần, gần hình chuông và khớp đường cong $N(\mu; \sigma^2/n)$. So dòng "độ lệch chuẩn của các $\bar x$" với $\sigma/\sqrt n$. Thử tổng thể hai đỉnh.
+
+<LayMauLap client:visible tong_the="lech-phai" n={2} hat_giong={2026} />
+
+**Bảng tra sống.** Chọn Student, $\alpha = 0{,}025$, kéo bậc tự do từ 1 lên 150: phân vị giảm từ 12,7 về gần 1,96 và đường cong sát dần $N(0; 1)$ (đường nhạt). Đổi sang khi bình phương và Fisher để thấy hai phân phối lệch phải, chỉ nhận giá trị dương. Nhập một giá trị $x$ để đọc xác suất đuôi.
+
+<BangTra client:visible phan_phoi="t" df={5} alpha={0.025} x={2.5} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kỳ vọng và phương sai của trung bình mẫu">
+
+Cho mẫu ngẫu nhiên $X_1, \ldots, X_n$ từ tổng thể có $E(X) = \mu$, $D(X) = \sigma^2$. Khi đó
+
+$$
+E(\bar X) = \mu, \qquad D(\bar X) = \frac{\sigma^2}{n}, \qquad \sigma_{\bar X} = \frac{\sigma}{\sqrt n} .
+$$
+
+1. Nếu $X \sim N(\mu; \sigma^2)$ thì $\bar X \sim N\!\left(\mu; \frac{\sigma^2}{n}\right)$ với mọi $n$.
+2. Nếu tổng thể bất kỳ và $n$ đủ lớn (thực hành: $n \ge 30$) thì $\bar X$ xấp xỉ $N\!\left(\mu; \frac{\sigma^2}{n}\right)$ (định lý giới hạn trung tâm).
+3. Tỉ lệ mẫu $\hat p$ (trung bình của các biến Bernoulli): $E(\hat p) = p$, $D(\hat p) = \frac{p(1-p)}{n}$, xấp xỉ chuẩn khi $np \ge 5$ và $n(1-p) \ge 5$.
+
+</DinhLy>
+
+<DinhNghia tieu_de="sai số chuẩn">
+
+**Sai số chuẩn** của $\bar X$ là $\sigma/\sqrt n$; khi chưa biết $\sigma$ ta ước lượng bằng $\mathrm{SE} = S/\sqrt n$ (SPSS: *Std. Error Mean*). Tổng quát, sai số chuẩn của một thống kê là độ lệch chuẩn (ước lượng) của chính thống kê đó.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân phối khi bình phương">
+
+Nếu $Z_1, \ldots, Z_k$ độc lập, cùng phân phối $N(0; 1)$ thì $\chi^2 = Z_1^2 + \cdots + Z_k^2$ có **phân phối khi bình phương với $k$ bậc tự do**, ký hiệu $\chi^2(k)$. Ta có $E = k$, $D = 2k$; mật độ lệch phải, chỉ dương, càng gần chuẩn khi $k$ lớn.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân phối Student">
+
+Nếu $Z \sim N(0; 1)$ và $V \sim \chi^2(k)$ độc lập thì
+
+$$
+T = \frac{Z}{\sqrt{V/k}}
+$$
+
+có **phân phối Student với $k$ bậc tự do**, ký hiệu $t(k)$. Mật độ đối xứng qua 0, hình chuông nhưng đuôi dày hơn $N(0; 1)$; $D(T) = \frac{k}{k-2}$ ($k > 2$); khi $k \to \infty$, $t(k) \to N(0; 1)$ (thực hành: $k > 30$ đã khá sát).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân phối Fisher">
+
+Nếu $U \sim \chi^2(m)$, $V \sim \chi^2(n)$ độc lập thì $F = \dfrac{U/m}{V/n}$ có **phân phối Fisher** $F(m, n)$ ($m$ bậc tự do tử số, $n$ bậc tự do mẫu số). Nếu $T \sim t(n)$ thì $T^2 \sim F(1, n)$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân vị (giá trị tới hạn)">
+
+Với $0 < \alpha < 1$, ký hiệu $z_\alpha$, $t_{\alpha;\,k}$, $\chi^2_{\alpha;\,k}$, $F_{\alpha;\,m,n}$ là số $c$ sao cho **đuôi phải** có xác suất $\alpha$: $P(T > c) = \alpha$. Ví dụ $z_{0{,}025} = 1{,}96$, $t_{0{,}025;\,99} = 1{,}984$. Do đối xứng, $P(|T| > t_{\alpha/2;\,k}) = \alpha$. Với Fisher: $F_{1-\alpha;\,m,n} = 1/F_{\alpha;\,n,m}$.
+
+</DinhNghia>
+
+<LuuY tieu_de="ký hiệu khác nhau giữa các giáo trình">
+
+Có sách viết $t_\alpha(k)$, $t_{k}^{\alpha}$ hoặc dùng phân vị **dưới** ($t_{0{,}975}$ thay cho $t_{0{,}025}$). Luôn tự hỏi: con số này để lại diện tích bao nhiêu ở đuôi phải? Bảng tra sống ở trên cho cả hai cách đọc.
+
+</LuuY>
+
+<DinhLy tieu_de="mẫu từ tổng thể chuẩn">
+
+Nếu $X_1, \ldots, X_n$ là mẫu từ $N(\mu; \sigma^2)$ thì
+
+1. $\bar X$ và $S^2$ độc lập;
+2. $\dfrac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1)$;
+3. $T = \dfrac{\bar X - \mu}{S/\sqrt n} \sim t(n-1)$;
+4. với hai mẫu độc lập cỡ $n_1$, $n_2$: $\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2} \sim F(n_1 - 1, n_2 - 1)$.
+
+</DinhLy>
+
+<LuuY tieu_de="bậc tự do là gì">
+
+Trong $S^2$ có $n$ độ lệch $x_i - \bar x$ nhưng chúng luôn có tổng bằng 0, nên chỉ $n - 1$ độ lệch "tự do"; ta "mất" một bậc tự do vì đã dùng dữ liệu để ước lượng $\mu$ bằng $\bar x$. Đây là lý do cột df của One-Sample T Test in $n - 1$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="trung bình của mẫu từ tổng thể chuẩn">
+
+Khối lượng gói mì $X \sim N(500; 20^2)$ (gam). Lấy ngẫu nhiên 16 gói. Tính $P(\bar X < 490)$.
+
+**Phân phối của $\bar X$.** $\bar X \sim N\!\left(500; \frac{20^2}{16}\right)$, tức $\sigma_{\bar X} = 20/4 = 5$.
+
+**Chuẩn hoá.** $P(\bar X < 490) = \Phi\!\left(\frac{490 - 500}{5}\right) = \Phi(-2) = 0{,}0228$.
+
+**So sánh.** Với **một** gói: $P(X < 490) = \Phi(-0{,}5) \approx 0{,}31$. Một gói nhẹ là chuyện thường; trung bình 16 gói nhẹ dưới 490 g thì hiếm (khoảng 2%), đáng nghi máy đóng gói bị lệch. Đó là ý tưởng của kiểm định.
+
+</ViDu>
+
+<ViDu tieu_de="định lý giới hạn trung tâm với tổng thể lệch">
+
+Thời gian chờ có phân phối lệch phải với $\mu = 50$ giây, $\sigma = 30$ giây. Lấy mẫu 36 lượt khách. Tính xấp xỉ $P(\bar X > 58)$.
+
+**Điều kiện.** Tổng thể không chuẩn nhưng $n = 36 \ge 30$ nên $\bar X$ xấp xỉ $N\!\left(50; \frac{30^2}{36}\right)$, $\sigma_{\bar X} = 30/6 = 5$.
+
+**Tính.** $P(\bar X > 58) \approx 1 - \Phi\!\left(\frac{58 - 50}{5}\right) = 1 - \Phi(1{,}6) = 1 - 0{,}9452 = 0{,}0548$.
+
+Chạy minh hoạ "Lệch phải" với $n = 36$: khoảng 5% các $\bar x$ vượt 58.
+
+</ViDu>
+
+<ViDu tieu_de="tra các bảng phân vị">
+
+Tra (bằng bảng sống hoặc bảng in):
+
+- $t_{0{,}025;\,99} = 1{,}984$ và $t_{0{,}005;\,99} = 2{,}626$: hai số dùng cho khoảng tin cậy 95% và 99% khi $n = 100$.
+- $t_{0{,}025;\,9} = 2{,}262$, lớn hơn hẳn $z_{0{,}025} = 1{,}96$: mẫu nhỏ thì đuôi $t$ dày, khoảng tin cậy phải rộng hơn.
+- $\chi^2_{0{,}05;\,4} = 9{,}488$ (dùng cho kiểm định khi bình phương bảng $3\times3$, df $= 4$).
+- $F_{0{,}05;\,2,\,27} = 3{,}354$ (ANOVA 3 nhóm, 30 quan sát).
+- $F_{0{,}95;\,5,\,10} = \dfrac{1}{F_{0{,}05;\,10,\,5}} = \dfrac{1}{4{,}735} = 0{,}2112$.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối của phương sai mẫu">
+
+Đường kính một chi tiết $X \sim N(\mu; 4)$ (mm²). Lấy mẫu 10 chi tiết. Tìm $c$ để $P(S^2 > c) = 0{,}05$.
+
+**Thống kê có phân phối biết trước.** $\dfrac{9S^2}{4} \sim \chi^2(9)$.
+
+**Tra bảng.** $P\!\left(\frac{9S^2}{4} > \chi^2_{0{,}05;\,9}\right) = 0{,}05$ với $\chi^2_{0{,}05;\,9} = 16{,}919$.
+
+**Đổi về $S^2$.** $c = \dfrac{4\cdot 16{,}919}{9} \approx 7{,}52$. Nếu một lô cho $S^2 = 9$ thì độ biến động lớn bất thường so với thiết kế $\sigma^2 = 4$.
+
+</ViDu>
+
+<ViDu tieu_de="thống kê T: nhìn trước kiểm định">
+
+Bảng One-Sample Statistics: $n = 100$, $\bar x = 44{,}2$ giây, $S = 22{,}749$ giây. Nếu thật sự $\mu = 40$, giá trị $T = \frac{\bar x - 40}{S/\sqrt n}$ quan sát được lớn cỡ nào và hiếm cỡ nào?
+
+**Tính $T$.** $\mathrm{SE} = 22{,}749/10 = 2{,}2749$; $T = \dfrac{4{,}2}{2{,}2749} \approx 1{,}846$.
+
+**Phân phối.** Theo định lý về mẫu chuẩn (và vì $n$ lớn), khi $\mu = 40$: $T \sim t(99)$.
+
+**Xác suất.** $P(|T| \ge 1{,}846) \approx 0{,}068$: cứ khoảng 7 trong 100 lần khảo sát sẽ thấy lệch cỡ này dù $\mu$ đúng bằng 40. Con số $0{,}068$ chính là cột Sig. (2-tailed) mà SPSS in (bài Kiểm định trung bình một mẫu).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tổng thể có $\sigma = 12$. Lấy mẫu cỡ $n = 36$. Tính độ lệch chuẩn $\sigma_{\bar X}$ của trung bình mẫu.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $D(\bar X) = \sigma^2/n$ nên $\sigma_{\bar X} = \sigma/\sqrt n$.
+
+**Bước 2.** $\sigma_{\bar X} = 12/\sqrt{36} = 12/6 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Khẳng định nào về phân phối Student $t(k)$ là **sai**?
+
+<TracNghiem lua_chon={["Mật độ đối xứng qua 0", "Đuôi dày hơn phân phối chuẩn tắc", "Khi k → ∞ thì t(k) tiến về N(0; 1)", "Phương sai luôn bằng 1"]} dung={3} />
+
+<LoiGiai>
+
+**Bước 1.** $T = Z/\sqrt{V/k}$ với $Z$ đối xứng nên $T$ đối xứng qua 0: khẳng định 1 đúng.
+
+**Bước 2.** Mẫu số $\sqrt{V/k}$ dao động nên $T$ hay nhận giá trị lớn hơn $Z$: đuôi dày hơn, khẳng định 2 đúng; $V/k \to 1$ khi $k \to \infty$ nên khẳng định 3 đúng.
+
+**Bước 3.** $D(T) = k/(k-2) > 1$ với $k > 2$ (và không tồn tại khi $k \le 2$). Khẳng định 4 sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dùng bảng tra (hoặc bảng sống) tìm $t_{0{,}025;\,15}$.
+
+<DapSo gia_tri="2,131" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Cần số $c$ với $P(T > c) = 0{,}025$, $T \sim t(15)$; tương đương $P(|T| > c) = 0{,}05$.
+
+**Bước 2.** Tra hàng $k = 15$, cột $\alpha = 0{,}025$ (bảng một đuôi) hoặc $0{,}05$ (bảng hai đuôi): $c = 2{,}131$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Điểm một bài kiểm tra $X \sim N(70; 10^2)$. Lấy ngẫu nhiên 25 bài. Tính $P(\bar X > 73)$ (làm tròn 4 chữ số).
+
+<DapSo gia_tri="0,0668" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $\bar X \sim N(70; 10^2/25)$, $\sigma_{\bar X} = 10/5 = 2$.
+
+**Bước 2.** $P(\bar X > 73) = 1 - \Phi\!\left(\dfrac{73 - 70}{2}\right) = 1 - \Phi(1{,}5)$.
+
+**Bước 3.** $\Phi(1{,}5) = 0{,}9332$ nên xác suất $= 0{,}0668$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Mẫu cỡ 20 từ tổng thể chuẩn. Thống kê $\frac{(n-1)S^2}{\sigma^2}$ có phân phối gì? Tìm giá trị tới hạn $\chi^2_{0{,}05}$ tương ứng.
+
+<DapSo gia_tri="30,144" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý về mẫu chuẩn, $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(n-1) = \chi^2(19)$.
+
+**Bước 2.** Tra bảng khi bình phương hàng 19, cột $0{,}05$: $\chi^2_{0{,}05;\,19} = 30{,}144$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Biết $\sigma = 15$ phút. Cần khảo sát ít nhất bao nhiêu người để sai số chuẩn của trung bình không quá 2 phút?
+
+<DapSo gia_tri="57" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $\sigma/\sqrt n \le 2$, tức $\sqrt n \ge 15/2 = 7{,}5$.
+
+**Bước 2.** $n \ge 56{,}25$; $n$ nguyên nên $n = 57$.
+
+**Nhận xét.** Muốn giảm sai số chuẩn xuống còn 1 phút thì cần $n \ge 225$: gấp đôi độ chính xác tốn gấp bốn lần chi phí.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Bảng Fisher chỉ in phân vị đuôi phải nhỏ ($\alpha = 0{,}05$). Biết $F_{0{,}05;\,10,\,5} = 4{,}735$, tính $F_{0{,}95;\,5,\,10}$ (làm tròn 4 chữ số).
+
+<DapSo gia_tri="0,2112" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** Nếu $F \sim F(5, 10)$ thì $1/F \sim F(10, 5)$ (đổi vai tử số và mẫu số).
+
+**Bước 2.** $P(F > c) = 0{,}95 \iff P(1/F < 1/c) = 0{,}95 \iff P(1/F > 1/c) = 0{,}05$, nên $1/c = F_{0{,}05;\,10,\,5} = 4{,}735$.
+
+**Bước 3.** $F_{0{,}95;\,5,\,10} = 1/4{,}735 \approx 0{,}2112$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Một báo cáo nói 70% sinh viên năm nhất có laptop. Khảo sát 400 bạn. Nếu báo cáo đúng, dùng xấp xỉ chuẩn tính xác suất tỉ lệ mẫu $\hat p$ không vượt quá $0{,}65$ (làm tròn 4 chữ số). So với xác suất chính xác theo phân phối nhị thức $P(X \le 260) \approx 0{,}0177$.
+
+<DapSo gia_tri="0,0145" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1 – điều kiện.** $np = 280 \ge 5$, $n(1-p) = 120 \ge 5$: dùng được xấp xỉ chuẩn.
+
+**Bước 2 – phân phối của $\hat p$.** $E(\hat p) = 0{,}7$, $\sigma_{\hat p} = \sqrt{\dfrac{0{,}7\cdot 0{,}3}{400}} = \sqrt{0{,}000525} \approx 0{,}02291$.
+
+**Bước 3.** $P(\hat p \le 0{,}65) \approx \Phi\!\left(\dfrac{0{,}65 - 0{,}7}{0{,}02291}\right) = \Phi(-2{,}182) \approx 0{,}0145$.
+
+**Bước 4 – so sánh.** Xấp xỉ chuẩn cho $0{,}0145$, kết quả chính xác $0{,}0177$; chênh lệch do phân phối nhị thức rời rạc. Hiệu chỉnh liên tục (dùng $260{,}5/400$) cho $\Phi(-2{,}127) \approx 0{,}0167$, sát hơn. SPSS (Binomial Test) dùng xác suất chính xác. Cả hai đều nhỏ hơn 5%: nếu báo cáo đúng thì rất hiếm khi thấy tỉ lệ mẫu thấp như vậy.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nghĩ rằng định lý giới hạn trung tâm làm dữ liệu thành chuẩn">
+
+Định lý nói về **trung bình** $\bar X$, không nói về từng quan sát. Lấy 1000 lượt khách, histogram thời gian chờ vẫn lệch phải; chỉ phân phối của $\bar X$ (qua nhiều mẫu) mới gần chuẩn.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng z thay cho t khi chưa biết σ với mẫu nhỏ">
+
+Thay $\sigma$ bằng $S$ thì phải dùng $t(n-1)$. Với $n = 10$, $t_{0{,}025;\,9} = 2{,}262$ so với $1{,}96$: dùng $z$ sẽ cho khoảng tin cậy quá hẹp và kiểm định "bác bỏ" quá dễ.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm phân vị trên với phân vị dưới">
+
+$t_{0{,}025;\,k}$ trong trang này là phân vị để lại $2{,}5\%$ ở đuôi **phải** (số dương). Phần mềm như `scipy.stats.t.ppf(0.975, k)` hay hàm `T.INV(0.975, k)` của Excel nhận xác suất **tích luỹ** bên trái, nên phải truyền $0{,}975$ chứ không phải $0{,}025$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ sai số chuẩn giảm tỉ lệ với n">
+
+Sai số chuẩn giảm theo $\sqrt n$: tăng cỡ mẫu từ 100 lên 200 chỉ giảm sai số khoảng 29% ($1 - 1/\sqrt2$), không phải 50%.
+
+</SaiLam>

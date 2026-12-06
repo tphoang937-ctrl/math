@@ -1,0 +1,7 @@
+/* Kiểu riêng cho minh hoạ môn Toán thống kê (tiền tố tk-), dùng biến màu của khung. */
+.tk-hang { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 4px 0; }
+.tk-luoi-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.tk-so { font-variant-numeric: tabular-nums; }
+.tk-nhat { color: var(--chu-nhat); }
+.tk-tot { color: var(--tot); font-weight: 600; }
+.tk-xau { color: var(--xau); font-weight: 600; }
