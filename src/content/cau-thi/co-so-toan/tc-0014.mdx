@@ -1,0 +1,28 @@
+---
+bai: [co-so-toan/tap-hop/tap-hop-va-phep-toan]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2023-2024
+---
+
+Với mỗi $n \in \mathbb N^*$, ta định nghĩa tập $D_n = \{x \in \mathbb N^* : x \mid n\}$. Chứng minh rằng
+$$D_n \subset D_m \iff n \mid m,$$
+trong đó $m \in \mathbb N^*$.
+
+<LoiGiai>
+
+$D_n$ là tập các ước dương của $n$. Ta chứng minh hai chiều.
+
+**Chiều thuận ($\Rightarrow$).** Giả sử $D_n \subset D_m$. Vì $n \mid n$ và $n \in \mathbb N^*$ nên $n \in D_n$. Do $D_n \subset D_m$ suy ra $n \in D_m$, nghĩa là $n \mid m$.
+
+**Chiều đảo ($\Leftarrow$).** Giả sử $n \mid m$, tức $m = nk$ với $k \in \mathbb N^*$. Lấy tuỳ ý $x \in D_n$: $x \in \mathbb N^*$ và $x \mid n$, tức $n = x\ell$ với $\ell \in \mathbb N^*$. Khi đó
+$$m = nk = x(\ell k), \qquad \ell k \in \mathbb N^*,$$
+nên $x \mid m$, tức $x \in D_m$ (tính bắc cầu của quan hệ chia hết). Vậy $D_n \subset D_m$.
+
+**Kết luận.** $D_n \subset D_m \iff n \mid m$.
+
+Kiểm tra ví dụ: $D_4 = \{1, 2, 4\} \subset D_{12} = \{1, 2, 3, 4, 6, 12\}$ và $4 \mid 12$; còn $D_4 \not\subset D_6 = \{1, 2, 3, 6\}$ (vì $4 \notin D_6$) và $4 \nmid 6$.
+
+</LoiGiai>

@@ -1,0 +1,24 @@
+---
+bai: [co-so-toan/tap-hop/tap-hop-va-phep-toan]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2024-2025
+---
+
+Cho $A, B, C$ là các tập hợp tuỳ ý. Chứng minh: Nếu $B \subset C$ thì $A \setminus C \subset A \setminus B$.
+
+<LoiGiai>
+
+Giả sử $B \subset C$. Lấy tuỳ ý $x \in A \setminus C$; ta chứng minh $x \in A \setminus B$.
+
+**Bước 1.** $x \in A \setminus C$ nghĩa là $x \in A$ và $x \notin C$.
+
+**Bước 2.** $x \notin B$: nếu ngược lại $x \in B$ thì do $B \subset C$ có $x \in C$, mâu thuẫn với $x \notin C$.
+
+**Bước 3.** $x \in A$ và $x \notin B$ nên $x \in A \setminus B$.
+
+**Kết luận.** $A \setminus C \subset A \setminus B$. Nhận xét: bớt đi tập lớn hơn thì còn lại ít hơn; đây là trường hợp riêng của câu "$A \subset B$, $C \subset D \Rightarrow A \setminus D \subset B \setminus C$" với $A = B$.
+
+</LoiGiai>

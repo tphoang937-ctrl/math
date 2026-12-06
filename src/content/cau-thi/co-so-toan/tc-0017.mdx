@@ -1,0 +1,30 @@
+---
+bai: [co-so-toan/tap-hop/khoang-bat-phuong-trinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2018-2019
+---
+
+Cho các tập hợp $A = \{x \in \mathbb R \,/\, |x| \le 3\}$ và $B = \{x \in \mathbb R \,/\, x^2 - 7x < 0\}$. Hãy xác định các tập hợp: $A \cup B$, $A \cap B$, $A \setminus B$.
+
+<LoiGiai>
+
+**Bước 1 (tập $A$).** $|x| \le 3 \iff -3 \le x \le 3$, nên $A = [-3, 3]$.
+
+**Bước 2 (tập $B$).** $x^2 - 7x = x(x - 7)$ có hai nghiệm $0$ và $7$; tam thức hệ số dương nên âm (chặt) giữa hai nghiệm, không lấy đầu mút:
+$$B = (0, 7).$$
+
+**Bước 3 (trục số).** Thứ tự đầu mút: $-3 < 0 < 3 < 7$; $A$ đóng ở $-3$, $3$; $B$ mở ở $0$, $7$.
+
+**Bước 4 (các phép toán).**
+
+- $A \cup B = [-3, 7)$: bắt đầu từ $-3$ (thuộc $A$), kết thúc trước $7$ (không thuộc $B$).
+- $A \cap B = (0, 3]$: cần $x > 0$ (từ $B$) và $x \le 3$ (từ $A$).
+- $A \setminus B$: $-3 \le x \le 3$ và ($x \le 0$ hoặc $x \ge 7$), tức $A \setminus B = [-3, 0]$. Điểm $0$ **được giữ** vì $0 \notin B$.
+
+**Kiểm tra.** $(A \setminus B) \cup (A \cap B) = [-3, 0] \cup (0, 3] = [-3, 3] = A$.
+
+</LoiGiai>

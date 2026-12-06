@@ -1,0 +1,22 @@
+---
+bai: [co-so-toan/tap-hop/tap-hop-va-phep-toan]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2016-2017
+---
+
+Chứng minh: Nếu $A \cap B = \varnothing$ và $A \cup B = X$ thì $C_X(A) = B$.
+
+<LoiGiai>
+
+**Bước 0 (phần bù có nghĩa).** $A \subset A \cup B = X$, nên phần bù $C_X(A) = X \setminus A$ xác định. Ta chứng minh hai chiều bao hàm.
+
+**Bước 1 ($C_X(A) \subset B$).** Lấy tuỳ ý $x \in C_X(A)$, tức $x \in X$ và $x \notin A$. Vì $X = A \cup B$ nên $x \in A$ hoặc $x \in B$; mà $x \notin A$, do đó $x \in B$.
+
+**Bước 2 ($B \subset C_X(A)$).** Lấy tuỳ ý $x \in B$. Khi đó $x \in A \cup B = X$. Nếu $x \in A$ thì $x \in A \cap B = \varnothing$, vô lí; vậy $x \notin A$. Do đó $x \in X \setminus A = C_X(A)$.
+
+**Kết luận.** Từ hai bao hàm, $C_X(A) = B$.
+
+</LoiGiai>

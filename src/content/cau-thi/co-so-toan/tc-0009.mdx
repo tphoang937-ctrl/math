@@ -1,0 +1,22 @@
+---
+bai: [co-so-toan/tap-hop/tap-hop-va-phep-toan]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Cho các tập hợp $A = \{d, e, f, g, h, k\}$ và $B = \{a, c, e, g, k\}$. Hãy xác định các tập hợp: $A \cup B$, $A \cap B$.
+
+<LoiGiai>
+
+**Bước 1 (hợp).** $A \cup B$ gồm các phần tử thuộc ít nhất một trong hai tập. Lấy hết phần tử của $A$, thêm các phần tử của $B$ chưa có ($a$, $c$), xếp theo bảng chữ cái:
+$$A \cup B = \{a, c, d, e, f, g, h, k\}.$$
+
+**Bước 2 (giao).** $A \cap B$ gồm các phần tử thuộc cả hai tập. Duyệt từng phần tử của $B$: $a \notin A$, $c \notin A$, $e \in A$, $g \in A$, $k \in A$. Vậy
+$$A \cap B = \{e, g, k\}.$$
+
+**Bước 3 (kiểm tra bằng đếm).** $|A| = 6$, $|B| = 5$, $|A \cap B| = 3$, nên $|A \cup B| = 6 + 5 - 3 = 8$, đúng bằng số phần tử đã liệt kê.
+
+</LoiGiai>

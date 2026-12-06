@@ -1,0 +1,31 @@
+---
+bai: [co-so-toan/tap-hop/khoang-bat-phuong-trinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2023-2024
+---
+
+Cho hai tập $A = \{x \in \mathbb R \,/\, x^2 - 1 < 0\}$ và $B = \{x \in \mathbb R \,/\, x^2 - 2x \le 0\}$. Hãy xác định các tập $A \cap B$, $A \cup B$, $A \setminus B$ và $B \setminus A$.
+
+<LoiGiai>
+
+**Bước 1 (giải bất phương trình của $A$).** $x^2 - 1 = (x - 1)(x + 1)$ có hai nghiệm $-1$ và $1$; tam thức hệ số $a = 1 > 0$ âm giữa hai nghiệm. Bất đẳng thức chặt nên bỏ hai đầu mút:
+$$A = (-1, 1).$$
+
+**Bước 2 (giải bất phương trình của $B$).** $x^2 - 2x = x(x - 2)$ có hai nghiệm $0$ và $2$; tam thức $\le 0$ trên đoạn giữa hai nghiệm, lấy cả hai đầu mút:
+$$B = [0, 2].$$
+
+**Bước 3 (đặt lên trục số).** Các điểm mút theo thứ tự: $-1 < 0 < 1 < 2$; $A$ mở ở cả $-1$ và $1$, $B$ đóng ở cả $0$ và $2$.
+
+**Bước 4 (các phép toán).**
+
+- $A \cap B$: phải thuộc cả hai, tức $0 \le x$ (từ $B$) và $x < 1$ (từ $A$): $A \cap B = [0, 1)$.
+- $A \cup B$: từ $-1$ (không lấy) đến $2$ (lấy), không có lỗ hổng vì hai khoảng chồng lên nhau trên $[0, 1)$: $A \cup B = (-1, 2]$.
+- $A \setminus B$: thuộc $A$ nhưng không thuộc $B$, tức $-1 < x < 1$ và ($x < 0$ hoặc $x > 2$): $A \setminus B = (-1, 0)$. Điểm $0$ bị loại vì $0 \in B$.
+- $B \setminus A$: thuộc $B$ nhưng không thuộc $A$, tức $0 \le x \le 2$ và ($x \le -1$ hoặc $x \ge 1$): $B \setminus A = [1, 2]$. Điểm $1$ được giữ vì $1 \notin A$.
+
+**Kiểm tra.** $A \cup B = (A \setminus B) \cup (A \cap B) \cup (B \setminus A) = (-1, 0) \cup [0, 1) \cup [1, 2] = (-1, 2]$, khớp với kết quả trên.
+
+</LoiGiai>
