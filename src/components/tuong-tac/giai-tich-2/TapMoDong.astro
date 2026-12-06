@@ -1,0 +1,6 @@
+---
+import C from './TapMoDong';
+import './giai-tich-2.css';
+const props = Astro.props as Record<string, unknown>;
+---
+<div class="tt-dao" data-thanh-phan="TapMoDong"><C client:visible {...props} /></div>
