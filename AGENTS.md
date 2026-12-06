@@ -10,7 +10,7 @@ Repo này là khung tự học toán: trang tĩnh Astro, bài viết bằng MDX,
 | Frontmatter bài học: `mo_ta`, `thoi_luong`, `nguon[{tai_lieu, vi_tri}]`, `cap_nhat` | **Ổn định** | |
 | Cấu trúc lộ trình `src/content/mon/<mon>.yaml` (`chuong[].bai[]`, `do_kho`, `tien_quyet`) | **Ổn định** | |
 | `<BaiTap id muc>`, `<LoiGiai>`, `<DapSo gia_tri sai_so don_vi>`, `<TracNghiem lua_chon dung>` | **Ổn định** | |
-| `<ThucChien />`, mô hình đề thi / câu thi (mục 6) | **Ổn định** | |
+| `<ThucChien />`, mô hình câu Thực chiến / bộ luyện (mục 6) | **Ổn định** | Đổi 2026-12-06, xem mục 11. |
 | Hộp nội dung `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` (prop `tieu_de`) | **Ổn định** | |
 | `<CacBuoc>/<Buoc>`, `<LienKetBai id>` | **Ổn định** | |
 | Danh mục nguồn `src/content/nguon/<mon>.yaml` (mục 5) | **Ổn định** | |
@@ -37,10 +37,12 @@ Nội dung bài học thuần văn bản không cần test riêng nhưng phải 
 ```sh
 npm install                 # cài phụ thuộc (chỉ trong dự án)
 npm run dev                 # chạy thử: http://localhost:4321/math/
-npm run kiem-tra-noi-dung   # kiểm tra quy ước nội dung (lộ trình, mẫu bài, bài tập, câu thi, quyền riêng tư)
+npm run kiem-tra-noi-dung   # kiểm tra quy ước nội dung (lộ trình, mẫu bài, bài tập, câu Thực chiến, quyền riêng tư)
 npm run lint && npm run check
 npm test                    # test đơn vị (vitest)
-npm run build && npm run test:e2e   # test đầu-cuối trên bản build (Playwright, dùng Chrome có sẵn)
+npm run test:e2e            # test đầu-cuối: Playwright tự build bản có dữ liệu fixture (NOI_DUNG_THU=1 → dist-e2e/) rồi chạy, dùng Chrome có sẵn
+npm run them-thuc-chien -- <mon> …  # cấp id và tạo file cho câu Thực chiến / bộ luyện mới (mục 6)
+npm run chuyen-doi-thuc-chien       # chuyển đề/câu thi dạng cũ sang dạng mới (mục 6)
 npm run verify              # chạy tất cả (trừ e2e) – phải xanh trước khi commit
 ```
 
@@ -55,7 +57,7 @@ Các tiêu đề cấp 2 bắt buộc, đúng thứ tự, không thêm mục c�
 3. `## Định nghĩa` – phát biểu chặt chẽ (`<DinhNghia>`, `<DinhLy>`…).
 4. `## Ví dụ` – ví dụ có lời giải (`<ViDu>`).
 5. `## Bài tập` – bài tập tự kiểm (xem dưới).
-6. `## Thực chiến` – chỉ chứa `<ThucChien />` (tự lấy câu thi gắn với bài, mục 6).
+6. `## Thực chiến` – chỉ chứa `<ThucChien />` (tự lấy câu Thực chiến gắn với bài, mục 6).
 7. `## Sai lầm thường gặp` – `<SaiLam>`.
 
 Mục "Nguồn tham khảo" do trang tự sinh từ frontmatter `nguon`.
@@ -137,35 +139,30 @@ Thành phần Preact cần chạy phía trình duyệt thì bọc trong một fi
 - Bài học trích nguồn qua frontmatter: `nguon: [{ tai_lieu: <id>, vi_tri: "Chương 2, §2.1, tr. 35–42" }]`.
 - Danh mục Drive chi tiết (`DANH-MUC-DRIVE.md`) nằm **ngoài repo**, do chủ dự án cung cấp. Khi có: thay các mục `giu-cho-*` trong `tai-lieu.yaml` bằng mục thật trong `<mon>.yaml`, cập nhật `nguon` của bài, và điều chỉnh lộ trình theo mục lục giáo trình.
 
-## 6. Đề thi và mục "Thực chiến"
+## 6. Câu Thực chiến và bộ luyện
 
-Đề thi không để phí: từng câu được gõ lại (không commit PDF gốc) và gắn vào đúng bài học nó kiểm tra.
+Câu lấy từ đề thi được gõ lại (không commit PDF gốc), gắn vào đúng bài học nó kiểm tra và **chỉ mang mác "Thực chiến"**. Không ghi, không hiển thị thông tin đề: năm học, học kỳ, mã đề, loại kỳ thi, trường, học phần, số câu trong đề. Id do công cụ cấp, không mã hoá thông tin đề.
 
-- Đề: `src/content/de-thi/<mon>/<id-de>.yaml`
-  ```yaml
-  mon: cau-truc-roi-rac
-  loai_ky_thi: cuoi-ky        # giua-ky | cuoi-ky | kiem-tra | khac
-  nam_hoc: 2024-2025
-  hoc_ky: 2                   # tuỳ chọn: 1 | 2 | 3 (hè)
-  ma_de: "02"                 # tuỳ chọn
-  thoi_gian: 90               # tuỳ chọn, phút
-  tai_lieu: cau-truc-roi-rac-de-ck-2024-2025   # id trong danh mục nguồn (tên file đề gốc, liên kết nếu được phép)
-  giu_cho: false
-  ```
-  Đặt tên id đề: `<gk|ck>-<nam-hoc>-hk<k>-<ma-de>`, ví dụ `ck-2024-2025-hk2-02`.
-- Bắt buộc: `mon`, `loai_ky_thi`, `nam_hoc`, `tai_lieu`. **Thông tin không có trên bản gốc thì bỏ trống, không suy đoán**: `hoc_ky`, `ma_de`, `thoi_gian` là tuỳ chọn. Nhãn nguồn tự bỏ phần thiếu (không in giá trị giả); đề không ghi thời gian thì trang luyện đề đếm xuôi, người học có thể tự đặt số phút.
-- Id của đề thiếu thông tin: **bỏ hẳn phần không rõ** khỏi id, ví dụ `gk-2023-2024` (không rõ học kỳ, mã đề) thay vì `gk-2023-2024-hk1-01`; `ck-2024-2025-hk2` khi chỉ thiếu mã đề. Trùng id thì thêm hậu tố chữ `a`, `b`… (`gk-2023-2024a`, `gk-2023-2024b`).
-- Câu: `src/content/cau-thi/<mon>/<id-de>/cau-NN.mdx`
+### Thêm câu và bộ luyện: `npm run them-thuc-chien`
+
+```sh
+npm run them-thuc-chien -- giai-tich-1 --bai giai-tich-1/gioi-han/gioi-han-ham-so     # một câu lẻ
+npm run them-thuc-chien -- giai-tich-1 --bo moi --so 5 --thoi-gian 90                # bộ luyện mới + 5 câu
+npm run them-thuc-chien -- giai-tich-1 --bo bo-002 --so 2                            # thêm 2 câu vào bộ có sẵn
+```
+
+Lệnh cấp id tuần tự không trùng trong môn (câu `tc-0001`, `tc-0002`…; bộ `bo-001`…), tạo file mẫu và in đường dẫn. Không tự đặt id bằng tay; bộ kiểm tra báo lỗi nếu tên file không đúng dạng `tc-NNNN` / `bo-NNN`. Đừng đổi id đã công bố (tiến độ người học gắn với id).
+
+- Câu: `src/content/cau-thi/<mon>/tc-NNNN.mdx`
   ```mdx
   ---
-  de_thi: cau-truc-roi-rac/ck-2024-2025-hk2-02
-  so_cau: 3
-  y: a                       # tuỳ chọn, khi tách câu con
-  diem: 1.5                  # nếu đề ghi
-  trang: "tr. 1"             # tuỳ chọn
-  bai: [cau-truc-roi-rac/dem/hoan-vi-to-hop]   # ≥ 1 bài; một câu có thể thuộc nhiều bài
-  muc: van-dung
-  loai_loi_giai: tu-soan     # tu-soan (agent/người học soạn) | chinh-thuc (đáp án của đơn vị ra đề)
+  bai: [giai-tich-1/gioi-han/gioi-han-ham-so]   # bắt buộc, ≥ 1 bài; một câu có thể thuộc nhiều bài
+  muc: van-dung                                  # bắt buộc: nhan-biet | thong-hieu | van-dung | van-dung-cao
+  bo_de: bo-002                                  # tuỳ chọn: bộ luyện chứa câu
+  thu_tu: 3                                      # bắt buộc khi có bo_de: thứ tự trong bộ
+  diem: 1.5                                      # tuỳ chọn, chỉ hiện trong trang bộ luyện
+  loai_loi_giai: tu-soan                         # tuỳ chọn, mặc định tu-soan; chinh-thuc khi chép đáp án do đơn vị ra đề công bố
+  nguon_noi_bo: giai-tich-1-de-ck-2024-2025      # tuỳ chọn: id tài liệu trong danh mục nguồn, chỉ để truy vết, KHÔNG hiển thị
   ---
 
   Đề bài gõ lại nguyên văn (LaTeX cho công thức).
@@ -176,19 +173,33 @@ Thành phần Preact cần chạy phía trình duyệt thì bọc trong một fi
 
   </LoiGiai>
   ```
-- Nhãn nguồn hiển thị tự sinh: "Cuối kỳ Cấu trúc rời rạc HK2 2024-2025, đề 02, câu 3". Lời giải `tu-soan` tự có dòng "Lời giải tự soạn (không phải đáp án chính thức…)".
-- Trong bài học, mục `## Thực chiến` chỉ cần `<ThucChien />`: câu được xếp từ dễ tới khó.
-- Trang `/de-thi/<mon>/<id-de>/` ghép các câu thành đề trọn vẹn, có đồng hồ (đếm ngược theo `thoi_gian`, hoặc đếm xuôi khi đề không ghi).
+- Bộ luyện: `src/content/de-thi/<mon>/bo-NNN.yaml`, mọi trường tuỳ chọn:
+  ```yaml
+  thoi_gian: 90                  # phút, chỉ ghi khi đề gốc có; bỏ trống thì trang luyện đếm xuôi (người học có thể tự đặt)
+  nguon_noi_bo: giai-tich-1-de-ck-2024-2025   # truy vết, không hiển thị
+  giu_cho: false
+  ```
+- **Thông tin không có trên bản gốc thì bỏ trống, không suy đoán** (ví dụ thời gian làm bài).
+- Trường thông tin đề cũ (`de_thi`, `so_cau`, `nam_hoc`, `hoc_ky`, `ma_de`, `loai_ky_thi`…) không còn dùng: bị bỏ qua, bộ kiểm tra cảnh báo để xoá.
+
+### Hiển thị
+
+- Trong bài học, mục `## Thực chiến` chỉ cần `<ThucChien />`: câu xếp từ dễ tới khó; mỗi câu chỉ có mác "Thực chiến", mức độ khó và (với `tu-soan`) dòng "Lời giải tự soạn (không phải đáp án chính thức…)".
+- Trang `/de-thi/<mon>/` liệt kê các bộ ẩn danh "Bộ luyện 1, 2…" (theo số trong id); `/de-thi/<mon>/bo-NNN/` ghép các câu thành bộ trọn vẹn (Câu 1, 2… theo `thu_tu`), có đồng hồ.
 
 ### Quy trình tách đề (cho lượt sinh hàng loạt)
 
-1. Lấy đề từ danh mục Drive; thêm mục nguồn `loai: de-thi` vào `src/content/nguon/<mon>.yaml` (chỉ ghi liên kết nếu file của chủ dự án).
-2. Tạo file đề `.yaml` như trên.
-3. Với từng câu (tách câu con `y` nếu các ý kiểm tra bài khác nhau): gõ lại đề nguyên văn, xác định bài học kiểm tra (`bai`), mức độ (`muc`), điểm.
-4. Soạn lời giải đầy đủ từng bước, đặt `loai_loi_giai: tu-soan`. Chỉ dùng `chinh-thuc` khi chép đáp án do đơn vị ra đề công bố, và ghi nguồn đáp án.
+1. Lấy đề từ danh mục Drive; nếu cần truy vết, thêm mục nguồn `loai: de-thi` vào `src/content/nguon/<mon>.yaml` (không ghi liên kết nếu không phải file của chủ dự án).
+2. `npm run them-thuc-chien -- <mon> --bo moi --so <số câu> [--thoi-gian <phút nếu đề ghi>]`.
+3. Với từng câu (tách thành nhiều câu nếu các ý kiểm tra bài khác nhau): gõ lại đề nguyên văn, điền `bai`, `muc`, `diem` (nếu đề ghi), `nguon_noi_bo` (tuỳ chọn).
+4. Soạn lời giải đầy đủ từng bước (`tu-soan` là mặc định). Chỉ dùng `chinh-thuc` khi chép đáp án do đơn vị ra đề công bố.
 5. Nếu câu kiểm tra một bài chưa có trong lộ trình: báo worker sở hữu môn đó thêm bài, không tự sửa file lộ trình của môn khác.
-6. Chạy `npm run kiem-tra-noi-dung`: báo lỗi khi câu thiếu nguồn, thiếu lời giải, thiếu mức độ hoặc không gắn bài nào.
-7. Dữ liệu chưa có đề thật thì ghi `giu_cho: true` ở cả đề và câu (hiện nhãn GIỮ CHỖ).
+6. Chạy `npm run kiem-tra-noi-dung`: báo lỗi khi câu thiếu lời giải, thiếu mức độ, không gắn bài nào, sai dạng id, trỏ tới bộ không tồn tại hoặc trùng thứ tự trong bộ.
+7. Dữ liệu chưa có đề thật thì ghi `giu_cho: true` (hiện nhãn GIỮ CHỖ).
+
+### Dữ liệu dạng cũ: `npm run chuyen-doi-thuc-chien`
+
+Đề `de-thi/<mon>/<id-mã-hoá-thông-tin>.yaml` và câu `cau-thi/<mon>/<đề>/cau-NN.mdx` (dạng trước 2026-12-06) được chuyển thành `bo-NNN` / `tc-NNNN`: bỏ thông tin đề và thời gian ghi tạm/ước lượng, giữ bài học, mức độ, điểm, lời giải; `tai_lieu` thành `nguon_noi_bo`. Bản đồ id cũ → mới ghi vào `src/lib/doi-id-thuc-chien.json` để giữ tiến độ người học. Chạy lại trên dữ liệu đã chuyển thì không đổi gì. Nhánh còn file dạng cũ: rebase lên `main`, chạy lệnh này, chạy `npm run kiem-tra-noi-dung`, commit.
 
 ## 7. Thành phần tương tác
 
@@ -200,7 +211,7 @@ Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ 
 
 ## 8. Tiến độ và ôn tập
 
-- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu thi `de-thi:<id-cau>`), thẻ ôn tập.
+- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu Thực chiến `de-thi:<mon>/tc-NNNN`), thẻ ôn tập. `VERSION` 2 đổi khoá câu Thực chiến cũ theo `src/lib/doi-id-thuc-chien.json`.
 - Ôn tập ngắt quãng: `src/lib/srs.ts` (SM-2). Trang `/on-tap/` mới liệt kê thẻ đến hạn; chế độ ôn theo thẻ là việc sau.
 - Đổi cấu trúc dữ liệu: tăng `VERSION`, viết `migrate()` có test.
 
@@ -221,4 +232,6 @@ Không ghi tên riêng của người khác (tác giả bài giảng nội bộ,
 ## 11. Nhật ký thay đổi (phá vỡ tương thích)
 
 - 2026-12-06: danh mục nguồn chuyển từ một file `tai-lieu.yaml` sang gộp mọi file `src/content/nguon/*.yaml` (mỗi môn một file, id có tiền tố môn). `tai-lieu.yaml` vẫn dùng được cho mục dùng chung (phải ghi `mon`). Trường mới bắt buộc: `so_huu`.
+- 2026-12-06: (quyết định của chủ dự án) câu từ đề thi chỉ mang mác "Thực chiến", không lưu/hiển thị thông tin đề; id tự sinh bằng `npm run them-thuc-chien` (`cau-thi/<mon>/tc-NNNN.mdx`, `de-thi/<mon>/bo-NNN.yaml`); đề thành bộ luyện ẩn danh "Bộ luyện N". Schema mới: câu chỉ bắt buộc `bai`, `muc` (+ đề, lời giải); bỏ `de_thi`, `so_cau`, `y`, `trang`; bộ luyện bỏ `mon`, `loai_ky_thi`, `nam_hoc`, `hoc_ky`, `ma_de`, `tai_lieu`. Dữ liệu cũ: `npm run chuyen-doi-thuc-chien`. Tiến độ người học v2 (đổi khoá theo bản đồ id).
+- 2026-12-06: test e2e của khung dùng dữ liệu fixture riêng `tests/fixtures/noi-dung` (môn `e2e-mau`, chỉ có khi `NOI_DUNG_THU=1`), không dựa vào nội dung thật; `npm run test:e2e` tự build vào `dist-e2e/`.
 - 2026-12-06: thư mục thành phần riêng của môn thống nhất là `src/components/tuong-tac/<mon>/` (theo cách worker Giải tích 1 đã dùng), thay cho `src/components/mon/<mon>/` ghi trong bản nháp trước.
