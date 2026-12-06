@@ -1,0 +1,369 @@
+---
+mo_ta: Tính chất của hàm liên tục trên đoạn – định lý Bolzano–Cauchy về nghiệm và định lý giá trị trung gian, phương pháp chia đôi, định lý Weierstrass về giá trị lớn nhất và nhỏ nhất, liên tục đều và định lý Cantor.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương III, §3 Tính chất hàm liên tục (tr. 111–119)"
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương III, §4 Hàm số liên tục đều (tr. 120–130)"
+cap_nhat: 2026-12-06
+---
+
+import ChiaDoi from '../../../../components/tuong-tac/giai-tich-1/ChiaDoi.astro';
+
+## Trực giác
+
+Vẽ một đường liền nét (không nhấc bút) từ một điểm **dưới** trục hoành tới một điểm **trên** trục hoành: chắc chắn
+đường đó phải cắt trục hoành ít nhất một lần. Đây là nội dung của định lý giá trị trung gian, và nó cho một cách rất
+thực tế để chứng minh phương trình có nghiệm: tìm hai điểm mà hàm trái dấu.
+
+Hơn thế, ta còn **tìm** được nghiệm: chia đôi đoạn, giữ lại nửa mà hàm vẫn đổi dấu, rồi lặp lại. Mỗi bước độ dài
+đoạn giảm một nửa; sau 20 bước, sai số nhỏ hơn một phần triệu độ dài ban đầu. Máy tính giải phương trình
+bằng những ý tưởng như vậy.
+
+Ý thứ hai: một hàm liên tục trên **đoạn đóng** $[a; b]$ luôn đạt giá trị lớn nhất và nhỏ nhất. Trên khoảng mở thì
+không chắc: $f(x) = x$ trên $(0; 1)$ tiến sát $1$ mà không bao giờ bằng $1$.
+
+## Minh hoạ tương tác
+
+Chọn một phương trình $f(x) = 0$ rồi tăng thanh "Số bước". Dải xanh là đoạn đang chứa nghiệm; hai chấm ở hai đầu
+cho biết dấu của $f$ (đỏ là âm, xanh là dương), chấm còn lại là trung điểm. Theo dõi trong bảng: độ dài đoạn giảm
+một nửa sau mỗi bước, còn trung điểm tiến dần tới nghiệm đúng. Thử phương trình của đề giữa kỳ 2026–2027: sau
+khoảng 10 bước, trung điểm đã khớp ba chữ số thập phân của nghiệm $0{,}5346\ldots$
+
+<ChiaDoi preset="can-2" />
+
+## Định nghĩa
+
+### Định lý giá trị trung gian
+
+<DinhLy tieu_de="Bolzano–Cauchy (định lý về nghiệm)">
+
+Nếu $f$ liên tục trên $[a; b]$ và $f(a)\,f(b) < 0$ thì tồn tại $c \in (a; b)$ sao cho $f(c) = 0$.
+
+</DinhLy>
+
+Ý chứng minh (chính là phương pháp chia đôi). Đặt $[a_0; b_0] = [a; b]$. Ở bước $n$, xét trung điểm $m_n$: nếu $f(m_n) = 0$
+thì xong; nếu không, chọn nửa đoạn mà $f$ vẫn trái dấu ở hai đầu, gọi là $[a_{n+1}; b_{n+1}]$. Dãy $(a_n)$ tăng, $(b_n)$ giảm,
+cả hai bị chặn và $b_n - a_n = \frac{b-a}{2^n} \to 0$, nên (bài 2.3) chúng hội tụ về cùng một số $c$. Vì $f$ liên tục,
+$f(a_n)f(b_n) \le 0$ cho qua giới hạn được $f(c)^2 \le 0$, tức $f(c) = 0$.
+
+<HeQua tieu_de="định lý giá trị trung gian">
+
+Nếu $f$ liên tục trên $[a; b]$ thì $f$ nhận mọi giá trị nằm giữa $f(a)$ và $f(b)$: với mọi $\gamma$ nằm giữa $f(a)$ và $f(b)$,
+có $c \in [a; b]$ sao cho $f(c) = \gamma$.
+
+</HeQua>
+
+(Áp dụng định lý về nghiệm cho $g(x) = f(x) - \gamma$.)
+
+<TinhChat tieu_de="sai số của phương pháp chia đôi">
+
+Sau $n$ bước, nghiệm nằm trong một đoạn độ dài $\dfrac{b - a}{2^n}$; lấy trung điểm đoạn đó làm nghiệm gần đúng thì sai số
+không vượt quá $\dfrac{b - a}{2^{n+1}}$. Muốn sai số nhỏ hơn $\varepsilon$, chỉ cần chọn $n$ với $\dfrac{b-a}{2^{n+1}} < \varepsilon$.
+
+</TinhChat>
+
+### Giá trị lớn nhất, nhỏ nhất
+
+<DinhLy tieu_de="Weierstrass">
+
+Nếu $f$ liên tục trên **đoạn** $[a; b]$ thì
+
+- $f$ bị chặn trên $[a; b]$;
+- $f$ đạt giá trị lớn nhất $M$ và giá trị nhỏ nhất $m$ trên $[a; b]$;
+- kết hợp với định lý giá trị trung gian: $f([a; b]) = [m; M]$.
+
+</DinhLy>
+
+Ý chứng minh: nếu $f$ không bị chặn, có dãy $x_n \in [a; b]$ với $|f(x_n)| > n$. Dãy $(x_n)$ bị chặn nên có dãy con hội tụ
+tới một $x_0 \in [a; b]$ (định lý Bolzano–Weierstrass, bài 2.3); do $f$ liên tục, $f$ trên dãy con đó phải hội tụ về $f(x_0)$, mâu thuẫn.
+Lập luận tương tự với dãy $f(x_n) \to \sup f$ cho thấy cận trên đúng được đạt.
+
+<LuuY tieu_de="vì sao cần đoạn đóng và bị chặn">
+
+- $f(x) = \frac1x$ liên tục trên $(0; 1]$ nhưng không bị chặn.
+- $f(x) = x$ liên tục trên $(0; 1)$, bị chặn, nhưng không đạt $\sup = 1$ và $\inf = 0$.
+- $f(x) = x$ liên tục trên $[0; +\infty)$ nhưng không có giá trị lớn nhất.
+
+</LuuY>
+
+<DinhLy tieu_de="hàm ngược của hàm liên tục đơn điệu">
+
+Nếu $f$ liên tục và tăng ngặt (hoặc giảm ngặt) trên một khoảng $I$ thì $f(I)$ là một khoảng và hàm ngược $f^{-1}: f(I) \to I$ cũng liên tục, đơn điệu cùng chiều.
+Đây là lý do $\sqrt[n]{x}$, $\ln x$, $\arcsin x$, $\arctan x$ liên tục (bài 1.2).
+
+</DinhLy>
+
+### Liên tục đều
+
+<DinhNghia tieu_de="liên tục đều">
+
+$f$ **liên tục đều** trên tập $D$ nếu
+$$\forall \varepsilon > 0,\ \exists \delta > 0:\ \forall x, y \in D,\quad |x - y| < \delta \ \Longrightarrow\ |f(x) - f(y)| < \varepsilon .$$
+
+</DinhNghia>
+
+Khác biệt với liên tục tại từng điểm: ở đây **một** $\delta$ phải dùng được cho **mọi** vị trí trên $D$; $\delta$ chỉ phụ thuộc
+$\varepsilon$. Liên tục đều suy ra liên tục, chiều ngược lại không đúng trên khoảng mở hay khoảng vô hạn.
+
+<DinhLy tieu_de="Cantor">
+
+Hàm liên tục trên đoạn $[a; b]$ thì liên tục đều trên $[a; b]$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="phương trình không giải được bằng công thức">
+
+Chứng minh phương trình $x = \cos x$ có nghiệm trong $\left(0; \frac\pi2\right)$.
+
+Đặt $g(x) = x - \cos x$, liên tục trên $\left[0; \frac\pi2\right]$. Ta có $g(0) = -1 < 0$ và $g\left(\frac\pi2\right) = \frac\pi2 > 0$.
+Theo định lý Bolzano–Cauchy, có $c \in \left(0; \frac\pi2\right)$ với $g(c) = 0$, tức $c = \cos c$. (Trong minh hoạ, chọn
+$\cos x - x$ trên $[0; 1]$: nghiệm $c \approx 0{,}739085$.)
+
+</ViDu>
+
+<ViDu tieu_de="đa thức bậc lẻ luôn có nghiệm thực">
+
+Cho $P(x) = x^3 + px + q$ với $p$, $q$ bất kỳ. Khi $x \to +\infty$ thì $P(x) \sim x^3 \to +\infty$; khi $x \to -\infty$ thì $P(x) \to -\infty$.
+Do đó có $b$ đủ lớn với $P(b) > 0$ và $a$ đủ nhỏ với $P(a) < 0$. $P$ liên tục trên $[a; b]$ nên có nghiệm. Lập luận
+y hệt cho mọi đa thức bậc lẻ.
+
+</ViDu>
+
+<ViDu tieu_de="điểm bất động">
+
+Cho $f: [0; 1] \to [0; 1]$ liên tục. Chứng minh có $c \in [0; 1]$ với $f(c) = c$.
+
+Đặt $g(x) = f(x) - x$, liên tục. $g(0) = f(0) \ge 0$ và $g(1) = f(1) - 1 \le 0$. Nếu một trong hai bằng $0$ thì xong;
+nếu không, $g(0) > 0 > g(1)$ và định lý Bolzano–Cauchy cho $c \in (0; 1)$ với $g(c) = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="cần bao nhiêu bước chia đôi">
+
+Tìm $\sqrt2$ bằng chia đôi trên $[1; 2]$ với sai số nhỏ hơn $10^{-6}$. Cần $\dfrac{1}{2^{n+1}} < 10^{-6}$, tức
+$2^{n+1} > 10^6$. Vì $2^{20} = 1\,048\,576$, chọn $n + 1 = 20$, $n = 19$ bước là đủ.
+
+</ViDu>
+
+<ViDu tieu_de="liên tục nhưng không liên tục đều">
+
+$f(x) = \frac1x$ trên $(0; 1)$. Lấy $x_n = \frac1n$, $y_n = \frac{1}{n+1}$: $|x_n - y_n| = \frac{1}{n(n+1)} \to 0$
+nhưng $|f(x_n) - f(y_n)| = 1$. Với $\varepsilon = 1$, không $\delta$ nào dùng chung được: càng gần $0$ đồ thị càng dốc.
+Định lý Cantor không áp dụng vì $(0; 1)$ không phải đoạn đóng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f$ liên tục trên $[0; 2]$, $f(0) = 3$ và $f(2) = -1$. Khẳng định nào **chắc chắn** đúng?
+
+<TracNghiem lua_chon={["Phương trình f(x) = 0 có nghiệm trong (0; 2)", "Phương trình f(x) = 0 có đúng một nghiệm trong (0; 2)", "f(1) = 1", "f giảm trên [0; 2]"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f$ liên tục trên $[0; 2]$ và $f(0)f(2) = -3 < 0$, nên theo định lý Bolzano–Cauchy có ít nhất một nghiệm trong $(0; 2)$.
+
+**Bước 2.** Định lý không nói gì về **số** nghiệm hay về tính đơn điệu: hàm có thể lên xuống nhiều lần, cắt trục hoành ba lần, và $f(1)$ có thể là bất kỳ số nào.
+
+**Kết luận.** Chỉ khẳng định thứ nhất chắc chắn đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Chứng minh phương trình $x^3 + x - 1 = 0$ có nghiệm trong $(0; 1)$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $g(x) = x^3 + x - 1$, là đa thức nên liên tục trên $[0; 1]$.
+
+**Bước 2.** $g(0) = -1 < 0$, $g(1) = 1 > 0$.
+
+**Kết luận.** $g(0)g(1) < 0$, theo định lý Bolzano–Cauchy có $c \in (0; 1)$ với $g(c) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Áp dụng phương pháp chia đôi cho $f(x) = x^2 - 2$ trên $[1; 2]$. Sau 3 bước, nghiệm nằm trong đoạn $[a_3; b_3]$. Tính $a_3$.
+
+<DapSo gia_tri="1.375" />
+
+<LoiGiai>
+
+**Bước 1.** $f(1) = -1 < 0$, $f(2) = 2 > 0$. Trung điểm $1{,}5$: $f(1{,}5) = 0{,}25 > 0$, giữ $[1; 1{,}5]$.
+
+**Bước 2.** Trung điểm $1{,}25$: $f(1{,}25) = -0{,}4375 < 0$, giữ $[1{,}25; 1{,}5]$.
+
+**Bước 3.** Trung điểm $1{,}375$: $f(1{,}375) = 1{,}890625 - 2 = -0{,}109375 < 0$, giữ $[1{,}375; 1{,}5]$.
+
+**Kết luận.** $a_3 = 1{,}375$; đoạn có độ dài $\frac18$ và chứa $\sqrt2 \approx 1{,}4142$. Kiểm tra bằng minh hoạ: đặt số bước bằng 3.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chia đôi trên $[0; 1]$. Cần ít nhất bao nhiêu bước để **độ dài** đoạn chứa nghiệm nhỏ hơn $10^{-3}$?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Sau $n$ bước, độ dài đoạn là $\dfrac{1}{2^n}$.
+
+**Bước 2.** Cần $\dfrac1{2^n} < 10^{-3}$, tức $2^n > 1000$.
+
+**Bước 3.** $2^9 = 512 < 1000 < 1024 = 2^{10}$.
+
+**Kết luận.** Ít nhất $10$ bước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh phương trình $e^x = 3 - x$ có nghiệm trong $(0; 1)$.
+
+<LoiGiai>
+
+**Bước 1.** Chuyển vế: đặt $g(x) = e^x + x - 3$, liên tục trên $[0; 1]$ (tổng của hàm mũ và đa thức).
+
+**Bước 2.** $g(0) = 1 + 0 - 3 = -2 < 0$; $g(1) = e - 2 > 0$ vì $e \approx 2{,}718$.
+
+**Kết luận.** Theo định lý Bolzano–Cauchy có $c \in (0; 1)$ với $g(c) = 0$, tức $e^c = 3 - c$. Hơn nữa $g$ tăng ngặt (tổng hai hàm tăng ngặt) nên nghiệm này là duy nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh phương trình $x^5 - 3x + 1 = 0$ có ít nhất ba nghiệm thực.
+
+<LoiGiai>
+
+**Bước 1.** $g(x) = x^5 - 3x + 1$ liên tục trên $\mathbb R$. Tính một vài giá trị:
+$g(-2) = -32 + 6 + 1 = -25$, $g(0) = 1$, $g(1) = 1 - 3 + 1 = -1$, $g(2) = 32 - 6 + 1 = 27$.
+
+**Bước 2.** $g$ đổi dấu trên ba đoạn rời nhau: $[-2; 0]$ (từ âm sang dương), $[0; 1]$ (dương sang âm), $[1; 2]$ (âm sang dương).
+
+**Bước 3.** Áp dụng định lý Bolzano–Cauchy trên từng đoạn: mỗi khoảng $(-2; 0)$, $(0; 1)$, $(1; 2)$ chứa ít nhất một nghiệm. Ba khoảng rời nhau nên ba nghiệm khác nhau.
+
+**Kết luận.** Phương trình có ít nhất ba nghiệm thực.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh rằng với mọi $m \in \mathbb R$, phương trình $m(x-1)(x-3) + x - 2 = 0$ có nghiệm trong $(1; 3)$.
+
+<LoiGiai>
+
+**Bước 1.** Cố định $m$; đặt $g(x) = m(x-1)(x-3) + x - 2$, là đa thức nên liên tục trên $[1; 3]$.
+
+**Bước 2.** Chọn hai đầu mút làm triệt tiêu số hạng chứa $m$: $g(1) = 0 + 1 - 2 = -1$ và $g(3) = 0 + 3 - 2 = 1$.
+
+**Bước 3.** $g(1)g(3) = -1 < 0$ với **mọi** $m$, nên có $c \in (1; 3)$ với $g(c) = 0$.
+
+**Kết luận.** Mẹo chung cho dạng "với mọi $m$": chọn các điểm làm phần chứa $m$ bằng $0$ hoặc luôn cùng dấu, như câu 4a đề giữa kỳ 2026–2027.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm giá trị lớn nhất và nhỏ nhất của $f(x) = x^2 - 2x$ trên $[0; 3]$. Trên khoảng $(0; 3)$, hàm có giá trị lớn nhất không?
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = (x-1)^2 - 1 \ge -1$, dấu bằng tại $x = 1 \in [0; 3]$. Vậy $\min_{[0;3]} f = -1$.
+
+**Bước 2.** Trên $[0; 3]$: $|x - 1| \le 2$, nên $(x-1)^2 \le 4$ và $f(x) \le 3$, dấu bằng tại $x = 3$. Vậy $\max_{[0; 3]} f = 3$. Định lý Weierstrass bảo đảm hai giá trị này tồn tại, và $f([0; 3]) = [-1; 3]$.
+
+**Bước 3 (khoảng mở).** Trên $(0; 3)$, $f(x) < 3$ với mọi $x$ (vì $x \ne 3$ và $x > 0$ cho $|x - 1| < 2$), nhưng $f(x) \to 3$ khi $x \to 3^-$. Vậy $\sup_{(0;3)} f = 3$ không đạt được: không có giá trị lớn nhất. Giá trị nhỏ nhất $-1$ vẫn đạt tại $x = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f$ liên tục trên $[0; 1]$ và $f(0) = f(1)$. Chứng minh có $c \in \left[0; \frac12\right]$ sao cho $f(c) = f\left(c + \frac12\right)$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $g(x) = f\left(x + \frac12\right) - f(x)$ trên $\left[0; \frac12\right]$. $g$ liên tục (hiệu và hợp của hàm liên tục, và $x + \frac12 \in [0; 1]$).
+
+**Bước 2.** $g(0) = f\left(\frac12\right) - f(0)$ và $g\left(\frac12\right) = f(1) - f\left(\frac12\right) = f(0) - f\left(\frac12\right)$, vì $f(1) = f(0)$. Do đó $g\left(\frac12\right) = -g(0)$.
+
+**Bước 3.** Nếu $g(0) = 0$ thì chọn $c = 0$. Nếu không, $g(0)\,g\left(\frac12\right) = -g(0)^2 < 0$ và định lý Bolzano–Cauchy cho $c \in \left(0; \frac12\right)$ với $g(c) = 0$.
+
+**Kết luận.** Luôn có $c$ như yêu cầu. Diễn giải: nếu nhiệt độ lúc 0 giờ và 24 giờ bằng nhau, có hai thời điểm cách nhau đúng 12 giờ có cùng nhiệt độ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh $f(x) = x^2$ liên tục nhưng **không** liên tục đều trên $\mathbb R$. Nó có liên tục đều trên $[0; 10]$ không?
+
+<LoiGiai>
+
+**Bước 1.** $x^2$ là đa thức nên liên tục trên $\mathbb R$.
+
+**Bước 2 (phủ định định nghĩa).** Không liên tục đều nghĩa là: có $\varepsilon > 0$ sao cho với mọi $\delta > 0$ đều có $x, y$ với $|x - y| < \delta$ mà $|f(x) - f(y)| \ge \varepsilon$.
+
+**Bước 3.** Chọn $\varepsilon = 1$. Lấy $x_n = n + \frac1n$, $y_n = n$. Khi đó $|x_n - y_n| = \frac1n \to 0$, nhưng $x_n^2 - y_n^2 = 2 + \frac{1}{n^2} \ge 2 > 1$. Với $\delta > 0$ bất kỳ, chọn $n > \frac1\delta$ là được cặp vi phạm.
+
+**Bước 4.** Trên $[0; 10]$: theo định lý Cantor, $f$ liên tục trên đoạn nên liên tục đều. Có thể thấy trực tiếp: $|x^2 - y^2| = |x - y|\,|x + y| \le 20|x - y|$, nên chọn $\delta = \frac{\varepsilon}{20}$ dùng chung cho mọi $x$, $y$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên kiểm tra tính liên tục">
+
+$f(x) = \frac1x$ có $f(-1) = -1 < 0 < 1 = f(1)$ nhưng không có nghiệm trong $(-1; 1)$: $f$ không liên tục tại $0$. Luôn nêu rõ "hàm liên tục trên đoạn" trước khi dùng định lý.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận có đúng một nghiệm">
+
+Định lý Bolzano–Cauchy chỉ cho **ít nhất một** nghiệm. Muốn nói duy nhất phải chứng minh thêm, chẳng hạn hàm đơn điệu ngặt trên đoạn đó.
+
+</SaiLam>
+
+<SaiLam tieu_de="f(a)f(b) dương nên vô nghiệm">
+
+Chiều ngược của định lý sai: $f(x) = x^2 - \frac14$ có $f(-1)f(1) > 0$ nhưng có hai nghiệm $\pm\frac12$ trong $(-1; 1)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Weierstrass trên khoảng mở">
+
+Định lý Weierstrass cần đoạn **đóng và bị chặn**. Trên $(0; 1)$ hay $[0; +\infty)$, hàm liên tục có thể không có giá trị lớn nhất hoặc nhỏ nhất; khi đó phải dùng $\sup$, $\inf$ và kiểm tra có đạt hay không.
+
+</SaiLam>
