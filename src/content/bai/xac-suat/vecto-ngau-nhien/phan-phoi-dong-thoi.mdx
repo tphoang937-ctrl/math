@@ -1,0 +1,519 @@
+---
+mo_ta: Vectơ ngẫu nhiên hai chiều, hàm phân phối đồng thời, bảng phân phối đồng thời và mật độ đồng thời; phân phối biên, tính độc lập của hai biến ngẫu nhiên, phân phối có điều kiện và phân phối của tổng.
+thoi_luong: 90
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 3, mục 3.5 Joint distributions, tr. 71–76; Chương 4, mục 4.2 Sums of Independent Random Variables, tr. 85–89"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, §1.3 Phân phối xác suất của biến ngẫu nhiên và §1.5 Các biến ngẫu nhiên độc lập"
+cap_nhat: 2026-12-06
+---
+
+import BangDongThoi from '../../../../components/tuong-tac/xac-suat/BangDongThoi.tsx';
+import MatDoDongThoi from '../../../../components/tuong-tac/xac-suat/MatDoDongThoi.tsx';
+
+## Trực giác
+
+Một biến ngẫu nhiên chỉ mô tả **một** con số. Nhưng câu hỏi thú vị thường liên quan tới **nhiều** con số cùng lúc: chiều cao và cân nặng của một người, số giờ tự học và điểm thi, giá hai cổ phiếu trong cùng một ngày. Biết riêng phân phối của từng đại lượng chưa đủ để trả lời "người cao thì có xu hướng nặng hơn không?". Cần **phân phối đồng thời**: xác suất để cặp $(X, Y)$ rơi vào từng vùng của mặt phẳng.
+
+- **Rời rạc**: phân phối đồng thời là một **bảng hai chiều**, ô hàng $x_i$ cột $y_j$ ghi $P(X = x_i, Y = y_j)$. Cộng theo hàng được phân phối của $X$, cộng theo cột được phân phối của $Y$: hai phân phối này nằm ở **lề** bảng nên gọi là **phân phối biên**.
+- **Liên tục**: thay bảng bằng một **mặt mật độ** $z = f(x, y)$ trên mặt phẳng. Xác suất để $(X, Y)$ rơi vào miền $D$ là **thể tích** dưới mặt trên $D$, tức một tích phân kép. Mật độ biên của $X$ thu được bằng cách "ép" mặt mật độ dọc theo trục $y$: tích phân theo $y$.
+- **Độc lập** nghĩa là bảng (hoặc mặt mật độ) là **tích** của hai biên: mỗi ô bằng tích hai số ở lề. Khi đó biết $X$ không cho thêm thông tin gì về $Y$.
+
+Điều quan trọng: từ phân phối đồng thời suy ra được hai phân phối biên, nhưng **ngược lại thì không**. Hai bảng rất khác nhau có thể có cùng hai lề.
+
+Trong khoa học dữ liệu, bảng phân phối đồng thời chính là **bảng chéo** (`pd.crosstab(..., normalize='all')`), lấy biên là cộng theo một trục (`P.sum(axis=1)`). Bộ phân loại Naive Bayes giả thiết các đặc trưng độc lập (có điều kiện theo lớp), tức là thay phân phối đồng thời nhiều chiều, rất khó ước lượng, bằng tích các phân phối một chiều.
+
+## Minh hoạ tương tác
+
+**Bảng rời rạc.** Bấm $+$/$-$ ở từng ô để đổi trọng số (xác suất là trọng số chia tổng). Quan sát hai lề thay đổi theo, và dòng kiểm tra độc lập so sánh ô $(0, 0)$ với tích hai số ở lề. Bấm "Làm cho độc lập": bảng được thay bằng tích hai biên, mọi ô khớp và hiệp phương sai về 0. Chọn hàng $X = 0$ hay $X = 1$ để xem phân phối có điều kiện của $Y$: đó là hàng tương ứng chia cho tổng của hàng.
+
+<BangDongThoi client:visible />
+
+**Mật độ liên tục.** Chọn một mật độ đồng thời trên hình vuông $[0; 1]^2$ và một biến cố. Kéo $a$, $b$ (hoặc $t$) để tô miền và đọc xác suất là tích phân kép trên miền đó. So sánh mật độ $x + y$ với $4xy$: cả hai không độc lập trông như nhau trên bản đồ nhiệt, nhưng chỉ $4xy$ tách được thành tích $f_X(x) f_Y(y)$. Với mật độ trên tam giác, chú ý mật độ biên $f_Y(y) = 2(1 - y)$ phải lấy tích phân theo $x$ từ $y$ đến $1$, không phải từ $0$ đến $1$.
+
+<MatDoDongThoi client:visible mau="tong" su_kien="goc" a={0.5} b={0.5} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="vectơ ngẫu nhiên và hàm phân phối đồng thời">
+
+Cho hai biến ngẫu nhiên $X$, $Y$ trên cùng một không gian xác suất. Cặp $(X, Y)$ gọi là một **vectơ ngẫu nhiên hai chiều**. Hàm
+
+$$
+F(x, y) = P(X \le x,\ Y \le y), \qquad (x, y) \in \mathbb R^2
+$$
+
+gọi là **hàm phân phối đồng thời** của $(X, Y)$. Hàm phân phối của riêng $X$, $Y$ (ký hiệu $F_X$, $F_Y$) gọi là các **hàm phân phối biên**.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của hàm phân phối đồng thời">
+
+1. $0 \le F(x, y) \le 1$, $F$ không giảm theo từng biến.
+2. $F(x, y) \to 0$ khi $x \to -\infty$ hoặc $y \to -\infty$; $F(x, y) \to 1$ khi cả $x, y \to +\infty$.
+3. $F_X(x) = \lim_{y \to +\infty} F(x, y)$ và $F_Y(y) = \lim_{x \to +\infty} F(x, y)$.
+4. Với $a < b$, $c < d$: $P(a < X \le b,\ c < Y \le d) = F(b, d) - F(a, d) - F(b, c) + F(a, c)$.
+
+</TinhChat>
+
+**Ý chứng minh 3 và 4.** Các biến cố $\{X \le x, Y \le n\}$ tăng theo $n$ và hợp của chúng là $\{X \le x\}$, nên theo tính liên tục của xác suất $F(x, n) \to P(X \le x)$. Với 4, đặt $A = \{X \le b, Y \le d\}$; bỏ đi hai biến cố $\{X \le a, Y \le d\}$ và $\{X \le b, Y \le c\}$, phần giao $\{X \le a, Y \le c\}$ của chúng bị trừ hai lần nên cộng lại một lần (bao hàm – loại trừ).
+
+### Trường hợp rời rạc
+
+<DinhNghia tieu_de="bảng phân phối đồng thời">
+
+$(X, Y)$ **rời rạc** nếu $X$ nhận các giá trị $x_1, x_2, \dots$ và $Y$ nhận các giá trị $y_1, y_2, \dots$ (hữu hạn hoặc đếm được). Phân phối đồng thời cho bởi bảng
+
+$$
+p_{ij} = P(X = x_i,\ Y = y_j), \qquad p_{ij} \ge 0, \qquad \sum_i \sum_j p_{ij} = 1 .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="phân phối biên rời rạc">
+
+$$
+P(X = x_i) = \sum_j p_{ij}, \qquad P(Y = y_j) = \sum_i p_{ij} .
+$$
+
+Tổng quát, với mọi tập $D \subset \mathbb R^2$: $P\big((X, Y) \in D\big) = \sum_{(x_i, y_j) \in D} p_{ij}$.
+
+</DinhLy>
+
+**Chứng minh.** Các biến cố $\{Y = y_j\}$, $j = 1, 2, \dots$ đôi một xung khắc và có hợp là $\Omega$ (một hệ đầy đủ). Theo tính cộng tính đếm được, $P(X = x_i) = \sum_j P(X = x_i, Y = y_j)$. Công thức thứ hai tương tự; công thức cho $D$ cũng do $\{(X, Y) \in D\}$ là hợp xung khắc của các $\{X = x_i, Y = y_j\}$ với $(x_i, y_j) \in D$.
+
+### Trường hợp liên tục
+
+<DinhNghia tieu_de="mật độ đồng thời">
+
+$(X, Y)$ **liên tục** với **mật độ đồng thời** $f$ nếu $f(x, y) \ge 0$, $\iint_{\mathbb R^2} f(x, y)\, dx\, dy = 1$ và với mọi miền $D$ (đủ "đẹp" để tích phân kép có nghĩa)
+
+$$
+P\big((X, Y) \in D\big) = \iint_D f(x, y)\, dx\, dy .
+$$
+
+Khi đó $F(x, y) = \int_{-\infty}^{x}\int_{-\infty}^{y} f(u, v)\, dv\, du$ và tại các điểm $f$ liên tục: $f(x, y) = \dfrac{\partial^2 F}{\partial x\, \partial y}(x, y)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="mật độ biên">
+
+Nếu $(X, Y)$ có mật độ đồng thời $f$ thì $X$ và $Y$ là các biến ngẫu nhiên liên tục với mật độ
+
+$$
+f_X(x) = \int_{-\infty}^{+\infty} f(x, y)\, dy, \qquad f_Y(y) = \int_{-\infty}^{+\infty} f(x, y)\, dx .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Lấy $D = \{(u, v) : u \le x\}$. Theo định nghĩa và định lý Fubini (cho hàm không âm),
+
+$$
+F_X(x) = P(X \le x) = \int_{-\infty}^{x} \left( \int_{-\infty}^{+\infty} f(u, v)\, dv \right) du = \int_{-\infty}^{x} g(u)\, du, \quad g(u) = \int_{-\infty}^{+\infty} f(u, v)\, dv .
+$$
+
+Hàm $g \ge 0$ có tích phân trên $\mathbb R$ bằng 1, và $F_X$ là tích phân của $g$ từ $-\infty$ tới $x$: theo định nghĩa ở bài hàm mật độ, $g$ chính là mật độ của $X$.
+
+<LuuY tieu_de="cận tích phân theo giá của mật độ">
+
+Khi $f$ chỉ khác 0 trên một miền không phải hình chữ nhật, cận của tích phân biên **phụ thuộc biến còn lại**. Ví dụ $f = 2$ trên tam giác $0 \le y \le x \le 1$: với $x$ cố định, $f(x, y) \ne 0$ khi $0 \le y \le x$, nên $f_X(x) = \int_0^x 2\, dy = 2x$; với $y$ cố định, $f \ne 0$ khi $y \le x \le 1$, nên $f_Y(y) = \int_y^1 2\, dx = 2(1 - y)$. Luôn vẽ miền trước khi viết cận.
+
+</LuuY>
+
+### Tính độc lập
+
+<DinhNghia tieu_de="hai biến ngẫu nhiên độc lập">
+
+$X$ và $Y$ **độc lập** nếu với mọi khoảng (tổng quát hơn: mọi tập Borel) $A, B \subset \mathbb R$,
+
+$$
+P(X \in A,\ Y \in B) = P(X \in A)\, P(Y \in B) .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="các tiêu chuẩn độc lập">
+
+1. $X, Y$ độc lập khi và chỉ khi $F(x, y) = F_X(x) F_Y(y)$ với mọi $(x, y)$.
+2. Trường hợp rời rạc: $X, Y$ độc lập khi và chỉ khi $p_{ij} = P(X = x_i)\, P(Y = y_j)$ với **mọi** $i, j$.
+3. Trường hợp liên tục: $X, Y$ độc lập khi và chỉ khi $f(x, y) = f_X(x) f_Y(y)$ (tại mọi điểm, trừ một tập có diện tích 0).
+4. (Tiêu chuẩn tách biến) Nếu $f(x, y) = g(x) h(y)$ với $g, h \ge 0$ **trên toàn mặt phẳng** thì $X, Y$ độc lập, và $f_X$, $f_Y$ tỉ lệ với $g$, $h$.
+
+</DinhLy>
+
+**Chứng minh 2.** Chiều thuận: lấy $A = \{x_i\}$, $B = \{y_j\}$. Chiều đảo: với $A, B$ bất kỳ,
+
+$$
+P(X \in A, Y \in B) = \sum_{x_i \in A} \sum_{y_j \in B} p_{ij} = \sum_{x_i \in A} P(X = x_i) \sum_{y_j \in B} P(Y = y_j) = P(X \in A)\, P(Y \in B) .
+$$
+
+**Chứng minh 4.** Đặt $G = \int g$, $H = \int h$; từ $\iint f = 1$ có $GH = 1$. Khi đó $f_X(x) = \int g(x) h(y)\, dy = g(x) H$, $f_Y(y) = h(y) G$, nên $f_X(x) f_Y(y) = g(x) h(y)\, GH = f(x, y)$; áp dụng 3. Chứng minh 1 và 3 cần công cụ của lý thuyết độ đo (định lý về $\pi$-hệ), ta thừa nhận.
+
+<LuuY tieu_de="giá của mật độ phải là hình chữ nhật">
+
+Trong tiêu chuẩn tách biến, đẳng thức $f = g(x) h(y)$ phải đúng **trên toàn mặt phẳng**, kể cả chỗ $f = 0$. Mật độ $f(x, y) = 8xy$ trên tam giác $0 \le y \le x \le 1$ trông như tích, nhưng thực ra $f(x, y) = 8xy \cdot \mathbf 1_{\{y \le x\}}$, và hàm chỉ thị $\mathbf 1_{\{y \le x\}}$ không tách được. Nếu $X, Y$ độc lập thì tập điểm có $f > 0$ phải (gần như) là một tích $A \times B$: biết $X = 0{,}1$ mà $Y$ vẫn lấy được mọi giá trị nó có thể lấy.
+
+</LuuY>
+
+### Phân phối có điều kiện và hàm của vectơ ngẫu nhiên
+
+<DinhNghia tieu_de="phân phối có điều kiện">
+
+- Rời rạc: với $P(X = x_i) > 0$, $\quad P(Y = y_j \mid X = x_i) = \dfrac{p_{ij}}{P(X = x_i)}$.
+- Liên tục: với $f_X(x) > 0$, **mật độ có điều kiện** của $Y$ khi $X = x$ là $\quad f_{Y \mid X}(y \mid x) = \dfrac{f(x, y)}{f_X(x)}$.
+
+Kỳ vọng có điều kiện: $E(Y \mid X = x_i) = \sum_j y_j P(Y = y_j \mid X = x_i)$, hoặc $E(Y \mid X = x) = \int y\, f_{Y \mid X}(y \mid x)\, dy$.
+
+</DinhNghia>
+
+Phân phối có điều kiện của $Y$ khi $X = x_i$ là **hàng** $i$ của bảng chia cho tổng hàng; về hình học, mật độ có điều kiện là **lát cắt** của mặt mật độ tại $x$, chuẩn hoá để diện tích bằng 1. Nếu $X, Y$ độc lập thì mọi hàng (mọi lát cắt) có cùng hình dạng, bằng phân phối biên của $Y$.
+
+<DinhLy tieu_de="kỳ vọng của hàm hai biến">
+
+Với hàm $g : \mathbb R^2 \to \mathbb R$ (sao cho tổng hoặc tích phân hội tụ tuyệt đối):
+
+$$
+E\, g(X, Y) = \sum_i \sum_j g(x_i, y_j)\, p_{ij} \qquad \text{hoặc} \qquad E\, g(X, Y) = \iint g(x, y) f(x, y)\, dx\, dy .
+$$
+
+Hệ quả: $E(X + Y) = E(X) + E(Y)$ luôn đúng; nếu $X, Y$ độc lập thì $E(XY) = E(X)\, E(Y)$.
+
+</DinhLy>
+
+**Chứng minh hệ quả (rời rạc).** Với $g = x + y$: $\sum_{i,j}(x_i + y_j) p_{ij} = \sum_i x_i \sum_j p_{ij} + \sum_j y_j \sum_i p_{ij} = E(X) + E(Y)$. Với $g = xy$ và $p_{ij} = p_{i\cdot}\, p_{\cdot j}$ (ký hiệu tắt hai biên): $\sum_{i,j} x_i y_j\, p_{i\cdot}\, p_{\cdot j} = \big(\sum_i x_i p_{i\cdot}\big)\big(\sum_j y_j p_{\cdot j}\big)$. Trường hợp liên tục giống hệt, thay tổng bằng tích phân.
+
+<DinhLy tieu_de="phân phối của tổng (tích chập)">
+
+Đặt $Z = X + Y$.
+
+- Rời rạc: $P(Z = z) = \sum_i P(X = x_i,\ Y = z - x_i)$; nếu độc lập thì $P(Z = z) = \sum_i P(X = x_i)\, P(Y = z - x_i)$.
+- Liên tục, $X, Y$ độc lập với mật độ $f_X, f_Y$: $\quad f_Z(z) = \displaystyle\int_{-\infty}^{+\infty} f_X(x)\, f_Y(z - x)\, dx$.
+
+</DinhLy>
+
+**Chứng minh (liên tục).** $F_Z(z) = \iint_{x + y \le z} f_X(x) f_Y(y)\, dy\, dx = \int_{-\infty}^{+\infty} f_X(x) F_Y(z - x)\, dx$. Đạo hàm theo $z$ dưới dấu tích phân (hợp lệ khi $f_Y$ bị chặn, liên tục; trường hợp chung dùng Fubini) cho $f_Z(z) = \int f_X(x) f_Y(z - x)\, dx$.
+
+## Ví dụ
+
+<ViDu tieu_de="bảng phân phối đồng thời: biên, độc lập, điều kiện, tổng">
+
+$X \in \{0, 1\}$, $Y \in \{0, 1, 2\}$ có bảng (đây là bảng ban đầu của minh hoạ):
+
+| $X \backslash Y$ | 0 | 1 | 2 | $P(X = x)$ |
+|---|---|---|---|---|
+| 0 | 0,1 | 0,2 | 0,1 | 0,4 |
+| 1 | 0,2 | 0,1 | 0,3 | 0,6 |
+| $P(Y = y)$ | 0,3 | 0,3 | 0,4 | 1 |
+
+- **Biên**: cộng hàng được $P(X = 0) = 0{,}4$, $P(X = 1) = 0{,}6$; cộng cột được $0{,}3;\ 0{,}3;\ 0{,}4$.
+- **Độc lập?** $P(X = 0, Y = 0) = 0{,}1$ nhưng $P(X = 0) P(Y = 0) = 0{,}12$. Một ô sai là đủ: $X, Y$ **không** độc lập.
+- **Điều kiện**: hàng $X = 1$ chia cho $0{,}6$: $P(Y = 0 \mid X = 1) = \tfrac13$, $P(Y = 1 \mid X = 1) = \tfrac16$, $P(Y = 2 \mid X = 1) = \tfrac12$. Do đó $E(Y \mid X = 1) = 0 \cdot \tfrac13 + 1 \cdot \tfrac16 + 2 \cdot \tfrac12 = \tfrac76$, trong khi $E(Y \mid X = 0) = \dfrac{0{,}2 + 0{,}2}{0{,}4} = 1$.
+- **Tổng** $Z = X + Y$: $P(Z = 0) = 0{,}1$; $P(Z = 1) = p_{01} + p_{10} = 0{,}4$; $P(Z = 2) = p_{02} + p_{11} = 0{,}2$; $P(Z = 3) = p_{12} = 0{,}3$. Kiểm tra: tổng bằng 1, và $E(Z) = 0{,}4 + 0{,}4 + 0{,}9 = 1{,}7 = E(X) + E(Y) = 0{,}6 + 1{,}1$.
+
+</ViDu>
+
+<ViDu tieu_de="bốc hai bi không hoàn lại">
+
+Hộp có 3 bi đỏ, 2 bi xanh; bốc lần lượt 2 bi không hoàn lại. $X = 1$ nếu bi thứ nhất đỏ (0 nếu xanh), $Y = 1$ nếu bi thứ hai đỏ. Theo công thức nhân:
+
+| $X \backslash Y$ | 0 | 1 | $P(X = x)$ |
+|---|---|---|---|
+| 0 | $\tfrac25 \cdot \tfrac14 = \tfrac{1}{10}$ | $\tfrac25 \cdot \tfrac34 = \tfrac{3}{10}$ | $\tfrac25$ |
+| 1 | $\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$ | $\tfrac35 \cdot \tfrac24 = \tfrac{3}{10}$ | $\tfrac35$ |
+| $P(Y = y)$ | $\tfrac25$ | $\tfrac35$ | 1 |
+
+Biên của $Y$ **giống hệt** biên của $X$: không biết bi thứ nhất thì bi thứ hai đỏ với xác suất $\tfrac35$, như bi thứ nhất. Nhưng $X, Y$ không độc lập: $P(X = 1, Y = 1) = 0{,}3 \ne \tfrac35 \cdot \tfrac35 = 0{,}36$. Nếu bốc **có hoàn lại** thì bảng là tích hai biên và $X, Y$ độc lập.
+
+</ViDu>
+
+<ViDu tieu_de="mật độ f(x, y) = x + y trên hình vuông đơn vị">
+
+Cho $f(x, y) = x + y$ với $0 \le x, y \le 1$ (bằng 0 ngoài hình vuông).
+
+- **Là mật độ**: $f \ge 0$ và $\int_0^1\!\int_0^1 (x + y)\, dy\, dx = \int_0^1 \left(x + \tfrac12\right) dx = 1$.
+- **Biên**: $f_X(x) = \int_0^1 (x + y)\, dy = x + \tfrac12$ trên $[0; 1]$; tương tự $f_Y(y) = y + \tfrac12$.
+- **Không độc lập**: $f_X(0) f_Y(0) = \tfrac14 \ne f(0, 0) = 0$; $f$ liên tục nên sai khác này giữ trên cả một lân cận (diện tích dương).
+- $P\left(X \le \tfrac12, Y \le \tfrac12\right) = \int_0^{1/2}\!\int_0^{1/2} (x + y)\, dy\, dx = \int_0^{1/2} \left(\tfrac x2 + \tfrac18\right) dx = \tfrac1{16} + \tfrac1{16} = \tfrac18$.
+- $P(X + Y \le 1) = \int_0^1 \int_0^{1 - x} (x + y)\, dy\, dx = \int_0^1 \left[x(1 - x) + \tfrac{(1 - x)^2}{2}\right] dx = \int_0^1 \frac{1 - x^2}{2}\, dx = \tfrac13$.
+
+Hai giá trị $0{,}125$ và $0{,}3333$ đọc được trên minh hoạ (chọn biến cố tương ứng).
+
+</ViDu>
+
+<ViDu tieu_de="mật độ trên tam giác và phân phối có điều kiện">
+
+$f(x, y) = k$ trên tam giác $T = \{0 \le y \le x \le 1\}$, bằng 0 ngoài $T$.
+
+**Hằng số.** Diện tích $T$ là $\tfrac12$ nên $k \cdot \tfrac12 = 1$, $k = 2$.
+
+**Biên.** $f_X(x) = \int_0^x 2\, dy = 2x$, $f_Y(y) = \int_y^1 2\, dx = 2(1 - y)$, đều trên $[0; 1]$. Không độc lập: giá là tam giác, không phải hình chữ nhật (chẳng hạn $f(0{,}1;\ 0{,}9) = 0$ nhưng $f_X(0{,}1) f_Y(0{,}9) = 0{,}04 > 0$).
+
+**Điều kiện.** Với $0 < x \le 1$: $f_{Y \mid X}(y \mid x) = \dfrac{2}{2x} = \dfrac1x$ trên $[0; x]$. Vậy biết $X = x$ thì $Y \sim U[0; x]$, $E(Y \mid X = x) = \dfrac x2$. Chẳng hạn $P(Y \le 0{,}5 \mid X = 0{,}8) = \dfrac{0{,}5}{0{,}8} = 0{,}625$.
+
+**Một xác suất.** $P(X + Y \le 1)$: miền là tam giác đỉnh $(0, 0)$, $(1, 0)$, $\left(\tfrac12, \tfrac12\right)$, diện tích $\tfrac14$, nên xác suất $= 2 \cdot \tfrac14 = \tfrac12$.
+
+</ViDu>
+
+<ViDu tieu_de="bài toán hẹn gặp">
+
+Hai bạn hẹn gặp nhau trong khoảng 12 giờ đến 13 giờ; mỗi người đến vào một thời điểm ngẫu nhiên đều trong khoảng đó, độc lập nhau, và chờ người kia tối đa 15 phút rồi đi. Tính xác suất hai người gặp nhau.
+
+**Mô hình.** Đo thời gian đến bằng phút sau 12 giờ: $X, Y \sim U[0; 60]$ độc lập, nên mật độ đồng thời là tích $\dfrac{1}{60} \cdot \dfrac{1}{60}$ trên hình vuông $[0; 60]^2$: xác suất của một miền bằng **diện tích miền chia cho** $3600$.
+
+**Miền.** Gặp nhau khi $|X - Y| \le 15$: hình vuông bỏ đi hai tam giác vuông cân cạnh $45$ ở hai góc.
+
+$$
+P(|X - Y| \le 15) = \frac{3600 - 45^2}{3600} = 1 - \left(\frac{45}{60}\right)^2 = \frac{7}{16} = 0{,}4375 .
+$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$(X, Y)$ có bảng phân phối đồng thời
+
+| $X \backslash Y$ | 0 | 1 | 2 |
+|---|---|---|---|
+| 1 | 0,10 | 0,15 | $k$ |
+| 2 | 0,20 | 0,25 | 0,10 |
+
+Tìm $k$.
+
+<DapSo gia_tri="0.2" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng mọi ô bằng 1: $0{,}10 + 0{,}15 + k + 0{,}20 + 0{,}25 + 0{,}10 = 1$.
+
+**Bước 2.** $0{,}80 + k = 1$ nên $k = 0{,}2$ (thoả $k \ge 0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với bảng ở bài 1 (đã có $k = 0{,}2$), tính $P(Y = 1)$ và $P(X = 1)$. Nhập $P(Y = 1)$.
+
+<DapSo gia_tri="0.4" />
+
+<LoiGiai>
+
+**Bước 1.** Biên của $Y$: cộng theo cột $Y = 1$: $P(Y = 1) = 0{,}15 + 0{,}25 = 0{,}4$.
+
+**Bước 2.** Biên của $X$: cộng theo hàng $X = 1$: $P(X = 1) = 0{,}10 + 0{,}15 + 0{,}20 = 0{,}45$ (và $P(X = 2) = 0{,}55$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với bảng ở bài 1, tính $P(X = 2 \mid Y = 0)$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** $P(Y = 0) = 0{,}10 + 0{,}20 = 0{,}30$.
+
+**Bước 2.** $P(X = 2 \mid Y = 0) = \dfrac{P(X = 2, Y = 0)}{P(Y = 0)} = \dfrac{0{,}20}{0{,}30} = \dfrac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với bảng ở bài 1, $X$ và $Y$ có độc lập không?
+
+<TracNghiem lua_chon={["Độc lập", "Không độc lập", "Không đủ dữ kiện để kết luận"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Cần kiểm tra $p_{ij} = P(X = x_i) P(Y = y_j)$ với mọi ô. Biên: $P(X = 1) = 0{,}45$, $P(Y = 0) = 0{,}3$.
+
+**Bước 2.** Ô $(1, 0)$: $P(X = 1) P(Y = 0) = 0{,}135 \ne 0{,}10$. Chỉ cần một ô sai là kết luận **không độc lập**.
+
+**Lưu ý.** Bảng đồng thời chứa đủ thông tin để kết luận: "không đủ dữ kiện" chỉ đúng khi ta chỉ biết hai biên.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$(X, Y)$ có mật độ $f(x, y) = c\, x y^2$ với $0 \le x \le 1$, $0 \le y \le 2$ (bằng 0 ở ngoài). Tìm $c$.
+
+<DapSo gia_tri="3/4" />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện $\iint f = 1$. Miền là hình chữ nhật và hàm dưới dấu tích phân tách biến, nên
+
+$$
+\int_0^1\!\int_0^2 c\, x y^2\, dy\, dx = c \int_0^1 x\, dx \int_0^2 y^2\, dy = c \cdot \frac12 \cdot \frac83 = \frac{4c}{3} .
+$$
+
+**Bước 2.** $\dfrac{4c}{3} = 1$ nên $c = \dfrac34$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Với mật độ ở bài 5, tìm hai mật độ biên, cho biết $X, Y$ có độc lập không, rồi tính $P\left(X < \tfrac12,\ Y > 1\right)$.
+
+<DapSo gia_tri="7/32" />
+
+<LoiGiai>
+
+**Bước 1 – biên.** $f_X(x) = \int_0^2 \tfrac34 x y^2\, dy = \tfrac34 x \cdot \tfrac83 = 2x$ trên $[0; 1]$; $f_Y(y) = \int_0^1 \tfrac34 x y^2\, dx = \tfrac38 y^2$ trên $[0; 2]$.
+
+**Bước 2 – độc lập.** $f_X(x) f_Y(y) = 2x \cdot \tfrac38 y^2 = \tfrac34 x y^2 = f(x, y)$ trên hình chữ nhật, và cả hai vế bằng 0 ngoài nó. Vậy $X, Y$ độc lập.
+
+**Bước 3 – xác suất.** Nhờ độc lập:
+
+$$
+P\left(X < \tfrac12\right) = \int_0^{1/2} 2x\, dx = \tfrac14, \qquad P(Y > 1) = \int_1^2 \tfrac38 y^2\, dy = \tfrac18 (8 - 1) = \tfrac78 ,
+$$
+
+nên $P\left(X < \tfrac12, Y > 1\right) = \tfrac14 \cdot \tfrac78 = \tfrac{7}{32} \approx 0{,}2188$.
+
+**Kiểm tra bằng tích phân kép.** $\int_0^{1/2}\!\int_1^2 \tfrac34 x y^2\, dy\, dx = \tfrac34 \cdot \tfrac18 \cdot \tfrac73 = \tfrac{7}{32}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$(X, Y)$ có mật độ $f(x, y) = 6(1 - y)$ trên miền $0 \le x \le y \le 1$ (bằng 0 ở ngoài). Tìm mật độ biên của $X$ và tính $E(X)$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1 – vẽ miền.** Miền là tam giác đỉnh $(0, 0)$, $(0, 1)$, $(1, 1)$. Với $x \in [0; 1]$ cố định, $y$ chạy từ $x$ đến $1$.
+
+**Bước 2 – kiểm tra là mật độ.** $\int_0^1\!\int_0^y 6(1 - y)\, dx\, dy = \int_0^1 6y(1 - y)\, dy = 3 - 2 = 1$.
+
+**Bước 3 – biên của X.** $f_X(x) = \int_x^1 6(1 - y)\, dy = \big[-3(1 - y)^2\big]_x^1 = 3(1 - x)^2$ trên $[0; 1]$.
+
+**Bước 4 – kỳ vọng.** $E(X) = \int_0^1 3x(1 - x)^2\, dx = 3\left(\tfrac12 - \tfrac23 + \tfrac14\right) = 3 \cdot \tfrac{1}{12} = \tfrac14$.
+
+**Kiểm tra bằng tích phân kép.** $E(X) = \int_0^1\!\int_0^y x \cdot 6(1 - y)\, dx\, dy = \int_0^1 3y^2(1 - y)\, dy = 3\left(\tfrac13 - \tfrac14\right) = \tfrac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Hai người hẹn gặp trong khoảng 7 giờ đến 8 giờ, mỗi người đến vào một thời điểm ngẫu nhiên đều trong khoảng đó, độc lập nhau, và chờ tối đa 20 phút. Tính xác suất họ gặp nhau.
+
+<DapSo gia_tri="5/9" />
+
+<LoiGiai>
+
+**Bước 1.** $X, Y \sim U[0; 60]$ (phút sau 7 giờ) độc lập: mật độ đồng thời bằng $\tfrac{1}{3600}$ trên hình vuông $[0; 60]^2$, xác suất là diện tích chia $3600$.
+
+**Bước 2.** Gặp nhau khi $|X - Y| \le 20$. Phần bù gồm hai tam giác vuông cân cạnh $40$, tổng diện tích $40^2 = 1600$.
+
+**Bước 3.** $P = \dfrac{3600 - 1600}{3600} = \dfrac59 \approx 0{,}5556$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+$X, Y$ độc lập, cùng phân phối mũ $\mathrm{Exp}(1)$. Tìm mật độ của $Z = X + Y$ và tính $P(Z \le 1)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.2642" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 – tích chập.** $f_X(x) = e^{-x}$ khi $x \ge 0$. Với $z > 0$, tích $f_X(x) f_Y(z - x)$ khác 0 khi $x \ge 0$ và $z - x \ge 0$, tức $0 \le x \le z$:
+
+$$
+f_Z(z) = \int_0^z e^{-x} e^{-(z - x)}\, dx = \int_0^z e^{-z}\, dx = z e^{-z}, \qquad z \ge 0 .
+$$
+
+(Với $z < 0$ thì $f_Z(z) = 0$.) Đây là phân phối Gamma với tham số hình dạng 2.
+
+**Bước 2 – xác suất.** Tích phân từng phần:
+
+$$
+P(Z \le 1) = \int_0^1 z e^{-z}\, dz = \big[-z e^{-z} - e^{-z}\big]_0^1 = 1 - 2e^{-1} \approx 0{,}2642 .
+$$
+
+**Kiểm tra bằng tích phân kép.** $P(X + Y \le 1) = \int_0^1 e^{-x}\big(1 - e^{-(1 - x)}\big) dx = (1 - e^{-1}) - e^{-1} = 1 - 2e^{-1}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Giả sử $(X, Y)$ có mật độ $f(x, y) = g(x) h(y)$ với $g, h \ge 0$ là các hàm khả tích trên $\mathbb R$. Chứng minh $X$ và $Y$ độc lập, và $f_X = \dfrac{g}{\int g}$. Áp dụng: vì sao mật độ $f(x, y) = 8xy$ trên tam giác $0 \le y \le x \le 1$ **không** thoả giả thiết này?
+
+<LoiGiai>
+
+**Bước 1 – hằng số.** Đặt $G = \int_{\mathbb R} g$, $H = \int_{\mathbb R} h$. Theo Fubini, $1 = \iint g(x) h(y)\, dx\, dy = GH$, nên $G, H > 0$ và $GH = 1$.
+
+**Bước 2 – biên.** $f_X(x) = \int g(x) h(y)\, dy = g(x) H = \dfrac{g(x)}{G}$, tương tự $f_Y(y) = \dfrac{h(y)}{H}$.
+
+**Bước 3 – độc lập.** $f_X(x) f_Y(y) = \dfrac{g(x) h(y)}{GH} = g(x) h(y) = f(x, y)$ với mọi $(x, y)$. Theo tiêu chuẩn độc lập cho mật độ, $X, Y$ độc lập.
+
+**Bước 4 – áp dụng.** Trên toàn mặt phẳng, $f(x, y) = 8xy \cdot \mathbf 1_{\{0 \le y \le x \le 1\}}$. Giả sử có $g, h$ với $f(x, y) = g(x) h(y)$ tại mọi điểm.
+
+- Tại $(0{,}25;\ 0{,}1)$: $f = 0{,}2 > 0$ nên $g(0{,}25) > 0$.
+- Tại $(0{,}75;\ 0{,}75)$: $f = 4{,}5 > 0$ nên $h(0{,}75) > 0$.
+- Suy ra $f(0{,}25;\ 0{,}75) = g(0{,}25)\, h(0{,}75) > 0$, nhưng điểm này có $y > x$ nên $f = 0$. Mâu thuẫn.
+
+Vậy $f$ không tách được thành tích trên toàn mặt phẳng. Thật vậy, biên là $f_X(x) = \int_0^x 8xy\, dy = 4x^3$ và $f_Y(y) = \int_y^1 8xy\, dx = 4y(1 - y^2)$, tích của chúng khác $f$ (chẳng hạn tại $(0{,}25;\ 0{,}75)$ tích dương còn $f = 0$): $X, Y$ không độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kết luận độc lập sau khi chỉ kiểm tra một ô">
+
+Một ô khớp $p_{ij} = p_{i\cdot}\, p_{\cdot j}$ chưa nói được gì; độc lập đòi hỏi **mọi** ô khớp. Ngược lại, một ô không khớp là đủ để kết luận không độc lập. Với bảng $2 \times 2$, nếu một ô khớp thì cả bốn ô khớp (vì các biên ràng buộc), nhưng với bảng lớn hơn thì không.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy tích phân biên với cận 0 đến 1 trên miền tam giác">
+
+Với $f = 2$ trên $0 \le y \le x \le 1$, viết $f_X(x) = \int_0^1 2\, dy = 2$ là sai (khi đó $\int f_X = 2 \ne 1$). Cận theo $y$ phải là $0 \le y \le x$. Thói quen tốt: vẽ miền, cố định một biến, đọc khoảng của biến kia, và kiểm tra lại $\int f_X = 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="thấy công thức tách biến là kết luận độc lập">
+
+$f(x, y) = 8xy$ trên tam giác $0 \le y \le x \le 1$ không cho $X, Y$ độc lập: giá của mật độ không phải hình chữ nhật. Biết $X = 0{,}2$ thì $Y \le 0{,}2$, tức $X$ mang thông tin về $Y$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng hai biên xác định phân phối đồng thời">
+
+Ví dụ bốc bi: có hoàn lại hay không hoàn lại, hai biên đều là $\left(\tfrac25, \tfrac35\right)$, nhưng bảng đồng thời khác nhau. Không thể tính $P(X = 1, Y = 1)$ chỉ từ hai biên, trừ khi biết thêm $X, Y$ độc lập.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi mật độ đồng thời là xác suất">
+
+$f(x, y)$ có thể lớn hơn 1 (ví dụ $f = 4xy$ tại $(1, 1)$ bằng 4); $P(X = x, Y = y) = 0$ với $(X, Y)$ liên tục. Xác suất là **thể tích** $\iint_D f$, không phải giá trị $f$ tại một điểm hay diện tích miền $D$ (trừ khi $f$ bằng hằng số 1 trên miền).
+
+</SaiLam>
