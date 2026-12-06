@@ -56,7 +56,7 @@ export default function BangBienThien({
           ))}
         </>
       }
-      note="Đồ thị f nét đậm; f′ (cam) cắt trục hoành tại các điểm tới hạn, f′ dương thì f tăng. f″ (xanh) dương thì đồ thị lõm (cong lên, tiếp tuyến nằm dưới đồ thị), âm thì lồi (cong xuống), theo quy ước của giáo trình."
+      note="Đồ thị f nét đậm; f′ (cam) cắt trục hoành tại các điểm tới hạn, f′ dương thì f tăng. Đường xanh là f″: f″ dương thì đồ thị lõm (cong lên, tiếp tuyến nằm dưới đồ thị), âm thì lồi (cong xuống), theo quy ước của giáo trình."
     >
       <Plot x={[a, b]} y={yv} label={`Đồ thị ${fSrc} cùng đạo hàm cấp một và cấp hai`}>
         <Segment from={[a, 0]} to={[b, 0]} tone="nhat" />
