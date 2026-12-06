@@ -210,3 +210,11 @@ test('ôn tập: thẻ đến hạn hiện tên bài, dẫn đúng bài tập v�
   await expect(page).toHaveURL(/bai\/e2e-mau\/chuong-mau\/bai-mau\/#tc-e2e-mau-tc-0003$/);
   await expect(page.locator('#tc-e2e-mau-tc-0003')).toHaveCount(1);
 });
+
+test('điện thoại: bài học không cuộn ngang cả trang (công thức dòng dài, bảng rộng tự cuộn trong khung)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const p of [FIXTURE_LESSON, 'tien-do/']) {
+    await page.goto(p);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), p).toBeLessThanOrEqual(390);
+  }
+});

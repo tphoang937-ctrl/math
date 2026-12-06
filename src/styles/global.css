@@ -51,7 +51,11 @@ h1 { line-height: 1.25; margin: 0.4em 0; }
 h2 { margin-top: 2em; border-bottom: 1px solid var(--vien); padding-bottom: 4px; }
 h3 { margin-top: 1.5em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+/* công thức dòng dài (src/lib/rehype-cong-thuc-dai.mjs): tự cuộn ngang thay vì đẩy rộng cả trang trên điện thoại */
+.cong-thuc-dai { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 0; }
 table { border-collapse: collapse; }
+/* bảng trong bài (số liệu lặp, bảng chân trị…) tự cuộn ngang trên màn hẹp thay vì đẩy rộng cả trang */
+article table:not(.tt-table) { display: block; max-width: 100%; overflow-x: auto; }
 code { background: var(--nen-2); padding: 0 4px; border-radius: 4px; font-size: 0.9em; }
 pre { background: var(--nen-2); padding: 12px; border-radius: var(--bo); overflow-x: auto; }
 pre code { background: none; padding: 0; }
@@ -150,6 +154,8 @@ details.loi-giai[open] > summary .an { display: inline; }
 .tt-select { display: flex; flex-direction: column; }
 .tt-toggle { display: flex; gap: 6px; align-items: center; }
 .tt-player, .tt-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+.tt-buttons > label { max-width: 100%; flex-wrap: wrap; }
+.tt-buttons input[type='file'] { max-width: 100%; }
 .tt-matrix { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; }
 .tt-number { display: flex; gap: 6px; align-items: center; }
 .tt-number input { width: 80px; }
