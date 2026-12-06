@@ -46,7 +46,7 @@ export const THU_TU: ThuTu[] = [
   {
     id: "tich",
     kieu: "cap",
-    tex: "(a, b) \\preceq (c, d) \\iff a \\le c \\text{ và } b \\le d",
+    tex: "(a, b) \\preceq (c, d) \\iff a \\le c \\land b \\le d",
     nen: "ℤ × ℤ",
     le: (x, y) => x[0]! <= y[0]! && x[1]! <= y[1]!,
     sup: (A) => [max(A.map((x) => x[0]!)), max(A.map((x) => x[1]!))],
@@ -57,7 +57,7 @@ export const THU_TU: ThuTu[] = [
   {
     id: "le-chia",
     kieu: "cap",
-    tex: "(a, b) \\preceq (c, d) \\iff a \\le c \\text{ và } b \\mid d",
+    tex: "(a, b) \\preceq (c, d) \\iff a \\le c \\land b \\mid d",
     nen: "ℕ* × ℕ*",
     le: (x, y) => x[0]! <= y[0]! && y[1]! % x[1]! === 0,
     sup: (A) => [max(A.map((x) => x[0]!)), A.map((x) => x[1]!).reduce(lcm)],
@@ -68,7 +68,7 @@ export const THU_TU: ThuTu[] = [
   {
     id: "tu-dien",
     kieu: "cap",
-    tex: "(a, b) \\preceq (c, d) \\iff a < c \\text{ hoặc } (a = c \\text{ và } b \\le d)",
+    tex: "(a, b) \\preceq (c, d) \\iff a < c \\lor (a = c \\land b \\le d)",
     nen: "ℤ × ℤ",
     le: tuDienLe,
     sup: (A) => A.reduce((m, x) => (tuDienLe(m, x) ? x : m)),

@@ -75,3 +75,9 @@ describe('cạnh của biểu đồ Hasse', () => {
     expect(e).toEqual([[0, 1], [0, 2], [1, 3]]);
   });
 });
+
+describe('THU_TU: công thức TeX', () => {
+  it('chỉ dùng ký tự ASCII (KaTeX chế độ strict không nhận chữ Việt có dấu trong công thức)', () => {
+    for (const t of THU_TU) expect(t.tex).toMatch(/^[\x20-\x7e]*$/);
+  });
+});
