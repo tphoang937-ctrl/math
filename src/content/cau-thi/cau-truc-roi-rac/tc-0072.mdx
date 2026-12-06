@@ -1,0 +1,37 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/dai-so-bool, cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 12
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2022-2023-hk1-d2
+---
+
+a. Biết rằng hàm Bool bốn biến $f(x, y, z, t) = 1$ khi và chỉ khi $x + y = 0$. Hãy tìm dạng nối rời (tuyển) chính tắc của hàm Bool này.
+
+b. Tìm hàm Bool tối tiểu của hàm Bool dạng tuyển chính tắc đã tìm được ở ý a.
+
+<LoiGiai>
+
+**a.**
+
+**Bước 1.** Trong đại số Boole, $x + y = 0$ khi và chỉ khi $x = 0$ và $y = 0$. Vậy $f = 1$ tại bốn dòng $00zt$: $0000, 0001, 0010, 0011$ ($m_0, m_1, m_2, m_3$).
+
+**Bước 2.**
+
+$$
+f = \overline{x}\,\overline{y}\,\overline{z}\,\overline{t} + \overline{x}\,\overline{y}\,\overline{z}t + \overline{x}\,\overline{y}z\overline{t} + \overline{x}\,\overline{y}zt.
+$$
+
+**b.**
+
+**Bước 1.** Dán theo $t$: $\overline{x}\,\overline{y}\,\overline{z}\,\overline{t} + \overline{x}\,\overline{y}\,\overline{z}t = \overline{x}\,\overline{y}\,\overline{z}$ và $\overline{x}\,\overline{y}z\overline{t} + \overline{x}\,\overline{y}zt = \overline{x}\,\overline{y}z$.
+
+**Bước 2.** Dán theo $z$: $\overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z = \overline{x}\,\overline{y}$.
+
+**Bước 3.** $f = \overline{x}\,\overline{y}$. Trên bìa bốn biến, bốn ô $1$ là cả hàng $xy = 00$: một nhóm $4$ ô, đơn thức hai chữ. Không có dạng nào ngắn hơn: một đơn thức một chữ phủ $8$ ô, nhiều hơn số ô $1$.
+
+**Kiểm tra.** $\overline{x}\,\overline{y} = \overline{x + y}$ (De Morgan), bằng $1$ đúng khi $x + y = 0$.
+
+</LoiGiai>

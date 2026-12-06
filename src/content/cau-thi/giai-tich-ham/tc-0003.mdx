@@ -1,0 +1,29 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan]
+muc: thong-hieu
+nguon_noi_bo: giai-tich-ham-de-bang
+---
+
+Xét $C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục đi từ $[0, 1]$ vào $\mathbb{R}$ với chuẩn $\|\cdot\| : C[0, 1] \to \mathbb{R}$ xác định bởi $\|x\| = \sup_{t \in [0,1]} |x(t)|$, với $x \in C[0, 1]$.
+
+Chứng minh rằng
+
+$$
+M = \Big\{x \in C[0, 1] : \min_{t \in [0,1]} x(t) \ge -2\Big\}
+$$
+
+là một tập đóng trong $C[0, 1]$.
+
+<LoiGiai>
+
+Dùng tiêu chuẩn dãy: $M$ đóng khi và chỉ khi mọi dãy $(x_n) \subset M$ hội tụ về $x \in C[0, 1]$ thì $x \in M$.
+
+**Bước 1.** Lấy $(x_n) \subset M$ với $\|x_n - x\| \to 0$. Với mỗi $t$ cố định, $|x_n(t) - x(t)| \le \|x_n - x\| \to 0$, nên $x_n(t) \to x(t)$.
+
+**Bước 2.** Vì $x_n \in M$ nên $x_n(t) \ge \min x_n \ge -2$ với mọi $n$. Qua giới hạn (bất đẳng thức không ngặt được bảo toàn): $x(t) \ge -2$, với mọi $t \in [0, 1]$.
+
+**Bước 3.** $x$ liên tục nên đạt min tại $t_0$, và $\min x = x(t_0) \ge -2$. Vậy $x \in M$.
+
+**Kết luận.** $M$ đóng. (Cách khác: $M$ là phần bù của $\{x : \min x < -2\}$; tập này mở theo lập luận giống câu về tập mở $\min x > -2$.)
+
+</LoiGiai>

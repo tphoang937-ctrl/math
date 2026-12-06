@@ -1,0 +1,55 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/mach-logic]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-011
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2024-2025
+---
+
+Thiết kế mạch biểu diễn hàm $F(x, y) = (x + y) \cdot \overline{x}$.
+
+<LoiGiai>
+
+**Bước 1.** Phép làm sau cùng là nhân, nên đầu ra là một cổng AND có hai dây vào.
+
+**Bước 2.** Dây vào thứ nhất là $x + y$: một cổng OR nhận $x$ và $y$.
+
+**Bước 3.** Dây vào thứ hai là $\overline{x}$: một cổng NOT nhận $x$ (dây $x$ rẽ nhánh, vừa vào cổng OR vừa vào cổng NOT).
+
+<figure class="hinh-de">
+<svg viewBox="0 0 360 160" width="100%" style={{ maxWidth: "360px" }} role="img" aria-label="Mạch logic của F = (x + y) nhân phần bù của x: cổng OR nhận x và y; cổng NOT nhận x; cổng AND nhận đầu ra của hai cổng trên">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M150 40.0Q176 40.0 190 60Q176 80.0 150 80.0Q160 60 150 40.0Z" />
+<path d="M130 118L158 130L130 142Z" />
+<path d="M250 75.0H270A20.0 20.0 0 0 1 270 115.0H250Z" />
+<polyline points="30,50 155,50" />
+<polyline points="70,50 70,130 130,130" />
+<polyline points="30,110 100,110 100,70 155,70" />
+<polyline points="190,60 220,60 220,85 250,85" />
+<polyline points="166,130 220,130 220,105 250,105" />
+<polyline points="290.0,95 320,95" />
+<circle cx="162" cy="130" r="4" />
+</g>
+<circle cx="30" cy="50" r="3.5" fill="currentColor" />
+<circle cx="30" cy="110" r="3.5" fill="currentColor" />
+<circle cx="70" cy="50" r="3.5" fill="currentColor" />
+<circle cx="320" cy="95" r="3.5" fill="currentColor" />
+<text x="12" y="55" fill="currentColor" font-style="italic">x</text>
+<text x="12" y="115" fill="currentColor" font-style="italic">y</text>
+<text x="328" y="100" fill="currentColor" font-style="italic">F</text>
+</svg>
+</figure>
+
+**Bước 4 (kiểm tra bằng bảng).**
+
+| $x$ | $y$ | $x + y$ | $\overline{x}$ | $F$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 0 |
+
+**Nhận xét.** $F = x\overline{x} + y\overline{x} = \overline{x}y$, nên một mạch gọn hơn chỉ cần một cổng NOT trên $x$ và một cổng AND với $y$ ($2$ cổng thay vì $3$).
+
+</LoiGiai>

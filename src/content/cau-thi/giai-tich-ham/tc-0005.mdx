@@ -1,0 +1,34 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach]
+muc: thong-hieu
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ck-2
+---
+
+Giả sử $\|\cdot\|_1$, $\|\cdot\|_2$ là hai chuẩn trên không gian vectơ $X$ thoả điều kiện tồn tại $a, b > 0$ sao cho
+
+$$
+a\|x\|_1 \le \|x\|_2 \le b\|x\|_1, \quad \text{với mọi } x \in X.
+$$
+
+Chứng minh rằng: nếu $(X, \|\cdot\|_1)$ là không gian Banach thì $(X, \|\cdot\|_2)$ là không gian Banach.
+
+<LoiGiai>
+
+Cần chứng minh mọi dãy Cauchy trong $(X, \|\cdot\|_2)$ hội tụ theo $\|\cdot\|_2$.
+
+**Bước 1 (Cauchy theo chuẩn 2 thì Cauchy theo chuẩn 1).** Lấy $(x_n)$ Cauchy theo $\|\cdot\|_2$. Cho $\varepsilon > 0$, có $N$ sao cho $\|x_n - x_m\|_2 < a\varepsilon$ khi $m, n \ge N$. Theo vế trái của giả thiết,
+
+$$
+\|x_n - x_m\|_1 \le \frac1a\|x_n - x_m\|_2 < \varepsilon \qquad (m, n \ge N).
+$$
+
+Vậy $(x_n)$ Cauchy theo $\|\cdot\|_1$.
+
+**Bước 2 (có giới hạn theo chuẩn 1).** $(X, \|\cdot\|_1)$ Banach nên có $x \in X$ với $\|x_n - x\|_1 \to 0$.
+
+**Bước 3 (hội tụ theo chuẩn 2).** Theo vế phải của giả thiết, $\|x_n - x\|_2 \le b\|x_n - x\|_1 \to 0$.
+
+**Kết luận.** Mọi dãy Cauchy trong $(X, \|\cdot\|_2)$ hội tụ, nên $(X, \|\cdot\|_2)$ là không gian Banach. Bước 1 dùng $a$, bước 3 dùng $b$: cần cả hai phía của sự tương đương.
+
+</LoiGiai>

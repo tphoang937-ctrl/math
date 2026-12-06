@@ -82,7 +82,7 @@ $X, Y$ gọi là **không tương quan** nếu $\mathrm{cov}(X, Y) = 0$.
 
 </DinhNghia>
 
-Nói cách khác, $\rho(X, Y) = \mathrm{cov}(X^*, Y^*)$ với $X^* = \dfrac{X - EX}{\sigma_X}$, $Y^* = \dfrac{Y - EY}{\sigma_Y}$ là các biến đã **chuẩn hoá** (kỳ vọng 0, phương sai 1). Theo tính chất 2, $\rho(aX + b, cY + d) = \rho(X, Y)$ nếu $ac > 0$ và $= -\rho(X, Y)$ nếu $ac < 0$: hệ số tương quan không đổi khi đổi đơn vị đo.
+Nói cách khác, $\rho(X, Y) = \mathrm{cov}(X^*, Y^*)$ với $X^* = \frac{X - EX}{\sigma_X}$, $Y^* = \frac{Y - EY}{\sigma_Y}$ là các biến đã **chuẩn hoá** (kỳ vọng 0, phương sai 1). Theo tính chất 2, $\rho(aX + b, cY + d) = \rho(X, Y)$ nếu $ac > 0$ và $= -\rho(X, Y)$ nếu $ac < 0$: hệ số tương quan không đổi khi đổi đơn vị đo.
 
 <DinhLy tieu_de="bất đẳng thức Cauchy–Schwarz">
 
@@ -203,7 +203,7 @@ Hộp 3 đỏ, 2 xanh, bốc lần lượt 2 bi không hoàn lại; $X_1, X_2$ l
 - $\mathrm{cov}(X_1, X_2) = P(X_1 = 1, X_2 = 1) - \tfrac35 \cdot \tfrac35 = 0{,}3 - 0{,}36 = -0{,}06$; $\rho = \dfrac{-0{,}06}{0{,}24} = -\dfrac14$. Bốc được đỏ trước thì lần sau khó được đỏ hơn: tương quan âm.
 - $D(S) = 0{,}24 + 0{,}24 + 2(-0{,}06) = 0{,}36$.
 
-Kiểm tra bằng công thức phương sai siêu bội: $n \dfrac{K}{N}\left(1 - \dfrac KN\right)\dfrac{N - n}{N - 1} = 2 \cdot 0{,}6 \cdot 0{,}4 \cdot \dfrac34 = 0{,}36$. Hệ số $\dfrac{N - n}{N - 1} < 1$ chính là do hiệp phương sai âm giữa các lần bốc.
+Kiểm tra bằng công thức phương sai siêu bội: $n \frac{K}{N}\left(1 - \frac KN\right)\frac{N - n}{N - 1} = 2 \cdot 0{,}6 \cdot 0{,}4 \cdot \frac34 = 0{,}36$. Hệ số $\frac{N - n}{N - 1} < 1$ chính là do hiệp phương sai âm giữa các lần bốc.
 
 </ViDu>
 
@@ -362,7 +362,7 @@ Cho $EX = 1$, $EY = 2$, $D(X) = 4$, $D(Y) = 9$, $\mathrm{cov}(X, Y) = 3$. Tìm h
 
 <LoiGiai>
 
-**Bước 1.** $a^* = \dfrac{\mathrm{cov}(X, Y)}{D(X)} = \dfrac34$, $b^* = EY - a^* EX = 2 - \dfrac34 = \dfrac54$. Dự báo: $\hat Y = 0{,}75X + 1{,}25$.
+**Bước 1.** $a^* = \frac{\mathrm{cov}(X, Y)}{D(X)} = \frac34$, $b^* = EY - a^* EX = 2 - \frac34 = \frac54$. Dự báo: $\hat Y = 0{,}75X + 1{,}25$.
 
 **Bước 2.** $\rho = \dfrac{3}{2 \cdot 3} = 0{,}5$; sai số nhỏ nhất $= D(Y)(1 - \rho^2) = 9 \cdot 0{,}75 = 6{,}75$.
 

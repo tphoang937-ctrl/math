@@ -1,0 +1,520 @@
+---
+mo_ta: Đọc một bảng dữ liệu như ma trận X (hàng là mẫu, cột là đặc trưng), vừa là đám điểm vừa là các vectơ cột; mã hoá one-hot; vectơ trung bình, ma trận định tâm, hiệp phương sai, chuẩn hoá và tương quan viết bằng phép nhân ma trận; khoảng cách, cosin, ma trận Gram và mô hình tuyến tính ŷ = Xw.
+thoi_luong: 75
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 8, §8.1 Data, Models, and Learning; Chương 2, §2.2 Matrices; Chương 3, §3.1–3.4"
+  - tai_lieu: toan-cho-ml-essential-math
+    vi_tri: "Chương 4 Linear Algebra"
+cap_nhat: 2026-12-06
+---
+
+import BangDuLieu from '../../../../components/tuong-tac/toan-cho-ml/BangDuLieu.astro';
+
+## Trực giác
+
+Mọi bộ dữ liệu dạng bảng (bảng tính, file CSV, bảng trong cơ sở dữ liệu) đều có cùng một hình dạng: **mỗi dòng là một mẫu** (một sinh viên, một căn nhà, một bức ảnh), **mỗi cột là một đặc trưng** đo trên mọi mẫu (giờ tự học, diện tích, độ sáng của một điểm ảnh). Một bảng $n$ dòng, $p$ cột chính là một ma trận $X$ cỡ $n \times p$. Học máy bắt đầu khi ta coi bảng đó là đối tượng của đại số tuyến tính.
+
+Cùng một ma trận cho hai bức tranh, và cả hai đều dùng tới:
+
+- **Nhìn theo hàng**: mỗi mẫu là một điểm trong $\mathbb R^p$, cả bộ dữ liệu là một **đám điểm**. Hai mẫu giống nhau thì hai điểm gần nhau. Phân cụm, tìm láng giềng gần nhất, PCA đều là hình học của đám điểm này.
+- **Nhìn theo cột**: mỗi đặc trưng là một vectơ trong $\mathbb R^n$ (một số cho mỗi mẫu). Hai đặc trưng "đi cùng nhau" thì hai vectơ (sau khi trừ trung bình) gần cùng hướng: hệ số tương quan chính là cosin của góc giữa chúng. Hồi quy tuyến tính tìm tổ hợp của các cột gần vectơ nhãn nhất.
+
+Điểm mấu chốt của bài: các con số quen thuộc của thống kê mô tả (trung bình, phương sai, hiệp phương sai, tương quan) đều là **phép nhân ma trận**. Viết như vậy không chỉ gọn: thư viện số (NumPy, PyTorch) tính phép nhân ma trận nhanh hơn vòng lặp hàng trăm lần, và các bài sau (PCA, gradient, hồi quy) sẽ thao tác trực tiếp trên các biểu thức ma trận này.
+
+## Minh hoạ tương tác
+
+Bảng bên phải là ma trận $X$ của sáu sinh viên (giờ tự học mỗi tuần, điểm thi); mỗi hàng là một điểm bên trái. Kéo một điểm và nhìn hàng của nó trong bảng, vectơ trung bình $\bar x$ và ma trận $S$ đổi theo. Sau đó chuyển **Dạng dữ liệu** sang *Định tâm* rồi *Chuẩn hoá*, và trả lời: đám điểm dịch đi đâu, khoảng cách giữa hai mẫu đang chọn có đổi không, còn độ tương tự cosin thì sao? Ở dạng chuẩn hoá, so $S$ với ma trận tương quan $R$.
+
+<BangDuLieu diem={[[2, 5], [3, 6], [5, 6.5], [6, 8], [7, 7.5], [9, 9]]} ten={['giờ tự học', 'điểm thi']} />
+
+## Định nghĩa
+
+Trong cả bài, vectơ là vectơ cột; $\mathbf 1 = (1, \dots, 1)^T$ là vectơ toàn số 1 (cỡ suy ra từ ngữ cảnh); phép nhân ma trận và chuyển vị như bài <LienKetBai id="dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan" />.
+
+### Ma trận dữ liệu
+
+<DinhNghia tieu_de="ma trận dữ liệu">
+
+Một bộ dữ liệu gồm $n$ **mẫu** $x_1, \dots, x_n \in \mathbb R^p$, mỗi mẫu có $p$ **đặc trưng**, được xếp thành **ma trận dữ liệu**
+
+$$
+X = \begin{pmatrix} x_1^T \\ x_2^T \\ \vdots \\ x_n^T \end{pmatrix} \in \mathbb R^{n \times p}, \qquad x_{ij} = \text{giá trị đặc trưng } j \text{ của mẫu } i.
+$$
+
+Hàng $i$ của $X$ là $x_i^T$; cột $j$, ký hiệu $x^{(j)} \in \mathbb R^n$, gồm giá trị của đặc trưng $j$ trên mọi mẫu. Trong học có giám sát, mỗi mẫu còn có một **nhãn** $y_i$, xếp thành vectơ $y \in \mathbb R^n$.
+
+</DinhNghia>
+
+Quy ước "hàng là mẫu" là quy ước của hầu hết thư viện học máy và của bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />. Một số sách thống kê và xử lý tín hiệu xếp ngược lại (cột là mẫu); khi đọc tài liệu, luôn kiểm tra cỡ của $X$ trước.
+
+### Mã hoá dữ liệu thành số
+
+Mọi đặc trưng phải thành số thì mới đặt được vào $X$.
+
+<DinhNghia tieu_de="mã hoá one-hot">
+
+Cho đặc trưng định tính nhận một trong $K$ giá trị $c_1, \dots, c_K$ (không có thứ tự). **Mã hoá one-hot** thay nó bằng $K$ cột nhị phân: mẫu có giá trị $c_k$ được ghi vectơ $e_k = (0, \dots, 0, 1, 0, \dots, 0) \in \mathbb R^K$ (số 1 ở vị trí $k$).
+
+</DinhNghia>
+
+Vì sao không ghi đơn giản $c_1 \mapsto 1$, $c_2 \mapsto 2$, $c_3 \mapsto 3$? Vì như vậy là bịa ra một thứ tự và một khoảng cách: $c_1$ "gần" $c_2$ hơn $c_3$. Với one-hot, hai giá trị khác nhau bất kỳ luôn cách nhau đúng $\|e_k - e_l\| = \sqrt2$: không giá trị nào được ưu tiên.
+
+Các kiểu dữ liệu khác cũng thành vectơ theo cách tương tự: một ảnh xám $28 \times 28$ điểm ảnh được "duỗi" thành vectơ trong $\mathbb R^{784}$ (mỗi điểm ảnh một đặc trưng); một văn bản thành vectơ đếm số lần xuất hiện của từng từ trong bộ từ vựng.
+
+### Trung bình và ma trận định tâm
+
+<DinhNghia tieu_de="vectơ trung bình, ma trận định tâm">
+
+**Vectơ trung bình** của dữ liệu là
+
+$$
+\bar x = \frac1n\sum_{i=1}^{n} x_i = \frac1n X^T\mathbf 1 \in \mathbb R^p.
+$$
+
+**Ma trận định tâm** cấp $n$ là $H = I_n - \frac1n\mathbf 1\mathbf 1^T$. Ma trận **đã định tâm** là $X_c = HX$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của ma trận định tâm">
+
+1. $H^T = H$ và $H^2 = H$ (đối xứng, luỹ đẳng).
+2. $H\mathbf 1 = 0$.
+3. $X_c = HX = X - \mathbf 1\bar x^T$, tức hàng $i$ của $X_c$ là $(x_i - \bar x)^T$; các cột của $X_c$ có tổng bằng 0: $X_c^T\mathbf 1 = 0$.
+
+</TinhChat>
+
+*Chứng minh.* (1) $(\mathbf 1\mathbf 1^T)^T = \mathbf 1\mathbf 1^T$ nên $H^T = H$. Vì $\mathbf 1^T\mathbf 1 = n$,
+
+$$
+H^2 = I - \frac2n\mathbf 1\mathbf 1^T + \frac{1}{n^2}\mathbf 1(\mathbf 1^T\mathbf 1)\mathbf 1^T = I - \frac2n\mathbf 1\mathbf 1^T + \frac1n\mathbf 1\mathbf 1^T = H.
+$$
+
+(2) $H\mathbf 1 = \mathbf 1 - \frac1n\mathbf 1(\mathbf 1^T\mathbf 1) = \mathbf 1 - \mathbf 1 = 0$.
+
+(3) $HX = X - \mathbf 1\left(\frac1n\mathbf 1^TX\right) = X - \mathbf 1\bar x^T$, vì $\frac1n\mathbf 1^TX = \left(\frac1nX^T\mathbf 1\right)^T = \bar x^T$. Cuối cùng $X_c^T\mathbf 1 = X^TH^T\mathbf 1 = X^TH\mathbf 1 = 0$. $\square$
+
+Về hình học, $H$ là ma trận của phép chiếu trực giao lên phần bù trực giao của $\operatorname{span}(\mathbf 1)$ trong $\mathbb R^n$: nó bỏ đi thành phần "hằng số" của mỗi cột (xem phép chiếu ở bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa" />).
+
+### Hiệp phương sai và tương quan
+
+<DinhNghia tieu_de="ma trận hiệp phương sai mẫu">
+
+$$
+S = \frac{1}{n-1}X_c^TX_c = \frac{1}{n-1}\sum_{i=1}^{n}(x_i - \bar x)(x_i - \bar x)^T \in \mathbb R^{p \times p}.
+$$
+
+Phần tử $s_{jj}$ là phương sai mẫu của đặc trưng $j$, phần tử $s_{jk}$ là hiệp phương sai mẫu của đặc trưng $j$ và $k$ (như bài <LienKetBai id="thong-ke/thong-ke-mo-ta/mau-thong-ke-mo-ta" /> và bản tổng thể ở bài <LienKetBai id="xac-suat/vecto-ngau-nhien/hiep-phuong-sai" />).
+
+</DinhNghia>
+
+Đẳng thức giữa hai vế là cách đọc phép nhân $X_c^TX_c$ theo "cột nhân hàng": tích của ma trận $p \times n$ với ma trận $n \times p$ bằng tổng $n$ ma trận hạng một, mỗi mẫu một ma trận.
+
+<DinhLy tieu_de="phương sai của một tổ hợp tuyến tính các đặc trưng">
+
+Với mọi $w \in \mathbb R^p$, đặt $z_i = w^Tx_i$ (một "đặc trưng mới" là tổ hợp tuyến tính của các đặc trưng cũ). Khi đó
+
+$$
+w^TSw = \frac{1}{n-1}\sum_{i=1}^{n}(z_i - \bar z)^2,
+$$
+
+tức $w^TSw$ là phương sai mẫu của $z_1, \dots, z_n$. Hệ quả: $S$ đối xứng và nửa xác định dương.
+
+</DinhLy>
+
+*Chứng minh.* Vectơ $z = (z_1, \dots, z_n)^T = Xw$. Theo tính chất của $H$, $X_cw = HXw = Hz = z - \bar z\mathbf 1$. Do đó
+
+$$
+w^TSw = \frac{1}{n-1}(X_cw)^T(X_cw) = \frac{1}{n-1}\|z - \bar z\mathbf 1\|^2 = \frac{1}{n-1}\sum_{i=1}^{n}(z_i - \bar z)^2 \ge 0.
+$$
+
+$S^T = \frac{1}{n-1}X_c^T(X_c^T)^T = S$, và $w^TSw \ge 0$ với mọi $w$ nên $S$ nửa xác định dương (bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" />). $\square$
+
+Khi các đặc trưng có đơn vị khác nhau (giờ và điểm, mét và kilôgam), ta thường **chuẩn hoá** chúng về cùng thang đo.
+
+<DinhNghia tieu_de="chuẩn hoá, ma trận tương quan">
+
+Gọi $s_j = \sqrt{s_{jj}}$ là độ lệch chuẩn mẫu của đặc trưng $j$ (giả sử $s_j > 0$) và $D = \operatorname{diag}(s_1, \dots, s_p)$. Ma trận **chuẩn hoá** là $Z = X_cD^{-1}$, tức $z_{ij} = (x_{ij} - \bar x_j)/s_j$. **Ma trận tương quan mẫu** là
+
+$$
+R = \frac{1}{n-1}Z^TZ = D^{-1}SD^{-1}, \qquad r_{jk} = \frac{s_{jk}}{s_js_k}.
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="tương quan là cosin của góc giữa hai cột đã định tâm">
+
+Gọi $c_j$ là cột $j$ của $X_c$. Nếu $c_j, c_k \ne 0$ thì
+
+$$
+r_{jk} = \frac{c_j^Tc_k}{\|c_j\|\,\|c_k\|} = \cos\angle(c_j, c_k).
+$$
+
+Do đó $-1 \le r_{jk} \le 1$, và $\lvert r_{jk}\rvert = 1$ khi và chỉ khi $x^{(k)} = a\,x^{(j)} + b\mathbf 1$ với các số $a \ne 0$, $b$ nào đó.
+
+</DinhLy>
+
+*Chứng minh.* Theo định nghĩa $s_{jk} = \frac{1}{n-1}c_j^Tc_k$ và $s_j = \frac{1}{\sqrt{n-1}}\|c_j\|$. Thay vào $r_{jk} = s_{jk}/(s_js_k)$, các thừa số $n - 1$ triệt tiêu, được công thức cosin. Bất đẳng thức Cauchy–Schwarz $\lvert c_j^Tc_k\rvert \le \|c_j\|\|c_k\|$ cho $\lvert r_{jk}\rvert \le 1$, với dấu bằng khi và chỉ khi $c_k = a\,c_j$ với $a \ne 0$ nào đó. Mà $c_k = a\,c_j$ nghĩa là $x^{(k)} - \bar x_k\mathbf 1 = a\left(x^{(j)} - \bar x_j\mathbf 1\right)$, tức $x^{(k)} = a\,x^{(j)} + b\mathbf 1$ với $b = \bar x_k - a\bar x_j$. Ngược lại, nếu $x^{(k)} = a\,x^{(j)} + b\mathbf 1$ thì nhân hai vế với $H$ được $c_k = a\,c_j$. $\square$
+
+### Khoảng cách và ma trận Gram
+
+<DinhNghia tieu_de="khoảng cách, độ tương tự cosin, ma trận Gram">
+
+Với hai mẫu $x_i, x_j$: **khoảng cách Euclid** $d_{ij} = \|x_i - x_j\|$; **độ tương tự cosin** $\dfrac{x_i^Tx_j}{\|x_i\|\,\|x_j\|}$ (khi $x_i, x_j \ne 0$). **Ma trận Gram** của dữ liệu là $G = XX^T \in \mathbb R^{n \times n}$, $G_{ij} = x_i^Tx_j$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="ma trận khoảng cách từ ma trận Gram">
+
+Với mọi $i, j$: $d_{ij}^2 = G_{ii} + G_{jj} - 2G_{ij}$. Gọi $g = (G_{11}, \dots, G_{nn})^T$ (các bình phương độ dài $\|x_i\|^2$); ma trận các bình phương khoảng cách là
+
+$$
+D^{(2)} = g\mathbf 1^T + \mathbf 1g^T - 2XX^T.
+$$
+
+</DinhLy>
+
+*Chứng minh.* $d_{ij}^2 = (x_i - x_j)^T(x_i - x_j) = x_i^Tx_i - x_i^Tx_j - x_j^Tx_i + x_j^Tx_j = G_{ii} - 2G_{ij} + G_{jj}$, vì $x_j^Tx_i = x_i^Tx_j$. Phần tử $(i, j)$ của $g\mathbf 1^T$ là $g_i = G_{ii}$, của $\mathbf 1g^T$ là $G_{jj}$, nên đẳng thức ma trận là đẳng thức trên viết cho mọi $i, j$ cùng lúc. $\square$
+
+Công thức này là cách các thư viện tính khoảng cách giữa hàng nghìn mẫu (ví dụ trong thuật toán $k$ láng giềng gần nhất): chỉ một phép nhân ma trận $XX^T$ thay cho $n^2$ vòng lặp.
+
+<TinhChat tieu_de="phép biến đổi nào giữ khoảng cách">
+
+1. Tịnh tiến mọi mẫu bởi cùng một vectơ (ví dụ định tâm) **giữ nguyên** mọi khoảng cách $d_{ij}$, nhưng làm đổi ma trận Gram và độ tương tự cosin.
+2. Nhân một đặc trưng với hằng số $c$ (đổi đơn vị) làm đổi khoảng cách: đặc trưng có số đo lớn áp đảo. Vì vậy các phương pháp dựa trên khoảng cách thường chuẩn hoá dữ liệu trước.
+
+</TinhChat>
+
+*Chứng minh.* (1) $(x_i + a) - (x_j + a) = x_i - x_j$. Gram và cosin đổi vì độ dài $\|x_i + a\|$ đổi. (2) Thành phần $j$ của $x_i - x_k$ thành $c(x_{ij} - x_{kj})$, nên $d_{ik}^2$ đổi một lượng $(c^2 - 1)(x_{ij} - x_{kj})^2$. $\square$
+
+### Mô hình tuyến tính là phép nhân ma trận–vectơ
+
+Mô hình tuyến tính dự đoán nhãn của mẫu $x$ bằng $\hat y = w^Tx + b$, với **trọng số** $w \in \mathbb R^p$ và **hệ số chặn** $b$. Cho cả bộ dữ liệu cùng lúc:
+
+$$
+\hat y = Xw + b\mathbf 1 = \tilde X\tilde w, \qquad \tilde X = \begin{pmatrix} \mathbf 1 & X \end{pmatrix} \in \mathbb R^{n \times (p+1)},\quad \tilde w = \begin{pmatrix} b \\ w \end{pmatrix}.
+$$
+
+Hai cách đọc phép nhân $Xw$, và mỗi cách dùng cho một việc:
+
+- **Theo hàng**: $\hat y_i = x_i^Tw + b$, mỗi dự đoán là một tích vô hướng. Đây là cách mô hình được dùng (dự đoán từng mẫu).
+- **Theo cột**: $Xw = w_1x^{(1)} + \dots + w_px^{(p)}$ là một tổ hợp tuyến tính các cột. Vì vậy mọi vectơ dự đoán đều nằm trong không gian cột của $\tilde X$; hồi quy tuyến tính ở bài <LienKetBai id="toan-cho-ml/xac-suat-ml/hoi-quy-tuyen-tinh-ml" /> chọn điểm của không gian đó gần $y$ nhất.
+
+Thêm cột toàn số 1 vào $X$ để "nuốt" hệ số chặn vào $w$ là một mẹo được dùng suốt môn học. Khi có nhiều đầu ra (ví dụ $K$ điểm số cho $K$ lớp), $w$ thành ma trận $W \in \mathbb R^{p \times K}$ và $\hat Y = XW$; mạng nơ-ron là chuỗi các phép nhân như vậy xen với hàm phi tuyến.
+
+## Ví dụ
+
+<ViDu tieu_de="mã hoá một bảng có cột định tính">
+
+Bảng khách hàng có hai cột: tuổi và thành phố (Hà Nội, Huế, Cần Thơ). Bốn khách hàng: (25, Huế), (40, Hà Nội), (31, Cần Thơ), (22, Huế). Viết ma trận dữ liệu với mã hoá one-hot cho thành phố (thứ tự cột: Hà Nội, Huế, Cần Thơ) và tính khoảng cách giữa khách 1 và khách 4, giữa khách 1 và khách 3.
+
+**Lời giải.** Mỗi khách hàng thành một hàng gồm tuổi và ba cột nhị phân:
+
+$$
+X = \begin{pmatrix} 25 & 0 & 1 & 0 \\ 40 & 1 & 0 & 0 \\ 31 & 0 & 0 & 1 \\ 22 & 0 & 1 & 0 \end{pmatrix} \in \mathbb R^{4 \times 4}.
+$$
+
+- Khách 1 và 4 cùng ở Huế: $x_1 - x_4 = (3, 0, 0, 0)$, khoảng cách $3$.
+- Khách 1 và 3: $x_1 - x_3 = (-6, 0, 1, -1)$, khoảng cách $\sqrt{36 + 1 + 1} = \sqrt{38} \approx 6{,}16$.
+
+Hai thành phố khác nhau chỉ góp $\sqrt 2$ vào khoảng cách, trong khi chênh lệch tuổi góp tới $6$: thang đo của các cột rất khác nhau. Đó là lý do phải chuẩn hoá (hoặc cân nhắc trọng số) trước khi dùng khoảng cách.
+
+</ViDu>
+
+<ViDu tieu_de="trung bình, hiệp phương sai và tương quan bằng ma trận">
+
+Cho $X = \begin{pmatrix} 1 & 2 \\ 2 & 1 \\ 3 & 4 \\ 6 & 5 \end{pmatrix}$. Tính $\bar x$, $X_c$, $S$ và hệ số tương quan $r_{12}$.
+
+**Lời giải.** **Trung bình.** $X^T\mathbf 1 = (1 + 2 + 3 + 6;\ 2 + 1 + 4 + 5)^T = (12; 12)^T$, nên $\bar x = (3; 3)^T$.
+
+**Định tâm.** Trừ $\bar x^T$ khỏi mỗi hàng:
+
+$$
+X_c = \begin{pmatrix} -2 & -1 \\ -1 & -2 \\ 0 & 1 \\ 3 & 2 \end{pmatrix}.
+$$
+
+Kiểm tra: mỗi cột có tổng bằng 0.
+
+**Hiệp phương sai.** Các tích vô hướng của hai cột $c_1, c_2$ của $X_c$: $c_1^Tc_1 = 4 + 1 + 0 + 9 = 14$, $c_1^Tc_2 = 2 + 2 + 0 + 6 = 10$, $c_2^Tc_2 = 1 + 4 + 1 + 4 = 10$. Với $n - 1 = 3$:
+
+$$
+S = \frac13\begin{pmatrix} 14 & 10 \\ 10 & 10 \end{pmatrix}.
+$$
+
+**Tương quan.** $r_{12} = \dfrac{c_1^Tc_2}{\|c_1\|\|c_2\|} = \dfrac{10}{\sqrt{14}\sqrt{10}} = \dfrac{10}{\sqrt{140}} = \dfrac{\sqrt{35}}{7} \approx 0{,}845$. Hai đặc trưng tương quan dương khá mạnh: hai cột đã định tâm lệch nhau góc khoảng $32^\circ$.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận khoảng cách qua ma trận Gram">
+
+Ba mẫu $x_1 = (1; 0)$, $x_2 = (0; 1)$, $x_3 = (2; 2)$. Tính $G = XX^T$ rồi suy ra mọi khoảng cách. Sau khi định tâm, khoảng cách và ma trận Gram thay đổi thế nào?
+
+**Lời giải.** **Ma trận Gram.** $G_{ij} = x_i^Tx_j$:
+
+$$
+G = \begin{pmatrix} 1 & 0 & 2 \\ 0 & 1 & 2 \\ 2 & 2 & 8 \end{pmatrix}.
+$$
+
+**Khoảng cách.** $d_{12}^2 = 1 + 1 - 0 = 2$, $d_{13}^2 = 1 + 8 - 4 = 5$, $d_{23}^2 = 1 + 8 - 4 = 5$. Vậy $d_{12} = \sqrt2$, $d_{13} = d_{23} = \sqrt5$. Kiểm tra trực tiếp: $x_1 - x_3 = (-1; -2)$, bình phương độ dài $5$.
+
+**Sau khi định tâm.** $\bar x = (1; 1)$, các mẫu thành $(0; -1)$, $(-1; 0)$, $(1; 1)$. Ma trận Gram mới là
+
+$$
+G_c = \begin{pmatrix} 1 & 0 & -1 \\ 0 & 1 & -1 \\ -1 & -1 & 2 \end{pmatrix},
+$$
+
+khác $G$, nhưng $d_{12}^2 = 1 + 1 - 0 = 2$, $d_{13}^2 = 1 + 2 + 2 = 5$, $d_{23}^2 = 5$: khoảng cách không đổi, đúng như tính chất về phép tịnh tiến. Để ý thêm: mỗi hàng của $G_c$ có tổng bằng 0, vì $G_c\mathbf 1 = X_c(X_c^T\mathbf 1) = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="dự đoán giá nhà: hai cách đọc Xw">
+
+Ba căn nhà có (diện tích theo $\mathrm{m}^2$, số phòng) lần lượt là $(50; 2)$, $(80; 3)$, $(120; 4)$. Mô hình dự đoán giá (tỉ đồng) $\hat y = 0{,}03\cdot\text{diện tích} + 0{,}2\cdot\text{số phòng} + 0{,}5$. Viết dưới dạng $\tilde X\tilde w$ và tính $\hat y$ theo hai cách.
+
+**Lời giải.** $\tilde X = \begin{pmatrix} 1 & 50 & 2 \\ 1 & 80 & 3 \\ 1 & 120 & 4 \end{pmatrix}$, $\tilde w = (0{,}5;\ 0{,}03;\ 0{,}2)^T$.
+
+**Theo hàng.** $\hat y_1 = 0{,}5 + 1{,}5 + 0{,}4 = 2{,}4$; $\hat y_2 = 0{,}5 + 2{,}4 + 0{,}6 = 3{,}5$; $\hat y_3 = 0{,}5 + 3{,}6 + 0{,}8 = 4{,}9$.
+
+**Theo cột.**
+
+$$
+\hat y = 0{,}5\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} + 0{,}03\begin{pmatrix} 50 \\ 80 \\ 120 \end{pmatrix} + 0{,}2\begin{pmatrix} 2 \\ 3 \\ 4 \end{pmatrix} = \begin{pmatrix} 0{,}5 + 1{,}5 + 0{,}4 \\ 0{,}5 + 2{,}4 + 0{,}6 \\ 0{,}5 + 3{,}6 + 0{,}8 \end{pmatrix} = \begin{pmatrix} 2{,}4 \\ 3{,}5 \\ 4{,}9 \end{pmatrix}.
+$$
+
+Hai cách cho cùng kết quả (cùng một phép nhân, chỉ khác thứ tự cộng). Cách theo cột cho thấy: dù chọn $\tilde w$ thế nào, $\hat y$ luôn nằm trong mặt phẳng sinh bởi ba cột của $\tilde X$ trong $\mathbb R^3$ (ở đây ba cột độc lập nên "mặt phẳng" là cả $\mathbb R^3$; với nhiều mẫu hơn số cột thì không gian cột là một phần nhỏ của $\mathbb R^n$).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Bộ dữ liệu hoa Iris gồm 150 bông hoa, mỗi bông đo 4 đặc trưng (dài, rộng của đài hoa và cánh hoa). Theo quy ước "hàng là mẫu", ma trận dữ liệu $X$ và ma trận hiệp phương sai $S$ có cỡ lần lượt là:
+
+<TracNghiem lua_chon={["150 × 4 và 4 × 4", "4 × 150 và 150 × 150", "150 × 4 và 150 × 150", "4 × 150 và 4 × 4"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi bông hoa là một hàng, mỗi đặc trưng là một cột: $X$ có $n = 150$ hàng, $p = 4$ cột, cỡ $150 \times 4$.
+
+**Bước 2.** $S = \frac{1}{n-1}X_c^TX_c$ là tích của ma trận $4 \times 150$ với ma trận $150 \times 4$, nên có cỡ $4 \times 4$: một hàng và một cột cho mỗi đặc trưng. (Ma trận $150 \times 150$ là ma trận Gram $XX^T$, so sánh các mẫu với nhau.)
+
+Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X = \begin{pmatrix} 2 & 1 \\ 4 & 3 \\ 0 & 5 \end{pmatrix}$. Tính thành phần thứ hai của vectơ trung bình $\bar x = \frac13X^T\mathbf 1$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $X^T\mathbf 1$ là vectơ tổng các cột: $(2 + 4 + 0;\ 1 + 3 + 5) = (6; 9)$.
+
+**Bước 2.** Chia cho $n = 3$: $\bar x = (2; 3)$. Thành phần thứ hai bằng $3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Đặc trưng "màu" nhận ba giá trị đỏ, xanh, vàng, được mã hoá one-hot theo thứ tự cột (đỏ, xanh, vàng). Mẫu có màu vàng được ghi thành:
+
+<TracNghiem lua_chon={["(3)", "(0, 0, 1)", "(1, 1, 1)", "(0, 1, 0)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** One-hot thay một cột định tính bằng ba cột nhị phân, mỗi giá trị một cột.
+
+**Bước 2.** Vàng là giá trị thứ ba nên được ghi $e_3 = (0, 0, 1)$: số 1 ở cột "vàng", số 0 ở hai cột còn lại. Phương án $(3)$ là mã hoá thứ tự, gán sai một thứ tự và khoảng cách giữa các màu.
+
+Chọn $(0, 0, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $X = \begin{pmatrix} 1 & 2 \\ 3 & 6 \\ 5 & 7 \end{pmatrix}$. Tính hiệp phương sai mẫu $s_{12}$ của hai đặc trưng.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $\bar x = \left(\frac{1 + 3 + 5}{3};\ \frac{2 + 6 + 7}{3}\right) = (3; 5)$.
+
+**Bước 2.** $X_c = \begin{pmatrix} -2 & -3 \\ 0 & 1 \\ 2 & 2 \end{pmatrix}$ (mỗi cột tổng bằng 0).
+
+**Bước 3.** $s_{12} = \frac{1}{n-1}c_1^Tc_2 = \frac12\big((-2)(-3) + 0\cdot 1 + 2\cdot 2\big) = \frac{6 + 0 + 4}{2} = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính độ tương tự cosin giữa hai mẫu $a = (1; 2; 2)$ và $b = (2; 0; 1)$.
+
+<DapSo gia_tri="4/(3*sqrt(5))" />
+
+<LoiGiai>
+
+**Bước 1.** $a^Tb = 2 + 0 + 2 = 4$.
+
+**Bước 2.** $\|a\| = \sqrt{1 + 4 + 4} = 3$, $\|b\| = \sqrt{4 + 0 + 1} = \sqrt5$.
+
+**Bước 3.** $\cos = \dfrac{4}{3\sqrt5} = \dfrac{4\sqrt5}{15} \approx 0{,}596$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Hai mẫu $x_1, x_2$ có ma trận Gram $G = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$. Không cần biết $x_1, x_2$, tính khoảng cách $\|x_1 - x_2\|$.
+
+<DapSo gia_tri="sqrt(5)" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý về ma trận khoảng cách: $\|x_1 - x_2\|^2 = G_{11} + G_{22} - 2G_{12}$.
+
+**Bước 2.** $= 4 + 5 - 4 = 5$, nên $\|x_1 - x_2\| = \sqrt5$.
+
+**Kiểm tra bằng một cặp cụ thể.** $x_1 = (2; 0)$, $x_2 = (1; 2)$ có $\|x_1\|^2 = 4$, $\|x_2\|^2 = 5$, $x_1^Tx_2 = 2$, đúng ma trận $G$; và $x_1 - x_2 = (1; -2)$ có độ dài $\sqrt5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Điểm giữa kỳ và cuối kỳ của một lớp có ma trận hiệp phương sai mẫu $S = \begin{pmatrix} 4 & 1 \\ 1 & 9 \end{pmatrix}$ (thứ tự: giữa kỳ, cuối kỳ). Điểm tổng kết bằng $0{,}4 \cdot \text{giữa kỳ} + 0{,}6 \cdot \text{cuối kỳ}$. Tính phương sai mẫu của điểm tổng kết.
+
+<DapSo gia_tri="4.36" />
+
+<LoiGiai>
+
+**Bước 1.** Điểm tổng kết của sinh viên $i$ là $z_i = w^Tx_i$ với $w = (0{,}4;\ 0{,}6)$. Theo định lý về phương sai của tổ hợp tuyến tính, phương sai mẫu của $z$ là $w^TSw$, không cần dữ liệu gốc.
+
+**Bước 2.** $Sw = (4 \cdot 0{,}4 + 1 \cdot 0{,}6;\ 1 \cdot 0{,}4 + 9 \cdot 0{,}6) = (2{,}2;\ 5{,}8)$.
+
+**Bước 3.** $w^TSw = 0{,}4 \cdot 2{,}2 + 0{,}6 \cdot 5{,}8 = 0{,}88 + 3{,}48 = 4{,}36$.
+
+**Kiểm tra bằng khai triển.** $0{,}16 \cdot 4 + 2 \cdot 0{,}4 \cdot 0{,}6 \cdot 1 + 0{,}36 \cdot 9 = 0{,}64 + 0{,}48 + 3{,}24 = 4{,}36$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Ba người có (chiều cao, cân nặng): $A = (1{,}70\ \mathrm m;\ 60\ \mathrm{kg})$, $B = (1{,}85\ \mathrm m;\ 61\ \mathrm{kg})$, $C = (1{,}72\ \mathrm m;\ 63\ \mathrm{kg})$. Dùng khoảng cách Euclid, người gần $A$ nhất là $B$ hay $C$ nếu chiều cao đo bằng mét? Còn nếu đo bằng centimét?
+
+<TracNghiem lua_chon={["Đo bằng mét: B; đo bằng cm: C", "Cả hai cách đều là B", "Cả hai cách đều là C", "Đo bằng mét: C; đo bằng cm: B"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1 (mét).** $d(A, B)^2 = 0{,}15^2 + 1^2 = 1{,}0225$, $d(A, C)^2 = 0{,}02^2 + 3^2 = 9{,}0004$. Người gần nhất là $B$: chiều cao gần như không đóng góp gì, chỉ cân nặng quyết định.
+
+**Bước 2 (centimét).** $d(A, B)^2 = 15^2 + 1^2 = 226$, $d(A, C)^2 = 2^2 + 3^2 = 13$. Người gần nhất là $C$: giờ chiều cao lại áp đảo.
+
+**Bước 3.** Chỉ đổi đơn vị mà "láng giềng gần nhất" đổi hẳn. Kết luận phụ thuộc vào đơn vị là dấu hiệu phải chuẩn hoá trước khi dùng khoảng cách (chia mỗi cột cho độ lệch chuẩn của nó, khi đó kết quả không còn phụ thuộc đơn vị).
+
+Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh rằng ma trận hiệp phương sai mẫu thoả $\operatorname{rank} S \le \min(p, n - 1)$. Suy ra: nếu số đặc trưng không nhỏ hơn số mẫu ($p \ge n$, rất thường gặp với dữ liệu ảnh hoặc gen) thì $S$ không khả nghịch.
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{rank} S = \operatorname{rank}(X_c^TX_c) = \operatorname{rank} X_c$. Thật vậy, $X_c^TX_cw = 0$ kéo theo $w^TX_c^TX_cw = \|X_cw\|^2 = 0$, tức $X_cw = 0$; điều ngược lại hiển nhiên. Vậy $X_c^TX_c$ và $X_c$ có cùng hạt nhân, và vì cùng có $p$ cột nên cùng hạng (định lý về số chiều hạt nhân và ảnh).
+
+**Bước 2.** $X_c$ có $p$ cột nên $\operatorname{rank} X_c \le p$.
+
+**Bước 3.** Các hàng của $X_c$ là $(x_i - \bar x)^T$ và có tổng bằng 0 (vì $\mathbf 1^TX_c = (X_c^T\mathbf 1)^T = 0$). Vậy $n$ hàng phụ thuộc tuyến tính, không gian hàng có số chiều không quá $n - 1$, tức $\operatorname{rank} X_c \le n - 1$.
+
+**Bước 4.** Gộp lại: $\operatorname{rank} S \le \min(p, n - 1)$. Nếu $p \ge n$ thì $\operatorname{rank} S \le n - 1 \lt p$, nên ma trận vuông cấp $p$ này suy biến.
+
+**Ý nghĩa.** Với $p \ge n$, các công thức cần $S^{-1}$ (khoảng cách Mahalanobis, phân tích biệt thức tuyến tính, hồi quy dùng $(X^TX)^{-1}$) không dùng trực tiếp được; người ta phải chính quy hoá (thay $S$ bằng $S + \lambda I$) hoặc giảm chiều trước bằng PCA.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chỉ biết ma trận bình phương khoảng cách $D^{(2)}$ giữa các mẫu (không biết toạ độ). Chứng minh rằng
+
+$$
+-\frac12HD^{(2)}H = X_cX_c^T,
+$$
+
+tức ma trận Gram của dữ liệu đã định tâm khôi phục được từ khoảng cách. (Đây là bước đầu của phương pháp *tỉ lệ đa chiều cổ điển*, MDS: dựng lại toạ độ chỉ từ khoảng cách.)
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý về ma trận khoảng cách, $D^{(2)} = g\mathbf 1^T + \mathbf 1g^T - 2XX^T$.
+
+**Bước 2.** Nhân hai phía với $H$. Vì $H\mathbf 1 = 0$ và $H$ đối xứng nên $\mathbf 1^TH = (H\mathbf 1)^T = 0$. Do đó
+
+$$
+H(g\mathbf 1^T)H = Hg(\mathbf 1^TH) = 0, \qquad H(\mathbf 1g^T)H = (H\mathbf 1)g^TH = 0.
+$$
+
+**Bước 3.** Còn lại $HD^{(2)}H = -2HXX^TH = -2(HX)(HX)^T = -2X_cX_c^T$ (dùng $H^T = H$).
+
+**Bước 4.** Chia cho $-2$: $-\frac12HD^{(2)}H = X_cX_c^T$. $\square$
+
+**Kiểm tra với ví dụ ma trận khoảng cách** (ba mẫu $(1; 0), (0; 1), (2; 2)$): $D^{(2)} = \begin{pmatrix} 0 & 2 & 5 \\ 2 & 0 & 5 \\ 5 & 5 & 0 \end{pmatrix}$. Định tâm hai phía: trung bình các hàng (cũng là các cột) là $\frac73, \frac73, \frac{10}{3}$, trung bình toàn bộ là $\frac{24}{9} = \frac83$. Phần tử $(i, j)$ của $HD^{(2)}H$ là $D^{(2)}_{ij} - \text{tb hàng}_i - \text{tb cột}_j + \text{tb toàn bộ}$; ví dụ phần tử $(1, 1)$ bằng $0 - \frac73 - \frac73 + \frac83 = -2$, nhân $-\frac12$ được $1$, đúng bằng phần tử $(1, 1)$ của $G_c$ trong ví dụ; phần tử $(1, 3)$: $5 - \frac73 - \frac{10}{3} + \frac83 = 2$, nhân $-\frac12$ được $-1$, khớp với $G_c$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm hàng với cột, XᵀX với XXᵀ">
+
+Với $X$ cỡ $n \times p$ (hàng là mẫu), $X^TX$ cỡ $p \times p$ so sánh các **đặc trưng**, còn $XX^T$ cỡ $n \times n$ so sánh các **mẫu**. Lấy nhầm một cái (hay dùng tài liệu xếp $X$ theo quy ước ngược lại mà không đổi công thức) cho ma trận sai cỡ hoặc, tệ hơn, đúng cỡ khi $n = p$ nhưng sai nghĩa. Luôn viết cỡ bên cạnh mỗi ma trận khi biến đổi.
+
+</SaiLam>
+
+<SaiLam tieu_de="mã hoá đặc trưng định tính bằng 1, 2, 3">
+
+Ghi Hà Nội $= 1$, Huế $= 2$, Cần Thơ $= 3$ làm mô hình tin rằng Huế nằm "giữa" hai thành phố kia và Cần Thơ "gấp ba" Hà Nội. Đặc trưng không có thứ tự phải mã hoá one-hot. Chỉ dùng số thứ tự khi giá trị có thứ tự thật (mức độ hài lòng 1–5), và kể cả khi đó cũng nên cân nhắc.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính hiệp phương sai bằng XᵀX mà quên định tâm">
+
+$\frac{1}{n-1}X^TX$ **không** phải ma trận hiệp phương sai trừ khi mọi cột đã có trung bình 0. Thực tế $X^TX = X_c^TX_c + n\bar x\bar x^T$; phần $n\bar x\bar x^T$ có thể lấn át hoàn toàn. Trừ trung bình trước, hoặc dùng $X^THX$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chia n hay n − 1 lẫn lộn">
+
+Ma trận hiệp phương sai mẫu (ước lượng không chệch) chia $n - 1$; một số thư viện mặc định chia $n$ (ví dụ hàm tính độ lệch chuẩn của NumPy). Với $n$ lớn khác biệt không đáng kể, nhưng khi so đáp số với bài tập hay với phần mềm thống kê, phải biết đang chia cho gì. Trong môn này: hiệp phương sai mẫu chia $n - 1$, ước lượng hợp lý cực đại chia $n$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chuẩn hoá bằng trung bình của cả dữ liệu kiểm tra">
+
+Khi huấn luyện mô hình, $\bar x$ và $s_j$ dùng để chuẩn hoá phải tính **chỉ trên tập huấn luyện**, rồi áp dụng nguyên các số đó cho tập kiểm tra. Tính trên toàn bộ dữ liệu là để thông tin của tập kiểm tra "rò rỉ" vào quá trình huấn luyện, làm đánh giá lạc quan quá mức.
+
+</SaiLam>

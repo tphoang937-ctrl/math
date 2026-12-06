@@ -1,0 +1,415 @@
+---
+mo_ta: Cổng NOT, AND, OR, XOR (và NAND, NOR); đọc biểu thức từ mạch, thiết kế mạch từ biểu thức hoặc từ yêu cầu bằng lời; bộ cộng, mạch đa số, tính đầy đủ của một tập cổng và giới hạn của perceptron một lớp.
+thoi_luong: 75
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c4
+    vi_tri: "Chương 4, mục 4.3 Ứng dụng của hàm Boole: 4.3.1 Cổng logic, 4.3.2 Mạch biểu diễn hàm logic"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đại số Boole, mục Cổng logic và Tối thiểu hoá mạch"
+cap_nhat: 2026-12-06
+---
+
+import MachLogic from '../../../../components/tuong-tac/cau-truc-roi-rac/MachLogic.astro';
+
+## Trực giác
+
+Một bóng đèn nối qua hai công tắc **mắc nối tiếp** chỉ sáng khi cả hai cùng đóng: đó là phép AND. Hai công tắc **mắc song song** cho đèn sáng khi ít nhất một cái đóng: phép OR. Một rơ-le đảo chiều cho dòng điện khi không có tín hiệu: phép NOT. Máy tính được dựng từ hàng tỷ linh kiện nhỏ thực hiện đúng ba (hoặc bốn) phép đó trên tín hiệu $0$/$1$, gọi là **cổng logic**.
+
+Một **mạch tổ hợp** là nhiều cổng nối với nhau, dây ra của cổng này làm dây vào của cổng sau, không có vòng ngược. Giá trị ở đầu ra chỉ phụ thuộc vào giá trị các đầu vào ở cùng thời điểm, nên mạch tính một hàm Boole. Mỗi mạch là một biểu thức Boole vẽ thành hình, và ngược lại: biết biểu thức thì vẽ được mạch.
+
+Vì vậy hai câu hỏi của bài này đều quy về đại số Boole ở <LienKetBai id="cau-truc-roi-rac/dai-so-bool/dai-so-bool" />: **đọc mạch** là viết biểu thức của dây ra; **thiết kế mạch** cho một yêu cầu là tìm hàm Boole (qua bảng giá trị, dạng tuyển chính tắc), rút gọn càng nhiều càng tốt, rồi vẽ. Biểu thức càng gọn thì mạch càng ít cổng, rẻ và nhanh hơn: việc rút gọn có hệ thống là chủ đề của <LienKetBai id="cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa" />.
+
+Trong học máy, một nơ-ron nhân tạo đơn giản nhất (perceptron) cũng là một "cổng": nó cho ra $1$ khi tổng có trọng số của đầu vào vượt ngưỡng. Ví dụ 5 cho thấy một nơ-ron làm được AND, OR, NOT nhưng không làm được XOR, phải ghép hai lớp, giống hệt việc ghép cổng thành mạch.
+
+## Minh hoạ tương tác
+
+Bật tắt các công tắc $x$, $y$ (và $z$ nếu có) để xem tín hiệu chạy qua mạch: dây sáng mang $1$, dây nhạt mang $0$. Sửa biểu thức trong ô nhập (viết liền là AND, `+` là OR, dấu `'` là NOT, `⊕` là XOR) để mạch vẽ lại; dòng cuối liệt kê giá trị đầu ra ở mọi trạng thái đầu vào. So sánh số cổng của `xy + y'` và `x + y'`: hai mạch cho cùng một bảng giá trị.
+
+<MachLogic bieu_thuc="xy + y'" goi_y={[["Rút gọn của xy + y'", "x + y'"], ["XOR bằng AND/OR/NOT", "x'y + xy'"], ["Hàm đa số", "xy + yz + xz"], ["Tổng của bộ cộng một bit", "x ⊕ y ⊕ z"]]} />
+
+## Định nghĩa
+
+### Cổng logic
+
+<DinhNghia tieu_de="các cổng cơ bản">
+
+**Cổng logic** là một linh kiện nhận một hoặc nhiều tín hiệu vào thuộc $\mathbb{B} = \{0, 1\}$ và cho ra một tín hiệu là giá trị của một hàm Boole đơn giản:
+
+| Cổng | Đầu vào | Đầu ra | Bằng $1$ khi |
+|---|---|---|---|
+| NOT (cổng đảo) | $x$ | $\overline{x}$ | $x = 0$ |
+| AND | $x, y$ | $xy$ | cả hai bằng $1$ |
+| OR | $x, y$ | $x + y$ | ít nhất một bằng $1$ |
+| XOR | $x, y$ | $x \oplus y$ | đúng một bằng $1$ |
+| NAND | $x, y$ | $\overline{xy}$ | không phải cả hai bằng $1$ |
+| NOR | $x, y$ | $\overline{x + y}$ | cả hai bằng $0$ |
+
+</DinhNghia>
+
+Trên hình vẽ: cổng AND có lưng thẳng, mặt trước tròn như chữ D; cổng OR có lưng lõm, mũi nhọn; cổng XOR giống OR thêm một vạch cong ở lưng; cổng NOT là tam giác có vòng tròn nhỏ ở đầu ra. **Vòng tròn nhỏ** ở đầu ra một cổng bất kỳ nghĩa là lấy bù: AND có vòng tròn là NAND, OR có vòng tròn là NOR.
+
+Vì AND và OR kết hợp, ta dùng cổng **nhiều đầu vào**: cổng AND ba đầu vào cho ra $xyz$.
+
+### Mạch tổ hợp
+
+<DinhNghia tieu_de="mạch tổ hợp và hàm của mạch">
+
+**Mạch tổ hợp** gồm các đầu vào $x_1, \dots, x_n$, một số cổng và một đầu ra, trong đó mỗi đầu vào của một cổng được nối với một biến hoặc với đầu ra của một cổng khác, và **không có đường đi khép kín** (đi theo chiều tín hiệu không quay lại cổng đã qua). Một dây có thể **rẽ nhánh** để đưa cùng một tín hiệu vào nhiều cổng.
+
+Đi từ đầu vào tới đầu ra, mỗi dây mang giá trị của một biểu thức Boole; biểu thức trên dây ra là **hàm của mạch**. Hai mạch **tương đương** nếu chúng có cùng hàm.
+
+</DinhNghia>
+
+**Đọc mạch** (từ trái sang phải): ghi biểu thức lên dây ra của từng cổng, bắt đầu từ các cổng chỉ nhận biến. **Thiết kế mạch từ biểu thức** (từ trong ra ngoài): mỗi phép toán là một cổng; phép làm sau cùng là cổng ở đầu ra.
+
+### Thiết kế theo yêu cầu
+
+<LuuY tieu_de="bốn bước thiết kế">
+
+1. Đặt biến cho mỗi tín hiệu vào, xác định khi nào đầu ra bằng $1$.
+2. Lập **bảng giá trị** của hàm.
+3. Viết **dạng tuyển chính tắc** (mỗi dòng bằng $1$ một từ tối tiểu), rồi **rút gọn** bằng đại số Boole hoặc bìa Karnaugh.
+4. Vẽ mạch: mỗi tích một cổng AND, cộng tất cả bằng một cổng OR, các biến cần bù đi qua cổng NOT. Mạch dạng "AND rồi OR" như vậy gọi là **mạch hai tầng**.
+
+</LuuY>
+
+### Tập cổng đầy đủ
+
+<DinhNghia tieu_de="tập cổng đầy đủ">
+
+Một tập cổng là **đầy đủ** nếu mọi hàm Boole đều tính được bằng một mạch chỉ dùng các cổng trong tập đó (cùng các biến đầu vào).
+
+</DinhNghia>
+
+<DinhLy tieu_de="các tập cổng đầy đủ">
+
+1. $\{\text{AND}, \text{OR}, \text{NOT}\}$ đầy đủ.
+2. $\{\text{AND}, \text{NOT}\}$ và $\{\text{OR}, \text{NOT}\}$ đầy đủ.
+3. $\{\text{NAND}\}$ đầy đủ; $\{\text{NOR}\}$ đầy đủ.
+
+</DinhLy>
+
+**Chứng minh.** (1) Mọi hàm khác $0$ có dạng tuyển chính tắc, chỉ dùng $+$, $\cdot$, bù; hàm hằng $0$ bằng $x_1\overline{x_1}$.
+
+(2) Theo De Morgan, $x + y = \overline{\overline{x}\,\overline{y}}$: OR dựng được từ AND và NOT, nên quy về (1). Đối ngẫu cho $\{\text{OR}, \text{NOT}\}$.
+
+(3) Ký hiệu $x \uparrow y = \overline{xy}$ (NAND). Khi đó $\overline{x} = x \uparrow x$ và $xy = \overline{x \uparrow y} = (x \uparrow y) \uparrow (x \uparrow y)$: NOT và AND dựng được từ NAND, quy về (2). Với NOR, $x \downarrow y = \overline{x + y}$: $\overline{x} = x \downarrow x$, $x + y = (x \downarrow y) \downarrow (x \downarrow y)$, quy về $\{\text{OR}, \text{NOT}\}$.
+
+Chip thực tế thường chỉ dùng một loại cổng NAND (hoặc NOR) vì sản xuất một loại linh kiện thì rẻ và đồng đều.
+
+## Ví dụ
+
+<ViDu tieu_de="thiết kế mạch từ biểu thức rồi rút gọn">
+
+Thiết kế mạch cho $F(x, y) = xy + \overline{y}$. Tìm một mạch tương đương ít cổng hơn.
+
+**Lời giải.** Theo biểu thức, phép làm sau cùng là cộng, nên đầu ra là một cổng OR với hai dây vào:
+
+- dây trên: cổng AND nhận $x$ và $y$, cho ra $xy$;
+- dây dưới: cổng NOT nhận $y$ (rẽ nhánh từ cùng dây $y$), cho ra $\overline{y}$.
+
+Mạch có $3$ cổng. Rút gọn bằng đẳng thức $a + \overline{a}b = a + b$ (với $a = \overline{y}$, $b = x$):
+
+$$
+xy + \overline{y} = \overline{y} + \overline{\overline{y}}\,x = \overline{y} + x.
+$$
+
+Mạch mới: cổng NOT trên $y$, rồi cổng OR với $x$, chỉ $2$ cổng. Kiểm tra bảng: cả hai bằng $0$ đúng tại $(x, y) = (0, 1)$. Hãy nhập hai biểu thức vào minh hoạ để so dòng giá trị cuối.
+
+</ViDu>
+
+<ViDu tieu_de="đọc biểu thức từ mạch">
+
+Một mạch có ba đầu vào $x, y, z$. Dây $x$ đi qua một cổng NOT. Dây ra của cổng NOT cùng dây $y$ vào một cổng AND. Dây $y$ (rẽ nhánh) cùng dây $z$ vào một cổng OR. Dây ra của cổng AND và cổng OR vào một cổng XOR ở đầu ra. Viết hàm của mạch và tính giá trị tại $(x, y, z) = (0, 1, 0)$ và $(1, 0, 1)$.
+
+**Lời giải.** Ghi biểu thức lên từng dây theo chiều tín hiệu:
+
+- cổng NOT: $\overline{x}$;
+- cổng AND: $\overline{x}y$;
+- cổng OR: $y + z$;
+- cổng XOR ở đầu ra: $F = \overline{x}y \oplus (y + z)$.
+
+Tại $(0, 1, 0)$: $\overline{x}y = 1 \cdot 1 = 1$, $y + z = 1$, $F = 1 \oplus 1 = 0$.
+
+Tại $(1, 0, 1)$: $\overline{x}y = 0$, $y + z = 1$, $F = 0 \oplus 1 = 1$.
+
+Rút gọn thêm: $\overline{x}y \le y \le y + z$ (khi $\overline{x}y = 1$ thì $y + z = 1$), nên $F = 1$ đúng khi $y + z = 1$ mà $\overline{x}y = 0$, tức $F = (y + z)\overline{\overline{x}y} = (y + z)(x + \overline{y}) = xy + xz + \overline{y}z$.
+
+</ViDu>
+
+<ViDu tieu_de="đèn cầu thang hai và ba công tắc">
+
+Một bóng đèn hành lang có công tắc ở hai đầu. Gạt **bất kỳ** công tắc nào cũng làm đèn đổi trạng thái. Lúc cả hai công tắc ở vị trí $0$ thì đèn tắt. Thiết kế mạch. Làm lại với ba công tắc.
+
+**Lời giải.**
+
+**Hai công tắc.** Từ trạng thái $(0, 0)$ (tắt), gạt một công tắc được $(0, 1)$ hoặc $(1, 0)$: sáng. Gạt tiếp công tắc kia được $(1, 1)$: tắt. Bảng giá trị: $f = 1$ tại $01$, $10$, tức
+
+$$
+f = \overline{x}y + x\overline{y} = x \oplus y.
+$$
+
+Mạch AND/OR/NOT: hai cổng NOT, hai cổng AND, một cổng OR ($5$ cổng); hoặc một cổng XOR.
+
+**Ba công tắc.** Mỗi lần gạt đổi tính chẵn lẻ của số công tắc ở vị trí $1$ và cũng đổi trạng thái đèn. Xuất phát từ $000$ (tắt), đèn sáng đúng khi **số công tắc bật là lẻ**:
+
+$$
+f = \overline{x}\,\overline{y}z + \overline{x}y\overline{z} + x\overline{y}\,\overline{z} + xyz = x \oplus y \oplus z.
+$$
+
+Mạch: hai cổng XOR nối tiếp, $(x \oplus y) \oplus z$. Nếu chỉ có AND/OR/NOT thì dạng tuyển trên đã tối tiểu (không có hai từ tối tiểu nào khác nhau đúng một biến), cần $3$ cổng NOT, $4$ cổng AND ba đầu vào và $1$ cổng OR.
+
+</ViDu>
+
+<ViDu tieu_de="bộ cộng một bit">
+
+Cộng ba bit $x, y, z$ ($z$ là số nhớ từ hàng trước) được một số từ $0$ đến $3$, viết bằng hai bit: bit tổng $S$ và bit nhớ $C$ ($x + y + z = 2C + S$ theo nghĩa số học). Tìm $S$, $C$ và thiết kế mạch.
+
+**Lời giải.**
+
+| $x$ | $y$ | $z$ | tổng số học | $C$ | $S$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 0 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 1 | 1 | 2 | 1 | 0 |
+| 1 | 0 | 0 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 2 | 1 | 0 |
+| 1 | 1 | 0 | 2 | 1 | 0 |
+| 1 | 1 | 1 | 3 | 1 | 1 |
+
+$S = 1$ khi số bit $1$ lẻ: $S = x \oplus y \oplus z$ (như Ví dụ 3). $C = 1$ khi có ít nhất hai bit $1$: $C = xy + yz + xz$ (hàm đa số). Một cách tiết kiệm cổng là dùng lại dây $x \oplus y$:
+
+$$
+C = xy + z(x \oplus y),
+$$
+
+đúng vì khi $x = y$ thì $x \oplus y = 0$ và $C = xy$; khi $x \ne y$ thì $xy = 0$ và $C = z$. Mạch: XOR $x, y$; XOR kết quả với $z$ ra $S$; AND $x, y$; AND $z$ với $x \oplus y$; OR hai dây AND ra $C$: tổng cộng $5$ cổng. Ghép $n$ bộ như vậy (số nhớ ra của hàng này là $z$ của hàng sau) được mạch cộng hai số $n$ bit trong bộ xử lý.
+
+</ViDu>
+
+<ViDu tieu_de="perceptron làm được AND, OR nhưng không làm được XOR">
+
+Một **perceptron** hai đầu vào có trọng số $w_1, w_2$ và hệ số $b$, cho ra $1$ khi $w_1 x + w_2 y + b > 0$, ra $0$ khi ngược lại. Chỉ ra trọng số cho AND, OR. Chứng minh không có perceptron nào tính $x \oplus y$.
+
+**Lời giải.** AND: $w_1 = w_2 = 1$, $b = -1{,}5$ (tổng $x + y$ vượt $1{,}5$ chỉ khi $x = y = 1$). OR: $w_1 = w_2 = 1$, $b = -0{,}5$. NOT (một đầu vào): $w = -1$, $b = 0{,}5$.
+
+Giả sử có $w_1, w_2, b$ tính XOR. Bốn dòng của bảng cho:
+
+- $(0, 0) \mapsto 0$: $b \le 0$;
+- $(0, 1) \mapsto 1$: $w_2 + b > 0$;
+- $(1, 0) \mapsto 1$: $w_1 + b > 0$;
+- $(1, 1) \mapsto 0$: $w_1 + w_2 + b \le 0$.
+
+Cộng hai bất đẳng thức giữa: $w_1 + w_2 + 2b > 0$, tức $w_1 + w_2 + b > -b \ge 0$, mâu thuẫn với dòng cuối. Về hình học: không có đường thẳng nào tách $\{(0,1), (1,0)\}$ khỏi $\{(0,0), (1,1)\}$.
+
+Cách khắc phục giống hệt thiết kế mạch: $x \oplus y = (x + y)\,\overline{xy}$, tức một lớp ẩn gồm một nơ-ron OR và một nơ-ron NAND, rồi một nơ-ron AND ở đầu ra. Mạng hai lớp làm được việc mà một nơ-ron không làm được: đây là lý do các mạng nơ-ron có nhiều lớp.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Một mạch: dây $x$ qua một cổng NOT, dây ra của cổng NOT cùng dây $y$ vào một cổng AND, dây ra cổng AND là đầu ra. Đầu ra bằng bao nhiêu khi $x = 0$, $y = 1$?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Cổng NOT cho $\overline{x}$; cổng AND cho $F = \overline{x}y$.
+
+**Bước 2.** Với $x = 0$, $y = 1$: $\overline{x} = 1$, $F = 1 \cdot 1 = 1$.
+
+**Kiểm tra.** $F = \overline{x}y$ bằng $1$ tại đúng một trạng thái $(x, y) = (0, 1)$, chính là trạng thái đang hỏi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Thiết kế mạch cho $F(x, y, z) = (\overline{x} + y)(y + \overline{z})$, dựng đúng theo biểu thức, mỗi phép toán một cổng hai đầu vào (phép bù một cổng NOT). Mạch có bao nhiêu cổng?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Phép làm sau cùng là nhân: đầu ra là một cổng AND có hai dây vào.
+
+**Bước 2.** Dây vào thứ nhất là $\overline{x} + y$: một cổng NOT trên $x$, rồi một cổng OR với $y$.
+
+**Bước 3.** Dây vào thứ hai là $y + \overline{z}$: một cổng NOT trên $z$, rồi một cổng OR với $y$ (dây $y$ rẽ nhánh dùng hai lần).
+
+**Bước 4.** Đếm: $2$ NOT, $2$ OR, $1$ AND, tổng $5$ cổng.
+
+**Ghi chú.** Phân phối ngược: $(y + \overline{x})(y + \overline{z}) = y + \overline{x}\,\overline{z}$, nên một mạch tương đương là $y + \overline{x + z}$: một cổng OR, một cổng NOT (hoặc chung là một cổng NOR), rồi một cổng OR, chỉ $3$ cổng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Mạch gồm: cổng AND thứ nhất nhận $x$ và $\overline{y}$; cổng AND thứ hai nhận $\overline{x}$ và $y$ (hai cổng NOT tạo $\overline{x}$, $\overline{y}$); hai dây ra vào một cổng OR. Mạch này tương đương với một cổng nào?
+
+<TracNghiem lua_chon={['XOR', 'OR', 'NAND', 'NOR']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Hàm của mạch: $F = x\overline{y} + \overline{x}y$.
+
+**Bước 2.** Bảng: $F(0,0) = 0$, $F(0,1) = 1$, $F(1,0) = 1$, $F(1,1) = 0$.
+
+**Bước 3.** Đây đúng là bảng của $x \oplus y$. Cổng OR khác ở dòng $(1,1)$ (OR cho $1$); NAND khác ở dòng $(0,0)$; NOR khác ở ba dòng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chỉ dùng cổng NAND hai đầu vào, dựng mạch cho $x + y$. Cần ít nhất bao nhiêu cổng NAND theo cách dựng qua De Morgan?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** De Morgan: $x + y = \overline{\overline{x}\,\overline{y}}$, tức $x + y = \overline{x} \uparrow \overline{y}$ (NAND của hai phần bù).
+
+**Bước 2.** Phần bù bằng NAND: $\overline{x} = x \uparrow x$ (nối cả hai đầu vào với $x$), $\overline{y} = y \uparrow y$.
+
+**Bước 3.** Mạch: $(x \uparrow x) \uparrow (y \uparrow y)$, gồm $3$ cổng NAND.
+
+**Kiểm tra.** Tại $(0, 0)$: $x \uparrow x = 1$, $y \uparrow y = 1$, $1 \uparrow 1 = 0 = 0 + 0$. Tại $(1, 0)$: $0 \uparrow 1 = 1 = 1 + 0$. Một cổng NAND không đủ (nó cho $1$ tại $(0,0)$), hai cổng cũng không đủ: kiểm tra mọi cách nối hai cổng NAND với $x, y$ đều không ra OR.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một phòng có ba cảm biến $x, y, z$. Chuông báo kêu khi **đúng một** cảm biến bật. Viết hàm của chuông, vẽ mạch hai tầng AND–OR, và đếm số cổng.
+
+<LoiGiai>
+
+**Bước 1.** Bảng: chuông kêu tại $001$, $010$, $100$.
+
+**Bước 2.** Dạng tuyển chính tắc:
+
+$$
+f = \overline{x}\,\overline{y}z + \overline{x}y\overline{z} + x\overline{y}\,\overline{z}.
+$$
+
+**Bước 3.** Rút gọn: hai từ tối tiểu bất kỳ trong ba từ trên khác nhau ở **hai** biến, nên không dán được; dạng trên đã là dạng tuyển tối tiểu.
+
+**Bước 4.** Mạch: $3$ cổng NOT tạo $\overline{x}, \overline{y}, \overline{z}$; $3$ cổng AND ba đầu vào; $1$ cổng OR ba đầu vào. Tổng $7$ cổng.
+
+**Kiểm tra.** Tại $011$: ba tích lần lượt bằng $0$ ($\overline{y} = 0$), $0$ ($\overline{z} = 0$), $0$ ($x = 0$): chuông im, đúng vì có hai cảm biến bật.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x, y, z) = xyz + \overline{x}\,\overline{y}\,\overline{z}$ (bằng $1$ khi ba tín hiệu bằng nhau). Vẽ mạch theo đúng biểu thức (cổng nhiều đầu vào được phép) và đếm cổng. Chứng tỏ $f = \overline{(x \oplus y) + (y \oplus z)}$ rồi đếm cổng của mạch mới.
+
+<LoiGiai>
+
+**Bước 1. Mạch theo biểu thức.** Cổng AND ba đầu vào cho $xyz$; ba cổng NOT cho $\overline{x}, \overline{y}, \overline{z}$; cổng AND ba đầu vào cho $\overline{x}\,\overline{y}\,\overline{z}$; cổng OR ở đầu ra. Tổng $6$ cổng.
+
+**Bước 2. Chứng minh đẳng thức.** $x \oplus y = 0 \iff x = y$, $y \oplus z = 0 \iff y = z$. Vậy $(x \oplus y) + (y \oplus z) = 0 \iff x = y = z$, nên phần bù của nó bằng $1$ đúng khi $x = y = z$, tức tại $000$ và $111$, cũng là hai dòng $f = 1$. Hai hàm có cùng bảng nên bằng nhau.
+
+**Bước 3. Mạch mới.** Hai cổng XOR, một cổng OR, một cổng NOT: $4$ cổng; hoặc thay OR + NOT bằng một cổng NOR: $3$ cổng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+So sánh hai số hai bit $A = a_1 a_0$ và $B = b_1 b_0$ (viết nhị phân). Hàm $G(a_1, a_0, b_1, b_0)$ bằng $1$ khi $A > B$. Có bao nhiêu bộ đầu vào làm $G = 1$? Viết $G$ thành tổng các tích gọn.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1. Đếm.** $A, B \in \{0, 1, 2, 3\}$: có $16$ cặp; $4$ cặp $A = B$; $12$ cặp còn lại chia đôi đối xứng giữa $A > B$ và $A < B$. Vậy $G = 1$ tại $6$ bộ.
+
+**Bước 2. Lập luận theo bit cao.** $A > B$ khi và chỉ khi
+
+- $a_1 = 1$, $b_1 = 0$ (bit cao của $A$ lớn hơn), **hoặc**
+- $a_1 = b_1$ và $a_0 = 1$, $b_0 = 0$.
+
+**Bước 3.** Viết thành biểu thức: $G = a_1\overline{b_1} + \overline{(a_1 \oplus b_1)}\,a_0\overline{b_0}$.
+
+**Bước 4. Tổng các tích.** Tách $a_1 = b_1$ thành hai trường hợp $a_1 = b_1 = 1$ và $a_1 = b_1 = 0$, rồi rút gọn (trường hợp đầu gộp với $a_1\overline{b_1}$ thành $a_1 a_0 \overline{b_0}$, trường hợp sau thành $a_0\overline{b_1}\,\overline{b_0}$):
+
+$$
+G = a_1\overline{b_1} + a_1 a_0\overline{b_0} + a_0\overline{b_1}\,\overline{b_0}.
+$$
+
+**Kiểm tra số bộ.** $a_1\overline{b_1}$: $a_1 = 1, b_1 = 0$, hai bit kia tự do, $4$ bộ. $a_1 a_0 \overline{b_0}$ với $b_1 = 1$ (để không trùng): $1$ bộ ($A = 3, B = 2$). $a_0\overline{b_1}\,\overline{b_0}$ với $a_1 = 0$: $1$ bộ ($A = 1, B = 0$). Tổng $6$, khớp Bước 1.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+**(a)** Chứng minh tập $\{\text{NOR}\}$ đầy đủ.
+
+**(b)** Chứng minh tập $\{\text{AND}, \text{OR}\}$ **không** đầy đủ: không có mạch nào chỉ gồm cổng AND, OR (đầu vào là các biến) tính được $\overline{x}$.
+
+<LoiGiai>
+
+**(a)** Ký hiệu $x \downarrow y = \overline{x + y}$.
+
+- $x \downarrow x = \overline{x + x} = \overline{x}$: có NOT.
+- $(x \downarrow y) \downarrow (x \downarrow y) = \overline{x \downarrow y} = \overline{\overline{x + y}} = x + y$: có OR.
+
+Có OR và NOT thì có mọi hàm (tập $\{\text{OR}, \text{NOT}\}$ đầy đủ theo định lý). Vậy $\{\text{NOR}\}$ đầy đủ.
+
+**(b)** Chứng minh bằng quy nạp theo số cổng: **mọi dây trong một mạch AND/OR đều mang giá trị $0$ khi mọi biến bằng $0$.**
+
+- Dây đầu vào là một biến: mang $0$.
+- Dây ra của một cổng AND hoặc OR mà mọi dây vào mang $0$: $0 \cdot 0 = 0$, $0 + 0 = 0$, mang $0$.
+
+Vậy hàm của mọi mạch AND/OR thoả $f(0, \dots, 0) = 0$. Nhưng $\overline{x}$ tại $x = 0$ bằng $1$. Do đó không mạch AND/OR nào tính được $\overline{x}$, và $\{\text{AND}, \text{OR}\}$ không đầy đủ.
+
+**Ghi chú.** Lập luận tương tự (với bộ toàn $1$) cho thấy các mạch AND/OR cũng giữ $f(1, \dots, 1) = 1$. Một tính chất mạnh hơn: hàm của mạch AND/OR là **đơn điệu** (tăng một đầu vào từ $0$ lên $1$ không làm đầu ra giảm).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đặt phép bù sai chỗ khi đọc mạch">
+
+Vòng tròn nhỏ ở **đầu ra** cổng AND lấy bù cả tích: $\overline{xy}$ (NAND). Vòng tròn ở **một đầu vào** chỉ lấy bù dây đó: $\overline{x}y$. Hai thứ khác nhau: tại $x = 0, y = 0$, $\overline{xy} = 1$ còn $\overline{x}y = 0$. Khi đọc mạch, ghi biểu thức lên **từng dây** thay vì đọc cả mạch một lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm XOR với OR">
+
+"Đèn sáng khi công tắc này hoặc công tắc kia bật" trong đời thường có thể là OR (ít nhất một) hoặc XOR (đúng một). Hai hàm khác nhau ở dòng cả hai cùng bật. Luôn lập bảng giá trị từ yêu cầu, đặc biệt là dòng $1\,1$, trước khi chọn cổng.
+
+</SaiLam>
+
+<SaiLam tieu_de="ghép NAND như thể kết hợp được">
+
+AND kết hợp nên cổng AND ba đầu vào là đủ nghĩa. NAND thì **không** kết hợp: $(x \uparrow y) \uparrow z = \overline{\overline{xy}\,z}$ khác $x \uparrow (y \uparrow z) = \overline{x\,\overline{yz}}$ (thử $x = 1, y = 1, z = 0$: vế đầu bằng $1$, vế sau bằng $0$). Cổng NAND ba đầu vào nghĩa là $\overline{xyz}$, không phải ghép hai cổng NAND hai đầu vào nối tiếp.
+
+</SaiLam>
+
+<SaiLam tieu_de="dựng mạch trước khi rút gọn">
+
+Vẽ thẳng mạch theo dạng tuyển chính tắc cho đúng hàm nhưng thường thừa rất nhiều cổng (Ví dụ 1: $3$ cổng thay vì $2$; bài tập 2: $5$ thay vì $3$). Đề yêu cầu "thiết kế lại mạch" hay "mạch gọn" thì rút gọn biểu thức trước, kiểm tra bằng bảng, rồi mới vẽ.
+
+</SaiLam>

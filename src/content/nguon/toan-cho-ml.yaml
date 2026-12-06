@@ -1,0 +1,38 @@
+# Danh mục nguồn của môn Toán cho khoa học dữ liệu và học máy (id bắt đầu bằng "toan-cho-ml-").
+# Đối chiếu với DANH-MUC-DRIVE.md (mục 12) ngày 2026-12-06. Repo công khai: chỉ ghi tên file và thư mục dạng chữ.
+# Danh mục ghi rõ: môn này không có đề thi nào trong Drive, nên không có câu Thực chiến.
+- id: toan-cho-ml-mml
+  ten: "Mathematics for ML.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Hành Lang Tài Liệu / 01 - Ngành Khoa học dữ liệu / 50 - Thư viện / Toán và thống kê"
+  ghi_chu: "Deisenroth, Faisal, Ong – Mathematics for Machine Learning (bản nháp 2024). Giáo trình chính: chương 5 (giải tích vectơ, lan truyền ngược), 7 (tối ưu liên tục), 8 (dữ liệu và mô hình), 9 (hồi quy tuyến tính), 10 (PCA). Bản trùng: mml-book.pdf trong thư mục lưu trữ."
+- id: toan-cho-ml-zhang
+  ten: "Mathematical Analysis of Machine Learning Algo.pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Hành Lang Tài Liệu / 01 - Ngành Khoa học dữ liệu / 20 - Ngành / 858015 - Máy học / 02 - Giáo trình và sách"
+  ghi_chu: "Tong Zhang, sách sau đại học. Phụ lục A (giải tích lồi) cho bài hàm lồi; mục 7.3 (SGD)."
+- id: toan-cho-ml-understanding-ml
+  ten: "Understanding Machine Learning.pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: chua-xac-minh
+  duong_dan_drive: "Hành Lang Tài Liệu / 01 - Ngành Khoa học dữ liệu / 20 - Ngành / 858015 - Máy học / 02 - Giáo trình và sách"
+  ghi_chu: "Rủi ro thực nghiệm, hàm mất mát lồi, SGD. Danh mục chưa trích mục lục, vị trí chương ghi theo bản phổ biến của sách."
+- id: toan-cho-ml-essential-math
+  ten: "Essential Math for Data Science (Thomas Nield) (Z-Library).pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Hành Lang Tài Liệu / 01 - Ngành Khoa học dữ liệu / 50 - Thư viện / Toán và thống kê"
+  ghi_chu: "Chương 4 (đại số tuyến tính), 5 (hồi quy tuyến tính), 7 (mạng nơ-ron) – cách trình bày cho người mới."
+- id: toan-cho-ml-data-science-from-scratch
+  ten: "Data Science from Scratch by Joel Grus.pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: chua-xac-minh
+  duong_dan_drive: "Hành Lang Tài Liệu / 01 - Ngành Khoa học dữ liệu / 50 - Thư viện / Toán và thống kê"
+  ghi_chu: "Danh mục chưa trích mục lục. Dùng cho cách biểu diễn dữ liệu bằng vectơ và ma trận."

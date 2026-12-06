@@ -129,11 +129,11 @@ y \in f(A_1 \cup A_2) &\iff \exists x\,\big(x \in A_1 \cup A_2 \ \wedge\ f(x) = 
 $$
 Bước thứ ba dùng luật: $\exists$ phân phối với $\vee$.
 
-**Chứng minh (3).** Lấy $y \in f(A_1 \cap A_2)$: có $x \in A_1 \cap A_2$ với $f(x) = y$. Vì $x \in A_1$ nên $y \in f(A_1)$; vì $x \in A_2$ nên $y \in f(A_2)$. Vậy $y \in f(A_1) \cap f(A_2)$. Chiều ngược không chứng minh được theo cách này: $y \in f(A_1)$ cho một $x_1 \in A_1$, $y \in f(A_2)$ cho một $x_2 \in A_2$, nhưng $x_1$, $x_2$ có thể khác nhau ($\exists$ **không** phân phối với $\wedge$). Ví dụ 3 dưới đây cho phản ví dụ.
+**Chứng minh (3).** Lấy $y \in f(A_1 \cap A_2)$: có $x \in A_1 \cap A_2$ với $f(x) = y$. Vì $x \in A_1$ nên $y \in f(A_1)$; vì $x \in A_2$ nên $y \in f(A_2)$. Vậy $y \in f(A_1) \cap f(A_2)$. Chiều ngược không chứng minh được theo cách này: $y \in f(A_1)$ cho một $x_1 \in A_1$, $y \in f(A_2)$ cho một $x_2 \in A_2$, nhưng $x_1$, $x_2$ có thể khác nhau ($\exists$ **không** phân phối với $\wedge$). Ví dụ "ảnh của giao có thể nhỏ hơn giao của ảnh" dưới đây cho phản ví dụ.
 
 **Chứng minh (4).** Với mọi $x \in X$: $x \in f^{-1}(B_1 \cap B_2) \iff f(x) \in B_1 \cap B_2 \iff f(x) \in B_1 \wedge f(x) \in B_2 \iff x \in f^{-1}(B_1) \cap f^{-1}(B_2)$. Với hợp, thay "$\wedge$" bằng "$\vee$". Tạo ảnh "đi cùng" mọi phép toán vì điều kiện $f(x) \in \ldots$ chỉ nói về **một** phần tử $x$.
 
-Các ý (1), (5), (6) chứng minh tương tự; (5) và (6) nằm trong phần bài tập.
+Các ý (1), (5), (6) chứng minh tương tự; (5) và nửa đầu của (6) nằm trong phần bài tập. Nửa sau của (6): nếu $y \in f(f^{-1}(B))$ thì $y = f(x)$ với một $x \in f^{-1}(B)$, tức $f(x) \in B$, nên $y \in B$.
 
 </DinhLy>
 
@@ -160,7 +160,7 @@ gọi là **ánh xạ hợp** (tích) của $f$ và $g$; giáo trình còn viế
 
 **Chứng minh (1).** Hai vế đều là ánh xạ từ $X$ đến $T$. Với mọi $x \in X$:
 $$\big(h \circ (g \circ f)\big)(x) = h\big((g \circ f)(x)\big) = h\big(g(f(x))\big) = (h \circ g)\big(f(x)\big) = \big((h \circ g) \circ f\big)(x).$$
-Theo định nghĩa ánh xạ bằng nhau, hai vế bằng nhau. (2) suy ngay từ định nghĩa; (3) xem Ví dụ 4.
+Theo định nghĩa ánh xạ bằng nhau, hai vế bằng nhau. (2) suy ngay từ định nghĩa; (3) xem ví dụ "tính ánh xạ hợp theo hai thứ tự".
 
 </DinhLy>
 
@@ -377,7 +377,7 @@ $f^{-1}(2)$ là **tập** các $x$ có $f(x) = 2$. Với $f(x) = x^2 - 3x + 4$ t
 
 <SaiLam tieu_de="ảnh của một đoạn bằng đoạn nối ảnh hai đầu mút">
 
-Chỉ đúng khi ánh xạ đơn điệu và liên tục trên đoạn. Với $x^2$ trên $[-3, 1]$: $f(-3) = 9$, $f(1) = 1$ nhưng $f([-3, 1]) = [0, 9]$. Hãy chặn $f(x)$ khi $x$ chạy trong tập, rồi kiểm tra mọi giá trị trong khoảng thu được đều đạt được.
+Điều này đúng khi ánh xạ đơn điệu và liên tục trên đoạn (một điều kiện đủ), còn nói chung thì sai. Với $x^2$ trên $[-3, 1]$: $f(-3) = 9$, $f(1) = 1$ nhưng $f([-3, 1]) = [0, 9]$. Hãy chặn $f(x)$ khi $x$ chạy trong tập, rồi kiểm tra mọi giá trị trong khoảng thu được đều đạt được.
 
 </SaiLam>
 

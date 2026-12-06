@@ -1,0 +1,41 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 13
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Sử dụng phương pháp biến đổi hoặc biểu đồ Karnaugh để tìm hàm Boole tối tiểu của hàm Boole ba biến sau:
+
+$$
+f = xyz + xy\overline{z} + \overline{x}yz + \overline{x}y\overline{z}.
+$$
+
+<LoiGiai>
+
+**Cách 1 (biến đổi).** Dán từng cặp khác nhau một biến:
+
+$$
+xyz + xy\overline{z} = xy(z + \overline{z}) = xy, \qquad \overline{x}yz + \overline{x}y\overline{z} = \overline{x}y.
+$$
+
+Dán tiếp: $xy + \overline{x}y = (x + \overline{x})y = y$. Vậy $f = y$.
+
+**Cách 2 (bìa Karnaugh).** Các từ tối tiểu là $m_7, m_6, m_3, m_2$.
+
+| $x \backslash yz$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+
+Bốn ô $1$ là hai cột $yz = 11, 10$ của cả hai hàng: một nhóm $4$ ô, trên đó chỉ $y = 1$ không đổi. Nhóm này là nguyên tố cốt duy nhất, nên dạng tối tiểu là
+
+$$
+f = y.
+$$
+
+**Kiểm tra.** $f = 1$ đúng tại bốn bộ có $y = 1$, khớp bốn từ tối tiểu của đề (mỗi từ đều chứa $y$, còn $x$, $z$ chạy qua mọi giá trị).
+
+</LoiGiai>
