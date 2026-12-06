@@ -1,0 +1,341 @@
+---
+mo_ta: Trị riêng trội và phương pháp luỹ thừa chuẩn hoá; thương Rayleigh; chứng minh tốc độ hội tụ theo tỷ số |λ₂/λ₁|; giới thiệu luỹ thừa nghịch đảo và dịch chuyển; ứng dụng PageRank và PCA.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần III, bài 30–31 Eigenvalue power method (tr. 67–70)"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 6, mục 6.3 Computing a Single Eigenvalue – Power Iteration (tr. 124–130)"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 4, mục 4.7 The Eigenvalue-Eigenvector Problem (tr. 184–189)"
+cap_nhat: 2026-12-06
+---
+
+import LuyThua2D from '../../../../components/tuong-tac/giai-tich-so/LuyThua2D.tsx';
+
+## Trực giác
+
+Trên giấy, ta tìm trị riêng bằng cách giải phương trình đặc trưng $\det(A - \lambda I) = 0$. Nhưng với ma trận cỡ lớn — chẳng hạn ma trận liên kết hàng tỷ trang web của công cụ tìm kiếm hay ma trận hiệp phương sai hàng chục nghìn chiều trong học máy — việc tính định thức là bất khả thi. Hơn nữa, theo định lý Abel–Ruffini, từ bậc $5$ trở lên thậm chí không có công thức nghiệm tổng quát cho đa thức đặc trưng.
+
+**Phương pháp luỹ thừa** đi bằng một con đường cực kỳ mộc mạc: lấy đại một vectơ $\mathbf{x}^{(0)}$ rồi **nhân lặp đi lặp lại với $A$**: $\mathbf{x}^{(1)}, A\mathbf{x}^{(1)}, A^2\mathbf{x}^{(1)}, \dots$ Vì bất kỳ vectơ nào cũng phân tích được thành tổng các vectơ riêng $\mathbf{x}^{(0)} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_n \mathbf{v}_n$, sau $k$ lần nhân, thành phần dọc theo từng vectơ riêng bị phóng đại lên $\lambda_j^k$ lần.
+
+Nếu có một trị riêng **trội** có môđun lớn hơn hẳn các trị riêng còn lại ($|\lambda_1| > |\lambda_2|$), thành phần dọc theo $\mathbf{v}_1$ sẽ tăng nhanh vượt trội và áp đảo hoàn toàn mọi hướng khác! Để số khỏi tràn (hoặc tiến về $0$), sau mỗi lần nhân ta chỉ việc **chuẩn hoá** vectơ lại về độ dài $1$. Toàn bộ thuật toán chỉ dùng đúng một phép toán: **nhân ma trận với vectơ**.
+
+Trong khoa học dữ liệu, đây là trái tim của thuật toán **PageRank** xếp hạng trang web (tìm vectơ dừng của xích Markov khổng lồ trên đồ thị web) và là cách tính nhanh thành phần chính thứ nhất trong **PCA** dữ liệu nhiều chiều.
+
+## Minh hoạ tương tác
+
+Chọn ma trận $A$, kéo điểm khởi đầu $\mathbf{x}^{(0)}$ trên đường tròn đơn vị rồi bấm "Bước tiếp" để xem các vectơ $\mathbf{x}^{(k)}$ (mũi tên xanh) quay dần về phương vectơ riêng trội $\mathbf{v}_1$ (đường xanh lá). Thử đặt $\mathbf{x}^{(0)}$ gần phương $\mathbf{v}_2$ (đường nét đứt) để thấy dù ban đầu rất sát $\mathbf{v}_2$, chỉ cần không trùng khít thì dãy vẫn bị kéo về $\mathbf{v}_1$. So sánh tốc độ hội tụ giữa ma trận có $|\lambda_2/\lambda_1| = 0{,}4$ và $0{,}667$, và thử ma trận có $\lambda_1 < 0$.
+
+<LuyThua2D client:visible preset="khong-doi-xung" buoc={4} />
+
+## Định nghĩa
+
+### Trị riêng trội và thuật toán luỹ thừa chuẩn hoá
+
+<DinhNghia tieu_de="trị riêng trội">
+
+Cho ma trận vuông $A \in \mathbb{R}^{n \times n}$ có các trị riêng $\lambda_1, \lambda_2, \dots, \lambda_n$ (kể cả bội). Trị riêng $\lambda_1$ được gọi là **trị riêng trội** (dominant eigenvalue) nếu nó lớn hơn hẳn mọi trị riêng khác về giá trị tuyệt đối:
+$$
+|\lambda_1| > |\lambda_2| \ge |\lambda_3| \ge \dots \ge |\lambda_n| .
+$$
+Vectơ riêng ứng với $\lambda_1$ gọi là **vectơ riêng trội**.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="thuật toán phương pháp luỹ thừa chuẩn hoá">
+
+Xuất phát từ một vectơ khác không $\mathbf{x}^{(0)}$ đã chuẩn hoá ($\|\mathbf{x}^{(0)}\| = 1$). Ở mỗi bước $k = 0, 1, 2, \dots$:
+
+<CongThuc tieu_de="một bước lặp luỹ thừa và ước lượng trị riêng">
+
+- Nhân ma trận với vectơ: $\mathbf{y}^{(k+1)} = A\mathbf{x}^{(k)}$
+- Chuẩn hoá (chuẩn $2$ dùng cho lập trình, hoặc chia cho thành phần lớn nhất theo trị tuyệt đối khi tính tay theo chuẩn $\infty$): $\mathbf{x}^{(k+1)} = \dfrac{\mathbf{y}^{(k+1)}}{\|\mathbf{y}^{(k+1)}\|}$
+- Ước lượng trị riêng bằng **thương Rayleigh**: $\mu^{(k)} = \dfrac{(\mathbf{x}^{(k)})^T A\mathbf{x}^{(k)}}{(\mathbf{x}^{(k)})^T \mathbf{x}^{(k)}}$
+
+</CongThuc>
+
+</DinhNghia>
+
+Khi tính tay bằng chuẩn $\infty$, ta thường chọn chuẩn hoá có dấu: chia $\mathbf{y}^{(k+1)}$ cho thành phần $s_{k+1} = y^{(k+1)}_{j_k}$ có trị tuyệt đối lớn nhất (giữ nguyên dấu của $s_{k+1}$). Khi đó thành phần có độ lớn cực đại của $\mathbf{x}^{(k+1)}$ luôn bằng $+1$, và bản thân $s_{k+1}$ hội tụ trực tiếp về $\lambda_1$ (kể cả khi $\lambda_1 < 0$).
+
+### Định lý hội tụ và tốc độ hội tụ
+
+<DinhLy tieu_de="hội tụ của phương pháp luỹ thừa">
+
+Giả sử $A \in \mathbb{R}^{n \times n}$ chéo hoá được với cơ sở vectơ riêng $\mathbf{v}_1, \dots, \mathbf{v}_n$ ứng với các trị riêng thoả $|\lambda_1| > |\lambda_2| \ge \dots \ge |\lambda_n|$. Chọn vectơ khởi đầu
+$$
+\mathbf{x}^{(0)} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_n \mathbf{v}_n
+$$
+sao cho $c_1 \ne 0$ (tức $\mathbf{x}^{(0)}$ có thành phần khác $0$ theo phương $\mathbf{v}_1$). Khi đó:
+1. Phương của $\mathbf{x}^{(k)}$ hội tụ về phương của $\mathbf{v}_1$ với sai số góc bậc $O(|\lambda_2/\lambda_1|^k)$.
+2. Thương Rayleigh $\mu^{(k)}$ hội tụ về $\lambda_1$ với tốc độ $O(|\lambda_2/\lambda_1|^k)$ với ma trận tổng quát, và **$O(|\lambda_2/\lambda_1|^{2k})$** (nhanh gấp đôi!) khi $A$ là ma trận đối xứng thực.
+
+</DinhLy>
+
+*Chứng minh.* Nhân $A^k$ lên khai triển của $\mathbf{x}^{(0)}$:
+$$
+A^k \mathbf{x}^{(0)} = \sum_{j=1}^n c_j \lambda_j^k \mathbf{v}_j = \lambda_1^k \left[ c_1 \mathbf{v}_1 + \sum_{j=2}^n c_j \left(\frac{\lambda_j}{\lambda_1}\right)^k \mathbf{v}_j \right] .
+$$
+Vì $|\lambda_j / \lambda_1| \le |\lambda_2 / \lambda_1| < 1$ với mọi $j \ge 2$, từng số hạng trong tổng tiến về $0$ nhanh như cấp số nhân công bội $|\lambda_2/\lambda_1|$. Do $\mathbf{x}^{(k)}$ là dạng chuẩn hoá của $A^k \mathbf{x}^{(0)}$, hướng của $\mathbf{x}^{(k)}$ tiến về hướng $\pm\mathbf{v}_1$ (hoặc đổi dấu luân phiên nếu chuẩn hoá chỉ chia cho chuẩn dương khi $\lambda_1 < 0$).
+
+Với ma trận đối xứng $A = A^T$, các vectơ riêng trực giao từng đôi một và thương Rayleigh $R(\mathbf{x}) = \frac{\mathbf{x}^T A \mathbf{x}}{\mathbf{x}^T \mathbf{x}}$ đạt điểm dừng tại mọi vectơ riêng ($\nabla R(\mathbf{v}_1) = \mathbf{0}$). Vì đạo hàm bậc nhất triệt tiêu tại $\mathbf{v}_1$, khai triển Taylor của $R(\mathbf{x}^{(k)})$ quanh $\mathbf{v}_1$ mất số hạng bậc nhất theo sai lệch góc $\theta_k = O(|\lambda_2/\lambda_1|^k)$, chỉ còn lại bậc hai $\theta_k^2 = O(|\lambda_2/\lambda_1|^{2k})$.
+
+### Giới thiệu luỹ thừa nghịch đảo và dịch chuyển
+
+Phương pháp luỹ thừa chuẩn chỉ tìm được trị riêng **lớn nhất** theo môđun. Để tìm các trị riêng khác:
+
+<CongThuc tieu_de="hai biến thể mở rộng tìm trị riêng bất kỳ">
+
+- **Luỹ thừa nghịch đảo** (tìm trị riêng có môđun nhỏ nhất): nếu $A$ khả nghịch thì các trị riêng của $A^{-1}$ là $1/\lambda_j$, nên trị riêng trội của $A^{-1}$ ứng với $|\lambda_n|$ nhỏ nhất; ở mỗi bước ta giải hệ $A\mathbf{y}^{(k+1)} = \mathbf{x}^{(k)}$ (dùng phân tích $LU$ làm sẵn một lần) rồi chuẩn hoá.
+- **Luỹ thừa nghịch đảo dịch chuyển** (tìm trị riêng gần $\mu$ nhất): với số xấp xỉ $\mu$ cho trước ($\mu$ không phải trị riêng của $A$), ma trận $(A - \mu I)^{-1}$ có các trị riêng $1/(\lambda_j - \mu)$; giải hệ $(A - \mu I)\mathbf{y}^{(k+1)} = \mathbf{x}^{(k)}$ sẽ hội tụ tới trị riêng $\lambda_j$ gần $\mu$ nhất với tỷ số $\dfrac{|\lambda_j - \mu|}{\min_{i \ne j}|\lambda_i - \mu|}$.
+
+</CongThuc>
+
+## Ví dụ
+
+<ViDu tieu_de="bảng lặp tính tay với chuẩn vô cùng">
+
+Tìm trị riêng trội và vectơ riêng tương ứng của $A = \begin{pmatrix} 4 & 1 \\ 2 & 3 \end{pmatrix}$, bắt đầu từ $\mathbf{x}^{(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$ (chuẩn hoá bằng cách chia cho thành phần lớn nhất theo trị tuyệt đối).
+
+- **$k = 0$**: $\mathbf{y}^{(1)} = A\mathbf{x}^{(0)} = \begin{pmatrix} 4 \\ 2 \end{pmatrix}$. Thành phần cực đại là $s_1 = 4 \implies \mathbf{x}^{(1)} = \begin{pmatrix} 1 \\ 0{,}5 \end{pmatrix}$.
+  Thương Rayleigh tại $\mathbf{x}^{(0)}$: $\mu^{(0)} = \frac{1\cdot 4 + 0\cdot 2}{1^2 + 0^2} = 4$.
+- **$k = 1$**: $\mathbf{y}^{(2)} = A\mathbf{x}^{(1)} = \begin{pmatrix} 4{,}5 \\ 3{,}5 \end{pmatrix}$, $s_2 = 4{,}5 \implies \mathbf{x}^{(2)} = \begin{pmatrix} 1 \\ 0{,}77778 \end{pmatrix}$.
+  Thương Rayleigh: $\mu^{(1)} = \frac{1\cdot 4{,}5 + 0{,}5\cdot 3{,}5}{1 + 0{,}25} = \frac{6{,}25}{1{,}25} = 5$.
+
+Lập bảng đến $k = 5$ (làm tròn 5 chữ số thập phân):
+
+| $k$ | $\mathbf{x}^{(k)}$ | $A\mathbf{x}^{(k)}$ | $s_{k+1}$ | Thương Rayleigh $\mu^{(k)}$ |
+|---|---|---|---|---|
+| 0 | $(1;\ 0)^T$ | $(4;\ 2)^T$ | 4,00000 | 4,00000 |
+| 1 | $(1;\ 0{,}5)^T$ | $(4{,}5;\ 3{,}5)^T$ | 4,50000 | 5,00000 |
+| 2 | $(1;\ 0{,}77778)^T$ | $(4{,}77778;\ 4{,}33333)^T$ | 4,77778 | 5,07692 |
+| 3 | $(1;\ 0{,}90698)^T$ | $(4{,}90698;\ 4{,}72093)^T$ | 4,90698 | 5,04154 |
+| 4 | $(1;\ 0{,}96209)^T$ | $(4{,}96209;\ 4{,}88626)^T$ | 4,96209 | 5,01820 |
+| 5 | $(1;\ 0{,}98472)^T$ | $(4{,}98472;\ 4{,}95415)^T$ | 4,98472 | 5,00752 |
+
+Giá trị đúng là $\lambda_1 = 5, \mathbf{v}_1 = (1; 1)^T$ (và $\lambda_2 = 2$, nên tỷ số hội tụ là $2/5 = 0{,}4$: chú ý sai lệch $|5 - s_{k+1}|$ giảm $1 \to 0{,}5 \to 0{,}222 \to 0{,}093 \to 0{,}038 \to 0{,}015$, đúng tỉ lệ $0{,}4$ mỗi bước).
+
+</ViDu>
+
+<ViDu tieu_de="tăng tốc bậc hai của thương Rayleigh trên ma trận đối xứng">
+
+Xét ma trận đối xứng ba đường chéo $A = \begin{pmatrix} 2 & 1 & 0 \\ 1 & 2 & 1 \\ 0 & 1 & 2 \end{pmatrix}$, có các trị riêng $\lambda_1 = 2 + \sqrt{2} \approx 3{,}414214$, $\lambda_2 = 2$, $\lambda_3 = 2 - \sqrt{2} \approx 0{,}585786$. Xuất phát từ $\mathbf{x}^{(0)} = (1; 1; 1)^T$:
+
+| $k$ | $\mathbf{x}^{(k)}$ | $s_{k+1}$ | Thương Rayleigh $\mu^{(k)}$ |
+|---|---|---|---|
+| 0 | $(1;\ 1;\ 1)^T$ | 4,000000 | 3,333333 |
+| 1 | $(0{,}75;\ 1;\ 0{,}75)^T$ | 3,500000 | 3,411765 |
+| 2 | $(0{,}71429;\ 1;\ 0{,}71429)^T$ | 3,428571 | 3,414141 |
+| 3 | $(0{,}70833;\ 1;\ 0{,}70833)^T$ | 3,416667 | 3,414211 |
+| 4 | $(0{,}70732;\ 1;\ 0{,}70732)^T$ | 3,414634 | 3,414213 |
+| 5 | $(0{,}70714;\ 1;\ 0{,}70714)^T$ | 3,414286 | 3,414214 |
+
+Vì tỷ số $|\lambda_2/\lambda_1| = \frac{2}{2+\sqrt{2}} \approx 0{,}586$, tỷ số chuẩn hoá $s_{k+1}$ tại $k=5$ mới đạt 4 chữ số đúng, trong khi thương Rayleigh (giảm theo $0{,}586^2 \approx 0{,}343$) đã đúng tới **6 chữ số thập phân**!
+
+</ViDu>
+
+<ViDu tieu_de="ứng dụng PageRank trên đồ thị web nhỏ">
+
+Xét mạng gồm $3$ trang web: trang 1 trỏ sang trang 2 và 3; trang 2 trỏ sang trang 3; trang 3 trỏ về trang 1. Ma trận chuyển xác suất theo cột là
+$$
+M = \begin{pmatrix} 0 & 0 & 1 \\ 0{,}5 & 0 & 0 \\ 0{,}5 & 1 & 0 \end{pmatrix} .
+$$
+Với hệ số tắt $d = 0{,}85$, ma trận Google là $G = 0{,}85 M + \frac{0{,}15}{3}\mathbf{1}\mathbf{1}^T$. Theo định lý Perron–Frobenius, $G$ có các phần tử dương chặt nên có **duy nhất** trị riêng trội $\lambda_1 = 1$, các trị riêng khác đều có môđun $\le d = 0{,}85$.
+Áp dụng phương pháp luỹ thừa $\boldsymbol{\pi}^{(k+1)} = G\boldsymbol{\pi}^{(k)}$ từ $\boldsymbol{\pi}^{(0)} = (\frac{1}{3}; \frac{1}{3}; \frac{1}{3})^T$ (tổng các phần tử luôn bằng $1$ nên không cần chia lại):
+- $\boldsymbol{\pi}^{(1)} = (0{,}33333;\ 0{,}19167;\ 0{,}47500)^T$
+- $\boldsymbol{\pi}^{(2)} = (0{,}45375;\ 0{,}19167;\ 0{,}35458)^T$
+- $\boldsymbol{\pi}^{(6)} = (0{,}37918;\ 0{,}21783;\ 0{,}40299)^T$
+- Hội tụ về điểm bất động $\boldsymbol{\pi}^* \approx (0{,}3878;\ 0{,}2148;\ 0{,}3974)^T$: trang 3 có hạng cao nhất vì nhận liên kết từ cả trang 1 và trang 2.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $A = \begin{pmatrix} 3 & 1 \\ 0 & 2 \end{pmatrix}$ và $\mathbf{x}^{(0)} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$. Thực hiện $2$ bước lặp phương pháp luỹ thừa (chuẩn hoá bằng cách chia cho thành phần lớn nhất theo trị tuyệt đối) để tìm $\mathbf{x}^{(1)}, \mathbf{x}^{(2)}$ và ước lượng $s_1, s_2$.
+
+<LoiGiai>
+
+**Bước 1.** $\mathbf{y}^{(1)} = A\mathbf{x}^{(0)} = \begin{pmatrix} 4 \\ 2 \end{pmatrix}$. Chia cho $s_1 = 4$ được $\mathbf{x}^{(1)} = \begin{pmatrix} 1 \\ 0{,}5 \end{pmatrix}$.
+
+**Bước 2.** $\mathbf{y}^{(2)} = A\mathbf{x}^{(1)} = \begin{pmatrix} 3{,}5 \\ 1 \end{pmatrix}$. Chia cho $s_2 = 3{,}5$ được $\mathbf{x}^{(2)} = \begin{pmatrix} 1 \\ 2/7 \end{pmatrix} \approx \begin{pmatrix} 1 \\ 0{,}28571 \end{pmatrix}$.
+
+*(Trị riêng trội đúng là $\lambda_1 = 3$ ứng với $\mathbf{v}_1 = (1; 0)^T$.)*
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính thương Rayleigh $R(A, \mathbf{x})$ của ma trận $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ tại vectơ $\mathbf{x} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$.
+
+<DapSo gia_tri="2,6" />
+
+<LoiGiai>
+
+**Bước 1.** Tính $A\mathbf{x} = \begin{pmatrix} 2\cdot 3 + 1\cdot 1 \\ 1\cdot 3 + 2\cdot 1 \end{pmatrix} = \begin{pmatrix} 7 \\ 5 \end{pmatrix}$.
+
+**Bước 2.** Tính các tích vô hướng: $\mathbf{x}^T A \mathbf{x} = 3 \cdot 7 + 1 \cdot 5 = 26$ và $\mathbf{x}^T \mathbf{x} = 3^2 + 1^2 = 10$.
+
+**Bước 3.** $R(A, \mathbf{x}) = \dfrac{26}{10} = 2{,}6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho ma trận đối xứng $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$ và $\mathbf{x}^{(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$. Tính $3$ bước phương pháp luỹ thừa theo chuẩn $\infty$ ($s_1, s_2, s_3$) và tính thương Rayleigh $\mu^{(3)}$ tại $\mathbf{x}^{(3)}$ (5 chữ số thập phân).
+
+<DapSo gia_tri="2,99452" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathbf{y}^{(1)} = (1; 2)^T$, $s_1 = 2 \implies \mathbf{x}^{(1)} = (0{,}5;\ 1)^T$.
+
+**Bước 2.** $\mathbf{y}^{(2)} = (2{,}5;\ 2)^T$, $s_2 = 2{,}5 \implies \mathbf{x}^{(2)} = (1;\ 0{,}8)^T$.
+
+**Bước 3.** $\mathbf{y}^{(3)} = (2{,}6;\ 2{,}8)^T$, $s_3 = 2{,}8 \implies \mathbf{x}^{(3)} = (13/14;\ 1)^T \approx (0{,}92857;\ 1)^T$.
+
+**Bước 4.** Tính $A\mathbf{x}^{(3)} = (2{,}92857;\ 2{,}85714)^T$. Thương Rayleigh:
+$$
+\mu^{(3)} = \frac{0{,}92857 \cdot 2{,}92857 + 1 \cdot 2{,}85714}{0{,}92857^2 + 1^2} = \frac{5{,}57653}{1{,}86224} \approx 2{,}99452 .
+$$
+(Giá trị đúng $\lambda_1 = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $A = \begin{pmatrix} -5 & 1 \\ 2 & -4 \end{pmatrix}$ và $\mathbf{x}^{(0)} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$. Thực hiện $3$ bước lặp luỹ thừa bằng cách chia cho thành phần lớn nhất theo trị tuyệt đối (giữ dấu), tìm $s_1, s_2, s_3$ và kết luận về dấu của trị riêng trội.
+
+<LoiGiai>
+
+**Bước 1.** $\mathbf{y}^{(1)} = (-5;\ 2)^T$. Thành phần lớn nhất theo trị tuyệt đối là $s_1 = -5 \implies \mathbf{x}^{(1)} = (1;\ -0{,}4)^T$.
+
+**Bước 2.** $\mathbf{y}^{(2)} = (-5{,}4;\ 3{,}6)^T$, $s_2 = -5{,}4 \implies \mathbf{x}^{(2)} = (1;\ -2/3)^T \approx (1;\ -0{,}66667)^T$.
+
+**Bước 3.** $\mathbf{y}^{(3)} = (-5{,}66667;\ 4{,}66667)^T$, $s_3 = -5{,}66667 \implies \mathbf{x}^{(3)} \approx (1;\ -0{,}82353)^T$.
+
+**Kết luận.** Các hệ số chia $s_k$ đều âm và giảm dần: $-5 \to -5{,}4 \to -5{,}667 \to \dots$, tiến về trị riêng trội âm $\lambda_1 = -6$ với vectơ riêng $(1; -1)^T$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Ma trận $A$ có các trị riêng là $\lambda_1 = 10$, $\lambda_2 = 9$, $\lambda_3 = 2$. Khi áp dụng phương pháp luỹ thừa cho $A$, khoảng bao nhiêu bước lặp để thành phần nhiễu theo $\mathbf{v}_2$ giảm xuống nhỏ hơn $10^{-3}$ lần so với ban đầu?
+
+<TracNghiem lua_chon={['Khoảng 66 bước', 'Khoảng 7 bước', 'Khoảng 3 bước', 'Không thể hội tụ vì λ₂ > 1']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Tốc độ hội tụ phụ thuộc vào tỷ số $|\lambda_2 / \lambda_1| = \frac{9}{10} = 0{,}9$ (không phải bản thân độ lớn $\lambda_2$).
+
+**Bước 2.** Cần $0{,}9^k < 10^{-3}$, lấy logarit hai vế:
+$$
+k > \frac{-3}{\ln(0{,}9)} \approx \frac{-3\ln 10}{\ln(0{,}9)} \approx \frac{-6{,}9078}{-0{,}10536} \approx 65{,}56 .
+$$
+Vậy cần ít nhất $k = 66$ bước (chậm vì $|\lambda_2/\lambda_1| = 0{,}9$ gần $1$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Ma trận $A = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ có hai trị riêng là $\lambda_1 = 6$ và $\lambda_2 = 1$. Dùng **luỹ thừa nghịch đảo dịch chuyển** với số dịch chuyển $\mu = 1{,}2$, xuất phát từ $\mathbf{x}^{(0)} = (1; 0)^T$:
+1. Tính $(A - 1{,}2 I)^{-1}$.
+2. Thực hiện $2$ bước lặp (chuẩn hoá chia theo thành phần cực đại) và tính thương Rayleigh của $\mathbf{x}^{(2)}$ đối với $A$.
+3. Giải thích vì sao thuật toán hội tụ cực nhanh về $\lambda_2 = 1$.
+
+<LoiGiai>
+
+**Bước 1.** $M = A - 1{,}2I = \begin{pmatrix} 3{,}8 & 2 \\ 2 & 0{,}8 \end{pmatrix}$, định thức $\det M = 3{,}04 - 4 = -0{,}96$. Vậy
+$$
+M^{-1} = \frac{1}{-0{,}96}\begin{pmatrix} 0{,}8 & -2 \\ -2 & 3{,}8 \end{pmatrix} = \begin{pmatrix} -5/6 & 25/12 \\ 25/12 & -95/24 \end{pmatrix} .
+$$
+
+**Bước 2.**
+- Bước 1: $\mathbf{y}^{(1)} = M^{-1}\begin{pmatrix} 1 \\ 0 \end{pmatrix} = \begin{pmatrix} -5/6 \\ 25/12 \end{pmatrix}$, chia cho $25/12$ được $\mathbf{x}^{(1)} = \begin{pmatrix} -0{,}4 \\ 1 \end{pmatrix}$.
+- Bước 2: $\mathbf{y}^{(2)} = M^{-1}\begin{pmatrix} -0{,}4 \\ 1 \end{pmatrix} = \begin{pmatrix} 2{,}41667 \\ -4{,}79167 \end{pmatrix}$, chia cho $-4{,}79167$ được $\mathbf{x}^{(2)} \approx \begin{pmatrix} -0{,}50435 \\ 1 \end{pmatrix}$.
+Thương Rayleigh tại $\mathbf{x}^{(2)}$: $R(A, \mathbf{x}^{(2)}) \approx 1{,}000060$ (sai số chỉ $6\cdot 10^{-5}$ chỉ sau 2 bước!).
+
+**Bước 3.** Tỷ số hội tụ đối với $M^{-1}$ là $\dfrac{|1 - 1{,}2|}{|6 - 1{,}2|} = \dfrac{0{,}2}{4{,}8} = \dfrac{1}{24}$, và vì $A$ đối xứng nên thương Rayleigh giảm theo bình phương $\left(\frac{1}{24}\right)^2 = \frac{1}{576}$ mỗi bước!
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Xét tình huống phương pháp luỹ thừa gặp trục trặc:
+1. Ma trận $A = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ (phép quay góc $90^\circ$ trên mặt phẳng) và $\mathbf{x}^{(0)} = (1; 0)^T$. Chuyện gì xảy ra với dãy $\mathbf{x}^{(k)}$? Vì sao?
+2. Ma trận $B = \begin{pmatrix} 2 & 0 \\ 0 & -2 \end{pmatrix}$ và $\mathbf{x}^{(0)} = (1; 1)^T$. Chuyện gì xảy ra với $B^k \mathbf{x}^{(0)}$?
+
+<LoiGiai>
+
+**Bước 1 (ma trận $A$).** Ta có $\mathbf{x}^{(1)} = (0; 1)^T$, $\mathbf{x}^{(2)} = (-1; 0)^T$, $\mathbf{x}^{(3)} = (0; -1)^T$, $\mathbf{x}^{(4)} = (1; 0)^T$: dãy quay vòng chu kỳ 4 không hội tụ! Nguyên nhân: đa thức đặc trưng là $\lambda^2 + 1 = 0$, hai trị riêng phức liên hợp $\lambda = \pm i$ có cùng môđun $|\lambda_1| = |\lambda_2| = 1$, không có trị riêng trội thực.
+
+**Bước 2 (ma trận $B$).** $B^k \mathbf{x}^{(0)} = (2^k;\ (-2)^k)^T$, nên sau khi chia chuẩn ta nhận lần lượt $(1; 1)^T, (1; -1)^T, (1; 1)^T, (1; -1)^T$: dãy nhảy qua lại mãi không hội tụ vì hai trị riêng đối nhau $\lambda_1 = 2, \lambda_2 = -2$ có **cùng môđun** $|\lambda_1| = |\lambda_2| = 2$ (vi phạm điều kiện $|\lambda_1| > |\lambda_2|$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Với ma trận đối xứng $A \in \mathbb{R}^{n \times n}$ có hệ vectơ riêng trực chuẩn $\mathbf{q}_1, \dots, \mathbf{q}_n$ ($\mathbf{q}_i^T \mathbf{q}_j = \delta_{ij}$) và $\lambda_1 > |\lambda_2| \ge \dots \ge |\lambda_n|$. Giả sử ở bước $k$, vectơ chuẩn hoá $\mathbf{x}^{(k)}$ viết dưới dạng $\mathbf{x}^{(k)} = \alpha_1 \mathbf{q}_1 + \sum_{j=2}^n \alpha_j \mathbf{q}_j$ với $\|\mathbf{x}^{(k)}\|_2 = 1$ và $\alpha_j = O(\varepsilon)$ cho mọi $j \ge 2$ ($\varepsilon = |\lambda_2/\lambda_1|^k \ll 1$).
+Chứng minh trực tiếp bằng đại số rằng sai số của thương Rayleigh $\mu^{(k)} = (\mathbf{x}^{(k)})^T A \mathbf{x}^{(k)}$ thoả $|\mu^{(k)} - \lambda_1| = O(\varepsilon^2)$.
+
+<LoiGiai>
+
+**Bước 1.** Từ điều kiện chuẩn hoá $\|\mathbf{x}^{(k)}\|_2^2 = 1$ và tính trực chuẩn của $\{\mathbf{q}_j\}$, ta có
+$$
+\alpha_1^2 + \sum_{j=2}^n \alpha_j^2 = 1 \implies \alpha_1^2 = 1 - \sum_{j=2}^n \alpha_j^2 .
+$$
+
+**Bước 2.** Tính $\mu^{(k)} = (\mathbf{x}^{(k)})^T A\mathbf{x}^{(k)}$ nhờ $A\mathbf{q}_j = \lambda_j \mathbf{q}_j$ và $\mathbf{q}_i^T \mathbf{q}_j = \delta_{ij}$:
+$$
+\mu^{(k)} = \sum_{j=1}^n \lambda_j \alpha_j^2 = \lambda_1\left(1 - \sum_{j=2}^n \alpha_j^2\right) + \sum_{j=2}^n \lambda_j \alpha_j^2 = \lambda_1 + \sum_{j=2}^n (\lambda_j - \lambda_1)\,\alpha_j^2 .
+$$
+
+**Bước 3.** Suy ra
+$$
+|\mu^{(k)} - \lambda_1| \le \sum_{j=2}^n |\lambda_j - \lambda_1|\,\alpha_j^2 \le 2|\lambda_1| \sum_{j=2}^n \alpha_j^2 = O(\varepsilon^2) .
+$$
+Đây chính là lý do thương Rayleigh trên ma trận đối xứng đạt độ chính xác gấp đôi so với bản thân vectơ riêng $\mathbf{x}^{(k)}$ (vốn có sai số bậc $O(\varepsilon)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên chuẩn hoá vectơ ở mỗi bước lặp">
+
+Nếu chỉ tính $\mathbf{x}^{(k+1)} = A\mathbf{x}^{(k)}$ mà không chia cho chuẩn (hoặc phần tử lớn nhất), các toạ độ sẽ tăng theo cấp số nhân $\lambda_1^k$ nhanh chóng gây **tràn số (overflow)** nếu $|\lambda_1| > 1$, hoặc tụt về **0 (underflow)** nếu $|\lambda_1| < 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng chuẩn dương khi tính tay cho ma trận có trị riêng trội âm">
+
+Nếu $\lambda_1 < 0$ mà bạn lại chia cho $\|A\mathbf{x}^{(k)}\|_\infty > 0$ (không lấy dấu), vectơ $\mathbf{x}^{(k)}$ sẽ đổi dấu liên tục $\pm\mathbf{v}_1$ ở mỗi bước. Hãy lấy tỷ số tương ứng giữa $A\mathbf{x}^{(k)}$ và $\mathbf{x}^{(k)}$ (hoặc tính **thương Rayleigh**, hoặc chia cho thành phần lớn nhất có giữ dấu) để nhận đúng dấu của $\lambda_1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn x⁽⁰⁾ trực giao với v₁ hoặc áp dụng khi không có trị riêng trội">
+
+Nếu $\mathbf{x}^{(0)}$ vô tình vuông góc với $\mathbf{v}_1$ (trong tính toán chính xác $c_1 = 0$), dãy sẽ hội tụ về $\lambda_2$; thực tế sai số làm tròn thường đánh thức thành phần $\mathbf{v}_1$ sau vài bước nhưng chậm hơn hẳn. Ngoài ra, nếu $A$ chỉ có cặp trị riêng phức liên hợp lớn nhất hoặc hai trị riêng $\pm \lambda_1$ cùng môđun, phương pháp luỹ thừa cơ bản sẽ **không hội tụ**.
+
+</SaiLam>
