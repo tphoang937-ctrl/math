@@ -1,0 +1,377 @@
+---
+mo_ta: Định thức đo hệ số co giãn diện tích, thể tích (có dấu) của phép biến đổi tuyến tính; tính bằng công thức cấp 2, quy tắc Sarrus cấp 3 và khai triển Laplace theo một hàng hoặc một cột.
+thoi_luong: 50
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 1, mục 1.5 Khái niệm và cách tính định thức (định nghĩa; khai triển theo hàng, theo cột)"
+cap_nhat: 2026-12-06
+---
+
+import DinhThucDienTich from '../../../../components/tuong-tac/dai-so-tuyen-tinh/DinhThucDienTich.astro';
+import KhaiTrienLaplace from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhaiTrienLaplace.astro';
+
+## Trực giác
+
+Ma trận vuông $A$ cấp 2 biến hình vuông đơn vị (dựng trên $e_1, e_2$) thành hình bình hành dựng trên hai **cột** của $A$. Định thức $\det A$ là diện tích của hình bình hành đó, kèm một dấu:
+
+- dấu $+$ nếu hướng không đổi (quay từ cột 1 sang cột 2 ngược chiều kim đồng hồ, như từ $e_1$ sang $e_2$);
+- dấu $-$ nếu hình bị lật như qua gương;
+- $\det A = 0$ khi hai cột cùng phương, hình bình hành dẹt lại, tức là $A$ ép mặt phẳng xuống một đường thẳng.
+
+Với cấp 3, định thức là thể tích có dấu của hình hộp dựng trên ba cột. Từ đây suy ra ngay một điều quan trọng: $\det A \ne 0$ đúng khi phép biến đổi không làm "mất chiều", tức là khi $A$ khả nghịch.
+
+Để tính định thức cấp cao, ta đưa về các định thức cấp thấp hơn bằng cách **khai triển** theo một hàng hoặc một cột.
+
+## Minh hoạ tương tác
+
+Kéo đầu hai vectơ cột $u$, $v$ và quan sát định thức đổi dấu khi $v$ vượt qua đường thẳng chứa $u$. Bấm **Đổi chỗ u và v**, **Nhân u với 2**, rồi bật chế độ trượt và kéo $v$: diện tích giữ nguyên vì đáy và chiều cao không đổi.
+
+<DinhThucDienTich u={[3, 1]} v={[1, 2]} />
+
+Với định thức cấp cao, chọn hàng hoặc cột để khai triển và bấm từng số hạng để thấy hàng, cột bị gạch đi. Thử đổi sang dòng khác: các số hạng thay đổi nhưng tổng thì không.
+
+<KhaiTrienLaplace maTran={[[1, 0, 2, 0], [3, 1, 0, 1], [0, 2, 1, 0], [1, 0, 0, 2]]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="định thức cấp 1, cấp 2">
+
+Với $A = (a_{11})$: $\det A = a_{11}$. Với ma trận cấp 2:
+
+$$
+\det A = \begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}.
+$$
+
+</DinhNghia>
+
+<DinhNghia tieu_de="định thức con và phần bù đại số">
+
+Cho $A = (a_{ij})$ vuông cấp $n \ge 2$. Bỏ hàng $i$ và cột $j$ của $A$ được ma trận vuông cấp $n - 1$; định thức của nó ký hiệu $M_{ij}$ (**định thức con** ứng với $a_{ij}$). Số
+
+$$
+A_{ij} = (-1)^{i+j} M_{ij}
+$$
+
+gọi là **phần bù đại số** của $a_{ij}$. Dấu $(-1)^{i+j}$ xếp thành bàn cờ, bắt đầu bằng $+$ ở góc trên trái:
+
+$$
+\begin{pmatrix} + & - & + & \cdots \\ - & + & - & \cdots \\ + & - & + & \cdots \\ \vdots & & & \ddots \end{pmatrix}.
+$$
+
+</DinhNghia>
+
+<DinhNghia tieu_de="định thức cấp n (quy nạp theo hàng 1)">
+
+$$
+\det A = a_{11}A_{11} + a_{12}A_{12} + \cdots + a_{1n}A_{1n} = \sum_{j=1}^{n} (-1)^{1+j} a_{1j} M_{1j}.
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="khai triển Laplace">
+
+Định thức có thể khai triển theo **bất kỳ** hàng $i$ hay cột $j$ nào, kết quả như nhau:
+
+$$
+\det A = \sum_{k=1}^{n} a_{ik}A_{ik} \quad \text{(theo hàng } i\text{)}, \qquad \det A = \sum_{k=1}^{n} a_{kj}A_{kj} \quad \text{(theo cột } j\text{)}.
+$$
+
+</DinhLy>
+
+Vì vậy nên khai triển theo hàng hoặc cột có **nhiều số 0 nhất**: số hạng ứng với phần tử 0 bằng 0, không phải tính định thức con.
+
+<HeQua tieu_de="ma trận tam giác">
+
+Nếu $A$ là ma trận tam giác (trên hoặc dưới) thì $\det A = a_{11}a_{22}\cdots a_{nn}$. (Khai triển liên tiếp theo cột 1 với ma trận tam giác trên.) Đặc biệt $\det I_n = 1$.
+
+</HeQua>
+
+### Quy tắc Sarrus (chỉ cho cấp 3)
+
+$$
+\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix}
+= a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{13}a_{21}a_{32} - a_{13}a_{22}a_{31} - a_{11}a_{23}a_{32} - a_{12}a_{21}a_{33}.
+$$
+
+Cách nhớ: chép thêm hai cột đầu sang bên phải; ba đường chéo song song với đường chéo chính mang dấu $+$, ba đường chéo song song với đường chéo phụ mang dấu $-$.
+
+<LuuY tieu_de="ý nghĩa hình học">
+
+Với $A$ cấp 2, $|\det A|$ là diện tích hình bình hành dựng trên hai cột; cấp 3 là thể tích hình hộp dựng trên ba cột. Mọi hình phẳng $S$ qua phép biến đổi $x \mapsto Ax$ có diện tích nhân lên $|\det A|$ lần.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="cấp 2">
+
+$\begin{vmatrix} 3 & -2 \\ 4 & 1 \end{vmatrix} = 3 \cdot 1 - (-2) \cdot 4 = 3 + 8 = 11$.
+
+Ý nghĩa: hình bình hành dựng trên $(3, 4)$ và $(-2, 1)$ có diện tích 11, và quay từ cột 1 sang cột 2 là ngược chiều kim đồng hồ.
+
+</ViDu>
+
+<ViDu tieu_de="Sarrus">
+
+Tính $\begin{vmatrix} 1 & 2 & 3 \\ 4 & 5 & 6 \\ 7 & 8 & 10 \end{vmatrix}$.
+
+**Lời giải.** Ba tích mang dấu $+$: $1 \cdot 5 \cdot 10 = 50$, $2 \cdot 6 \cdot 7 = 84$, $3 \cdot 4 \cdot 8 = 96$, tổng 230. Ba tích mang dấu $-$: $3 \cdot 5 \cdot 7 = 105$, $1 \cdot 6 \cdot 8 = 48$, $2 \cdot 4 \cdot 10 = 80$, tổng 233. Vậy định thức bằng $230 - 233 = -3$.
+
+Kiểm tra bằng khai triển theo hàng 1: $1(50 - 48) - 2(40 - 42) + 3(32 - 35) = 2 + 4 - 9 = -3$.
+
+</ViDu>
+
+<ViDu tieu_de="khai triển theo cột có nhiều số 0">
+
+Tính $D = \begin{vmatrix} 2 & 0 & 1 \\ 3 & 0 & -1 \\ 1 & 4 & 2 \end{vmatrix}$.
+
+**Lời giải.** Cột 2 chỉ có $a_{32} = 4$ khác 0. Dấu ở vị trí $(3, 2)$ là $(-1)^{3+2} = -1$. Bỏ hàng 3, cột 2:
+
+$$
+D = -4 \begin{vmatrix} 2 & 1 \\ 3 & -1 \end{vmatrix} = -4(-2 - 3) = 20.
+$$
+
+</ViDu>
+
+<ViDu tieu_de="định thức cấp 4">
+
+Tính $D = \begin{vmatrix} 1 & 0 & 2 & 0 \\ 3 & 1 & 0 & 1 \\ 0 & 2 & 1 & 0 \\ 1 & 0 & 0 & 2 \end{vmatrix}$ (ma trận trong minh hoạ thứ hai).
+
+**Lời giải.** Cột 4 có hai số 0: chỉ còn $a_{24} = 1$ (dấu $(-1)^{6} = +$) và $a_{44} = 2$ (dấu $(-1)^8 = +$).
+
+$$
+D = 1 \cdot \begin{vmatrix} 1 & 0 & 2 \\ 0 & 2 & 1 \\ 1 & 0 & 0 \end{vmatrix} + 2 \cdot \begin{vmatrix} 1 & 0 & 2 \\ 3 & 1 & 0 \\ 0 & 2 & 1 \end{vmatrix}.
+$$
+
+- Định thức thứ nhất: khai triển theo hàng 3 (chỉ có $a_{31} = 1$, dấu $+$): $1 \cdot \begin{vmatrix} 0 & 2 \\ 2 & 1 \end{vmatrix} = 0 - 4 = -4$.
+- Định thức thứ hai: theo hàng 1: $1(1 - 0) - 0 + 2(6 - 0) = 13$.
+
+Vậy $D = -4 + 2 \cdot 13 = 22$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\begin{vmatrix} 5 & -3 \\ 2 & 4 \end{vmatrix}$.
+
+<DapSo gia_tri="26" />
+
+<LoiGiai>
+
+**Bước 1.** Công thức cấp 2: $a_{11}a_{22} - a_{12}a_{21}$.
+
+**Bước 2.** $5 \cdot 4 - (-3) \cdot 2 = 20 + 6 = 26$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong khai triển định thức cấp 4, phần tử $a_{23}$ đi kèm dấu nào?
+
+<TracNghiem lua_chon={["+", "−", "Tuỳ giá trị của a₂₃", "Tuỳ khai triển theo hàng hay theo cột"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Dấu của vị trí $(i, j)$ là $(-1)^{i+j}$, chỉ phụ thuộc vị trí, không phụ thuộc giá trị phần tử hay cách khai triển.
+
+**Bước 2.** $(-1)^{2+3} = (-1)^5 = -1$. Chọn "−".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Tính $\begin{vmatrix} 2 & 5 & -7 & 1 \\ 0 & -1 & 3 & 8 \\ 0 & 0 & 4 & 2 \\ 0 & 0 & 0 & 3 \end{vmatrix}$.
+
+<DapSo gia_tri="-24" />
+
+<LoiGiai>
+
+**Bước 1.** Ma trận tam giác trên nên định thức bằng tích các phần tử trên đường chéo chính.
+
+**Bước 2.** $2 \cdot (-1) \cdot 4 \cdot 3 = -24$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng quy tắc Sarrus tính $\begin{vmatrix} 2 & 1 & -1 \\ 0 & 3 & 2 \\ 1 & -2 & 4 \end{vmatrix}$.
+
+<DapSo gia_tri="37" />
+
+<LoiGiai>
+
+**Bước 1 (dấu +).** $a_{11}a_{22}a_{33} = 2 \cdot 3 \cdot 4 = 24$; $a_{12}a_{23}a_{31} = 1 \cdot 2 \cdot 1 = 2$; $a_{13}a_{21}a_{32} = (-1) \cdot 0 \cdot (-2) = 0$. Tổng: 26.
+
+**Bước 2 (dấu −).** $a_{13}a_{22}a_{31} = (-1) \cdot 3 \cdot 1 = -3$; $a_{11}a_{23}a_{32} = 2 \cdot 2 \cdot (-2) = -8$; $a_{12}a_{21}a_{33} = 1 \cdot 0 \cdot 4 = 0$. Tổng: $-11$.
+
+**Bước 3.** Định thức bằng $26 - (-11) = 37$.
+
+**Kiểm tra** bằng khai triển theo cột 1 (có số 0): $2(12 + 4) - 0 + 1(2 + 3) = 32 + 5 = 37$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\begin{vmatrix} 1 & 2 & 0 \\ 0 & 3 & 4 \\ 5 & 0 & 6 \end{vmatrix}$ bằng khai triển theo hai cách khác nhau.
+
+<DapSo gia_tri="58" />
+
+<LoiGiai>
+
+**Cách 1 (theo hàng 1).** $1 \cdot \begin{vmatrix} 3 & 4 \\ 0 & 6 \end{vmatrix} - 2 \cdot \begin{vmatrix} 0 & 4 \\ 5 & 6 \end{vmatrix} + 0 = 1 \cdot 18 - 2 \cdot (0 - 20) = 18 + 40 = 58$.
+
+**Cách 2 (theo cột 1).** $1 \cdot \begin{vmatrix} 3 & 4 \\ 0 & 6 \end{vmatrix} - 0 + 5 \cdot \begin{vmatrix} 2 & 0 \\ 3 & 4 \end{vmatrix} = 18 + 5 \cdot 8 = 58$.
+
+Hai cách cho cùng kết quả 58, đúng như định lý Laplace.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Giải phương trình $\begin{vmatrix} x & 2 \\ 3 & x - 1 \end{vmatrix} = 0$.
+
+<DapSo gia_tri={["3", "-2"]} />
+
+<LoiGiai>
+
+**Bước 1.** $x(x - 1) - 2 \cdot 3 = x^2 - x - 6$.
+
+**Bước 2.** $x^2 - x - 6 = (x - 3)(x + 2) = 0 \iff x = 3$ hoặc $x = -2$.
+
+**Bước 3 (kiểm tra ý nghĩa).** Với $x = 3$ hai cột là $(3, 3)$ và $(2, 2)$, cùng phương; với $x = -2$ là $(-2, 3)$ và $(2, -3)$, cũng cùng phương. Đúng là định thức bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\begin{vmatrix} 1 & 2 & 0 & 3 \\ 0 & 1 & 0 & 2 \\ 4 & 0 & 1 & 0 \\ 0 & 3 & 0 & 1 \end{vmatrix}$.
+
+<DapSo gia_tri="-5" />
+
+<LoiGiai>
+
+**Bước 1.** Cột 3 chỉ có $a_{33} = 1$ khác 0, dấu $(-1)^{3+3} = +$. Bỏ hàng 3, cột 3:
+
+$$
+D = \begin{vmatrix} 1 & 2 & 3 \\ 0 & 1 & 2 \\ 0 & 3 & 1 \end{vmatrix}.
+$$
+
+**Bước 2.** Khai triển theo cột 1 (chỉ $a_{11} = 1$): $D = 1 \cdot \begin{vmatrix} 1 & 2 \\ 3 & 1 \end{vmatrix} = 1 - 6 = -5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm $m$ để $\begin{vmatrix} m & 1 & 1 \\ 1 & m & 1 \\ 1 & 1 & m \end{vmatrix} = 0$.
+
+<DapSo gia_tri={["1", "-2"]} />
+
+<LoiGiai>
+
+**Bước 1 (Sarrus).** Dấu $+$: $m^3 + 1 + 1$. Dấu $-$: $m + m + m$. Vậy $D = m^3 - 3m + 2$.
+
+**Bước 2 (phân tích).** $m = 1$ là nghiệm ($1 - 3 + 2 = 0$), chia cho $m - 1$: $m^3 - 3m + 2 = (m - 1)(m^2 + m - 2) = (m - 1)^2(m + 2)$.
+
+**Bước 3.** $D = 0 \iff m = 1$ hoặc $m = -2$.
+
+**Kiểm tra.** $m = 1$: ba hàng bằng nhau. $m = -2$: tổng ba hàng là $(0, 0, 0)$, nên các hàng phụ thuộc. Cả hai trường hợp ma trận suy biến, khớp với định thức bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chứng minh $\begin{vmatrix} 1 & 1 & 1 \\ a & b & c \\ a^2 & b^2 & c^2 \end{vmatrix} = (b - a)(c - a)(c - b)$ (định thức Vandermonde cấp 3). Suy ra định thức khác 0 khi và chỉ khi $a, b, c$ đôi một khác nhau.
+
+<LoiGiai>
+
+**Bước 1 (khai triển theo hàng 1).**
+
+$$
+D = (bc^2 - b^2c) - (ac^2 - a^2c) + (ab^2 - a^2b).
+$$
+
+**Bước 2 (sắp lại theo luỹ thừa của $a$).** $D = a^2(c - b) - a(c^2 - b^2) + bc(c - b) = (c - b)\left[a^2 - a(c + b) + bc\right]$.
+
+**Bước 3.** $a^2 - a(b + c) + bc = (a - b)(a - c) = (b - a)(c - a)$. Vậy $D = (b - a)(c - a)(c - b)$.
+
+**Bước 4.** Tích ba thừa số khác 0 khi và chỉ khi $a \ne b$, $a \ne c$, $b \ne c$.
+
+(Ứng dụng: qua ba điểm có hoành độ khác nhau luôn có đúng một parabol $y = p + qx + rx^2$, vì hệ tìm $p, q, r$ có ma trận hệ số là chuyển vị của ma trận trên.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Gọi $D_n$ là định thức của ma trận cấp $n$ có $2$ trên đường chéo chính, $-1$ ngay trên và ngay dưới đường chéo, các phần tử khác bằng 0. Chứng minh $D_n = 2D_{n-1} - D_{n-2}$ và suy ra $D_n = n + 1$.
+
+<LoiGiai>
+
+**Bước 1 (khai triển theo hàng 1).** Hàng 1 là $(2, -1, 0, \dots, 0)$:
+
+$$
+D_n = 2 \cdot M_{11} - (-1) \cdot M_{12} = 2D_{n-1} + M_{12},
+$$
+
+vì bỏ hàng 1, cột 1 thì còn đúng ma trận cùng dạng cấp $n - 1$.
+
+**Bước 2 (tính $M_{12}$).** Bỏ hàng 1, cột 2: cột đầu của ma trận còn lại là $(-1, 0, \dots, 0)^T$. Khai triển theo cột đó: $M_{12} = -1 \cdot D_{n-2}$ (phần còn lại sau khi bỏ thêm một hàng, một cột lại là ma trận cùng dạng cấp $n - 2$).
+
+**Bước 3.** Vậy $D_n = 2D_{n-1} - D_{n-2}$, với $D_1 = 2$, $D_2 = 4 - 1 = 3$.
+
+**Bước 4 (quy nạp).** Giả sử $D_{n-1} = n$, $D_{n-2} = n - 1$. Khi đó $D_n = 2n - (n - 1) = n + 1$. Kiểm tra: $D_3 = 2 \cdot 3 - 2 = 4$, $D_4 = 2 \cdot 4 - 3 = 5$ (khớp với tính trực tiếp).
+
+(Ma trận này xuất hiện khi rời rạc hoá đạo hàm cấp hai; ở bài Ma trận nghịch đảo ta đã tìm nghịch đảo của nó với $n = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng Sarrus cho định thức cấp 4">
+
+Quy tắc Sarrus chỉ đúng cho cấp 3. Định thức cấp 4 có $4! = 24$ số hạng, không phải 8 "đường chéo". Với cấp $\ge 4$, hãy khai triển Laplace hoặc biến đổi về tam giác (bài sau).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên dấu (−1)^(i+j)">
+
+Khai triển theo hàng 2 của định thức cấp 3 bắt đầu bằng dấu $-$: $-a_{21}M_{21} + a_{22}M_{22} - a_{23}M_{23}$. Nhầm thành $+$ là lỗi rất hay gặp. Nhớ bàn cờ dấu bắt đầu bằng $+$ ở góc trên trái.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm |A| là giá trị tuyệt đối">
+
+Ký hiệu $|A|$ hay $\begin{vmatrix} \cdots \end{vmatrix}$ chỉ định thức, có thể âm. Diện tích mới là $|\det A|$ (giá trị tuyệt đối của định thức).
+
+</SaiLam>
+
+<SaiLam tieu_de="định thức của ma trận không vuông">
+
+Định thức chỉ định nghĩa cho ma trận vuông. Ma trận $2 \times 3$ không có định thức.
+
+</SaiLam>
