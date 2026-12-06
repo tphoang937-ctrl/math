@@ -11,8 +11,13 @@ import { unified } from '@astrojs/markdown-remark';
 const site = process.env.SITE ?? 'https://tphoang937-ctrl.github.io';
 const base = process.env.BASE ?? '/math';
 
+// Bản build cho test e2e (NOI_DUNG_THU=1) có thêm dữ liệu fixture của test: build ra thư mục riêng
+// để không lẫn với bản build thật (dist/).
+const outDir = process.env.NOI_DUNG_THU === '1' ? './dist-e2e' : './dist';
+
 export default defineConfig({
   site,
+  outDir,
   base,
   trailingSlash: 'always',
   integrations: [preact(), mdx()],

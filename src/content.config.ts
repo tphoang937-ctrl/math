@@ -3,17 +3,22 @@ import { glob, type Loader } from 'astro/loaders';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { mergeSources } from './lib/nguon';
+import { contentPatterns, contentRoots, entryId } from './lib/content-roots';
 import { z } from 'astro/zod';
-import { MUC_DO, LOAI_KY_THI } from './lib/levels';
+import { MUC_DO } from './lib/levels';
 
 const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, 'chỉ dùng chữ thường không dấu, số và gạch nối');
 /** id bài học đầy đủ: mon/chuong/bai */
 const lessonId = z.string().regex(/^[a-z0-9-]+\/[a-z0-9-]+\/[a-z0-9-]+$/, 'dạng mon/chuong/bai');
+/** glob trên src/content/<collection> (và fixture của test khi NOI_DUNG_THU=1, xem lib/content-roots.ts). */
+const nguonNoiDung = (collection: string, pattern: string) =>
+  glob({ base: '.', pattern: contentPatterns(collection, pattern, process.env), generateId: ({ entry }) => entryId(entry) });
+
 const doKho = z.union([z.literal(1), z.literal(2), z.literal(3)]);
 
 /** Cấu trúc một môn: chương → bài, kèm quan hệ tiên quyết. Mỗi môn một file YAML. */
 const mon = defineCollection({
-  loader: glob({ pattern: '*.yaml', base: './src/content/mon' }),
+  loader: nguonNoiDung('mon', '*.yaml'),
   schema: z.object({
     ten: z.string(),
     ten_ngan: z.string(),
@@ -41,7 +46,7 @@ const mon = defineCollection({
 
 /** Nội dung bài học: src/content/bai/<mon>/<chuong>/<bai>.mdx */
 const bai = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/bai' }),
+  loader: nguonNoiDung('bai', '**/*.mdx'),
   schema: z.object({
     mo_ta: z.string(),
     thoi_luong: z.number().int().positive(),
@@ -62,13 +67,15 @@ const bai = defineCollection({
  * Trùng id hoặc sai tiền tố thì build lỗi. Logic gộp: src/lib/nguon.ts (có test).
  */
 function nguonLoader(): Loader {
-  const dir = join(process.cwd(), 'src/content/nguon');
+  const dirs = contentRoots(process.env).map((r) => join(process.cwd(), r, 'nguon'));
   return {
     name: 'nguon-theo-mon',
     load: async ({ store, parseData, watcher }) => {
       const sync = async () => {
         const files: Record<string, string> = {};
-        for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) files[f] = readFileSync(join(dir, f), 'utf8');
+        for (const dir of dirs) {
+          for (const f of readdirSync(dir).filter((x) => /\.ya?ml$/.test(x))) files[f] = readFileSync(join(dir, f), 'utf8');
+        }
         const { entries, errors } = mergeSources(files);
         if (errors.length) throw new Error(`Danh mục nguồn lỗi:\n${errors.join('\n')}`);
         store.clear();
@@ -78,9 +85,10 @@ function nguonLoader(): Loader {
         }
       };
       await sync();
-      watcher?.add(dir);
-      watcher?.on('change', (p) => p.startsWith(dir) && sync());
-      watcher?.on('add', (p) => p.startsWith(dir) && sync());
+      const inDirs = (p: string) => dirs.some((d) => p.startsWith(d));
+      watcher?.add(dirs);
+      watcher?.on('change', (p) => inDirs(p) && sync());
+      watcher?.on('add', (p) => inDirs(p) && sync());
     },
   };
 }
@@ -102,38 +110,38 @@ const taiLieu = defineCollection({
   }),
 });
 
-/** Một đề thi: src/content/de-thi/<mon>/<id>.yaml */
+/**
+ * Bộ luyện: src/content/de-thi/<mon>/bo-NNN.yaml – một bộ câu Thực chiến để luyện trọn có tính giờ.
+ * Hiển thị ẩn danh "Bộ luyện N"; không lưu thông tin đề (năm, học kỳ, mã đề…). Id do `npm run them-thuc-chien` cấp.
+ * Trường lạ (dữ liệu cũ) bị bỏ qua, không hiển thị.
+ */
 const deThi = defineCollection({
-  loader: glob({ pattern: '**/*.yaml', base: './src/content/de-thi' }),
+  loader: nguonNoiDung('de-thi', '**/*.yaml'),
   schema: z.object({
-    mon: z.string(),
-    loai_ky_thi: z.enum(LOAI_KY_THI),
-    nam_hoc: z.string().regex(/^\d{4}-\d{4}$/),
-    /** bỏ trống nếu đề gốc không ghi (không suy đoán) */
-    hoc_ky: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
-    /** bỏ trống nếu đề gốc không ghi */
-    ma_de: z.string().optional(),
-    /** phút; bỏ trống nếu đề gốc không ghi – trang luyện đề khi đó đếm xuôi */
+    /** phút; bỏ trống thì trang luyện đếm xuôi (người học có thể tự đặt) */
     thoi_gian: z.number().int().positive().optional(),
-    tai_lieu: z.string(),
+    /** truy vết nội bộ: id tài liệu trong danh mục nguồn; KHÔNG hiển thị */
+    nguon_noi_bo: z.string().optional(),
     giu_cho: z.boolean().default(false),
-    ghi_chu: z.string().optional(),
   }),
 });
 
-/** Một câu của đề thi: src/content/cau-thi/<mon>/<de>/cau-NN.mdx */
+/**
+ * Câu Thực chiến: src/content/cau-thi/<mon>/tc-NNNN.mdx – câu lấy từ đề thi, chỉ mang mác "Thực chiến".
+ * Bắt buộc: bài học liên quan, mức độ khó, đề bài, lời giải. Id do `npm run them-thuc-chien` cấp.
+ */
 const cauThi = defineCollection({
-  loader: glob({ pattern: '**/*.mdx', base: './src/content/cau-thi' }),
+  loader: nguonNoiDung('cau-thi', '**/*.mdx'),
   schema: z.object({
-    de_thi: z.string(),
-    so_cau: z.number().int().positive(),
-    /** câu con nếu tách nhỏ, ví dụ "a" */
-    y: z.string().optional(),
-    diem: z.number().positive().optional(),
-    trang: z.string().optional(),
-    bai: z.array(lessonId).min(1, 'câu thi phải gắn với ít nhất một bài học'),
+    bai: z.array(lessonId).min(1, 'câu Thực chiến phải gắn với ít nhất một bài học'),
     muc: z.enum(MUC_DO),
-    loai_loi_giai: z.enum(['tu-soan', 'chinh-thuc']),
+    loai_loi_giai: z.enum(['tu-soan', 'chinh-thuc']).default('tu-soan'),
+    /** bộ luyện chứa câu (id trong cùng môn, ví dụ bo-001) và thứ tự trong bộ */
+    bo_de: z.string().optional(),
+    thu_tu: z.number().int().positive().optional(),
+    diem: z.number().positive().optional(),
+    /** truy vết nội bộ: id tài liệu trong danh mục nguồn; KHÔNG hiển thị */
+    nguon_noi_bo: z.string().optional(),
     giu_cho: z.boolean().default(false),
   }),
 });

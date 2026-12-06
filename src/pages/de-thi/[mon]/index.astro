@@ -1,28 +1,30 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { loadCurriculum, examLabel } from '../../../lib/curriculum';
+import { loadCurriculum } from '../../../lib/curriculum';
 import { examHref, href, subjectHref } from '../../../lib/url';
+import { soCuaId, tenBoLuyen } from '../../../lib/thuc-chien';
 
 export async function getStaticPaths() {
   const { subjects } = await loadCurriculum();
   return subjects.map((s) => ({ params: { mon: s.id }, props: { mon: s.id, ten: s.data.ten } }));
 }
 const { mon, ten } = Astro.props as { mon: string; ten: string };
-const exams = (await getCollection('deThi', (d) => d.data.mon === mon)).sort((a, b) => b.data.nam_hoc.localeCompare(a.data.nam_hoc));
-const questions = await getCollection('cauThi');
+const sets = (await getCollection('deThi', (d) => d.id.startsWith(`${mon}/`))).sort((a, b) => soCuaId(a.id) - soCuaId(b.id));
+const questions = await getCollection('cauThi', (c) => c.id.startsWith(`${mon}/`));
+const bo = (id: string) => id.split('/').slice(1).join('/');
 ---
-<Base title={`Đề thi ${ten}`}>
-  <p class="vun-banh"><a href={href('de-thi/')}>Đề thi</a> / <a href={subjectHref(mon)}>{ten}</a></p>
-  <h1>Đề thi {ten}</h1>
-  {exams.length === 0 ? (
-    <p>Chưa có đề nào. Quy trình tách đề: xem AGENTS.md, mục “Tách đề thi”.</p>
+<Base title={`Luyện đề ${ten}`}>
+  <p class="vun-banh"><a href={href('de-thi/')}>Luyện đề</a> / <a href={subjectHref(mon)}>{ten}</a></p>
+  <h1>Luyện đề {ten}</h1>
+  {sets.length === 0 ? (
+    <p>Chưa có bộ luyện nào. Cách thêm: AGENTS.md, mục 6.</p>
   ) : (
     <ul>
-      {exams.map((e) => (
+      {sets.map((e) => (
         <li>
-          <a data-de-thi href={examHref(mon, e.id.split('/').slice(1).join('/'))}>{examLabel(e.data, ten)}</a>
-          {' '}– {questions.filter((q) => q.data.de_thi === e.id).length} câu{e.data.thoi_gian ? `, ${e.data.thoi_gian} phút` : ''}
+          <a data-de-thi href={examHref(mon, bo(e.id))}>{tenBoLuyen(e.id)}</a>
+          {' '}– {questions.filter((q) => q.data.bo_de === bo(e.id)).length} câu{e.data.thoi_gian ? `, ${e.data.thoi_gian} phút` : ''}
           {e.data.giu_cho && <span class="giu-cho">GIỮ CHỖ</span>}
         </li>
       ))}

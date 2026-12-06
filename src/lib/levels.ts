@@ -20,14 +20,6 @@ export const MO_TA_MUC_DO: Record<MucDo, string> = {
 export const DO_KHO = [1, 2, 3] as const;
 export const TEN_DO_KHO: Record<number, string> = { 1: 'Cơ bản', 2: 'Trung bình', 3: 'Nâng cao' };
 
-export const LOAI_KY_THI = ['giua-ky', 'cuoi-ky', 'kiem-tra', 'khac'] as const;
-export const TEN_LOAI_KY_THI: Record<(typeof LOAI_KY_THI)[number], string> = {
-  'giua-ky': 'Giữa kỳ',
-  'cuoi-ky': 'Cuối kỳ',
-  'kiem-tra': 'Kiểm tra',
-  khac: 'Đề khác',
-};
-
 /** Các mục bắt buộc (tiêu đề cấp 2) của một bài học, đúng thứ tự. */
 export const MUC_BAI_HOC = [
   'Trực giác',

@@ -212,10 +212,27 @@ export function checkContent(files: Files): Problem[] {
     if (exs.length >= 3 && levels.size < 2) warn(p, 'bài tập nên trải trên ít nhất 2 mức độ khó');
   }
 
-  // ---------- Đề thi ----------
-  const exams = new Map<string, Obj>();
+  // ---------- Bộ luyện (ẩn danh) và câu Thực chiến ----------
+  // Id do `npm run them-thuc-chien` cấp, không mã hoá thông tin đề (năm, học kỳ, mã đề…).
+  const CU = ['mon', 'loai_ky_thi', 'nam_hoc', 'hoc_ky', 'ma_de', 'tai_lieu', 'de_thi', 'so_cau', 'y', 'trang', 'truong', 'hoc_phan'];
+  const warnLegacy = (p: string, d: Obj) => {
+    const old = CU.filter((k) => d[k] !== undefined);
+    if (old.length) warn(p, `trường thông tin đề không còn dùng (không hiển thị): ${old.join(', ')} – có thể xoá; truy vết nguồn dùng nguon_noi_bo`);
+  };
+  const checkNguon = (p: string, d: Obj) => {
+    if (d.nguon_noi_bo !== undefined && !docs.has(String(d.nguon_noi_bo)))
+      err(p, `nguon_noi_bo "${String(d.nguon_noi_bo)}" không có trong danh mục nguồn src/content/nguon/`);
+  };
+  const CHUYEN_DOI = 'dữ liệu đề thi dạng cũ – chạy npm run chuyen-doi-thuc-chien (xem AGENTS.md mục 6)';
+  const sets = new Set<string>();
   for (const p of paths.filter((x) => x.startsWith(P_DE) && x.endsWith('.yaml'))) {
-    const id = p.slice(P_DE.length, -'.yaml'.length);
+    const [mon, ...rest] = p.slice(P_DE.length, -'.yaml'.length).split('/');
+    const name = rest.join('/');
+    if (subjects.size && !subjects.has(mon!)) err(p, `môn "${mon}" không tồn tại`);
+    if (!/^bo-\d{3,}$/.test(name)) {
+      err(p, `id bộ luyện "${name}" phải có dạng bo-NNN do npm run them-thuc-chien cấp (${CHUYEN_DOI})`);
+      continue;
+    }
     let d: Obj;
     try {
       d = (parseYaml(files[p]!) as Obj) ?? {};
@@ -223,42 +240,47 @@ export function checkContent(files: Files): Problem[] {
       err(p, `YAML lỗi: ${(e as Error).message}`);
       continue;
     }
-    exams.set(id, d);
-    // hoc_ky, ma_de, thoi_gian tuỳ chọn: đề gốc không ghi thì bỏ trống, không suy đoán.
-    for (const k of ['mon', 'loai_ky_thi', 'nam_hoc', 'tai_lieu']) {
-      if (d[k] === undefined) err(p, `đề thi thiếu ${k}`);
-    }
-    if (d.mon && String(d.mon) !== id.split('/')[0]) err(p, `mon "${String(d.mon)}" không khớp thư mục "${id.split('/')[0]}"`);
-    if (d.mon && subjects.size && !subjects.has(String(d.mon))) err(p, `môn "${String(d.mon)}" không tồn tại`);
-    if (d.tai_lieu && !docs.has(String(d.tai_lieu))) err(p, `tài liệu nguồn "${String(d.tai_lieu)}" không có trong danh mục nguồn src/content/nguon/`);
+    sets.add(`${mon}/${name}`);
+    if (d.thoi_gian !== undefined && !(Number.isInteger(d.thoi_gian) && (d.thoi_gian as number) > 0)) err(p, 'thoi_gian phải là số phút nguyên dương');
+    checkNguon(p, d);
+    warnLegacy(p, d);
   }
 
-  // ---------- Câu thi ----------
-  const numbers = new Map<string, string>();
+  const order = new Map<string, string>();
   for (const p of paths.filter((x) => x.startsWith(P_CAU) && x.endsWith('.mdx'))) {
+    const [mon, ...rest] = p.slice(P_CAU.length, -'.mdx'.length).split('/');
+    const name = rest.join('/');
+    if (rest.length > 1) {
+      err(p, CHUYEN_DOI);
+      continue;
+    }
+    if (!/^tc-\d{4,}$/.test(name)) err(p, `id câu "${name}" phải có dạng tc-NNNN do npm run them-thuc-chien cấp`);
     const { fm, body, ok } = splitFrontmatter(files[p]!);
     if (!ok) {
       err(p, 'thiếu hoặc lỗi frontmatter');
       continue;
     }
-    const de = String(fm.de_thi ?? '');
-    if (!de) err(p, 'thiếu de_thi (nguồn của câu)');
-    else if (!exams.has(de)) err(p, `đề "${de}" không tồn tại trong src/content/de-thi/`);
     const bai = (fm.bai ?? []) as string[];
-    if (!Array.isArray(bai) || bai.length === 0) err(p, 'câu thi không gắn với bài học nào (trường bai)');
+    if (!Array.isArray(bai) || bai.length === 0) err(p, 'câu Thực chiến không gắn với bài học nào (trường bai)');
     for (const b of Array.isArray(bai) ? bai : []) if (!lessons.has(String(b))) err(p, `bài "${String(b)}" không tồn tại trong lộ trình`);
     if (!fm.muc) err(p, `thiếu mức độ khó (muc = ${MUC_DO.join(' | ')})`);
     else if (!(MUC_DO as readonly string[]).includes(String(fm.muc))) err(p, `mức độ "${String(fm.muc)}" không hợp lệ`);
-    if (!['tu-soan', 'chinh-thuc'].includes(String(fm.loai_loi_giai))) {
-      err(p, 'thiếu loai_loi_giai (tu-soan nếu do agent/người học soạn, chinh-thuc nếu là đáp án của đơn vị ra đề)');
+    if (fm.loai_loi_giai !== undefined && !['tu-soan', 'chinh-thuc'].includes(String(fm.loai_loi_giai))) {
+      err(p, 'loai_loi_giai phải là tu-soan (agent/người học soạn, mặc định) hoặc chinh-thuc (đáp án của đơn vị ra đề)');
     }
-    if (fm.so_cau === undefined) err(p, 'thiếu so_cau');
     const sol = solutionBody(stripCode(body));
     if (sol === null) err(p, 'thiếu <LoiGiai> (lời giải đầy đủ từng bước)');
     else if (solutionTooShort(sol)) err(p, 'lời giải quá ngắn – cần trình bày từng bước, không chỉ đáp số');
-    const key = `${de}#${String(fm.so_cau)}${String(fm.y ?? '')}`;
-    if (numbers.has(key)) err(p, `trùng số câu ${String(fm.so_cau)}${String(fm.y ?? '')} với ${numbers.get(key)}`);
-    numbers.set(key, p);
+    if (fm.bo_de !== undefined) {
+      const bo = `${mon}/${String(fm.bo_de)}`;
+      if (!sets.has(bo)) err(p, `bộ "${String(fm.bo_de)}" không tồn tại trong ${P_DE}${mon}/`);
+      const key = `${bo}#${String(fm.thu_tu ?? '')}`;
+      if (fm.thu_tu === undefined) err(p, 'câu thuộc bộ luyện cần thu_tu (thứ tự trong bộ)');
+      else if (order.has(key)) err(p, `trùng thứ tự ${String(fm.thu_tu)} trong bộ ${String(fm.bo_de)} với ${order.get(key)}`);
+      order.set(key, p);
+    }
+    checkNguon(p, fm);
+    warnLegacy(p, fm);
   }
 
   // ---------- Quyền riêng tư / bản quyền (mọi file được đưa vào) ----------

@@ -87,4 +87,3 @@ export function subjectEdges(lessons: LessonNode[]): [string, string][] {
   return [...set].map((s) => s.split('>') as [string, string]);
 }
 
-export { examLabel } from './exam-label';

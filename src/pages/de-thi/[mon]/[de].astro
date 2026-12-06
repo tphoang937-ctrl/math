@@ -1,31 +1,36 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
-import { loadCurriculum, examLabel } from '../../../lib/curriculum';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { loadCurriculum } from '../../../lib/curriculum';
 import { examHref, href } from '../../../lib/url';
+import { soCuaId, tenBoLuyen } from '../../../lib/thuc-chien';
 import CauThi from '../../../components/bai-hoc/CauThi.astro';
 import ExamTimer from '../../../components/bai-hoc/ExamTimer';
 
 export async function getStaticPaths() {
-  const exams = await getCollection('deThi');
-  return exams.map((e) => ({ params: { mon: e.data.mon, de: e.id.split('/').slice(1).join('/') }, props: { exam: e } }));
+  const sets = await getCollection('deThi');
+  return sets.map((e) => {
+    const [mon, ...rest] = e.id.split('/');
+    return { params: { mon, de: rest.join('/') }, props: { set: e } };
+  });
 }
-const { exam } = Astro.props as { exam: CollectionEntry<'deThi'> };
+const { set } = Astro.props as { set: CollectionEntry<'deThi'> };
+const [mon, ...rest] = set.id.split('/');
+const bo = rest.join('/');
 const { subjects } = await loadCurriculum();
-const ten = subjects.find((s) => s.id === exam.data.mon)?.data.ten ?? exam.data.mon;
-const qs = (await getCollection('cauThi', (q) => q.data.de_thi === exam.id)).sort(
-  (a, b) => a.data.so_cau - b.data.so_cau || (a.data.y ?? '').localeCompare(b.data.y ?? ''),
+const ten = subjects.find((s) => s.id === mon)?.data.ten ?? mon!;
+const qs = (await getCollection('cauThi', (q) => q.id.startsWith(`${mon}/`) && q.data.bo_de === bo)).sort(
+  (a, b) => (a.data.thu_tu ?? 0) - (b.data.thu_tu ?? 0) || soCuaId(a.id) - soCuaId(b.id),
 );
-const doc = await getEntry('taiLieu', exam.data.tai_lieu);
 const total = qs.reduce((s, q) => s + (q.data.diem ?? 0), 0);
+const title = `${tenBoLuyen(set.id)} – ${ten}`;
 ---
-<Base title={examLabel(exam.data, ten)}>
-  <p class="vun-banh"><a href={href('de-thi/')}>Đề thi</a> / <a href={examHref(exam.data.mon)}>{ten}</a></p>
-  <h1>{examLabel(exam.data, ten)}</h1>
-  {exam.data.giu_cho && <p><span class="giu-cho">GIỮ CHỖ</span> Đề này là dữ liệu giữ chỗ để minh hoạ cấu trúc, không phải đề thi thật.</p>}
-  <p>{exam.data.thoi_gian ? `Thời gian: ${exam.data.thoi_gian} phút` : 'Đề không ghi thời gian (đồng hồ đếm xuôi, có thể tự đặt)'} · {qs.length} câu{total > 0 && ` · tổng ${total} điểm`} · Nguồn: {doc?.data.ten ?? exam.data.tai_lieu}</p>
-  {exam.data.ghi_chu && <p>{exam.data.ghi_chu}</p>}
-  <ExamTimer client:load minutes={exam.data.thoi_gian} />
-  <p>Làm hết đề rồi mới mở lời giải từng câu. Lời giải ghi “tự soạn” không phải đáp án chính thức.</p>
-  {qs.map((q) => <CauThi cau={q} hienBai gonNhan />)}
+<Base title={title}>
+  <p class="vun-banh"><a href={href('de-thi/')}>Luyện đề</a> / <a href={examHref(mon!)}>{ten}</a></p>
+  <h1>{title}</h1>
+  {set.data.giu_cho && <p><span class="giu-cho">GIỮ CHỖ</span> Bộ này là dữ liệu giữ chỗ để minh hoạ cấu trúc.</p>}
+  <p>{set.data.thoi_gian ? `Thời gian: ${set.data.thoi_gian} phút` : 'Không giới hạn thời gian (đồng hồ đếm xuôi, có thể tự đặt)'} · {qs.length} câu{total > 0 && ` · tổng ${total} điểm`}</p>
+  <ExamTimer client:load minutes={set.data.thoi_gian} />
+  <p>Làm hết bộ rồi mới mở lời giải từng câu. Lời giải ghi “tự soạn” không phải đáp án chính thức.</p>
+  {qs.map((q, i) => <CauThi cau={q} hienBai so={i + 1} />)}
 </Base>

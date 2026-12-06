@@ -104,7 +104,7 @@ details.loi-giai[open] > summary .an { display: inline; }
 .trac-nghiem button { text-align: left; }
 .trac-nghiem button.dung { border-color: var(--tot); color: var(--tot); }
 .trac-nghiem button.sai { border-color: var(--xau); color: var(--xau); }
-.nguon-cau-thi { font-size: 0.82rem; color: var(--chu-nhat); border-top: 1px solid var(--vien); margin-top: 8px; padding-top: 4px; }
+.cau-thi .bai-lien-quan { font-size: 0.82rem; color: var(--chu-nhat); border-top: 1px solid var(--vien); margin-top: 8px; padding-top: 4px; }
 .thuc-chien .trong { color: var(--chu-nhat); font-style: italic; }
 .nguon .chua-xac-minh { color: var(--phu); font-size: 0.85rem; }
 .cac-buoc ol { padding-left: 22px; }

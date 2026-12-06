@@ -23,14 +23,14 @@ const nodes = [
   }),
 ];
 const edges = subject.lessons.flatMap((l) => l.prereqs.map((p) => [p, l.id] as [string, string]));
-const exams = await getCollection('deThi', (d) => d.data.mon === subject.id);
+const exams = await getCollection('deThi', (d) => d.id.startsWith(`${subject.id}/`));
 ---
 <Base title={subject.data.ten} wide>
   <p class="vun-banh"><a href={href()}>Lộ trình</a> / {subject.data.ten}</p>
   <h1>{subject.data.ten}</h1>
   <p>{subject.data.mo_ta}</p>
   <div class="thanh-tien-do" data-thanh-mon data-ids={subject.lessons.map((l) => l.id).join(',')}><span></span></div>
-  {exams.length > 0 && <p><a href={examHref(subject.id)}>Luyện đề thi của môn ({exams.length} đề) →</a></p>}
+  {exams.length > 0 && <p><a href={examHref(subject.id)}>Luyện đề của môn ({exams.length} bộ luyện) →</a></p>}
 
   <h2>Đồ thị phụ thuộc</h2>
   <div class="chu-giai">

@@ -12,10 +12,11 @@ export default defineConfig({
     channel: process.env.CI ? undefined : 'chrome',
     viewport: { width: 1280, height: 900 },
   },
+  // Build riêng có dữ liệu fixture của test (tests/fixtures/noi-dung) vào dist-e2e/, rồi chạy preview.
   webServer: {
-    command: `npx astro preview --port ${PORT} --ignore-lock`,
+    command: `NOI_DUNG_THU=1 npx astro build && NOI_DUNG_THU=1 npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/math/`,
     reuseExistingServer: !process.env.CI,
-    timeout: 60_000,
+    timeout: 180_000,
   },
 });
