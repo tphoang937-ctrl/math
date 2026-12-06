@@ -18,13 +18,14 @@ function trackErrors(page: Page) {
   return errors;
 }
 
-/** Mép dưới của các thanh dính ở đỉnh: đầu trang, và thanh mục lục gọn trên điện thoại (thanh thấp nằm sát đầu trang). */
+/** Mép dưới của các thanh dính ở đỉnh: đầu trang (nếu dính), và thanh mục lục gọn trên điện thoại (thanh thấp sát đỉnh). */
 async function dayThanhDinh(page: Page) {
   return page.evaluate(() =>
     Math.max(
       ...[...document.querySelectorAll('.dau-trang, .muc-luc')].map((e) => {
         const r = e.getBoundingClientRect();
-        return r.height < 80 && r.top < 200 ? r.bottom : 0;
+        const dinh = e.classList.contains('dau-trang') ? getComputedStyle(e).position === 'sticky' : r.height < 80;
+        return dinh && r.top < 200 ? r.bottom : 0;
       }),
     ),
   );
