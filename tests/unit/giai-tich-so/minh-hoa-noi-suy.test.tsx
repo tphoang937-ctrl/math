@@ -81,3 +81,24 @@ describe('SplineBacBa', () => {
     expect(q(container, 'mo-men')).not.toBe('0; 3; 0');
   });
 });
+
+describe('CongThucThucNghiem', () => {
+  it('đường thẳng qua 4 điểm: y = 1,5 + x, tổng bình phương 1', async () => {
+    const { default: C } = await import('../../../src/components/tuong-tac/giai-tich-so/CongThucThucNghiem');
+    const { container } = render(<C preset="don-gian" dang="tuyen-tinh" />);
+    expect(q(container, 'cong-thuc')).toBe('y = 1,5 + 1x');
+    expect(q(container, 'tong-binh-phuong')).toBe('1');
+  });
+  it('cà phê nguội: N = 25 + A·e^(Bt) với A ≈ 80,3005, B ≈ −0,0744', async () => {
+    const { default: C } = await import('../../../src/components/tuong-tac/giai-tich-so/CongThucThucNghiem');
+    const { container } = render(<C preset="ca-phe" dang="mu" />);
+    expect(q(container, 'cong-thuc')).toContain('80,3005');
+    expect(q(container, 'cong-thuc')).toContain('−0,0744');
+  });
+  it('kéo một điểm làm đổi tổng bình phương', async () => {
+    const { default: C } = await import('../../../src/components/tuong-tac/giai-tich-so/CongThucThucNghiem');
+    const { container } = render(<C preset="don-gian" dang="tuyen-tinh" />);
+    fireEvent.keyDown(container.querySelectorAll('.tt-drag')[0]!, { key: 'ArrowUp', shiftKey: true });
+    expect(q(container, 'tong-binh-phuong')).not.toBe('1');
+  });
+});
