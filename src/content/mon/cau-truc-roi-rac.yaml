@@ -13,7 +13,7 @@ chuong:
     bai:
       - { id: menh-de, ten: "Mệnh đề, phép toán logic và bảng chân trị", do_kho: 1 }
       - { id: tuong-duong-logic, ten: Tương đương logic và các luật logic, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
-      - { id: vi-tu-luong-tu, ten: Vị từ và lượng từ, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
+      - { id: vi-tu-luong-tu, ten: Vị từ và lượng từ, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/tuong-duong-logic] }
       - { id: quy-tac-suy-luan, ten: Quy tắc suy luận, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/tuong-duong-logic] }
       - { id: phuong-phap-chung-minh, ten: Các phương pháp chứng minh, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/quy-tac-suy-luan, cau-truc-roi-rac/logic/vi-tu-luong-tu] }
       - { id: quy-nap, ten: Quy nạp toán học, do_kho: 2, tien_quyet: [cau-truc-roi-rac/logic/phuong-phap-chung-minh] }
@@ -21,9 +21,9 @@ chuong:
     ten: Tập hợp và ánh xạ
     do_kho: 1
     bai:
-      - { id: tap-hop, ten: Tập hợp và các phép toán tập hợp, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/menh-de] }
+      - { id: tap-hop, ten: Tập hợp và các phép toán tập hợp, do_kho: 1, tien_quyet: [cau-truc-roi-rac/logic/tuong-duong-logic, cau-truc-roi-rac/logic/vi-tu-luong-tu] }
       - { id: anh-xa, ten: "Ánh xạ, ảnh và nghịch ảnh", do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
-      - { id: don-toan-song-anh, ten: "Đơn ánh, toàn ánh, song ánh; ánh xạ hợp và ánh xạ ngược", do_kho: 2, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/anh-xa] }
+      - { id: don-toan-song-anh, ten: "Đơn ánh, toàn ánh, song ánh; ánh xạ hợp và ánh xạ ngược", do_kho: 2, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/anh-xa, cau-truc-roi-rac/logic/phuong-phap-chung-minh] }
   - id: dem
     ten: Bài toán đếm
     do_kho: 1

@@ -61,7 +61,7 @@ Mệnh đề $A$ **kéo theo logic** $B$, viết $A \Rightarrow B$, nếu $A \to
 </DinhNghia>
 
 Lưu ý ký hiệu: $\leftrightarrow$ là một **phép toán** tạo ra mệnh đề mới; $\equiv$ là một **quan hệ** giữa hai mệnh đề ("luôn cùng chân trị").
-Nhiều giáo trình (kể cả bài giảng của học phần) dùng $\Leftrightarrow$ cho cả hai nghĩa; ngữ cảnh sẽ cho biết đang nói nghĩa nào.
+Nhiều giáo trình dùng $\Leftrightarrow$ cho cả hai nghĩa; ngữ cảnh sẽ cho biết đang nói nghĩa nào.
 
 <DinhLy tieu_de="các luật logic cơ bản">
 
@@ -125,7 +125,7 @@ $$
 \begin{aligned}
 \neg(p \lor (\neg p \land q)) &\equiv \neg p \land \neg(\neg p \land q) &&\text{(De Morgan)}\\
 &\equiv \neg p \land (\neg\neg p \lor \neg q) &&\text{(De Morgan)}\\
-&\equiv \neg p \land (p \lor \neg q) &&\text{(phủ định kép)}\\
+&\equiv \neg p \land (p \lor \neg q) &&(\neg\neg p \equiv p)\\
 &\equiv (\neg p \land p) \lor (\neg p \land \neg q) &&\text{(phân phối)}\\
 &\equiv 0 \lor (\neg p \land \neg q) &&\text{(bù)}\\
 &\equiv \neg p \land \neg q &&\text{(đồng nhất).}
@@ -153,7 +153,7 @@ Các bước: luật kéo theo; De Morgan; giao hoán và kết hợp; luật b�
 Viết phủ định (không dùng chữ "không phải") của câu: "Nếu một dãy số bị chặn và đơn điệu thì nó hội tụ."
 
 **Lời giải.** Câu có dạng $(p \land q) \to r$. Theo luật phủ định của kéo theo: $\neg((p \land q) \to r) \equiv (p \land q) \land \neg r$.
-Phủ định là: "Có dãy số bị chặn, đơn điệu **mà** không hội tụ." (Lưu ý: phủ định của "nếu … thì" **không** phải là một câu "nếu … thì".)
+Phủ định là: "Dãy số đó bị chặn, đơn điệu **mà** không hội tụ." (Nếu hiểu câu gốc là nói về **mọi** dãy số thì phủ định thành "Có một dãy số bị chặn, đơn điệu mà không hội tụ", xem bài <LienKetBai id="cau-truc-roi-rac/logic/vi-tu-luong-tu" />.) (Lưu ý: phủ định của "nếu … thì" **không** phải là một câu "nếu … thì".)
 
 </ViDu>
 
@@ -306,7 +306,7 @@ Chứng minh $(p \to r) \land (q \to r) \equiv (p \lor q) \to r$ bằng biến �
 $$
 \begin{aligned}
 (p \to r) \land (q \to r) &\equiv (\neg p \lor r) \land (\neg q \lor r) &&\text{(kéo theo)}\\
-&\equiv (\neg p \land \neg q) \lor r &&\text{(phân phối, đặt } r \text{ chung)}\\
+&\equiv (\neg p \land \neg q) \lor r &&\text{(phân phối, } r \text{ chung)}\\
 &\equiv \neg(p \lor q) \lor r &&\text{(De Morgan)}\\
 &\equiv (p \lor q) \to r &&\text{(kéo theo).}
 \end{aligned}
@@ -330,7 +330,8 @@ Chứng minh rằng mọi mệnh đề phức hợp đều tương đương logi
 
 - $p \land q \equiv \neg(\neg p \lor \neg q)$ (De Morgan và phủ định kép);
 - $p \to q \equiv \neg p \lor q$;
-- $p \oplus q \equiv \neg(p \leftrightarrow q)$ và $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$.
+- $p \leftrightarrow q \equiv (p \to q) \land (q \to p) \equiv \neg\big(\neg(\neg p \lor q) \lor \neg(\neg q \lor p)\big)$ (luật kéo theo rồi De Morgan);
+- $p \oplus q \equiv \neg(p \leftrightarrow q) \equiv \neg(\neg p \lor q) \lor \neg(\neg q \lor p)$ (phủ định kép).
 
 **Bước 2 (quy nạp theo cấu trúc công thức).** Một công thức hoặc là một biến, hoặc có dạng $\neg A$, $A \land B$, $A \lor B$, $A \to B$, $A \leftrightarrow B$, $A \oplus B$
 với $A, B$ là công thức ngắn hơn. Giả sử $A \equiv A'$, $B \equiv B'$ với $A', B'$ chỉ dùng $\neg, \lor$. Thay vào các đẳng thức ở bước 1 (thay $p, q$ bởi $A', B'$)

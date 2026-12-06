@@ -36,7 +36,7 @@ Bật "Chỉ hiện các dòng mọi tiền đề cùng đúng" để chỉ nhì
 
 <KiemTraSuyLuan tien_de={['p → q', 'p']} ket_luan="q" />
 
-<KiemTraSuyLuan tien_de={['p ∨ s', 'p → (q → r)', 't → q', '¬s']} ket_luan="¬r → ¬t" tieu_de="Một suy luận 5 biến trong đề giữa kỳ" />
+<KiemTraSuyLuan tien_de={['p ∨ s', 'p → (q → r)', 't → q', '¬s']} ket_luan="¬r → ¬t" tieu_de="Một suy luận 5 biến" />
 
 ## Định nghĩa
 
@@ -73,7 +73,7 @@ Các suy luận sau đều hợp lệ (kiểm tra từng cái bằng minh hoạ)
 
 </DinhLy>
 
-Bốn quy tắc đầu là "dạng I – IV" trong bài giảng. Trong một chuỗi suy diễn, ta còn được **thay** một mệnh đề bằng mệnh đề tương đương logic với nó
+Trong một chuỗi suy diễn, ta còn được **thay** một mệnh đề bằng mệnh đề tương đương logic với nó
 (luật phản đảo, De Morgan, luật kéo theo…), vì thay như vậy không đổi chân trị.
 
 <DinhNghia tieu_de="chuỗi suy diễn (chứng minh hình thức)">
@@ -330,13 +330,13 @@ $A$ lỗi ở $(1,1,0), (1,0,1)$ nhưng không lỗi ở $(0,1,0)$; tương tự
 
 <SaiLam tieu_de="khẳng định hậu kiện">
 
-"$p \to q$, $q$, vậy $p$" không hợp lệ (Bài tập 2). "Nếu là thủ khoa thì đậu. An đậu. Vậy An là thủ khoa" — sai.
+"$p \to q$, $q$, vậy $p$" không hợp lệ (xem [Bài tập 2](#bt-2)). "Nếu là thủ khoa thì đậu. An đậu. Vậy An là thủ khoa" — sai.
 
 </SaiLam>
 
 <SaiLam tieu_de="phủ định tiền kiện">
 
-"$p \to q$, $\neg p$, vậy $\neg q$" không hợp lệ (Ví dụ 1). Từ $\neg p$ không rút ra được gì về $q$.
+"$p \to q$, $\neg p$, vậy $\neg q$" không hợp lệ (ví dụ "kiểm tra bằng bảng chân trị": phản ví dụ $p = 0, q = 1$). Từ $\neg p$ không rút ra được gì về $q$.
 
 </SaiLam>
 

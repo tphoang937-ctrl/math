@@ -28,7 +28,7 @@ Câu hỏi đếm đi kèm rất tự nhiên: giữa hai tập có $m$ và $n$ p
 
 ## Minh hoạ tương tác
 
-**Đếm bằng cách liệt kê.** Mỗi ô là một ánh xạ từ $X = \{1, \dots, m\}$ vào $Y = \{a, b, \dots\}$, viết bằng dãy ảnh $(f(1), f(2), \dots)$. Chọn bộ lọc "chỉ đơn ánh", "chỉ toàn ánh" rồi đếm số ô, so với công thức trong bảng. Thử $m = 4$, $n = 3$: không có đơn ánh nào, còn số toàn ánh là $81 - 48 + 3 - 0 = 36$. Thử $m = n$: ba bộ lọc đơn ánh, toàn ánh, song ánh cho **cùng** một danh sách. Bấm một ô để xem vì sao nó không đơn ánh (hai phần tử cùng ảnh) hay không toàn ánh (phần tử không có tạo ảnh).
+**Đếm bằng cách liệt kê.** Mỗi dòng là một ánh xạ từ $X = \{1, \dots, m\}$ vào $Y = \{a, b, \dots\}$, viết bằng dãy ảnh $(f(1), f(2), \dots)$. Chọn bộ lọc "chỉ đơn ánh", "chỉ toàn ánh" rồi đếm số dòng, so với công thức trong bảng. Thử $m = 4$, $n = 3$: không có đơn ánh nào, còn số toàn ánh là $81 - 48 + 3 - 0 = 36$. Thử $m = n$: ba bộ lọc đơn ánh, toàn ánh, song ánh cho **cùng** một danh sách. Bấm một dòng để xem vì sao nó không đơn ánh (hai phần tử cùng ảnh) hay không toàn ánh (phần tử không có tạo ảnh).
 
 <DemAnhXa m={3} n={3} />
 
@@ -112,7 +112,7 @@ Dòng cuối: gọi $E_j$ là tập các ánh xạ **không** nhận giá trị 
 
 Cho $f : X \to Y$ và $g : Y \to Z$. **Ánh xạ hợp** của $f$ và $g$ là $g \circ f : X \to Z$, $(g \circ f)(x) = g\big(f(x)\big)$.
 
-Đọc "$g$ hợp $f$" hoặc "$g$ tròn $f$": **$f$ tác động trước**, $g$ tác động sau. Hợp chỉ xác định khi tập đích của $f$ nằm trong tập nguồn của $g$.
+Đọc "$g$ hợp $f$" hoặc "$g$ tròn $f$": **$f$ tác động trước**, $g$ tác động sau. Định nghĩa đòi tập đích của $f$ trùng tập nguồn của $g$. Nếu $f : X \to Y$ và $g : Y' \to Z$ với $Y \subseteq Y'$ thì ta vẫn viết $g \circ f$, hiểu là coi $f$ như ánh xạ $X \to Y'$.
 
 </DinhNghia>
 
@@ -170,6 +170,8 @@ Thứ tự đảo lại giống khi cởi đồ: mặc tất ($f$) rồi đi gi�
 <DinhNghia tieu_de="thu hẹp, mở rộng">
 
 Cho $f : X \to Y$ và $A \subseteq X$. Ánh xạ $f|_A : A \to Y$, $f|_A(x) = f(x)$, gọi là **thu hẹp** của $f$ trên $A$; khi đó $f$ gọi là một **mở rộng** của $f|_A$.
+
+Tương tự, nếu $f(X) \subseteq B \subseteq Y$ thì ánh xạ $X \to B$, $x \mapsto f(x)$ gọi là **thu hẹp tập đích** của $f$ về $B$.
 
 </DinhNghia>
 
@@ -240,7 +242,7 @@ Cho $f, g : \mathbb{R} \to \mathbb{R}$, $f(x) = x + 1$, $g(x) = 2x$. Tính $g \c
 Cho $X = \{1, 2, 3, 4, 5\}$ và $f : X \to X$, trong đó $f(x)$ là số dư của $3x$ khi chia cho $5$, riêng số dư $0$ được thay bằng $5$. Chứng minh $f$ là song ánh mà chỉ cần kiểm tra một tính chất.
 
 **Lời giải.** Bảng giá trị: $f(1) = 3$, $f(2) = 1$ ($6 = 5 + 1$), $f(3) = 4$ ($9 = 5 + 4$), $f(4) = 2$ ($12 = 10 + 2$), $f(5) = 5$ ($15$ chia hết cho $5$).
-Năm ảnh $3, 1, 4, 2, 5$ đôi một khác nhau, nên $f$ đơn ánh. Vì $|X| = |X| = 5$ hữu hạn, theo định lý về tập hữu hạn $f$ cũng toàn ánh, do đó song ánh. Ánh xạ ngược đọc từ bảng: $f^{-1}(1) = 2$, $f^{-1}(2) = 4$, $f^{-1}(3) = 1$, $f^{-1}(4) = 3$, $f^{-1}(5) = 5$.
+Năm ảnh $3, 1, 4, 2, 5$ đôi một khác nhau, nên $f$ đơn ánh. Vì $f$ đi từ tập hữu hạn $X$ vào chính nó, theo định lý về tập hữu hạn $f$ cũng toàn ánh, do đó song ánh. Ánh xạ ngược đọc từ bảng: $f^{-1}(1) = 2$, $f^{-1}(2) = 4$, $f^{-1}(3) = 1$, $f^{-1}(4) = 3$, $f^{-1}(5) = 5$.
 
 Một song ánh từ một tập hữu hạn vào chính nó gọi là một **hoán vị** của tập đó; bài <LienKetBai id="cau-truc-roi-rac/dem/hoan-vi-to-hop" /> đếm chúng: có $5! = 120$ hoán vị của $X$.
 
@@ -475,13 +477,13 @@ Với $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = 2x + 3$, giải ra $x = \frac{y -
 
 <SaiLam tieu_de="đảo thứ tự trong ánh xạ hợp">
 
-$g \circ f$ nghĩa là làm $f$ **trước**. Và $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$, không phải $g^{-1} \circ f^{-1}$ (ví dụ 4).
+$g \circ f$ nghĩa là làm $f$ **trước**. Và $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$, không phải $g^{-1} \circ f^{-1}$ (ví dụ "hợp không giao hoán; ánh xạ ngược của hợp").
 
 </SaiLam>
 
 <SaiLam tieu_de="từ g ∘ f đơn ánh suy ra g đơn ánh">
 
-Định lý chỉ cho: $g \circ f$ đơn ánh $\Rightarrow$ $f$ đơn ánh; $g \circ f$ toàn ánh $\Rightarrow$ $g$ toàn ánh. Kết luận về ánh xạ còn lại là sai (bài tập 7 và minh hoạ hợp).
+Định lý chỉ cho: $g \circ f$ đơn ánh $\Rightarrow$ $f$ đơn ánh; $g \circ f$ toàn ánh $\Rightarrow$ $g$ toàn ánh. Kết luận về ánh xạ còn lại là sai ([bài tập 7](#bt-7) và minh hoạ hợp).
 
 </SaiLam>
 
@@ -493,6 +495,6 @@ Tương đương này chỉ đúng khi tập nguồn và tập đích **hữu h�
 
 <SaiLam tieu_de="đếm toàn ánh bằng n·n·…">
 
-Không thể đếm toàn ánh bằng quy tắc nhân "từng phần tử chọn ảnh", vì điều kiện "mọi phần tử của $Y$ đều được chọn" ràng buộc cả bộ lựa chọn. Cách hay gặp mà sai: "chọn trước $n$ phần tử để phủ $Y$, phần còn lại tuỳ ý", ví dụ $A_4^3 \cdot 3 = 72$ cho bài $4 \to 3$, vì mỗi toàn ánh bị đếm hai lần. Dùng công thức bù trừ hoặc chia trường hợp theo cỡ các nhóm (ví dụ 3).
+Không thể đếm toàn ánh bằng quy tắc nhân "từng phần tử chọn ảnh", vì điều kiện "mọi phần tử của $Y$ đều được chọn" ràng buộc cả bộ lựa chọn. Cách hay gặp mà sai: "chọn trước $n$ phần tử để phủ $Y$, phần còn lại tuỳ ý", ví dụ $A_4^3 \cdot 3 = 72$ cho bài $4 \to 3$, vì mỗi toàn ánh bị đếm hai lần. Dùng công thức bù trừ hoặc chia trường hợp theo cỡ các nhóm (ví dụ "đếm toàn ánh bằng hai cách").
 
 </SaiLam>
