@@ -51,6 +51,6 @@ describe('CacDangHoiTu', () => {
   it('gai cao dần: ω = 0,3 thì X_n(ω) = 0 từ n = 4, nhưng E X_n = 1', () => {
     const { container } = render(<CacDangHoiTu vi_du="gai" omega={0.3} />);
     expect(readout(container)).toContain('n ≥ 4');
-    expect(readout(container)).toContain('E(X_n) = 1');
+    expect(readout(container)).toContain('E(Xₙ) = 1 với mọi n');
   });
 });
