@@ -1,0 +1,295 @@
+---
+mo_ta: Phép thử, không gian mẫu, biến cố như tập con, các phép toán trên biến cố, biến cố xung khắc, hệ đầy đủ và σ-đại số.
+thoi_luong: 50
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 1, mục 1.1 Basic definitions, tr. 3–5"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 1, mục 1.1 Probability Spaces (định nghĩa σ-đại số)"
+cap_nhat: 2026-12-06
+---
+
+import LuoiXucXac from '../../../../components/xac-suat/LuoiXucXac';
+
+## Trực giác
+
+Trước khi nói "khả năng bao nhiêu phần trăm", ta cần trả lời: *khả năng của cái gì, trong số những gì có thể xảy ra?* Lý thuyết xác suất trả lời bằng ngôn ngữ tập hợp:
+
+- Một hành động có kết quả không đoán trước được (tung xúc xắc, đo tuổi thọ bóng đèn, khảo sát một khách hàng) gọi là **phép thử**.
+- Gom **mọi** kết quả có thể của phép thử thành một tập, gọi là **không gian mẫu** $\Omega$.
+- Một **biến cố** là một mệnh đề về kết quả ("tổng hai mặt bằng 8"); về mặt toán học nó chính là **tập các kết quả làm mệnh đề đúng**, tức một tập con của $\Omega$.
+
+Nhờ vậy, "A hoặc B" là hợp, "A và B" là giao, "không A" là phần bù. Mọi quy tắc của xác suất sau này đều là quy tắc về tập hợp cộng thêm một cách "đo kích thước" tập.
+
+## Minh hoạ tương tác
+
+Mỗi ô là một kết quả $(i, j)$: $i$ là mặt của xúc xắc thứ nhất, $j$ là mặt của xúc xắc thứ hai. Chọn hai biến cố $A$, $B$ và một phép toán; các ô được tô là biến cố kết quả. Hãy thử:
+
+- $A$ = "xúc xắc thứ nhất chẵn", $B$ = "tổng bằng 8", phép giao: chỉ còn ba ô. Đổi sang phép hợp: vì sao số ô là $18 + 5 - 3$ chứ không phải $18 + 5$?
+- Chọn $B$ = "tổng bằng 7" và $A$ = "hai mặt bằng nhau" rồi lấy giao: không còn ô nào, hai biến cố **xung khắc**.
+
+<LuoiXucXac client:visible a="dau-chan" b="tong-8" phep="giao" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phép thử, không gian mẫu, biến cố">
+
+- **Không gian mẫu** $\Omega$ của một phép thử là tập hợp tất cả các kết quả có thể xảy ra. Mỗi phần tử $\omega \in \Omega$ là một **kết quả** (biến cố sơ cấp $\{\omega\}$).
+- Một **biến cố** là một tập con $A \subset \Omega$ (trong trường hợp tổng quát, $A$ thuộc một σ-đại số $\mathcal F$ cho trước, xem dưới). Ta nói biến cố $A$ **xảy ra** nếu kết quả của phép thử thuộc $A$.
+- $\Omega$ là **biến cố chắc chắn**, $\varnothing$ là **biến cố không thể**.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="quan hệ và phép toán trên biến cố">
+
+Cho $A, B \subset \Omega$.
+
+| Ký hiệu | Đọc | Xảy ra khi |
+|---|---|---|
+| $A \subset B$ | $A$ kéo theo $B$ | $A$ xảy ra thì $B$ xảy ra |
+| $A \cup B$ (hay $A + B$) | hợp, tổng | ít nhất một trong $A$, $B$ xảy ra |
+| $A \cap B$ (hay $AB$) | giao, tích | cả $A$ và $B$ cùng xảy ra |
+| $A \setminus B = A\overline{B}$ | hiệu | $A$ xảy ra nhưng $B$ không |
+| $\overline{A} = \Omega \setminus A$ | biến cố đối | $A$ không xảy ra |
+
+- $A$ và $B$ **xung khắc** nếu $AB = \varnothing$ (không thể cùng xảy ra).
+- Họ $A_1, \dots, A_n$ là một **hệ đầy đủ** nếu chúng đôi một xung khắc và $A_1 \cup \dots \cup A_n = \Omega$ (mỗi lần thử có đúng một $A_i$ xảy ra).
+
+</DinhNghia>
+
+<TinhChat tieu_de="luật De Morgan và luật phân phối">
+
+$$\overline{A \cup B} = \overline{A}\,\overline{B}, \qquad \overline{A B} = \overline{A} \cup \overline{B}, \qquad A(B \cup C) = AB \cup AC, \qquad A \cup BC = (A\cup B)(A \cup C).$$
+
+Tổng quát: $\overline{\bigcup_i A_i} = \bigcap_i \overline{A_i}$ và $\overline{\bigcap_i A_i} = \bigcup_i \overline{A_i}$, với họ hữu hạn hay đếm được.
+
+</TinhChat>
+
+Khi $\Omega$ vô hạn (chẳng hạn $\Omega = [0, 1]$ cho phép chọn một số ngẫu nhiên) không phải tập con nào cũng gán xác suất được một cách nhất quán. Vì vậy lý thuyết hiện đại chỉ coi là biến cố những tập thuộc một họ "đủ tốt":
+
+<DinhNghia tieu_de="σ-đại số">
+
+Họ $\mathcal F$ các tập con của $\Omega$ là một **σ-đại số** nếu
+
+1. $\Omega \in \mathcal F$;
+2. $A \in \mathcal F \Rightarrow \overline{A} \in \mathcal F$;
+3. $A_1, A_2, \ldots \in \mathcal F \Rightarrow \bigcup_{n=1}^{\infty} A_n \in \mathcal F$.
+
+Cặp $(\Omega, \mathcal F)$ gọi là **không gian đo được**; phần tử của $\mathcal F$ gọi là biến cố.
+
+</DinhNghia>
+
+Với $\Omega$ hữu hạn ta luôn lấy $\mathcal F$ là họ mọi tập con, nên "biến cố = tập con" như ở đầu bài.
+
+## Ví dụ
+
+<ViDu tieu_de="liệt kê không gian mẫu">
+
+Tung một đồng xu ba lần. Viết $\Omega$ và biến cố $A$ = "có ít nhất hai lần ra mặt ngửa".
+
+**Lời giải.** Ghi S (sấp), N (ngửa) theo thứ tự lần tung:
+$$\Omega = \{SSS, SSN, SNS, NSS, SNN, NSN, NNS, NNN\},\quad |\Omega| = 2^3 = 8.$$
+$A = \{SNN, NSN, NNS, NNN\}$. Ghi kết quả có thứ tự (SSN khác SNS) giúp các kết quả đồng khả năng, điều cần cho xác suất cổ điển ở bài sau.
+
+</ViDu>
+
+<ViDu tieu_de="biểu diễn biến cố qua các biến cố đơn giản">
+
+Ba xạ thủ, mỗi người bắn một viên. Gọi $A_i$ là biến cố "người thứ $i$ bắn trúng". Biểu diễn các biến cố: (a) cả ba trúng; (b) không ai trúng; (c) có ít nhất một người trúng; (d) có đúng một người trúng.
+
+**Lời giải.**
+
+(a) $A_1A_2A_3$.
+
+(b) $\overline{A_1}\,\overline{A_2}\,\overline{A_3}$.
+
+(c) $A_1 \cup A_2 \cup A_3$. Theo De Morgan, đây là biến cố đối của (b): $\overline{\overline{A_1}\,\overline{A_2}\,\overline{A_3}}$. Dạng này rất có ích khi tính xác suất.
+
+(d) $A_1\overline{A_2}\,\overline{A_3} \ \cup\ \overline{A_1}A_2\overline{A_3} \ \cup\ \overline{A_1}\,\overline{A_2}A_3$. Ba biến cố trong hợp đôi một xung khắc (mỗi biến cố chỉ rõ người nào trúng).
+
+</ViDu>
+
+<ViDu tieu_de="σ-đại số nhỏ nhất chứa một biến cố">
+
+Cho $A \subset \Omega$ với $\varnothing \ne A \ne \Omega$. Tìm σ-đại số nhỏ nhất chứa $A$.
+
+**Lời giải.** Mọi σ-đại số chứa $A$ phải chứa $\Omega$ (tiên đề 1), $\overline{A}$ (tiên đề 2) và $\varnothing = \overline{\Omega}$. Ngược lại họ $\{\varnothing, A, \overline{A}, \Omega\}$ đóng với phần bù và với hợp (hợp của các phần tử trong họ vẫn nằm trong họ; một dãy vô hạn chỉ lấy hữu hạn giá trị khác nhau). Vậy σ-đại số nhỏ nhất chứa $A$ là $\{\varnothing, A, \overline{A}, \Omega\}$, có 4 phần tử.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tung một đồng xu bốn lần và ghi lại dãy sấp/ngửa theo thứ tự. Không gian mẫu có bao nhiêu phần tử?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+Mỗi kết quả là một dãy có thứ tự gồm 4 ký hiệu, mỗi ký hiệu là S hoặc N (được lặp).
+
+Theo quy tắc nhân: $|\Omega| = 2\cdot2\cdot2\cdot2 = 2^4 = 16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hai biến cố $A$, $B$ được gọi là xung khắc nếu
+
+<TracNghiem lua_chon={["A ∪ B = Ω", "A ∩ B = ∅", "A ⊂ B", "B là biến cố đối của A"]} dung={1} />
+
+<LoiGiai>
+
+Theo định nghĩa, $A$ và $B$ xung khắc khi chúng không thể cùng xảy ra, tức $AB = \varnothing$. Chọn B.
+
+Phương án D là trường hợp riêng (hai biến cố đối nhau thì xung khắc) nhưng không phải định nghĩa: hai biến cố "tổng bằng 7" và "hai mặt bằng nhau" xung khắc mà không đối nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Biến cố "chỉ một trong hai biến cố $A$, $B$ xảy ra" được biểu diễn là
+
+<TracNghiem lua_chon={["A ∪ B", "AB", "AB̄ ∪ ĀB", "Ā ∪ B̄"]} dung={2} />
+
+<LoiGiai>
+
+"Chỉ một" gồm hai khả năng rời nhau: $A$ xảy ra mà $B$ không ($A\overline{B}$), hoặc $B$ xảy ra mà $A$ không ($\overline{A}B$). Hợp lại: $A\overline{B} \cup \overline{A}B$. Chọn C.
+
+$A \cup B$ còn chứa trường hợp cả hai cùng xảy ra; $\overline{A} \cup \overline{B} = \overline{AB}$ chứa cả trường hợp không cái nào xảy ra.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Rút gọn biểu thức biến cố $(A \cup B)(A \cup \overline{B})$.
+
+<LoiGiai>
+
+**Bước 1.** Theo luật phân phối $A \cup BC = (A \cup B)(A \cup C)$ với $C = \overline{B}$:
+$$(A \cup B)(A \cup \overline{B}) = A \cup B\overline{B}.$$
+
+**Bước 2.** $B\overline{B} = \varnothing$, nên kết quả là $A \cup \varnothing = A$.
+
+Ý nghĩa: "$A$ hoặc $B$" và "$A$ hoặc không $B$" cùng xảy ra đúng khi $A$ xảy ra.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với ba xạ thủ như Ví dụ 2, biểu diễn biến cố $C$ = "có không quá một người bắn trúng" theo $A_1, A_2, A_3$, và viết biến cố đối $\overline{C}$ bằng lời.
+
+<LoiGiai>
+
+**Bước 1.** "Không quá một" = "không ai trúng" hoặc "đúng một người trúng", hai khả năng rời nhau:
+$$C = \overline{A_1}\,\overline{A_2}\,\overline{A_3} \ \cup\ A_1\overline{A_2}\,\overline{A_3} \ \cup\ \overline{A_1}A_2\overline{A_3} \ \cup\ \overline{A_1}\,\overline{A_2}A_3.$$
+
+**Bước 2.** $\overline{C}$ = "có ít nhất hai người bắn trúng" $= A_1A_2 \cup A_1A_3 \cup A_2A_3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh luật De Morgan $\overline{A \cup B} = \overline{A}\,\overline{B}$.
+
+<LoiGiai>
+
+Chứng minh hai tập bằng nhau bằng cách chứng minh mỗi tập chứa tập kia, qua từng phần tử $\omega \in \Omega$.
+
+**Chiều ⊂.** Lấy $\omega \in \overline{A \cup B}$, tức $\omega \notin A \cup B$. Khi đó $\omega \notin A$ (nếu không thì $\omega \in A \cup B$) và $\omega \notin B$. Vậy $\omega \in \overline{A}$ và $\omega \in \overline{B}$, tức $\omega \in \overline{A}\,\overline{B}$.
+
+**Chiều ⊃.** Lấy $\omega \in \overline{A}\,\overline{B}$: $\omega \notin A$ và $\omega \notin B$. Không có trường hợp nào để $\omega$ thuộc $A \cup B$, nên $\omega \in \overline{A \cup B}$.
+
+**Kết luận.** $\overline{A \cup B} = \overline{A}\,\overline{B}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho hai biến cố bất kỳ $A$, $B$. Chứng minh $\{A,\ \overline{A}B,\ \overline{A}\,\overline{B}\}$ là một hệ đầy đủ (khi bỏ qua các biến cố rỗng).
+
+<LoiGiai>
+
+**Bước 1 – đôi một xung khắc.**
+- $A \cap \overline{A}B \subset A\overline{A} = \varnothing$.
+- $A \cap \overline{A}\,\overline{B} \subset A\overline{A} = \varnothing$.
+- $\overline{A}B \cap \overline{A}\,\overline{B} \subset B\overline{B} = \varnothing$.
+
+**Bước 2 – hợp bằng Ω.** $\overline{A}B \cup \overline{A}\,\overline{B} = \overline{A}(B \cup \overline{B}) = \overline{A}\,\Omega = \overline{A}$. Do đó $A \cup \overline{A}B \cup \overline{A}\,\overline{B} = A \cup \overline{A} = \Omega$.
+
+**Kết luận.** Ba biến cố đôi một xung khắc và phủ $\Omega$, nên lập thành hệ đầy đủ. Đây là cách tách "$A$ xảy ra / $A$ không xảy ra nhưng $B$ xảy ra / cả hai không xảy ra" hay dùng trong công thức xác suất toàn phần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $\mathcal F$ là một σ-đại số trên $\Omega$. Chứng minh: (a) $\varnothing \in \mathcal F$; (b) nếu $A_1, A_2, \ldots \in \mathcal F$ thì $\bigcap_{n} A_n \in \mathcal F$; (c) nếu $A, B \in \mathcal F$ thì $A \setminus B \in \mathcal F$ và $A \cup B \in \mathcal F$.
+
+<LoiGiai>
+
+**(a)** $\Omega \in \mathcal F$ và $\mathcal F$ đóng với phần bù nên $\varnothing = \overline{\Omega} \in \mathcal F$.
+
+**(b)** Mỗi $\overline{A_n} \in \mathcal F$, nên $\bigcup_n \overline{A_n} \in \mathcal F$ (tiên đề 3), rồi lấy phần bù: $\overline{\bigcup_n \overline{A_n}} \in \mathcal F$. Theo De Morgan, tập này chính là $\bigcap_n A_n$.
+
+**(c)** Hợp hữu hạn: đặt $A_1 = A$, $A_2 = B$, $A_n = \varnothing$ với $n \ge 3$ (thuộc $\mathcal F$ theo (a)); khi đó $A \cup B = \bigcup_n A_n \in \mathcal F$. Tương tự, giao hữu hạn thuộc $\mathcal F$ nhờ (b) với $A_n = \Omega$ khi $n \ge 3$. Vậy $A \setminus B = A \cap \overline{B} \in \mathcal F$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho hai biến cố $A$, $B$ sao cho cả bốn tập $AB$, $A\overline{B}$, $\overline{A}B$, $\overline{A}\,\overline{B}$ đều khác rỗng. σ-đại số nhỏ nhất chứa $A$ và $B$ có bao nhiêu phần tử? Giải thích.
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1 – các "nguyên tử".** Bốn tập $E_1 = AB$, $E_2 = A\overline{B}$, $E_3 = \overline{A}B$, $E_4 = \overline{A}\,\overline{B}$ đôi một rời nhau, hợp bằng $\Omega$, và đều thuộc mọi σ-đại số chứa $A, B$ (vì thu được từ $A, B$ bằng giao và phần bù).
+
+**Bước 2 – họ các hợp.** Mọi σ-đại số chứa $A, B$ phải chứa mọi hợp của một số $E_i$. Ngược lại, họ $\mathcal G$ gồm tất cả các hợp $\bigcup_{i \in S} E_i$ với $S \subset \{1,2,3,4\}$ (hợp rỗng là $\varnothing$) là một σ-đại số: chứa $\Omega$ ($S$ đầy đủ), phần bù của $\bigcup_{i\in S}E_i$ là $\bigcup_{i \notin S} E_i$, và hợp của các phần tử trong $\mathcal G$ ứng với hợp các tập chỉ số. Nó chứa $A = E_1 \cup E_2$ và $B = E_1 \cup E_3$.
+
+**Bước 3 – đếm.** Do các $E_i$ khác rỗng và rời nhau, các tập chỉ số $S$ khác nhau cho các hợp khác nhau. Số phần tử: số tập con của $\{1,2,3,4\}$, tức $2^4 = 16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xung khắc không phải là độc lập">
+
+"Xung khắc" là khái niệm tập hợp ($AB = \varnothing$), "độc lập" là khái niệm xác suất ($P(AB) = P(A)P(B)$, bài sau). Hai biến cố xung khắc có xác suất dương thì **không** độc lập: biết $A$ đã xảy ra là biết chắc $B$ không xảy ra.
+
+</SaiLam>
+
+<SaiLam tieu_de="“A hoặc B” trong xác suất là hợp, không phải “chỉ một”">
+
+Trong ngôn ngữ thường, "hoặc" đôi khi mang nghĩa loại trừ. Trong xác suất, "$A$ hoặc $B$" luôn là $A \cup B$, bao gồm cả trường hợp cả hai cùng xảy ra. Muốn nói "chỉ một trong hai" phải viết $A\overline{B} \cup \overline{A}B$.
+
+</SaiLam>
+
+<SaiLam tieu_de="không gian mẫu không đồng khả năng">
+
+Tung hai xúc xắc giống hệt nhau, có người viết $\Omega$ gồm 21 kết quả không thứ tự ($\{1,1\}, \{1,2\}, \dots$) rồi coi chúng đồng khả năng. Sai: $\{1,2\}$ xảy ra theo hai cách $(1,2)$ và $(2,1)$, còn $\{1,1\}$ chỉ một cách. Muốn dùng xác suất cổ điển, hãy chọn không gian mẫu có thứ tự (36 kết quả) như lưới ở trên.
+
+</SaiLam>

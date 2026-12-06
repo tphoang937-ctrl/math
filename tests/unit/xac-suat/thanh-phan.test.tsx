@@ -3,6 +3,7 @@
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import BonCachLayMau from '../../../src/components/xac-suat/BonCachLayMau';
+import LuoiXucXac from '../../../src/components/xac-suat/LuoiXucXac';
 
 afterEach(() => cleanup());
 
@@ -22,5 +23,25 @@ describe('BonCachLayMau', () => {
   it('k > n khi không hoàn lại thì không có cách nào', () => {
     const { container } = render(<BonCachLayMau n={2} k={3} />);
     expect(readout(container)).toContain('0 cách');
+  });
+});
+
+describe('LuoiXucXac', () => {
+  it('chế độ phép toán: tô đúng số ô của biến cố kết quả', () => {
+    const { container } = render(<LuoiXucXac a="dau-chan" b="tong-8" phep="giao" />);
+    expect(container.querySelectorAll('.xs-o').length).toBe(36);
+    expect(container.querySelectorAll('.xs-o.xs-chon').length).toBe(3);
+    expect(readout(container)).toContain('3/36');
+    fireEvent.change(screen.getByLabelText('Phép toán'), { target: { value: 'hop' } });
+    expect(container.querySelectorAll('.xs-o.xs-chon').length).toBe(20);
+  });
+  it('chế độ điều kiện: làm mờ ngoài B và đọc P(A | B)', () => {
+    const { container } = render(<LuoiXucXac che_do="dieu-kien" a="tong-8" b="dau-chan" />);
+    expect(container.querySelectorAll('.xs-o.xs-mo').length).toBe(18);
+    expect(readout(container)).toContain('P(A | B) = 3/18');
+    expect(readout(container)).toContain('không độc lập');
+    fireEvent.change(screen.getByLabelText('Biến cố A'), { target: { value: 'tong-7' } });
+    expect(readout(container)).toContain('độc lập');
+    expect(readout(container)).not.toContain('không độc lập');
   });
 });
