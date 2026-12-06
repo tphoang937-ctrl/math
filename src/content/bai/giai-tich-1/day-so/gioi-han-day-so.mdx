@@ -70,7 +70,8 @@ $\forall M > 0\ \exists N:\ \forall n \ge N,\ a_n < -M$. Dãy như vậy vẫn l
 1. Nếu $|q| < 1$ thì $q^n \to 0$; nếu $q > 1$ thì $q^n \to +\infty$.
 2. Với mọi $k > 0$ và $a > 1$: $\dfrac{n^k}{a^n} \to 0$ (hàm mũ thắng luỹ thừa).
 3. Với mọi $\alpha > 0$: $\dfrac{\ln n}{n^\alpha} \to 0$ (luỹ thừa thắng logarit).
-4. Với mọi $a > 0$: $\dfrac{a^n}{n!} \to 0$ và $\dfrac{n!}{n^n} \to 0$.
+4. Với mọi $a > 0$: $\dfrac{a^n}{n!} \to 0$.
+5. $\dfrac{n!}{n^n} \to 0$.
 
 Viết gọn: $\ln n \ll n^k \ll a^n \ll n! \ll n^n$ khi $n \to \infty$ ($k > 0$, $a > 1$).
 
@@ -105,7 +106,7 @@ Chẳng hạn $\varepsilon = 0{,}03$: $\frac{1}{0{,}03} \approx 33{,}3$ nên $N 
 
 <ViDu tieu_de="một giới hạn phân thức">
 
-$a_n = \dfrac{n}{n+1} \to 1$: $|a_n - 1| = \dfrac{1}{n+1} < \varepsilon \iff n > \dfrac1\varepsilon - 1$. Chọn $N$ là số tự nhiên lớn hơn $\frac1\varepsilon - 1$.
+$a_n = \frac{n}{n+1} \to 1$: $|a_n - 1| = \frac{1}{n+1} < \varepsilon \iff n > \frac1\varepsilon - 1$. Chọn $N$ là số tự nhiên lớn hơn $\frac1\varepsilon - 1$.
 
 </ViDu>
 
@@ -123,7 +124,7 @@ mâu thuẫn. Vậy dãy phân kỳ.
 
 <ViDu tieu_de="nguyên lý kẹp">
 
-$\dfrac{\sin n}{n} \to 0$ vì $-\dfrac1n \le \dfrac{\sin n}{n} \le \dfrac1n$ và hai biên tiến về $0$.
+$\frac{\sin n}{n} \to 0$ vì $-\frac1n \le \frac{\sin n}{n} \le \frac1n$ và hai biên tiến về $0$.
 
 </ViDu>
 
@@ -137,7 +138,7 @@ $$
 \frac{n^{10} + 2^n}{5 \cdot 2^n - n^3} = \frac{\frac{n^{10}}{2^n} + 1}{5 - \frac{n^3}{2^n}} \longrightarrow \frac{0 + 1}{5 - 0} = \frac15,
 $$
 
-vì $\dfrac{n^{10}}{2^n} \to 0$ và $\dfrac{n^3}{2^n} \to 0$ (hàm mũ thắng luỹ thừa). Chú ý: với $n$
+vì $\frac{n^{10}}{2^n} \to 0$ và $\frac{n^3}{2^n} \to 0$ (hàm mũ thắng luỹ thừa). Chú ý: với $n$
 nhỏ, $n^{10}$ lớn hơn $2^n$ rất nhiều (tại $n = 10$: $10^{10}$ so với $1024$), nhưng giới hạn chỉ quan
 tâm tới đuôi dãy; $2^n$ vượt $n^{10}$ kể từ $n = 59$.
 
@@ -267,7 +268,7 @@ Tính $\displaystyle\lim_{n\to\infty}\frac{n^5 + 2^n + \ln n}{n^2 + 3 \cdot 2^n}
 **Bước 2.** Chia tử và mẫu cho $2^n$:
 $\dfrac{\frac{n^5}{2^n} + 1 + \frac{\ln n}{2^n}}{\frac{n^2}{2^n} + 3}$.
 
-**Bước 3.** $\dfrac{n^5}{2^n} \to 0$, $\dfrac{n^2}{2^n} \to 0$ (mũ thắng luỹ thừa), $\dfrac{\ln n}{2^n} \le \dfrac{n}{2^n} \to 0$.
+**Bước 3.** $\frac{n^5}{2^n} \to 0$, $\frac{n^2}{2^n} \to 0$ (mũ thắng luỹ thừa), $\frac{\ln n}{2^n} \le \frac{n}{2^n} \to 0$.
 
 **Kết luận.** Giới hạn bằng $\dfrac{0 + 1 + 0}{0 + 3} = \dfrac13$.
 
@@ -286,7 +287,7 @@ $\dfrac{n!}{n^n} = \dfrac1n \cdot \dfrac2n \cdot \dfrac3n \cdots \dfrac nn$.
 
 **Bước 2.** Mỗi thừa số từ thứ hai trở đi $\le 1$, nên $0 < \dfrac{n!}{n^n} \le \dfrac1n$.
 
-**Bước 3.** $0 \to 0$ và $\dfrac1n \to 0$; theo nguyên lý kẹp, $\dfrac{n!}{n^n} \to 0$.
+**Bước 3.** $0 \to 0$ và $\frac1n \to 0$; theo nguyên lý kẹp, $\frac{n!}{n^n} \to 0$.
 
 </LoiGiai>
 
@@ -321,7 +322,7 @@ Chứng minh $\displaystyle\lim_{n\to\infty}\sqrt[n]{n} = 1$.
 **Bước 2.** $n = (1 + h_n)^n$. Khai triển nhị thức Newton và giữ lại một số hạng (mọi số hạng đều không âm):
 với $n \ge 2$, $n = (1 + h_n)^n \ge C_n^2 h_n^2 = \dfrac{n(n-1)}{2}h_n^2$.
 
-**Bước 3.** Suy ra $h_n^2 \le \dfrac{2}{n - 1}$, tức $0 \le h_n \le \sqrt{\dfrac{2}{n-1}}$ với $n \ge 2$.
+**Bước 3.** Suy ra $h_n^2 \le \frac{2}{n - 1}$, tức $0 \le h_n \le \sqrt{\frac{2}{n-1}}$ với $n \ge 2$.
 
 **Bước 4.** $\sqrt{\tfrac{2}{n-1}} \to 0$; theo nguyên lý kẹp $h_n \to 0$, nên $\sqrt[n]{n} \to 1$.
 

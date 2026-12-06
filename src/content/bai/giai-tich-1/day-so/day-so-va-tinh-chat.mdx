@@ -128,7 +128,7 @@ Chứng minh $a_n = \dfrac{3^n}{3^n + 2}$ tăng ngặt và bị chặn.
 
 **Lời giải.** Viết $a_n = \dfrac{(3^n + 2) - 2}{3^n + 2} = 1 - \dfrac{2}{3^n + 2}$.
 
-Xét $f(x) = 1 - \dfrac{2}{3^x + 2}$: $3^x$ tăng ngặt, nên $3^x + 2$ tăng ngặt và dương, $\dfrac{2}{3^x + 2}$
+Xét $f(x) = 1 - \frac{2}{3^x + 2}$: $3^x$ tăng ngặt, nên $3^x + 2$ tăng ngặt và dương, $\frac{2}{3^x + 2}$
 giảm ngặt, và $f$ tăng ngặt. Do đó dãy tăng ngặt.
 
 Bị chặn: $0 < \dfrac{2}{3^n + 2} < 1$ nên $0 < a_n < 1$. Chính xác hơn, vì dãy tăng:
@@ -198,7 +198,7 @@ Xét tính đơn điệu và bị chặn của $a_n = \dfrac{n + 1}{2n + 3}$.
 1. *Hiệu:*
    $a_{n+1} - a_n = \dfrac{n + 2}{2n + 5} - \dfrac{n + 1}{2n + 3} = \dfrac{(n + 2)(2n + 3) - (n + 1)(2n + 5)}{(2n + 5)(2n + 3)}$.
 2. Tử số: $(2n^2 + 7n + 6) - (2n^2 + 7n + 5) = 1 > 0$. Mẫu dương. Vậy dãy **tăng ngặt**.
-3. *Bị chặn:* $a_n = \dfrac12 \cdot \dfrac{2n + 2}{2n + 3} < \dfrac12$; dãy tăng nên $a_n \ge a_1 = \dfrac25$.
+3. *Bị chặn:* $a_n = \frac12 \cdot \frac{2n + 2}{2n + 3} < \frac12$; dãy tăng nên $a_n \ge a_1 = \frac25$.
    Vậy $\tfrac25 \le a_n < \tfrac12$.
 
 </LoiGiai>
@@ -315,13 +315,13 @@ tiến về $1$ rất nhanh (đây là phép lặp Newton tìm nghịch đảo $
 
 <BaiTap id="bt-10" muc="van-dung-cao">
 
-Cho $H_n = 1 + \dfrac12 + \dfrac13 + \dots + \dfrac1n$. Chứng minh $H_{2^k} \ge 1 + \dfrac k2$ với mọi
+Cho $H_n = 1 + \frac12 + \frac13 + \dots + \frac1n$. Chứng minh $H_{2^k} \ge 1 + \frac k2$ với mọi
 $k \in \mathbb{N}$, và suy ra $(H_n)$ tăng nhưng **không** bị chặn trên.
 
 <LoiGiai>
 
 1. *Nhóm số hạng:* với $j \ge 1$, nhóm $\dfrac{1}{2^{j-1} + 1} + \dots + \dfrac{1}{2^j}$ có $2^{j-1}$ số
-   hạng, mỗi số hạng $\ge \dfrac{1}{2^j}$, nên tổng nhóm $\ge 2^{j-1} \cdot \dfrac{1}{2^j} = \dfrac12$.
+   hạng, mỗi số hạng $\ge \frac{1}{2^j}$, nên tổng nhóm $\ge 2^{j-1} \cdot \frac{1}{2^j} = \frac12$.
 2. $H_{2^k} = 1 + \sum_{j=1}^{k}(\text{nhóm } j) \ge 1 + \dfrac k2$.
 3. *Tăng:* $H_{n+1} - H_n = \dfrac{1}{n+1} > 0$.
 4. *Không bị chặn trên:* với $M$ bất kỳ, chọn $k > 2(M - 1)$ (Archimedes), khi đó

@@ -110,19 +110,30 @@ Các đẳng thức 3, 4 là đẳng thức giữa hai **họ** hàm (sai khác 
 
 Mỗi dòng kiểm tra được bằng cách lấy đạo hàm vế phải. Các công thức có $\ln|\cdot|$ hay mẫu số đúng trên từng khoảng mà biểu thức xác định.
 
-$$
-\begin{array}{ll}
-\displaystyle\int x^\alpha\,dx = \frac{x^{\alpha+1}}{\alpha+1} + C\ \ (\alpha \ne -1) & \displaystyle\int \frac{dx}{x} = \ln|x| + C \\[10pt]
-\displaystyle\int a^x\,dx = \frac{a^x}{\ln a} + C\ \ (0 < a \ne 1) & \displaystyle\int e^x\,dx = e^x + C \\[10pt]
-\displaystyle\int \cos x\,dx = \sin x + C & \displaystyle\int \sin x\,dx = -\cos x + C \\[10pt]
-\displaystyle\int \frac{dx}{\cos^2 x} = \tan x + C & \displaystyle\int \frac{dx}{\sin^2 x} = -\cot x + C \\[10pt]
-\displaystyle\int \tan x\,dx = -\ln|\cos x| + C & \displaystyle\int \cot x\,dx = \ln|\sin x| + C \\[10pt]
-\displaystyle\int \frac{dx}{a^2 + x^2} = \frac1a\arctan\frac xa + C & \displaystyle\int \frac{dx}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x - a}{x + a}\right| + C \\[10pt]
-\displaystyle\int \frac{dx}{\sqrt{a^2 - x^2}} = \arcsin\frac xa + C & \displaystyle\int \frac{dx}{\sqrt{x^2 + k}} = \ln\left|x + \sqrt{x^2 + k}\right| + C
-\end{array}
-$$
+<CongThuc tieu_de="nguyên hàm cơ bản (a > 0, k ≠ 0)">
 
-(ở đây $a > 0$, $k \ne 0$). Trường hợp riêng: $\int\frac{dx}{\sqrt x} = 2\sqrt x + C$, $\int \frac{dx}{1 + x^2} = \arctan x + C$, $\int\frac{dx}{\sqrt{1 - x^2}} = \arcsin x + C$.
+- $\displaystyle\int x^\alpha\,dx = \frac{x^{\alpha+1}}{\alpha+1} + C$, với $\alpha \ne -1$
+- $\displaystyle\int \frac{dx}{x} = \ln|x| + C$
+- $\displaystyle\int a^x\,dx = \frac{a^x}{\ln a} + C$, với $0 < a \ne 1$
+- $\displaystyle\int e^x\,dx = e^x + C$
+- $\displaystyle\int \cos x\,dx = \sin x + C$
+- $\displaystyle\int \sin x\,dx = -\cos x + C$
+- $\displaystyle\int \frac{dx}{\cos^2 x} = \tan x + C$
+- $\displaystyle\int \frac{dx}{\sin^2 x} = -\cot x + C$
+- $\displaystyle\int \tan x\,dx = -\ln|\cos x| + C$
+- $\displaystyle\int \cot x\,dx = \ln|\sin x| + C$
+- $\displaystyle\int \frac{dx}{a^2 + x^2} = \frac1a\arctan\frac xa + C$
+- $\displaystyle\int \frac{dx}{x^2 - a^2} = \frac{1}{2a}\ln\left|\frac{x - a}{x + a}\right| + C$
+- $\displaystyle\int \frac{dx}{\sqrt{a^2 - x^2}} = \arcsin\frac xa + C$
+- $\displaystyle\int \frac{dx}{\sqrt{x^2 + k}} = \ln\left|x + \sqrt{x^2 + k}\right| + C$
+
+Trường hợp riêng hay dùng:
+
+- $\displaystyle\int\frac{dx}{\sqrt x} = 2\sqrt x + C$
+- $\displaystyle\int \frac{dx}{1 + x^2} = \arctan x + C$
+- $\displaystyle\int\frac{dx}{\sqrt{1 - x^2}} = \arcsin x + C$
+
+</CongThuc>
 
 <HeQua tieu_de="hàm của ax + b">
 
@@ -174,7 +185,10 @@ $$
 
 <ViDu tieu_de="dùng đẳng thức lượng giác">
 
-Tính $\displaystyle\int \tan^2 x\,dx$ và $\displaystyle\int \sin^2 x\,dx$.
+Tính:
+
+- $\displaystyle\int \tan^2 x\,dx$
+- $\displaystyle\int \sin^2 x\,dx$
 
 **Lời giải.** Vì $\tan^2 x = \dfrac{1}{\cos^2 x} - 1$ nên trên mỗi khoảng $\cos x \ne 0$:
 
@@ -194,7 +208,7 @@ $$
 
 Tính $\displaystyle\int \frac{dx}{x^2 - 4}$.
 
-**Lời giải.** Vì $\dfrac{1}{x - 2} - \dfrac{1}{x + 2} = \dfrac{4}{x^2 - 4}$ nên $\dfrac{1}{x^2 - 4} = \dfrac14\left(\dfrac{1}{x - 2} - \dfrac{1}{x + 2}\right)$. Do đó, trên mỗi khoảng không chứa $\pm 2$:
+**Lời giải.** Vì $\frac{1}{x - 2} - \frac{1}{x + 2} = \frac{4}{x^2 - 4}$ nên $\frac{1}{x^2 - 4} = \frac14\left(\frac{1}{x - 2} - \frac{1}{x + 2}\right)$. Do đó, trên mỗi khoảng không chứa $\pm 2$:
 
 $$
 \int\frac{dx}{x^2 - 4} = \frac14\big(\ln|x - 2| - \ln|x + 2|\big) + C = \frac14\ln\left|\frac{x - 2}{x + 2}\right| + C ,
@@ -294,7 +308,7 @@ Trên $\mathbb{R}\setminus\{0\}$ xét $G(x) = \ln|x| + 1$ khi $x < 0$ và $G(x) 
 
 <LoiGiai>
 
-**Bước 1.** Với $x < 0$: $G(x) = \ln(-x) + 1$, $G'(x) = \dfrac{-1}{-x} = \dfrac1x$. Với $x > 0$: $G'(x) = \dfrac1x$.
+**Bước 1.** Với $x < 0$: $G(x) = \ln(-x) + 1$, $G'(x) = \frac{-1}{-x} = \frac1x$. Với $x > 0$: $G'(x) = \frac1x$.
 
 **Bước 2.** Vậy $G'(x) = \dfrac1x$ tại mọi điểm của $\mathbb{R}\setminus\{0\}$: $G$ là nguyên hàm.
 
@@ -344,7 +358,7 @@ $$
 
 <BaiTap id="bt-8" muc="van-dung">
 
-Gọi $F$ là nguyên hàm của $f(x) = \dfrac{1}{1 + x^2}$ trên $\mathbb{R}$ thoả $F(1) = \dfrac\pi2$. Tính $F(\sqrt3)$.
+Gọi $F$ là nguyên hàm của $f(x) = \frac{1}{1 + x^2}$ trên $\mathbb{R}$ thoả $F(1) = \frac\pi2$. Tính $F(\sqrt3)$.
 
 <DapSo gia_tri="7*pi/12" />
 
@@ -352,7 +366,7 @@ Gọi $F$ là nguyên hàm của $f(x) = \dfrac{1}{1 + x^2}$ trên $\mathbb{R}$ 
 
 **Bước 1.** Mọi nguyên hàm có dạng $F(x) = \arctan x + C$.
 
-**Bước 2.** $F(1) = \dfrac\pi4 + C = \dfrac\pi2$ nên $C = \dfrac\pi4$.
+**Bước 2.** $F(1) = \frac\pi4 + C = \frac\pi2$ nên $C = \frac\pi4$.
 
 **Bước 3.** $F(\sqrt3) = \dfrac\pi3 + \dfrac\pi4 = \dfrac{7\pi}{12}$.
 

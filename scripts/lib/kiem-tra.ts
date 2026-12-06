@@ -95,6 +95,38 @@ export function thongTinDe(text: string): string | null {
   return null;
 }
 
+/** Công thức "cao" (phân số, tổng… dạng display) viết trong công thức dòng. */
+const CONG_THUC_CAO = /\\(dfrac|displaystyle)(?![a-zA-Z])/;
+
+/**
+ * Quy ước trình bày công thức (AGENTS.md mục 3, "Danh sách công thức"): dấu câu không rơi xuống dòng riêng sau
+ * công thức khối; một dòng văn không chứa từ hai công thức cao trở lên (tách ra dòng riêng hoặc khung <CongThuc>).
+ */
+export function trinhBayCongThuc(body: string, dongDau = 0): string[] {
+  const out: string[] = [];
+  const lines = body.split('\n');
+  let inDisplay = false;
+  let lastClose = -10;
+  lines.forEach((raw, i) => {
+    const l = raw.trim();
+    if (l === '$$') {
+      inDisplay = !inDisplay;
+      if (!inDisplay) lastClose = i;
+      return;
+    }
+    if (inDisplay) return;
+    if (/^[.,;:]$/.test(l) && (lastClose === i - 1 || (lastClose === i - 2 && lines[i - 1]!.trim() === ''))) {
+      out.push(`dòng ${dongDau + i + 1}: dấu câu "${l}" nằm trên dòng riêng sau công thức khối – đưa vào trong $$ … $$`);
+    }
+    if (l.startsWith('|')) return;
+    const cao = [...l.matchAll(/(?<!\$)\$([^$]+)\$(?!\$)/g)].filter((m) => CONG_THUC_CAO.test(m[1]!));
+    if (cao.length >= 2) {
+      out.push(`dòng ${dongDau + i + 1}: câu văn chứa từ hai công thức cao trở lên (\\dfrac, \\displaystyle) – tách mỗi công thức ra dòng riêng hoặc thành mục trong <CongThuc>`);
+    }
+  });
+  return out;
+}
+
 export function checkContent(files: Files): Problem[] {
   const out: Problem[] = [];
   const err = (file: string, message: string) => out.push({ file, message, level: 'loi' });
@@ -231,6 +263,8 @@ export function checkContent(files: Files): Problem[] {
     if (exs.length < 3) warn(p, `nên có ít nhất 3 bài tập (hiện có ${exs.length})`);
     const levels = new Set(exs.map((m) => attrs(m[1]!).muc));
     if (exs.length >= 3 && levels.size < 2) warn(p, 'bài tập nên trải trên ít nhất 2 mức độ khó');
+    const dongDau = files[p]!.length - body.length === 0 ? 0 : files[p]!.slice(0, files[p]!.length - body.length).split('\n').length - 1;
+    for (const m of trinhBayCongThuc(code, dongDau)) warn(p, m);
   }
 
   // ---------- Bộ luyện (ẩn danh) và câu Thực chiến ----------

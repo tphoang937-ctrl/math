@@ -127,13 +127,13 @@ $$
 \int\frac{dx}{x - a} = \ln|x - a| + C, \qquad \int\frac{dx}{(x - a)^m} = \frac{-1}{(m - 1)(x - a)^{m - 1}} + C\ \ (m \ge 2) .
 $$
 
-Với $\dfrac{Bx + C}{x^2 + px + q}$: tách tử thành $\dfrac B2(2x + p) + \left(C - \dfrac{Bp}{2}\right)$. Phần thứ nhất là $\frac{B}{2}\cdot\frac{(x^2 + px + q)'}{x^2 + px + q}$, nguyên hàm $\frac B2\ln(x^2 + px + q)$. Phần thứ hai, sau khi viết $x^2 + px + q = \left(x + \frac p2\right)^2 + m^2$ với $m^2 = q - \frac{p^2}{4} > 0$, cho $\frac1m\arctan\frac{x + p/2}{m}$. Luỹ thừa cao $(x^2 + px + q)^k$ dùng công thức truy hồi (xem bài tập về $I_n$ ở cuối bài).
+Với $\frac{Bx + C}{x^2 + px + q}$: tách tử thành $\frac B2(2x + p) + \left(C - \frac{Bp}{2}\right)$. Phần thứ nhất là $\frac{B}{2}\cdot\frac{(x^2 + px + q)'}{x^2 + px + q}$, nguyên hàm $\frac B2\ln(x^2 + px + q)$. Phần thứ hai, sau khi viết $x^2 + px + q = \left(x + \frac p2\right)^2 + m^2$ với $m^2 = q - \frac{p^2}{4} > 0$, cho $\frac1m\arctan\frac{x + p/2}{m}$. Luỹ thừa cao $(x^2 + px + q)^k$ dùng công thức truy hồi (xem bài tập về $I_n$ ở cuối bài).
 
 ### Tích phân hàm lượng giác
 
 Xét $\int R(\sin x, \cos x)\,dx$ với $R$ là biểu thức hữu tỷ của $\sin x$, $\cos x$.
 
-- **Đặt tổng quát** $t = \tan\dfrac x2$ trên $(-\pi; \pi)$: $\sin x = \dfrac{2t}{1 + t^2}$, $\cos x = \dfrac{1 - t^2}{1 + t^2}$, $dx = \dfrac{2\,dt}{1 + t^2}$. Luôn đưa được về tích phân hàm hữu tỷ của $t$, nhưng thường dài.
+- **Đặt tổng quát** $t = \tan\frac x2$ trên $(-\pi; \pi)$: $\sin x = \frac{2t}{1 + t^2}$, $\cos x = \frac{1 - t^2}{1 + t^2}$, $dx = \frac{2\,dt}{1 + t^2}$. Luôn đưa được về tích phân hàm hữu tỷ của $t$, nhưng thường dài.
 - Nếu $R(-\sin x, \cos x) = -R(\sin x, \cos x)$ (lẻ theo $\sin$): đặt $t = \cos x$.
 - Nếu $R(\sin x, -\cos x) = -R(\sin x, \cos x)$ (lẻ theo $\cos$): đặt $t = \sin x$.
 - Nếu $R(-\sin x, -\cos x) = R(\sin x, \cos x)$: đặt $t = \tan x$.
@@ -150,7 +150,11 @@ Xét $\int R(\sin x, \cos x)\,dx$ với $R$ là biểu thức hữu tỷ của $
 
 <ViDu tieu_de="đổi biến dạng 1: nhận ra u và du">
 
-Tính $\displaystyle\int \frac{\ln x}{x}\,dx$, $\displaystyle\int\frac{x\,dx}{x^2 + 1}$ và $\displaystyle\int e^{\sin x}\cos x\,dx$.
+Tính:
+
+- $\displaystyle\int \frac{\ln x}{x}\,dx$
+- $\displaystyle\int\frac{x\,dx}{x^2 + 1}$
+- $\displaystyle\int e^{\sin x}\cos x\,dx$
 
 **Lời giải.**
 
@@ -182,7 +186,10 @@ $$
 
 <ViDu tieu_de="từng phần: đa thức nhân hàm mũ, hàm arctan">
 
-Tính $\displaystyle\int x e^x\,dx$ và $\displaystyle\int x\arctan x\,dx$.
+Tính:
+
+- $\displaystyle\int x e^x\,dx$
+- $\displaystyle\int x\arctan x\,dx$
 
 **Lời giải.** (1) Đặt $u = x$, $dv = e^x dx$: $du = dx$, $v = e^x$.
 
@@ -218,7 +225,10 @@ Kiểm tra: đạo hàm vế phải bằng $\frac{e^x(\sin x + \cos x) + e^x(\co
 
 <ViDu tieu_de="hàm hữu tỷ: nghiệm thực và tam thức vô nghiệm">
 
-Tính $\displaystyle\int\frac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)}\,dx$ và $\displaystyle\int\frac{2x + 3}{x^2 + 2x + 5}\,dx$.
+Tính:
+
+- $\displaystyle\int\frac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)}\,dx$
+- $\displaystyle\int\frac{2x + 3}{x^2 + 2x + 5}\,dx$
 
 **Lời giải.** (1) Phân tích $\dfrac{x^2 + 2x + 3}{(x - 1)(x^2 + 1)} = \dfrac{A}{x - 1} + \dfrac{Bx + C}{x^2 + 1}$, tức
 
@@ -242,7 +252,10 @@ $$
 
 <ViDu tieu_de="lượng giác: luỹ thừa lẻ và đặt tổng quát">
 
-Tính $\displaystyle\int\sin^3 x\,dx$ và $\displaystyle\int\frac{dx}{\sin x}$.
+Tính:
+
+- $\displaystyle\int\sin^3 x\,dx$
+- $\displaystyle\int\frac{dx}{\sin x}$
 
 **Lời giải.** (1) Luỹ thừa lẻ của $\sin$: tách $\sin^3 x = (1 - \cos^2 x)\sin x$, đặt $t = \cos x$, $dt = -\sin x\,dx$:
 
@@ -314,7 +327,7 @@ Tính $\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx$ ($x > 0$).
 
 <LoiGiai>
 
-**Bước 1.** Đặt $u = \sqrt x$, $du = \dfrac{dx}{2\sqrt x}$, tức $\dfrac{dx}{\sqrt x} = 2\,du$.
+**Bước 1.** Đặt $u = \sqrt x$, $du = \frac{dx}{2\sqrt x}$, tức $\frac{dx}{\sqrt x} = 2\,du$.
 
 **Bước 2.** $\displaystyle\int\frac{e^{\sqrt x}}{\sqrt x}\,dx = 2\int e^u\,du = 2e^{\sqrt x} + C$.
 
@@ -480,7 +493,7 @@ $$
 I_n = \frac{x}{(x^2 + a^2)^n} + 2n\int\frac{x^2\,dx}{(x^2 + a^2)^{n+1}} .
 $$
 
-**Bước 2.** Viết $x^2 = (x^2 + a^2) - a^2$: $\displaystyle\int\frac{x^2\,dx}{(x^2 + a^2)^{n+1}} = I_n - a^2I_{n+1}$. Do đó $I_n = \dfrac{x}{(x^2 + a^2)^n} + 2nI_n - 2na^2I_{n+1}$.
+**Bước 2.** Viết $x^2 = (x^2 + a^2) - a^2$: $\int\frac{x^2\,dx}{(x^2 + a^2)^{n+1}} = I_n - a^2I_{n+1}$. Do đó $I_n = \frac{x}{(x^2 + a^2)^n} + 2nI_n - 2na^2I_{n+1}$.
 
 **Bước 3.** Giải theo $I_{n+1}$: $2na^2I_{n+1} = \dfrac{x}{(x^2 + a^2)^n} + (2n - 1)I_n$, chính là công thức cần chứng minh.
 
@@ -524,7 +537,7 @@ Tính $\displaystyle\int\frac{dx}{2 + \cos x}$ trên khoảng $(-\pi; \pi)$.
 
 <LoiGiai>
 
-**Bước 1.** Đặt $t = \tan\frac x2$ (song ánh từ $(-\pi; \pi)$ lên $\mathbb{R}$): $\cos x = \dfrac{1 - t^2}{1 + t^2}$, $dx = \dfrac{2\,dt}{1 + t^2}$.
+**Bước 1.** Đặt $t = \tan\frac x2$ (song ánh từ $(-\pi; \pi)$ lên $\mathbb{R}$): $\cos x = \frac{1 - t^2}{1 + t^2}$, $dx = \frac{2\,dt}{1 + t^2}$.
 
 **Bước 2.** $2 + \cos x = \dfrac{2 + 2t^2 + 1 - t^2}{1 + t^2} = \dfrac{3 + t^2}{1 + t^2}$, nên
 

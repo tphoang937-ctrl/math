@@ -34,6 +34,7 @@
   --mau-luu-y: light-dark(#8a5300, #f2b84b);
   --mau-sai-lam: light-dark(#b91c1c, #f78a8a);
   --mau-thuc-chien: light-dark(#a3360f, #fb9a62);
+  --mau-cong-thuc: light-dark(#3d5170, #a9bbd6);  /* khung Công thức (danh sách công thức cần nhớ) */
   /* bóng: rất nhẹ, chỉ cho lớp nổi (bảng chọn, danh sách mở) */
   --bong-noi: 0 8px 24px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.5));
   --bong-the: 0 1px 2px light-dark(rgb(0 0 0 / 0.04), rgb(0 0 0 / 0.3));
@@ -200,6 +201,13 @@ main.rong { max-width: 1280px; }
 .hop-vi-du { --mau: var(--mau-vi-du); }
 .hop-luu-y { --mau: var(--mau-luu-y); }
 .hop-sai-lam { --mau: var(--mau-sai-lam); }
+/* khung Công thức (<CongThuc>): danh sách công thức độc lập, mỗi mục một công thức; mục dài cuộn ngang trong mục, không đẩy rộng trang */
+.hop-cong-thuc { --mau: var(--mau-cong-thuc); }
+.hop-cong-thuc ul, .hop-cong-thuc ol { list-style: none; margin: var(--k-1) 0 var(--k-3); padding: 0; }
+.hop-cong-thuc li { margin: 0; padding: var(--k-2) 0; border-top: 1px solid color-mix(in srgb, var(--mau) 16%, var(--vien)); overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+.hop-cong-thuc li:first-child { border-top: 0; }
+.hop-cong-thuc li > p { margin: 0; }
+.hop-cong-thuc li .katex-display { margin: var(--k-1) 0; }
 /* ví dụ: chữ đọc là chính, nền trung tính để không cạnh tranh với Định nghĩa/Định lý */
 .hop-vi-du { background: var(--nen-hop); }
 

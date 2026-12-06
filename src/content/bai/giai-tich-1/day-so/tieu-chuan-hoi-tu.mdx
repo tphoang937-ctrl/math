@@ -58,7 +58,7 @@ Tổng quát hơn: nếu $x_n \to +\infty$ hoặc $x_n \to -\infty$ thì $\left(
 </DinhLy>
 
 *Phác thảo chứng minh chặn trên.* Theo nhị thức Newton,
-$e_n = \sum_{k=0}^{n} C_n^k \dfrac{1}{n^k}$ và $C_n^k\dfrac{1}{n^k} = \dfrac{1}{k!}\cdot\dfrac{n(n-1)\cdots(n-k+1)}{n^k} \le \dfrac{1}{k!}$, nên
+$e_n = \sum_{k=0}^{n} C_n^k \frac{1}{n^k}$ và $C_n^k\frac{1}{n^k} = \frac{1}{k!}\cdot\frac{n(n-1)\cdots(n-k+1)}{n^k} \le \frac{1}{k!}$, nên
 $e_n \le 1 + 1 + \tfrac1{2!} + \dots + \tfrac1{n!} \le 1 + 1 + \tfrac12 + \tfrac1{2^2} + \dots + \tfrac{1}{2^{n-1}} < 3$.
 Tính tăng chứng minh bằng bất đẳng thức Cauchy (AM–GM) cho $n + 1$ số $1, 1 + \tfrac1n, \dots, 1 + \tfrac1n$.
 
@@ -153,7 +153,10 @@ Cho $a_1 = 1$, $a_{n+1} = \sqrt{2 + a_n}$. Tìm $\lim a_n$.
 
 <ViDu tieu_de="dạng 1^∞ quy về số e">
 
-Tính $\lim_{n\to\infty}\left(1 + \dfrac{1}{n}\right)^{3n}$ và $\lim_{n\to\infty}\left(\dfrac{n}{n+1}\right)^n$.
+Tính:
+
+- $\lim_{n\to\infty}\left(1 + \dfrac{1}{n}\right)^{3n}$
+- $\lim_{n\to\infty}\left(\dfrac{n}{n+1}\right)^n$
 
 **Lời giải.**
 
@@ -228,7 +231,7 @@ Tính $\displaystyle\lim_{n\to\infty}\left(1 + \frac2n\right)^n$.
 
 <LoiGiai>
 
-**Bước 1.** Đặt $x_n = \dfrac n2 \to +\infty$. Khi đó $\left(1 + \tfrac2n\right)^n = \left[\left(1 + \dfrac{1}{x_n}\right)^{x_n}\right]^2$.
+**Bước 1.** Đặt $x_n = \frac n2 \to +\infty$. Khi đó $\left(1 + \tfrac2n\right)^n = \left[\left(1 + \frac{1}{x_n}\right)^{x_n}\right]^2$.
 
 **Bước 2.** Theo dạng tổng quát của định lý số e, $\left(1 + \tfrac1{x_n}\right)^{x_n} \to e$.
 
@@ -276,7 +279,7 @@ $L$, tức $L = 1$ và $L = -1$, vô lý. Vậy dãy phân kỳ.
 
 <BaiTap id="bt-6" muc="van-dung">
 
-Cho $a_1 = \dfrac32$, $a_{n+1} = \dfrac{a_n^2 + 2}{3}$. Chứng minh dãy hội tụ và tìm giới hạn.
+Cho $a_1 = \frac32$, $a_{n+1} = \frac{a_n^2 + 2}{3}$. Chứng minh dãy hội tụ và tìm giới hạn.
 
 <DapSo gia_tri="1" />
 
@@ -327,7 +330,7 @@ Tính $\displaystyle\lim_{n\to\infty}\left(\frac{n + 2}{n - 1}\right)^{n}$.
 
 <LoiGiai>
 
-**Bước 1 (đưa về dạng $1 + \tfrac1{x_n}$).** $\dfrac{n + 2}{n - 1} = 1 + \dfrac{3}{n - 1}$. Đặt $x_n = \dfrac{n - 1}{3} \to +\infty$
+**Bước 1 (đưa về dạng $1 + \tfrac1{x_n}$).** $\frac{n + 2}{n - 1} = 1 + \frac{3}{n - 1}$. Đặt $x_n = \frac{n - 1}{3} \to +\infty$
 (với $n \ge 2$).
 
 **Bước 2.** $\left(1 + \dfrac{3}{n-1}\right)^n = \left[\left(1 + \dfrac1{x_n}\right)^{x_n}\right]^{\frac{3n}{n-1}}$.

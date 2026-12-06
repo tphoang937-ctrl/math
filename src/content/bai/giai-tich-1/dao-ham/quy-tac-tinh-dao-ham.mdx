@@ -34,14 +34,17 @@ thấy hệ số góc tiếp tuyến $f'(x_0) = \frac{1}{2\sqrt{x_0}}$ thay đ�
 <DinhLy tieu_de="tổng, tích, thương">
 
 Nếu $u$, $v$ khả vi tại $x$ thì
-$$(u \pm v)' = u' \pm v', \qquad (uv)' = u'v + uv', \qquad \left(\frac uv\right)' = \frac{u'v - uv'}{v^2}\ \ (v(x) \ne 0).$$
-Đặc biệt $(Cu)' = Cu'$ với hằng số $C$.
+
+- $(u \pm v)' = u' \pm v'$
+- $(uv)' = u'v + uv'$
+- $\left(\dfrac uv\right)' = \dfrac{u'v - uv'}{v^2}$, với $v(x) \ne 0$
+- đặc biệt $(Cu)' = Cu'$ với hằng số $C$.
 
 </DinhLy>
 
 *Ý chứng minh (quy tắc tích).* Thêm bớt $u(x+h)v(x)$:
 $$\frac{u(x+h)v(x+h) - u(x)v(x)}{h} = u(x+h)\,\frac{v(x+h) - v(x)}{h} + v(x)\,\frac{u(x+h) - u(x)}{h} \to u(x)v'(x) + v(x)u'(x),$$
-vì $u$ khả vi nên liên tục, tức $u(x+h) \to u(x)$. Quy tắc thương: $v$ liên tục và $v(x) \ne 0$ nên $v(x+h) \ne 0$ khi $h$ nhỏ. Từ $\dfrac{1}{v(x+h)} - \dfrac{1}{v(x)} = -\dfrac{v(x+h) - v(x)}{v(x+h)v(x)}$ suy ra $\left(\dfrac1v\right)' = -\dfrac{v'}{v^2}$. Sau đó áp dụng quy tắc tích cho $u \cdot \dfrac1v$.
+vì $u$ khả vi nên liên tục, tức $u(x+h) \to u(x)$. Quy tắc thương: $v$ liên tục và $v(x) \ne 0$ nên $v(x+h) \ne 0$ khi $h$ nhỏ. Từ $\frac{1}{v(x+h)} - \frac{1}{v(x)} = -\frac{v(x+h) - v(x)}{v(x+h)v(x)}$ suy ra $\left(\frac1v\right)' = -\frac{v'}{v^2}$. Sau đó áp dụng quy tắc tích cho $u \cdot \dfrac1v$.
 
 <DinhLy tieu_de="hàm hợp (quy tắc dây chuyền)">
 
@@ -79,7 +82,12 @@ Ví dụ: $y = \arcsin x$ là hàm ngược của $x = \sin y$, $y \in \left(-\f
 | $\ln\lvert x\rvert$ | $\dfrac1x$ | $\arcsin x$ | $\dfrac{1}{\sqrt{1 - x^2}}$ |
 | $\sqrt x$ | $\dfrac{1}{2\sqrt x}$ | $\arctan x$ | $\dfrac{1}{1 + x^2}$ |
 
-Kết hợp với quy tắc dây chuyền: $(e^{u})' = e^u u'$, $(\ln u)' = \dfrac{u'}{u}$, $(\sin u)' = u'\cos u$, $(\arctan u)' = \dfrac{u'}{1 + u^2}$, …
+Kết hợp với quy tắc dây chuyền ($u = u(x)$ khả vi), chẳng hạn:
+
+- $(e^{u})' = e^u u'$
+- $(\ln u)' = \dfrac{u'}{u}$
+- $(\sin u)' = u'\cos u$
+- $(\arctan u)' = \dfrac{u'}{1 + u^2}$
 
 <TinhChat tieu_de="đạo hàm logarit">
 
@@ -218,7 +226,7 @@ Cho $y = \arctan(2x) + \ln(1 + x^2)$. Tính $y'(1)$.
 
 <LoiGiai>
 
-**Bước 1 (dây chuyền).** $\left(\arctan(2x)\right)' = \dfrac{2}{1 + 4x^2}$ và $\left(\ln(1 + x^2)\right)' = \dfrac{2x}{1 + x^2}$.
+**Bước 1 (dây chuyền).** $\left(\arctan(2x)\right)' = \frac{2}{1 + 4x^2}$ và $\left(\ln(1 + x^2)\right)' = \frac{2x}{1 + x^2}$.
 
 **Bước 2.** $y'(1) = \dfrac{2}{5} + \dfrac{2}{2} = \dfrac75$.
 
@@ -254,7 +262,7 @@ Dùng vi phân, tính gần đúng $\sqrt[3]{8{,}06}$.
 
 **Bước 1.** Chọn $f(x) = \sqrt[3]{x} = x^{1/3}$, $x_0 = 8$ (vì $\sqrt[3]{8} = 2$ tính được), $\Delta x = 0{,}06$.
 
-**Bước 2.** $f'(x) = \dfrac13 x^{-2/3}$, nên $f'(8) = \dfrac{1}{3\cdot 4} = \dfrac1{12}$.
+**Bước 2.** $f'(x) = \frac13 x^{-2/3}$, nên $f'(8) = \frac{1}{3\cdot 4} = \frac1{12}$.
 
 **Bước 3.** $\sqrt[3]{8{,}06} \approx 2 + \dfrac{0{,}06}{12} = 2{,}005$.
 
@@ -276,7 +284,7 @@ Cho $y = x^{\sin x}$ với $x > 0$. Tính $y'\left(\dfrac\pi2\right)$.
 
 **Bước 2.** $y' = x^{\sin x}\left(\cos x\ln x + \dfrac{\sin x}{x}\right)$.
 
-**Bước 3.** Tại $x = \dfrac\pi2$: $\sin x = 1$, $\cos x = 0$, nên $y' = \dfrac\pi2\left(0 + \dfrac{1}{\pi/2}\right) = 1$.
+**Bước 3.** Tại $x = \frac\pi2$: $\sin x = 1$, $\cos x = 0$, nên $y' = \frac\pi2\left(0 + \frac{1}{\pi/2}\right) = 1$.
 
 </LoiGiai>
 

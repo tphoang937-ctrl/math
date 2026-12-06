@@ -35,7 +35,17 @@ Giả sử $f$, $g$ khả vi trên một lân cận thủng của $a$ ($a$ hữu
 - (dạng $\frac00$) $\lim f(x) = \lim g(x) = 0$;
 - (dạng $\frac\infty\infty$) $\lim |g(x)| = +\infty$.
 
-Nếu $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ ($L$ hữu hạn hoặc $\pm\infty$) thì $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)} = L$.
+Nếu
+
+$$
+\lim_{x\to a}\frac{f'(x)}{g'(x)} = L \quad (L \text{ hữu hạn hoặc } \pm\infty)
+$$
+
+thì
+
+$$
+\lim_{x\to a}\frac{f(x)}{g(x)} = L .
+$$
 
 </DinhLy>
 
@@ -70,7 +80,12 @@ Trường hợp $a = \pm\infty$ đưa về trường hợp trên bằng cách đ
 
 <HeQua tieu_de="so sánh tốc độ tăng">
 
-Với mọi $\alpha > 0$ và $a > 1$: $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^\alpha} = 0$ và $\displaystyle\lim_{x\to+\infty}\frac{x^\alpha}{a^x} = 0$. Logarit tăng chậm hơn mọi luỹ thừa, luỹ thừa chậm hơn mọi hàm mũ (đã gặp với dãy số ở bài *Giới hạn của dãy số*).
+Với mọi $\alpha > 0$ và $a > 1$:
+
+- $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^\alpha} = 0$
+- $\displaystyle\lim_{x\to+\infty}\frac{x^\alpha}{a^x} = 0$
+
+Logarit tăng chậm hơn mọi luỹ thừa, luỹ thừa chậm hơn mọi hàm mũ (đã gặp với dãy số ở bài *Giới hạn của dãy số*).
 
 </HeQua>
 
@@ -78,31 +93,31 @@ Với mọi $\alpha > 0$ và $a > 1$: $\displaystyle\lim_{x\to+\infty}\frac{\ln 
 
 <ViDu tieu_de="áp dụng hai lần">
 
-$\displaystyle\lim_{x\to0}\frac{1 - \cos x}{x^2}$: dạng $\frac00$. Lần 1: $\dfrac{\sin x}{2x}$, vẫn $\frac00$. Lần 2: $\dfrac{\cos x}{2} \to \dfrac12$.
+$\displaystyle\lim_{x\to0}\frac{1 - \cos x}{x^2}$: dạng $\frac00$. Lần 1: $\frac{\sin x}{2x}$, vẫn $\frac00$. Lần 2: $\frac{\cos x}{2} \to \frac12$.
 
 </ViDu>
 
 <ViDu tieu_de="dạng vô cực trên vô cực">
 
-$\displaystyle\lim_{x\to+\infty}\frac{x^3}{e^x}$: áp dụng ba lần, $\dfrac{3x^2}{e^x}$, $\dfrac{6x}{e^x}$, $\dfrac{6}{e^x} \to 0$.
+$\displaystyle\lim_{x\to+\infty}\frac{x^3}{e^x}$: áp dụng ba lần, $\frac{3x^2}{e^x}$, $\frac{6x}{e^x}$, $\frac{6}{e^x} \to 0$.
 
 </ViDu>
 
 <ViDu tieu_de="câu Thực chiến">
 
-$\displaystyle\lim_{x\to0}\frac{\arctan x - x}{x^3}$: dạng $\frac00$, tử là **hiệu** nên không thay $\arctan x \sim x$ được. L'Hôpital: $\dfrac{\frac{1}{1+x^2} - 1}{3x^2} = \dfrac{-x^2}{3x^2(1 + x^2)} = -\dfrac{1}{3(1 + x^2)} \to -\dfrac13$.
+$\displaystyle\lim_{x\to0}\frac{\arctan x - x}{x^3}$: dạng $\frac00$, tử là **hiệu** nên không thay $\arctan x \sim x$ được. L'Hôpital: $\frac{\frac{1}{1+x^2} - 1}{3x^2} = \frac{-x^2}{3x^2(1 + x^2)} = -\frac{1}{3(1 + x^2)} \to -\frac13$.
 
 </ViDu>
 
 <ViDu tieu_de="dạng vô cực mũ không">
 
-$\displaystyle\lim_{x\to+\infty}(1 + x)^{1/x}$ (câu Thực chiến): $\ln y = \dfrac{\ln(1 + x)}{x}$, dạng $\frac\infty\infty$; L'Hôpital cho $\dfrac{1/(1+x)}{1} \to 0$. Vậy $y \to e^0 = 1$.
+$\displaystyle\lim_{x\to+\infty}(1 + x)^{1/x}$ (câu Thực chiến): $\ln y = \frac{\ln(1 + x)}{x}$, dạng $\frac\infty\infty$; L'Hôpital cho $\frac{1/(1+x)}{1} \to 0$. Vậy $y \to e^0 = 1$.
 
 </ViDu>
 
 <ViDu tieu_de="khi quy tắc không giúp được">
 
-$\displaystyle\lim_{x\to+\infty}\frac{x + \sin x}{x}$: dạng $\frac\infty\infty$, nhưng $\dfrac{(x + \sin x)'}{x'} = 1 + \cos x$ không có giới hạn. Tuy vậy, chia trực tiếp: $1 + \dfrac{\sin x}{x} \to 1 + 0 = 1$.
+$\displaystyle\lim_{x\to+\infty}\frac{x + \sin x}{x}$: dạng $\frac\infty\infty$, nhưng $\frac{(x + \sin x)'}{x'} = 1 + \cos x$ không có giới hạn. Tuy vậy, chia trực tiếp: $1 + \frac{\sin x}{x} \to 1 + 0 = 1$.
 
 </ViDu>
 
@@ -136,7 +151,7 @@ Với giới hạn nào sau đây, **không** được áp dụng quy tắc L'H�
 
 **Bước 1.** Các giới hạn thứ nhất và thứ tư là dạng $\frac00$, giới hạn thứ ba là dạng $\frac\infty\infty$: áp dụng được.
 
-**Bước 2.** $\dfrac{x + 1}{x + 2}$ tại $0$ cho $\dfrac12$, không phải dạng vô định. Nếu cứ đạo hàm sẽ được $\dfrac11 = 1$, **sai**.
+**Bước 2.** $\frac{x + 1}{x + 2}$ tại $0$ cho $\frac12$, không phải dạng vô định. Nếu cứ đạo hàm sẽ được $\frac11 = 1$, **sai**.
 
 **Kết luận.** Chọn B; giá trị đúng là $\frac12$ (thay trực tiếp).
 
@@ -190,7 +205,7 @@ Tính $\displaystyle\lim_{x\to0}\frac{x - \sin x}{x^3}$.
 
 **Bước 1.** Dạng $\frac00$. Lần 1: $\dfrac{1 - \cos x}{3x^2}$, vẫn $\frac00$.
 
-**Bước 2.** Có thể dừng ở đây bằng tương đương $1 - \cos x \sim \frac{x^2}{2}$: tỉ số $\to \dfrac{1/2}{3} = \dfrac16$. Hoặc L'Hôpital thêm hai lần: $\dfrac{\sin x}{6x} \to \dfrac16$.
+**Bước 2.** Có thể dừng ở đây bằng tương đương $1 - \cos x \sim \frac{x^2}{2}$: tỉ số $\to \frac{1/2}{3} = \frac16$. Hoặc L'Hôpital thêm hai lần: $\frac{\sin x}{6x} \to \frac16$.
 
 **Kết luận.** Giới hạn bằng $\dfrac16$.
 
@@ -282,7 +297,7 @@ Tính $\displaystyle\lim_{x\to0}\frac{\tan x - x}{x - \sin x}$.
 
 **Bước 1.** Dạng $\frac00$. Lần 1: $\dfrac{\frac1{\cos^2x} - 1}{1 - \cos x} = \dfrac{\tan^2 x}{1 - \cos x}$.
 
-**Bước 2.** Tử và mẫu giờ là tích/thương các VCB: $\tan^2 x \sim x^2$, $1 - \cos x \sim \dfrac{x^2}{2}$. Tỉ số $\to \dfrac{1}{1/2} = 2$.
+**Bước 2.** Tử và mẫu giờ là tích/thương các VCB: $\tan^2 x \sim x^2$, $1 - \cos x \sim \frac{x^2}{2}$. Tỉ số $\to \frac{1}{1/2} = 2$.
 
 **Kết luận.** Giới hạn bằng $2$. Kết hợp L'Hôpital (để thoát khỏi hiệu) với tương đương (để kết thúc nhanh) là cách làm hiệu quả.
 
@@ -322,7 +337,7 @@ $\displaystyle\lim_{x\to0}\frac{x + 1}{x + 2} = \frac12$, nhưng "đạo hàm t�
 
 <SaiLam tieu_de="đạo hàm cả thương">
 
-Quy tắc dùng $\dfrac{f'}{g'}$, không phải $\left(\dfrac fg\right)'$. Đạo hàm của thương theo quy tắc thương là một biểu thức khác hẳn.
+Quy tắc dùng $\frac{f'}{g'}$, không phải $\left(\frac fg\right)'$. Đạo hàm của thương theo quy tắc thương là một biểu thức khác hẳn.
 
 </SaiLam>
 

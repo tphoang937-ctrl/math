@@ -158,9 +158,9 @@ Cho $f$ liên tục.
 
 <ViDu tieu_de="Newton–Leibniz thay cho tổng Riemann">
 
-$$
-\int_0^1 x^2\,dx = \frac{x^3}{3}\Big|_0^1 = \frac13, \qquad \int_0^\pi\sin x\,dx = -\cos x\Big|_0^\pi = 1 - (-1) = 2, \qquad \int_1^e\frac{dx}{x} = \ln x\Big|_1^e = 1 .
-$$
+- $\displaystyle\int_0^1 x^2\,dx = \frac{x^3}{3}\Big|_0^1 = \frac13$
+- $\displaystyle\int_0^\pi\sin x\,dx = -\cos x\Big|_0^\pi = 1 - (-1) = 2$
+- $\displaystyle\int_1^e\frac{dx}{x} = \ln x\Big|_1^e = 1$
 
 Kết quả đầu đã được tính ở bài trước bằng giới hạn của tổng Riemann với công thức $\sum i^2$; ở đây chỉ cần một nguyên hàm. Kết quả thứ hai là giá trị đúng nằm giữa hai tổng Darboux $0{,}907$ và $2{,}861$ của bài trước.
 
@@ -168,7 +168,10 @@ Kết quả đầu đã được tính ở bài trước bằng giới hạn c�
 
 <ViDu tieu_de="đạo hàm của hàm cận trên và một giới hạn">
 
-(a) Tính $\dfrac{d}{dx}\displaystyle\int_0^{x^2} e^{-t^2}\,dt$. (b) Tính $\displaystyle\lim_{x\to0}\frac{1}{x^3}\int_0^x\sin(t^2)\,dt$.
+Tính:
+
+- (a) $\dfrac{d}{dx}\displaystyle\int_0^{x^2} e^{-t^2}\,dt$;
+- (b) $\displaystyle\lim_{x\to0}\frac{1}{x^3}\int_0^x\sin(t^2)\,dt$.
 
 **Lời giải.** (a) Với $u(x) = 0$, $v(x) = x^2$: đạo hàm bằng $e^{-(x^2)^2}\cdot 2x = 2xe^{-x^4}$. Không cần (và không thể) tìm nguyên hàm sơ cấp của $e^{-t^2}$.
 
@@ -182,7 +185,10 @@ $$
 
 <ViDu tieu_de="đổi biến: không phải trả về biến cũ">
 
-Tính $\displaystyle\int_0^1\sqrt{1 - x^2}\,dx$ và $\displaystyle\int_0^{\pi/2}\sin x\cos^2 x\,dx$.
+Tính:
+
+- $\displaystyle\int_0^1\sqrt{1 - x^2}\,dx$
+- $\displaystyle\int_0^{\pi/2}\sin x\cos^2 x\,dx$
 
 **Lời giải.** (1) Đặt $x = \sin t$, $t \in \left[0; \frac\pi2\right]$: $t = 0 \mapsto x = 0$, $t = \frac\pi2 \mapsto x = 1$, $dx = \cos t\,dt$, $\sqrt{1 - \sin^2 t} = \cos t$ (vì $\cos t \ge 0$):
 
@@ -202,7 +208,10 @@ $$
 
 <ViDu tieu_de="từng phần với cận">
 
-Tính $\displaystyle\int_0^1 xe^x\,dx$ và $\displaystyle\int_1^e\ln x\,dx$.
+Tính:
+
+- $\displaystyle\int_0^1 xe^x\,dx$
+- $\displaystyle\int_1^e\ln x\,dx$
 
 **Lời giải.** (1) $u = x$, $dv = e^x dx$: $\int_0^1 xe^x\,dx = xe^x\Big|_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1$.
 
@@ -212,7 +221,10 @@ Tính $\displaystyle\int_0^1 xe^x\,dx$ và $\displaystyle\int_1^e\ln x\,dx$.
 
 <ViDu tieu_de="dùng tính lẻ và tách cận theo dấu">
 
-Tính $\displaystyle\int_{-1}^{1}x^3\cos x\,dx$ và $\displaystyle\int_0^2|x - 1|\,dx$.
+Tính:
+
+- $\displaystyle\int_{-1}^{1}x^3\cos x\,dx$
+- $\displaystyle\int_0^2|x - 1|\,dx$
 
 **Lời giải.** (1) $f(x) = x^3\cos x$ liên tục và lẻ ($f(-x) = -x^3\cos x$), nên tích phân bằng $0$ mà không cần tìm nguyên hàm.
 
@@ -418,7 +430,13 @@ Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = cx^2$ với $0 \le x \le 2
 
 <BaiTap id="bt-12" muc="van-dung-cao">
 
-Cho $f$ liên tục trên $[0; a]$. Chứng minh $\displaystyle\int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx$. Áp dụng tính $\displaystyle I = \int_0^{\pi/2}\frac{\sin^n x}{\sin^n x + \cos^n x}\,dx$ ($n \ge 1$).
+Cho $f$ liên tục trên $[0; a]$. Chứng minh
+
+$$
+\int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx .
+$$
+
+Áp dụng tính $\displaystyle I = \int_0^{\pi/2}\frac{\sin^n x}{\sin^n x + \cos^n x}\,dx$ ($n \ge 1$).
 
 <DapSo gia_tri="pi/4" />
 
@@ -466,7 +484,11 @@ $$
 
 <BaiTap id="bt-14" muc="van-dung-cao">
 
-Chứng minh $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1 + x}\,dx = 0$, rồi suy ra $\displaystyle\ln 2 = \lim_{n\to\infty}\left(1 - \frac12 + \frac13 - \dots + \frac{(-1)^{n-1}}{n}\right)$.
+Chứng minh $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1 + x}\,dx = 0$, rồi suy ra
+
+$$
+\ln 2 = \lim_{n\to\infty}\left(1 - \frac12 + \frac13 - \dots + \frac{(-1)^{n-1}}{n}\right) .
+$$
 
 <LoiGiai>
 

@@ -41,7 +41,9 @@ tồn tại và **hữu hạn**, ta nói $f$ **khả vi** (có đạo hàm) tạ
 
 <DinhNghia tieu_de="đạo hàm một phía">
 
-$f'_-(x_0) = \displaystyle\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}$, $\quad f'_+(x_0) = \displaystyle\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$.
+$$
+f'_-(x_0) = \lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}, \qquad f'_+(x_0) = \lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h} .
+$$
 
 $f$ khả vi tại $x_0$ khi và chỉ khi $f'_-(x_0)$ và $f'_+(x_0)$ tồn tại, hữu hạn và bằng nhau.
 
@@ -72,7 +74,7 @@ $f$ khả vi tại $x_0$ khi và chỉ khi có hằng số $A$ sao cho
 $$f(x_0 + h) = f(x_0) + A\,h + o(h) \quad (h \to 0),$$
 trong đó $o(h)$ là vô cùng bé bậc cao hơn $h$. Khi đó $A = f'(x_0)$. Phần $A\,h$ là **vi phân** của $f$ tại $x_0$, học ở bài sau.
 
-*Chứng minh.* Nếu $f$ khả vi, đặt $\alpha(h) = f(x_0+h) - f(x_0) - f'(x_0)h$. Khi đó $\dfrac{\alpha(h)}{h} = \dfrac{f(x_0+h)-f(x_0)}{h} - f'(x_0) \to 0$, tức $\alpha(h) = o(h)$, với $A = f'(x_0)$. Ngược lại, chia đẳng thức cho $h \ne 0$: $\dfrac{f(x_0+h)-f(x_0)}{h} = A + \dfrac{o(h)}{h} \to A$, nên $f$ khả vi và $f'(x_0) = A$.
+*Chứng minh.* Nếu $f$ khả vi, đặt $\alpha(h) = f(x_0+h) - f(x_0) - f'(x_0)h$. Khi đó $\frac{\alpha(h)}{h} = \frac{f(x_0+h)-f(x_0)}{h} - f'(x_0) \to 0$, tức $\alpha(h) = o(h)$, với $A = f'(x_0)$. Ngược lại, chia đẳng thức cho $h \ne 0$: $\frac{f(x_0+h)-f(x_0)}{h} = A + \frac{o(h)}{h} \to A$, nên $f$ khả vi và $f'(x_0) = A$.
 
 </TinhChat>
 
@@ -190,7 +192,7 @@ Viết phương trình tiếp tuyến của đồ thị $y = \sqrt{x}$ tại đi
 
 <LoiGiai>
 
-**Bước 1 (đạo hàm theo định nghĩa).** $\dfrac{\sqrt{4+h} - 2}{h} = \dfrac{(4 + h) - 4}{h(\sqrt{4+h} + 2)} = \dfrac{1}{\sqrt{4+h}+2} \to \dfrac14$. Vậy $f'(4) = \dfrac14$.
+**Bước 1 (đạo hàm theo định nghĩa).** $\frac{\sqrt{4+h} - 2}{h} = \frac{(4 + h) - 4}{h(\sqrt{4+h} + 2)} = \frac{1}{\sqrt{4+h}+2} \to \frac14$. Vậy $f'(4) = \frac14$.
 
 **Bước 2 (tiếp tuyến).** $y = f(4) + f'(4)(x - 4) = 2 + \dfrac{x - 4}{4} = \dfrac x4 + 1$.
 

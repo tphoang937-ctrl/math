@@ -125,7 +125,7 @@ $|x^2-4| = |x-2||x+2| < \tfrac{\varepsilon}{5}\cdot 5 = \varepsilon$.
 
 <ViDu tieu_de="hàm không xác định tại a vẫn có giới hạn">
 
-$\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1}$: với $x \ne 1$, $\dfrac{x^2-1}{x-1} = x + 1$, nên giới hạn bằng $\lim_{x\to1}(x+1) = 2$, dù biểu thức không xác định tại $x = 1$. Trên đồ thị đó là đường thẳng $y = x+1$ bị khoét một lỗ tại $(1, 2)$.
+$\displaystyle\lim_{x\to 1}\frac{x^2-1}{x-1}$: với $x \ne 1$, $\frac{x^2-1}{x-1} = x + 1$, nên giới hạn bằng $\lim_{x\to1}(x+1) = 2$, dù biểu thức không xác định tại $x = 1$. Trên đồ thị đó là đường thẳng $y = x+1$ bị khoét một lỗ tại $(1, 2)$.
 
 </ViDu>
 
@@ -139,7 +139,7 @@ Với $f(x) = \dfrac{|x|}{x}$: khi $x<0$ thì $f(x) = -1$, khi $x>0$ thì $f(x) 
 
 Chứng minh $\displaystyle\lim_{x\to0}\sin\frac1x$ không tồn tại.
 
-Lấy $x_n = \dfrac{1}{n\pi} \to 0$ thì $\sin\dfrac{1}{x_n} = \sin(n\pi) = 0 \to 0$. Lấy $y_n = \dfrac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ thì $\sin\dfrac1{y_n} = 1 \to 1$. Hai dãy cho hai giới hạn khác nhau, theo tiêu chuẩn Heine giới hạn không tồn tại. Lập luận y hệt chỉ dùng $x_n, y_n > 0$ nên cả giới hạn phải cũng không tồn tại.
+Lấy $x_n = \frac{1}{n\pi} \to 0$ thì $\sin\frac{1}{x_n} = \sin(n\pi) = 0 \to 0$. Lấy $y_n = \frac{1}{\frac{\pi}{2} + 2n\pi} \to 0$ thì $\sin\dfrac1{y_n} = 1 \to 1$. Hai dãy cho hai giới hạn khác nhau, theo tiêu chuẩn Heine giới hạn không tồn tại. Lập luận y hệt chỉ dùng $x_n, y_n > 0$ nên cả giới hạn phải cũng không tồn tại.
 
 </ViDu>
 
@@ -305,7 +305,7 @@ Chứng minh bằng định nghĩa ε–δ: $\displaystyle\lim_{x\to 2}\frac1x =
 
 <LoiGiai>
 
-**Phân tích.** $\left|\dfrac1x - \dfrac12\right| = \dfrac{|x-2|}{2|x|}$. Lần này thừa số cần chặn nằm ở **mẫu**: phải chặn $|x|$ từ **dưới**. Nếu $|x-2| < 1$ thì $1 < x < 3$, nên $|x| > 1$ và $\dfrac{1}{2|x|} < \dfrac12$.
+**Phân tích.** $\left|\frac1x - \frac12\right| = \frac{|x-2|}{2|x|}$. Lần này thừa số cần chặn nằm ở **mẫu**: phải chặn $|x|$ từ **dưới**. Nếu $|x-2| < 1$ thì $1 < x < 3$, nên $|x| > 1$ và $\frac{1}{2|x|} < \frac12$.
 
 **Chứng minh.** Cho $\varepsilon > 0$, chọn $\delta = \min\{1, 2\varepsilon\}$. Khi $0 < |x - 2| < \delta$:
 
@@ -326,9 +326,9 @@ Chứng minh $\displaystyle\lim_{x\to 0}\cos\frac1x$ không tồn tại.
 
 <LoiGiai>
 
-**Bước 1.** Chọn $x_n = \dfrac{1}{2n\pi}$ ($n \ge 1$). Ta có $x_n \ne 0$, $x_n \to 0$ và $\cos\dfrac{1}{x_n} = \cos(2n\pi) = 1$, nên $\cos\frac1{x_n} \to 1$.
+**Bước 1.** Chọn $x_n = \frac{1}{2n\pi}$ ($n \ge 1$). Ta có $x_n \ne 0$, $x_n \to 0$ và $\cos\frac{1}{x_n} = \cos(2n\pi) = 1$, nên $\cos\frac1{x_n} \to 1$.
 
-**Bước 2.** Chọn $y_n = \dfrac{1}{(2n+1)\pi}$. Ta có $y_n \ne 0$, $y_n\to0$ và $\cos\dfrac1{y_n} = \cos\big((2n+1)\pi\big) = -1 \to -1$.
+**Bước 2.** Chọn $y_n = \frac{1}{(2n+1)\pi}$. Ta có $y_n \ne 0$, $y_n\to0$ và $\cos\frac1{y_n} = \cos\big((2n+1)\pi\big) = -1 \to -1$.
 
 **Bước 3.** Nếu giới hạn tồn tại và bằng $L$ thì theo tiêu chuẩn Heine, mọi dãy như trên đều cho $f(\cdot) \to L$, suy ra $L = 1$ và $L = -1$, mâu thuẫn. Vậy giới hạn không tồn tại.
 

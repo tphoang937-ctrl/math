@@ -1,10 +1,10 @@
 ---
 /**
- * Hộp nội dung: định nghĩa, định lý, tính chất, hệ quả, ví dụ, lưu ý, sai lầm.
+ * Hộp nội dung: định nghĩa, định lý, tính chất, hệ quả, ví dụ, lưu ý, sai lầm, công thức.
  * Kiểu chung trong src/styles/global.css (.hop, --mau-<loại>): nhãn loại nhỏ có màu, tiêu đề tách riêng.
  */
 interface Props {
-  loai: 'dinh-nghia' | 'dinh-ly' | 'vi-du' | 'luu-y' | 'sai-lam' | 'tinh-chat' | 'he-qua';
+  loai: 'dinh-nghia' | 'dinh-ly' | 'vi-du' | 'luu-y' | 'sai-lam' | 'tinh-chat' | 'he-qua' | 'cong-thuc';
   tieu_de?: string;
   /** số thứ tự (ví dụ): "Ví dụ 2". Trang bài học tự đánh số (src/lib/rehype-danh-so.ts). */
   so?: number | string;
@@ -17,6 +17,7 @@ const TEN = {
   'sai-lam': 'Sai lầm thường gặp',
   'tinh-chat': 'Tính chất',
   'he-qua': 'Hệ quả',
+  'cong-thuc': 'Công thức',
 } as const;
 const { loai, tieu_de, so } = Astro.props;
 const nhan = so !== undefined && so !== '' ? `${TEN[loai]} ${so}` : TEN[loai];
