@@ -1,0 +1,333 @@
+---
+mo_ta: Tập các tập con P(X) và công thức 2^n (chứng minh bằng quy nạp và bằng xâu nhị phân); cặp có thứ tự, bộ n phần tử, tích Descartes và số phần tử; tính chất của tích với hợp, giao, hiệu.
+thoi_luong: 60
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 1 (tập hợp các tập con, tr. 9) và Bài 2 (tích Descartes, tr. 14–16)"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "1_Phép toán tập hợp / Lý thuyết.md, mục tập các tập con và tích Descartes"
+cap_nhat: 2026-12-06
+---
+
+import LuoiDescartes from '../../../../components/tuong-tac/co-so-toan/LuoiDescartes.tsx';
+
+## Trực giác
+
+**Tập các tập con.** Muốn chọn một tập con của $X = \{a, b, c\}$, ta đi qua từng phần tử và trả lời một câu hỏi có/không: "lấy $a$ không? lấy $b$ không? lấy $c$ không?". Mỗi dãy câu trả lời, viết thành xâu như $101$, cho đúng một tập con ($\{a, c\}$), và mỗi tập con cho đúng một xâu. Có $2 \cdot 2 \cdot 2 = 8$ xâu, nên có $8$ tập con. Với $n$ phần tử: $2^n$.
+
+**Tích Descartes.** Một **cặp có thứ tự** $(a, b)$ nhớ cả hai thành phần lẫn vị trí của chúng: $(1, 2) \ne (2, 1)$, khác với tập $\{1, 2\} = \{2, 1\}$. Tích $A \times B$ là tập mọi cặp lấy thành phần đầu trong $A$, thành phần sau trong $B$: một **lưới** có $|A|$ cột và $|B|$ hàng. Mặt phẳng toạ độ chính là $\mathbb R \times \mathbb R$.
+
+Với người làm dữ liệu: một bảng có các cột "giới tính" (giá trị trong $G$), "tỉnh" (trong $T$), "tuổi" (trong $\mathbb N$) thì mỗi dòng là một phần tử của $G \times T \times \mathbb N$, và cả bảng là một tập con của tích đó.
+
+## Minh hoạ tương tác
+
+**Tích.** Mỗi ô của lưới là một cặp $(a, b) \in A \times B$. Bấm vài phần tử của $A$ và của $B$ để chọn $A' \subset A$, $B' \subset B$: các ô thuộc $A' \times B'$ sáng lên ở giao của các cột và hàng đã chọn. Đếm ô sáng và so với $|A'| \cdot |B'|$; bỏ chọn hết một phía để thấy tích bằng rỗng.
+
+<LuoiDescartes client:visible A={['a', 'b', 'c']} B={['1', '2', '3', '4']} />
+
+**Tập con và xâu nhị phân.** Bảng liệt kê đủ $2^n$ xâu độ dài $n$ cùng tập con ứng với mỗi xâu. Bấm các phần tử để dựng một tập con và xem dòng của nó; hoặc bấm một xâu để thấy tập con tương ứng.
+
+<LuoiDescartes client:visible che_do="tap-con" X={['a', 'b', 'c', 'd']} />
+
+## Định nghĩa
+
+### Tập các tập con
+
+<DinhNghia tieu_de="tập các tập con">
+
+Cho tập $X$. Tập hợp tất cả các tập con của $X$ gọi là **tập các tập con** (tập luỹ thừa) của $X$, kí hiệu $\mathcal P(X)$:
+$$\mathcal P(X) = \{A \mid A \subset X\}.$$
+Như vậy $A \in \mathcal P(X) \iff A \subset X$. Luôn có $\varnothing \in \mathcal P(X)$ và $X \in \mathcal P(X)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="số tập con">
+
+Nếu $X$ có $n$ phần tử ($n \in \mathbb N$) thì $\mathcal P(X)$ có $2^n$ phần tử.
+
+**Chứng minh (quy nạp theo $n$).** Gọi $P(n)$: "mọi tập $n$ phần tử có đúng $2^n$ tập con".
+
+*Cơ sở.* $n = 0$: $X = \varnothing$ chỉ có một tập con là $\varnothing$, và $2^0 = 1$.
+
+*Bước quy nạp.* Giả sử $P(k)$ đúng. Cho $X$ có $k + 1$ phần tử; chọn một phần tử $a \in X$ và đặt $Y = X \setminus \{a\}$ ($k$ phần tử). Mỗi tập con $A$ của $X$ thuộc đúng một trong hai loại:
+
+- $a \notin A$: khi đó $A \subset Y$; theo giả thiết quy nạp có $2^k$ tập như vậy.
+- $a \in A$: khi đó $A = B \cup \{a\}$ với $B = A \setminus \{a\} \subset Y$ xác định duy nhất, và ngược lại mỗi $B \subset Y$ cho một tập $B \cup \{a\}$ như vậy; có $2^k$ tập.
+
+Tổng cộng $2^k + 2^k = 2^{k+1}$ tập con, nên $P(k + 1)$ đúng. Theo nguyên lí quy nạp, $P(n)$ đúng với mọi $n \in \mathbb N$.
+
+**Chứng minh thứ hai (xâu nhị phân).** Đánh số $X = \{x_1, \ldots, x_n\}$. Cho tập con $A$ ứng với xâu $\varepsilon_1 \varepsilon_2 \ldots \varepsilon_n$, trong đó $\varepsilon_i = 1$ nếu $x_i \in A$ và $\varepsilon_i = 0$ nếu không. Hai tập con khác nhau thì khác nhau ở ít nhất một $x_i$, nên cho hai xâu khác nhau; mỗi xâu cho ngược lại một tập con. Vậy số tập con bằng số xâu nhị phân độ dài $n$, là $2^n$ theo quy tắc nhân.
+
+</DinhLy>
+
+### Cặp có thứ tự và tích Descartes
+
+<DinhNghia tieu_de="cặp có thứ tự, bộ n phần tử">
+
+Với hai đối tượng $a$, $b$, **cặp có thứ tự** $(a, b)$ là đối tượng có thành phần thứ nhất $a$, thành phần thứ hai $b$, với quy tắc bằng nhau
+$$(a, b) = (c, d) \iff a = c \ \text{và}\ b = d.$$
+Tương tự, **bộ $n$ phần tử** $(a_1, a_2, \ldots, a_n)$ bằng $(b_1, \ldots, b_n)$ khi và chỉ khi $a_i = b_i$ với mọi $i$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="tích Descartes">
+
+Tích Descartes của hai tập $A$, $B$ là
+$$A \times B = \{(a, b) \mid a \in A,\ b \in B\}.$$
+Tổng quát, $A_1 \times A_2 \times \cdots \times A_n = \{(a_1, \ldots, a_n) \mid a_i \in A_i,\ i = 1, \ldots, n\}$. Khi các tập bằng nhau ta viết $A^2 = A \times A$, $A^n = A \times \cdots \times A$ ($n$ lần); chẳng hạn $\mathbb R^2$ là mặt phẳng toạ độ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="số phần tử của tích">
+
+Nếu $|A| = m$ và $|B| = n$ thì $|A \times B| = m \cdot n$. Tổng quát $|A_1 \times \cdots \times A_k| = |A_1| \cdots |A_k|$.
+
+**Chứng minh.** Với mỗi $a \in A$, tập $\{a\} \times B = \{(a, b) \mid b \in B\}$ có đúng $n$ phần tử (các cặp khác nhau ở thành phần thứ hai). Các tập $\{a\} \times B$ với $a$ khác nhau thì rời nhau (khác thành phần thứ nhất) và hợp của chúng là $A \times B$. Vậy $|A \times B| = \underbrace{n + \cdots + n}_{m} = mn$. Công thức tổng quát suy ra bằng quy nạp theo $k$, vì $A_1 \times \cdots \times A_{k+1}$ có thể đồng nhất với $(A_1 \times \cdots \times A_k) \times A_{k+1}$.
+
+</DinhLy>
+
+<TinhChat tieu_de="của tích Descartes">
+
+Với mọi tập $A$, $B$, $C$, $D$:
+
+1. $A \times B = \varnothing \iff A = \varnothing$ hoặc $B = \varnothing$.
+2. Nói chung $A \times B \ne B \times A$ (tích không giao hoán).
+3. $A \times (B \cup C) = (A \times B) \cup (A \times C)$, $A \times (B \cap C) = (A \times B) \cap (A \times C)$, $A \times (B \setminus C) = (A \times B) \setminus (A \times C)$; tương tự khi nhân ở bên phải.
+4. $(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$.
+5. $(A \times B) \cup (C \times D) \subset (A \cup C) \times (B \cup D)$, và nói chung **không** có dấu bằng.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="liệt kê tập các tập con">
+
+Liệt kê $\mathcal P(X)$ với $X = \{x, y, z\}$; tìm $\mathcal P(\varnothing)$ và $\mathcal P(\mathcal P(\varnothing))$.
+
+**Lời giải.** Xếp theo số phần tử để không sót:
+$$\mathcal P(X) = \big\{\varnothing,\ \{x\}, \{y\}, \{z\},\ \{x, y\}, \{x, z\}, \{y, z\},\ \{x, y, z\}\big\}.$$
+Đếm: $1 + 3 + 3 + 1 = 8 = 2^3$.
+
+$\varnothing$ có đúng một tập con là chính nó, nên $\mathcal P(\varnothing) = \{\varnothing\}$, một tập **một** phần tử (khác $\varnothing$). Tập một phần tử $\{\varnothing\}$ có hai tập con: $\mathcal P(\mathcal P(\varnothing)) = \{\varnothing, \{\varnothing\}\}$.
+
+</ViDu>
+
+<ViDu tieu_de="tích của hai tập hữu hạn">
+
+Cho $A = \{a, b\}$, $B = \{1, 2, 3\}$. Tìm $A \times B$, $B \times A$, $A^2$.
+
+**Lời giải.**
+$$A \times B = \{(a, 1), (a, 2), (a, 3), (b, 1), (b, 2), (b, 3)\}, \qquad |A \times B| = 2 \cdot 3 = 6.$$
+$$B \times A = \{(1, a), (1, b), (2, a), (2, b), (3, a), (3, b)\}.$$
+Hai tập cùng có $6$ phần tử nhưng **không** có phần tử chung: $(a, 1) \ne (1, a)$. Cuối cùng $A^2 = \{(a, a), (a, b), (b, a), (b, b)\}$, có $4$ phần tử.
+
+</ViDu>
+
+<ViDu tieu_de="tích của các khoảng trong mặt phẳng">
+
+Mô tả $[1, 3] \times [-1, 2]$ và $[1, 3] \times \{0\}$ trên mặt phẳng toạ độ $Oxy$.
+
+**Lời giải.** $(x, y) \in [1, 3] \times [-1, 2] \iff 1 \le x \le 3$ và $-1 \le y \le 2$: đó là **hình chữ nhật** (kể cả biên) có các đỉnh $(1, -1)$, $(3, -1)$, $(3, 2)$, $(1, 2)$. Còn $[1, 3] \times \{0\}$ là **đoạn thẳng** trên trục hoành nối $(1, 0)$ và $(3, 0)$. Lưới ở minh hoạ là phiên bản rời rạc của hình chữ nhật này.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh một tính chất của tích">
+
+Chứng minh $A \times (B \cup C) = (A \times B) \cup (A \times C)$.
+
+**Lời giải.** Phần tử của mỗi vế đều là cặp. Với mọi cặp $(x, y)$:
+$$
+\begin{aligned}
+(x, y) \in A \times (B \cup C) &\iff x \in A \ \wedge\ (y \in B \vee y \in C) \\
+&\iff (x \in A \wedge y \in B) \vee (x \in A \wedge y \in C) &&\text{(phân phối)} \\
+&\iff (x, y) \in A \times B \ \vee\ (x, y) \in A \times C \\
+&\iff (x, y) \in (A \times B) \cup (A \times C).
+\end{aligned}
+$$
+Hai vế có cùng phần tử nên bằng nhau.
+
+</ViDu>
+
+<ViDu tieu_de="vì sao hợp không “tách” được">
+
+Chỉ ra $(A \times B) \cup (C \times D)$ có thể khác $(A \cup C) \times (B \cup D)$.
+
+**Lời giải.** Lấy $A = B = \{1\}$, $C = D = \{2\}$. Vế trái là $\{(1, 1), (2, 2)\}$, hai ô trên đường chéo của lưới. Vế phải là $\{1, 2\} \times \{1, 2\}$, cả bốn ô; các cặp $(1, 2)$ và $(2, 1)$ thuộc vế phải nhưng không thuộc vế trái. Trên minh hoạ: hai "hình chữ nhật" con ghép lại thường không còn là một hình chữ nhật.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập $X = \{a, b, c, d\}$ có bao nhiêu tập con?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** $|X| = 4$.
+
+**Bước 2.** Theo định lí số tập con, $|\mathcal P(X)| = 2^4 = 16$. Kiểm tra bằng cách đếm theo số phần tử: $1 + 4 + 6 + 4 + 1 = 16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $A = \{1, 2, 3\}$, $B = \{x, y\}$. Tập $A \times B$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $|A \times B| = |A| \cdot |B| = 3 \cdot 2 = 6$.
+
+**Bước 2 (liệt kê để kiểm tra).** $A \times B = \{(1, x), (1, y), (2, x), (2, y), (3, x), (3, y)\}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $X = \{1, 2\}$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["1 ∈ P(X)", "{1} ∈ P(X)", "{1} ⊂ P(X)", "P(X) = {{1}, {2}}"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathcal P(X) = \{\varnothing, \{1\}, \{2\}, \{1, 2\}\}$: các phần tử của nó là **tập**.
+
+**Bước 2.** $1$ là số, không phải tập con của $X$, nên $1 \notin \mathcal P(X)$. Kéo theo $\{1\} \not\subset \mathcal P(X)$ (vì phần tử $1$ của $\{1\}$ không thuộc $\mathcal P(X)$).
+
+**Bước 3.** $\{1\} \subset X$ nên $\{1\} \in \mathcal P(X)$: đúng. Phương án cuối sai vì thiếu $\varnothing$ và $\{1, 2\}$. Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Có bao nhiêu tập con của $\{1, 2, 3, 4, 5, 6\}$ chứa $1$ nhưng không chứa $2$?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** Dùng xâu nhị phân: chữ số ứng với $1$ bắt buộc là $1$, chữ số ứng với $2$ bắt buộc là $0$.
+
+**Bước 2.** Bốn chữ số ứng với $3, 4, 5, 6$ chọn tự do, mỗi chữ số $2$ cách.
+
+**Bước 3.** Theo quy tắc nhân có $2^4 = 16$ tập. (Cách khác: mỗi tập như vậy có dạng $\{1\} \cup B$ với $B \subset \{3, 4, 5, 6\}$, và có $2^4$ tập $B$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm $a, b \in \mathbb R$ sao cho $(a + 1,\ 2b) = (3,\ b + 4)$. Nhập $a + b$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Hai cặp bằng nhau khi và chỉ khi các thành phần tương ứng bằng nhau: $a + 1 = 3$ và $2b = b + 4$.
+
+**Bước 2.** Giải: $a = 2$, $b = 4$.
+
+**Bước 3.** $a + b = 6$. Kiểm tra: $(3, 8) = (3, 8)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $A \times (B \cap C) = (A \times B) \cap (A \times C)$.
+
+<LoiGiai>
+
+**Bước 1.** Mọi phần tử của hai vế đều là cặp; xét một cặp tuỳ ý $(x, y)$.
+
+**Bước 2.**
+$$
+\begin{aligned}
+(x, y) \in A \times (B \cap C) &\iff x \in A \wedge (y \in B \wedge y \in C) \\
+&\iff (x \in A \wedge y \in B) \wedge (x \in A \wedge y \in C) &&\text{(luỹ đẳng, giao hoán, kết hợp của } \wedge) \\
+&\iff (x, y) \in A \times B \wedge (x, y) \in A \times C \\
+&\iff (x, y) \in (A \times B) \cap (A \times C).
+\end{aligned}
+$$
+
+**Bước 3.** Mỗi bước là tương đương nên hai tập có cùng phần tử: đẳng thức đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh: nếu $A \subset C$ và $B \subset D$ thì $A \times B \subset C \times D$. Điều ngược lại ("$A \times B \subset C \times D \Rightarrow A \subset C$ và $B \subset D$") có đúng với mọi tập không?
+
+<LoiGiai>
+
+**Bước 1 (chiều đã cho).** Lấy tuỳ ý $(x, y) \in A \times B$: $x \in A \subset C$ nên $x \in C$; $y \in B \subset D$ nên $y \in D$. Vậy $(x, y) \in C \times D$, tức $A \times B \subset C \times D$.
+
+**Bước 2 (điều ngược lại sai).** Phản ví dụ: $A = \varnothing$, $B = \{1\}$, $C = \{0\}$, $D = \{2\}$. Khi đó $A \times B = \varnothing \subset C \times D$, nhưng $B = \{1\} \not\subset D = \{2\}$.
+
+**Bước 3 (khi nào ngược lại đúng).** Nếu $A \ne \varnothing$ và $B \ne \varnothing$ thì đúng: lấy $x \in A$, chọn một $b \in B$; $(x, b) \in A \times B \subset C \times D$ nên $x \in C$. Vậy $A \subset C$; tương tự $B \subset D$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $A$, $B$ là hai tập khác rỗng. Chứng minh $A \times B = B \times A \iff A = B$. Kết luận còn đúng không nếu bỏ giả thiết khác rỗng?
+
+<LoiGiai>
+
+**Bước 1 (chiều đảo).** Nếu $A = B$ thì hai vế đều là $A \times A$.
+
+**Bước 2 (chiều thuận, $A \subset B$).** Giả sử $A \times B = B \times A$. Vì $B \ne \varnothing$, chọn một $b_0 \in B$. Lấy tuỳ ý $a \in A$; khi đó $(a, b_0) \in A \times B = B \times A$, nên thành phần thứ nhất $a \in B$. Vậy $A \subset B$.
+
+**Bước 3 (chiều thuận, $B \subset A$).** Tương tự, chọn $a_0 \in A$ (có vì $A \ne \varnothing$). Với mọi $b \in B$: $(b, a_0) \in B \times A = A \times B$ nên $b \in A$. Vậy $B \subset A$, và $A = B$.
+
+**Bước 4 (bỏ giả thiết).** Kết luận sai: $A = \varnothing$, $B = \{1\}$ cho $A \times B = \varnothing = B \times A$ nhưng $A \ne B$. Giả thiết khác rỗng được dùng đúng ở chỗ chọn $b_0$ và $a_0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên tập rỗng hoặc chính X khi liệt kê P(X)">
+
+$\mathcal P(\{1, 2\})$ có **bốn** phần tử: $\varnothing$, $\{1\}$, $\{2\}$, $\{1, 2\}$. Đếm lại bằng $2^n$ sau khi liệt kê.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm ∅, {∅} và P(∅)">
+
+$\varnothing$ không có phần tử nào; $\{\varnothing\}$ có một phần tử (là tập rỗng). $\mathcal P(\varnothing) = \{\varnothing\} \ne \varnothing$.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết cặp như tập hoặc cho rằng tích giao hoán">
+
+$(1, 2) \ne (2, 1)$ trong khi $\{1, 2\} = \{2, 1\}$. Do đó $A \times B$ và $B \times A$ nói chung khác nhau, kể cả khi cùng số phần tử.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng thay vì nhân, tách hợp như tách giao">
+
+$|A \times B| = |A| \cdot |B|$, không phải $|A| + |B|$. Đẳng thức $(A \times B) \cap (C \times D) = (A \cap C) \times (B \cap D)$ đúng, nhưng với hợp chỉ có bao hàm $(A \times B) \cup (C \times D) \subset (A \cup C) \times (B \cup D)$.
+
+</SaiLam>

@@ -1,0 +1,32 @@
+---
+bai: [co-so-toan/tap-hop/khoang-bat-phuong-trinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2024-2025
+---
+
+Cho hai tập hợp
+$$A = \{x \in \mathbb R \,/\, x^2 - 2x - 8 \le 0\} \quad \text{và} \quad B = \{x \in \mathbb R \,/\, x^2 - 7x + 10 \le 0\}.$$
+Tìm các tập hợp: $A \cup B$, $A \cap B$, $A \setminus B$.
+
+<LoiGiai>
+
+**Bước 1 (tập $A$).** $x^2 - 2x - 8 = (x + 2)(x - 4)$, hai nghiệm $-2$ và $4$. Tam thức có hệ số $a = 1 > 0$ nên $\le 0$ trên đoạn giữa hai nghiệm:
+$$A = [-2, 4].$$
+
+**Bước 2 (tập $B$).** $x^2 - 7x + 10 = (x - 2)(x - 5)$, hai nghiệm $2$ và $5$:
+$$B = [2, 5].$$
+
+**Bước 3 (trục số).** Thứ tự các đầu mút: $-2 < 2 < 4 < 5$; mọi đầu mút đều đóng.
+
+**Bước 4 (các phép toán).**
+
+- $A \cup B = [-2, 5]$ (hai đoạn chồng nhau trên $[2, 4]$).
+- $A \cap B = [2, 4]$: cần $x \ge 2$ (từ $B$) và $x \le 4$ (từ $A$).
+- $A \setminus B$: $-2 \le x \le 4$ và ($x < 2$ hoặc $x > 5$), tức $A \setminus B = [-2, 2)$. Điểm $2$ bị loại vì $2 \in B$.
+
+**Kiểm tra.** $(A \setminus B) \cup (A \cap B) = [-2, 2) \cup [2, 4] = [-2, 4] = A$.
+
+</LoiGiai>

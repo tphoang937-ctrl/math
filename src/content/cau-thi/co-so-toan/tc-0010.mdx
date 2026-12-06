@@ -1,0 +1,26 @@
+---
+bai: [co-so-toan/tap-hop/tap-hop-va-phep-toan]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Chứng minh: Nếu $A \subset B$ và $C \subset D$ thì $A \setminus D \subset B \setminus C$.
+
+<LoiGiai>
+
+Giả sử $A \subset B$ và $C \subset D$. Để chứng minh $A \setminus D \subset B \setminus C$, ta lấy tuỳ ý $x \in A \setminus D$ và chứng minh $x \in B \setminus C$. (Nếu $A \setminus D = \varnothing$ thì bao hàm hiển nhiên đúng; lập luận dưới đây cũng bao gồm trường hợp này vì khi đó không có $x$ nào để xét.)
+
+**Bước 1.** $x \in A \setminus D$ nghĩa là $x \in A$ và $x \notin D$.
+
+**Bước 2.** Từ $x \in A$ và $A \subset B$ suy ra $x \in B$.
+
+**Bước 3.** Từ $x \notin D$ suy ra $x \notin C$. Thật vậy, nếu $x \in C$ thì do $C \subset D$ ta có $x \in D$, trái với $x \notin D$.
+
+**Bước 4.** $x \in B$ và $x \notin C$ nên $x \in B \setminus C$.
+
+**Kết luận.** Mọi phần tử của $A \setminus D$ đều thuộc $B \setminus C$, tức $A \setminus D \subset B \setminus C$.
+
+</LoiGiai>

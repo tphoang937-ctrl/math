@@ -1,0 +1,375 @@
+---
+mo_ta: Tập hợp, phần tử và cách cho tập hợp; tập rỗng, tập con, hai tập bằng nhau; hợp, giao, hiệu, phần bù và các tính chất; chứng minh bao hàm và đẳng thức tập hợp bằng phần tử.
+thoi_luong: 75
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 1 (khái niệm tập hợp, tr. 6–10) và Bài 2 (các phép toán trên tập hợp, tr. 11–14)"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "1_Phép toán tập hợp / Lý thuyết.md, README.md"
+  - tai_lieu: co-so-toan-bai-tap-on-tap
+    vi_tri: "Nhóm 01 – Phép toán trên tập hợp"
+cap_nhat: 2026-12-06
+---
+
+import VennTuongTac from '../../../../components/tuong-tac/cau-truc-roi-rac/VennTuongTac.astro';
+
+## Trực giác
+
+Một **tập hợp** là một "túi" chứa các đối tượng, gọi là **phần tử**. Điều duy nhất ta quan tâm về một túi là: một đối tượng cho trước **có ở trong túi hay không**. Thứ tự sắp xếp hay việc nhắc một phần tử hai lần không làm túi khác đi.
+
+Từ câu hỏi "có thuộc hay không" đó, mọi khái niệm của bài đều quy về lôgic đã học:
+
+- $A \subset B$: **mọi** phần tử của $A$ đều thuộc $B$ (một lượng từ $\forall$ và một phép kéo theo);
+- $A \cup B$, $A \cap B$, $A \setminus B$: thuộc $A$ **hoặc** thuộc $B$; thuộc $A$ **và** thuộc $B$; thuộc $A$ **và không** thuộc $B$.
+
+Vì vậy chứng minh một khẳng định về tập hợp gần như luôn theo một khuôn: **lấy một phần tử tuỳ ý** của vế trái, dùng định nghĩa đi từng bước tới chỗ nó thuộc vế phải. Biểu đồ Ven giúp đoán và kiểm tra kết quả, nhưng không thay cho lời chứng minh đó.
+
+## Minh hoạ tương tác
+
+Gõ một biểu thức của $A$, $B$, $C$ (chữ `u` là hợp, `n` là giao, `\` là hiệu, `A'` là phần bù của $A$ trong tập nền $U$); các miền tương ứng trên biểu đồ Ven được tô. Bấm các gợi ý để xem từng phép toán, rồi tự gõ biểu thức trong các bài tập bên dưới để kiểm tra đáp án.
+
+<VennTuongTac bieu_thuc="(A ∪ B) \ C" goi_y={['A ∪ B', 'A ∩ B', 'A \\ B', 'B \\ A', "A'", "(A ∪ B)'", "A' ∩ B'", 'A ∩ (B ∪ C)']} />
+
+Chế độ so sánh: hai biểu thức cho cùng một tập khi và chỉ khi chúng tô đúng cùng các miền. Thử kiểm tra một luật phân phối, rồi sửa thành $A \cup (B \cap C)$ và $(A \cup B) \cap C$ để thấy hai vế lệch nhau ở miền nào.
+
+<VennTuongTac tieu_de="Kiểm tra một đẳng thức tập hợp" bieu_thuc="A ∩ (B ∪ C)" so_sanh="(A ∩ B) ∪ (A ∩ C)" />
+
+## Định nghĩa
+
+### Tập hợp và phần tử
+
+<DinhNghia tieu_de="tập hợp, phần tử, cách cho tập hợp">
+
+Tập hợp là khái niệm cơ bản, không định nghĩa qua khái niệm khác. Ta viết $a \in A$ (đọc: $a$ thuộc $A$) khi $a$ là một phần tử của tập $A$, và $a \notin A$ trong trường hợp ngược lại. Với mỗi đối tượng $a$, đúng một trong hai điều $a \in A$, $a \notin A$ xảy ra.
+
+Có hai cách cho một tập hợp:
+
+- **Liệt kê** các phần tử giữa hai dấu ngoặc nhọn: $A = \{1, 3, 5, 7\}$.
+- **Chỉ ra tính chất đặc trưng** $P(x)$ của các phần tử trong một tập nền $X$: $A = \{x \in X \mid P(x)\}$ (giáo trình viết $\{x \in X \,/\, P(x)\}$). Đây đúng là **miền đúng** $E_{P(x)}$ của hàm mệnh đề $P(x)$ trên $X$.
+
+Tập không có phần tử nào gọi là **tập rỗng**, kí hiệu $\varnothing$. Tập có hữu hạn phần tử thì số phần tử của $A$ được kí hiệu $|A|$.
+
+</DinhNghia>
+
+Các tập số quen thuộc: $\mathbb N = \{0, 1, 2, \ldots\}$, $\mathbb N^* = \mathbb N \setminus \{0\}$, $\mathbb Z$, $\mathbb Q$, $\mathbb R$.
+
+<DinhNghia tieu_de="tập con, hai tập bằng nhau">
+
+Cho hai tập $A$, $B$.
+
+- $A$ là **tập con** của $B$, kí hiệu $A \subset B$ (hay $B \supset A$), nếu mọi phần tử của $A$ đều thuộc $B$:
+$$A \subset B \iff \forall x\,(x \in A \Rightarrow x \in B).$$
+- $A$ **bằng** $B$, kí hiệu $A = B$, nếu $A \subset B$ và $B \subset A$, tức là $\forall x\,(x \in A \Leftrightarrow x \in B)$.
+
+$A \not\subset B$ nghĩa là có ít nhất một phần tử thuộc $A$ mà không thuộc $B$ (phủ định của một mệnh đề $\forall$).
+
+</DinhNghia>
+
+<TinhChat tieu_de="của quan hệ bao hàm">
+
+Với mọi tập $A$, $B$, $C$:
+
+1. $\varnothing \subset A$ và $A \subset A$.
+2. Nếu $A \subset B$ và $B \subset C$ thì $A \subset C$ (bắc cầu).
+3. Nếu $A \subset B$ và $B \subset A$ thì $A = B$.
+
+**Chứng minh 1.** "$x \in \varnothing$" luôn sai, nên phép kéo theo $x \in \varnothing \Rightarrow x \in A$ luôn đúng (giả thiết sai). "$x \in A \Rightarrow x \in A$" là hằng đúng.
+
+**Chứng minh 2.** Lấy tuỳ ý $x \in A$. Vì $A \subset B$ nên $x \in B$; vì $B \subset C$ nên $x \in C$. Vậy $A \subset C$. Tính chất 3 là định nghĩa của hai tập bằng nhau.
+
+</TinhChat>
+
+### Các phép toán
+
+<DinhNghia tieu_de="hợp, giao, hiệu, phần bù">
+
+Cho hai tập $A$, $B$.
+
+- **Hợp:** $A \cup B = \{x \mid x \in A \ \text{hoặc}\ x \in B\}$.
+- **Giao:** $A \cap B = \{x \mid x \in A \ \text{và}\ x \in B\}$. Nếu $A \cap B = \varnothing$ ta nói $A$ và $B$ **rời nhau**.
+- **Hiệu:** $A \setminus B = \{x \mid x \in A \ \text{và}\ x \notin B\}$.
+- **Phần bù:** nếu $A \subset X$ thì $X \setminus A$ gọi là phần bù của $A$ trong $X$, kí hiệu $C_X A$ (hay $C_X(A)$, $\overline{A}$ khi $X$ đã rõ).
+
+</DinhNghia>
+
+Mỗi phép toán là một phép toán lôgic viết trên mệnh đề "$x \in \cdot$": hợp ứng với $\vee$, giao với $\wedge$, phần bù với phủ định, còn $A \setminus B$ ứng với $x \in A \wedge \overline{x \in B}$. Do đó mỗi luật lôgic đã biết cho ngay một luật tập hợp.
+
+<TinhChat tieu_de="của các phép toán tập hợp">
+
+Với mọi tập $A$, $B$, $C$ là tập con của $X$:
+
+1. Giao hoán: $A \cup B = B \cup A$, $A \cap B = B \cap A$.
+2. Kết hợp: $(A \cup B) \cup C = A \cup (B \cup C)$, $(A \cap B) \cap C = A \cap (B \cap C)$.
+3. Phân phối: $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$, $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$.
+4. Luỹ đẳng, hấp thu: $A \cup A = A \cap A = A$; $A \cup (A \cap B) = A$, $A \cap (A \cup B) = A$.
+5. De Morgan: $C_X(A \cup B) = C_X A \cap C_X B$, $C_X(A \cap B) = C_X A \cup C_X B$.
+6. Phần bù: $C_X(C_X A) = A$, $A \cup C_X A = X$, $A \cap C_X A = \varnothing$, $A \setminus B = A \cap C_X B$.
+7. $A \subset B \iff A \cup B = B \iff A \cap B = A$.
+
+</TinhChat>
+
+<DinhLy tieu_de="phân phối của giao đối với hợp (chứng minh mẫu)">
+
+$A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$.
+
+**Chứng minh.** Với mọi $x$:
+$$
+\begin{aligned}
+x \in A \cap (B \cup C) &\iff x \in A \ \wedge\ (x \in B \vee x \in C) \\
+&\iff (x \in A \wedge x \in B) \vee (x \in A \wedge x \in C) &&\text{(luật phân phối của lôgic)} \\
+&\iff x \in A \cap B \ \vee\ x \in A \cap C \iff x \in (A \cap B) \cup (A \cap C).
+\end{aligned}
+$$
+Hai tập có cùng phần tử nên bằng nhau.
+
+</DinhLy>
+
+### Khuôn chứng minh
+
+<CacBuoc>
+
+<Buoc>**Chứng minh $A \subset B$.** Viết "Lấy tuỳ ý $x \in A$". Dịch $x \in A$ ra điều kiện cụ thể theo định nghĩa, dùng giả thiết, đi tới "$x \in B$". Kết luận $A \subset B$.</Buoc>
+
+<Buoc>**Chứng minh $A = B$.** Chứng minh **hai** bao hàm $A \subset B$ và $B \subset A$; hoặc viết một chuỗi "$x \in A \iff \cdots \iff x \in B$" mà **mỗi** mũi tên đều đúng cả hai chiều.</Buoc>
+
+<Buoc>**Chứng minh $P \iff Q$** (ví dụ $A \subset B \iff A \cup B = B$). Tách chiều thuận và chiều đảo, mỗi chiều một đoạn có tiêu đề.</Buoc>
+
+<Buoc>**Bác bỏ một đẳng thức.** Chỉ cần **một** phản ví dụ: những tập cụ thể (càng nhỏ càng tốt) làm hai vế khác nhau. Biểu đồ Ven cho biết nên đặt phần tử vào miền nào.</Buoc>
+
+</CacBuoc>
+
+## Ví dụ
+
+<ViDu tieu_de="tính hợp, giao, hiệu của tập hữu hạn">
+
+Cho $A = \{2, 4, 6, 8, 10\}$ và $B = \{1, 2, 3, 4, 5, 6\}$. Tìm $A \cup B$, $A \cap B$, $A \setminus B$, $B \setminus A$.
+
+**Lời giải.** Duyệt từng phần tử của $A$: $2, 4, 6$ thuộc $B$; $8, 10$ không thuộc $B$. Do đó
+$$A \cap B = \{2, 4, 6\}, \qquad A \setminus B = \{8, 10\}.$$
+Duyệt $B$: $1, 3, 5$ không thuộc $A$, nên $B \setminus A = \{1, 3, 5\}$. Hợp là ba phần rời nhau ghép lại:
+$$A \cup B = (A \setminus B) \cup (A \cap B) \cup (B \setminus A) = \{1, 2, 3, 4, 5, 6, 8, 10\}.$$
+Kiểm tra: $|A \cup B| = |A| + |B| - |A \cap B| = 5 + 6 - 3 = 8$.
+
+</ViDu>
+
+<ViDu tieu_de="chuyển giữa tính chất đặc trưng và liệt kê">
+
+Liệt kê các tập $A = \{x \in \mathbb Z \mid x^2 < 10\}$, $B = \{x \in \mathbb N^* \mid x \text{ là ước của } 12\}$ và tìm $A \cap B$.
+
+**Lời giải.** $x^2 < 10$ với $x$ nguyên khi và chỉ khi $|x| \le 3$ (vì $3^2 = 9 < 10 \le 16 = 4^2$), nên $A = \{-3, -2, -1, 0, 1, 2, 3\}$. Các ước dương của $12$ là $B = \{1, 2, 3, 4, 6, 12\}$. Vậy $A \cap B = \{1, 2, 3\}$.
+
+Chú ý: nếu đổi $\mathbb Z$ thành $\mathbb R$ thì $A$ trở thành khoảng $(-\sqrt{10}, \sqrt{10})$, không liệt kê được: tập nền quyết định tập hợp.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh một tương đương">
+
+Chứng minh: $A \subset B \iff A \cup B = B$.
+
+**Chiều thuận.** Giả sử $A \subset B$. Ta luôn có $B \subset A \cup B$. Ngược lại, lấy tuỳ ý $x \in A \cup B$: nếu $x \in B$ thì xong; nếu $x \in A$ thì $x \in B$ vì $A \subset B$. Vậy $A \cup B \subset B$, do đó $A \cup B = B$.
+
+**Chiều đảo.** Giả sử $A \cup B = B$. Lấy tuỳ ý $x \in A$; khi đó $x \in A \cup B = B$. Vậy $A \subset B$.
+
+</ViDu>
+
+<ViDu tieu_de="luật De Morgan, chứng minh bằng hai bao hàm">
+
+Cho $A, B \subset X$. Chứng minh $C_X(A \cup B) = C_X A \cap C_X B$.
+
+**($\subset$)** Lấy tuỳ ý $x \in C_X(A \cup B)$: $x \in X$ và $x \notin A \cup B$. Nếu $x \in A$ thì $x \in A \cup B$, vô lí; vậy $x \notin A$, tức $x \in C_X A$. Tương tự $x \in C_X B$. Do đó $x \in C_X A \cap C_X B$.
+
+**($\supset$)** Lấy tuỳ ý $x \in C_X A \cap C_X B$: $x \in X$, $x \notin A$, $x \notin B$. Khi đó $x$ không thuộc $A$ cũng không thuộc $B$, nên $x \notin A \cup B$, tức $x \in C_X(A \cup B)$.
+
+Hai bao hàm cho đẳng thức. Kiểm tra trên minh hoạ: `(A u B)'` và `A' n B'` tô cùng các miền.
+
+</ViDu>
+
+<ViDu tieu_de="bác bỏ bằng phản ví dụ">
+
+Đẳng thức $A \setminus (B \setminus C) = (A \setminus B) \setminus C$ có đúng với mọi tập $A$, $B$, $C$ không?
+
+**Lời giải.** Không. Lấy $A = B = C = \{1\}$. Khi đó $B \setminus C = \varnothing$ nên vế trái là $A \setminus \varnothing = \{1\}$; còn $A \setminus B = \varnothing$ nên vế phải là $\varnothing \setminus C = \varnothing$. Hai vế khác nhau.
+
+Cách tìm phản ví dụ: gõ hai vế vào minh hoạ ở chế độ so sánh, chúng lệch nhau ở miền $A \cap B \cap C$; đặt một phần tử vào đúng miền đó.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $A = \{1, 2, \{3\}\}$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["3 ∈ A", "{3} ⊂ A", "{3} ∈ A", "A = {1, 2, 3}"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $A$ có đúng ba phần tử: $1$, $2$ và **tập** $\{3\}$.
+
+**Bước 2.** $3$ không là phần tử của $A$ (phần tử của $A$ là $\{3\}$, không phải $3$), nên "$3 \in A$" sai và $A \ne \{1, 2, 3\}$.
+
+**Bước 3.** $\{3\} \subset A$ nghĩa là mọi phần tử của $\{3\}$, tức số $3$, thuộc $A$: sai theo bước 2.
+
+**Bước 4.** $\{3\}$ là một phần tử của $A$, nên $\{3\} \in A$ đúng. Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $A = \{x \in \mathbb Z \mid -2 \le x < 3\}$ và $B = \{x \in \mathbb N \mid x \text{ lẻ},\ x < 8\}$. Tập $A \cup B$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $A = \{-2, -1, 0, 1, 2\}$ (số nguyên từ $-2$ đến $2$; $3$ bị loại vì bất đẳng thức chặt).
+
+**Bước 2.** $B = \{1, 3, 5, 7\}$.
+
+**Bước 3.** $A \cup B = \{-2, -1, 0, 1, 2, 3, 5, 7\}$, có $8$ phần tử.
+
+**Kiểm tra.** $A \cap B = \{1\}$ nên $|A \cup B| = 5 + 4 - 1 = 8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $X = \{1, 2, \ldots, 10\}$, $A$ là tập các số chẵn trong $X$, $B$ là tập các bội của $3$ trong $X$. Tập $C_X(A \cup B)$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $A = \{2, 4, 6, 8, 10\}$, $B = \{3, 6, 9\}$.
+
+**Bước 2.** $A \cup B = \{2, 3, 4, 6, 8, 9, 10\}$.
+
+**Bước 3.** $C_X(A \cup B) = X \setminus (A \cup B) = \{1, 5, 7\}$: có $3$ phần tử.
+
+**Kiểm tra bằng De Morgan.** $C_X A = \{1, 3, 5, 7, 9\}$, $C_X B = \{1, 2, 4, 5, 7, 8, 10\}$, giao của chúng là $\{1, 5, 7\}$: khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với $A$, $B$ là hai tập tuỳ ý, khẳng định nào **luôn** đúng?
+
+<TracNghiem lua_chon={["A \\ B = B \\ A", "A \\ B ⊂ A", "A ∪ B ⊂ A", "A ∩ B = A"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $A \setminus B \subset A$: lấy tuỳ ý $x \in A \setminus B$ thì theo định nghĩa $x \in A$. Luôn đúng.
+
+**Bước 2.** Ba khẳng định còn lại có phản ví dụ $A = \{1\}$, $B = \{2\}$: $A \setminus B = \{1\} \ne \{2\} = B \setminus A$; $A \cup B = \{1, 2\} \not\subset A$; $A \cap B = \varnothing \ne A$.
+
+Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $A, B \subset X$. Chứng minh $A \setminus B = A \cap C_X B$.
+
+<LoiGiai>
+
+Với mọi $x \in X$:
+
+**Bước 1.** $x \in A \setminus B \iff (x \in A \text{ và } x \notin B)$ (định nghĩa hiệu).
+
+**Bước 2.** Vì $x \in X$, ta có $x \notin B \iff x \in X \setminus B = C_X B$.
+
+**Bước 3.** Do đó $x \in A \setminus B \iff (x \in A \text{ và } x \in C_X B) \iff x \in A \cap C_X B$.
+
+**Bước 4.** Mọi phần tử của hai vế đều nằm trong $X$ (vì $A \subset X$), và theo bước 3 chúng có cùng phần tử. Vậy $A \setminus B = A \cap C_X B$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh rằng với mọi tập $A$, $B$, $C$: $A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)$.
+
+<LoiGiai>
+
+**Bao hàm ($\subset$).** Lấy tuỳ ý $x \in A \setminus (B \cup C)$: $x \in A$ và $x \notin B \cup C$. Từ $x \notin B \cup C$ suy ra $x \notin B$ (nếu $x \in B$ thì $x \in B \cup C$) và tương tự $x \notin C$. Vậy $x \in A \setminus B$ và $x \in A \setminus C$, tức $x \in (A \setminus B) \cap (A \setminus C)$.
+
+**Bao hàm ($\supset$).** Lấy tuỳ ý $x \in (A \setminus B) \cap (A \setminus C)$: $x \in A$, $x \notin B$, $x \notin C$. Không thuộc $B$ cũng không thuộc $C$ nên $x \notin B \cup C$. Vậy $x \in A \setminus (B \cup C)$.
+
+**Kết luận.** Hai bao hàm cho đẳng thức. (Đây là luật De Morgan "bên trong $A$": bớt đi cả $B$ lẫn $C$ là bớt đi hợp của chúng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $A, B \subset X$. Chứng minh: $A \subset B \iff C_X B \subset C_X A$.
+
+<LoiGiai>
+
+**Chiều thuận.** Giả sử $A \subset B$. Lấy tuỳ ý $x \in C_X B$: $x \in X$, $x \notin B$. Nếu $x \in A$ thì $x \in B$ (vì $A \subset B$), mâu thuẫn. Vậy $x \notin A$, tức $x \in C_X A$. Do đó $C_X B \subset C_X A$.
+
+**Chiều đảo.** Giả sử $C_X B \subset C_X A$. Áp dụng chiều thuận cho cặp tập $C_X B \subset C_X A$ (đều là tập con của $X$), ta được $C_X(C_X A) \subset C_X(C_X B)$, tức $A \subset B$ (vì $C_X(C_X A) = A$).
+
+**Nhận xét.** Đây là phiên bản tập hợp của luật phản đảo: $(x \in A \Rightarrow x \in B) \equiv (x \notin B \Rightarrow x \notin A)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho hai tập $A$, $B$. Chứng minh: $(A \cup B) \setminus B = A$ khi và chỉ khi $A \cap B = \varnothing$.
+
+<LoiGiai>
+
+**Bước 1 (rút gọn vế trái).** Với mọi $x$: $x \in (A \cup B) \setminus B \iff (x \in A \vee x \in B) \wedge x \notin B \iff x \in A \wedge x \notin B$ (vì $x \in B \wedge x \notin B$ luôn sai). Vậy $(A \cup B) \setminus B = A \setminus B$, và bài toán trở thành: $A \setminus B = A \iff A \cap B = \varnothing$.
+
+**Bước 2 (chiều thuận).** Giả sử $A \setminus B = A$. Nếu có $x \in A \cap B$ thì $x \in A = A \setminus B$, nên $x \notin B$, trái với $x \in B$. Vậy $A \cap B = \varnothing$.
+
+**Bước 3 (chiều đảo).** Giả sử $A \cap B = \varnothing$. Luôn có $A \setminus B \subset A$. Ngược lại, lấy tuỳ ý $x \in A$; nếu $x \in B$ thì $x \in A \cap B = \varnothing$, vô lí; vậy $x \notin B$ và $x \in A \setminus B$. Do đó $A \setminus B = A$.
+
+**Kết luận.** $(A \cup B) \setminus B = A \iff A \cap B = \varnothing$. Phản ví dụ khi $A \cap B \ne \varnothing$: $A = \{1, 2\}$, $B = \{2\}$ cho $(A \cup B) \setminus B = \{1\} \ne A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm ∈ với ⊂">
+
+$\in$ nối một **phần tử** với một tập, $\subset$ nối hai **tập**. Với $A = \{1, 2\}$: $1 \in A$ và $\{1\} \subset A$ đúng, nhưng "$1 \subset A$" và "$\{1\} \in A$" sai. Tương tự $\varnothing \subset A$ luôn đúng, còn $\varnothing \in A$ chỉ đúng khi tập rỗng là một phần tử của $A$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chứng minh đẳng thức chỉ bằng một chiều bao hàm">
+
+Chứng minh được $A \subset B$ mới là một nửa của $A = B$. Nếu viết chuỗi "$x \in A \Rightarrow \cdots \Rightarrow x \in B$" thì phải kiểm từng mũi tên có đi ngược lại được không, hoặc làm riêng chiều $B \subset A$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng biểu đồ Ven làm lời chứng minh">
+
+Hình vẽ chỉ minh hoạ **một** cấu hình của các tập. Lời giải tự luận phải lấy phần tử tuỳ ý và lập luận theo định nghĩa. Biểu đồ Ven dùng để **đoán** kết quả và **tìm** phản ví dụ.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng A \ B = B \ A, hoặc quên tập nền của phần bù">
+
+Phép hiệu không giao hoán: $\{1, 2\} \setminus \{2, 3\} = \{1\}$ còn $\{2, 3\} \setminus \{1, 2\} = \{3\}$. Phần bù $C_X A$ chỉ có nghĩa khi $A \subset X$ và phụ thuộc $X$: phần bù của $\{0\}$ trong $\mathbb N$ là $\mathbb N^*$, còn trong $\mathbb Z$ thì chứa cả các số âm.
+
+</SaiLam>

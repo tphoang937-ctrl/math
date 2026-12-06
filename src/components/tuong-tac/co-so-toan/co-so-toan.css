@@ -35,3 +35,24 @@
 .cst-so { font-size: 11px; fill: var(--chu-nhat); }
 .cst-gay { font-size: 14px; fill: var(--xau); }
 @media (prefers-reduced-motion: reduce) { .cst-domino { transition: none; } }
+.cst-truc-so { display: block; width: 100%; max-width: 560px; min-width: 300px; margin: 0 auto; }
+.cst-truc-nen { stroke: var(--vien); stroke-width: 2; }
+.cst-doan { stroke: var(--chinh); stroke-width: 6; stroke-linecap: butt; }
+.cst-truc-kq .cst-doan { stroke: var(--phu); }
+.cst-mui { fill: var(--chinh); }
+.cst-truc-kq .cst-mui { fill: var(--phu); }
+.cst-mut { stroke: var(--chinh); stroke-width: 2.5; }
+.cst-truc-kq .cst-mut { stroke: var(--phu); }
+.cst-mut.cst-dong { fill: var(--chinh); }
+.cst-truc-kq .cst-mut.cst-dong { fill: var(--phu); }
+.cst-mut.cst-mo { fill: var(--nen); }
+.cst-ten-hang { font-size: 12px; font-weight: 700; fill: var(--chu); }
+.cst-gioi { stroke: var(--vien); stroke-dasharray: 3 3; }
+.cst-nhan-moc { font-size: 11px; fill: var(--chu-nhat); text-anchor: middle; }
+.cst-ten-chon { font-weight: 600; min-width: 4.5em; }
+.cst-luoi-tich td.cst-o-cap { min-width: 44px; height: 34px; padding: 0 4px; text-align: center; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); }
+.cst-luoi-tich td.cst-o-cap.cst-nhat { background: color-mix(in srgb, var(--chinh) 10%, var(--nen)); }
+.cst-luoi-tich td.cst-o-cap.cst-dung { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-cap-chu { font-size: 0.75rem; white-space: nowrap; }
+.cst-luoi-tich th.cst-chon, .cst-bang tr.cst-chon td { background: color-mix(in srgb, var(--phu) 22%, transparent); font-weight: 700; }
+.cst-bang-cao { max-height: 360px; overflow-y: auto; }
