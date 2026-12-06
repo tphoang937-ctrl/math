@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/tich-phan-duong]
+muc: thong-hieu
+diem: 1.5
+nguon_noi_bo: giai-tich-2-de-chia-se-4
+---
+
+Trong không gian $\mathbb R^3$ cho trường lực $\vec F = (-y, x, z)$. Tính công của trường lực $\vec F$ đưa một chất điểm dọc theo đường đinh ốc $x = 3\cos t$, $y = 3\sin t$, $z = 4t$ từ điểm $A(3, 0, 0)$ tới $B(0, 3, 2\pi)$.
+
+<LoiGiai>
+
+**Bước 1. Xác định khoảng tham số.** $A(3, 0, 0)$ ứng với $t = 0$. Tại $B(0, 3, 2\pi)$: $z = 4t = 2\pi$ nên $t = \tfrac{\pi}{2}$, và đúng là $3\cos\tfrac{\pi}{2} = 0$, $3\sin\tfrac{\pi}{2} = 3$. Chất điểm đi theo hướng $t$ tăng từ $0$ tới $\tfrac{\pi}{2}$.
+
+**Bước 2. Công là tích phân đường loại II.** $W = \int_{AB} -y\,dx + x\,dy + z\,dz$ với $dx = -3\sin t\,dt$, $dy = 3\cos t\,dt$, $dz = 4\,dt$:
+
+$$
+\vec F\cdot\vec r\,'(t) = (-3\sin t)(-3\sin t) + (3\cos t)(3\cos t) + (4t)(4) = 9 + 16t.
+$$
+
+**Bước 3.**
+
+$$
+W = \int_0^{\pi/2}(9 + 16t)\,dt = \frac{9\pi}{2} + 8\cdot\frac{\pi^2}{4} = \frac{9\pi}{2} + 2\pi^2.
+$$
+
+**Kiểm lại.** Tách $\vec F = (-y, x, 0) + (0, 0, z)$. Phần $(0, 0, z) = \nabla\tfrac{z^2}{2}$ cho công $\tfrac{(2\pi)^2}{2} - 0 = 2\pi^2$, chỉ phụ thuộc hai đầu mút. Phần quay $(-y, x, 0)$ luôn tiếp xúc với đường tròn hình chiếu bán kính $3$, độ lớn $3$, nên cho công $3\cdot$ (độ dài cung hình chiếu $3\cdot\tfrac{\pi}{2}$) $= \tfrac{9\pi}{2}$. Tổng khớp.
+
+**Kết luận.** $W = \dfrac{9\pi}{2} + 2\pi^2 \approx 33{,}88$ (đơn vị công).
+
+</LoiGiai>

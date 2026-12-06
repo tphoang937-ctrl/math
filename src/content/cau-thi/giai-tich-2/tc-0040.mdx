@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/dinh-ly-green]
+muc: thong-hieu
+bo_de: bo-002
+thu_tu: 8
+diem: 1
+nguon_noi_bo: giai-tich-2-ck-2024-2025
+---
+
+Tính tích phân đường
+
+$$
+I = \int_\gamma (2y - e^x)\,dx + (7x + e^y)\,dy,
+$$
+
+trong đó $\gamma$ là đường tròn $x^2 + y^2 = 16$.
+
+<LoiGiai>
+
+**Quy ước hướng.** Đề không ghi hướng; lấy hướng dương (ngược chiều kim đồng hồ). Đi theo chiều kim đồng hồ thì kết quả đổi dấu.
+
+**Bước 1. Vì sao nên dùng Green.** Tham số hoá trực tiếp sẽ gặp $\int e^{4\cos t}\sin t\,dt$ và tương tự; chúng tích phân được nhưng rườm rà. Trong khi đó $P = 2y - e^x$, $Q = 7x + e^y$ có đạo hàm riêng liên tục trên $\mathbb R^2$, và phần $e^x$, $e^y$ biến mất khi lấy $Q_x - P_y$.
+
+**Bước 2.** $Q_x = 7$, $P_y = 2$, nên $Q_x - P_y = 5$.
+
+**Bước 3. Áp dụng Green** với $D$ là hình tròn bán kính $4$:
+
+$$
+I = \iint_D 5\,dx\,dy = 5\cdot\pi\cdot 4^2 = 80\pi.
+$$
+
+**Kiểm lại phần mũ.** $\oint_\gamma -e^x\,dx = 0$ và $\oint_\gamma e^y\,dy = 0$ vì $-e^x\,dx$ và $e^y\,dy$ là vi phân của $-e^x$ và $e^y$ (tích phân của vi phân toàn phần trên đường kín bằng $0$). Phần còn lại $\oint 2y\,dx + 7x\,dy$ với $x = 4\cos t$, $y = 4\sin t$ cho $\int_0^{2\pi}(-32\sin^2 t + 112\cos^2 t)\,dt = -32\pi + 112\pi = 80\pi$. Khớp.
+
+**Kết luận.** $I = 80\pi \approx 251{,}3$.
+
+</LoiGiai>

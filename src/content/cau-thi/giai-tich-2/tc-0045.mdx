@@ -1,0 +1,37 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/dinh-ly-green]
+muc: van-dung
+nguon_noi_bo: giai-tich-2-de-chia-se-1
+---
+
+Tính tích phân
+
+$$
+I = \int_{(L)} \frac{x\,dx + y\,dy}{\sqrt[3]{x^2 + y^2}},
+$$
+
+trong đó $(L)$ là đường cong trơn, kín (tuỳ ý) không đi qua gốc toạ độ.
+
+<LoiGiai>
+
+**Bước 1. Nhận dạng.** $P = \dfrac{x}{(x^2 + y^2)^{1/3}}$, $Q = \dfrac{y}{(x^2 + y^2)^{1/3}}$ khả vi liên tục trên $\mathbb R^2\setminus\{(0, 0)\}$. Miền này **không đơn liên**, nên chỉ kiểm $P_y = Q_x$ là chưa đủ để kết luận khi $(L)$ bao gốc. Ta tìm hẳn một hàm thế.
+
+**Bước 2. Tìm hàm thế.** Đặt $\rho = x^2 + y^2$, ta cần $\varphi$ với $\varphi_x = x\rho^{-1/3}$, $\varphi_y = y\rho^{-1/3}$. Thử $\varphi = g(\rho)$: $\varphi_x = 2x\,g'(\rho)$, nên cần $g'(\rho) = \tfrac12\rho^{-1/3}$, tức $g(\rho) = \tfrac34\rho^{2/3}$. Vậy
+
+$$
+\varphi(x, y) = \frac34\,(x^2 + y^2)^{2/3}, \qquad \nabla\varphi = (P, Q) \text{ trên } \mathbb R^2\setminus\{(0, 0)\}.
+$$
+
+Kiểm: $\varphi_x = \tfrac34\cdot\tfrac23(x^2 + y^2)^{-1/3}\cdot 2x = \dfrac{x}{\sqrt[3]{x^2 + y^2}}$; tương tự cho $\varphi_y$.
+
+**Bước 3. Định lý cơ bản của tích phân đường.** Nếu $\vec r(t)$, $t \in [a; b]$ là tham số hoá trơn của $(L)$ nằm trong miền có $\nabla\varphi = (P, Q)$ liên tục, thì
+
+$$
+\int_{(L)} P\,dx + Q\,dy = \int_a^b \frac{d}{dt}\varphi(\vec r(t))\,dt = \varphi(\vec r(b)) - \varphi(\vec r(a)).
+$$
+
+$(L)$ kín nên $\vec r(b) = \vec r(a)$, do đó tích phân bằng $0$, dù $(L)$ có bao gốc hay không.
+
+**Kết luận.** $I = 0$ với mọi đường cong trơn, kín không qua gốc. (So sánh: trường xoáy $\dfrac{-y\,dx + x\,dy}{x^2 + y^2}$ cũng có $P_y = Q_x$ ngoài gốc nhưng không có hàm thế trên cả $\mathbb R^2\setminus\{0\}$, và tích phân quanh gốc bằng $2\pi$.)
+
+</LoiGiai>
