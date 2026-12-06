@@ -27,6 +27,7 @@ import {
   saiSoHauNghiemHe,
   saiSoTienNghiemHe,
   soBuocLapHe,
+  maTranLapSeidel,
 } from '../../../src/components/tuong-tac/giai-tich-so/lib/he-tuyen-tinh';
 
 const gan = (a: number[], b: number[], d = 10) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i]!, d));
@@ -358,6 +359,23 @@ describe('phương pháp lặp cho hệ', () => {
       20,
     );
     expect(chuanVecto(xs[20]!, 'vc')).toBeGreaterThan(1e4);
+  });
+  it('ma trận lặp Gauss–Seidel B = −(D + L)⁻¹U; với ma trận 2×2, ρ(B_GS) = ρ(B_J)²', () => {
+    const A2 = [
+      [4, -1],
+      [1, 3],
+    ];
+    const BS = maTranLapSeidel(A2);
+    ganMT(BS, [
+      [0, 0.25],
+      [0, -1 / 12],
+    ]);
+    expect(banKinhPho(BS)).toBeCloseTo(1 / 12, 8);
+    expect(banKinhPho(dangLap(A2, [0, 0]).B)).toBeCloseTo(Math.sqrt(1 / 12), 6);
+    // Seidel một bước = BS·x + gS khớp với gaussSeidel
+    const x1 = gaussSeidel(A2, [2, 7], [1, 1], 1)[1]!;
+    const gS = gaussSeidel(A2, [2, 7], [0, 0], 1)[1]!;
+    gan(x1, nhanMV(BS, [1, 1]).map((v, i) => v + gS[i]!));
   });
   it('sai số tiên nghiệm và số bước cần thiết', () => {
     expect(saiSoTienNghiemHe(0.5, [0, 0], [1, 0.5], 3)).toBeCloseTo(0.25, 12);
