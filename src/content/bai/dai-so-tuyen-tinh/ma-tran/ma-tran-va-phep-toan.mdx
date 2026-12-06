@@ -1,0 +1,479 @@
+---
+mo_ta: Ma trận là bảng số; cộng, nhân với số, chuyển vị làm theo từng ô, còn phép nhân ma trận đi theo quy tắc "hàng × cột", không giao hoán.
+thoi_luong: 50
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 1, mục 1.2 Ma trận và các phép toán trên ma trận (1.2.1–1.2.6), tr. 7–13"
+cap_nhat: 2026-12-06
+---
+
+import NhanMaTran from '../../../../components/mon/dai-so-tuyen-tinh/NhanMaTran.astro';
+
+## Trực giác
+
+Ma trận là một **bảng số hình chữ nhật**. Bạn gặp nó hằng ngày dù chưa gọi tên:
+
+- Một bảng dữ liệu có $n$ dòng (quan sát) và $p$ cột (biến) là một ma trận $n \times p$. Trong khoa học dữ liệu, gần như mọi thuật toán bắt đầu bằng ma trận dữ liệu $X$.
+- Một ảnh xám $28 \times 28$ điểm ảnh là ma trận $28 \times 28$ các độ sáng.
+
+Ba phép toán "làm theo từng ô" rất tự nhiên: **cộng** hai bảng cùng cỡ (gộp doanh số tháng 1 và tháng 2), **nhân với một số** (đổi đơn vị từ nghìn đồng sang triệu đồng), **chuyển vị** (xoay bảng để dòng thành cột).
+
+Phép **nhân ma trận** thì khác và là phép quan trọng nhất của môn. Hãy nghĩ tới hai bảng:
+
+- $A$: số lượng bán của 2 cửa hàng (dòng) với 3 mặt hàng (cột);
+- $B$: với mỗi mặt hàng (dòng), giá bán và giá vốn (2 cột).
+
+Doanh thu của cửa hàng 1 là "số lượng mặt hàng 1 × giá bán mặt hàng 1 + số lượng mặt hàng 2 × giá bán mặt hàng 2 + …": lấy **dòng 1 của $A$** ghép từng cặp với **cột 1 của $B$**, nhân rồi cộng. Đó chính là phần tử hàng 1, cột 1 của $AB$. Từ ví dụ này thấy ngay hai điều:
+
+1. Muốn ghép cặp được thì số cột của $A$ (số mặt hàng) phải bằng số hàng của $B$.
+2. Tích $AB$ có cỡ "số hàng của $A$ × số cột của $B$" (cửa hàng × loại tiền).
+
+Còn $BA$ (giá × số lượng theo thứ tự ngược) thì vô nghĩa trong câu chuyện này: phép nhân ma trận **không giao hoán**.
+
+## Minh hoạ tương tác
+
+Bấm vào từng ô của tích để xem hàng nào của ma trận trái được ghép với cột nào của ma trận phải và phép cộng các tích diễn ra thế nào. Sau đó bấm **Đổi thứ tự** để tính $BA$: kết quả không chỉ khác số mà còn khác cả cỡ.
+
+<NhanMaTran A={[[-1, 3, -2], [2, 0, 3]]} B={[[1, 3], [2, -1], [0, -5]]} />
+
+Với hai ma trận vuông cùng cấp, $AB$ và $BA$ cùng cỡ nhưng nói chung vẫn khác nhau. Thử bấm ô hàng 1, cột 1 ở cả hai thứ tự:
+
+<NhanMaTran A={[[1, 1], [0, 1]]} B={[[1, 0], [1, 1]]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="ma trận">
+
+Một **ma trận cỡ $m \times n$** (trên $\mathbb{R}$) là một bảng gồm $m \cdot n$ số thực xếp thành $m$ hàng và $n$ cột:
+
+$$
+A = \begin{pmatrix} a_{11} & a_{12} & \cdots & a_{1n} \\ a_{21} & a_{22} & \cdots & a_{2n} \\ \vdots & \vdots & \ddots & \vdots \\ a_{m1} & a_{m2} & \cdots & a_{mn} \end{pmatrix} = (a_{ij})_{m \times n}.
+$$
+
+Số $a_{ij}$ là **phần tử** ở hàng $i$, cột $j$. Tập các ma trận cỡ $m \times n$ ký hiệu $M_{m \times n}(\mathbb{R})$. Hai ma trận **bằng nhau** nếu cùng cỡ và mọi phần tử tương ứng bằng nhau.
+
+</DinhNghia>
+
+Các dạng đặc biệt cần nhớ:
+
+- **Ma trận vuông cấp $n$**: $m = n$. Các phần tử $a_{11}, a_{22}, \dots, a_{nn}$ tạo thành **đường chéo chính**.
+- **Ma trận không** $O$: mọi phần tử bằng $0$.
+- **Ma trận chéo**: vuông, mọi phần tử ngoài đường chéo chính bằng $0$. **Ma trận đơn vị** $I_n$: ma trận chéo có các phần tử chéo bằng $1$.
+- **Ma trận tam giác trên** (dưới): vuông, mọi phần tử nằm dưới (trên) đường chéo chính bằng $0$.
+- **Ma trận hàng** ($1 \times n$) và **ma trận cột** ($m \times 1$).
+
+<DinhNghia tieu_de="cộng ma trận và nhân ma trận với một số">
+
+Cho $A = (a_{ij})$, $B = (b_{ij})$ cùng cỡ $m \times n$ và $k \in \mathbb{R}$.
+
+- $A + B = (a_{ij} + b_{ij})_{m \times n}$;
+- $kA = (k\,a_{ij})_{m \times n}$;
+- $-A = (-1)A$ là **ma trận đối** của $A$, và $A - B = A + (-B)$.
+
+Chỉ cộng được hai ma trận **cùng cỡ**.
+
+</DinhNghia>
+
+<TinhChat tieu_de="cộng và nhân với số">
+
+Với $A, B, C$ cùng cỡ và $k, l \in \mathbb{R}$: $A + B = B + A$; $(A + B) + C = A + (B + C)$; $A + O = A$; $A + (-A) = O$; $k(A + B) = kA + kB$; $(k + l)A = kA + lA$; $(kl)A = k(lA)$; $1 \cdot A = A$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="nhân hai ma trận">
+
+Cho $A = (a_{ij})$ cỡ $m \times n$ và $B = (b_{jk})$ cỡ $n \times p$ (**số cột của $A$ bằng số hàng của $B$**). Tích $AB = C = (c_{ik})$ là ma trận cỡ $m \times p$ với
+
+$$
+c_{ik} = a_{i1} b_{1k} + a_{i2} b_{2k} + \cdots + a_{in} b_{nk} = \sum_{j=1}^{n} a_{ij} b_{jk}.
+$$
+
+Nói gọn: phần tử hàng $i$, cột $k$ của $AB$ là "hàng $i$ của $A$ nhân vô hướng với cột $k$ của $B$".
+
+</DinhNghia>
+
+<TinhChat tieu_de="phép nhân ma trận">
+
+Khi các phép toán có nghĩa:
+
+1. $(AB)C = A(BC)$ (kết hợp);
+2. $A(B + C) = AB + AC$ và $(A + B)C = AC + BC$ (phân phối);
+3. $k(AB) = (kA)B = A(kB)$;
+4. $I_m A = A = A I_n$ với $A$ cỡ $m \times n$.
+
+</TinhChat>
+
+<LuuY tieu_de="những điều phép nhân ma trận KHÔNG có">
+
+- **Không giao hoán**: nói chung $AB \ne BA$ (có khi $AB$ có nghĩa mà $BA$ không, hoặc hai tích khác cỡ).
+- $AB = O$ **không** suy ra $A = O$ hoặc $B = O$.
+- **Không giản ước** được: $AB = AC$ với $A \ne O$ chưa chắc $B = C$.
+
+</LuuY>
+
+<DinhNghia tieu_de="luỹ thừa của ma trận vuông">
+
+Với $A$ vuông cấp $n$: $A^0 = I_n$, $A^1 = A$, $A^{k+1} = A^k A$ ($k \ge 1$). Do tính kết hợp, $A^k A^l = A^{k+l}$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ma trận chuyển vị">
+
+Chuyển vị của $A = (a_{ij})_{m \times n}$ là ma trận $A^T = (a'_{ji})_{n \times m}$ với $a'_{ji} = a_{ij}$: hàng $i$ của $A$ trở thành cột $i$ của $A^T$. Bài giảng của học phần và đề thi ký hiệu chuyển vị là $A^*$; bài này dùng $A^T$.
+
+Ma trận vuông $A$ gọi là **đối xứng** nếu $A^T = A$, tức $a_{ij} = a_{ji}$ với mọi $i, j$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="chuyển vị">
+
+$(A^T)^T = A$; $(A + B)^T = A^T + B^T$; $(kA)^T = kA^T$; và $(AB)^T = B^T A^T$ (đổi thứ tự!).
+
+</TinhChat>
+
+Chứng minh tính chất cuối: với $A$ cỡ $m \times n$, $B$ cỡ $n \times p$, phần tử hàng $k$ cột $i$ của $(AB)^T$ là phần tử hàng $i$ cột $k$ của $AB$, bằng $\sum_j a_{ij} b_{jk}$. Phần tử hàng $k$ cột $i$ của $B^T A^T$ là $\sum_j (B^T)_{kj} (A^T)_{ji} = \sum_j b_{jk} a_{ij}$. Hai tổng bằng nhau. $\blacksquare$
+
+## Ví dụ
+
+<ViDu tieu_de="tính A + Bᵀ, AB, BA">
+
+Cho $A = \begin{pmatrix} 2 & -1 & 0 \\ 1 & 3 & -2 \end{pmatrix}$, $B = \begin{pmatrix} 1 & 2 \\ 0 & -1 \\ 4 & 1 \end{pmatrix}$. Tính $A + B^T$, $AB$, $BA$.
+
+**Lời giải.** $B^T = \begin{pmatrix} 1 & 0 & 4 \\ 2 & -1 & 1 \end{pmatrix}$ cùng cỡ $2 \times 3$ với $A$, nên
+
+$$
+A + B^T = \begin{pmatrix} 3 & -1 & 4 \\ 3 & 2 & -1 \end{pmatrix}.
+$$
+
+$A$ cỡ $2 \times 3$, $B$ cỡ $3 \times 2$ nên $AB$ cỡ $2 \times 2$:
+
+- $c_{11} = 2\cdot1 + (-1)\cdot0 + 0\cdot4 = 2$, $\ c_{12} = 2\cdot2 + (-1)(-1) + 0\cdot1 = 5$;
+- $c_{21} = 1\cdot1 + 3\cdot0 + (-2)\cdot4 = -7$, $\ c_{22} = 1\cdot2 + 3(-1) + (-2)\cdot1 = -3$.
+
+$$
+AB = \begin{pmatrix} 2 & 5 \\ -7 & -3 \end{pmatrix}, \qquad
+BA = \begin{pmatrix} 1\cdot2+2\cdot1 & 1(-1)+2\cdot3 & 1\cdot0+2(-2) \\ 0\cdot2+(-1)1 & 0(-1)+(-1)3 & 0\cdot0+(-1)(-2) \\ 4\cdot2+1\cdot1 & 4(-1)+1\cdot3 & 4\cdot0+1(-2) \end{pmatrix} = \begin{pmatrix} 4 & 5 & -4 \\ -1 & -3 & 2 \\ 9 & -1 & -2 \end{pmatrix}.
+$$
+
+$AB$ là $2 \times 2$ còn $BA$ là $3 \times 3$: hai tích không thể bằng nhau.
+
+</ViDu>
+
+<ViDu tieu_de="AB = O nhưng A ≠ O, B ≠ O">
+
+Cho $A = \begin{pmatrix} 1 & 2 \\ 2 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 2 & -4 \\ -1 & 2 \end{pmatrix}$. Tính $AB$ và $BA$.
+
+**Lời giải.**
+
+$$
+AB = \begin{pmatrix} 1\cdot2 + 2(-1) & 1(-4) + 2\cdot2 \\ 2\cdot2 + 4(-1) & 2(-4) + 4\cdot2 \end{pmatrix} = \begin{pmatrix} 0 & 0 \\ 0 & 0 \end{pmatrix},\qquad
+BA = \begin{pmatrix} 2 - 8 & 4 - 16 \\ -1 + 4 & -2 + 8 \end{pmatrix} = \begin{pmatrix} -6 & -12 \\ 3 & 6 \end{pmatrix}.
+$$
+
+Vậy $AB = O$ dù $A \ne O$ và $B \ne O$; đồng thời $AB \ne BA$. Lý do hình học: mỗi cột của $B$ (như $(2, -1)^T$) đều "vuông góc" với cả hai hàng của $A$ (hai hàng tỉ lệ với $(1, 2)$).
+
+</ViDu>
+
+<ViDu tieu_de="luỹ thừa bằng quy nạp">
+
+Cho $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$. Chứng minh $A^n = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}$ với mọi $n \ge 1$.
+
+**Lời giải.** Với $n = 1$ đúng. Giả sử đúng với $n$, khi đó
+
+$$
+A^{n+1} = A^n A = \begin{pmatrix} 1 & n \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 1 + n \\ 0 & 1 \end{pmatrix}.
+$$
+
+Theo nguyên lý quy nạp, công thức đúng với mọi $n \ge 1$. (Về hình học, $A$ là phép trượt ngang; trượt $n$ lần là trượt với hệ số $n$.)
+
+</ViDu>
+
+<ViDu tieu_de="ma trận dữ liệu – góc nhìn khoa học dữ liệu">
+
+Ba sinh viên được đo hai biến (giờ tự học, số bài tập đã làm):
+$X = \begin{pmatrix} 1 & 2 \\ 3 & 0 \\ 2 & 4 \end{pmatrix}$ (mỗi dòng một sinh viên). Tính vectơ trung bình $\bar{x} = \tfrac13 \mathbf{1}^T X$ với $\mathbf{1} = (1, 1, 1)^T$, và ma trận $X^T X$.
+
+**Lời giải.** $\mathbf{1}^T X = (1 + 3 + 2,\ 2 + 0 + 4) = (6, 6)$ nên $\bar{x} = (2, 2)$: phép nhân với vectơ toàn số 1 là phép cộng theo cột.
+
+$$
+X^T X = \begin{pmatrix} 1 & 3 & 2 \\ 2 & 0 & 4 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 3 & 0 \\ 2 & 4 \end{pmatrix} = \begin{pmatrix} 1+9+4 & 2+0+8 \\ 2+0+8 & 4+0+16 \end{pmatrix} = \begin{pmatrix} 14 & 10 \\ 10 & 20 \end{pmatrix}.
+$$
+
+$X^TX$ đối xứng (vì $(X^TX)^T = X^T (X^T)^T = X^TX$). Phần tử $(j, k)$ của nó là tổng các tích của biến $j$ và biến $k$ trên mọi quan sát; ma trận này sẽ xuất hiện lại trong hồi quy tuyến tính và PCA ở chương 6.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $A = \begin{pmatrix} 4 & -1 & 0 & 7 \\ 2 & 5 & -3 & 1 \\ 0 & 6 & 8 & -2 \end{pmatrix}$. Cỡ của $A$ và phần tử $a_{23}$ là:
+
+<TracNghiem lua_chon={["4×3 và a₂₃ = 6", "3×4 và a₂₃ = −3", "3×4 và a₂₃ = 6", "4×3 và a₂₃ = −3"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $A$ có 3 hàng và 4 cột, nên cỡ là $3 \times 4$ (luôn viết số hàng trước).
+
+**Bước 2.** $a_{23}$ là phần tử ở **hàng 2, cột 3**: hàng 2 là $(2, 5, -3, 1)$, phần tử thứ ba là $-3$.
+
+Chọn B. (Phương án C nhầm thứ tự chỉ số: $6$ là $a_{32}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $A = \begin{pmatrix} 1 & -2 \\ 0 & 3 \end{pmatrix}$, $B = \begin{pmatrix} 2 & 1 \\ -1 & 4 \end{pmatrix}$. Tính $2A - 3B$. Nhập phần tử hàng 1, cột 2 của kết quả.
+
+<DapSo gia_tri="-7" />
+
+<LoiGiai>
+
+**Bước 1.** $2A = \begin{pmatrix} 2 & -4 \\ 0 & 6 \end{pmatrix}$, $3B = \begin{pmatrix} 6 & 3 \\ -3 & 12 \end{pmatrix}$.
+
+**Bước 2.** Trừ từng ô:
+
+$$
+2A - 3B = \begin{pmatrix} 2 - 6 & -4 - 3 \\ 0 - (-3) & 6 - 12 \end{pmatrix} = \begin{pmatrix} -4 & -7 \\ 3 & -6 \end{pmatrix}.
+$$
+
+Phần tử hàng 1, cột 2 là $-7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $A$ cỡ $2 \times 3$, $B$ cỡ $3 \times 3$, $C$ cỡ $3 \times 2$. Trong các tích $AB$, $BA$, $AC$, $CA$, $BC$, $CB$, những tích nào có nghĩa?
+
+<TracNghiem lua_chon={["Chỉ AB, AC, BC", "AB, AC, CA, BC", "Tất cả sáu tích", "AB, BA, AC, CA"]} dung={1} />
+
+<LoiGiai>
+
+Quy tắc: $PQ$ có nghĩa khi **số cột của $P$ bằng số hàng của $Q$**, và khi đó $PQ$ có cỡ (số hàng của $P$) × (số cột của $Q$).
+
+- $AB$: $(2\times3)(3\times3)$, có nghĩa, cỡ $2\times3$.
+- $BA$: $(3\times3)(2\times3)$: $3 \ne 2$, không có nghĩa.
+- $AC$: $(2\times3)(3\times2)$, có nghĩa, cỡ $2\times2$.
+- $CA$: $(3\times2)(2\times3)$, có nghĩa, cỡ $3\times3$.
+- $BC$: $(3\times3)(3\times2)$, có nghĩa, cỡ $3\times2$.
+- $CB$: $(3\times2)(3\times3)$: $2 \ne 3$, không có nghĩa.
+
+Chọn B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $C = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 1 & 3 \end{pmatrix}$, $D = \begin{pmatrix} 2 & 1 \\ -1 & 0 \\ 1 & 3 \end{pmatrix}$. Tính $CD$ và $DC$. Nhập tổng các phần tử của $CD$.
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1 ($CD$, cỡ $2\times2$).**
+
+- hàng 1 × cột 1: $1\cdot2 + 0\cdot(-1) + (-1)\cdot1 = 1$; hàng 1 × cột 2: $1\cdot1 + 0\cdot0 + (-1)\cdot3 = -2$;
+- hàng 2 × cột 1: $2\cdot2 + 1\cdot(-1) + 3\cdot1 = 6$; hàng 2 × cột 2: $2\cdot1 + 1\cdot0 + 3\cdot3 = 11$.
+
+$CD = \begin{pmatrix} 1 & -2 \\ 6 & 11 \end{pmatrix}$, tổng các phần tử $1 - 2 + 6 + 11 = 16$.
+
+**Bước 2 ($DC$, cỡ $3\times3$).** Hàng $i$ của $D$ nhân lần lượt ba cột của $C$:
+
+$$
+DC = \begin{pmatrix} 2+2 & 0+1 & -2+3 \\ -1+0 & 0+0 & 1+0 \\ 1+6 & 0+3 & -1+9 \end{pmatrix} = \begin{pmatrix} 4 & 1 & 1 \\ -1 & 0 & 1 \\ 7 & 3 & 8 \end{pmatrix}.
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm $x, y$ để ma trận $S = \begin{pmatrix} 1 & x + y & 3 \\ 5 & 0 & 2x - y \\ 3 & 4 & 2 \end{pmatrix}$ là ma trận đối xứng. Nhập $x$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $S$ đối xứng $\iff s_{ij} = s_{ji}$ với mọi $i, j$. Các cặp cần kiểm: $s_{12} = s_{21}$, $s_{13} = s_{31}$, $s_{23} = s_{32}$.
+
+**Bước 2.** $s_{13} = s_{31} = 3$ đã thoả. Còn lại hệ
+
+$$
+\begin{cases} x + y = 5 \\ 2x - y = 4 \end{cases}
+$$
+
+Cộng hai phương trình: $3x = 9$, nên $x = 3$, $y = 2$.
+
+**Bước 3 (thử lại).** $x + y = 5 = s_{21}$, $2x - y = 4 = s_{32}$. Vậy $x = 3$, $y = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$ và đa thức $f(t) = t^2 - 5t + 6$. Tính $f(A) = A^2 - 5A + 6I_2$.
+
+<LoiGiai>
+
+**Bước 1.** $A^2 = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix} = \begin{pmatrix} 1+6 & 2+8 \\ 3+12 & 6+16 \end{pmatrix} = \begin{pmatrix} 7 & 10 \\ 15 & 22 \end{pmatrix}$.
+
+**Bước 2.** $-5A = \begin{pmatrix} -5 & -10 \\ -15 & -20 \end{pmatrix}$, $6I_2 = \begin{pmatrix} 6 & 0 \\ 0 & 6 \end{pmatrix}$. Lưu ý số hạng tự do $6$ phải thành $6I_2$, không phải cộng $6$ vào mọi ô.
+
+**Bước 3.** Cộng lại:
+
+$$
+f(A) = \begin{pmatrix} 7 - 5 + 6 & 10 - 10 + 0 \\ 15 - 15 + 0 & 22 - 20 + 6 \end{pmatrix} = \begin{pmatrix} 8 & 0 \\ 0 & 8 \end{pmatrix} = 8 I_2.
+$$
+
+(Kết quả gọn như vậy không phải ngẫu nhiên: $A^2 - 5A - 2I_2 = O$, một trường hợp của định lý Cayley–Hamilton sẽ gặp ở chương trị riêng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm tất cả các ma trận $X$ cỡ $2\times2$ giao hoán với $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$, tức $AX = XA$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $X = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. Tính hai tích:
+
+$$
+AX = \begin{pmatrix} a + c & b + d \\ c & d \end{pmatrix}, \qquad XA = \begin{pmatrix} a & a + b \\ c & c + d \end{pmatrix}.
+$$
+
+**Bước 2.** So sánh từng phần tử:
+
+- vị trí $(1,1)$: $a + c = a \Rightarrow c = 0$;
+- vị trí $(1,2)$: $b + d = a + b \Rightarrow d = a$;
+- vị trí $(2,1)$: $c = c$ (luôn đúng);
+- vị trí $(2,2)$: $d = c + d \Rightarrow c = 0$.
+
+**Bước 3.** Vậy $X = \begin{pmatrix} a & b \\ 0 & a \end{pmatrix} = aI_2 + b\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ với $a, b \in \mathbb{R}$ tuỳ ý. Thử lại: với $X$ dạng này, $AX = XA = \begin{pmatrix} a & a+b \\ 0 & a \end{pmatrix}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $A = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$. Dự đoán và chứng minh công thức của $A^n$ ($n \ge 1$). Nhập phần tử hàng 1, cột 2 của $A^5$.
+
+<DapSo gia_tri="80" />
+
+<LoiGiai>
+
+**Bước 1 (tính thử).** $A^2 = \begin{pmatrix} 4 & 4 \\ 0 & 4 \end{pmatrix}$, $A^3 = \begin{pmatrix} 8 & 12 \\ 0 & 8 \end{pmatrix}$, $A^4 = \begin{pmatrix} 16 & 32 \\ 0 & 16 \end{pmatrix}$. Phần tử góc trên phải: $1, 4, 12, 32 = 1\cdot2^0, 2\cdot2^1, 3\cdot2^2, 4\cdot2^3$.
+
+**Bước 2 (dự đoán).** $A^n = \begin{pmatrix} 2^n & n\,2^{n-1} \\ 0 & 2^n \end{pmatrix}$.
+
+**Bước 3 (quy nạp).** $n = 1$ đúng. Giả sử đúng với $n$:
+
+$$
+A^{n+1} = A^n A = \begin{pmatrix} 2^n & n2^{n-1} \\ 0 & 2^n \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 2^{n+1} & 2^n + n2^n \\ 0 & 2^{n+1} \end{pmatrix} = \begin{pmatrix} 2^{n+1} & (n+1)2^{n} \\ 0 & 2^{n+1} \end{pmatrix}.
+$$
+
+Công thức đúng với $n + 1$, nên đúng với mọi $n \ge 1$.
+
+**Bước 4.** Với $n = 5$: $5 \cdot 2^4 = 80$.
+
+(Cách khác: $A = 2I + N$ với $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$, $N^2 = O$ và $2I$ giao hoán với $N$, nên theo nhị thức Newton $A^n = 2^nI + n2^{n-1}N$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $A, B$ là hai ma trận đối xứng cùng cấp $n$. Chứng minh: $AB$ đối xứng khi và chỉ khi $AB = BA$. Từ đó chỉ ra hai ma trận đối xứng $2\times2$ có tích không đối xứng.
+
+<LoiGiai>
+
+**Bước 1.** Dùng $(AB)^T = B^TA^T$ và $A^T = A$, $B^T = B$:
+
+$$
+(AB)^T = B^T A^T = BA.
+$$
+
+**Bước 2.** $AB$ đối xứng $\iff (AB)^T = AB \iff BA = AB$. Cả hai chiều đều suy ra từ đẳng thức ở bước 1.
+
+**Bước 3 (phản ví dụ).** Chọn $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ (đều đối xứng). Khi đó
+
+$$
+AB = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}, \qquad BA = \begin{pmatrix} 0 & 0 \\ 1 & 0 \end{pmatrix},
+$$
+
+$AB \ne BA$ và đúng như kết quả trên, $AB$ không đối xứng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+**Vết** của ma trận vuông $A = (a_{ij})$ cấp $n$ là $\operatorname{tr}(A) = a_{11} + a_{22} + \cdots + a_{nn}$.
+
+a) Chứng minh $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ với mọi $A$ cỡ $m \times n$, $B$ cỡ $n \times m$.
+
+b) Suy ra không tồn tại hai ma trận vuông $A, B$ cấp $n \ge 1$ sao cho $AB - BA = I_n$.
+
+<LoiGiai>
+
+**Bước 1 (a).** Phần tử chéo thứ $i$ của $AB$ là $\sum_{j=1}^{n} a_{ij} b_{ji}$, nên
+
+$$
+\operatorname{tr}(AB) = \sum_{i=1}^{m} \sum_{j=1}^{n} a_{ij} b_{ji}.
+$$
+
+Phần tử chéo thứ $j$ của $BA$ là $\sum_{i=1}^{m} b_{ji} a_{ij}$, nên $\operatorname{tr}(BA) = \sum_{j=1}^{n}\sum_{i=1}^{m} b_{ji} a_{ij}$. Hai tổng kép gồm đúng các số hạng $a_{ij}b_{ji}$ như nhau (chỉ đổi thứ tự cộng), nên bằng nhau.
+
+**Bước 2 (b).** Vết có tính tuyến tính: $\operatorname{tr}(P - Q) = \operatorname{tr}P - \operatorname{tr}Q$ (cộng các phần tử chéo). Giả sử $AB - BA = I_n$. Lấy vết hai vế:
+
+$$
+\operatorname{tr}(AB) - \operatorname{tr}(BA) = \operatorname{tr}(I_n) = n.
+$$
+
+**Bước 3.** Theo (a) vế trái bằng $0$, nên $0 = n \ge 1$, vô lý. Vậy không có $A, B$ như vậy.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhân từng ô">
+
+Viết $\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} e & f \\ g & h \end{pmatrix} = \begin{pmatrix} ae & bf \\ cg & dh \end{pmatrix}$ là **sai**. Nhân từng ô (tích Hadamard) là một phép khác, không phải tích ma trận. Tích đúng: phần tử $(1,1)$ là $ae + bg$ (hàng 1 nhân cột 1).
+
+</SaiLam>
+
+<SaiLam tieu_de="coi phép nhân là giao hoán">
+
+Các hằng đẳng thức quen thuộc không còn đúng: $(A + B)^2 = A^2 + AB + BA + B^2$, **không** phải $A^2 + 2AB + B^2$ (trừ khi $AB = BA$). Tương tự $(AB)^2 = ABAB \ne A^2B^2$ nói chung.
+
+</SaiLam>
+
+<SaiLam tieu_de="chuyển vị của tích giữ nguyên thứ tự">
+
+$(AB)^T = B^TA^T$, không phải $A^TB^T$. Kiểm tra nhanh bằng cỡ: nếu $A$ là $2\times3$ và $B$ là $3\times4$ thì $A^TB^T$ là tích $(3\times2)(4\times3)$, thậm chí không có nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên I khi thay ma trận vào đa thức">
+
+Với $f(t) = t^2 - 5t + 6$, phải viết $f(A) = A^2 - 5A + 6I$. Viết "$+6$" rồi cộng $6$ vào mọi phần tử là sai (cộng ma trận với số không được định nghĩa).
+
+</SaiLam>
