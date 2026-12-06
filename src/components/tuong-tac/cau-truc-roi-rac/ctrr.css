@@ -102,3 +102,14 @@
 .ctrr-danh-sach-ke { list-style: none; padding: 0; margin: 0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92rem; }
 .ctrr-bang td.le { color: var(--nhan); font-weight: 700; }
 .ctrr-hinh-do-thi { margin: var(--k-3, 12px) auto; max-width: 30rem; }
+.ctrr-do-thi .canh.cat .duong { stroke: var(--xau); }
+.ctrr-do-thi .dinh.mau-0 circle { fill: color-mix(in srgb, var(--chinh) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-1 circle { fill: color-mix(in srgb, var(--tot) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-2 circle { fill: color-mix(in srgb, var(--nhan) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-3 circle { fill: color-mix(in srgb, var(--xau) 45%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-4 circle { fill: color-mix(in srgb, var(--phu) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-5 circle { fill: color-mix(in srgb, var(--chu-nhat) 45%, var(--nen-hop)); }
+.ctrr-bang-dijkstra td.giam { background: color-mix(in srgb, var(--chinh) 18%, transparent); font-weight: 700; }
+.ctrr-bang-dijkstra td.chon { font-weight: 700; }
+.ctrr-bang-dijkstra td.mo { color: var(--chu-nhat); }
+.ctrr-nhat-ky { margin: 0; padding-left: 1.4em; font-size: var(--co-chu-phu, 15px); }
