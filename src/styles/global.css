@@ -287,6 +287,9 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 .chia-tab[data-tat-ca] .tab-tiep { display: none; }
 .o-tab:focus-visible { outline-offset: 4px; border-radius: var(--bo); }
 .o-tab > :first-child, .o-tab > .bai-tap:first-of-type, .o-tab > .hop:first-of-type { margin-top: 0; }
+.o-tab { position: relative; }
+/* đầu mục ### đầu ô trùng nhãn tab: ẩn khỏi mắt khi đang ở chế độ tab (vẫn là đích neo, vẫn đọc được bằng trình đọc màn hình) */
+.chia-tab[data-tab-bat]:not([data-tat-ca]) > .o-tab > h3:first-child { position: absolute; top: 0; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .tab-tiep { display: flex; justify-content: flex-end; margin: var(--k-3) 0 0; }
 .tab-tiep button { min-height: var(--cham-nho); padding: 0 16px; border-radius: var(--bo-tron); font-size: var(--co-chu-phu); font-weight: 600; color: var(--chinh); border-color: color-mix(in srgb, var(--chinh) 35%, transparent); }
 .tab-tiep button::after { content: ' →'; }
