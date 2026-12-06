@@ -1,0 +1,65 @@
+# Danh mục nguồn của môn Giải tích hàm nhiều biến (mã học phần 858002).
+# Chỉ ghi tên file và vị trí; không đưa file vào repo.
+# Các mục so_huu: chu-du-an nằm trong thư mục môn "858002 - Giải tích 2" trên Drive của chủ dự án,
+# đã đối chiếu trực tiếp trên Drive ngày 2026-12-06.
+- id: giai-tich-2-giao-trinh
+  ten: "Giao-trinh-Giai-tich-ham-nhieu-bien-4-8-2015-new.pdf (Giáo trình Giải tích hàm nhiều biến, Trường Đại học Sài Gòn, 2015)"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1G006IM0Uc0-UZD3IFTbiYup93PktSPL2/view
+  duong_dan_drive: "858002 - Giải tích 2 / 02 - Giáo trình và sách"
+  trang_thai: da-xac-minh
+  ghi_chu: "Giáo trình chính, 5 chương: giới hạn và liên tục; khả vi và vi phân; ứng dụng phép tính vi phân (cực trị, GTLN–GTNN, đường cong, mặt cong, trường vectơ); tích phân bội; tích phân đường và tích phân mặt. Số trang trong bài học là số trang in trong giáo trình."
+- id: giai-tich-2-gk-2023-2024
+  ten: "Giữa kì 2023-2024.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1CI1lTVyOeGXWF1_bw6MS6r-xWohYKRS6/view
+  duong_dan_drive: "858002 - Giải tích 2 / 04 - Đề thi và đề cương"
+  trang_thai: da-xac-minh
+- id: giai-tich-2-ck-2023-2024
+  ten: "Cuối kì 2023-2024.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1kEFWZlQshFV3Pj81We7Ukt5oQpXLyG8a/view
+  duong_dan_drive: "858002 - Giải tích 2 / 04 - Đề thi và đề cương"
+  trang_thai: da-xac-minh
+- id: giai-tich-2-gk-2024-2025
+  ten: "Giữa kì 2024-2025.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/11lIOPoNSWzrbWU-vu8tT6qx6INGUj5lC/view
+  duong_dan_drive: "858002 - Giải tích 2 / 04 - Đề thi và đề cương"
+  trang_thai: da-xac-minh
+- id: giai-tich-2-ck-2024-2025
+  ten: "Cuối kì 2024-2025.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1fllNELSgsZZ5zUddRpDev2rgUEaFNybu/view
+  duong_dan_drive: "858002 - Giải tích 2 / 04 - Đề thi và đề cương"
+  trang_thai: da-xac-minh
+- id: giai-tich-2-ck-2025-2026
+  ten: "Cuối kì 2025-2026.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  lien_ket: https://drive.google.com/file/d/1ZTK43yKmTQCoin4AbAoXPeiW1FruVaGx/view
+  duong_dan_drive: "858002 - Giải tích 2 / 04 - Đề thi và đề cương"
+  trang_thai: da-xac-minh
+- id: giai-tich-2-slide-vtp2a
+  ten: "Slide lý thuyết VTP2A.pdf"
+  loai: bai-giang
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: "Môn Vi tích phân 2A, thư viện được chia sẻ (thư mục Calculus2A). Chỉ dùng để đối chiếu cách trình bày; chưa trích nội dung."
+- id: giai-tich-2-stewart
+  ten: "James Stewart, Calculus: Early Transcendentals (8th ed., Cengage, 2015)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: "Sách tham khảo phổ biến cho phần trực quan (đường mức, gradient, trường vectơ). Không có trong Drive."
+- id: giai-tich-2-deep-learning
+  ten: "Ian Goodfellow, Yoshua Bengio, Aaron Courville, Deep Learning (MIT Press, 2016)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: "Mục 4.3 (tối ưu dựa trên gradient) cho bài nhập môn hướng giảm gradient. Không có trong Drive."
