@@ -1,0 +1,27 @@
+/* Minh hoạ chương "Đại số Boole" (Cấu trúc rời rạc). Chỉ dùng token màu của khung. */
+
+/* Mạch logic */
+.bool-mach .day { fill: none; stroke-width: 2; }
+.bool-mach .day.mot { stroke: var(--tot); stroke-width: 3; }
+.bool-mach .day.khong { stroke: var(--nhat); }
+.bool-mach .cong path, .bool-mach .cong circle, .bool-mach path.cong { fill: var(--nen-hop, var(--nen)); stroke: var(--chu); stroke-width: 1.6; }
+.bool-mach .mot .cong path, .bool-mach .mot path.cong, .bool-mach .mot .cong circle { fill: color-mix(in srgb, var(--tot) 18%, var(--nen-hop, var(--nen))); }
+.bool-mach .cong path[fill='none'] { fill: none; }
+.bool-mach .dau-vao text, .bool-mach .dau-ra { font: 13px var(--font-mono, ui-monospace, monospace); }
+.bool-mach .dau-vao circle { stroke: var(--chu); stroke-width: 1.2; }
+.bool-mach .dau-vao.mot circle { fill: var(--tot); }
+.bool-mach .dau-vao.khong circle { fill: var(--nen); }
+.bool-mach .dau-ra.mot { fill: var(--tot); font-weight: 700; }
+
+/* Bìa Karnaugh */
+.bool-bia { border-collapse: collapse; margin: 0 auto; font: 0.95rem var(--font-mono, ui-monospace, monospace); }
+.bool-bia th { padding: 4px 8px; color: var(--chu-nhat); font-weight: 600; }
+.bool-bia th.goc { font-size: var(--co-chu-nho, 13px); white-space: nowrap; }
+.bool-bia td { position: relative; border: 1px solid var(--vien-dieu-khien, var(--vien)); padding: 0; }
+.bool-bia .o-bia { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 56px; height: 50px; cursor: pointer; font-size: 1.05rem; color: var(--chu-nhat); }
+.bool-bia .o-bia.mot { color: var(--chu); font-weight: 700; }
+.bool-bia .o-bia.tuy { color: var(--phu); font-style: italic; }
+.bool-bia .o-bia.trong-nhom { background: color-mix(in srgb, var(--chinh) 26%, transparent); }
+.bool-bia .o-bia:focus-visible { outline: 3px solid var(--vong-focus, var(--chinh)); outline-offset: -3px; }
+.bool-bia .chi-so { position: absolute; right: 3px; bottom: 0; font-size: var(--co-chu-nho, 13px); color: var(--chu-nhat); pointer-events: none; }
+.bool-nhom button[aria-pressed='true'] { border-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 16%, var(--nen-hop, var(--nen))); }

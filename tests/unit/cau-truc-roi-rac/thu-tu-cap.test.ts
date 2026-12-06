@@ -12,6 +12,13 @@ describe('đọc danh sách phần tử', () => {
     expect(docPhanTu('4, x', 'so').loi).toBeTruthy();
     expect(docPhanTu('(1, 2), (1, 2)', 'cap').loi).toMatch(/trùng/);
   });
+  it('quan hệ (a ≤ c và b | d) trên ℕ*×ℕ*: từ chối thành phần ≤ 0 (nếu không sẽ ra "Hasse" có chu trình)', () => {
+    expect(docPhanTu('(1, 2), (1, -2)', 'cap', 'le-chia').loi).toMatch(/nguyên dương/);
+    expect(docPhanTu('(1, 0), (2, 3)', 'cap', 'le-chia').loi).toMatch(/nguyên dương/);
+    expect(docPhanTu('(1, 2), (2, 4)', 'cap', 'le-chia')).toEqual({ ds: [[1, 2], [2, 4]] });
+    // quan hệ tích trên ℤ×ℤ vẫn nhận số âm
+    expect(docPhanTu('(1, -2), (0, 3)', 'cap', 'tich').ds).toBeTruthy();
+  });
 });
 
 describe('quan hệ thứ tự có sẵn', () => {

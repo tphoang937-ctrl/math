@@ -1,0 +1,63 @@
+---
+bai: [cau-truc-roi-rac/do-thi/duong-di-ngan-nhat]
+muc: van-dung
+bo_de: bo-009
+thu_tu: 8
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+Cho đồ thị có hướng với tập đỉnh $A, B, C, D, E, F$ và tập cạnh $(A, B, 4)$, $(A, C, 2)$, $(B, D, 5)$, $(C, B, 1)$, $(C, D, 8)$, $(C, E, 10)$, $(D, E, 2)$, $(D, F, 6)$, $(E, F, 3)$. (Quy ước: Cạnh có hướng từ đỉnh $u$ đến đỉnh $v$ với trọng số $w$ được ký hiệu là $(u, v, w)$.)
+
+Sử dụng thuật toán Dijkstra, hãy tìm khoảng cách ngắn nhất và đường đi ngắn nhất tương ứng từ đỉnh gốc $A$ đến tất cả các đỉnh còn lại trong đồ thị.
+
+<LoiGiai>
+
+**Bước 0: chuẩn bị.** Đồ thị (vẽ ở ý trước của câu này):
+
+<HinhDoThi
+  dinh={['A', 'B', 'C', 'D', 'E', 'F']}
+  canh={[['A', 'B', 4], ['A', 'C', 2], ['B', 'D', 5], ['C', 'B', 1], ['C', 'D', 8], ['C', 'E', 10], ['D', 'E', 2], ['D', 'F', 6], ['E', 'F', 3]]}
+  vi_tri={[[35, 130], [140, 45], [140, 215], [250, 45], [250, 215], [330, 130]]}
+  co_huong
+  trong_so
+/>
+
+Mọi trọng số dương nên Dijkstra cho kết quả đúng. Mỗi đỉnh mang nhãn $(L, \mathrm{tr})$; mỗi bước cố định đỉnh chưa cố định có $L$ nhỏ nhất rồi nới lỏng các cung **đi ra** từ nó. Khởi tạo $L(A) = 0$, các đỉnh khác $\infty$.
+
+**Bước 1: cố định $A$** ($0$). Cung ra: $A \to B$: $L(B) = 4$, $\mathrm{tr} = A$; $A \to C$: $L(C) = 2$, $\mathrm{tr} = A$.
+
+**Bước 2: cố định $C$** ($2$). $C \to B$: $2 + 1 = 3 < 4$, đổi $L(B) = 3$, $\mathrm{tr}(B) = C$; $C \to D$: $L(D) = 10$; $C \to E$: $L(E) = 12$ (cùng $\mathrm{tr} = C$).
+
+**Bước 3: cố định $B$** ($3$). $B \to D$: $3 + 5 = 8 < 10$, đổi $L(D) = 8$, $\mathrm{tr}(D) = B$.
+
+**Bước 4: cố định $D$** ($8$). $D \to E$: $8 + 2 = 10 < 12$, đổi $L(E) = 10$, $\mathrm{tr}(E) = D$; $D \to F$: $L(F) = 14$, $\mathrm{tr}(F) = D$.
+
+**Bước 5: cố định $E$** ($10$). $E \to F$: $10 + 3 = 13 < 14$, đổi $L(F) = 13$, $\mathrm{tr}(F) = E$.
+
+**Bước 6: cố định $F$** ($13$). Không có cung ra. Mọi đỉnh đã cố định, dừng.
+
+| Bước | Cố định | $B$ | $C$ | $D$ | $E$ | $F$ |
+|---|---|---|---|---|---|---|
+| 0 | | $\infty$ | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| 1 | $A$ | $(4, A)$ | $(2, A)$ | $\infty$ | $\infty$ | $\infty$ |
+| 2 | $C$ | $(3, C)$ | $*$ | $(10, C)$ | $(12, C)$ | $\infty$ |
+| 3 | $B$ | $*$ | — | $(8, B)$ | $(12, C)$ | $\infty$ |
+| 4 | $D$ | — | — | $*$ | $(10, D)$ | $(14, D)$ |
+| 5 | $E$ | — | — | — | $*$ | $(13, E)$ |
+| 6 | $F$ | — | — | — | — | $*$ |
+
+**Bước 7: truy vết theo $\mathrm{tr}$ và kết luận.**
+
+| Đỉnh | Khoảng cách từ $A$ | Đường đi ngắn nhất |
+|---|---|---|
+| $B$ | $3$ | $A \to C \to B$ |
+| $C$ | $2$ | $A \to C$ |
+| $D$ | $8$ | $A \to C \to B \to D$ |
+| $E$ | $10$ | $A \to C \to B \to D \to E$ |
+| $F$ | $13$ | $A \to C \to B \to D \to E \to F$ |
+
+**Kiểm tra.** Mỗi khoảng cách thoả bất đẳng thức tam giác với mọi cung, chẳng hạn $d(F) = 13 \le d(D) + 6 = 14$, $d(E) = 10 \le d(C) + 10 = 12$, $d(D) = 8 \le d(C) + 8 = 10$, và đẳng thức xảy ra dọc các cung của cây đường đi: $2 + 1 = 3$, $3 + 5 = 8$, $8 + 2 = 10$, $10 + 3 = 13$. Đường tới $F$ đi qua cả năm cung dù có đường ngắn hơn về số cung ($A \to C \to D \to F$, dài $16$).
+
+</LoiGiai>

@@ -1,0 +1,419 @@
+---
+mo_ta: Đồ thị có trọng số, độ dài đường đi và khoảng cách; thuật toán Dijkstra (bảng nhãn, truy vết, chứng minh tính đúng, vì sao cần trọng số không âm); thuật toán Floyd cho mọi cặp đỉnh; mô hình hoá bài toán thành đường đi ngắn nhất.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c5
+    vi_tri: "Chương 5, §5.1.1 Các ví dụ (sơ đồ mạng, câu hỏi thường gặp trên sơ đồ mạng); §5.3 Các thuật toán tìm kiếm trên đồ thị"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đồ thị, mục Bài toán đường đi ngắn nhất"
+cap_nhat: 2026-12-06
+---
+
+import DijkstraTungBuoc from '../../../../components/tuong-tac/cau-truc-roi-rac/DijkstraTungBuoc.astro';
+import HinhDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+## Trực giác
+
+Ứng dụng chỉ đường cần trả lời: từ đây tới đó, đường nào **tổng quãng đường** (hay thời gian, chi phí) nhỏ nhất? Mỗi con đường giờ có một con số gắn kèm, gọi là **trọng số**, và độ dài một lộ trình là tổng trọng số các cạnh trên đó.
+
+Khi mọi cạnh dài như nhau, BFS (bài trước) đã giải xong: loang theo từng lớp, lớp thứ $k$ là các đỉnh cách $k$ bước. Khi các cạnh dài ngắn khác nhau, ý tưởng vẫn vậy nhưng **loang theo khoảng cách thật**: hãy tưởng tượng đổ nước ở đỉnh nguồn, nước chảy dọc các cạnh với tốc độ đều; đỉnh nào nước tới sớm hơn thì gần hơn. Thuật toán **Dijkstra** mô phỏng đúng điều đó: mỗi lần, trong các đỉnh nước chưa tới, chọn đỉnh có "thời điểm tới dự kiến" sớm nhất, chốt nó lại, rồi cập nhật dự kiến cho các đỉnh kề.
+
+Điều then chốt: khi một đỉnh được chốt, không thể có đường nào khác tới nó ngắn hơn, vì mọi đường khác phải đi qua một đỉnh chưa chốt, mà các đỉnh đó đã xa hơn rồi, và đi tiếp thì **chỉ dài thêm**. Lập luận này cần mọi trọng số **không âm**; có cạnh âm thì "đi tiếp" có thể làm đường ngắn lại, và Dijkstra cho kết quả sai.
+
+Trong khoa học dữ liệu: khoảng cách đường đi ngắn nhất trên đồ thị láng giềng gần nhất xấp xỉ khoảng cách "dọc theo đa tạp" của dữ liệu (thuật toán giảm chiều Isomap); độ trung tâm của một nút trong mạng xã hội (closeness, betweenness) được định nghĩa qua các đường đi ngắn nhất.
+
+## Minh hoạ tương tác
+
+Bấm **Bước sau** để chạy Dijkstra từ đỉnh $1$. Mỗi bước, đỉnh có nhãn nhỏ nhất trong các đỉnh chưa cố định được cố định (tô đậm), rồi các cạnh đi ra từ nó được xét (màu thứ hai) và nhãn của đỉnh kề có thể giảm. Bảng bên dưới ghi lại đúng như cách trình bày bài thi: mỗi dòng một bước, mỗi ô là (nhãn, đỉnh trước).
+Sau khi chạy hết, bấm cạnh $3$–$6$ và tăng trọng số lên $10$ để xem cây đường đi ngắn nhất thay đổi ra sao.
+
+<DijkstraTungBuoc
+  dinh={['1', '2', '3', '4', '5', '6']}
+  canh={[['1', '2', 7], ['1', '3', 9], ['1', '6', 14], ['2', '3', 10], ['2', '4', 15], ['3', '4', 11], ['3', '6', 2], ['4', '5', 6], ['5', '6', 9]]}
+  vi_tri={[[40, 170], [110, 45], [160, 145], [295, 55], [320, 205], [185, 232]]}
+/>
+
+## Định nghĩa
+
+### Đồ thị có trọng số và khoảng cách
+
+<DinhNghia tieu_de="đồ thị có trọng số, độ dài, khoảng cách">
+
+Một **đồ thị có trọng số** là đồ thị $G = (V, E)$ cùng một hàm $w : E \to \mathbb{R}$; $w(e)$ là **trọng số** (độ dài, chi phí) của cạnh $e$.
+
+- **Độ dài** của đường đi $P = v_0, e_1, v_1, \dots, e_k, v_k$ là $w(P) = \sum_{i=1}^{k} w(e_i)$.
+- **Khoảng cách** từ $s$ đến $t$: $d(s, t) = \min\{ w(P) : P \text{ là đường đi từ } s \text{ đến } t \}$, với quy ước $d(s, t) = \infty$ nếu không có đường đi và $d(s, s) = 0$. Một đường đi đạt giá trị nhỏ nhất gọi là **đường đi ngắn nhất**.
+- Nếu mọi trọng số bằng $1$, độ dài là số cạnh và ta trở về khoảng cách của bài trước (tìm bằng BFS).
+
+Với đồ thị có hướng, đường đi phải theo chiều cung. Cạnh song song chỉ cần giữ cạnh nhẹ nhất.
+
+</DinhNghia>
+
+<TinhChat tieu_de="hai tính chất nền">
+
+Giả sử mọi trọng số không âm.
+
+1. **Tồn tại và sơ cấp.** Nếu có đường đi từ $s$ đến $t$ thì có đường đi ngắn nhất, và có thể chọn nó sơ cấp. Thật vậy, cắt bỏ một vòng (đoạn giữa hai lần ghé cùng một đỉnh) không làm độ dài tăng vì vòng có độ dài $\ge 0$; mà số đường đi sơ cấp là hữu hạn nên có đường ngắn nhất.
+2. **Đoạn con của đường ngắn nhất cũng ngắn nhất.** Nếu $P$ là đường đi ngắn nhất từ $s$ đến $t$ và đi qua $u$, thì đoạn của $P$ từ $s$ đến $u$ là một đường đi ngắn nhất từ $s$ đến $u$. (Nếu có đường ngắn hơn từ $s$ tới $u$, thay đoạn đầu của $P$ bằng nó được đường từ $s$ tới $t$ ngắn hơn $P$.) Hệ quả: với mọi cạnh $uv$, $d(s, v) \le d(s, u) + w(uv)$ (bất đẳng thức tam giác).
+
+</TinhChat>
+
+### Thuật toán Dijkstra
+
+<DinhNghia tieu_de="thuật toán Dijkstra">
+
+**Đầu vào:** đồ thị (vô hướng hoặc có hướng) với trọng số **không âm**, đỉnh nguồn $s$. **Đầu ra:** $d(s, v)$ và một đường đi ngắn nhất tới mọi đỉnh $v$.
+
+Mỗi đỉnh $v$ mang một **nhãn** $(L(v), \mathrm{tr}(v))$: độ dài đường đi tốt nhất đã tìm thấy và đỉnh đứng ngay trước $v$ trên đường đó.
+
+1. **Khởi tạo:** $L(s) = 0$; $L(v) = \infty$ với $v \ne s$. Tập đỉnh đã cố định $T = \varnothing$.
+2. **Lặp** cho tới khi mọi đỉnh chưa cố định đều có nhãn $\infty$:
+   - chọn $u \notin T$ có $L(u)$ **nhỏ nhất**, đưa $u$ vào $T$ (cố định nhãn của $u$);
+   - với mỗi cạnh $uv$ (cung $u \to v$) mà $v \notin T$: nếu $L(u) + w(uv) < L(v)$ thì đặt $L(v) = L(u) + w(uv)$ và $\mathrm{tr}(v) = u$ (phép **nới lỏng** cạnh).
+3. Khi dừng, $L(v) = d(s, v)$. Đường đi ngắn nhất tới $v$ đọc ngược: $v, \mathrm{tr}(v), \mathrm{tr}(\mathrm{tr}(v)), \dots, s$.
+
+Các cạnh $\mathrm{tr}(v)\,v$ tạo thành một cây gốc $s$ chứa một đường đi ngắn nhất tới mọi đỉnh: **cây đường đi ngắn nhất**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính đúng của Dijkstra">
+
+Nếu mọi trọng số không âm thì khi một đỉnh $u$ được cố định, $L(u) = d(s, u)$.
+
+**Chứng minh.** Trước hết, mỗi nhãn hữu hạn $L(v)$ luôn là độ dài của một đường đi thật từ $s$ tới $v$ (đường lần theo $\mathrm{tr}$), nên luôn có $L(v) \ge d(s, v)$.
+
+Giả sử phản chứng $u$ là đỉnh **đầu tiên** được cố định mà $L(u) > d(s, u)$. Khi đó $u \ne s$ và có đường đi ngắn nhất $P$ từ $s$ tới $u$ (vì $d(s, u) < L(u)$ nên $d(s,u)$ hữu hạn). Đi dọc $P$ từ $s$, gọi $y$ là đỉnh đầu tiên chưa được cố định (lúc $u$ sắp được chọn) và $x$ là đỉnh đứng ngay trước $y$ trên $P$; $x$ đã được cố định nên $L(x) = d(s, x)$ (do $u$ là đỉnh sai đầu tiên). Khi cố định $x$, cạnh $xy$ đã được nới lỏng, nên
+
+$$
+L(y) \le L(x) + w(xy) = d(s, x) + w(xy) = d(s, y) \le d(s, u) < L(u).
+$$
+
+Đẳng thức $d(s, x) + w(xy) = d(s, y)$ là tính chất đoạn con của đường ngắn nhất; bất đẳng thức $d(s, y) \le d(s, u)$ đúng vì đoạn từ $y$ tới $u$ trên $P$ có độ dài $\ge 0$ (**đây là chỗ dùng trọng số không âm**). Vậy $y$ chưa cố định mà có nhãn nhỏ hơn $L(u)$, trái với cách chọn $u$. $\blacksquare$
+
+Với $n$ đỉnh, mỗi lần chọn đỉnh nhãn nhỏ nhất bằng cách quét mất $O(n)$, tổng cộng $O(n^2)$; dùng hàng đợi ưu tiên (đống) thì còn $O((n + m)\log n)$.
+
+</DinhLy>
+
+<LuuY tieu_de="trình bày bằng bảng">
+
+Khi làm bằng tay, kẻ bảng: mỗi cột một đỉnh, mỗi dòng một bước; ô ghi $(L(v), \mathrm{tr}(v))$, đánh dấu đỉnh được cố định ở dòng đó (ví dụ bằng dấu $*$), các ô của đỉnh đã cố định từ trước để trống. Nếu hai đỉnh có cùng nhãn nhỏ nhất, chọn đỉnh nào cũng được (thường theo thứ tự chữ cái); khoảng cách cuối cùng không đổi, chỉ cây đường đi có thể khác.
+
+</LuuY>
+
+### Thuật toán Floyd
+
+<DinhNghia tieu_de="thuật toán Floyd (Floyd–Warshall)">
+
+Tìm khoảng cách giữa **mọi cặp** đỉnh $v_1, \dots, v_n$. Gọi $D^{(k)}_{ij}$ là độ dài đường đi ngắn nhất từ $v_i$ tới $v_j$ mà các đỉnh trung gian chỉ lấy trong $\{v_1, \dots, v_k\}$.
+
+- $D^{(0)}_{ij} = 0$ nếu $i = j$; $= w(v_iv_j)$ nếu có cạnh (cung); $= \infty$ nếu không.
+- $D^{(k)}_{ij} = \min\big(D^{(k-1)}_{ij},\ D^{(k-1)}_{ik} + D^{(k-1)}_{kj}\big)$ với $k = 1, \dots, n$: hoặc không đi qua $v_k$, hoặc đi qua $v_k$ đúng một lần.
+
+$D^{(n)}$ là ma trận khoảng cách. Thời gian $O(n^3)$. Floyd vẫn đúng khi có cạnh âm, miễn là **không có chu trình âm**; nếu cuối cùng có $D^{(n)}_{ii} < 0$ thì đồ thị có chu trình âm (khi đó "đường đi ngắn nhất" không xác định, vì đi vòng mãi thì độ dài giảm mãi).
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="chạy Dijkstra bằng bảng">
+
+Đồ thị vô hướng có đỉnh $s, a, b, c, t$ và các cạnh $sa = 4$, $sb = 2$, $ab = 1$, $ac = 5$, $bc = 8$, $bt = 10$, $ct = 2$. Tìm đường đi ngắn nhất từ $s$ tới mọi đỉnh.
+
+<HinhDoThi dinh={['s', 'a', 'b', 'c', 't']} canh={[['s', 'a', 4], ['s', 'b', 2], ['a', 'b', 1], ['a', 'c', 5], ['b', 'c', 8], ['b', 't', 10], ['c', 't', 2]]} vi_tri={[[40, 130], [150, 45], [150, 215], [280, 45], [320, 200]]} trong_so />
+
+**Lời giải.** Bảng nhãn (ô: $(L, \mathrm{tr})$; $*$: cố định ở bước đó; — : đã cố định trước):
+
+| Bước | Cố định | $s$ | $a$ | $b$ | $c$ | $t$ |
+|---|---|---|---|---|---|---|
+| 0 | | $(0, -)$ | $\infty$ | $\infty$ | $\infty$ | $\infty$ |
+| 1 | $s$ | $(0, -)^*$ | $(4, s)$ | $(2, s)$ | $\infty$ | $\infty$ |
+| 2 | $b$ | — | $(3, b)$ | $(2, s)^*$ | $(10, b)$ | $(12, b)$ |
+| 3 | $a$ | — | $(3, b)^*$ | — | $(8, a)$ | $(12, b)$ |
+| 4 | $c$ | — | — | — | $(8, a)^*$ | $(10, c)$ |
+| 5 | $t$ | — | — | — | — | $(10, c)^*$ |
+
+Giải thích vài bước: ở bước 2, cố định $b$ (nhãn $2$ nhỏ nhất), nới lỏng: $a$: $2 + 1 = 3 < 4$ nên giảm, $\mathrm{tr}(a) = b$; $c$: $2 + 8 = 10$; $t$: $2 + 10 = 12$. Ở bước 3, $a$: $3 + 5 = 8 < 10$ nên $c$ giảm. Ở bước 4, $t$: $8 + 2 = 10 < 12$.
+
+**Kết quả:** $d(s, a) = 3$ ($s, b, a$), $d(s, b) = 2$ ($s, b$), $d(s, c) = 8$ ($s, b, a, c$), $d(s, t) = 10$ ($s, b, a, c, t$). Đường đi tới $t$ dùng $4$ cạnh dù có đường chỉ $2$ cạnh ($s, b, t$, dài $12$): ít cạnh không có nghĩa là ngắn.
+
+</ViDu>
+
+<ViDu tieu_de="Dijkstra sai khi có cạnh âm">
+
+Đồ thị có hướng với các cung $s \to a$ (trọng số $2$), $s \to b$ ($3$), $b \to a$ ($-2$). Chạy Dijkstra từ $s$.
+
+**Lời giải.** Cố định $s$: $L(a) = 2$, $L(b) = 3$. Cố định $a$ (nhãn $2$ nhỏ nhất). Cố định $b$; cung $b \to a$ trỏ tới đỉnh đã cố định nên không được xét. Dijkstra báo $d(s, a) = 2$, nhưng đường $s, b, a$ dài $3 + (-2) = 1 < 2$.
+
+Chỗ hỏng chính là bất đẳng thức $d(s, y) \le d(s, u)$ trong chứng minh: đi tiếp từ $b$ làm đường **ngắn đi**. Với cạnh âm (không có chu trình âm), dùng thuật toán Floyd, hoặc thuật toán Bellman–Ford (nới lỏng mọi cạnh, lặp $n - 1$ lần).
+
+</ViDu>
+
+<ViDu tieu_de="Floyd trên đồ thị có cung âm">
+
+Đồ thị có hướng trên $1, 2, 3, 4$ với các cung $1 \to 2$ ($3$), $1 \to 3$ ($8$), $2 \to 3$ ($-2$), $2 \to 4$ ($7$), $3 \to 4$ ($1$), $4 \to 1$ ($2$). Tìm ma trận khoảng cách.
+
+**Lời giải.**
+
+**Bước 0.** $D^{(0)}$ từ các cung (hàng là đỉnh đầu):
+
+$$
+D^{(0)} = \begin{pmatrix} 0 & 3 & 8 & \infty \\ \infty & 0 & -2 & 7 \\ \infty & \infty & 0 & 1 \\ 2 & \infty & \infty & 0 \end{pmatrix}.
+$$
+
+**Bước 1 (cho phép đi qua $1$).** Chỉ hàng $4$ đổi, vì chỉ $4 \to 1$ đi vào $1$: $D_{42} = 2 + 3 = 5$, $D_{43} = 2 + 8 = 10$.
+
+**Bước 2 (qua $2$).** $D_{13} = \min(8, 3 + (-2)) = 1$, $D_{14} = \min(\infty, 3 + 7) = 10$, $D_{43} = \min(10, 5 + (-2)) = 3$, $D_{44}$ không đổi.
+
+**Bước 3 (qua $3$).** $D_{14} = \min(10, 1 + 1) = 2$, $D_{24} = \min(7, -2 + 1) = -1$, $D_{44} = \min(0, 3 + 1) = 0$.
+
+**Bước 4 (qua $4$).** $D_{21} = \min(\infty, -1 + 2) = 1$, $D_{31} = 1 + 2 = 3$, $D_{32} = 1 + 5 = 6$. Kết quả:
+
+$$
+D^{(4)} = \begin{pmatrix} 0 & 3 & 1 & 2 \\ 1 & 0 & -2 & -1 \\ 3 & 6 & 0 & 1 \\ 2 & 5 & 3 & 0 \end{pmatrix}.
+$$
+
+Đường chéo toàn $0$, không có chu trình âm. Ví dụ $d(2, 1) = 1$ ứng với $2 \to 3 \to 4 \to 1$: $-2 + 1 + 2 = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="đường tin cậy nhất: đổi tích thành tổng">
+
+Mỗi đường truyền có xác suất hoạt động độc lập: $s$–$a$: $0{,}9$; $a$–$t$: $0{,}8$; $s$–$b$: $0{,}95$; $b$–$t$: $0{,}7$; $a$–$b$: $0{,}9$. Tìm đường từ $s$ tới $t$ có xác suất thông suốt (tích các xác suất) lớn nhất.
+
+**Lời giải.**
+
+**Bước 1: chuyển bài toán.** Cực đại tích $\prod p_e$ tương đương cực tiểu $-\ln \prod p_e = \sum (-\ln p_e)$. Đặt trọng số $w(e) = -\ln p_e \ge 0$ (vì $0 < p_e \le 1$), bài toán thành đường đi ngắn nhất với trọng số không âm, dùng được Dijkstra.
+
+**Bước 2: trọng số.** $-\ln 0{,}9 \approx 0{,}105$; $-\ln 0{,}8 \approx 0{,}223$; $-\ln 0{,}95 \approx 0{,}051$; $-\ln 0{,}7 \approx 0{,}357$.
+
+**Bước 3: so sánh** (đồ thị nhỏ, liệt kê đủ bốn đường sơ cấp): $s, a, t$: $0{,}328$; $s, b, t$: $0{,}408$; $s, a, b, t$: $0{,}567$; $s, b, a, t$: $0{,}379$. Nhỏ nhất là $s, a, t$, xác suất $0{,}9 \cdot 0{,}8 = 0{,}72$.
+
+Mẹo lấy $-\ln$ để biến tích xác suất thành tổng chi phí xuất hiện khắp nơi trong học máy (hàm mất mát log, thuật toán Viterbi tìm dãy trạng thái có xác suất lớn nhất).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trong đồ thị của phần minh hoạ (cạnh $12 = 7$, $13 = 9$, $16 = 14$, $23 = 10$, $24 = 15$, $34 = 11$, $36 = 2$, $45 = 6$, $56 = 9$), đường đi $1, 3, 6, 5$ có độ dài bao nhiêu?
+
+<DapSo gia_tri="20" />
+
+<LoiGiai>
+
+**Bước 1.** Các cạnh trên đường: $13$, $36$, $65$ với trọng số $9$, $2$, $9$.
+
+**Bước 2.** Độ dài $9 + 2 + 9 = 20$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tam giác $a, b, c$ có $w(ab) = 5$, $w(bc) = 2$, $w(ac) = 8$. Tính $d(a, c)$.
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Có hai đường đi sơ cấp từ $a$ tới $c$: trực tiếp (dài $8$) và qua $b$ (dài $5 + 2 = 7$).
+
+**Bước 2.** $d(a, c) = \min(8, 7) = 7$. Cạnh nối trực tiếp chưa chắc là đường ngắn nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Đồ thị có hướng với các cung $s \to a$ ($1$), $s \to b$ ($4$), $a \to b$ ($2$), $a \to c$ ($6$), $b \to c$ ($3$), $b \to d$ ($5$), $c \to d$ ($1$), $c \to t$ ($2$), $d \to t$ ($1$). Chạy Dijkstra từ $s$ (khi bằng nhau chọn theo thứ tự chữ cái). Thứ tự các đỉnh được cố định là:
+
+<TracNghiem lua_chon={['s, a, b, c, d, t', 's, a, b, d, c, t', 's, a, c, b, d, t', 's, b, a, c, d, t']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Cố định $s$: $L(a) = 1$, $L(b) = 4$.
+
+**Bước 2.** Cố định $a$ ($1$): $L(b) = \min(4, 1 + 2) = 3$, $L(c) = 1 + 6 = 7$.
+
+**Bước 3.** Cố định $b$ ($3$): $L(c) = \min(7, 3 + 3) = 6$, $L(d) = 3 + 5 = 8$.
+
+**Bước 4.** Cố định $c$ ($6$): $L(d) = \min(8, 6 + 1) = 7$, $L(t) = 6 + 2 = 8$.
+
+**Bước 5.** Cố định $d$ ($7$): $L(t) = \min(8, 7 + 1) = 8$, không đổi. Cuối cùng cố định $t$ ($8$).
+
+Thứ tự: $s, a, b, c, d, t$; $d(s, t) = 8$ theo đường $s, a, b, c, t$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Đồ thị vô hướng có cạnh $AB = 2$, $AC = 5$, $BC = 2$, $BD = 7$, $CD = 1$, $CE = 6$, $DE = 2$, $DF = 8$, $EF = 3$. Tìm $d(A, F)$ bằng Dijkstra.
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+| Bước | Cố định | $B$ | $C$ | $D$ | $E$ | $F$ |
+|---|---|---|---|---|---|---|
+| 1 | $A$ | $(2, A)$ | $(5, A)$ | $\infty$ | $\infty$ | $\infty$ |
+| 2 | $B$ | $*$ | $(4, B)$ | $(9, B)$ | $\infty$ | $\infty$ |
+| 3 | $C$ | — | $*$ | $(5, C)$ | $(10, C)$ | $\infty$ |
+| 4 | $D$ | — | — | $*$ | $(7, D)$ | $(13, D)$ |
+| 5 | $E$ | — | — | — | $*$ | $(10, E)$ |
+| 6 | $F$ | — | — | — | — | $*$ |
+
+**Kết luận.** $d(A, F) = 10$; truy vết $F \leftarrow E \leftarrow D \leftarrow C \leftarrow B \leftarrow A$: đường $A, B, C, D, E, F$ dài $2 + 2 + 1 + 2 + 3 = 10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Lưới $3 \times 3$ điểm (đỉnh là các điểm $(i, j)$ với $0 \le i, j \le 2$, cạnh nối hai điểm kề nhau theo hàng hoặc cột, mọi cạnh dài $1$). Có bao nhiêu đường đi ngắn nhất từ $(0, 0)$ tới $(2, 2)$?
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1: khoảng cách.** Mỗi cạnh làm tổng $i + j$ thay đổi đúng $1$, nên mọi đường từ $(0, 0)$ (tổng $0$) tới $(2, 2)$ (tổng $4$) có ít nhất $4$ cạnh; đường đi sang phải $2$ lần, lên $2$ lần đạt đúng $4$. Vậy $d = 4$.
+
+**Bước 2: đếm.** Một đường dài $4$ phải tăng tổng ở mọi bước, tức chỉ gồm các bước "phải" ($i$ tăng) và "lên" ($j$ tăng), đúng $2$ bước mỗi loại. Số cách xếp là $C_4^2 = 6$.
+
+**Kiểm tra bằng cách đếm tiến (như Dijkstra đếm đường):** số đường ngắn nhất tới $(i, j)$ bằng tổng số đường tới $(i-1, j)$ và $(i, j-1)$: các hàng $1, 1, 1$; $1, 2, 3$; $1, 3, 6$. Ô cuối là $6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Với đồ thị của ví dụ Floyd (cung $1 \to 2$: $3$, $1 \to 3$: $8$, $2 \to 3$: $-2$, $2 \to 4$: $7$, $3 \to 4$: $1$, $4 \to 1$: $2$), đổi trọng số cung $4 \to 1$ thành $-3$ rồi chạy Floyd. Phần tử $D^{(4)}_{11}$ của ma trận cuối bằng bao nhiêu? Đồ thị khi đó có chu trình âm không?
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1: các bước $k = 1, 2, 3$.** Cung vào $1$ chỉ có $4 \to 1$ nên ở bước $1$ chỉ hàng $4$ đổi: $D_{41} = -3$, $D_{42} = -3 + 3 = 0$, $D_{43} = -3 + 8 = 5$. Bước $2$: $D_{13} = 3 - 2 = 1$, $D_{14} = 3 + 7 = 10$, $D_{43} = \min(5, 0 - 2) = -2$. Bước $3$: $D_{14} = \min(10, 1 + 1) = 2$, $D_{24} = -2 + 1 = -1$. Trong các bước này $D_{11}$ vẫn bằng $0$ (chưa có đường nào quay về $1$ mà chỉ dùng trung gian trong $\{1, 2, 3\}$).
+
+**Bước 2: bước $k = 4$.** $D^{(4)}_{11} = \min\big(D^{(3)}_{11},\ D^{(3)}_{14} + D^{(3)}_{41}\big) = \min(0,\ 2 - 3) = -1$.
+
+**Bước 3: kết luận.** Phần tử đường chéo âm nên **có** chu trình âm: đó là $1 \to 2 \to 3 \to 4 \to 1$ với độ dài $3 - 2 + 1 - 3 = -1$. Đi vòng này $k$ lần thì độ dài giảm $k$, nên khoảng cách giữa các đỉnh trên vòng không xác định.
+
+**Đối chiếu.** Với trọng số ban đầu $2$, cùng chu trình dài $3 - 2 + 1 + 2 = 4 > 0$, và $D^{(4)}_{11} = 0$ như ví dụ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh: nếu mọi trọng số không âm và $P$ là một đường đi ngắn nhất từ $s$ tới $t$ đi qua các đỉnh $u$ rồi $v$ (theo thứ tự đó), thì đoạn của $P$ từ $u$ tới $v$ là một đường đi ngắn nhất từ $u$ tới $v$.
+
+<LoiGiai>
+
+**Bước 1: tách $P$.** Viết $P = P_1 P_2 P_3$ với $P_1$ từ $s$ tới $u$, $P_2$ từ $u$ tới $v$, $P_3$ từ $v$ tới $t$; $w(P) = w(P_1) + w(P_2) + w(P_3)$.
+
+**Bước 2: phản chứng.** Giả sử có đường đi $Q$ từ $u$ tới $v$ với $w(Q) < w(P_2)$. Ghép $P_1 Q P_3$ được một đường đi (theo nghĩa rộng, có thể lặp đỉnh) từ $s$ tới $t$ có độ dài $w(P_1) + w(Q) + w(P_3) < w(P)$.
+
+**Bước 3.** Nếu đường ghép có lặp đỉnh, cắt bỏ các vòng: vì trọng số không âm, độ dài không tăng, được một đường đi sơ cấp từ $s$ tới $t$ ngắn hơn $P$. Mâu thuẫn với $P$ ngắn nhất. $\blacksquare$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Xác suất hoạt động (độc lập) của các đường truyền: $s$–$a$: $0{,}8$; $a$–$t$: $0{,}9$; $s$–$b$: $0{,}9$; $b$–$t$: $0{,}85$; $a$–$b$: $0{,}95$. Xác suất thông suốt lớn nhất của một đường từ $s$ tới $t$ là bao nhiêu?
+
+<DapSo gia_tri="0,7695" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1: liệt kê bốn đường sơ cấp và tích xác suất.**
+
+- $s, a, t$: $0{,}8 \cdot 0{,}9 = 0{,}72$;
+- $s, b, t$: $0{,}9 \cdot 0{,}85 = 0{,}765$;
+- $s, a, b, t$: $0{,}8 \cdot 0{,}95 \cdot 0{,}85 = 0{,}646$;
+- $s, b, a, t$: $0{,}9 \cdot 0{,}95 \cdot 0{,}9 = 0{,}7695$.
+
+**Bước 2.** Lớn nhất là $0{,}7695$ theo đường $s, b, a, t$: đường dài hơn (ba cạnh) lại tin cậy hơn.
+
+**Kiểm tra bằng Dijkstra với $w = -\ln p$.** $-\ln 0{,}9 \approx 0{,}1054$, $-\ln 0{,}95 \approx 0{,}0513$, $-\ln 0{,}85 \approx 0{,}1625$, $-\ln 0{,}8 \approx 0{,}2231$. Từ $s$: $L(b) = 0{,}1054$, $L(a) = \min(0{,}2231;\ 0{,}1054 + 0{,}0513) = 0{,}1567$, $L(t) = \min(0{,}1054 + 0{,}1625;\ 0{,}1567 + 0{,}1054) = \min(0{,}2679;\ 0{,}2621) = 0{,}2621$; $e^{-0{,}2621} \approx 0{,}7695$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Một bạn đề xuất: "để Dijkstra chạy được với cạnh âm, cộng thêm cùng một hằng số $c$ vào mọi trọng số cho tất cả không âm, tìm đường ngắn nhất rồi trừ lại". Cách này có đúng không?
+
+<TracNghiem lua_chon={['Đúng, vì mọi đường đều tăng cùng một lượng', 'Sai, vì đường nhiều cạnh bị cộng nhiều hơn đường ít cạnh']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1: phân tích.** Cộng $c$ vào mỗi cạnh làm một đường $k$ cạnh tăng thêm $kc$. Đường nhiều cạnh bị "phạt" nặng hơn, nên thứ tự độ dài giữa các đường có thể đảo.
+
+**Bước 2: phản ví dụ.** Đồ thị có hướng: $s \to t$ ($1$), $s \to a$ ($1$), $a \to t$ ($-1$). Đường ngắn nhất thật là $s, a, t$ dài $0$. Cộng $c = 1$: $s \to t$ thành $2$, $s \to a$ thành $2$, $a \to t$ thành $0$; đường $s, t$ dài $2$, đường $s, a, t$ dài $2$: hoà. Cộng $c = 2$: $s, t$ dài $3$, $s, a, t$ dài $4$: thuật toán chọn $s, t$, sai.
+
+Kết luận: sai. (Có một cách đổi trọng số đúng, dùng "thế" $h(v)$ ở mỗi đỉnh: $w'(uv) = w(uv) + h(u) - h(v)$, mọi đường từ $s$ tới $t$ thay đổi cùng một lượng $h(s) - h(t)$; đó là ý tưởng của thuật toán Johnson.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Đồ thị vô hướng có cạnh $sa = 1$, $sb = 1$, $ac = 1$, $bc = 1$, $cd = 2$, $ce = 1$, $dt = 1$, $et = 2$. Có bao nhiêu đường đi ngắn nhất từ $s$ tới $t$? Nêu cách sửa Dijkstra để đếm số đường đi ngắn nhất.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1: khoảng cách.** Dijkstra từ $s$: $d(a) = d(b) = 1$, $d(c) = 2$, $d(e) = 3$, $d(d) = 4$, $d(t) = \min(4 + 1, 3 + 2) = 5$.
+
+**Bước 2: cách đếm.** Gọi $N(v)$ là số đường đi ngắn nhất từ $s$ tới $v$. Đường ngắn nhất tới $v$ có cạnh cuối $uv$ thoả $d(u) + w(uv) = d(v)$, và đoạn trước đó là đường ngắn nhất tới $u$ (tính chất đoạn con). Vậy $N(s) = 1$ và $N(v) = \sum N(u)$, lấy tổng trên các $u$ kề $v$ với $d(u) + w(uv) = d(v)$. Trong Dijkstra: khi nới lỏng mà nhãn **giảm** thì đặt $N(v) = N(u)$; khi nhãn **bằng** thì cộng $N(v) \mathrel{+}= N(u)$ (cần trọng số dương để thứ tự cố định đúng).
+
+**Bước 3: áp dụng.** $N(a) = N(b) = 1$; $N(c) = N(a) + N(b) = 2$; $N(e) = N(c) = 2$ ($2 + 1 = 3$); $N(d) = N(c) = 2$ ($2 + 2 = 4$); $N(t) = N(d) + N(e) = 4$ (cả $4 + 1$ và $3 + 2$ đều bằng $5$).
+
+**Kiểm tra bằng liệt kê.** $s \to \{a, b\} \to c$ có $2$ cách; $c \to t$ qua $d$ ($2 + 1 = 3$) hoặc qua $e$ ($1 + 2 = 3$): $2$ cách. Tổng $2 \cdot 2 = 4$ đường, mỗi đường dài $5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cố định đỉnh vừa được cập nhật thay vì đỉnh có nhãn nhỏ nhất">
+
+Mỗi bước phải chọn đỉnh có nhãn nhỏ nhất trong **tất cả** các đỉnh chưa cố định, không phải đỉnh kề với đỉnh vừa cố định hay đỉnh vừa giảm nhãn. Chọn sai làm mất tính đúng (chứng minh dựa đúng vào lựa chọn này).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên ghi đỉnh trước, hoặc chỉ ghi khoảng cách">
+
+Đề thường hỏi cả **đường đi**. Nếu chỉ ghi $L(v)$ thì cuối cùng không truy vết được. Ghi cặp $(L(v), \mathrm{tr}(v))$ và cập nhật cả hai mỗi khi nhãn giảm.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Dijkstra khi có cạnh âm">
+
+Dijkstra chỉ đúng khi mọi trọng số không âm (xem Ví dụ 2). Khi có cạnh âm, dùng Floyd hoặc Bellman–Ford; khi có chu trình âm, bài toán đường đi ngắn nhất không có nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="đi theo chiều ngược của cung">
+
+Với đồ thị có hướng, chỉ nới lỏng cung **đi ra** từ đỉnh vừa cố định. Cung $C \to B$ cho phép đi từ $C$ tới $B$, không cho đi từ $B$ tới $C$.
+
+</SaiLam>

@@ -1,0 +1,40 @@
+---
+bai: [giai-tich-so/phuong-trinh-vi-phan/euler]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2.5
+bo_de: bo-007
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2018-2019-hk1
+---
+
+Cho bài toán Cauchy:
+$$
+\begin{cases}
+y'(x) = xy^2 + 0{,}2, \\
+y(0) = 0{,}1.
+\end{cases}
+$$
+
+a. Áp dụng phương pháp Euler, $h = 0{,}1$, tính gần đúng $y(0{,}2) \approx$ (1), $y(0{,}6) \approx$ (2). Từ đó suy ra $y'(0{,}2) \approx$ (3).
+
+b. Áp dụng phương pháp Euler cải tiến, $h = 0{,}1$, tính gần đúng $y(0{,}2) \approx$ (4), $y(0{,}5) \approx$ (5).
+
+<LoiGiai>
+
+Đặt $f(x, y) = xy^2 + 0{,}2$, với $x_0 = 0, y_0 = 0{,}1, h = 0{,}1$.
+
+**a) Phương pháp Euler ($h = 0{,}1$).**
+- $n = 0$: $f(0; 0{,}1) = 0{,}2 \implies y_1 = 0{,}1 + 0{,}1 \cdot 0{,}2 = 0{,}12$.
+- $n = 1$: $f(0{,}1; 0{,}12) = 0{,}00144 + 0{,}2 = 0{,}20144 \implies y_2 = y(0{,}2) \approx 0{,}140144 \approx 0{,}140$.
+- Đạo hàm: $y'(0{,}2) \approx f(0{,}2; 0{,}140144) \approx 0{,}2 \cdot 0{,}140144^2 + 0{,}2 \approx 0{,}2039$.
+- Tiếp tục tới $n = 5$: $y_3 = 0{,}160537$, $y_4 = 0{,}181310$, $y_5 = 0{,}202625$, $y_6 = y(0{,}6) \approx 0{,}224678 \approx 0{,}2246$.
+
+**b) Phương pháp Euler cải tiến ($h = 0{,}1$).**
+- Bước 1 ($0 \to 0{,}1$): $k_1 = 0{,}2$, $\tilde{y}_1 = 0{,}12$, $k_2 = 0{,}20144 \implies y_1 = 0{,}120072$.
+- Bước 2 ($0{,}1 \to 0{,}2$): $k_1 = 0{,}201442$, $\tilde{y}_2 = 0{,}140216$, $k_2 = 0{,}203932 \implies y_2 \approx 0{,}140341 \approx 0{,}1403$.
+- Tiếp tục ba bước nữa thu được $y_3 = 0{,}160949$, $y_4 = 0{,}182008$, $y_5 = y(0{,}5) \approx 0{,}203669 \approx 0{,}2036$.
+
+Đáp số: (1) $0{,}140$; (2) $0{,}2246$; (3) $0{,}2039$; (4) $0{,}1403$; (5) $0{,}2036$.
+
+</LoiGiai>

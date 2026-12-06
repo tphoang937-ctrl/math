@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan]
+muc: thong-hieu
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ck-2
+---
+
+Xét $C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục đi từ $[0, 1]$ vào $\mathbb{R}$, với chuẩn $\|\cdot\|_\infty : C[0, 1] \to \mathbb{R}$ được xác định bởi:
+
+$$
+\|x\|_\infty = \sup_{t \in [0,1]} |x(t)|, \quad \text{với } x \in C[0, 1].
+$$
+
+Chứng minh rằng $N = \big\{x \in C[0, 1] \,\big|\, \min_{t \in [0,1]} x(t) > -2\big\}$ là một tập mở.
+
+<LoiGiai>
+
+**Bước 1 (chọn bán kính).** Lấy $x \in N$. Vì $x$ liên tục trên đoạn đóng nên $m = \min_{[0,1]} x(t)$ tồn tại, và $m > -2$. Đặt $r = m + 2 > 0$.
+
+**Bước 2 (hình cầu nằm trong N).** Lấy $y$ với $\|y - x\|_\infty < r$. Với mọi $t \in [0, 1]$:
+
+$$
+y(t) \ge x(t) - |y(t) - x(t)| > x(t) - r \ge m - r = -2 .
+$$
+
+**Bước 3 (chuyển sang min).** $y$ liên tục nên đạt min tại một điểm $t_0$; theo Bước 2, $\min y = y(t_0) > -2$. Vậy $y \in N$. (Chỗ này cần "đạt min": chỉ có $y(t) > -2$ với mọi $t$ thì inf có thể bằng $-2$; vì $y$ liên tục trên đoạn đóng nên inf là min.)
+
+**Kết luận.** $B(x, r) \subset N$ với mọi $x \in N$, nên $N$ là tập mở trong $(C[0,1], \|\cdot\|_\infty)$.
+
+</LoiGiai>

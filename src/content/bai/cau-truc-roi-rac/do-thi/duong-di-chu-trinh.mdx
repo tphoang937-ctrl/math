@@ -1,0 +1,447 @@
+---
+mo_ta: Đường đi và chu trình Euler (đi qua mọi cạnh đúng một lần), định lý Euler cho đồ thị vô hướng và có hướng, thuật toán Hierholzer và Fleury; đường đi và chu trình Hamilton (đi qua mọi đỉnh đúng một lần), điều kiện đủ Dirac và Ore, các dấu hiệu không Hamilton.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c5
+    vi_tri: "Chương 5, §5.1.1 Các ví dụ (vẽ một nét, đường đi của người phát hàng); §5.2.4 Đường và chu trình trong đồ thị"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đồ thị, mục Đường đi Euler và đường đi Hamilton"
+cap_nhat: 2026-12-06
+---
+
+import EulerHamilton from '../../../../components/tuong-tac/cau-truc-roi-rac/EulerHamilton.astro';
+import HinhDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+## Trực giác
+
+Hai câu đố nghe rất giống nhau nhưng khác hẳn về bản chất:
+
+- **Vẽ một nét**: có vẽ được hình phong bì mà không nhấc bút, không tô lại nét nào không? Đây là câu hỏi đi qua **mọi cạnh** đúng một lần, gọi là bài toán **Euler**. Người đưa thư muốn đi hết mọi con phố mà không lặp phố nào cũng hỏi đúng câu này.
+- **Đi một vòng qua mọi thành phố**: có lộ trình nào ghé **mọi đỉnh** đúng một lần rồi về chỗ cũ không? Đây là bài toán **Hamilton**, cốt lõi của bài toán người du lịch (tìm vòng ngắn nhất qua mọi thành phố).
+
+Bài toán Euler có lời giải gọn đến bất ngờ. Mỗi lần đi **qua** một đỉnh, ta dùng một cạnh để vào và một cạnh để ra, tức "tiêu" hai cạnh của đỉnh đó. Nên nếu một đỉnh có số lẻ cạnh thì nó chỉ có thể là điểm xuất phát hoặc điểm kết thúc. Chỉ cần đếm đỉnh bậc lẻ: $0$ đỉnh thì vẽ được và khép kín; $2$ đỉnh thì vẽ được, bắt đầu ở đỉnh lẻ này và kết thúc ở đỉnh lẻ kia; nhiều hơn thì không thể.
+
+Bài toán Hamilton thì ngược lại: **chưa ai biết** một tiêu chuẩn kiểm tra nhanh tương tự, và người ta tin rằng không có (đây là một bài toán NP-đầy đủ). Ta chỉ có những **điều kiện đủ** (nhiều cạnh thì chắc chắn có, như định lý Dirac, Ore) và vài **dấu hiệu chứng tỏ không có**.
+
+Một ví dụ đẹp về sự khác biệt đó trong tin sinh học: khi ghép các đoạn đọc ngắn thành bộ gen, cách mô hình "mỗi đoạn đọc là một đỉnh" dẫn tới bài toán Hamilton (rất khó), còn cách "mỗi đoạn đọc là một cạnh" của đồ thị de Bruijn dẫn tới bài toán Euler (giải trong thời gian tuyến tính). Các phần mềm ghép gen hiện đại dùng cách thứ hai.
+
+## Minh hoạ tương tác
+
+Bấm lần lượt các đỉnh để vẽ một nét qua hình phong bì; mỗi lần bấm dùng một cạnh chưa đi. Thử xuất phát từ đỉnh trên mái $e$: bạn sẽ luôn bị kẹt. Xuất phát từ $c$ hoặc $d$ (hai đỉnh bậc lẻ, viền đứt) thì luôn hoàn thành được nếu tránh đi qua cạnh mà bỏ nó sẽ cắt đứt phần chưa đi.
+Chuyển sang chế độ Hamilton để thử đi qua cả năm đỉnh đúng một lần rồi về chỗ cũ, và đọc dòng kiểm tra điều kiện Dirac, Ore.
+
+<EulerHamilton
+  dinh={['a', 'b', 'c', 'd', 'e']}
+  canh={[['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'a'], ['a', 'c'], ['b', 'd'], ['a', 'e'], ['e', 'b']]}
+  vi_tri={[[90, 115], [270, 115], [270, 235], [90, 235], [180, 30]]}
+/>
+
+## Định nghĩa
+
+### Đường đi và chu trình Euler
+
+<DinhNghia tieu_de="đường đi Euler, chu trình Euler">
+
+Cho đồ thị $G$ (vô hướng hoặc có hướng, có thể có cạnh song song).
+
+- **Đường đi Euler** là một đường đi đi qua **mỗi cạnh** của $G$ **đúng một lần**.
+- **Chu trình Euler** là một đường đi Euler khép kín (đỉnh đầu trùng đỉnh cuối).
+- $G$ gọi là **đồ thị Euler** nếu có chu trình Euler, **đồ thị nửa Euler** nếu có đường đi Euler nhưng không có chu trình Euler.
+
+Đỉnh có thể được đi qua nhiều lần; chỉ cạnh là không được lặp.
+
+</DinhNghia>
+
+<DinhLy tieu_de="định lý Euler">
+
+Cho $G$ là đồ thị vô hướng có ít nhất một cạnh, và mọi cạnh nằm trong cùng một thành phần liên thông (đỉnh cô lập không ảnh hưởng). Khi đó:
+
+1. $G$ có chu trình Euler khi và chỉ khi mọi đỉnh của $G$ có bậc chẵn.
+2. $G$ có đường đi Euler không khép kín khi và chỉ khi $G$ có đúng hai đỉnh bậc lẻ; khi đó mọi đường đi Euler bắt đầu ở một đỉnh bậc lẻ và kết thúc ở đỉnh bậc lẻ còn lại.
+
+Nếu các cạnh nằm ở hai thành phần trở lên thì không có đường đi Euler (một đường đi chỉ ở trong một thành phần).
+
+</DinhLy>
+
+**Chứng minh ý 1.**
+
+($\Rightarrow$) Giả sử $C = v_0, e_1, v_1, \dots, e_m, v_m = v_0$ là một chu trình Euler. Mỗi lần một đỉnh $v$ xuất hiện ở giữa dãy (là $v_i$ với $0 < i < m$), hai cạnh $e_i, e_{i+1}$ liên thuộc với $v$ được dùng; lần xuất hiện ở hai đầu ($v_0 = v_m$) cũng góp hai cạnh $e_1, e_m$. Mỗi cạnh xuất hiện đúng một lần trong $C$ (khuyên tại $v$ góp $2$ đúng bằng phần nó góp vào bậc), nên $\deg(v)$ bằng hai lần số lần $v$ được ghé: số chẵn.
+
+($\Leftarrow$) Quy nạp mạnh theo số cạnh $m$. Giả sử mọi đỉnh bậc chẵn. Xuất phát từ một đỉnh $v$ có cạnh, đi dọc các cạnh chưa dùng, không đi lại cạnh nào, cho tới khi không đi tiếp được. Khi đang ở một đỉnh $u \ne v$, ta đã vào $u$ nhiều hơn ra một lần, tức dùng một số **lẻ** cạnh của $u$; vì $\deg(u)$ chẵn, còn ít nhất một cạnh chưa dùng, nên đi tiếp được. Vậy ta chỉ có thể bị kẹt tại $v$: ta được một chu trình $C$ (đường đi đơn khép kín).
+Nếu $C$ dùng hết các cạnh, xong. Nếu không, bỏ các cạnh của $C$ khỏi $G$: mọi đỉnh vẫn có bậc chẵn (mỗi đỉnh mất một số chẵn cạnh), mỗi thành phần còn cạnh có ít cạnh hơn $m$ nên theo giả thiết quy nạp có chu trình Euler riêng. Vì các cạnh của $G$ cùng một thành phần, mỗi thành phần đó chạm $C$ tại ít nhất một đỉnh. Đi dọc $C$, tới đỉnh chạm thì rẽ vào đi hết chu trình Euler của thành phần đó rồi quay lại $C$; ghép như vậy được một chu trình qua mọi cạnh. $\blacksquare$
+
+**Chứng minh ý 2.** Giả sử có đúng hai đỉnh bậc lẻ $u, v$. Thêm một cạnh mới $f$ nối $u$ với $v$: mọi bậc thành chẵn, các cạnh vẫn cùng một thành phần, nên có chu trình Euler. Viết chu trình đó bắt đầu bằng cạnh $f$ và bỏ $f$ đi, ta được đường đi Euler từ $v$ tới $u$ (hoặc ngược lại). Chiều ngược: nếu có đường đi Euler từ $u$ tới $v \ne u$, lập luận như ý 1 cho thấy mọi đỉnh khác $u, v$ bậc chẵn, còn $u$ và $v$ bậc lẻ (lần xuất phát và lần kết thúc chỉ góp một cạnh). $\blacksquare$
+
+<DinhLy tieu_de="trường hợp có hướng">
+
+Cho $G$ là đồ thị có hướng mà mọi cung nằm trong cùng một thành phần liên thông yếu.
+
+1. $G$ có chu trình Euler khi và chỉ khi mọi đỉnh có $\deg^+(v) = \deg^-(v)$.
+2. $G$ có đường đi Euler không khép kín khi và chỉ khi có đúng một đỉnh $s$ với $\deg^+(s) = \deg^-(s) + 1$ (điểm xuất phát), đúng một đỉnh $t$ với $\deg^-(t) = \deg^+(t) + 1$ (điểm kết thúc), mọi đỉnh khác có bậc ra bằng bậc vào.
+
+Chứng minh tương tự trường hợp vô hướng: mỗi lần đi qua một đỉnh dùng một cung vào và một cung ra.
+
+</DinhLy>
+
+<DinhNghia tieu_de="thuật toán Hierholzer và thuật toán Fleury">
+
+**Hierholzer** (chính là phần chứng minh ở trên, viết thành thuật toán): đi từ một đỉnh (đỉnh bậc lẻ nếu tìm đường đi) cho tới khi kẹt, được một chu trình; lần lại chu trình, gặp đỉnh nào còn cạnh chưa dùng thì đi một chu trình phụ từ đó và chèn vào. Thời gian $O(m)$.
+
+**Fleury** (dễ làm bằng tay): xuất phát từ một đỉnh hợp lệ; ở mỗi bước, chọn một cạnh chưa đi liên thuộc với đỉnh hiện tại, **không chọn cạnh là cầu của phần đồ thị còn lại** trừ khi đó là cạnh duy nhất còn lại; đi qua rồi xoá cạnh đó.
+
+</DinhNghia>
+
+### Đường đi và chu trình Hamilton
+
+<DinhNghia tieu_de="đường đi Hamilton, chu trình Hamilton">
+
+- **Đường đi Hamilton** là một đường đi sơ cấp đi qua **mọi đỉnh** của $G$ (mỗi đỉnh đúng một lần).
+- **Chu trình Hamilton** là một chu trình sơ cấp đi qua mọi đỉnh của $G$: $v_1, v_2, \dots, v_n, v_1$ với $v_1, \dots, v_n$ là mọi đỉnh, đôi một khác nhau, và các cạnh $v_1v_2, \dots, v_{n-1}v_n, v_nv_1$ đều có.
+- $G$ là **đồ thị Hamilton** nếu có chu trình Hamilton, **nửa Hamilton** nếu có đường đi Hamilton nhưng không có chu trình Hamilton.
+
+Không cần dùng mọi cạnh; khuyên và cạnh song song không giúp gì, nên khi xét Hamilton có thể coi $G$ là đơn đồ thị.
+
+</DinhNghia>
+
+<DinhLy tieu_de="định lý Ore">
+
+Cho $G$ là đơn đồ thị có $n \ge 3$ đỉnh. Nếu với mọi cặp đỉnh **không kề nhau** $u, v$ ta có $\deg(u) + \deg(v) \ge n$ thì $G$ có chu trình Hamilton.
+
+</DinhLy>
+
+**Chứng minh.** Giả sử ngược lại có một đồ thị thoả điều kiện mà không Hamilton. Thêm dần cạnh vào (vẫn là đơn đồ thị $n$ đỉnh) chừng nào chưa xuất hiện chu trình Hamilton; thêm cạnh chỉ làm bậc tăng nên điều kiện vẫn đúng. Ta được đồ thị $H$ thoả điều kiện, không Hamilton, nhưng thêm bất kỳ cạnh nào cũng thành Hamilton. $H \ne K_n$ (vì $K_n$ với $n \ge 3$ có chu trình Hamilton), nên có hai đỉnh không kề $u, v$.
+
+Vì $H + uv$ có chu trình Hamilton và chu trình đó phải dùng cạnh $uv$, bỏ cạnh này ta được một **đường đi Hamilton** trong $H$: $u = v_1, v_2, \dots, v_n = v$.
+Đặt $S = \{i \in \{2, \dots, n\} : v_1 \text{ kề } v_i\}$ và $T = \{i \in \{2, \dots, n\} : v_{i-1} \text{ kề } v_n\}$. Ta có $|S| = \deg(u)$ và $|T| = \deg(v)$ (các đỉnh kề $v_n$ là $v_j$ với $1 \le j \le n-1$, ứng với $i = j + 1$).
+Nếu có $i \in S \cap T$ thì $v_1, v_i, v_{i+1}, \dots, v_n, v_{i-1}, v_{i-2}, \dots, v_2, v_1$ là một chu trình Hamilton của $H$ (dùng hai cạnh $v_1v_i$ và $v_{i-1}v_n$), mâu thuẫn. Vậy $S \cap T = \varnothing$.
+Mặt khác $S$ và $T$ đều là tập con của $\{2, \dots, n\}$, tập có $n - 1$ phần tử; suy ra $|S| + |T| = |S \cup T| \le n - 1$, tức $\deg(u) + \deg(v) \le n - 1$, trái với giả thiết. $\blacksquare$
+
+<HeQua tieu_de="định lý Dirac">
+
+Đơn đồ thị có $n \ge 3$ đỉnh mà mọi đỉnh có bậc $\ge \dfrac{n}{2}$ thì có chu trình Hamilton.
+
+**Chứng minh.** Với mọi cặp đỉnh (kề hay không), $\deg(u) + \deg(v) \ge \dfrac{n}{2} + \dfrac{n}{2} = n$, nên điều kiện Ore thoả. $\blacksquare$
+
+</HeQua>
+
+<TinhChat tieu_de="dấu hiệu không có chu trình Hamilton">
+
+Nếu $G$ có chu trình Hamilton $C$ thì:
+
+1. $G$ liên thông và mọi đỉnh có bậc $\ge 2$;
+2. với mọi tập đỉnh khác rỗng $S$, đồ thị $G - S$ (bỏ các đỉnh của $S$ và các cạnh liên thuộc) có **không quá $|S|$** thành phần liên thông. Đặc biệt $G$ không có đỉnh khớp ($|S| = 1$);
+3. nếu $G$ là đồ thị hai phía với hai phía $V_1, V_2$ thì $|V_1| = |V_2|$.
+
+**Chứng minh.** Ý 1 rõ. Ý 2: bỏ $|S|$ đỉnh khỏi chu trình $C$ cắt nó thành nhiều nhất $|S|$ đoạn, mỗi đoạn liên thông và chứa mọi đỉnh còn lại; thêm các cạnh khác của $G$ chỉ làm số thành phần giảm. Ý 3: dọc chu trình, các đỉnh luân phiên thuộc $V_1$, $V_2$, nên hai phía có số đỉnh bằng nhau. $\blacksquare$
+
+Các điều kiện Dirac, Ore chỉ là **đủ**: vòng $C_n$ ($n \ge 5$) có chu trình Hamilton dù mọi bậc chỉ là $2$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="bảy cây cầu ở Königsberg">
+
+Thành phố Königsberg có hai bờ sông $A$, $B$, hòn đảo $C$ và vùng đất $D$, nối với nhau bởi bảy cây cầu: hai cầu $A$–$C$, hai cầu $B$–$C$, và các cầu $A$–$D$, $B$–$D$, $C$–$D$. Có cách đi dạo qua mỗi cây cầu đúng một lần không?
+
+<HinhDoThi dinh={['A', 'B', 'C', 'D']} canh={[['A', 'C'], ['A', 'C'], ['B', 'C'], ['B', 'C'], ['A', 'D'], ['B', 'D'], ['C', 'D']]} vi_tri={[[180, 30], [180, 230], [100, 130], [290, 130]]} />
+
+**Lời giải.** Mô hình hoá: mỗi vùng đất là một đỉnh, mỗi cây cầu là một cạnh (đa đồ thị). Bậc: $\deg(A) = 3$, $\deg(B) = 3$, $\deg(C) = 5$, $\deg(D) = 3$. Bốn đỉnh bậc lẻ, nhiều hơn $2$, nên theo định lý Euler không có đường đi Euler: không có cách đi dạo như vậy. Đây là bài toán Euler giải năm 1736, được xem là khởi đầu của lý thuyết đồ thị.
+
+</ViDu>
+
+<ViDu tieu_de="vẽ phong bì một nét bằng thuật toán Fleury">
+
+Đồ thị phong bì có đỉnh $a, b, c, d, e$ và cạnh $ab, bc, cd, da, ac, bd, ae, eb$ (hình trong minh hoạ). Tìm một đường đi Euler.
+
+**Lời giải.**
+
+**Bước 1: đếm bậc.** $\deg(a) = 4$, $\deg(b) = 4$, $\deg(c) = 3$, $\deg(d) = 3$, $\deg(e) = 2$. Đúng hai đỉnh bậc lẻ $c, d$ và đồ thị liên thông, nên có đường đi Euler, phải bắt đầu ở $c$ (hoặc $d$) và kết thúc ở $d$ (hoặc $c$).
+
+**Bước 2: đi theo Fleury từ $c$.** Ở mỗi bước, ghi cạnh chọn và lý do:
+
+| Đang ở | Chọn cạnh | Ghi chú |
+|---|---|---|
+| $c$ | $ca$ | $c$ còn $ca, cb, cd$, không cạnh nào là cầu; chọn theo thứ tự chữ cái |
+| $a$ | $ab$ | |
+| $b$ | $bc$ | |
+| $c$ | $cd$ | cạnh duy nhất còn lại ở $c$ |
+| $d$ | $da$ | $d$ còn $da, db$, không cạnh nào là cầu |
+| $a$ | $ae$ | cạnh duy nhất còn lại ở $a$ |
+| $e$ | $eb$ | |
+| $b$ | $bd$ | kết thúc ở $d$ |
+
+Đường đi Euler: $c, a, b, c, d, a, e, b, d$ (8 cạnh, mỗi cạnh một lần).
+
+</ViDu>
+
+<ViDu tieu_de="ghép chu trình theo Hierholzer">
+
+Đồ thị "nơ bướm" gồm hai tam giác $a, b, c$ và $c, d, e$ chung đỉnh $c$. Tìm một chu trình Euler. Đồ thị có chu trình Hamilton không?
+
+<HinhDoThi dinh={['a', 'b', 'c', 'd', 'e']} canh={[['a', 'b'], ['b', 'c'], ['c', 'a'], ['c', 'd'], ['d', 'e'], ['e', 'c']]} vi_tri={[[50, 50], [50, 210], [180, 130], [310, 50], [310, 210]]} />
+
+**Lời giải.**
+
+**Euler.** Bậc: $a, b, d, e$ bậc $2$, $c$ bậc $4$: đều chẵn, đồ thị liên thông, nên có chu trình Euler. Xuất phát từ $a$: đi $a, b, c, a$ thì kẹt tại $a$ (đúng như chứng minh: chỉ kẹt ở điểm xuất phát). Chu trình này chưa dùng các cạnh $cd, de, ec$. Đỉnh $c$ nằm trên chu trình và còn cạnh chưa dùng: từ $c$ đi chu trình phụ $c, d, e, c$. Chèn vào chỗ $c$: $a, b, c, d, e, c, a$.
+
+**Hamilton.** Không có: bỏ đỉnh $c$ thì đồ thị tách thành hai thành phần $\{a, b\}$ và $\{d, e\}$, tức $c$ là đỉnh khớp, trái với dấu hiệu 2. Nói cách khác, một vòng qua mọi đỉnh phải qua $c$ hai lần.
+
+Ví dụ này cho thấy hai khái niệm độc lập với nhau: có chu trình Euler không kéo theo có chu trình Hamilton, và (xem bài tập về $W_n$) ngược lại.
+
+</ViDu>
+
+<ViDu tieu_de="chuỗi de Bruijn: Euler trên đồ thị có hướng">
+
+Tìm một chuỗi nhị phân **vòng** độ dài $8$ chứa mọi xâu nhị phân độ dài $3$ đúng một lần (đọc theo các cửa sổ liên tiếp $3$ ký tự).
+
+**Lời giải.**
+
+**Bước 1: lập đồ thị.** Đỉnh là các xâu độ dài $2$: $00, 01, 10, 11$. Mỗi xâu độ dài $3$ là $xyz$ ứng với một cung $xy \to yz$. Có $8$ cung, gồm hai khuyên ($000$ tại $00$, $111$ tại $11$).
+
+<HinhDoThi dinh={['00', '01', '10', '11']} canh={[['00', '00'], ['00', '01'], ['01', '10'], ['01', '11'], ['10', '00'], ['10', '01'], ['11', '10'], ['11', '11']]} vi_tri={[[60, 140], [180, 50], [180, 220], [300, 140]]} co_huong />
+
+**Bước 2: kiểm tra điều kiện.** Từ mỗi đỉnh $xy$ có đúng hai cung ra ($xy0$, $xy1$) và hai cung vào ($0xy$, $1xy$): $\deg^+ = \deg^- = 2$ ở mọi đỉnh, đồ thị liên thông yếu, nên có chu trình Euler.
+
+**Bước 3: một chu trình Euler.** $00 \to 00 \to 01 \to 10 \to 01 \to 11 \to 11 \to 10 \to 00$, dùng lần lượt các cung $000, 001, 010, 101, 011, 111, 110, 100$. Viết đỉnh đầu $00$ rồi nối thêm ký tự cuối của mỗi cung: $00\,01011100$; bỏ hai ký tự cuối (trùng hai ký tự đầu vì chu trình khép kín) được chuỗi vòng $00010111$.
+
+**Kiểm tra.** Các cửa sổ vòng của $00010111$: $000, 001, 010, 101, 011, 111, 110, 100$: đủ $8$ xâu, không lặp.
+
+</ViDu>
+
+<ViDu tieu_de="mã Gray và chu trình Hamilton trên khối lập phương">
+
+Chứng minh $Q_3$ có chu trình Hamilton. Đồ thị hai phía đầy đủ $K_{3,5}$ có chu trình Hamilton không?
+
+**Lời giải.**
+
+**$Q_3$.** Dãy $000, 001, 011, 010, 110, 111, 101, 100$ (rồi về $000$): hai xâu liên tiếp, kể cả cặp cuối–đầu $100, 000$, khác nhau đúng một bit, nên là các cạnh của $Q_3$; dãy chứa cả $8$ đỉnh, mỗi đỉnh một lần. Đó là một chu trình Hamilton. Dãy này là **mã Gray** $3$ bit, dùng để đếm sao cho mỗi lần chỉ đổi một bit (tránh lỗi khi nhiều bit đổi cùng lúc). Điều kiện Dirac **không** thoả ($\deg = 3 < 8/2$): ví dụ cho thấy điều kiện chỉ là đủ.
+
+**$K_{3,5}$.** Đây là đồ thị hai phía với hai phía $3$ và $5$ đỉnh, không bằng nhau, nên theo dấu hiệu 3 không có chu trình Hamilton. Kiểm tra bằng dấu hiệu 2: bỏ $S$ là phía $3$ đỉnh thì còn $5$ đỉnh cô lập, tức $5 > 3 = |S|$ thành phần.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với $n \ge 3$, đồ thị đầy đủ $K_n$ có chu trình Euler khi và chỉ khi:
+
+<TracNghiem lua_chon={['n chẵn', 'n lẻ', 'mọi n ≥ 3', 'không có n nào']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $K_n$ liên thông, mọi đỉnh có bậc $n - 1$.
+
+**Bước 2.** Theo định lý Euler, có chu trình Euler khi và chỉ khi $n - 1$ chẵn, tức $n$ lẻ. Ví dụ $K_5$ có (bậc $4$), $K_4$ không (bậc $3$, bốn đỉnh bậc lẻ).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Một đồ thị liên thông có $6$ đỉnh với các bậc $2, 4, 3, 3, 2, 4$. Kết luận nào đúng?
+
+<TracNghiem lua_chon={['Có chu trình Euler', 'Có đường đi Euler nhưng không có chu trình Euler', 'Không có đường đi Euler']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Các đỉnh bậc lẻ là hai đỉnh bậc $3$: đúng hai đỉnh.
+
+**Bước 2.** Đồ thị liên thông với đúng hai đỉnh bậc lẻ nên có đường đi Euler (bắt đầu và kết thúc ở hai đỉnh bậc $3$), nhưng không có chu trình Euler vì có đỉnh bậc lẻ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Đồ thị nào dưới đây có chu trình Hamilton?
+
+<TracNghiem lua_chon={['K₂,₃', 'K₃,₃', 'đường đi P₄ (4 đỉnh nối thành một hàng)', 'nơ bướm (hai tam giác chung một đỉnh)']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1: loại.**
+
+- $K_{2,3}$: hai phía $2 \ne 3$ đỉnh, không có (dấu hiệu 3).
+- $P_4$: có hai đỉnh bậc $1$, không có (cần mọi bậc $\ge 2$).
+- Nơ bướm: đỉnh chung là đỉnh khớp, không có (ví dụ ghép chu trình).
+
+**Bước 2: chỉ ra chu trình cho $K_{3,3}$.** Với hai phía $\{a_1, a_2, a_3\}$, $\{b_1, b_2, b_3\}$: $a_1, b_1, a_2, b_2, a_3, b_3, a_1$ là chu trình Hamilton (mọi $a_i b_j$ đều là cạnh). Cũng có thể dùng Dirac: $n = 6$, mọi bậc $3 \ge 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cần thêm **ít nhất** bao nhiêu cây cầu (mỗi cầu nối hai vùng đất trong bốn vùng $A, B, C, D$ của Königsberg) để có thể đi dạo qua mỗi cây cầu đúng một lần rồi trở về chỗ xuất phát?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1: yêu cầu.** Cần chu trình Euler, tức mọi đỉnh bậc chẵn. Hiện có bốn đỉnh bậc lẻ $A, B, C, D$ (bậc $3, 3, 5, 3$).
+
+**Bước 2: chặn dưới.** Mỗi cây cầu mới làm thay đổi tính chẵn lẻ của đúng hai đỉnh, nên mỗi cầu "sửa" được nhiều nhất hai đỉnh bậc lẻ. Bốn đỉnh lẻ cần ít nhất $2$ cầu.
+
+**Bước 3: đạt được.** Thêm cầu $A$–$B$ và cầu $C$–$D$: bậc thành $4, 4, 6, 4$, đồ thị vẫn liên thông, có chu trình Euler.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Đồ thị bát diện có đỉnh $1, \dots, 6$, trong đó hai đỉnh kề nhau trừ ba cặp $\{1, 2\}$, $\{3, 4\}$, $\{5, 6\}$ (12 cạnh). Chứng tỏ đồ thị có chu trình Euler và chỉ ra một chu trình.
+
+<LoiGiai>
+
+**Bước 1: điều kiện.** Mỗi đỉnh kề với mọi đỉnh khác trừ đúng một đỉnh, nên có bậc $4$, chẵn. Đồ thị liên thông (chẳng hạn $1$ kề $3, 4, 5, 6$ và $2$ kề $3$). Theo định lý Euler, có chu trình Euler.
+
+**Bước 2: dựng bằng Hierholzer.** Từ $1$, mỗi bước đi sang đỉnh kề nhỏ nhất qua cạnh chưa dùng: $1, 3, 2, 4, 1, 5, 2, 6, 3, 5, 4, 6, 1$.
+
+**Bước 3: kiểm tra.** Các cạnh đã dùng: $13, 32, 24, 41, 15, 52, 26, 63, 35, 54, 46, 61$: đủ $12$ cạnh, không lặp, không có cặp nào trong ba cặp cấm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Bánh xe $W_4$ (vòng $4$ đỉnh cộng một đỉnh tâm kề cả bốn đỉnh). Kết luận nào đúng?
+
+<TracNghiem lua_chon={['Có cả chu trình Euler và chu trình Hamilton', 'Có chu trình Euler, không có chu trình Hamilton', 'Có chu trình Hamilton, không có chu trình Euler', 'Không có cả hai']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1: Euler.** Bốn đỉnh trên vòng có bậc $3$ (hai cạnh vòng và một nan hoa), tâm có bậc $4$. Có bốn đỉnh bậc lẻ: không có chu trình Euler (cũng không có đường đi Euler).
+
+**Bước 2: Hamilton.** Gọi vòng là $1, 2, 3, 4$ và tâm là $0$: $0, 1, 2, 3, 4, 0$ là chu trình Hamilton (cạnh $01$ và $40$ là nan hoa).
+
+Kết luận: có chu trình Hamilton, không có chu trình Euler. Kết hợp với ví dụ nơ bướm: hai tính chất độc lập với nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Đồ thị đầy đủ $K_5$ có bao nhiêu chu trình Hamilton khác nhau? (Hai chu trình coi là như nhau nếu có cùng tập cạnh, tức chỉ khác điểm xuất phát hoặc chiều đi.)
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1: đếm dãy.** Cố định điểm xuất phát là đỉnh $1$; một chu trình Hamilton ứng với một cách xếp $4$ đỉnh còn lại theo thứ tự đi: $4! = 24$ dãy. Mọi dãy đều hợp lệ vì trong $K_5$ hai đỉnh bất kỳ kề nhau.
+
+**Bước 2: bỏ trùng.** Mỗi chu trình (tập cạnh) được đếm đúng hai lần, ứng với hai chiều đi: dãy $1, a, b, c, d$ và $1, d, c, b, a$. Vậy có $24 / 2 = 12$ chu trình.
+
+Tổng quát $K_n$ có $\dfrac{(n-1)!}{2}$ chu trình Hamilton; với $n = 20$ đã vào khoảng $6 \cdot 10^{16}$. Vì thế giải bài toán người du lịch bằng cách thử hết là bất khả thi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Đồ thị có hướng với các cung $p \to q$, $q \to r$, $r \to p$, $p \to s$, $s \to q$, $q \to p$, $r \to s$. Đồ thị có đường đi Euler không? Nếu có, nó phải bắt đầu ở đỉnh nào?
+
+<TracNghiem lua_chon={['Có chu trình Euler', 'Có đường đi Euler, bắt đầu ở r', 'Có đường đi Euler, bắt đầu ở s', 'Không có đường đi Euler']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1: bậc ra, bậc vào.**
+
+| | $p$ | $q$ | $r$ | $s$ |
+|---|---|---|---|---|
+| bậc ra | 2 | 2 | 2 | 1 |
+| bậc vào | 2 | 2 | 1 | 2 |
+
+**Bước 2: áp dụng định lý.** Đồ thị liên thông yếu. $r$ có bậc ra hơn bậc vào $1$, $s$ có bậc vào hơn bậc ra $1$, các đỉnh khác cân bằng: có đường đi Euler từ $r$ tới $s$, không có chu trình Euler.
+
+**Bước 3: chỉ ra.** $r \to p \to q \to p \to s \to q \to r \to s$: dùng đủ $7$ cung, mỗi cung một lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chứng minh rằng nếu đồ thị hai phía $G$ (hai phía $V_1$, $V_2$) có **đường đi** Hamilton thì $\big||V_1| - |V_2|\big| \le 1$. Từ đó chứng tỏ $K_{2,4}$ không có đường đi Hamilton.
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cạnh nối một đỉnh của $V_1$ với một đỉnh của $V_2$, nên dọc một đường đi, các đỉnh luân phiên thuộc $V_1$, $V_2$.
+
+**Bước 2.** Đường đi Hamilton $v_1, v_2, \dots, v_n$ chứa mọi đỉnh. Các đỉnh có chỉ số lẻ cùng một phía, chỉ số chẵn ở phía kia. Số chỉ số lẻ là $\lceil n/2 \rceil$, số chỉ số chẵn là $\lfloor n/2 \rfloor$, chênh nhau nhiều nhất $1$. Vậy $\big||V_1| - |V_2|\big| \le 1$.
+
+**Bước 3: áp dụng.** $K_{2,4}$ có hai phía $2$ và $4$ đỉnh, chênh $2 > 1$, nên không có đường đi Hamilton. $\blacksquare$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $G$ là đồ thị liên thông có đúng $2k$ đỉnh bậc lẻ ($k \ge 1$). Chứng minh rằng có thể chia tập cạnh của $G$ thành $k$ đường đi đơn (không có cạnh chung), và không thể chia thành ít hơn $k$ đường đi. Áp dụng: hình Königsberg cần ít nhất mấy nét vẽ?
+
+<LoiGiai>
+
+**Bước 1: chia được thành $k$ đường đi.** Ghép $2k$ đỉnh bậc lẻ thành $k$ cặp $(u_1, w_1), \dots, (u_k, w_k)$ và thêm $k$ cạnh mới $u_iw_i$. Đồ thị mới liên thông, mọi đỉnh bậc chẵn, nên có chu trình Euler $C$. Xoá $k$ cạnh mới khỏi $C$: chu trình bị cắt thành đúng $k$ đoạn (cắt một chu trình ở $k$ chỗ cho $k$ đoạn), mỗi đoạn là một đường đi đơn trong $G$, và các đoạn dùng mỗi cạnh của $G$ đúng một lần.
+
+**Bước 2: không thể ít hơn.** Giả sử tập cạnh chia thành $p$ đường đi đơn. Với mỗi đường đi, mọi đỉnh trừ hai đầu mút (nếu không khép kín) dùng một số chẵn cạnh của đường đó. Cộng lại, bậc của một đỉnh là lẻ chỉ khi đỉnh đó là đầu mút của một số lẻ đường đi; mỗi đường đi có nhiều nhất $2$ đầu mút, nên số đỉnh bậc lẻ không quá $2p$. Vậy $2k \le 2p$, tức $p \ge k$.
+
+**Bước 3: áp dụng.** Königsberg có $4$ đỉnh bậc lẻ, $k = 2$: cần ít nhất $2$ nét vẽ, và $2$ nét là đủ. $\blacksquare$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Đồ thị $G$ gồm hai bản $K_4$ rời nhau, đỉnh $\{a_1, a_2, a_3, a_4\}$ và $\{b_1, b_2, b_3, b_4\}$, cộng thêm hai cạnh $a_1b_1$ và $a_2b_2$. Chứng minh $G$ có chu trình Hamilton, nhưng nếu chỉ thêm một cạnh $a_1b_1$ thì không. Điều kiện Dirac có thoả không?
+
+<LoiGiai>
+
+**Bước 1: có chu trình Hamilton.** Đi hết phía $a$ rồi sang phía $b$ qua cạnh $a_1b_1$, đi hết phía $b$ rồi về qua cạnh $b_2a_2$: $a_1, a_3, a_4, a_2, b_2, b_3, b_4, b_1, a_1$. Các cạnh trong mỗi $K_4$ đều có; $a_2b_2$ và $b_1a_1$ là hai cạnh thêm. Đủ $8$ đỉnh, mỗi đỉnh một lần.
+
+**Bước 2: chỉ một cạnh nối thì không có.** Khi đó $a_1b_1$ là cầu (bỏ nó thì hai bản $K_4$ tách rời). Một chu trình không đi qua cầu nào (định lý cầu–chu trình), mà chu trình Hamilton phải đi từ phía $a$ sang phía $b$, tức phải dùng $a_1b_1$: mâu thuẫn. (Cũng có thể dùng dấu hiệu 2 với $S = \{a_1\}$: $a_1$ là đỉnh khớp.)
+
+**Bước 3: Dirac.** $n = 8$, cần mọi bậc $\ge 4$. Các đỉnh $a_3, a_4, b_3, b_4$ có bậc $3$: không thoả. Ore cũng không thoả (ví dụ $a_3, b_3$ không kề, $3 + 3 = 6 < 8$). Vậy ở bước 1, đồ thị Hamilton dù không thoả điều kiện đủ nào: phải tự chỉ ra chu trình.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lẫn Euler với Hamilton">
+
+Euler: mỗi **cạnh** đúng một lần, kiểm tra bằng bậc chẵn lẻ. Hamilton: mỗi **đỉnh** đúng một lần, không có tiêu chuẩn bậc tương tự. Dùng "mọi đỉnh bậc chẵn" để kết luận có chu trình Hamilton là sai (nơ bướm có mọi bậc chẵn nhưng không Hamilton).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Dirac hay Ore theo chiều ngược">
+
+Hai định lý chỉ cho điều kiện **đủ**. Không thoả Dirac (hoặc Ore) thì **chưa kết luận gì**: $C_6$ hay $Q_3$ không thoả mà vẫn có chu trình Hamilton. Muốn chứng minh không có, dùng các dấu hiệu cần (đỉnh bậc $1$, đỉnh khớp, hai phía lệch, bỏ $S$ được quá $|S|$ thành phần).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra liên thông, hoặc quên khuyên và cạnh song song">
+
+"Mọi đỉnh bậc chẵn" chưa đủ: hai tam giác rời nhau có mọi bậc chẵn mà không có chu trình Euler. Khi đếm bậc trong đa đồ thị, mỗi cạnh song song đếm riêng và khuyên góp $2$; bỏ sót sẽ đổi tính chẵn lẻ.
+
+</SaiLam>
+
+<SaiLam tieu_de="bắt đầu đường đi Euler ở đỉnh bậc chẵn">
+
+Khi có đúng hai đỉnh bậc lẻ, đường đi Euler **bắt buộc** bắt đầu ở một đỉnh lẻ và kết thúc ở đỉnh lẻ kia. Xuất phát ở đỉnh bậc chẵn chắc chắn sẽ bị kẹt.
+
+</SaiLam>

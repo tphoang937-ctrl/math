@@ -16,3 +16,14 @@
 .ml-cham { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; vertical-align: -0.05em; }
 .ml-cham-pv { background: var(--chinh); }
 .ml-cham-ss { background: var(--xau); opacity: 0.75; }
+
+/* Chương 2: đồ thị tính toán */
+.ml-do-thi { display: block; width: 100%; max-width: 680px; height: auto; }
+.ml-canh { stroke: var(--vien); stroke-width: 2; }
+.ml-canh-sang { stroke: var(--nhan); stroke-width: 3.5; }
+.ml-nut rect { fill: var(--nen-hop); stroke: var(--chinh); stroke-width: 2; }
+.ml-nut-vao rect { stroke: var(--chu-nhat); stroke-dasharray: 4 3; }
+.ml-nut-sang rect { stroke: var(--nhan); stroke-width: 3.5; }
+.ml-nut text { font-size: 13px; fill: var(--chu); font-variant-numeric: tabular-nums; }
+.ml-nut-ten { font-weight: 700; }
+.ml-nut .ml-nut-grad { fill: var(--nhan); font-weight: 600; }

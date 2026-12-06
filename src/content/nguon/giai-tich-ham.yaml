@@ -1,0 +1,46 @@
+# Danh mục nguồn của môn Giải tích hàm (id bắt đầu bằng "giai-tich-ham-").
+# Đối chiếu DANH-MUC-DRIVE.md (mục 18 "Giải tích hàm") ngày 2026-12-06: Drive không có giáo trình môn này,
+# chỉ có ảnh đề thi trong thư viện do người khác chia sẻ (so_huu: chia-se: chỉ ghi tên file và thư mục).
+- id: giai-tich-ham-kreyszig
+  ten: "E. Kreyszig, Introductory Functional Analysis with Applications, Wiley, 1978 (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Sách tham khảo chuẩn cho chương trình; không có trong Drive, vị trí chương mục ghi theo mục lục sách.
+- id: giai-tich-ham-de-bang
+  ten: "315999383_2995457940757824_7783931507968592699_n.jpg và 315427882_2995457960757822_5490791000438359457_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"
+  ghi_chu: Hai ảnh chụp bảng là một đề kiểm tra.
+- id: giai-tich-ham-de-ca-6
+  ten: "263864939_2695785507394090_989552456490652137_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"
+- id: giai-tich-ham-de-ca-2
+  ten: "263618193_2695785467394094_8839420852480809182_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"
+- id: giai-tich-ham-de-ck-1
+  ten: "106988609_1595942347242203_4849154856748862041_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"
+- id: giai-tich-ham-de-ck-2
+  ten: "gth.jpg và 322900229_1115553609131483_3199646372004531870_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"
+- id: giai-tich-ham-de-ck-3
+  ten: "416300480_24587079974272228_6121583024933092470_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM"

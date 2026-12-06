@@ -1,0 +1,479 @@
+---
+mo_ta: Đồ thị phẳng, công thức Euler n − m + f = 2 và các bất đẳng thức m ≤ 3n − 6, m ≤ 2n − 4; K5 và K3,3 không phẳng; tô màu đỉnh, sắc số, đồ thị hai phía và chu trình lẻ; thuật toán tham lam và Welsh–Powell; định lý bốn màu.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c5
+    vi_tri: "Chương 5, §5.1 Các khái niệm cơ bản (đồ thị phẳng khi vẽ đồ thị)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đồ thị, các mục Đồ thị phẳng và Tô màu đồ thị"
+cap_nhat: 2026-12-06
+---
+
+import ToMauDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/ToMauDoThi.astro';
+import HinhDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+## Trực giác
+
+Vẽ một đồ thị lên giấy sao cho **không có hai cạnh nào cắt nhau** là điều cần thiết khi in mạch điện trên một lớp đồng, hay khi vẽ sơ đồ dễ đọc. Đồ thị vẽ được như vậy gọi là **phẳng**. Có đồ thị vẽ kiểu gì cũng phải cắt: nối ba nhà với ba nguồn điện, nước, khí đốt ($K_{3,3}$) là câu đố nổi tiếng không có lời giải. Lý do sâu xa là một phép đếm: một hình vẽ phẳng chia mặt giấy thành các **miền**, và số đỉnh, số cạnh, số miền luôn ràng buộc nhau bởi công thức Euler $n - m + f = 2$. Đồ thị có quá nhiều cạnh so với số đỉnh thì không đủ chỗ để vẽ phẳng.
+
+Bài toán thứ hai: xếp lịch thi sao cho hai môn có chung sinh viên không thi cùng buổi, dùng ít buổi nhất. Mỗi môn là một đỉnh, hai môn "xung đột" thì nối cạnh, mỗi buổi là một **màu**: cần tô màu các đỉnh sao cho hai đỉnh kề khác màu, với ít màu nhất. Số màu nhỏ nhất đó là **sắc số**. Việc tìm sắc số là bài toán khó (chưa có thuật toán nhanh cho mọi đồ thị), nên trong thực tế người ta dùng các thuật toán **tham lam** cho lời giải tốt mà không chắc tối ưu.
+
+Hai bài toán gặp nhau ở **định lý bốn màu**: mọi bản đồ vẽ trên mặt phẳng tô được bằng bốn màu sao cho hai nước chung biên giới khác màu, tức là mọi đồ thị phẳng có sắc số không quá $4$.
+
+## Minh hoạ tương tác
+
+Đồ thị đầu tiên là một **bánh xe**: đỉnh $O$ nối với năm đỉnh của chu trình $1, 2, 3, 4, 5$, nhưng đang được vẽ thành ngôi sao với nhiều cạnh cắt nhau (tô đỏ). **Kéo các đỉnh** để gỡ hết giao cắt. Sau đó **bấm vào các đỉnh** để tô màu sao cho hai đỉnh kề khác màu, và thử xem có tô được bằng $3$ màu không; bấm **Cho xem sắc số** để kiểm tra.
+
+<ToMauDoThi
+  dinh={['O', '1', '2', '3', '4', '5']}
+  canh={[['1', '2'], ['2', '3'], ['3', '4'], ['4', '5'], ['5', '1'], ['O', '1'], ['O', '2'], ['O', '3'], ['O', '4'], ['O', '5']]}
+  vi_tri={[[180, 135], [180, 30], [239, 211], [85, 99], [275, 99], [121, 211]]}
+  tieu_de="Bánh xe năm nan hoa: vẽ phẳng và tô màu"
+/>
+
+Đồ thị thứ hai là $K_{3,3}$ (ba "nhà" $a_1, a_2, a_3$, ba "nguồn" $b_1, b_2, b_3$). Kéo thế nào cũng còn ít nhất một cặp cạnh cắt nhau; dòng bất đẳng thức bên dưới giải thích vì sao. Nó lại tô được chỉ bằng $2$ màu.
+
+<ToMauDoThi
+  dinh={['a1', 'a2', 'a3', 'b1', 'b2', 'b3']}
+  canh={[['a1', 'b1'], ['a1', 'b2'], ['a1', 'b3'], ['a2', 'b1'], ['a2', 'b2'], ['a2', 'b3'], ['a3', 'b1'], ['a3', 'b2'], ['a3', 'b3']]}
+  vi_tri={[[70, 50], [180, 50], [290, 50], [70, 210], [180, 210], [290, 210]]}
+  tieu_de="Ba nhà, ba nguồn: K3,3"
+/>
+
+## Định nghĩa
+
+### Đồ thị phẳng và công thức Euler
+
+<DinhNghia tieu_de="đồ thị phẳng, miền">
+
+Một đồ thị là **phẳng** nếu có thể vẽ nó trên mặt phẳng sao cho các cạnh chỉ gặp nhau ở đầu mút (không có hai cạnh cắt nhau). Một hình vẽ như vậy gọi là một **biểu diễn phẳng**.
+
+Một biểu diễn phẳng chia mặt phẳng thành các vùng liên thông gọi là **miền** (mặt); đúng một miền không bị chặn, gọi là **miền ngoài**. **Bậc** của một miền là số cạnh trên biên của nó, cạnh nào đi qua hai lần (như cạnh cầu nằm trọn trong miền) thì đếm hai lần; vì mỗi cạnh được đếm đúng hai lần khi cộng bậc mọi miền, **tổng bậc các miền bằng $2m$**.
+
+Đồ thị "phẳng" là tính chất của đồ thị, không phải của một hình vẽ: một đồ thị phẳng vẫn có thể được vẽ với các cạnh cắt nhau (như bánh xe trong minh hoạ).
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức Euler">
+
+Nếu $G$ là đồ thị phẳng **liên thông** có $n$ đỉnh, $m$ cạnh, và một biểu diễn phẳng của nó có $f$ miền, thì
+
+$$
+n - m + f = 2.
+$$
+
+**Chứng minh.** Quy nạp theo $m$, với $n$ cố định. Vì $G$ liên thông nên $m \ge n - 1$.
+
+- Nếu $m = n - 1$ thì $G$ là cây. Cây không có chu trình nên không bao kín vùng nào: $f = 1$, và $n - (n - 1) + 1 = 2$.
+- Nếu $m \ge n$ thì $G$ không phải cây, nên có một cạnh $e$ nằm trên một chu trình $C$. Trong hình vẽ, $C$ là một đường cong khép kín, tách mặt phẳng thành phần trong và phần ngoài, nên hai miền ở hai bên $e$ là hai miền **khác nhau**. Xoá $e$: đồ thị vẫn liên thông (cạnh trên chu trình không phải cầu), hai miền đó nhập làm một. Đồ thị mới có $m - 1$ cạnh và $f - 1$ miền; theo giả thiết quy nạp $n - (m - 1) + (f - 1) = 2$, tức $n - m + f = 2$. $\blacksquare$
+
+Hệ quả: mọi biểu diễn phẳng của cùng một đồ thị phẳng liên thông có cùng số miền $f = 2 - n + m$. Với đồ thị có $c$ thành phần liên thông, công thức thành $n - m + f = 1 + c$.
+
+</DinhLy>
+
+<HeQua tieu_de="bất đẳng thức cho đồ thị phẳng">
+
+Cho $G$ là **đơn** đồ thị phẳng liên thông, $n \ge 3$ đỉnh, $m$ cạnh.
+
+1. $m \le 3n - 6$.
+2. Nếu $G$ không có chu trình độ dài $3$ (không có tam giác) thì $m \le 2n - 4$.
+3. $G$ có một đỉnh bậc không quá $5$.
+
+**Chứng minh.** (1) Vì $G$ đơn và $n \ge 3$, mỗi miền có bậc $\ge 3$ (miền có bậc $1$ hay $2$ cần khuyên hay cạnh song song; trường hợp $G$ chỉ là một đường đi thì $f = 1$ và miền ngoài có bậc $2m \ge 4$). Cộng lại: $3f \le 2m$. Thay $f = 2 - n + m$: $3(2 - n + m) \le 2m$, tức $m \le 3n - 6$.
+
+(2) Không có tam giác thì mỗi miền có bậc $\ge 4$: $4f \le 2m$, thay vào được $m \le 2n - 4$.
+
+(3) Nếu mọi đỉnh có bậc $\ge 6$ thì $2m = \sum \deg \ge 6n$, tức $m \ge 3n > 3n - 6$, trái với (1). (Với $n \le 2$ thì hiển nhiên.)
+
+Các bất đẳng thức chỉ là điều kiện **cần**: vi phạm thì chắc chắn không phẳng, còn thoả thì chưa kết luận được gì.
+
+</HeQua>
+
+<DinhLy tieu_de="định lý Kuratowski (phát biểu)">
+
+Một đồ thị là phẳng khi và chỉ khi nó không chứa đồ thị con nào là một **phép chia nhỏ** của $K_5$ hoặc của $K_{3,3}$ (phép chia nhỏ: thay một số cạnh bằng các đường đi, tức là chèn thêm đỉnh bậc $2$ vào giữa cạnh).
+
+Chiều "chứa phép chia nhỏ của $K_5$ hay $K_{3,3}$ thì không phẳng" suy ra từ ví dụ $2$ bên dưới (chèn đỉnh bậc $2$ không làm một đồ thị không phẳng thành phẳng). Chiều ngược lại khó hơn nhiều và nằm ngoài phạm vi bài này.
+
+</DinhLy>
+
+### Tô màu và sắc số
+
+<DinhNghia tieu_de="tô màu đỉnh, sắc số">
+
+Một **cách tô $k$ màu** đồ thị $G$ (không có khuyên) là một hàm $c : V \to \{1, 2, \dots, k\}$ sao cho hai đỉnh kề nhau luôn khác màu: $uv \in E \Rightarrow c(u) \ne c(v)$.
+
+**Sắc số** $\chi(G)$ là số $k$ nhỏ nhất để $G$ có một cách tô $k$ màu.
+
+Muốn chứng minh $\chi(G) = k$ cần **hai việc**: chỉ ra một cách tô $k$ màu (để $\chi \le k$), **và** chứng minh không thể tô bằng $k - 1$ màu (để $\chi \ge k$).
+
+</DinhNghia>
+
+<TinhChat tieu_de="sắc số của các đồ thị quen thuộc, chặn trên và chặn dưới">
+
+1. $\chi(K_n) = n$: mọi cặp đỉnh kề nhau nên phải đôi một khác màu.
+2. $\chi(C_n) = 2$ nếu $n$ chẵn, $= 3$ nếu $n$ lẻ. Với $n$ lẻ, nếu chỉ dùng hai màu thì màu phải xen kẽ quanh vòng, buộc $v_1, v_3, v_5, \dots, v_n$ cùng màu, mà $v_n$ kề $v_1$: vô lý. Tô xen kẽ $v_1, \dots, v_{n-1}$ rồi cho $v_n$ màu thứ ba là được.
+3. **Chặn dưới bằng clique.** Nếu $G$ chứa $K_r$ (một tập $r$ đỉnh đôi một kề nhau) thì $\chi(G) \ge r$.
+4. **Chặn trên bằng bậc lớn nhất.** $\chi(G) \le \Delta(G) + 1$, với $\Delta$ là bậc lớn nhất. (Tô tham lam bên dưới: khi tô một đỉnh, nó có không quá $\Delta$ đỉnh kề, nên trong $\Delta + 1$ màu luôn còn một màu trống.)
+
+</TinhChat>
+
+<DinhLy tieu_de="đồ thị hai phía và chu trình lẻ">
+
+Với đồ thị $G$ có ít nhất một cạnh, các điều sau tương đương:
+
+1. $G$ là đồ thị hai phía (tập đỉnh chia được thành hai phần, mỗi cạnh nối hai phần);
+2. $\chi(G) = 2$;
+3. $G$ không có chu trình độ dài lẻ.
+
+**Chứng minh.** (1 ⇔ 2) Hai phần chính là hai lớp màu. (2 ⇒ 3) Đi dọc một chu trình, màu đổi ở mỗi bước, về lại đỉnh đầu thì số bước phải chẵn.
+
+(3 ⇒ 2) Xét từng thành phần liên thông, chọn một đỉnh $r$, tô mỗi đỉnh $v$ theo tính chẵn lẻ của khoảng cách $d(r, v)$ (lớp BFS). Giả sử có cạnh $uv$ mà $d(r, u)$, $d(r, v)$ cùng tính chẵn lẻ. Đi từ $r$ tới $u$ theo đường ngắn nhất, qua cạnh $uv$, rồi từ $v$ về $r$ theo đường ngắn nhất: được một đường đi khép kín độ dài $d(r, u) + 1 + d(r, v)$, là số **lẻ**. Một đường đi khép kín độ dài lẻ luôn chứa một chu trình độ dài lẻ (tách nó tại một đỉnh lặp lại thành hai đường khép kín ngắn hơn, một trong hai có độ dài lẻ; lặp lại tới khi không còn đỉnh lặp), trái giả thiết. $\blacksquare$
+
+Hệ quả: cây (có ít nhất hai đỉnh), chu trình chẵn, lập phương $Q_k$, $K_{m,n}$ đều có sắc số $2$.
+
+</DinhLy>
+
+### Thuật toán tô màu và định lý bốn màu
+
+<DinhNghia tieu_de="tô màu tham lam, Welsh–Powell">
+
+**Tô tham lam** theo một thứ tự đỉnh $v_1, v_2, \dots, v_n$: lần lượt tô $v_i$ bằng màu có số hiệu **nhỏ nhất** chưa bị đỉnh kề nào (đã tô) dùng. Kết quả luôn là cách tô hợp lệ với không quá $\Delta + 1$ màu, nhưng số màu phụ thuộc thứ tự và có thể lớn hơn $\chi(G)$ nhiều.
+
+**Thuật toán Welsh–Powell** là tô tham lam với thứ tự đỉnh theo **bậc giảm dần**, thường trình bày theo từng màu:
+
+1. Sắp các đỉnh theo bậc giảm dần.
+2. Dùng màu mới: tô đỉnh chưa tô đầu tiên trong danh sách; rồi đi tiếp xuống danh sách, tô cùng màu đó cho mọi đỉnh chưa tô **không kề với đỉnh nào đã có màu này**.
+3. Còn đỉnh chưa tô thì quay lại bước 2.
+
+Ý tưởng: đỉnh bậc cao khó tô nhất, nên xử lý trước khi các màu bị "chiếm" hết.
+
+</DinhNghia>
+
+<DinhLy tieu_de="định lý bốn màu, năm màu, sáu màu">
+
+- **Định lý bốn màu** (Appel và Haken, 1976, chứng minh có máy tính hỗ trợ kiểm tra hàng nghìn cấu hình): mọi đồ thị phẳng có $\chi \le 4$.
+- **Định lý năm màu** (Heawood, 1890): mọi đồ thị phẳng có $\chi \le 5$, chứng minh hoàn toàn bằng tay.
+- Kết quả yếu hơn, $\chi \le 6$, chứng minh rất gọn dựa trên việc đồ thị phẳng có đỉnh bậc $\le 5$ (bài tập 11).
+
+Bốn là số tốt nhất có thể: $K_4$ phẳng (vẽ một tam giác với một đỉnh ở giữa) và cần $4$ màu.
+
+**Tô màu bản đồ.** Đặt mỗi nước một đỉnh, hai nước chung một đoạn biên giới thì nối cạnh (đồ thị đối ngẫu). Đồ thị này phẳng, nên mọi bản đồ tô được bằng $4$ màu.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="công thức Euler trên khối lập phương">
+
+Đồ thị khung của khối lập phương $Q_3$ có $8$ đỉnh, $12$ cạnh. Vẽ phẳng nó, đếm số miền và kiểm tra công thức Euler cùng bất đẳng thức $m \le 2n - 4$.
+
+<HinhDoThi dinh={['1', '2', '3', '4', '5', '6', '7', '8']} canh={[['1', '2'], ['2', '3'], ['3', '4'], ['4', '1'], ['5', '6'], ['6', '7'], ['7', '8'], ['8', '5'], ['1', '5'], ['2', '6'], ['3', '7'], ['4', '8']]} vi_tri={[[40, 25], [320, 25], [320, 235], [40, 235], [125, 90], [235, 90], [235, 170], [125, 170]]} />
+
+**Lời giải.** Vẽ mặt trên là hình vuông ngoài $1, 2, 3, 4$, mặt dưới là hình vuông trong $5, 6, 7, 8$, nối bốn cặp đỉnh tương ứng: không có hai cạnh nào cắt nhau.
+
+**Đếm miền.** Hình vuông trong ($1$ miền), bốn hình thang giữa hai hình vuông ($4$ miền), miền ngoài ($1$): $f = 6$, đúng bằng số mặt của khối lập phương.
+
+**Kiểm tra.** $n - m + f = 8 - 12 + 6 = 2$. $Q_3$ không có tam giác (đồ thị hai phía), và $m = 12 = 2 \cdot 8 - 4$: đạt dấu bằng, vì mọi miền đều có bậc đúng $4$ ($6 \cdot 4 = 24 = 2m$).
+
+</ViDu>
+
+<ViDu tieu_de="K5 và K3,3 không phẳng">
+
+Chứng minh $K_5$ và $K_{3,3}$ không phẳng.
+
+**Lời giải.**
+
+**$K_5$:** $n = 5$, $m = C_5^2 = 10$. Nếu $K_5$ phẳng thì (đơn, liên thông, $n \ge 3$) phải có $m \le 3n - 6 = 9$. Nhưng $10 > 9$, mâu thuẫn.
+
+**$K_{3,3}$:** $n = 6$, $m = 9$. Bất đẳng thức thứ nhất không loại được ($9 \le 3 \cdot 6 - 6 = 12$). Nhưng $K_{3,3}$ là đồ thị hai phía nên không có chu trình lẻ, nói riêng không có tam giác. Nếu nó phẳng thì $m \le 2n - 4 = 8$, mà $9 > 8$, mâu thuẫn.
+
+Ví dụ $K_{3,3}$ cho thấy phải chọn đúng bất đẳng thức: chỉ dùng $m \le 3n - 6$ thì không kết luận được gì.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra hai phía bằng chu trình lẻ">
+
+(a) Lập phương $Q_3$ của ví dụ $1$ có hai phía không? (b) Bánh xe $W_5$ trong minh hoạ có hai phía không?
+
+**Lời giải.**
+
+(a) Đánh số đỉnh của $Q_3$ bằng các xâu ba bit, hai đỉnh kề khi xâu khác nhau đúng một bit. Mỗi cạnh làm số bit $1$ đổi tính chẵn lẻ. Tô các xâu có số bit $1$ chẵn ($000, 011, 101, 110$) một màu, lẻ ($001, 010, 100, 111$) màu kia: hợp lệ, nên $\chi(Q_3) = 2$, $Q_3$ hai phía. Trên hình ví dụ $1$: $\{1, 3, 6, 8\}$ và $\{2, 4, 5, 7\}$.
+
+(b) $W_5$ chứa tam giác $O, 1, 2$ (chu trình độ dài $3$, lẻ) nên không hai phía. Thật ra nó còn chứa chu trình lẻ $1, 2, 3, 4, 5$ độ dài $5$; bài tập $7$ cho thấy $\chi(W_5) = 4$.
+
+</ViDu>
+
+<ViDu tieu_de="Welsh–Powell từng bước">
+
+Tô màu đồ thị có các đỉnh $A, \dots, G$ và các cạnh $AB$, $AC$, $AG$, $BC$, $BD$, $CD$, $CE$, $DE$, $DF$, $EF$, $FG$ bằng Welsh–Powell. Tìm sắc số.
+
+<HinhDoThi dinh={['A', 'B', 'C', 'D', 'E', 'F', 'G']} canh={[['A', 'B'], ['A', 'C'], ['A', 'G'], ['B', 'C'], ['B', 'D'], ['C', 'D'], ['C', 'E'], ['D', 'E'], ['D', 'F'], ['E', 'F'], ['F', 'G']]} vi_tri={[[40, 150], [130, 105], [130, 220], [240, 105], [240, 220], [320, 150], [185, 18]]} />
+
+**Lời giải.**
+
+**Bước 1: bậc.** $\deg A = 3$, $\deg B = 3$, $\deg C = 4$, $\deg D = 4$, $\deg E = 3$, $\deg F = 3$, $\deg G = 2$. Sắp giảm dần (bằng nhau thì theo tên): $C, D, A, B, E, F, G$.
+
+**Bước 2: màu 1.** Tô $C$. Đi xuống danh sách: $D$ kề $C$, bỏ qua; $A$, $B$, $E$ kề $C$, bỏ qua; $F$ không kề $C$: tô màu 1; $G$ kề $F$, bỏ qua. Màu 1: $\{C, F\}$.
+
+**Bước 3: màu 2.** Tô $D$ (chưa tô đầu tiên). $A$ không kề $D$: tô; $B$ kề $D$; $E$ kề $D$; $G$ kề $A$. Màu 2: $\{D, A\}$.
+
+**Bước 4: màu 3.** Tô $B$. $E$ không kề $B$: tô; $G$ không kề $B$, không kề $E$: tô. Màu 3: $\{B, E, G\}$. Hết đỉnh.
+
+**Bước 5: sắc số.** Welsh–Powell dùng $3$ màu nên $\chi \le 3$; đồ thị chứa tam giác $A, B, C$ nên $\chi \ge 3$. Vậy $\chi = 3$.
+
+</ViDu>
+
+<ViDu tieu_de="xếp lịch thi">
+
+Sáu môn Toán ($T$), Lý ($L$), Hoá ($H$), Sinh ($S$), Văn ($V$), Anh ($A$). Các cặp môn có chung thí sinh: $T$–$L$, $T$–$H$, $T$–$A$, $L$–$H$, $L$–$S$, $H$–$S$, $H$–$V$, $S$–$V$, $V$–$A$. Cần ít nhất bao nhiêu buổi thi để không ai thi hai môn cùng buổi?
+
+**Lời giải.**
+
+**Bước 1: mô hình.** Đồ thị xung đột: đỉnh là môn, cạnh là cặp môn có chung thí sinh. Một lịch thi hợp lệ là một cách tô màu (màu = buổi); số buổi ít nhất là $\chi$.
+
+**Bước 2: chặn dưới.** $T, L, H$ đôi một xung đột (tam giác), nên cần ít nhất $3$ buổi.
+
+**Bước 3: chỉ ra lịch $3$ buổi** (Welsh–Powell, bậc: $H\,4$; $T, L, S, V\,3$; $A\,2$): buổi 1: $H$, $A$; buổi 2: $T$, $S$; buổi 3: $L$, $V$. Kiểm tra: $H$–$A$, $T$–$S$, $L$–$V$ đều không phải cặp xung đột.
+
+**Kết luận.** Ít nhất $3$ buổi. Cùng ý tưởng được dùng để cấp phát thanh ghi trong trình biên dịch (biến "sống" cùng lúc không được chung thanh ghi) và chia tần số cho các trạm phát gần nhau.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính sắc số của đồ thị đầy đủ $K_6$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Hai đỉnh bất kỳ của $K_6$ đều kề nhau, nên sáu đỉnh phải đôi một khác màu: $\chi \ge 6$.
+
+**Bước 2.** Tô mỗi đỉnh một màu riêng là hợp lệ: $\chi \le 6$. Vậy $\chi(K_6) = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Một đồ thị phẳng liên thông có $10$ đỉnh và $15$ cạnh. Mọi biểu diễn phẳng của nó có bao nhiêu miền?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Công thức Euler: $n - m + f = 2$.
+
+**Bước 2.** $f = 2 - n + m = 2 - 10 + 15 = 7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính sắc số của chu trình $C_7$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1: không đủ $2$ màu.** Giả sử tô $2$ màu các đỉnh $v_1, \dots, v_7$ theo vòng. Hai đỉnh liên tiếp khác màu nên màu xen kẽ: $v_1, v_3, v_5, v_7$ cùng màu. Nhưng $v_7$ kề $v_1$, mâu thuẫn. (Tương đương: $C_7$ là chu trình lẻ nên không hai phía.)
+
+**Bước 2: tô $3$ màu.** $v_1, \dots, v_6$ tô xen kẽ $1, 2, 1, 2, 1, 2$; $v_7$ kề $v_6$ (màu $2$) và $v_1$ (màu $1$), tô màu $3$.
+
+**Kết luận.** $\chi(C_7) = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một đơn đồ thị phẳng có $12$ đỉnh. Nó có thể có nhiều nhất bao nhiêu cạnh?
+
+<DapSo gia_tri="30" />
+
+<LoiGiai>
+
+**Bước 1: chặn trên.** Thêm cạnh để đồ thị liên thông mà vẫn phẳng (nối hai thành phần bằng một cạnh không cắt cạnh nào luôn làm được), nên chỉ cần xét đồ thị liên thông: $m \le 3n - 6 = 3 \cdot 12 - 6 = 30$.
+
+**Bước 2: đạt được.** Khối hai mươi mặt đều (icosahedron) có $12$ đỉnh, $30$ cạnh, $20$ mặt tam giác; đồ thị khung của nó phẳng (chiếu từ một điểm gần một mặt). Kiểm tra Euler: $12 - 30 + 20 = 2$, và mọi miền bậc $3$: $3 \cdot 20 = 60 = 2 \cdot 30$.
+
+**Kết luận.** Nhiều nhất $30$ cạnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Bánh xe $W_6$ gồm chu trình $C_6$ và một đỉnh tâm nối với cả sáu đỉnh của chu trình. Tính $\chi(W_6)$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1: chặn dưới.** Tâm cùng hai đỉnh liên tiếp trên vòng tạo thành tam giác, nên $\chi \ge 3$.
+
+**Bước 2: tô $3$ màu.** $C_6$ là chu trình chẵn, tô xen kẽ màu $1, 2, 1, 2, 1, 2$. Tâm kề cả sáu đỉnh, chỉ dùng màu $1$ và $2$, nên tô tâm màu $3$.
+
+**Kết luận.** $\chi(W_6) = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Đồ thị có các đỉnh $a, \dots, g$ và các cạnh $ab$, $ac$, $ad$, $bc$, $bd$, $cd$, $cf$, $de$, $ef$, $eg$, $fg$. Tô bằng Welsh–Powell (bậc bằng nhau thì theo tên). Thuật toán dùng bao nhiêu màu, và đó có phải sắc số không?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1: bậc.** $\deg a = 3$, $\deg b = 3$, $\deg c = 4$, $\deg d = 4$, $\deg e = 3$, $\deg f = 3$, $\deg g = 2$. Thứ tự: $c, d, a, b, e, f, g$.
+
+**Bước 2: màu 1.** Tô $c$; $d, a, b$ kề $c$; $e$ không kề $c$: tô; $f$ kề $c$; $g$ kề $e$. Màu 1: $\{c, e\}$.
+
+**Bước 3: màu 2.** Tô $d$; $a, b$ kề $d$; $f$ không kề $d$: tô; $g$ kề $f$. Màu 2: $\{d, f\}$.
+
+**Bước 4: màu 3.** Tô $a$; $b$ kề $a$; $g$ không kề $a$: tô. Màu 3: $\{a, g\}$.
+
+**Bước 5: màu 4.** Tô $b$. Hết đỉnh: dùng $4$ màu.
+
+**Bước 6: so với sắc số.** $a, b, c, d$ đôi một kề nhau (chứa $K_4$), nên $\chi \ge 4$. Vậy $4$ màu là tối ưu, $\chi = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh bánh xe $W_5$ trong minh hoạ (chu trình $1, 2, 3, 4, 5$ và tâm $O$ nối với cả năm đỉnh) có $\chi(W_5) = 4$, dù nó không chứa $K_4$.
+
+<LoiGiai>
+
+**Bước 1: không chứa $K_4$.** Một $K_4$ cần $4$ đỉnh đôi một kề. Trên vòng $C_5$ không có ba đỉnh đôi một kề, nên $K_4$ (nếu có) phải chứa tâm và ba đỉnh đôi một kề trên vòng, vô lý.
+
+**Bước 2: không đủ $3$ màu.** Giả sử tô được bằng $3$ màu, $O$ màu $3$. Năm đỉnh trên vòng đều kề $O$ nên chỉ dùng màu $1$ và $2$, tức là một cách tô $2$ màu cho $C_5$. Nhưng $C_5$ là chu trình lẻ, $\chi(C_5) = 3$, mâu thuẫn. Vậy $\chi \ge 4$.
+
+**Bước 3: tô $4$ màu.** Vòng: $1, 2, 1, 2, 3$ (cho các đỉnh $1, 2, 3, 4, 5$); tâm $O$ màu $4$. Hợp lệ, nên $\chi = 4$.
+
+**Nhận xét.** Chặn dưới bằng clique ($\chi \ge 3$ vì có tam giác) có thể **không** chặt; sắc số có thể lớn hơn cỡ clique lớn nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một đồ thị phẳng liên thông có mọi đỉnh đều bậc $3$ và một biểu diễn phẳng của nó có $8$ miền. Đồ thị có bao nhiêu đỉnh?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1: định lý bắt tay.** Mọi đỉnh bậc $3$: $2m = 3n$, tức $m = \tfrac{3n}{2}$.
+
+**Bước 2: công thức Euler.** $n - \tfrac{3n}{2} + 8 = 2$, suy ra $\tfrac{n}{2} = 6$, $n = 12$ (và $m = 18$).
+
+**Kiểm tra.** Khối lăng trụ lục giác có $12$ đỉnh bậc $3$, $18$ cạnh, $8$ mặt (hai đáy lục giác và sáu mặt bên): $12 - 18 + 8 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Một bạn khẳng định: "Đồ thị có $n = 7$ đỉnh, $m = 15$ cạnh thoả $m \le 3n - 6 = 15$, nên nó phẳng." Lập luận này đúng hay sai?
+
+<TracNghiem lua_chon={['Đúng: thoả bất đẳng thức thì phẳng', 'Sai: bất đẳng thức chỉ là điều kiện cần, thoả nó chưa suy ra được phẳng']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1: chiều của định lý.** Hệ quả nói: phẳng (đơn, liên thông, $n \ge 3$) $\Rightarrow$ $m \le 3n - 6$. Chiều ngược lại không được khẳng định.
+
+**Bước 2: phản ví dụ.** Lấy $K_5$ ($10$ cạnh) cộng hai đỉnh mới $x$, $y$, nối $x$ với ba đỉnh của $K_5$, $y$ với hai đỉnh của $K_5$: $n = 7$, $m = 10 + 3 + 2 = 15 \le 15$. Đồ thị này chứa $K_5$ nên không phẳng (một hình vẽ phẳng của nó sẽ cho một hình vẽ phẳng của $K_5$).
+
+**Kết luận.** Lập luận sai; thoả bất đẳng thức chỉ có nghĩa là không loại được bằng phép đếm này.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+**Đồ thị Petersen** có $10$ đỉnh, $15$ cạnh, mọi đỉnh bậc $3$, và chu trình ngắn nhất có độ dài $5$ (không có chu trình độ dài $3$ hay $4$). Chứng minh nó không phẳng.
+
+<LoiGiai>
+
+**Bước 1: bất đẳng thức tổng quát.** Giả sử $G$ đơn, phẳng, liên thông và chu trình ngắn nhất có độ dài $g$. Nếu $G$ không phải cây thì biên mỗi miền chứa một chu trình, nên mỗi miền có bậc $\ge g$. Do đó $g f \le 2m$. Thay $f = 2 - n + m$:
+
+$$
+g(2 - n + m) \le 2m \iff m(g - 2) \le g(n - 2) \iff m \le \frac{g}{g - 2}(n - 2).
+$$
+
+Với $g = 3$ được $m \le 3n - 6$, với $g = 4$ được $m \le 2n - 4$, đúng như các hệ quả đã biết.
+
+**Bước 2: áp dụng cho Petersen.** $g = 5$, $n = 10$: nếu phẳng thì $m \le \tfrac{5}{3} \cdot 8 = \tfrac{40}{3} \approx 13{,}3$. Nhưng $m = 15$, mâu thuẫn.
+
+**Bước 3: vì sao cần bất đẳng thức mạnh hơn.** Hai bất đẳng thức cũ không loại được: $15 \le 3 \cdot 10 - 6 = 24$ và $15 \le 2 \cdot 10 - 4 = 16$. Phải dùng thêm thông tin "không có chu trình độ dài $4$". $\blacksquare$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Chứng minh mọi đơn đồ thị phẳng đều tô được bằng $6$ màu.
+
+<LoiGiai>
+
+**Bước 1: quy nạp theo số đỉnh $n$.** Với $n \le 6$, tô mỗi đỉnh một màu.
+
+**Bước 2: bước quy nạp.** Cho $G$ phẳng, $n \ge 7$ đỉnh, giả sử mọi đồ thị phẳng ít đỉnh hơn tô được $6$ màu. Theo hệ quả (áp dụng cho thành phần liên thông chứa đỉnh đó, hoặc cho cả đồ thị nếu liên thông), $G$ có một đỉnh $v$ với $\deg v \le 5$. (Nếu $G$ không liên thông, áp dụng cho một thành phần có ít nhất $3$ đỉnh; thành phần $\le 2$ đỉnh có đỉnh bậc $\le 1$.)
+
+**Bước 3.** Xoá $v$: $G - v$ vẫn phẳng (xoá bớt trong hình vẽ phẳng) và có $n - 1$ đỉnh, nên tô được $6$ màu.
+
+**Bước 4.** Thêm $v$ trở lại. $v$ có không quá $5$ đỉnh kề, chúng dùng không quá $5$ màu, nên còn ít nhất một trong $6$ màu chưa dùng; tô $v$ màu đó. Được cách tô $6$ màu hợp lệ cho $G$. $\blacksquare$
+
+**Nhận xét.** Lập luận này cũng là một thuật toán: lặp lại việc tách đỉnh bậc $\le 5$ cho tới hết, rồi tô tham lam theo thứ tự ngược lại. Hạ xuống $5$ màu cần thêm một lập luận đổi màu (dây chuyền Kempe); xuống $4$ màu thì cần máy tính.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kết luận phẳng vì thoả bất đẳng thức">
+
+$m \le 3n - 6$ và $m \le 2n - 4$ chỉ dùng để chứng minh **không phẳng**. Muốn khẳng định một đồ thị phẳng, phải chỉ ra một hình vẽ không có cạnh cắt nhau (bài tập 9).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng m ≤ 2n − 4 khi đồ thị có tam giác">
+
+Bất đẳng thức $m \le 2n - 4$ chỉ đúng cho đồ thị **không có tam giác**. $K_4$ phẳng nhưng $m = 6 > 2 \cdot 4 - 4 = 4$; dùng nhầm sẽ "chứng minh" $K_4$ không phẳng.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ chỉ ra một cách tô rồi kết luận sắc số">
+
+Tô được bằng $k$ màu chỉ cho $\chi \le k$. Phải chứng minh thêm $\chi \ge k$ (tìm một $K_k$, một chu trình lẻ, hoặc lập luận như bài tập 7). Thuật toán tham lam hay Welsh–Powell không đảm bảo tối ưu: đường đi $a, b, c, d$ (hai phía, $\chi = 2$) tô tham lam theo thứ tự $a, d, b, c$ cho $a = 1$, $d = 1$, $b = 2$, $c = 3$, tức $3$ màu.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm sắc số với cỡ clique lớn nhất">
+
+Có $K_r$ thì $\chi \ge r$, nhưng chiều ngược lại sai: $W_5$ và $C_5$ không chứa $K_4$, $K_3$ tương ứng mà vẫn cần $4$ và $3$ màu.
+
+</SaiLam>

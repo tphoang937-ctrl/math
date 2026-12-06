@@ -1,0 +1,45 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/dai-so-bool]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 22
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Tìm dạng nối rời (tuyển) chính tắc của hàm Boole
+
+$$
+f(x, y, z, t) = (\overline{x}\,\overline{y} + xy)(\overline{z} + t) + z(xt + \overline{y}\,\overline{t}) + y\overline{z}\,\overline{t}.
+$$
+
+<LoiGiai>
+
+**Bước 1 (khai triển thành tổng các tích).**
+
+$$
+f = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}t + xy\overline{z} + xyt + xzt + \overline{y}z\overline{t} + y\overline{z}\,\overline{t}.
+$$
+
+**Bước 2 (các ô mỗi đơn thức phủ).** Thứ tự biến $x, y, z, t$, bit cao là $x$:
+
+- $\overline{x}\,\overline{y}\,\overline{z}$: $0000, 0001$ ($m_0, m_1$);
+- $\overline{x}\,\overline{y}t$: $0001, 0011$ ($m_1, m_3$);
+- $xy\overline{z}$: $1100, 1101$ ($m_{12}, m_{13}$);
+- $xyt$: $1101, 1111$ ($m_{13}, m_{15}$);
+- $xzt$: $1011, 1111$ ($m_{11}, m_{15}$);
+- $\overline{y}z\overline{t}$: $0010, 1010$ ($m_2, m_{10}$);
+- $y\overline{z}\,\overline{t}$: $0100, 1100$ ($m_4, m_{12}$).
+
+**Bước 3 (hợp lại).** $f = \sum m(0, 1, 2, 3, 4, 10, 11, 12, 13, 15)$, mười từ tối tiểu:
+
+$$
+\begin{aligned}
+f ={} & \overline{x}\,\overline{y}\,\overline{z}\,\overline{t} + \overline{x}\,\overline{y}\,\overline{z}t + \overline{x}\,\overline{y}z\overline{t} + \overline{x}\,\overline{y}zt + \overline{x}y\overline{z}\,\overline{t} \\
+& + x\overline{y}z\overline{t} + x\overline{y}zt + xy\overline{z}\,\overline{t} + xy\overline{z}t + xyzt.
+\end{aligned}
+$$
+
+**Kiểm tra tại vài dòng $f = 0$.** Tại $0101$ ($m_5$): $\overline{x}\,\overline{y} + xy = 0$, $z = 0$, $y\overline{z}\,\overline{t} = 0$ (vì $t = 1$), nên $f = 0$. Tại $1110$ ($m_{14}$): $\overline{z} + t = 0$, $xt + \overline{y}\,\overline{t} = 0$, $\overline{z} = 0$, nên $f = 0$. Các ô $5, 6, 7, 8, 9, 14$ đều cho $f = 0$, đủ $16 - 10 = 6$ ô.
+
+</LoiGiai>

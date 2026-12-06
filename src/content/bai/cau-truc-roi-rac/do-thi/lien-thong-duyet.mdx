@@ -1,0 +1,517 @@
+---
+mo_ta: Đường đi, đường đi đơn và sơ cấp, chu trình; đếm đường đi bằng lũy thừa ma trận kề; liên thông, thành phần liên thông, cầu và đỉnh khớp; liên thông mạnh và yếu; duyệt theo chiều sâu (DFS) và chiều rộng (BFS), BFS cho khoảng cách ngắn nhất theo số cạnh.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c5
+    vi_tri: "Chương 5, §5.2.4 Đường và chu trình trong đồ thị; §5.2.5 Đồ thị liên thông; §5.3 Các thuật toán tìm kiếm trên đồ thị"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đồ thị, mục Tính liên thông; chương Cây, mục Cây khung (tìm kiếm theo chiều sâu và theo chiều rộng)"
+cap_nhat: 2026-12-06
+---
+
+import DuyetDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/DuyetDoThi.astro';
+import HinhDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+## Trực giác
+
+Trên bản đồ, câu hỏi tự nhiên nhất là: **từ chỗ này có tới được chỗ kia không, và đi qua ít nhất bao nhiêu chặng?**
+Một đường đi trong đồ thị là một dãy đỉnh nối tiếp nhau bằng cạnh. Nếu mọi cặp đỉnh đều nối được với nhau, đồ thị **liên thông**; nếu không, nó vỡ thành các "hòn đảo" tách biệt gọi là **thành phần liên thông**.
+Có những cạnh mà chỉ cần cắt đi là đồ thị vỡ thêm một mảnh: đó là các **cầu**, điểm yếu của một mạng lưới.
+
+Để trả lời câu hỏi "tới được đâu" bằng máy, ta cần một cách **đi khắp đồ thị một cách có hệ thống**, không bỏ sót và không đi vòng mãi. Có hai chiến lược:
+
+- **Chiều sâu (DFS)**: như đi trong mê cung, cứ đi tiếp vào đường chưa đi; tới ngõ cụt thì quay lui về ngã rẽ gần nhất. Cần một **ngăn xếp** (vào sau, ra trước) để nhớ đường quay lui.
+- **Chiều rộng (BFS)**: như vết dầu loang, thăm hết các đỉnh cách $1$ bước, rồi tới các đỉnh cách $2$ bước... Cần một **hàng đợi** (vào trước, ra trước). Vì loang theo từng lớp, BFS cho luôn **số bước ít nhất** tới mỗi đỉnh.
+
+Hai thuật toán này là nền của rất nhiều thuật toán khác. Trong khoa học dữ liệu: phân cụm bằng cách nối các điểm gần nhau rồi lấy thành phần liên thông; tìm "bạn của bạn" trong mạng xã hội (BFS hai lớp); thu thập trang web của một máy dò tìm (BFS trên đồ thị liên kết).
+
+## Minh hoạ tương tác
+
+Bấm **Bước sau** để chạy BFS từ $A$: theo dõi hàng đợi và các con số mức (số cạnh ít nhất từ $A$) hiện bên cạnh mỗi đỉnh khi nó được thăm. Đổi sang DFS để thấy ngăn xếp lớn dần khi đi sâu, nhỏ lại khi quay lui, và thứ tự thăm khác hẳn.
+Hai cạnh nét đứt là **cầu**. Bấm vào cạnh $D$–$E$ để bỏ nó: đồ thị tách làm hai thành phần, và chạy lại duyệt từ $A$ sẽ không tới được $E, F, G, H$. Bỏ một cạnh của hình vuông $ABDC$ thì đồ thị vẫn liên thông: cạnh nằm trên chu trình không bao giờ là cầu.
+
+<DuyetDoThi
+  dinh={['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']}
+  canh={[['A', 'B'], ['A', 'C'], ['B', 'D'], ['C', 'D'], ['D', 'E'], ['E', 'F'], ['E', 'G'], ['F', 'G'], ['G', 'H']]}
+  vi_tri={[[40, 60], [130, 60], [40, 200], [130, 200], [205, 130], [280, 50], [280, 210], [340, 130]]}
+/>
+
+## Định nghĩa
+
+### Đường đi và chu trình
+
+<DinhNghia tieu_de="đường đi, đường đi đơn, đường đi sơ cấp">
+
+Trong đồ thị $G$, một **đường đi độ dài $k$** từ $u$ đến $v$ là một dãy xen kẽ đỉnh và cạnh
+
+$$
+u = v_0,\ e_1,\ v_1,\ e_2,\ \dots,\ e_k,\ v_k = v,
+$$
+
+trong đó cạnh $e_i$ nối $v_{i-1}$ với $v_i$ (với đồ thị có hướng: $e_i$ là cung từ $v_{i-1}$ đến $v_i$). Độ dài là **số cạnh** $k$. Với đơn đồ thị, chỉ cần ghi dãy đỉnh $v_0, v_1, \dots, v_k$.
+
+- **Đường đi đơn**: các cạnh $e_1, \dots, e_k$ đôi một khác nhau (không đi lại một cạnh).
+- **Đường đi sơ cấp**: các đỉnh $v_0, \dots, v_k$ đôi một khác nhau (không ghé lại một đỉnh). Đường đi sơ cấp thì đơn, ngược lại không đúng.
+- **Chu trình**: đường đi đơn có độ dài $k \ge 1$ và $v_0 = v_k$. **Chu trình sơ cấp**: chu trình mà các đỉnh $v_0, \dots, v_{k-1}$ đôi một khác nhau.
+
+Giáo trình gọi đường đi đơn là "đường đơn" hoặc "xích đơn" (dây chuyền); khi đọc tài liệu khác cần để ý định nghĩa, vì tên gọi chưa thống nhất.
+
+</DinhNghia>
+
+<DinhLy tieu_de="rút gọn thành đường đi sơ cấp">
+
+Nếu có một đường đi từ $u$ đến $v$ ($u \ne v$) thì có một đường đi **sơ cấp** từ $u$ đến $v$.
+
+**Chứng minh.** Trong các đường đi từ $u$ đến $v$, chọn một đường $v_0, v_1, \dots, v_k$ có độ dài $k$ nhỏ nhất. Giả sử nó không sơ cấp: có $i < j$ với $v_i = v_j$. Bỏ đoạn giữa, dãy $v_0, \dots, v_i, v_{j+1}, \dots, v_k$ vẫn là một đường đi từ $u$ đến $v$ nhưng ngắn hơn ($k - (j - i) < k$), mâu thuẫn. Vậy đường ngắn nhất là sơ cấp. $\blacksquare$
+
+</DinhLy>
+
+<DinhLy tieu_de="bậc nhỏ nhất ít nhất 2 thì có chu trình">
+
+Nếu $G$ là đơn đồ thị mà mọi đỉnh có bậc $\ge 2$ thì $G$ có một chu trình sơ cấp.
+
+**Chứng minh.** Xét một đường đi sơ cấp $P = v_0, v_1, \dots, v_k$ **dài nhất** trong $G$ (tồn tại vì đồ thị hữu hạn). Đỉnh $v_0$ có bậc $\ge 2$ nên ngoài $v_1$ còn kề một đỉnh $w \ne v_1$. Nếu $w$ không nằm trên $P$ thì $w, v_0, v_1, \dots, v_k$ là đường đi sơ cấp dài hơn $P$, mâu thuẫn. Vậy $w = v_j$ với $j \ge 2$, và $v_0, v_1, \dots, v_j, v_0$ là một chu trình sơ cấp (độ dài $j + 1 \ge 3$). $\blacksquare$
+
+</DinhLy>
+
+<DinhLy tieu_de="đếm đường đi bằng lũy thừa ma trận kề">
+
+Cho $G$ có ma trận kề $A$ (với các đỉnh $v_1, \dots, v_n$). Với mọi $k \ge 1$, phần tử $(A^k)_{ij}$ bằng số đường đi độ dài $k$ từ $v_i$ đến $v_j$ (đường đi theo nghĩa rộng, được lặp đỉnh và cạnh).
+
+**Chứng minh** (quy nạp theo $k$). Với $k = 1$: $a_{ij}$ là số cạnh từ $v_i$ đến $v_j$, tức số đường đi độ dài $1$. Giả sử đúng với $k$. Một đường đi độ dài $k + 1$ từ $v_i$ đến $v_j$ gồm một đường đi độ dài $k$ từ $v_i$ đến một đỉnh $v_l$ nào đó, rồi một cạnh từ $v_l$ đến $v_j$. Theo quy tắc nhân và quy tắc cộng, số đường đi là $\sum_l (A^k)_{il}\, a_{lj} = (A^{k} A)_{ij} = (A^{k+1})_{ij}$. $\blacksquare$
+
+</DinhLy>
+
+### Liên thông
+
+<DinhNghia tieu_de="liên thông, thành phần liên thông">
+
+Trong đồ thị vô hướng $G$, hai đỉnh $u, v$ **liên thông** với nhau nếu $u = v$ hoặc có một đường đi từ $u$ đến $v$.
+$G$ gọi là **liên thông** nếu mọi cặp đỉnh đều liên thông.
+**Khoảng cách** $d(u, v)$ là độ dài nhỏ nhất của một đường đi từ $u$ đến $v$ ($d(u, u) = 0$; $d(u, v) = \infty$ nếu không liên thông).
+
+</DinhNghia>
+
+<DinhLy tieu_de="quan hệ liên thông là quan hệ tương đương">
+
+Quan hệ "$u$ liên thông với $v$" trên $V$ là một quan hệ tương đương. Các lớp tương đương gọi là **thành phần liên thông** của $G$; chúng tạo thành một phân hoạch của $V$, và $G$ liên thông khi và chỉ khi có đúng một thành phần.
+
+**Chứng minh.** Phản xạ: theo định nghĩa ($u = v$). Đối xứng: đi ngược một đường đi từ $u$ đến $v$ được đường đi từ $v$ đến $u$ (đồ thị vô hướng). Bắc cầu: nối một đường đi từ $u$ đến $v$ với một đường đi từ $v$ đến $w$ được đường đi từ $u$ đến $w$. Một quan hệ tương đương chia tập nền thành các lớp rời nhau (bài Quan hệ tương đương và phân hoạch). $\blacksquare$
+
+</DinhLy>
+
+<DinhLy tieu_de="số cạnh tối thiểu">
+
+Đồ thị có $n$ đỉnh và $k$ thành phần liên thông thì có ít nhất $n - k$ cạnh. Đặc biệt, đồ thị liên thông $n$ đỉnh có ít nhất $n - 1$ cạnh.
+
+**Chứng minh.** Xuất phát từ $n$ đỉnh không có cạnh ($n$ thành phần), thêm lần lượt từng cạnh của $G$. Thêm một cạnh $uv$: nếu $u, v$ đã cùng thành phần thì số thành phần không đổi; nếu khác thành phần thì hai thành phần nhập làm một, số thành phần giảm đúng $1$. Vậy mỗi cạnh làm số thành phần giảm nhiều nhất $1$; để từ $n$ xuống $k$ cần ít nhất $n - k$ cạnh. $\blacksquare$
+
+Chiều ngược lại **sai**: có $n - 1$ cạnh chưa chắc liên thông (ví dụ một tam giác cộng một đỉnh cô lập: $4$ đỉnh, $3$ cạnh).
+
+</DinhLy>
+
+<DinhNghia tieu_de="cầu và đỉnh khớp">
+
+Cạnh $e$ là một **cầu** nếu bỏ $e$ (giữ các đỉnh) làm số thành phần liên thông tăng lên. Đỉnh $v$ là một **đỉnh khớp** (đỉnh cắt) nếu bỏ $v$ cùng mọi cạnh liên thuộc với nó làm số thành phần liên thông tăng lên.
+
+</DinhNghia>
+
+<DinhLy tieu_de="cầu là cạnh không nằm trên chu trình">
+
+Một cạnh $e = uv$ (không là khuyên) là cầu khi và chỉ khi $e$ không thuộc chu trình nào.
+
+**Chứng minh.** ($\Leftarrow$, bằng phản đảo.) Giả sử bỏ $e$ mà số thành phần không tăng; khi đó $u$ và $v$ vẫn liên thông trong $G - e$, tức có đường đi sơ cấp $P$ từ $v$ đến $u$ không dùng $e$. Ghép $u, e, v$ với $P$ được một chu trình chứa $e$.
+($\Rightarrow$, bằng phản đảo.) Giả sử $e$ nằm trên một chu trình. Bỏ $e$, ta vẫn đi từ $u$ tới $v$ bằng phần còn lại của chu trình. Mọi đường đi trước đây có dùng $e$ có thể thay đoạn $e$ bằng đường vòng đó, nên hai đỉnh nào liên thông trong $G$ vẫn liên thông trong $G - e$: số thành phần không tăng, $e$ không là cầu. $\blacksquare$
+
+Hệ quả: cạnh song song không bao giờ là cầu (hai cạnh song song tạo thành một chu trình độ dài $2$).
+
+</DinhLy>
+
+<DinhNghia tieu_de="liên thông mạnh, liên thông yếu">
+
+Cho $G$ là đồ thị có hướng.
+
+- $G$ **liên thông mạnh** nếu với mọi cặp đỉnh $u, v$ có đường đi (theo chiều cung) từ $u$ đến $v$ **và** từ $v$ đến $u$.
+- $G$ **liên thông yếu** nếu đồ thị vô hướng nhận được khi bỏ hướng mọi cung là liên thông.
+- Quan hệ "có đường đi từ $u$ tới $v$ và từ $v$ tới $u$" là quan hệ tương đương; các lớp của nó là các **thành phần liên thông mạnh**.
+
+Liên thông mạnh thì liên thông yếu; ngược lại không đúng (ví dụ $a \to b$: liên thông yếu nhưng không có đường từ $b$ về $a$).
+
+</DinhNghia>
+
+### Duyệt theo chiều sâu (DFS)
+
+<DinhNghia tieu_de="thuật toán DFS">
+
+**Đầu vào:** đồ thị $G$ (danh sách kề), đỉnh xuất phát $s$. **Đầu ra:** thứ tự thăm các đỉnh tới được từ $s$ và cây DFS (mỗi đỉnh nhớ đỉnh "cha" đã dẫn tới nó).
+
+1. Thăm $s$, đánh dấu $s$, đưa $s$ vào ngăn xếp.
+2. Lặp khi ngăn xếp khác rỗng: gọi $u$ là đỉnh ở **đỉnh ngăn xếp**.
+   - Nếu $u$ còn đỉnh kề (đỉnh kề sau, nếu có hướng) $w$ chưa đánh dấu: chọn $w$ **nhỏ nhất** theo thứ tự quy ước, thăm và đánh dấu $w$, ghi $\mathrm{cha}(w) = u$, đưa $w$ vào ngăn xếp.
+   - Nếu không: $u$ đã duyệt xong, lấy $u$ ra khỏi ngăn xếp (quay lui).
+
+Viết đệ quy: $\mathrm{DFS}(u)$: thăm $u$; với mỗi $w$ kề $u$ (theo thứ tự) chưa thăm: $\mathrm{DFS}(w)$.
+
+</DinhNghia>
+
+### Duyệt theo chiều rộng (BFS)
+
+<DinhNghia tieu_de="thuật toán BFS">
+
+**Đầu vào:** đồ thị $G$, đỉnh xuất phát $s$. **Đầu ra:** thứ tự thăm, cây BFS và mức $d(v)$ của mỗi đỉnh.
+
+1. Thăm $s$, đánh dấu $s$, đặt $d(s) = 0$, đưa $s$ vào hàng đợi.
+2. Lặp khi hàng đợi khác rỗng: lấy đỉnh $u$ ở **đầu hàng đợi** ra. Với mỗi đỉnh kề $w$ của $u$ (theo thứ tự quy ước) chưa đánh dấu: thăm và đánh dấu $w$, ghi $\mathrm{cha}(w) = u$, $d(w) = d(u) + 1$, đưa $w$ vào **cuối** hàng đợi.
+
+Đỉnh được đánh dấu **ngay khi đưa vào** hàng đợi, nên mỗi đỉnh vào hàng đợi đúng một lần.
+
+</DinhNghia>
+
+<DinhLy tieu_de="độ phức tạp và kết quả của hai phép duyệt">
+
+Với đồ thị $n$ đỉnh, $m$ cạnh lưu bằng danh sách kề:
+
+1. DFS và BFS từ $s$ thăm **đúng** các đỉnh liên thông với $s$ (đồ thị có hướng: các đỉnh tới được từ $s$), mỗi đỉnh một lần; thời gian chạy cỡ $O(n + m)$ vì mỗi danh sách kề được duyệt một lần.
+2. Với BFS, mức $d(v)$ bằng khoảng cách $d(s, v)$ (số cạnh ít nhất), và đường đi theo cây BFS từ $s$ tới $v$ là một đường đi ngắn nhất.
+
+**Chứng minh ý 2 (phác thảo).** Hàng đợi luôn có dạng: vài đỉnh mức $t$ rồi vài đỉnh mức $t + 1$ (quy nạp theo số bước: lấy ra một đỉnh mức $t$, chỉ thêm vào đỉnh mức $t + 1$). Do đó các đỉnh được lấy ra theo mức không giảm. Giả sử có đỉnh $v$ với $d(v) > d(s, v) = \ell$, chọn $v$ có $\ell$ nhỏ nhất; trên một đường đi ngắn nhất từ $s$ tới $v$, đỉnh đứng trước $v$ là $u$ có $d(s, u) = \ell - 1$ nên $d(u) = \ell - 1$. Khi $u$ được lấy ra, $v$ hoặc đã được đánh dấu từ một đỉnh lấy ra trước $u$ (có mức $\le \ell - 1$), hoặc được đánh dấu lúc đó với mức $\ell$; cả hai trường hợp đều cho $d(v) \le \ell$, mâu thuẫn. Mặt khác $d(v)$ luôn là độ dài một đường đi thật (dọc cây BFS) nên $d(v) \ge d(s, v)$. $\blacksquare$
+
+</DinhLy>
+
+<LuuY tieu_de="thứ tự xét đỉnh kề">
+
+Kết quả của DFS và BFS (thứ tự thăm, cây) phụ thuộc vào thứ tự xét các đỉnh kề. Trong bài và trong đề thi, quy ước thường là **thứ tự chữ cái hoặc thứ tự số tăng dần**; khi trình bày, nên ghi rõ quy ước. Riêng **tập** đỉnh tới được và **mức** BFS thì không phụ thuộc thứ tự.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="phân loại đường đi">
+
+Cho đồ thị có đỉnh $a, b, c, d, e$ và cạnh $ab, ac, bc, bd, be, cd, de$.
+
+<HinhDoThi dinh={['a', 'b', 'c', 'd', 'e']} canh={[['a', 'b'], ['a', 'c'], ['b', 'c'], ['b', 'd'], ['b', 'e'], ['c', 'd'], ['d', 'e']]} vi_tri={[[180, 30], [100, 110], [260, 110], [180, 190], [60, 220]]} H={250} />
+
+Mỗi dãy sau là gì: (i) $a, b, d, e, b, c$; (ii) $a, b, d, c, a$; (iii) $b, d, b$; (iv) $a, d, e$?
+
+**Lời giải.**
+
+- (i) Các cạnh $ab, bd, de, eb, bc$ đều có và đôi một khác nhau: **đường đi đơn** độ dài $5$ từ $a$ đến $c$. Đỉnh $b$ lặp lại nên **không sơ cấp**.
+- (ii) Các cạnh $ab, bd, dc, ca$ đều có, khác nhau, đỉnh đầu trùng đỉnh cuối, các đỉnh $a, b, d, c$ khác nhau: **chu trình sơ cấp** độ dài $4$.
+- (iii) Đi cạnh $bd$ rồi quay lại bằng chính cạnh đó: là **đường đi** độ dài $2$ (khép kín) nhưng **không đơn**, nên không là chu trình.
+- (iv) $ad$ không phải cạnh: **không** là đường đi.
+
+</ViDu>
+
+<ViDu tieu_de="đếm đường đi bằng ma trận">
+
+Với vòng $C_4$: $a - b - c - d - a$, có bao nhiêu đường đi độ dài $3$ từ $a$ đến $b$? Từ $a$ đến $c$?
+
+**Lời giải.** Thứ tự đỉnh $a, b, c, d$:
+
+$$
+A = \begin{pmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{pmatrix},\quad
+A^2 = \begin{pmatrix} 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \\ 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \end{pmatrix},\quad
+A^3 = \begin{pmatrix} 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \\ 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \end{pmatrix}.
+$$
+
+Có $(A^3)_{ab} = 4$ đường đi độ dài $3$ từ $a$ đến $b$. Liệt kê để kiểm tra: $a,b,a,b$; $a,b,c,b$; $a,d,a,b$; $a,d,c,b$. Còn $(A^3)_{ac} = 0$: mỗi bước đổi "màu" giữa $\{a, c\}$ và $\{b, d\}$, nên sau số lẻ bước không thể từ $a$ về $c$ (cùng màu). Đây là dấu hiệu của đồ thị hai phía.
+
+</ViDu>
+
+<ViDu tieu_de="chạy BFS và DFS bằng tay">
+
+Cho đồ thị có đỉnh $1, \dots, 7$ và cạnh $12, 13, 24, 25, 36, 37, 45, 67$. Duyệt từ đỉnh $1$, xét đỉnh kề theo thứ tự tăng dần.
+
+<HinhDoThi dinh={['1', '2', '3', '4', '5', '6', '7']} canh={[['1', '2'], ['1', '3'], ['2', '4'], ['2', '5'], ['3', '6'], ['3', '7'], ['4', '5'], ['6', '7']]} vi_tri={[[180, 30], [100, 110], [260, 110], [50, 200], [150, 200], [210, 200], [310, 200]]} H={240} />
+
+**Lời giải.** Danh sách kề: $1{:}\ 2, 3$; $2{:}\ 1, 4, 5$; $3{:}\ 1, 6, 7$; $4{:}\ 2, 5$; $5{:}\ 2, 4$; $6{:}\ 3, 7$; $7{:}\ 3, 6$.
+
+**BFS.**
+
+| Lấy ra | Thăm thêm (mức) | Hàng đợi sau bước |
+|---|---|---|
+| (khởi đầu) | $1$ (0) | $1$ |
+| $1$ | $2, 3$ (1) | $2, 3$ |
+| $2$ | $4, 5$ (2) | $3, 4, 5$ |
+| $3$ | $6, 7$ (2) | $4, 5, 6, 7$ |
+| $4, 5, 6, 7$ | không có | rỗng |
+
+Thứ tự BFS: $1, 2, 3, 4, 5, 6, 7$; cây BFS gồm các cạnh $12, 13, 24, 25, 36, 37$; $d(1, v) = 2$ với $v \in \{4, 5, 6, 7\}$.
+
+**DFS.** Ngăn xếp (đáy → đỉnh): $1$ → thăm $2$: $1, 2$ → thăm $4$: $1, 2, 4$ → thăm $5$ (kề $4$, chưa thăm): $1, 2, 4, 5$ → $5$ hết đỉnh kề chưa thăm, quay lui; $4$, $2$ cũng vậy → về $1$, thăm $3$: $1, 3$ → thăm $6$: $1, 3, 6$ → thăm $7$: $1, 3, 6, 7$ → quay lui hết.
+Thứ tự DFS: $1, 2, 4, 5, 3, 6, 7$; cây DFS gồm các cạnh $12, 24, 45, 13, 36, 67$. Cạnh $25$ và $37$ không vào cây DFS; chúng nối một đỉnh với "tổ tiên" của nó trên cây.
+
+</ViDu>
+
+<ViDu tieu_de="phân cụm bằng thành phần liên thông">
+
+Bảy điểm dữ liệu trên trục số: $1;\ 2;\ 2{,}5;\ 6;\ 6{,}8;\ 7{,}5;\ 12$. Nối hai điểm khi khoảng cách giữa chúng không vượt quá $1$. Tìm các cụm (thành phần liên thông).
+
+**Lời giải.**
+
+**Bước 1: lập cạnh.** Chỉ cần xét các cặp gần nhau: $|2 - 1| = 1$ (nối), $|2{,}5 - 2| = 0{,}5$ (nối), $|2{,}5 - 1| = 1{,}5$ (không), $|6 - 2{,}5| = 3{,}5$ (không), $|6{,}8 - 6| = 0{,}8$ (nối), $|7{,}5 - 6{,}8| = 0{,}7$ (nối), $|7{,}5 - 6| = 1{,}5$ (không), $|12 - 7{,}5| = 4{,}5$ (không).
+
+**Bước 2: thành phần liên thông.** BFS từ điểm $1$ tới được $2$, $2{,}5$; BFS từ $6$ tới được $6{,}8$, $7{,}5$; điểm $12$ cô lập. Ba cụm: $\{1; 2; 2{,}5\}$, $\{6; 6{,}8; 7{,}5\}$, $\{12\}$.
+
+Chú ý $1$ và $2{,}5$ cách nhau $1{,}5 > 1$ nhưng vẫn cùng cụm nhờ "bắc cầu" qua $2$: đó chính là tính bắc cầu của quan hệ liên thông. Cách phân cụm này (liên kết đơn với ngưỡng) dễ bị hiệu ứng "chuỗi": một dãy điểm thưa vẫn có thể bị gom thành một cụm dài.
+
+</ViDu>
+
+<ViDu tieu_de="cầu, đỉnh khớp và liên thông mạnh">
+
+a) Đồ thị có đỉnh $1, \dots, 8$ và cạnh $12, 23, 31, 34, 45, 56, 64, 67, 78$. Tìm các cầu và đỉnh khớp.
+
+b) Đồ thị có hướng với các cung $a \to b$, $b \to c$, $c \to a$, $c \to d$, $d \to e$, $e \to d$, $e \to f$. Đồ thị có liên thông mạnh không? Tìm các thành phần liên thông mạnh.
+
+**Lời giải.**
+
+a) Các cạnh $12, 23, 31$ nằm trên tam giác $1, 2, 3$; các cạnh $45, 56, 64$ nằm trên tam giác $4, 5, 6$: theo định lý, chúng không là cầu. Ba cạnh còn lại $34, 67, 78$ không nằm trên chu trình nào (bỏ một trong ba cạnh đó, đồ thị tách đôi), nên là **cầu**. Đỉnh khớp: $3$ (bỏ $3$ thì $\{1, 2\}$ tách khỏi phần còn lại), $4$, $6$, $7$ (bỏ $7$ thì $8$ bị cô lập). Đỉnh $8$ là đỉnh treo, không là đỉnh khớp.
+
+b) $a \to b \to c \to a$ là một chu trình có hướng nên $a, b, c$ đôi một tới được nhau. $d \to e \to d$ nên $d, e$ tới được nhau. Từ $d$ không có cung nào quay về $\{a, b, c\}$ (các cung ra từ $d, e$ chỉ tới $e$, $d$, $f$), và $f$ không có cung ra. Vậy có ba thành phần liên thông mạnh $\{a, b, c\}$, $\{d, e\}$, $\{f\}$; đồ thị **không** liên thông mạnh nhưng **liên thông yếu** (bỏ hướng thì mọi đỉnh nối với nhau).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Một đồ thị có $10$ đỉnh và $3$ thành phần liên thông. Đồ thị có ít nhất bao nhiêu cạnh?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý về số cạnh tối thiểu, đồ thị $n$ đỉnh, $k$ thành phần có ít nhất $n - k$ cạnh: $10 - 3 = 7$.
+
+**Bước 2: đạt được.** Chẳng hạn ba thành phần là ba đường đi có $4, 3, 3$ đỉnh, lần lượt có $3, 2, 2$ cạnh: tổng $7$ cạnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong đồ thị có cạnh $ab, ac, bc, bd, be, cd, de$ (đồ thị của ví dụ phân loại đường đi), dãy nào là một chu trình sơ cấp?
+
+<TracNghiem lua_chon={['a, b, d, b, a', 'a, b, c, d, e, b, a', 'b, c, d, e, b', 'a, c, e, a']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1: kiểm tra từng dãy.**
+
+- $a, b, d, b, a$: dùng cạnh $bd$ hai lần và $ab$ hai lần, không đơn.
+- $a, b, c, d, e, b, a$: dùng cạnh $ab$ hai lần, và đỉnh $b$ xuất hiện ở giữa hai lần.
+- $b, c, d, e, b$: các cạnh $bc, cd, de, eb$ đều có, đôi một khác nhau; các đỉnh $b, c, d, e$ khác nhau; đầu trùng cuối. Đây là chu trình sơ cấp độ dài $4$.
+- $a, c, e, a$: $ce$ không là cạnh.
+
+**Bước 2.** Kết luận: phương án $b, c, d, e, b$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Đồ thị có đỉnh $A, \dots, G$ và cạnh $AB, AC, AD, BE, CE, CF, DG, EG$. Duyệt **BFS** từ $A$, xét đỉnh kề theo thứ tự chữ cái. Thứ tự thăm là:
+
+<TracNghiem lua_chon={['A, B, C, D, E, F, G', 'A, B, E, C, F, G, D', 'A, B, C, D, E, G, F', 'A, D, C, B, G, F, E']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1: danh sách kề.** $A{:}\ B, C, D$; $B{:}\ A, E$; $C{:}\ A, E, F$; $D{:}\ A, G$; $E{:}\ B, C, G$; $F{:}\ C$; $G{:}\ D, E$.
+
+**Bước 2: chạy BFS.** Thăm $A$; lấy $A$ ra, thăm $B, C, D$ (hàng đợi $B, C, D$). Lấy $B$: thăm $E$ (hàng đợi $C, D, E$). Lấy $C$: $E$ đã thăm, thăm $F$ (hàng đợi $D, E, F$). Lấy $D$: thăm $G$. Các đỉnh còn lại không thêm gì.
+
+Kết luận: $A, B, C, D, E, F, G$. (Phương án thứ hai là thứ tự DFS.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cùng đồ thị như bài trước. Duyệt **DFS** từ $A$, xét đỉnh kề theo thứ tự chữ cái. Thứ tự thăm là:
+
+<TracNghiem lua_chon={['A, B, C, D, E, F, G', 'A, B, E, G, D, C, F', 'A, B, E, C, F, G, D', 'A, D, G, E, C, F, B']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Thăm $A$, đi sang đỉnh kề nhỏ nhất chưa thăm $B$; từ $B$ sang $E$ ($A$ đã thăm); từ $E$ (kề $B, C, G$) sang $C$; từ $C$ (kề $A, E, F$) sang $F$. Ngăn xếp: $A, B, E, C, F$.
+
+**Bước 2.** $F$ hết đỉnh kề chưa thăm: quay lui về $C$, cũng hết; về $E$: còn $G$, thăm $G$; từ $G$ (kề $D, E$) sang $D$. Ngăn xếp: $A, B, E, G, D$. Sau đó quay lui hết.
+
+Kết luận: $A, B, E, C, F, G, D$. Phương án thứ hai sai ở chỗ từ $E$ đi sang $G$ trước $C$, trái với thứ tự chữ cái.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Đồ thị gồm tam giác $a, b, c$ và cạnh $cd$. Có bao nhiêu đường đi độ dài $3$ từ $a$ đến $c$ (được lặp đỉnh, lặp cạnh)?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1: ma trận kề** (thứ tự $a, b, c, d$):
+
+$$
+A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 0 \\ 1 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix},\qquad
+A^2 = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 3 & 0 \\ 1 & 1 & 0 & 1 \end{pmatrix}.
+$$
+
+**Bước 2.** $(A^3)_{ac} = \sum_l (A^2)_{al}\, a_{lc} = 2 \cdot 1 + 1 \cdot 1 + 1 \cdot 0 + 1 \cdot 1 = 4$.
+
+**Kiểm tra bằng liệt kê.** Đường đi dạng $a, x, y, c$: với $x = b$, $y$ kề cả $b$ và $c$ chỉ có $a$: $a, b, a, c$. Với $x = c$, $y$ là một đỉnh kề $c$: $a, c, a, c$; $a, c, b, c$; $a, c, d, c$. Tổng $4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Đồ thị có đỉnh $1, \dots, 8$ và cạnh $12, 23, 31, 34, 45, 56, 64, 67, 78$ có bao nhiêu cầu? (Dùng định lý cầu–chu trình.)
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1: tìm các chu trình.** Có đúng hai chu trình sơ cấp: tam giác $1, 2, 3$ và tam giác $4, 5, 6$. Sáu cạnh của chúng không là cầu.
+
+**Bước 2: các cạnh còn lại.** $34$: mọi đường từ $\{1, 2, 3\}$ sang $\{4, \dots, 8\}$ đều qua $34$, nên $34$ không nằm trên chu trình nào: là cầu. Tương tự $67$ và $78$ (cạnh tới đỉnh treo luôn là cầu).
+
+Kết luận: $3$ cầu, là $34, 67, 78$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một đơn đồ thị có $10$ đỉnh và **không liên thông**. Đồ thị có nhiều nhất bao nhiêu cạnh?
+
+<DapSo gia_tri="36" />
+
+<LoiGiai>
+
+**Bước 1: quy về hai phần.** Đồ thị không liên thông thì chia được $V$ thành hai phần khác rỗng $V_1$ (một thành phần) và $V_2$ (phần còn lại) không có cạnh nối giữa chúng. Nếu $|V_1| = k$ thì số cạnh nhiều nhất là $C_k^2 + C_{10-k}^2$ (mỗi phần là một đồ thị đầy đủ), với $1 \le k \le 9$.
+
+**Bước 2: tìm giá trị lớn nhất.** $f(k) = \dfrac{k(k-1) + (10-k)(9-k)}{2} = k^2 - 10k + 45$. Đây là parabol có đỉnh tại $k = 5$ (giá trị nhỏ nhất), nên lớn nhất ở hai đầu $k = 1$ hoặc $k = 9$: $f(1) = 36$.
+
+**Bước 3: đạt được.** $K_9$ cộng một đỉnh cô lập có $C_9^2 = 36$ cạnh và không liên thông.
+
+Hệ quả: mọi đơn đồ thị $10$ đỉnh có từ $37$ cạnh trở lên đều liên thông.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Đồ thị có hướng với các cung $a \to b$, $b \to c$, $c \to a$, $c \to d$, $d \to e$, $e \to d$, $e \to f$, và thêm cung $f \to c$. Đồ thị có bao nhiêu thành phần liên thông mạnh?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Không có cung $f \to c$ thì (ví dụ cuối mục Ví dụ) có ba thành phần $\{a, b, c\}$, $\{d, e\}$, $\{f\}$.
+
+**Bước 2.** Cung $f \to c$ tạo đường quay về: $c \to d \to e \to f \to c$ là một chu trình có hướng đi qua $c, d, e, f$. Kết hợp với chu trình $a \to b \to c \to a$: từ bất kỳ đỉnh nào cũng tới được $c$, và từ $c$ tới được mọi đỉnh. Do đó mọi cặp đỉnh tới được nhau qua $c$.
+
+Kết luận: đồ thị liên thông mạnh, có $1$ thành phần liên thông mạnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chứng minh rằng: nếu $G$ là đơn đồ thị $n$ đỉnh mà mọi đỉnh có bậc $\ge \dfrac{n-1}{2}$ thì $G$ liên thông. Hơn nữa, khoảng cách giữa hai đỉnh bất kỳ không quá $2$.
+
+<LoiGiai>
+
+**Bước 1.** Lấy hai đỉnh bất kỳ $u \ne v$. Nếu $u, v$ kề nhau thì $d(u, v) = 1$, xong.
+
+**Bước 2.** Nếu $u, v$ không kề nhau thì $N(u)$ và $N(v)$ đều nằm trong $V \setminus \{u, v\}$, tập có $n - 2$ phần tử. Ta có $|N(u)| + |N(v)| \ge \dfrac{n-1}{2} + \dfrac{n-1}{2} = n - 1 > n - 2$.
+
+**Bước 3.** Theo nguyên lý Dirichlet (hai tập con của một tập $n - 2$ phần tử có tổng cỡ lớn hơn $n - 2$ thì giao nhau), có đỉnh $w \in N(u) \cap N(v)$. Khi đó $u, w, v$ là đường đi độ dài $2$.
+
+Vậy mọi cặp đỉnh liên thông với khoảng cách $\le 2$, nên $G$ liên thông. $\blacksquare$
+
+**Ghi chú.** Ngưỡng không thể hạ: với $n$ chẵn, hai bản $K_{n/2}$ rời nhau có mọi bậc bằng $\dfrac{n}{2} - 1 = \dfrac{n - 2}{2}$, chỉ thiếu một chút, mà không liên thông.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh rằng nếu đơn đồ thị $G$ không liên thông thì đồ thị bù $\overline{G}$ liên thông.
+
+<LoiGiai>
+
+**Bước 1: thiết lập.** $G$ không liên thông nên có ít nhất hai thành phần. Gọi $C$ là một thành phần, $D = V \setminus C \ne \varnothing$. Trong $G$ không có cạnh nào nối $C$ với $D$.
+
+**Bước 2: trong $\overline{G}$, mọi đỉnh của $C$ kề mọi đỉnh của $D$.** Vì $xy$ không là cạnh của $G$ với mọi $x \in C$, $y \in D$, nên $xy$ là cạnh của $\overline{G}$.
+
+**Bước 3: hai đỉnh bất kỳ liên thông trong $\overline{G}$.** Lấy $u, v$:
+
+- nếu một đỉnh ở $C$, một đỉnh ở $D$: $u, v$ kề nhau trong $\overline{G}$;
+- nếu cả hai ở $C$: chọn $y \in D$, có đường đi $u, y, v$ trong $\overline{G}$;
+- nếu cả hai ở $D$: chọn $x \in C$, có đường đi $u, x, v$.
+
+Vậy $\overline{G}$ liên thông (thậm chí mọi khoảng cách $\le 2$). $\blacksquare$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Chứng minh rằng nếu một đồ thị vô hướng có **đúng hai** đỉnh bậc lẻ $u$ và $v$ thì có một đường đi từ $u$ đến $v$.
+
+<LoiGiai>
+
+**Bước 1: xét thành phần chứa $u$.** Gọi $H$ là thành phần liên thông chứa $u$, xem như một đồ thị riêng (gồm các đỉnh của thành phần và mọi cạnh giữa chúng). Bậc của mỗi đỉnh trong $H$ bằng bậc của nó trong $G$, vì mọi cạnh liên thuộc với một đỉnh của $H$ đều nằm trong $H$.
+
+**Bước 2: áp dụng hệ quả của định lý bắt tay cho $H$.** Số đỉnh bậc lẻ của $H$ là số chẵn. $H$ chứa $u$ (bậc lẻ) nên phải chứa thêm ít nhất một đỉnh bậc lẻ khác. Cả $G$ chỉ có hai đỉnh bậc lẻ là $u, v$, nên đỉnh đó là $v$.
+
+**Bước 3: kết luận.** $u$ và $v$ cùng thành phần liên thông, tức có đường đi từ $u$ đến $v$. $\blacksquare$
+
+**Ghi chú.** Kết quả này dùng lại ở bài Chu trình Euler: khi thêm một cạnh nối $u$ và $v$, mọi bậc đều chẵn.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm đường đi đơn với đường đi sơ cấp">
+
+Đường đi **đơn** cấm lặp **cạnh**; đường đi **sơ cấp** cấm lặp **đỉnh**. Đường $a, b, d, e, b, c$ là đơn nhưng không sơ cấp. Khi đề hỏi "chu trình", phải kiểm tra không có cạnh nào bị đi hai lần; đi một cạnh rồi quay lại ngay ($b, d, b$) không phải chu trình.
+
+</SaiLam>
+
+<SaiLam tieu_de="BFS đánh dấu đỉnh khi lấy ra thay vì khi đưa vào">
+
+Nếu chỉ đánh dấu khi lấy đỉnh ra khỏi hàng đợi, một đỉnh có thể bị đưa vào hàng đợi nhiều lần (từ nhiều đỉnh kề khác nhau), thứ tự thăm và cây BFS bị sai. Đánh dấu ngay khi đưa vào hàng đợi.
+
+</SaiLam>
+
+<SaiLam tieu_de="đủ n − 1 cạnh thì liên thông">
+
+Định lý chỉ nói: liên thông thì có ít nhất $n - 1$ cạnh. Chiều ngược lại sai: $K_4$ cộng thêm hai đỉnh cô lập có $6$ đỉnh và $6$ cạnh nhưng có ba thành phần.
+
+</SaiLam>
+
+<SaiLam tieu_de="liên thông yếu tưởng là liên thông mạnh">
+
+Với đồ thị có hướng, phải đi **theo chiều mũi tên**. Đồ thị $a \to b \to c$ trông "nối liền" nhưng không có đường từ $c$ về $a$: chỉ liên thông yếu.
+
+</SaiLam>

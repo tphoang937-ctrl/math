@@ -1,0 +1,530 @@
+---
+mo_ta: Đồ thị vô hướng và có hướng, đơn đồ thị và đa đồ thị; bậc của đỉnh và định lý bắt tay; các đồ thị đặc biệt; biểu diễn bằng ma trận kề, ma trận liên thuộc, danh sách kề; đồ thị đẳng cấu.
+thoi_luong: 90
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c5
+    vi_tri: "Chương 5, §5.1 Ví dụ và các khái niệm cơ bản; §5.2.1–5.2.3 Ma trận kề, ma trận tới, đồ thị đẳng cấu"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đồ thị, các mục Đồ thị và các mô hình đồ thị; Thuật ngữ về đồ thị và các loại đồ thị đặc biệt; Biểu diễn đồ thị và sự đẳng cấu"
+cap_nhat: 2026-12-06
+---
+
+import DoThiCoBan from '../../../../components/tuong-tac/cau-truc-roi-rac/DoThiCoBan.astro';
+import HinhDoThi from '../../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+## Trực giác
+
+Rất nhiều dữ liệu không nằm gọn trong một bảng hàng–cột mà là **các đối tượng và mối nối giữa chúng**: các nút giao thông và con đường, các trang web và liên kết, các tài khoản và quan hệ theo dõi, các nguyên tử và liên kết hoá học.
+Một **đồ thị** giữ lại đúng phần cốt lõi đó: một tập **đỉnh** (đối tượng) và một tập **cạnh** (mối nối), bỏ qua mọi chi tiết khác như vị trí, độ dài hay hình dạng đường nối.
+Vì thế cùng một đồ thị có thể vẽ theo rất nhiều cách; hai hình trông khác hẳn nhau vẫn có thể là "cùng một đồ thị".
+
+Có hai kiểu mối nối:
+
+- **đối xứng**: "$a$ quen $b$" thì "$b$ quen $a$"; ta vẽ một đoạn nối, đó là **đồ thị vô hướng**;
+- **có chiều**: "trang $a$ liên kết tới trang $b$" không kéo theo điều ngược lại; ta vẽ một mũi tên, đó là **đồ thị có hướng**. Đây chính là một quan hệ hai ngôi trên tập đỉnh, vẽ bằng sơ đồ mũi tên như ở bài quan hệ.
+
+Đại lượng đơn giản nhất gắn với một đỉnh là **bậc**: số đầu mút cạnh chạm vào nó (số người quen, số liên kết đi ra hay đi vào).
+Một nhận xét đếm rất ngắn nhưng dùng suốt chương: mỗi cạnh có **hai** đầu mút, nên cộng bậc của mọi đỉnh lại thì mỗi cạnh được đếm đúng hai lần.
+
+Trong khoa học dữ liệu, đồ thị xuất hiện tự nhiên: đồ thị láng giềng gần nhất (nối mỗi điểm dữ liệu với $k$ điểm gần nó) là nền của phân cụm phổ và giảm chiều; đồ thị liên kết web là đầu vào của PageRank; mạng nơ-ron đồ thị học trên các đồ thị phân tử hay mạng xã hội.
+Để máy tính xử lý, đồ thị được lưu dưới dạng **ma trận kề** hoặc **danh sách kề**, và chọn cách nào ảnh hưởng thẳng tới bộ nhớ và tốc độ.
+
+## Minh hoạ tương tác
+
+Bấm vào chỗ trống để thêm đỉnh, bấm lần lượt hai đỉnh để nối một cạnh, kéo đỉnh để vẽ lại.
+Quan sát dòng "Tổng các bậc": dù thêm hay xoá cạnh thế nào, tổng luôn bằng hai lần số cạnh. Thử tạo một đồ thị có **số lẻ** đỉnh bậc lẻ: bạn sẽ không làm được.
+Nối thêm một cạnh giữa hai đỉnh đã kề nhau để thấy ô ma trận kề thành 2 và đồ thị thành đa đồ thị; bật "Có hướng" để thấy ma trận kề mất tính đối xứng, bậc tách thành bậc ra và bậc vào.
+
+<DoThiCoBan dinh={['a', 'b', 'c', 'd', 'e']} canh={[['a', 'b'], ['a', 'c'], ['b', 'c'], ['c', 'd'], ['d', 'e'], ['b', 'd']]} />
+
+## Định nghĩa
+
+### Đồ thị vô hướng và có hướng
+
+<DinhNghia tieu_de="đồ thị">
+
+Một **đồ thị** $G = (V, E)$ gồm một tập hữu hạn khác rỗng $V$ các **đỉnh** và một tập hữu hạn $E$ các **cạnh**; mỗi cạnh được gắn với một cặp đỉnh gọi là hai **đầu mút** của nó. Ký hiệu $|V|$ là số đỉnh, $|E|$ là số cạnh.
+
+- **Đồ thị vô hướng**: mỗi cạnh gắn với một cặp **không thứ tự** $\{u, v\}$; viết gọn cạnh là $uv$ (cũng là $vu$).
+- **Đồ thị có hướng**: mỗi cạnh (còn gọi là **cung**) gắn với một cặp **có thứ tự** $(u, v)$; $u$ là **đỉnh đầu**, $v$ là **đỉnh cuối**, và $(u, v) \ne (v, u)$ khi $u \ne v$.
+- Một cạnh có hai đầu mút trùng nhau ($u = v$) gọi là **khuyên**. Hai cạnh khác nhau có cùng cặp đầu mút gọi là **cạnh song song** (cạnh bội).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="đơn đồ thị, đa đồ thị">
+
+- **Đơn đồ thị** (vô hướng): không có khuyên và không có cạnh song song. Khi đó có thể đồng nhất $E$ với một tập các tập con hai phần tử của $V$: $E \subseteq \{\{u, v\} \mid u, v \in V,\ u \ne v\}$.
+- **Đa đồ thị**: cho phép cạnh song song (một số tài liệu gọi đồ thị có cả khuyên là **giả đồ thị**).
+- **Đơn đồ thị có hướng**: không có khuyên, không có hai cung cùng đỉnh đầu và cùng đỉnh cuối; khi đó $E \subseteq V \times V$ chính là một **quan hệ hai ngôi** trên $V$ không chứa cặp nào dạng $(v, v)$.
+
+Trong chương này, "đồ thị" không nói gì thêm được hiểu là đồ thị vô hướng; mỗi bài nói rõ khi chỉ xét đơn đồ thị.
+
+</DinhNghia>
+
+### Kề, liên thuộc và bậc
+
+<DinhNghia tieu_de="kề, liên thuộc, bậc">
+
+Cho đồ thị vô hướng $G = (V, E)$.
+
+- Hai đỉnh $u, v$ **kề nhau** nếu có cạnh nối chúng; cạnh đó **liên thuộc** với $u$ và $v$. Tập các đỉnh kề với $v$ ký hiệu $N(v)$ (giáo trình viết $V(v)$). Hai cạnh **kề nhau** nếu có chung một đầu mút.
+- **Bậc** của đỉnh $v$, ký hiệu $\deg(v)$, là số cạnh liên thuộc với $v$, trong đó **mỗi khuyên tại $v$ được tính hai lần** (nó chạm $v$ bằng cả hai đầu).
+- Đỉnh bậc $0$ là **đỉnh cô lập**; đỉnh bậc $1$ là **đỉnh treo**.
+
+Với đồ thị có hướng: **bậc ra** $\deg^+(v)$ là số cung có đỉnh đầu $v$ (đi ra khỏi $v$), **bậc vào** $\deg^-(v)$ là số cung có đỉnh cuối $v$ (đi vào $v$).
+
+</DinhNghia>
+
+<LuuY tieu_de="ký hiệu bậc vào, bậc ra">
+
+Bài giảng của học phần dùng ký hiệu ngược lại ($\deg^+$ cho bậc **vào**, $\deg^-$ cho bậc **ra**). Bài này theo quy ước phổ biến hơn trong sách (dấu $+$ là đi ra). Khi làm bài, ghi rõ bằng lời "bậc vào", "bậc ra" là an toàn nhất.
+
+</LuuY>
+
+<DinhLy tieu_de="định lý bắt tay">
+
+Với mọi đồ thị vô hướng $G = (V, E)$ (kể cả có khuyên, cạnh song song):
+
+$$
+\sum_{v \in V} \deg(v) = 2|E|.
+$$
+
+**Chứng minh.** Đếm số cặp $(v, e)$ trong đó $v$ là một đầu mút của cạnh $e$, mỗi khuyên được đếm như hai đầu mút trùng nhau. Đếm theo đỉnh: đỉnh $v$ góp đúng $\deg(v)$ cặp, nên tổng là $\sum_v \deg(v)$. Đếm theo cạnh: mỗi cạnh có đúng hai đầu mút (khuyên cũng vậy theo quy ước), nên tổng là $2|E|$. Hai cách đếm cùng một tập nên bằng nhau. $\blacksquare$
+
+</DinhLy>
+
+<HeQua tieu_de="số đỉnh bậc lẻ là số chẵn">
+
+Trong mọi đồ thị vô hướng, số đỉnh có bậc lẻ là một số chẵn.
+
+**Chứng minh.** Chia $V$ thành $V_c$ (đỉnh bậc chẵn) và $V_l$ (đỉnh bậc lẻ). Ta có $\sum_{v \in V_l} \deg(v) = 2|E| - \sum_{v \in V_c} \deg(v)$ là hiệu của hai số chẵn, nên chẵn. Một tổng gồm $|V_l|$ số lẻ là số chẵn khi và chỉ khi $|V_l|$ chẵn. $\blacksquare$
+
+</HeQua>
+
+<DinhLy tieu_de="tổng bậc của đồ thị có hướng">
+
+Với mọi đồ thị có hướng $G = (V, E)$: $\displaystyle\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^-(v) = |E|$.
+
+**Chứng minh.** Mỗi cung có đúng một đỉnh đầu, nên khi cộng bậc ra của mọi đỉnh, mỗi cung được đếm đúng một lần; tương tự mỗi cung có đúng một đỉnh cuối. $\blacksquare$
+
+</DinhLy>
+
+### Một số đồ thị đặc biệt
+
+<DinhNghia tieu_de="đồ thị đầy đủ, vòng, bánh xe, khối lập phương">
+
+- **Đồ thị đầy đủ** $K_n$: đơn đồ thị $n$ đỉnh, mọi cặp đỉnh phân biệt đều kề nhau. Có $C_n^2 = \dfrac{n(n-1)}{2}$ cạnh, mọi đỉnh bậc $n - 1$.
+- **Vòng** $C_n$ ($n \ge 3$): đỉnh $v_1, \dots, v_n$ và các cạnh $v_1v_2, v_2v_3, \dots, v_{n-1}v_n, v_nv_1$. Có $n$ cạnh, mọi đỉnh bậc $2$.
+- **Bánh xe** $W_n$ ($n \ge 3$): thêm vào $C_n$ một đỉnh tâm kề với cả $n$ đỉnh của vòng; có $n + 1$ đỉnh và $2n$ cạnh.
+- **Khối lập phương** $Q_k$: đỉnh là các xâu nhị phân độ dài $k$, hai đỉnh kề nhau khi hai xâu khác nhau ở đúng một vị trí. Có $2^k$ đỉnh, mọi đỉnh bậc $k$, nên theo định lý bắt tay có $k \cdot 2^{k-1}$ cạnh.
+- Đồ thị mà mọi đỉnh cùng bậc $r$ gọi là **đồ thị chính quy bậc $r$** ($K_n$ chính quy bậc $n-1$, $C_n$ bậc $2$, $Q_k$ bậc $k$).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="đồ thị hai phía, đồ thị con, đồ thị bù">
+
+- $G$ là **đồ thị hai phía** nếu chia được $V = V_1 \cup V_2$ với $V_1 \cap V_2 = \varnothing$ sao cho mọi cạnh nối một đỉnh của $V_1$ với một đỉnh của $V_2$ (không có cạnh nào nằm trọn trong một phía). **Đồ thị hai phía đầy đủ** $K_{m,n}$: $|V_1| = m$, $|V_2| = n$ và mọi đỉnh của $V_1$ kề mọi đỉnh của $V_2$; có $mn$ cạnh.
+- $H = (W, F)$ là **đồ thị con** của $G = (V, E)$ nếu $W \subseteq V$, $F \subseteq E$ (và mọi cạnh của $F$ có hai đầu mút trong $W$).
+- **Đồ thị bù** $\overline{G}$ của đơn đồ thị $G$ có cùng tập đỉnh, và $uv$ là cạnh của $\overline{G}$ khi và chỉ khi $u \ne v$ và $uv$ **không** là cạnh của $G$. Do đó $|E(G)| + |E(\overline{G})| = C_n^2$.
+
+</DinhNghia>
+
+### Biểu diễn đồ thị
+
+<DinhNghia tieu_de="ma trận kề">
+
+Đánh số các đỉnh $v_1, \dots, v_n$. **Ma trận kề** của $G$ là ma trận vuông $A = (a_{ij})$ cấp $n$, với $a_{ij}$ là **số cạnh** nối $v_i$ với $v_j$ (với đồ thị có hướng: số cung từ $v_i$ đến $v_j$). Quy ước: mỗi khuyên tại $v_i$ góp $1$ vào $a_{ii}$.
+
+- Đơn đồ thị: $a_{ij} \in \{0, 1\}$, đường chéo toàn $0$.
+- Đồ thị vô hướng: $A$ **đối xứng** ($a_{ij} = a_{ji}$). Đồ thị có hướng thì nói chung không.
+- Tổng hàng $i$ của đơn đồ thị vô hướng bằng $\deg(v_i)$. Với đồ thị có hướng, tổng hàng $i$ là $\deg^+(v_i)$, tổng cột $j$ là $\deg^-(v_j)$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ma trận liên thuộc, danh sách kề">
+
+Đánh số thêm các cạnh $e_1, \dots, e_m$. **Ma trận liên thuộc** (giáo trình gọi là ma trận tới) là ma trận $M = (m_{ij})$ cỡ $n \times m$:
+
+- vô hướng: $m_{ij} = 1$ nếu $e_j$ liên thuộc $v_i$ (bằng $2$ nếu $e_j$ là khuyên tại $v_i$), $m_{ij} = 0$ nếu không. Mỗi cột có tổng $2$, tổng hàng $i$ bằng $\deg(v_i)$;
+- có hướng: $m_{ij} = 1$ nếu $v_i$ là đỉnh đầu của cung $e_j$, $m_{ij} = -1$ nếu $v_i$ là đỉnh cuối, $0$ nếu không.
+
+**Danh sách kề**: với mỗi đỉnh $v$, liệt kê các đỉnh kề với $v$ (đồ thị có hướng: các **đỉnh kề sau**, tức đỉnh cuối của cung đi ra từ $v$).
+
+Ma trận kề tốn $n^2$ ô dù đồ thị có ít cạnh; danh sách kề chỉ tốn cỡ $n + m$ ô. Đồ thị thực tế (mạng xã hội, đồ thị láng giềng) thường **thưa** ($m$ nhỏ hơn $n^2$ rất nhiều) nên được lưu bằng danh sách kề hoặc ma trận thưa.
+
+</DinhNghia>
+
+### Đồ thị đẳng cấu
+
+<DinhNghia tieu_de="đẳng cấu">
+
+Hai đơn đồ thị $G_1 = (V_1, E_1)$ và $G_2 = (V_2, E_2)$ là **đẳng cấu**, ký hiệu $G_1 \cong G_2$, nếu có một song ánh $f : V_1 \to V_2$ sao cho với mọi $u, v \in V_1$:
+
+$$
+uv \in E_1 \iff f(u)f(v) \in E_2.
+$$
+
+Song ánh $f$ gọi là một **phép đẳng cấu**: nó chỉ "đổi tên đỉnh", giữ nguyên quan hệ kề.
+
+</DinhNghia>
+
+<TinhChat tieu_de="bất biến của phép đẳng cấu">
+
+Nếu $G_1 \cong G_2$ thì hai đồ thị có cùng: số đỉnh, số cạnh, **dãy bậc** (danh sách các bậc xếp giảm dần), số tam giác, số thành phần liên thông, ...
+Mỗi bất biến chỉ là **điều kiện cần**: hai đồ thị khác nhau ở một bất biến thì chắc chắn không đẳng cấu; trùng mọi bất biến kể trên vẫn chưa chắc đẳng cấu.
+Muốn chứng tỏ đẳng cấu, phải **chỉ ra một song ánh** cụ thể và kiểm tra nó giữ mọi cạnh.
+
+Về ma trận: $G_1 \cong G_2$ khi và chỉ khi có ma trận hoán vị $P$ với $A_2 = P A_1 P^{T}$, tức đổi chỗ đồng thời hàng và cột của $A_1$ ta được $A_2$.
+
+</TinhChat>
+
+<LuuY tieu_de="vì sao cần cả hai chiều">
+
+Giáo trình phát biểu "có cạnh $v_iv_j$ trong $G_1$ thì có cạnh $f(v_i)f(v_j)$ trong $G_2$". Chỉ một chiều này thì chưa đủ: ánh xạ đồng nhất từ $C_4$ vào $K_4$ (cùng tập đỉnh) giữ mọi cạnh của $C_4$ nhưng hai đồ thị không đẳng cấu. Chiều đó đủ khi biết thêm $|E_1| = |E_2|$: song ánh $f$ biến $E_1$ thành một tập con của $E_2$ có cùng số phần tử, nên là cả $E_2$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="từ bảng đỉnh kề tới hình vẽ">
+
+Vẽ đồ thị vô hướng cho bởi bảng đỉnh kề sau, tìm bậc từng đỉnh và kiểm tra định lý bắt tay.
+
+| Đỉnh | Đỉnh kề |
+|---|---|
+| $a$ | $b, c, e$ |
+| $b$ | $a$ |
+| $c$ | $a, d, e$ |
+| $d$ | $c, e$ |
+| $e$ | $a, c, d$ |
+
+**Lời giải.**
+
+**Bước 1: đọc cạnh.** Mỗi cạnh xuất hiện hai lần trong bảng (ở hai đầu mút). Các cạnh là $ab, ac, ae, cd, ce, de$: sáu cạnh. Bảng nhất quán vì "$x$ kề $y$" luôn đi kèm "$y$ kề $x$".
+
+**Bước 2: bậc.** Bậc là độ dài mỗi dòng: $\deg(a) = 3$, $\deg(b) = 1$ (đỉnh treo), $\deg(c) = 3$, $\deg(d) = 2$, $\deg(e) = 3$.
+
+**Bước 3: kiểm tra.** $3 + 1 + 3 + 2 + 3 = 12 = 2 \cdot 6$. Có bốn đỉnh bậc lẻ $a, b, c, e$: số chẵn, đúng như hệ quả.
+
+Khi vẽ, chỉ cần đặt năm điểm bất kỳ rồi nối sáu cạnh trên; mọi cách đặt đều cho cùng một đồ thị. Một cách vẽ:
+
+<HinhDoThi dinh={['a', 'b', 'c', 'd', 'e']} canh={[['a', 'b'], ['a', 'c'], ['a', 'e'], ['c', 'd'], ['c', 'e'], ['d', 'e']]} H={220} />
+
+</ViDu>
+
+<ViDu tieu_de="dùng định lý bắt tay">
+
+a) Một đồ thị vô hướng có $10$ đỉnh, mỗi đỉnh bậc $6$. Đồ thị có bao nhiêu cạnh?
+
+b) Một nhóm $25$ người có thể sắp xếp để mỗi người bắt tay đúng $3$ người khác trong nhóm không?
+
+**Lời giải.**
+
+a) Tổng các bậc là $10 \cdot 6 = 60 = 2|E|$, nên $|E| = 30$.
+
+b) Lập đồ thị: đỉnh là người, cạnh là một cái bắt tay. Nếu sắp được thì mọi đỉnh bậc $3$ và tổng các bậc là $25 \cdot 3 = 75$, số lẻ, mâu thuẫn với định lý bắt tay (tổng phải bằng $2|E|$, chẵn). Vậy **không** sắp được. Cách nói khác: sẽ có $25$ đỉnh bậc lẻ, mà số đỉnh bậc lẻ phải chẵn.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận kề và ma trận liên thuộc của một đa đồ thị">
+
+Cho đồ thị có đỉnh $a, b, c, d$ và các cạnh $e_1 = ab$, $e_2 = ab$, $e_3 = bc$, $e_4 = cc$ (khuyên), $e_5 = cd$. Lập ma trận kề, ma trận liên thuộc và đọc bậc từ đó.
+
+**Lời giải.**
+
+**Ma trận kề** (thứ tự $a, b, c, d$): $a_{ab} = 2$ vì có hai cạnh song song, $a_{cc} = 1$ vì có một khuyên.
+
+$$
+A = \begin{pmatrix} 0 & 2 & 0 & 0 \\ 2 & 0 & 1 & 0 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix},
+\qquad
+M = \begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 2 & 1 \\ 0 & 0 & 0 & 0 & 1 \end{pmatrix}.
+$$
+
+**Ma trận liên thuộc** $M$ (cột $e_1, \dots, e_5$): cột $e_4$ có số $2$ ở hàng $c$ vì khuyên chạm $c$ hai lần. Mỗi cột có tổng $2$.
+
+**Bậc**: tổng hàng của $M$ cho ngay $\deg(a) = 2$, $\deg(b) = 3$, $\deg(c) = 4$, $\deg(d) = 1$; tổng là $10 = 2 \cdot 5$. Tổng hàng của $A$ cho $2, 3, 3, 1$: ở hàng $c$ thiếu $1$ vì khuyên chỉ ghi $1$ trong $A$ nhưng góp $2$ vào bậc. Tổng quát: $\deg(v_i) = \sum_j a_{ij} + a_{ii}$.
+
+</ViDu>
+
+<ViDu tieu_de="bậc vào, bậc ra trong một mạng theo dõi">
+
+Bốn tài khoản $p, q, r, s$ với quan hệ "theo dõi": $p \to q$, $p \to r$, $q \to r$, $r \to p$, $s \to r$, $s \to q$. Tìm bậc ra, bậc vào; lập ma trận kề.
+
+**Lời giải.**
+
+| | $p$ | $q$ | $r$ | $s$ |
+|---|---|---|---|---|
+| bậc ra $\deg^+$ (số tài khoản mình theo dõi) | 2 | 1 | 1 | 2 |
+| bậc vào $\deg^-$ (số người theo dõi mình) | 1 | 2 | 3 | 0 |
+
+Hai tổng đều bằng $6$, đúng bằng số cung. Ma trận kề (hàng là đỉnh đầu, cột là đỉnh cuối, thứ tự $p, q, r, s$):
+
+$$
+A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 0 \\ 1 & 0 & 0 & 0 \\ 0 & 1 & 1 & 0 \end{pmatrix}.
+$$
+
+$A$ không đối xứng ($a_{pq} = 1$ nhưng $a_{qp} = 0$). Tổng hàng là bậc ra, tổng cột là bậc vào. Bậc vào là thước đo "độ nổi tiếng" thô sơ nhất ($r$ đứng đầu); PageRank tinh chỉnh ý này bằng cách cho một lượt theo dõi từ tài khoản quan trọng có trọng lượng lớn hơn.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh hai đồ thị đẳng cấu hoặc không">
+
+a) Đồ thị "ngôi sao năm cánh" $S$ có đỉnh $0, 1, 2, 3, 4$ và cạnh $02, 24, 41, 13, 30$. Chứng minh $S \cong C_5$ (vòng $1 - 2 - 3 - 4 - 5 - 1$).
+
+b) Vòng $C_6$ và đồ thị $2K_3$ gồm hai tam giác rời nhau có đẳng cấu không?
+
+**Lời giải.**
+
+a) Đi dọc các cạnh của $S$: $0 \to 2 \to 4 \to 1 \to 3 \to 0$, đó là một vòng qua cả năm đỉnh. Đặt $f(1) = 0$, $f(2) = 2$, $f(3) = 4$, $f(4) = 1$, $f(5) = 3$. Đây là song ánh, và năm cạnh $12, 23, 34, 45, 51$ của $C_5$ biến thành $02, 24, 41, 13, 30$, đúng là năm cạnh của $S$. Hai đồ thị cùng có $5$ cạnh nên điều kiện "$\iff$" được bảo đảm (xem lưu ý ở mục Định nghĩa). Vậy $S \cong C_5$: hình vẽ khác nhau, đồ thị như nhau.
+
+b) Cả hai có $6$ đỉnh, $6$ cạnh, mọi đỉnh bậc $2$: các bất biến đơn giản trùng nhau. Nhưng $2K_3$ có tam giác (ba đỉnh đôi một kề nhau) còn $C_6$ thì không: trong $C_6$ hai láng giềng của một đỉnh không kề nhau. Phép đẳng cấu biến tam giác thành tam giác, nên hai đồ thị **không** đẳng cấu. (Bài sau có thêm bất biến dễ thấy hơn: $C_6$ liên thông còn $2K_3$ thì không.)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Đồ thị đầy đủ $K_8$ có bao nhiêu cạnh?
+
+<DapSo gia_tri="28" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cạnh của $K_8$ ứng với đúng một cặp đỉnh không thứ tự, và mọi cặp đều là cạnh.
+
+**Bước 2.** Số cạnh là $C_8^2 = \dfrac{8 \cdot 7}{2} = 28$.
+
+**Kiểm tra bằng định lý bắt tay.** Mỗi đỉnh bậc $7$, tổng bậc $8 \cdot 7 = 56 = 2 \cdot 28$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Một đồ thị vô hướng có năm đỉnh với các bậc $4, 3, 3, 2, 2$. Đồ thị có bao nhiêu cạnh?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng các bậc: $4 + 3 + 3 + 2 + 2 = 14$.
+
+**Bước 2.** Theo định lý bắt tay $2|E| = 14$, nên $|E| = 7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Dãy nào dưới đây là dãy bậc của một **đơn đồ thị**?
+
+<TracNghiem lua_chon={['3, 3, 3, 1', '3, 2, 1', '2, 2, 2, 2, 2, 1', '3, 3, 2, 2']} dung={3} />
+
+<LoiGiai>
+
+**Bước 1: loại theo tính chẵn lẻ.** Dãy $2, 2, 2, 2, 2, 1$ có tổng $11$, lẻ: loại ngay. Ba dãy còn lại có tổng chẵn, phải xét kỹ hơn.
+
+**Bước 2: kiểm tra từng dãy còn lại.**
+
+- $3, 2, 1$: ba đỉnh, một đỉnh bậc $3$ cần kề ba đỉnh **khác** nó, nhưng chỉ có hai đỉnh khác: loại.
+- $3, 3, 3, 1$: bốn đỉnh, ba đỉnh bậc $3$ mỗi đỉnh phải kề cả ba đỉnh còn lại, nên đỉnh thứ tư kề cả ba đỉnh đó và có bậc ít nhất $3$, mâu thuẫn với bậc $1$: loại.
+- $3, 3, 2, 2$: lấy $K_4$ (mọi đỉnh bậc $3$) rồi bỏ một cạnh: hai đầu mút của cạnh bị bỏ còn bậc $2$. Được.
+
+Kết luận: phương án $3, 3, 2, 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Đồ thị vô hướng có ma trận kề (thứ tự đỉnh $a, b, c, d$)
+
+$$
+A = \begin{pmatrix} 0 & 2 & 1 & 0 \\ 2 & 1 & 0 & 1 \\ 1 & 0 & 0 & 1 \\ 0 & 1 & 1 & 0 \end{pmatrix}.
+$$
+
+Tìm bậc của đỉnh $b$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1: đọc cạnh tại $b$.** Hàng $b$ là $(2, 1, 0, 1)$: hai cạnh song song $ab$, một khuyên tại $b$ ($a_{bb} = 1$), một cạnh $bd$.
+
+**Bước 2: tính bậc.** Hai cạnh $ab$ góp $2$, khuyên góp $2$ (chạm $b$ bằng hai đầu), cạnh $bd$ góp $1$: $\deg(b) = 5$.
+
+**Kiểm tra.** Công thức $\deg(v_i) = \sum_j a_{ij} + a_{ii} = (2 + 1 + 0 + 1) + 1 = 5$. Cả đồ thị: số cạnh là tổng các phần tử trên và trên đường chéo $= 2 + 1 + 1 + 1 + 1 = 6$; bậc $a, b, c, d$ là $3, 5, 2, 2$, tổng $12 = 2 \cdot 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Đơn đồ thị $G$ có $10$ đỉnh và $17$ cạnh. Đồ thị bù $\overline{G}$ có bao nhiêu cạnh?
+
+<DapSo gia_tri="28" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cặp đỉnh phân biệt là cạnh của đúng một trong hai đồ thị $G$, $\overline{G}$. Hợp các cạnh của hai đồ thị là $K_{10}$.
+
+**Bước 2.** $|E(\overline{G})| = C_{10}^2 - 17 = 45 - 17 = 28$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Khối lập phương $Q_4$ có bao nhiêu cạnh?
+
+<DapSo gia_tri="32" />
+
+<LoiGiai>
+
+**Bước 1: số đỉnh và bậc.** $Q_4$ có $2^4 = 16$ đỉnh (các xâu nhị phân độ dài $4$). Từ một xâu, đổi đúng một trong $4$ vị trí được một xâu kề, nên mọi đỉnh bậc $4$.
+
+**Bước 2: định lý bắt tay.** $2|E| = 16 \cdot 4 = 64$, nên $|E| = 32$, khớp công thức $k \cdot 2^{k-1} = 4 \cdot 8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một đồ thị vô hướng có $19$ cạnh và mọi đỉnh có bậc ít nhất $3$. Đồ thị có **nhiều nhất** bao nhiêu đỉnh?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1: chặn trên.** Gọi $n$ là số đỉnh. Vì mọi bậc $\ge 3$: $3n \le \sum_v \deg(v) = 2 \cdot 19 = 38$, nên $n \le 12$ (vì $n$ nguyên và $38/3 \approx 12{,}67$).
+
+**Bước 2: chặn trên đạt được.** Cần một đồ thị $12$ đỉnh, $19$ cạnh, mọi bậc $\ge 3$; khi đó tổng bậc $38 = 12 \cdot 3 + 2$, chẳng hạn $10$ đỉnh bậc $3$ và $2$ đỉnh bậc $4$. Dựng: lấy vòng $C_{12}$ với đỉnh $1, \dots, 12$ ($12$ cạnh, mọi bậc $2$), thêm $6$ "đường kính" $\{i, i+6\}$ với $i = 1, \dots, 6$ (mọi bậc thành $3$, $18$ cạnh), rồi thêm cạnh $\{1, 3\}$ (đỉnh $1$ và $3$ bậc $4$, tổng $19$ cạnh). Đây là đơn đồ thị.
+
+Kết luận: nhiều nhất $12$ đỉnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Có đơn đồ thị nào có dãy bậc $5, 5, 4, 3, 2, 1$ không?
+
+<TracNghiem lua_chon={['Có', 'Không']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1: tính chẵn lẻ không loại được.** Tổng $5 + 5 + 4 + 3 + 2 + 1 = 20$, chẵn.
+
+**Bước 2: lập luận trực tiếp.** Đồ thị có $6$ đỉnh. Một đỉnh bậc $5$ trong đơn đồ thị $6$ đỉnh phải kề **cả năm** đỉnh còn lại. Có hai đỉnh bậc $5$, nên mọi đỉnh khác kề cả hai đỉnh này, tức mọi đỉnh có bậc ít nhất $2$. Nhưng dãy có một đỉnh bậc $1$: mâu thuẫn.
+
+**Cách khác (Havel–Hakimi).** Bỏ số lớn nhất $5$, trừ $1$ vào năm số kế: $5, 4, 3, 2, 1 \to 4, 3, 2, 1, 0$. Bỏ $4$, trừ $1$ vào bốn số kế: $3, 2, 1, 0 \to 2, 1, 0, -1$, có số âm. Vậy dãy không là dãy bậc của đơn đồ thị.
+
+Kết luận: không.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+$G_1$ có đỉnh $1, 2, 3, 4, 5$ và cạnh $12, 23, 34, 45, 51, 13$. $G_2$ có đỉnh $a, b, c, d, e$ và cạnh $ac, ce, eb, bd, da, ae$. Hai đồ thị có đẳng cấu không?
+
+<TracNghiem lua_chon={['Có', 'Không']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1: bất biến.** Cả hai có $5$ đỉnh, $6$ cạnh. Bậc trong $G_1$: $\deg 1 = 3$, $\deg 3 = 3$, các đỉnh $2, 4, 5$ bậc $2$. Bậc trong $G_2$: $\deg a = 3$, $\deg e = 3$, các đỉnh $b, c, d$ bậc $2$. Dãy bậc trùng nhau, chưa loại được.
+
+**Bước 2: nhận ra cấu trúc.** $G_1$ là vòng $1 - 2 - 3 - 4 - 5 - 1$ cộng dây cung $13$ nối hai đỉnh cách nhau một đỉnh ($2$). $G_2$ là vòng $a - c - e - b - d - a$ cộng dây cung $ae$, cũng nối hai đỉnh cách nhau một đỉnh ($c$).
+
+**Bước 3: chỉ ra song ánh.** Ghép hai vòng sao cho dây cung khớp nhau: $f(1) = a$, $f(2) = c$, $f(3) = e$, $f(4) = b$, $f(5) = d$. Ảnh các cạnh: $12 \to ac$, $23 \to ce$, $34 \to eb$, $45 \to bd$, $51 \to da$, $13 \to ae$, đúng sáu cạnh của $G_2$.
+
+Kết luận: $G_1 \cong G_2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh rằng trong mọi đơn đồ thị có ít nhất hai đỉnh, luôn có hai đỉnh cùng bậc. (Diễn đạt khác: trong mọi nhóm từ hai người trở lên, có hai người có số người quen trong nhóm bằng nhau.)
+
+<LoiGiai>
+
+**Bước 1: miền giá trị của bậc.** Gọi $n \ge 2$ là số đỉnh. Trong đơn đồ thị, mỗi đỉnh kề nhiều nhất $n - 1$ đỉnh khác, nên $\deg(v) \in \{0, 1, \dots, n-1\}$: có $n$ giá trị khả dĩ.
+
+**Bước 2: hai giá trị $0$ và $n-1$ không cùng xuất hiện.** Nếu có đỉnh $u$ bậc $n-1$ thì $u$ kề mọi đỉnh khác, nên không đỉnh nào bậc $0$. Vậy các bậc thực sự xuất hiện nằm trong $\{0, \dots, n-2\}$ hoặc trong $\{1, \dots, n-1\}$: mỗi trường hợp chỉ có $n - 1$ giá trị.
+
+**Bước 3: nguyên lý Dirichlet.** $n$ đỉnh nhận nhiều nhất $n - 1$ giá trị bậc, nên có hai đỉnh cùng bậc. $\blacksquare$
+
+**Ghi chú.** Khẳng định sai với đa đồ thị: đồ thị hai đỉnh $a, b$ với hai cạnh song song $ab$ và thêm một khuyên tại $a$ có $\deg(a) = 4$, $\deg(b) = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Cho đơn đồ thị vô hướng với ma trận kề $A$.
+
+a) Chứng minh phần tử $(A^2)_{ij}$ bằng số đỉnh kề chung của $v_i$ và $v_j$; suy ra $(A^2)_{ii} = \deg(v_i)$.
+
+b) Chứng minh $\operatorname{tr}(A^3)$ (tổng đường chéo của $A^3$) bằng $6$ lần số tam giác của đồ thị.
+
+c) Áp dụng: tính số tam giác của $K_5$ bằng công thức ở b), biết $A = J - I$ với $J$ là ma trận toàn số $1$.
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**a)** Theo định nghĩa tích ma trận, $(A^2)_{ij} = \sum_{k} a_{ik} a_{kj}$. Mỗi số hạng $a_{ik}a_{kj}$ bằng $1$ khi $v_k$ kề cả $v_i$ và $v_j$, bằng $0$ nếu không. Vậy tổng đếm số đỉnh kề chung. Với $i = j$: số đỉnh kề chung của $v_i$ với chính nó là số đỉnh kề $v_i$, tức $\deg(v_i)$.
+
+**b)** $(A^3)_{ii} = \sum_{k, l} a_{ik} a_{kl} a_{li}$; mỗi số hạng bằng $1$ đúng khi $v_i v_k$, $v_k v_l$, $v_l v_i$ đều là cạnh, tức $(v_i, v_k, v_l)$ là một tam giác "có thứ tự, xuất phát từ $v_i$" (đơn đồ thị không có khuyên nên ba đỉnh khác nhau). Một tam giác $\{x, y, z\}$ được đếm bởi đúng $3! = 6$ bộ có thứ tự $(x, y, z)$ khi lấy tổng theo mọi $i$ (3 cách chọn đỉnh xuất phát, 2 chiều đi). Vậy $\operatorname{tr}(A^3) = 6 \times$ (số tam giác).
+
+**c)** Với $K_5$: $J^2 = 5J$, nên $A^2 = (J - I)^2 = J^2 - 2J + I = 3J + I$ và $A^3 = (3J + I)(J - I) = 3J^2 - 3J + J - I = 13J - I$. Đường chéo của $A^3$ có năm phần tử bằng $13 - 1 = 12$, nên $\operatorname{tr}(A^3) = 60$ và số tam giác là $60 / 6 = 10$.
+
+**Kiểm tra bằng cách thứ hai.** Mọi bộ ba đỉnh của $K_5$ là một tam giác: $C_5^3 = 10$. Khớp.
+
+Ý nghĩa: các lũy thừa của ma trận kề đếm cấu trúc cục bộ; "số tam giác quanh một đỉnh" là một đặc trưng (hệ số phân cụm) hay dùng khi phân tích mạng.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="tính khuyên vào bậc chỉ một lần">
+
+Khuyên tại $v$ chạm $v$ bằng **cả hai đầu**, nên góp $2$ vào $\deg(v)$. Tính $1$ sẽ làm định lý bắt tay "sai" ($\sum \deg = 2|E| - $ số khuyên). Chú ý thêm: trong ma trận kề khuyên chỉ ghi $1$, nên tổng hàng không còn bằng bậc.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng cùng dãy bậc thì đẳng cấu">
+
+Dãy bậc chỉ là điều kiện cần. $C_6$ và hai tam giác rời nhau cùng có dãy bậc $2, 2, 2, 2, 2, 2$ nhưng không đẳng cấu. Muốn kết luận đẳng cấu phải chỉ ra song ánh cụ thể và kiểm tra **mọi** cạnh.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hàng và cột trong ma trận kề có hướng">
+
+Quy ước: $a_{ij}$ là số cung **từ** $v_i$ **đến** $v_j$; tổng hàng là bậc ra, tổng cột là bậc vào. Viết nhầm chiều thì ma trận thành ma trận chuyển vị, ứng với đồ thị đảo ngược mọi mũi tên.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ hình vẽ quyết định đồ thị">
+
+Hai cạnh "cắt nhau" trên hình vẽ không tạo ra đỉnh mới; độ dài hay độ cong của cạnh không mang thông tin. Đồ thị chỉ là tập đỉnh và quan hệ kề; vẽ lại khác đi vẫn là đồ thị cũ.
+
+</SaiLam>

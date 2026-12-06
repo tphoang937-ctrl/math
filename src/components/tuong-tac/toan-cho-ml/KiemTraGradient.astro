@@ -1,0 +1,7 @@
+---
+import C, { type KiemTraGradientProps } from './KiemTraGradient';
+import './toan-cho-ml.css';
+type Props = KiemTraGradientProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="KiemTraGradient"><C client:visible {...props} /></div>

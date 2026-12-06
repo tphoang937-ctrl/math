@@ -62,3 +62,54 @@
 .ctrr-anh-xa .nut.tat { cursor: not-allowed; opacity: 0.35; }
 .ctrr-anh-xa .nut.tat circle { stroke-dasharray: 2 3; }
 .ctrr-ghi-chu { color: var(--chu-nhat); font-size: var(--co-chu-nho); }
+/* ---------- Chương Lý thuyết đồ thị (KhungDoThi và các minh hoạ dựng trên nó) ---------- */
+.ctrr-do-thi .nen { fill: transparent; }
+.ctrr-do-thi .nen.bam-duoc { cursor: crosshair; }
+.ctrr-do-thi .canh .duong { fill: none; stroke: var(--chu-nhat); stroke-width: 2; }
+.ctrr-do-thi .canh .vung-bam { fill: none; stroke: transparent; stroke-width: 16; pointer-events: stroke; }
+.ctrr-do-thi .canh.bam-duoc { cursor: pointer; }
+.ctrr-do-thi .canh.bam-duoc:hover .duong, .ctrr-do-thi .canh.bam-duoc:focus-visible .duong { stroke: var(--chinh); }
+.ctrr-do-thi .canh:focus-visible { outline: none; }
+.ctrr-do-thi .canh.cay .duong { stroke: var(--chinh); stroke-width: 4; }
+.ctrr-do-thi .canh.la-cau .duong { stroke-dasharray: 8 4; stroke: var(--nhan); }
+.ctrr-do-thi .canh.cay.la-cau .duong { stroke: var(--chinh); }
+.ctrr-do-thi .canh.bo .duong { stroke-dasharray: 3 5; opacity: 0.45; }
+.ctrr-do-thi .canh.mo .duong { opacity: 0.3; }
+.ctrr-do-thi .canh.xet .duong { stroke: var(--nhan); stroke-width: 3.5; }
+.ctrr-do-thi .canh.loai .duong { stroke: var(--xau); stroke-dasharray: 4 3; }
+.ctrr-do-thi .mui { fill: var(--chu-nhat); }
+.ctrr-do-thi .trong-so, .ctrr-do-thi .nhan-canh { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--nen-hop); stroke-width: 4px; stroke-linejoin: round; }
+.ctrr-do-thi .dinh circle { fill: var(--nen-hop); stroke: var(--chu); stroke-width: 1.5; }
+.ctrr-do-thi .dinh.bam-duoc { cursor: pointer; }
+.ctrr-do-thi .dinh:focus-visible { outline: none; }
+.ctrr-do-thi .dinh:focus-visible circle { stroke: var(--vong-focus, var(--chinh)); stroke-width: 3.5; }
+.ctrr-do-thi .dinh.le circle { stroke: var(--nhan); stroke-width: 2.5; stroke-dasharray: 4 2; }
+.ctrr-do-thi .dinh.da-tham circle { fill: color-mix(in srgb, var(--chinh) 22%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.xong circle { fill: color-mix(in srgb, var(--chinh) 42%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.hien-tai circle { stroke: var(--chinh); stroke-width: 4; stroke-dasharray: none; }
+.ctrr-do-thi .dinh.xuat-phat circle { stroke-width: 3; }
+.ctrr-do-thi .dinh.chon circle { fill: color-mix(in srgb, var(--chinh) 45%, var(--nen-hop)); stroke-width: 3; }
+.ctrr-do-thi .dinh text { font-weight: 600; pointer-events: none; }
+.ctrr-do-thi .dinh .phu-de { font-size: 13px; font-weight: 500; fill: var(--chu-nhat); }
+.ctrr-do-thi .dinh.tp-0 circle { fill: color-mix(in srgb, var(--chinh) 35%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.tp-1 circle { fill: color-mix(in srgb, var(--tot) 35%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.tp-2 circle { fill: color-mix(in srgb, var(--nhan) 35%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.tp-3 circle { fill: color-mix(in srgb, var(--xau) 30%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.tp-4 circle { fill: color-mix(in srgb, var(--phu) 35%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.tp-5 circle { fill: color-mix(in srgb, var(--chu-nhat) 30%, var(--nen-hop)); }
+.ctrr-ma-tran-doi { display: flex; flex-wrap: wrap; gap: var(--k-4, 16px); align-items: flex-start; }
+.ctrr-chu-thich { color: var(--chu-nhat); font-size: var(--co-chu-nho, 13px); caption-side: top; text-align: left; margin: 0 0 4px; }
+.ctrr-danh-sach-ke { list-style: none; padding: 0; margin: 0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92rem; }
+.ctrr-bang td.le { color: var(--nhan); font-weight: 700; }
+.ctrr-hinh-do-thi { margin: var(--k-3, 12px) auto; max-width: 30rem; }
+.ctrr-do-thi .canh.cat .duong { stroke: var(--xau); }
+.ctrr-do-thi .dinh.mau-0 circle { fill: color-mix(in srgb, var(--chinh) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-1 circle { fill: color-mix(in srgb, var(--tot) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-2 circle { fill: color-mix(in srgb, var(--nhan) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-3 circle { fill: color-mix(in srgb, var(--xau) 45%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-4 circle { fill: color-mix(in srgb, var(--phu) 55%, var(--nen-hop)); }
+.ctrr-do-thi .dinh.mau-5 circle { fill: color-mix(in srgb, var(--chu-nhat) 45%, var(--nen-hop)); }
+.ctrr-bang-dijkstra td.giam { background: color-mix(in srgb, var(--chinh) 18%, transparent); font-weight: 700; }
+.ctrr-bang-dijkstra td.chon { font-weight: 700; }
+.ctrr-bang-dijkstra td.mo { color: var(--chu-nhat); }
+.ctrr-nhat-ky { margin: 0; padding-left: 1.4em; font-size: var(--co-chu-phu, 15px); }

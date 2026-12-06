@@ -1,0 +1,8 @@
+---
+// Hình tĩnh: không có client:*, Preact chỉ render HTML lúc build.
+import C, { type HinhDoThiProps } from './HinhDoThi';
+import './ctrr.css';
+type Props = HinhDoThiProps;
+const props = Astro.props;
+---
+<C {...props} />

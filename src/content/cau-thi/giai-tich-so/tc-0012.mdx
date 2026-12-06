@@ -1,0 +1,37 @@
+---
+bai: [giai-tich-so/phuong-trinh-vi-phan/euler]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1.5
+bo_de: bo-004
+thu_tu: 3
+nguon_noi_bo: giai-tich-so-hcmute-tud-ck-2019-2020-hk1
+---
+
+Cho phương trình vi phân $y' = xy + \sqrt{y}$ và biết $y(0) = 1$.
+
+a) Dùng phương pháp Ơ-le với bước nhảy $h = 0{,}1$ tính gần đúng $y(0{,}5) \approx$ (8). Từ đó giá trị của $y'(0{,}5) \approx$ (9).
+
+b) Dùng phương pháp Ơ-le cải tiến với bước nhảy $h = 0{,}1$ tính gần đúng $y(0{,}3) \approx$ (10).
+
+<LoiGiai>
+
+Đặt $f(x, y) = xy + \sqrt{y}$, với $x_0 = 0, y_0 = 1, h = 0{,}1$.
+
+**a) Phương pháp Euler ($h = 0{,}1$).**
+- $n = 0$: $f(0; 1) = 1 \implies y_1 = 1 + 0{,}1 \cdot 1 = 1{,}1$.
+- $n = 1$: $f(0{,}1; 1{,}1) = 0{,}11 + \sqrt{1{,}1} \approx 1{,}158809 \implies y_2 \approx 1{,}215881$.
+- $n = 2$: $f(0{,}2; 1{,}215881) \approx 1{,}345845 \implies y_3 \approx 1{,}350465$.
+- $n = 3$: $f(0{,}3; 1{,}350465) \approx 1{,}567236 \implies y_4 \approx 1{,}507189$.
+- $n = 4$: $f(0{,}4; 1{,}507189) \approx 1{,}830552 \implies y_5 = y(0{,}5) \approx 1{,}690244$.
+
+Suy ra $y'(0{,}5) \approx f(0{,}5; 1{,}690244) = 0{,}5 \cdot 1{,}690244 + \sqrt{1{,}690244} \approx 2{,}145216$.
+
+**b) Phương pháp Euler cải tiến ($h = 0{,}1$).**
+- Bước 1 ($0 \to 0{,}1$): $k_1 = 1$, $\tilde{y}_1 = 1{,}1$, $k_2 = f(0{,}1; 1{,}1) = 1{,}158809 \implies y_1 = 1 + 0{,}05(1 + 1{,}158809) \approx 1{,}107940$.
+- Bước 2 ($0{,}1 \to 0{,}2$): $k_1 = 1{,}163374$, $\tilde{y}_2 = 1{,}224278$, $k_2 = 1{,}351329 \implies y_2 \approx 1{,}233676$.
+- Bước 3 ($0{,}2 \to 0{,}3$): $k_1 = 1{,}357449$, $\tilde{y}_3 = 1{,}369421$, $k_2 = 1{,}581054 \implies y_3 \approx 1{,}380601$.
+
+Đáp số: (8) $1{,}6902$; (9) $2{,}1452$; (10) $1{,}3806$.
+
+</LoiGiai>

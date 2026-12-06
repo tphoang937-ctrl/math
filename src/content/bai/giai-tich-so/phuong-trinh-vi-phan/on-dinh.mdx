@@ -1,0 +1,377 @@
+---
+mo_ta: Phương trình thử Dahlquist y′ = λy và miền ổn định tuyệt đối của Euler hiện, Euler ẩn, RK4; bài toán cứng; quy phương trình bậc cao và hệ phương trình vi phân về dạng vectơ cấp một.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần V, bài 53 Higher-order odes and systems (tr. 116–117)"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 6, mục 6.2 Reducing a second order equation to a first order system (tr. 212–213)"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 15, mục 15.2.3 Model Equations và mục 15.3.1–15.3.3 Forward/Backward Euler, Trapezoidal (tr. 309–315)"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 5, mục 5.7 The Backwards Euler Method (tr. 243–246)"
+cap_nhat: 2026-12-06
+---
+
+import MienOnDinh from '../../../../components/tuong-tac/giai-tich-so/MienOnDinh.tsx';
+
+## Trực giác
+
+Ở hai bài trước, ta thường xét giới hạn $h \to 0$ và nói phương pháp bậc 4 chính xác hơn bậc 1. Nhưng trên thực tế ta luôn chạy với một **bước $h$ hữu hạn** nào đó. Chuyện gì xảy ra nếu ta giải một phương trình mà nghiệm đúng đang tắt rất nhanh về $0$, nhưng lại chọn $h$ hơi lớn một chút?
+
+Thay vì bám sát đường cong đang tắt dần, nghiệm số của Euler hiện hay thậm chí RK4 bỗng **dao động qua lại và phình to ra vô tận** — dù về mặt toán học nghiệm đúng vẫn êm ả tiến về $0$. Hiện tượng đó gọi là **mất ổn định số**.
+
+Điều trớ trêu nằm ở **bài toán cứng** (stiff ODE): giả sử hệ có hai quá trình, một quá trình tắt ngay trong phần nghìn giây đầu ($\lambda_1 = -1000$) và một quá trình biến thiên chậm trong hàng giây ($\lambda_2 = -1$). Sau $0{,}01$ giây, thành phần nhanh đã biến mất hoàn toàn, nghiệm chỉ còn thay đổi rất chậm — đáng lẽ ta có thể bước những bước dài $h = 0{,}1$. Nhưng phương pháp tường minh (Euler hiện, RK4) lại bị thành phần $-1000$ "bắt làm con tin", ép $h \le 0{,}002$ suốt cả đoạn đường nếu không muốn nghiệm nổ tung! Để giải thoát khỏi ràng buộc đó, ta cần đến **phương pháp ẩn** như Euler ẩn.
+
+Trong học máy, khi tối ưu hoá hàm mất mát lồi có hệ số điều kiện lớn ($\lambda_{\max} \gg \lambda_{\min}$), phương trình dòng gradient $\dot{\theta} = -\nabla \mathcal{L}(\theta)$ chính là một hệ cứng: bước học của hạ gradient tường minh bị chặn bởi $\eta < 2/\lambda_{\max}$, đúng bằng ranh giới ổn định của Euler hiện.
+
+## Minh hoạ tương tác
+
+Kéo hai thanh trượt $\lambda$ (âm) và bước lưới $h$ để thay đổi tích $z = h\lambda$ trên phương trình thử $y' = \lambda y$, $y(0) = 1$. Quan sát đồ thị trên và trục $z$ ở dưới: khi $z < -2$, Euler hiện mất ổn định và dao động bùng nổ; khi $z < -2{,}785$, đến lượt RK4 cũng bùng nổ; riêng Euler ẩn luôn tắt dần về $0$ với mọi $h > 0$.
+
+<MienOnDinh client:visible lambda={-6} h={0.25} />
+
+## Định nghĩa
+
+### Phương trình thử Dahlquist và miền ổn định tuyệt đối
+
+<DinhNghia tieu_de="phương trình thử và hàm khuếch đại">
+
+Xét **phương trình thử Dahlquist**
+$$
+y'(t) = \lambda y(t), \qquad y(0) = 1, \qquad \lambda \in \mathbb{C},\ \operatorname{Re}(\lambda) < 0 ,
+$$
+có nghiệm đúng $y(t) = e^{\lambda t} \to 0$ khi $t \to +\infty$. Khi áp dụng một phương pháp một bước với bước lưới $h > 0$, ta thu được hệ thức truy hồi dạng
+$$
+y_{n+1} = R(z)\,y_n, \qquad z = h\lambda ,
+$$
+trong đó $R(z)$ gọi là **hàm khuếch đại (hàm ổn định)** của phương pháp.
+
+</DinhNghia>
+
+Để nghiệm số không bùng nổ mà tắt dần như nghiệm đúng ($y_n \to 0$ hay ít nhất $|y_n|$ không tăng), ta cần $|R(z)| \le 1$.
+
+<DinhNghia tieu_de="miền ổn định tuyệt đối và tính ổn định chữ A">
+
+1. **Miền ổn định tuyệt đối** của một phương pháp số là tập hợp
+$$
+S = \big\{z \in \mathbb{C} : |R(z)| \le 1\big\} .
+$$
+Giao của $S$ với trục thực âm gọi là **khoảng ổn định thực**.
+2. Phương pháp được gọi là **ổn định chữ A** (A-stable) nếu miền ổn định chứa toàn bộ nửa mặt phẳng trái $\{z \in \mathbb{C} : \operatorname{Re}(z) \le 0\}$ — tức là với mọi $\operatorname{Re}(\lambda) \le 0$, nghiệm số ổn định với **mọi** bước $h > 0$.
+
+</DinhNghia>
+
+Áp dụng trực tiếp lên $y' = \lambda y$ cho ta hàm khuếch đại và khoảng ổn định thực của các phương pháp cơ bản:
+
+<CongThuc tieu_de="hàm khuếch đại và khoảng ổn định thực">
+
+- **Euler hiện**: $R(z) = 1 + z$, miền $S$ là hình tròn $|1 + z| \le 1$, khoảng ổn định thực $[-2; 0]$
+- **RK2 (mọi biến thể bậc 2)**: $R(z) = 1 + z + \dfrac{z^2}{2}$, khoảng ổn định thực $[-2; 0]$
+- **RK4 cổ điển**: $R(z) = 1 + z + \dfrac{z^2}{2} + \dfrac{z^3}{6} + \dfrac{z^4}{24}$, khoảng ổn định thực $\approx [-2{,}785; 0]$
+- **Euler ẩn**: $R(z) = \dfrac{1}{1 - z}$, ổn định chữ A (chứa toàn bộ $(-\infty; 0]$)
+- **Hình thang ẩn (Crank–Nicolson)**: $R(z) = \dfrac{1 + z/2}{1 - z/2}$, ổn định chữ A (bậc chính xác 2)
+
+</CongThuc>
+
+### Phương pháp Euler ẩn và bài toán cứng
+
+<DinhNghia tieu_de="phương pháp Euler ẩn (Backward Euler)">
+
+Thay vì dùng độ dốc ở đầu trái $(t_n, y_n)$, **Euler ẩn** dùng độ dốc ở đầu phải chưa biết $(t_{n+1}, y_{n+1})$:
+$$
+y_{n+1} = y_n + h\,f(t_{n+1}, y_{n+1}) .
+$$
+Với bài toán phi tuyến, đây là một phương trình (hay hệ phương trình) theo ẩn $y_{n+1}$ phải giải ở mỗi bước (thường bằng phương pháp Newton hoặc lặp đơn). Với bài toán tuyến tính $y' = \lambda y$, ta giải thẳng được:
+$$
+y_{n+1} = \frac{y_n}{1 - h\lambda} .
+$$
+
+</DinhNghia>
+
+<TinhChat tieu_de="tính ổn định chữ A của Euler ẩn">
+
+Với mọi $z = a + bi$ có $a = \operatorname{Re}(z) \le 0$, ta có $|1 - z|^2 = (1 - a)^2 + b^2 \ge 1$, nên $|R(z)| = \frac{1}{|1 - z|} \le 1$. Do đó Euler ẩn ổn định với **mọi** $h > 0$ khi $\operatorname{Re}(\lambda) \le 0$. Hơn nữa khi $z \to -\infty$, $|R(z)| \to 0$, nghĩa là các thành phần tắt siêu nhanh bị dập tắt ngay lập tức.
+
+</TinhChat>
+
+**Bài toán cứng (stiff problem)** xuất hiện khi một bài toán (hoặc hệ) có các hằng số tắt dần rất khác nhau về độ lớn, khiến bước lưới $h$ bị giới hạn gắt gao bởi **điều kiện ổn định** (nhỏ hơn nhiều so với mức $h$ cần để đảm bảo độ chính xác cho phần biến thiên chậm). Với hệ tuyến tính $\mathbf{y}' = A\mathbf{y}$ có các trị riêng $\lambda_1, \dots, \lambda_m$ mang phần thực âm, **tỷ số độ cứng** thường đo bằng $\frac{\max_i |\operatorname{Re}(\lambda_i)|}{\min_i |\operatorname{Re}(\lambda_i)|}$. Muốn phương pháp tường minh ổn định, mọi $h\lambda_i$ phải cùng nằm trong miền $S$, nên bước $h$ bị trị riêng lớn nhất $|\lambda_i|$ khoá chặt.
+
+### Hệ phương trình vi phân và phương trình bậc cao
+
+Các công thức Euler, Heun, RK4 mở rộng nguyên vẹn cho **hệ $m$ phương trình vi phân cấp 1** bằng cách thay đại lượng vô hướng $y(t)$ bằng vectơ $\mathbf{y}(t) = \big(y_1(t), \dots, y_m(t)\big)^T$:
+$$
+\mathbf{y}'(t) = \mathbf{f}\big(t, \mathbf{y}(t)\big), \qquad \mathbf{y}(t_0) = \mathbf{y}_0 .
+$$
+
+<DinhNghia tieu_de="quy phương trình bậc m về hệ cấp một">
+
+Cho phương trình vi phân cấp $m$: $y^{(m)} = g\big(t, y, y', \dots, y^{(m-1)}\big)$ kèm các giá trị đầu $y(t_0), y'(t_0), \dots, y^{(m-1)}(t_0)$. Đặt các biến trạng thái
+$$
+u_1 = y, \quad u_2 = y', \quad \dots, \quad u_m = y^{(m-1)} .
+$$
+Khi đó phương trình bậc $m$ tương đương hoàn toàn với hệ $m$ phương trình cấp một:
+$$
+\begin{cases}
+u_1' = u_2, \\
+u_2' = u_3, \\
+\vdots \\
+u_m' = g(t, u_1, u_2, \dots, u_m) .
+\end{cases}
+$$
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="Euler hiện và RK4 bùng nổ, trong khi Euler ẩn ổn định">
+
+Xét bài toán cứng đơn giản $y' = -15y$, $y(0) = 1$, có nghiệm đúng $y(t) = e^{-15t}$ giảm nhanh về $0$. Chọn bước lưới $h = 0{,}2$, suy ra $z = h\lambda = -3$.
+
+- **Euler hiện**: $R(-3) = 1 - 3 = -2$, vì $|R(-3)| = 2 > 1$ nên $y_n = (-2)^n$ dao động đổi dấu và phình to gấp đôi sau mỗi bước! Muốn ổn định phải chọn $h \le \frac{2}{15} \approx 0{,}133$.
+- **RK4**: $R(-3) = 1 - 3 + \frac{9}{2} - \frac{27}{6} + \frac{81}{24} = 1{,}375 > 1$, nên $y_n = 1{,}375^n$ vẫn **bùng nổ** ra $+\infty$! Muốn ổn định phải chọn $h \le \frac{2{,}785}{15} \approx 0{,}186$.
+- **Euler ẩn**: $R(-3) = \frac{1}{1 - (-3)} = 0{,}25$, nghiệm số $y_n = 0{,}25^n \to 0$ hoàn toàn ổn định.
+
+| $n$ | $t_n$ | Euler hiện | RK4 | Euler ẩn | Nghiệm đúng $e^{-15t_n}$ |
+|---|---|---|---|---|---|
+| 1 | 0,2 | −2,0000 | 1,3750 | 0,250000 | 0,049787 |
+| 2 | 0,4 | 4,0000 | 1,8906 | 0,062500 | 0,002479 |
+| 3 | 0,6 | −8,0000 | 2,5996 | 0,015625 | 0,000123 |
+| 4 | 0,8 | 16,0000 | 3,5745 | 0,003906 | 0,000006 |
+
+</ViDu>
+
+<ViDu tieu_de="quy phương trình bậc hai về hệ và giải bằng Euler, RK4">
+
+Cho bài toán dao động tắt dần $y'' + 3y' + 2y = 0$, $y(0) = 1$, $y'(0) = 0$. Tính $y(0{,}4)$ bằng Euler hiện và RK4 với $h = 0{,}2$ (2 bước), so sánh với nghiệm đúng $y(t) = 2e^{-t} - e^{-2t}$.
+
+**Bước 1 (đổi về hệ cấp 1).** Đặt $u_1 = y$ và $u_2 = y'$:
+$$
+\mathbf{u}' = \begin{pmatrix} u_1 \\ u_2 \end{pmatrix}' = \begin{pmatrix} u_2 \\ -2u_1 - 3u_2 \end{pmatrix}, \qquad \mathbf{u}(0) = \begin{pmatrix} 1 \\ 0 \end{pmatrix} .
+$$
+
+**Bước 2 (Euler hiện, $h = 0{,}2$).**
+- Bước $n = 0 \to 1$: $\mathbf{u}_1 = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + 0{,}2\begin{pmatrix} 0 \\ -2 \end{pmatrix} = \begin{pmatrix} 1 \\ -0{,}4 \end{pmatrix}$.
+- Bước $n = 1 \to 2$: $u_2' = -2(1) - 3(-0{,}4) = -0{,}8$, nên
+  $\mathbf{u}_2 = \begin{pmatrix} 1 \\ -0{,}4 \end{pmatrix} + 0{,}2\begin{pmatrix} -0{,}4 \\ -0{,}8 \end{pmatrix} = \begin{pmatrix} 0{,}92 \\ -0{,}56 \end{pmatrix}$.
+
+**Bước 3 (RK4, $h = 0{,}2$).** Áp dụng công thức $\mathbf{k}_1, \dots, \mathbf{k}_4$ dạng vectơ 2 chiều cho 2 bước thu được $u_1(0{,}4) \approx 0{,}891212$, $u_2(0{,}4) \approx -0{,}441776$. Trong khi đó nghiệm đúng là $y(0{,}4) = 2e^{-0{,}4} - e^{-0{,}8} \approx 0{,}891311$ (sai số RK4 chỉ $9{,}9 \cdot 10^{-5}$).
+
+</ViDu>
+
+<ViDu tieu_de="ngưỡng ổn định cho hệ tuyến tính theo trị riêng">
+
+Xét hệ $\mathbf{y}' = A\mathbf{y}$ với $A = \begin{pmatrix} -2 & 1 \\ 1 & -2 \end{pmatrix}$.
+
+Tìm trị riêng của $A$: $\det(A - \lambda I) = (-2 - \lambda)^2 - 1 = 0 \iff \lambda_1 = -1,\ \lambda_2 = -3$.
+Áp dụng Euler hiện với bước $h > 0$: vì ma trận $A$ chéo hoá được, ổn định tuyệt đối đòi hỏi cả hai trị riêng đều thoả $-2 \le h\lambda_i \le 0$. Điều kiện chặt nhất đến từ trị riêng có độ lớn lớn nhất ($\lambda_2 = -3$):
+$$
+-2 \le -3h \le 0 \iff h \le \frac{2}{3} .
+$$
+Nếu giải bằng RK4, điều kiện ổn định là $h \le \dfrac{2{,}785}{3} \approx 0{,}928$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho phương trình $y' = -8y$, $y(0) = 1$. Bước lưới $h$ lớn nhất để phương pháp **Euler hiện** ổn định tuyệt đối là bao nhiêu?
+
+<DapSo gia_tri="0,25" />
+
+<LoiGiai>
+
+**Bước 1.** Đây là phương trình thử với $\lambda = -8$.
+
+**Bước 2.** Điều kiện ổn định tuyệt đối của Euler hiện là $-2 \le h\lambda \le 0$, tức $-2 \le -8h \le 0$, suy ra $h \le \dfrac{2}{8} = 0{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Áp dụng một bước phương pháp **Euler ẩn** với $h = 0{,}5$ cho bài toán $y' = -4y + 2$, $y(0) = 1$ để tính $y_1$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** Viết công thức Euler ẩn tại bước đầu ($t_1 = 0{,}5$):
+$$
+y_1 = y_0 + h\,f(t_1, y_1) = 1 + 0{,}5(-4y_1 + 2) = 2 - 2y_1 .
+$$
+
+**Bước 2.** Giải phương trình tuyến tính theo $y_1$: $3y_1 = 2 \implies y_1 = \dfrac{2}{3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chuyển phương trình vi phân cấp ba $y''' - 2y'' + y' = \sin t$ với điều kiện đầu $y(0) = 1, y'(0) = 0, y''(0) = -1$ về một hệ phương trình vi phân cấp một cùng điều kiện đầu.
+
+<LoiGiai>
+
+**Bước 1.** Đặt ba biến trạng thái $u_1 = y$, $u_2 = y'$, $u_3 = y''$.
+
+**Bước 2.** Rút $y''' = 2y'' - y' + \sin t = 2u_3 - u_2 + \sin t$, ta thu được hệ cấp một:
+$$
+\begin{cases}
+u_1' = u_2, \\
+u_2' = u_3, \\
+u_3' = -u_2 + 2u_3 + \sin t,
+\end{cases}
+\qquad
+\mathbf{u}(0) = \begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix} .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Hệ tuyến tính $\mathbf{y}' = A\mathbf{y}$ có các trị riêng $\lambda_1 = -2$ và $\lambda_2 = -12$. So sánh bước lưới tối đa cho phép bởi điều kiện ổn định tuyệt đối nếu dùng Euler hiện, RK4 và Euler ẩn.
+
+<LoiGiai>
+
+**Bước 1.** Trị riêng có phần thực âm xa gốc nhất là $\lambda_2 = -12$.
+
+**Bước 2.** Khoảng ổn định thực của các phương pháp:
+- **Euler hiện**: $-2 \le -12h \implies h_{\max} = \dfrac{2}{12} = \dfrac{1}{6} \approx 0{,}1667$.
+- **RK4**: $-2{,}785 \le -12h \implies h_{\max} \approx \dfrac{2{,}785}{12} \approx 0{,}232$.
+- **Euler ẩn**: ổn định chữ A nên ổn định với **mọi** $h > 0$ (chỉ cần chọn $h$ đủ nhỏ theo yêu cầu độ chính xác).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Xét phương trình thử $y' = \lambda y$ trên một bài toán cứng có $\lambda = -100$. Nếu chọn $h = 0{,}025$, phương pháp nào sau đây **ổn định**?
+
+<TracNghiem lua_chon={['RK4 và Euler ẩn', 'Chỉ Euler ẩn', 'Cả Euler hiện, RK4 và Euler ẩn', 'Euler hiện và RK4']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Tính $z = h\lambda = 0{,}025 \cdot (-100) = -2{,}5$.
+
+**Bước 2.** So với các miền ổn định:
+- Euler hiện cần $z \in [-2; 0]$: không thoả ($-2{,}5 < -2$).
+- RK4 cần $z \in [-2{,}785; 0]$: thoả mãn! (Kiểm tra $|R(-2{,}5)| = |1 - 2{,}5 + 3{,}125 - 2{,}604 + 1{,}628| \approx 0{,}648 < 1$.)
+- Euler ẩn ổn định với mọi $z \le 0$: thoả mãn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Xét bài toán dao động điều hoà không tắt dần $y'' + 4y = 0$, $y(0) = 1$, $y'(0) = 0$ (nghiệm đúng $y(t) = \cos 2t$, đại lượng năng lượng $E(t) = 4y^2 + (y')^2 \equiv 4$ bảo toàn).
+1. Đưa về hệ cấp 1 và tìm hai trị riêng của ma trận hệ số.
+2. Tính 2 bước bằng **Euler hiện** với $h = 0{,}25$ (tại $t = 0{,}5$) và tính $E_2 = 4y_2^2 + (y'_2)^2$.
+3. Giải thích vì sao Euler hiện **luôn** làm tăng năng lượng với mọi $h > 0$ trên bài toán này.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u_1 = y, u_2 = y'$ được $\mathbf{u}' = \begin{pmatrix} 0 & 1 \\ -4 & 0 \end{pmatrix}\mathbf{u}$, đa thức đặc trưng $\lambda^2 + 4 = 0 \implies \lambda = \pm 2i$ (thuần ảo).
+
+**Bước 2 (Euler hiện, $h = 0{,}25$).**
+- $n = 0 \to 1$: $u_1 = 1 + 0{,}25(0) = 1$, $u_2 = 0 + 0{,}25(-4 \cdot 1) = -1$.
+- $n = 1 \to 2$: $u_1 = 1 + 0{,}25(-1) = 0{,}75$, $u_2 = -1 + 0{,}25(-4 \cdot 1) = -2$.
+Năng lượng tại bước 2: $E_2 = 4(0{,}75)^2 + (-2)^2 = 2{,}25 + 4 = 6{,}25 > 4$ (tăng hơn 56% chỉ sau 2 bước!).
+
+**Bước 3 (giải thích theo miền ổn định).** Vì $z = h\lambda = \pm 2ih$ nằm trên trục ảo, hàm khuếch đại của Euler hiện có môđun
+$$
+|R(\pm 2ih)| = |1 \pm 2ih| = \sqrt{1 + 4h^2} > 1 \qquad \forall\, h > 0 .
+$$
+Mọi điểm trên trục ảo (trừ $0$) đều nằm **ngoài** hình tròn ổn định $|1 + z| \le 1$, nên Euler hiện làm biên độ dao động tăng theo cấp số nhân $\big(\sqrt{1 + 4h^2}\big)^n$ với bất kỳ $h > 0$ nào!
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Áp dụng **phương pháp hình thang ẩn (Crank–Nicolson)**
+$$
+y_{n+1} = y_n + \frac{h}{2}\big[f(t_n, y_n) + f(t_{n+1}, y_{n+1})\big]
+$$
+cho phương trình thử $y' = \lambda y$. Hãy tìm hàm khuếch đại $R(z)$ (với $z = h\lambda$) và chứng minh phương pháp này **ổn định chữ A**.
+
+<LoiGiai>
+
+**Bước 1.** Thay $f(t, y) = \lambda y$ vào công thức hình thang ẩn:
+$$
+y_{n+1} = y_n + \frac{h\lambda}{2}(y_n + y_{n+1}) \implies \left(1 - \frac{z}{2}\right)y_{n+1} = \left(1 + \frac{z}{2}\right)y_n .
+$$
+Vậy $R(z) = \dfrac{1 + z/2}{1 - z/2}$.
+
+**Bước 2.** Đặt $z = a + bi$ với $a = \operatorname{Re}(z) \le 0$. Ta so sánh bình phương môđun của tử và mẫu:
+$$
+|1 + z/2|^2 = \left(1 + \frac{a}{2}\right)^2 + \frac{b^2}{4}, \qquad |1 - z/2|^2 = \left(1 - \frac{a}{2}\right)^2 + \frac{b^2}{4} .
+$$
+Hiệu $|1 - z/2|^2 - |1 + z/2|^2 = -2a \ge 0$ với mọi $a \le 0$, suy ra $|R(z)| \le 1$ trên toàn bộ nửa mặt phẳng trái: phương pháp ổn định chữ A.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Xét hệ phương trình cứng
+$$
+\begin{cases}
+y_1'(t) = -y_1(t), \\
+y_2'(t) = 99\,y_1(t) - 100\,y_2(t),
+\end{cases}
+\qquad y_1(0) = 1,\ y_2(0) = 2 .
+$$
+1. Tìm tỷ số độ cứng của hệ và bước $h$ tối đa để Euler hiện ổn định trên đoạn $[0; 5]$.
+2. Nếu dùng Euler hiện với $h = 0{,}015$ trên $[0; 5]$, cần bao nhiêu bước?
+3. Viết công thức một bước **Euler ẩn** giải tường minh $\mathbf{y}^{(n+1)}$ từ $\mathbf{y}^{(n)}$ cho hệ tuyến tính trên (hệ số ma trận tam giác dưới nên giải được trực tiếp!).
+
+<LoiGiai>
+
+**Bước 1.** Ma trận hệ số $A = \begin{pmatrix} -1 & 0 \\ 99 & -100 \end{pmatrix}$ là ma trận tam giác dưới nên hai trị riêng là $\lambda_1 = -1$ và $\lambda_2 = -100$. Tỷ số độ cứng là $\frac{|-100|}{|-1|} = 100$. Để Euler hiện ổn định cần $h \le \frac{2}{100} = 0{,}02$.
+
+**Bước 2.** Với $h = 0{,}015$ trên $[0; 5]$, số bước cần thiết là $N = \lceil 5 / 0{,}015 \rceil = 334$ bước.
+
+**Bước 3 (Euler ẩn).** Từ $\mathbf{y}^{(n+1)} = \mathbf{y}^{(n)} + h A\mathbf{y}^{(n+1)}$, tách từng thành phần:
+- Thành phần 1: $y_1^{(n+1)} = y_1^{(n)} - h y_1^{(n+1)} \implies y_1^{(n+1)} = \dfrac{y_1^{(n)}}{1 + h}$.
+- Thành phần 2: $y_2^{(n+1)} = y_2^{(n)} + h\big(99 y_1^{(n+1)} - 100 y_2^{(n+1)}\big)$, suy ra
+  $$
+  y_2^{(n+1)} = \frac{y_2^{(n)} + 99h\,y_1^{(n+1)}}{1 + 100h} .
+  $$
+Hệ thức này ổn định với mọi $h > 0$: sau $t \approx 0{,}1$ khi thành phần $e^{-100t}$ đã tắt hẳn, ta có thể chọn bước lớn như $h = 0{,}1$ (chỉ cần 50 bước cho toàn đoạn $[0; 5]$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm giữa chính xác khi h → 0 và ổn định với h cố định">
+
+Một phương pháp hội tụ bậc cao (như RK4) vẫn có thể bùng nổ dữ dội nếu bước lưới $h$ vượt quá ngưỡng ổn định của nó ($|h\lambda| > 2{,}785$ trên trục thực âm). Luôn phải kiểm tra cả **độ chính xác** lẫn **điều kiện ổn định** khi chọn $h$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng Euler ẩn triệt tiêu sai số cắt cụt">
+
+Tính ổn định chữ A chỉ bảo đảm nghiệm số **không bùng nổ** với mọi $h > 0$, chứ không có nghĩa là $h$ lớn vẫn cho kết quả chính xác. Euler ẩn vẫn chỉ có **bậc chính xác 1**: nếu dùng bước $h$ quá thô, nghiệm số vẫn bị sai lệch đáng kể so với nghiệm đúng dù nó vẫn nằm yên không nổ.
+
+</SaiLam>
+
+<SaiLam tieu_de="lặp lại tính k trong hệ phương trình bằng cách cập nhật từng biến tuần tự">
+
+Khi giải hệ $\mathbf{y}' = \mathbf{f}(t, \mathbf{y})$ bằng RK4 hoặc Euler, các thành phần $k_{1,i}, k_{2,i}, \dots$ phải được tính **đồng thời từ cùng một trạng thái $\mathbf{y}_n$** trước khi ghép bước tiếp. Nếu lỡ cập nhật $u_1^{(n+1)}$ trước rồi thay thẳng giá trị mới đó vào phương trình của $u_2$, ta đang phá vỡ cấu trúc bậc của phương pháp.
+
+</SaiLam>
