@@ -63,7 +63,7 @@ export default function ToaDoTheoCoSo({ b1: b10 = [2, 1], b2: b20 = [-1, 1], x: 
                   tex={`P = ${pm([
                     [b1[0], b2[0]],
                     [b1[1], b2[1]],
-                  ])},\quad x = P\,[x]_B:\ ${pm([[x[0]], [x[1]]])} = ${pm([
+                  ])},\\quad x = P\\,[x]_B:\\ ${pm([[x[0]], [x[1]]])} = ${pm([
                     [b1[0], b2[0]],
                     [b1[1], b2[1]],
                   ])}${pmTex([c[0]!, c[1]!])}.`}

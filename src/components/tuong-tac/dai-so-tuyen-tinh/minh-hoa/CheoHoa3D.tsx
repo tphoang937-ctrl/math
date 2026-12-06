@@ -125,6 +125,7 @@ export default function CheoHoa3D({ A: A0 = MAU['boi-hai-cheo-duoc']!.A, tieuDe 
         nhan="Các không gian riêng của A"
         matPhang={kq.triRieng.flatMap((t, i) => (t.coSo.length === 2 ? [{ coSo: t.coSo.map((v) => v.map(toNumber)), tone: TONE[i % 3]!, doDuc: 0.22 }] : []))}
         duongThang={kq.triRieng.flatMap((t, i) => (t.coSo.length === 1 ? [{ huong: t.coSo[0]!.map(toNumber), tone: TONE[i % 3]!, net: 2, dut: true }] : []))}
+        toCaKhoi={kq.triRieng.some((t) => t.coSo.length === 3) ? TONE[0] : undefined}
         vecto={dsVecto.flatMap((d) => [
           { to: d.lp, tone: d.tone, net: 3.5, nhan: `${toText(d.l)}p` },
           { to: d.p, tone: d.tone, net: 1.5 },

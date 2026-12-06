@@ -13,7 +13,8 @@ export interface MaTranTheoCoSoProps {
   b2?: V2;
 }
 
-const MAU: Record<AnhXa2D, { ten: string; A: string[][]; b1: V2; b2: V2; giaiThich: string }> = {
+/** moTa[λ]: vectơ cơ sở là vectơ riêng ứng với trị riêng λ thì nằm ở đâu, bị f làm gì. */
+const MAU: Record<AnhXa2D, { ten: string; A: string[][]; b1: V2; b2: V2; moTa: Record<string, string> }> = {
   'doi-xung': {
     ten: 'Đối xứng qua đường y = x/2',
     A: [
@@ -22,7 +23,7 @@ const MAU: Record<AnhXa2D, { ten: string; A: string[][]; b1: V2; b2: V2; giaiThi
     ],
     b1: [2, 1],
     b2: [-1, 2],
-    giaiThich: 'b₁ nằm trên trục đối xứng nên giữ nguyên, b₂ vuông góc với trục nên đổi hướng.',
+    moTa: { '1': 'nằm trên trục đối xứng nên giữ nguyên', '-1': 'vuông góc với trục nên đổi hướng' },
   },
   chieu: {
     ten: 'Chiếu vuông góc lên đường y = x/2',
@@ -32,7 +33,7 @@ const MAU: Record<AnhXa2D, { ten: string; A: string[][]; b1: V2; b2: V2; giaiThi
     ],
     b1: [2, 1],
     b2: [-1, 2],
-    giaiThich: 'b₁ nằm trên đường chiếu nên giữ nguyên, b₂ vuông góc nên bị ép về 0.',
+    moTa: { '1': 'nằm trên đường chiếu nên giữ nguyên', '0': 'vuông góc với đường chiếu nên bị ép về 0' },
   },
   'co-gian': {
     ten: 'Co giãn hệ số 2 theo (1; 1), hệ số 3 theo (1; 2)',
@@ -42,7 +43,7 @@ const MAU: Record<AnhXa2D, { ten: string; A: string[][]; b1: V2; b2: V2; giaiThi
     ],
     b1: [1, 1],
     b2: [1, 2],
-    giaiThich: 'f(b₁) = 2b₁ và f(b₂) = 3b₂: theo cơ sở này f chỉ là co giãn dọc hai trục.',
+    moTa: { '2': 'nằm trên phương (1; 1) nên bị giãn hệ số 2', '3': 'nằm trên phương (1; 2) nên bị giãn hệ số 3' },
   },
 };
 
@@ -74,6 +75,10 @@ export default function MaTranTheoCoSo({ anh_xa = 'doi-xung', b1: b10 = [1, 0], 
   const fb1 = ap(b1);
   const fb2 = ap(b2);
   const cot = (j: number): PhanSo[] => (AB ? [AB[0]![j]!, AB[1]![j]!] : []);
+  // Ma trận chéo thì b_j là vectơ riêng ứng với phần tử chéo thứ j; giải thích theo đúng thứ tự đó.
+  const giaiThich = cheo
+    ? [0, 1].map((j) => `b${j === 0 ? '₁' : '₂'} ${info.moTa[toText(AB![j]![j]!).replace('−', '-')] ?? ''}`).join(', ') + '.'
+    : '';
 
   const duong: [V2, V2][] = [];
   if (Pinv)
@@ -137,7 +142,7 @@ export default function MaTranTheoCoSo({ anh_xa = 'doi-xung', b1: b10 = [1, 0], 
               </p>
               <p>
                 {cheo
-                  ? `Theo cơ sở B, ma trận chéo: f chỉ co giãn dọc b₁ và b₂. ${info.giaiThich}`
+                  ? `Theo cơ sở B, ma trận chéo: f chỉ co giãn dọc b₁ và b₂. ${giaiThich}`
                   : 'Ma trận theo B chưa chéo. Kéo b₁, b₂ (hoặc bấm “Chọn cơ sở thích hợp”) để tìm cơ sở làm ma trận đơn giản nhất.'}
               </p>
             </>

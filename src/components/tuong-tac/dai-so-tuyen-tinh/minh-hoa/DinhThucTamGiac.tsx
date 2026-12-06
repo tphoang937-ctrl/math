@@ -64,7 +64,7 @@ export default function DinhThucTamGiac({ maTran, tieuDe }: DinhThucTamGiacProps
             )}
           </p>
           <p>
-            <Tex tex={`\\det A = ${dau === 1 ? '' : '-'}\\det(\\text{ma trận hiện tại})`} />
+            <Tex tex={`\\det A = ${dau === 1 ? '' : '-'}\\det M`} />, với M là ma trận hiện tại.
           </p>
           {xong && (
             <p data-det={String(toNumber(r.giaTri))}>
