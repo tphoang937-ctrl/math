@@ -60,7 +60,7 @@ describe('PhanTichLU', () => {
     expect(q(container, 'cong-thuc')).toMatch(/u₁₁ = a₁₁ = 8/);
   });
   it('ô l₃₂ hiện đủ phép tính', () => {
-    const { container } = render(<PhanTichLU preset="de-thi" buoc={7} />);
+    const { container } = render(<PhanTichLU preset="de-thi" buoc={8} />);
     expect(q(container, 'cong-thuc')).toMatch(/l₃₂/);
     expect(q(container, 'cong-thuc')).toMatch(/−0,33333/);
   });
