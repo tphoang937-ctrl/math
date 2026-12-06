@@ -224,6 +224,28 @@ describe('bài tập', () => {
   });
 });
 
+describe('trình bày công thức (AGENTS.md mục 3, "Danh sách công thức")', () => {
+  const canhBao = (f: Files) => checkContent(f).filter((p) => p.level === 'canh-bao').map((p) => p.message).join('\n');
+  it('cảnh báo dấu câu rơi xuống dòng riêng sau công thức khối', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(ex('bt-1', 'nhan-biet'), '\n$$\nx = 1\n$$\n\n.\n');
+    expect(canhBao(f)).toMatch(/dấu câu.*dòng riêng/);
+  });
+  it('cảnh báo câu văn chứa từ hai công thức cao (\\dfrac, \\displaystyle) trở lên', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(ex('bt-1', 'nhan-biet'), '\nĐặc biệt $\\dfrac{1}{1-x} = 1 + x$ và $\\sqrt{1+x} = 1 + \\dfrac x2$.\n');
+    expect(canhBao(f)).toMatch(/hai công thức cao/);
+  });
+  it('không cảnh báo khi mỗi công thức cao một dòng hoặc một mục danh sách', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(
+      [ex('bt-1', 'nhan-biet'), ex('bt-2', 'thong-hieu'), ex('bt-3', 'van-dung')].join('\n\n'),
+      '\n- $\\dfrac{1}{1-x} = 1 + x$\n- $\\sqrt{1+x} = 1 + \\dfrac x2$\n\n$$\nx = 1.\n$$\n',
+    );
+    expect(canhBao(f)).toBe('');
+  });
+});
+
 describe('câu Thực chiến và bộ luyện', () => {
   const all = (f: Files) => msgs(f).join('\n');
   it('câu không gắn vào bài nào hoặc gắn bài không tồn tại', () => {
