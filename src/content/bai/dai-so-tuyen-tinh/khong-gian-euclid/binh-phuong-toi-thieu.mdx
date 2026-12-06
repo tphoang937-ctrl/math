@@ -1,0 +1,531 @@
+---
+mo_ta: Hệ phương trình vô nghiệm và nghiệm bình phương tối thiểu; phương trình chuẩn AᵀAx̂ = Aᵀb như điều kiện phần dư vuông góc; hồi quy tuyến tính đơn, đa thức, mô hình mũ; phân tích SST = SSR + SSE và R².
+thoi_luong: 75
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 4, mục 4.3 (xấp xỉ bình phương tối thiểu), 4.4 (QR và bình phương tối thiểu)"
+cap_nhat: 2026-12-06
+---
+
+import HoiQuyBinhPhuong from '../../../../components/tuong-tac/dai-so-tuyen-tinh/HoiQuyBinhPhuong.astro';
+import ChieuMatPhang3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/ChieuMatPhang3D.astro';
+
+## Trực giác
+
+Đo ba lần một đại lượng $y$ theo $x$ và được $(0; 6)$, $(1; 0)$, $(2; 0)$. Muốn tìm đường thẳng $y = a + bx$ đi qua cả ba điểm, ta phải giải
+
+$$
+\begin{cases} a + 0b = 6 \\ a + 1b = 0 \\ a + 2b = 0 \end{cases}
+\qquad\text{tức}\qquad
+\underbrace{\begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2\end{pmatrix}}_{A}\begin{pmatrix} a \\ b\end{pmatrix} = \underbrace{\begin{pmatrix} 6 \\ 0 \\ 0\end{pmatrix}}_{b}.
+$$
+
+Ba phương trình, hai ẩn: hệ **vô nghiệm** (ba điểm không thẳng hàng). Đây là tình huống bình thường với dữ liệu thật: nhiều quan sát hơn tham số, và có nhiễu. Thay vì đòi $Ax = b$ đúng, ta tìm $x$ để $Ax$ **gần $b$ nhất**, tức làm nhỏ nhất
+
+$$
+\|b - Ax\|^2 = \sum_i \big(y_i - (a + bx_i)\big)^2,
+$$
+
+tổng bình phương các **phần dư** (độ lệch theo phương thẳng đứng). Vì thế có tên **bình phương tối thiểu**.
+
+Có hai cách nhìn cùng một bài toán:
+
+- **Trong mặt phẳng dữ liệu** $(x, y)$: $n$ điểm và một đường thẳng; phần dư là các đoạn thẳng đứng từ điểm tới đường.
+- **Trong** $\mathbb{R}^n$: $b$ là **một** vectơ; khi $x$ chạy, $Ax$ quét không gian cột $\operatorname{Col}(A)$ (ở đây là một mặt phẳng trong $\mathbb{R}^3$). Điểm gần $b$ nhất là **hình chiếu** $p$ của $b$ lên $\operatorname{Col}(A)$, và phần dư $e = b - p$ vuông góc với mặt phẳng đó. Bài trước đã làm đúng việc này.
+
+Điều kiện "$e$ vuông góc với mọi cột của $A$" viết thành $A^T(b - A\hat x) = 0$, tức **phương trình chuẩn** $A^TA\hat x = A^Tb$: một hệ vuông, luôn có nghiệm.
+
+### Liên hệ với học máy
+
+Hồi quy tuyến tính, mô hình cơ bản nhất của học máy có giám sát, chính là bài toán này: các hàng của $A$ (ma trận thiết kế) là các mẫu, các cột là đặc trưng, $b$ là nhãn, và cực tiểu sai số bình phương trung bình (MSE) $\frac1n\|b - Ax\|^2$ cho cùng nghiệm. Thuật toán gradient descent cho hồi quy tuyến tính hội tụ về nghiệm của phương trình chuẩn; hồi quy ridge chỉ thay $A^TA$ bằng $A^TA + \lambda I$.
+
+## Minh hoạ tương tác
+
+Kéo các điểm dữ liệu và xem đường bình phương tối thiểu, các phần dư (đoạn đỏ) cập nhật. Bật **Vẽ hình vuông** để thấy đại lượng đang được cực tiểu hoá là tổng diện tích các hình vuông. Bật **Tự chỉnh đường thẳng**, xoay và dịch đường bằng hai thanh trượt: dù cố thế nào, SSE của bạn không xuống dưới SSE của đường tối ưu. Kéo một điểm ra xa (điểm ngoại lai) để thấy nó kéo lệch cả đường, vì sai số bị **bình phương**.
+
+<HoiQuyBinhPhuong />
+
+Cùng bài toán ba điểm $(0; 6), (1; 0), (2; 0)$ nhìn trong $\mathbb{R}^3$: hai cột của $A$ là cột $\mathbf 1 = (1, 1, 1)$ và cột $x = (0, 1, 2)$, vectơ dữ liệu là $y = (6, 0, 0)$. Hình chiếu $p$ chính là vectơ giá trị dự đoán $\hat y$, còn $e$ là vectơ phần dư. Đổi toạ độ của $y$ để thấy $\hat x$ (hệ số chặn và hệ số góc) thay đổi theo.
+
+<ChieuMatPhang3D a1={[1, 1, 1]} a2={[0, 1, 2]} b={[6, 0, 0]} ten={['1', 'x', 'y']} tieuDe="Hồi quy ba điểm nhìn như phép chiếu trong ℝ³" />
+
+## Định nghĩa
+
+Trong cả bài, $A$ là ma trận thực cỡ $m \times n$, $b \in \mathbb{R}^m$, và $\mathbb{R}^m$ có tích vô hướng chính tắc.
+
+### Nghiệm bình phương tối thiểu
+
+<DinhNghia tieu_de="nghiệm bình phương tối thiểu">
+
+Vectơ $\hat x \in \mathbb{R}^n$ là **nghiệm bình phương tối thiểu** của hệ $Ax = b$ nếu
+
+$$
+\|b - A\hat x\| \le \|b - Ax\| \quad \text{với mọi } x \in \mathbb{R}^n .
+$$
+
+Vectơ $e = b - A\hat x$ gọi là **phần dư** (vectơ sai số), $\|e\|^2$ là **tổng bình phương phần dư**.
+
+</DinhNghia>
+
+Nếu hệ $Ax = b$ có nghiệm thì nghiệm bình phương tối thiểu chính là các nghiệm thông thường (khi đó $\|b - A\hat x\| = 0$).
+
+### Phương trình chuẩn
+
+<DinhLy tieu_de="phương trình chuẩn">
+
+$\hat x$ là nghiệm bình phương tối thiểu của $Ax = b$ **khi và chỉ khi**
+
+$$
+A^TA\,\hat x = A^Tb .
+$$
+
+Hệ này luôn có nghiệm, và với mọi nghiệm $\hat x$, vectơ $A\hat x$ là cùng một vectơ: hình chiếu trực giao của $b$ lên $\operatorname{Col}(A)$.
+
+</DinhLy>
+
+**Chứng minh.** *($\Leftarrow$)* Giả sử $A^T(b - A\hat x) = 0$, tức $e = b - A\hat x$ trực giao với mọi cột của $A$, do đó với mọi vectơ $Av$ của $\operatorname{Col}(A)$. Với $x$ bất kỳ,
+
+$$
+b - Ax = (b - A\hat x) + A(\hat x - x),
+$$
+
+hai số hạng trực giao, nên theo Pythagore $\|b - Ax\|^2 = \|e\|^2 + \|A(\hat x - x)\|^2 \ge \|e\|^2$.
+
+*($\Rightarrow$)* Giả sử $\hat x$ làm $\|b - Ax\|^2$ nhỏ nhất. Với $v \in \mathbb{R}^n$ cố định, hàm một biến
+
+$$
+f(t) = \|b - A(\hat x + tv)\|^2 = \|e\|^2 - 2t\langle e, Av\rangle + t^2\|Av\|^2
+$$
+
+đạt cực tiểu tại $t = 0$, nên $f'(0) = -2\langle e, Av\rangle = 0$. Điều này đúng với mọi $v$; lấy $v$ lần lượt là các vectơ đơn vị được $\langle e, a_j\rangle = 0$ với mọi cột $a_j$, tức $A^Te = 0$.
+
+*Tồn tại.* Theo bài trước, $b = p + e$ với $p = \operatorname{proj}_{\operatorname{Col}(A)}b$ và $e \perp \operatorname{Col}(A)$. Vì $p \in \operatorname{Col}(A)$ nên $p = A\hat x$ với một $\hat x$ nào đó, và $A^T(b - A\hat x) = A^Te = 0$. *Duy nhất của $A\hat x$*: mọi nghiệm $\hat x$ cho $b = A\hat x + (b - A\hat x)$ là một phân tích trực giao của $b$, mà phân tích đó duy nhất. $\blacksquare$
+
+<DinhLy tieu_de="khi nào nghiệm duy nhất">
+
+$A^TA$ khả nghịch khi và chỉ khi các cột của $A$ độc lập tuyến tính ($\operatorname{r}(A) = n$). Khi đó nghiệm bình phương tối thiểu duy nhất:
+
+$$
+\hat x = (A^TA)^{-1}A^Tb, \qquad p = A\hat x = A(A^TA)^{-1}A^Tb .
+$$
+
+</DinhLy>
+
+**Chứng minh.** $A^TA$ vuông cấp $n$, nên nó khả nghịch khi và chỉ khi $A^TAx = 0$ chỉ có nghiệm $x = 0$. Nếu $A^TAx = 0$ thì $0 = x^TA^TAx = (Ax)^T(Ax) = \|Ax\|^2$, nên $Ax = 0$; ngược lại $Ax = 0$ hiển nhiên cho $A^TAx = 0$. Vậy $A^TA$ và $A$ có cùng không gian nghiệm, và không gian đó bằng $\{0\}$ khi và chỉ khi các cột của $A$ độc lập. $\blacksquare$
+
+Khi các cột phụ thuộc, phương trình chuẩn có vô số nghiệm $\hat x$ (hệ số không xác định duy nhất, như khi hai đặc trưng trùng nhau), nhưng giá trị dự đoán $A\hat x$ vẫn duy nhất.
+
+<CacBuoc>
+
+<Buoc>
+
+**Lập** $A$ và $b$ từ dữ liệu: mỗi quan sát một hàng, mỗi tham số một cột (cột toàn số 1 cho hệ số chặn).
+
+</Buoc>
+
+<Buoc>
+
+**Tính** $A^TA$ (vuông, đối xứng, cấp bằng số tham số) và $A^Tb$. Với hồi quy, các phần tử là các tổng $\sum x_i$, $\sum x_i^2$, $\sum y_i$, $\sum x_iy_i$…
+
+</Buoc>
+
+<Buoc>
+
+**Giải** $A^TA\hat x = A^Tb$ (khử Gauss hoặc nghịch đảo nếu cấp 2).
+
+</Buoc>
+
+<Buoc>
+
+**Kiểm tra** $A^T(b - A\hat x) = 0$: với hồi quy có hệ số chặn, tổng các phần dư phải bằng 0. Tính $\|b - A\hat x\|^2$ nếu đề hỏi sai số.
+
+</Buoc>
+
+</CacBuoc>
+
+### Hồi quy tuyến tính đơn
+
+<DinhLy tieu_de="đường thẳng bình phương tối thiểu">
+
+Cho dữ liệu $(x_1; y_1), \ldots, (x_n; y_n)$ với các $x_i$ không bằng nhau hết. Đường thẳng $y = a + bx$ làm cực tiểu $\sum_i (y_i - a - bx_i)^2$ có
+
+$$
+b = \frac{S_{xy}}{S_{xx}}, \qquad a = \bar y - b\bar x,
+$$
+
+với $\bar x, \bar y$ là trung bình, $S_{xx} = \sum (x_i - \bar x)^2$, $S_{xy} = \sum(x_i - \bar x)(y_i - \bar y)$. Đường này đi qua điểm trung bình $(\bar x; \bar y)$, và các phần dư $e_i = y_i - a - bx_i$ thoả $\sum e_i = 0$, $\sum x_ie_i = 0$.
+
+</DinhLy>
+
+**Chứng minh.** Ma trận $A$ có hai cột $\mathbf 1 = (1, \ldots, 1)$ và $x = (x_1, \ldots, x_n)$, độc lập vì $x$ không phải bội của $\mathbf 1$. Phương trình chuẩn $A^T(y - Ax) = 0$ gồm hai phương trình
+
+$$
+\sum_i e_i = 0, \qquad \sum_i x_ie_i = 0, \qquad\text{tức}\qquad
+\begin{pmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2\end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} \sum y_i \\ \sum x_iy_i\end{pmatrix}.
+$$
+
+Phương trình đầu chia cho $n$: $\bar y = a + b\bar x$, nên $a = \bar y - b\bar x$ và đường đi qua $(\bar x; \bar y)$. Thế vào phương trình thứ hai: $e_i = (y_i - \bar y) - b(x_i - \bar x)$, và vì $\sum e_i = 0$ nên $\sum x_ie_i = \sum (x_i - \bar x)e_i = S_{xy} - bS_{xx} = 0$. Do $S_{xx} > 0$ (các $x_i$ không bằng nhau hết), $b = S_{xy}/S_{xx}$. $\blacksquare$
+
+<DinhNghia tieu_de="hệ số xác định R²">
+
+Với mô hình có hệ số chặn, đặt $\hat y_i = a + bx_i$ (hoặc tổng quát $\hat y = A\hat x$) và
+
+$$
+\mathrm{SST} = \sum (y_i - \bar y)^2, \quad \mathrm{SSR} = \sum (\hat y_i - \bar y)^2, \quad \mathrm{SSE} = \sum (y_i - \hat y_i)^2 .
+$$
+
+Khi đó $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$ (bài tập 9: đây là định lý Pythagore), và **hệ số xác định** $R^2 = 1 - \dfrac{\mathrm{SSE}}{\mathrm{SST}} = \dfrac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$ là tỉ lệ biến thiên của $y$ được mô hình giải thích. Với hồi quy đơn, $R^2 = r^2$ ($r$ là hệ số tương quan): $\mathrm{SSR} = b^2S_{xx} = S_{xy}^2/S_{xx}$, nên $R^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}} = r^2$.
+
+</DinhNghia>
+
+### Mô hình tuyến tính theo tham số
+
+"Tuyến tính" trong bình phương tối thiểu là tuyến tính **theo các tham số cần tìm**, không nhất thiết theo $x$. Mọi mô hình dạng
+
+$$
+y \approx c_1 f_1(x) + c_2 f_2(x) + \cdots + c_k f_k(x)
+$$
+
+với các hàm $f_j$ đã biết đều giải bằng phương trình chuẩn, với $A_{ij} = f_j(x_i)$:
+
+- **đa thức** $y \approx c_0 + c_1x + c_2x^2$: các cột $\mathbf 1$, $x$, $x^2$;
+- **nhiều biến** $y \approx \beta_0 + \beta_1 x^{(1)} + \cdots + \beta_k x^{(k)}$: mỗi đặc trưng một cột (hồi quy bội);
+- **mô hình mũ** $y \approx Ce^{kx}$: lấy logarit, $\ln y \approx \ln C + kx$ là tuyến tính theo $(\ln C, k)$. Chú ý: cách này cực tiểu sai số của $\ln y$, không phải của $y$.
+
+<LuuY tieu_de="tính toán trong thực tế">
+
+- Phương trình chuẩn đẹp về lý thuyết nhưng khi tính bằng số thực dấu phẩy động, lập $A^TA$ làm bình phương "độ nhạy" (số điều kiện) của bài toán. Thư viện số dùng phân tích $A = QR$ của bài trước: $A^TA\hat x = A^Tb$ trở thành $R^TQ^TQR\hat x = R^TQ^Tb$, tức $R\hat x = Q^Tb$, giải bằng thế ngược.
+- Gradient của $F(x) = \|Ax - b\|^2$ là $\nabla F = 2A^T(Ax - b)$; cho gradient bằng 0 lại được phương trình chuẩn. Gradient descent làm điều này từng bước, hữu ích khi $n$ rất lớn.
+- **Ridge**: cực tiểu $\|Ax - b\|^2 + \lambda\|x\|^2$ ($\lambda > 0$) cho $(A^TA + \lambda I)\hat x = A^Tb$, luôn có nghiệm duy nhất kể cả khi các cột phụ thuộc (bài tập 10).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="ba điểm không thẳng hàng">
+
+Tìm đường thẳng bình phương tối thiểu qua $(0; 6), (1; 0), (2; 0)$.
+
+**Bước 1.** $A = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2\end{pmatrix}$, $b = (6, 0, 0)$. $A^TA = \begin{pmatrix} 3 & 3 \\ 3 & 5\end{pmatrix}$, $A^Tb = \begin{pmatrix} 6 \\ 0\end{pmatrix}$.
+
+**Bước 2.** $\det A^TA = 6$, $(A^TA)^{-1} = \frac16\begin{pmatrix} 5 & -3 \\ -3 & 3\end{pmatrix}$, nên $\begin{pmatrix} a \\ b\end{pmatrix} = \frac16\begin{pmatrix} 30 \\ -18\end{pmatrix} = \begin{pmatrix} 5 \\ -3\end{pmatrix}$. Đường thẳng: $\hat y = 5 - 3x$.
+
+**Bước 3.** Giá trị dự đoán $p = (5, 2, -1)$, phần dư $e = (1, -2, 1)$. Kiểm tra: $\sum e_i = 0$, $\sum x_ie_i = 0 - 2 + 2 = 0$. Tổng bình phương phần dư $\|e\|^2 = 6$.
+
+**Bước 4 ($R^2$).** $\bar y = 2$, $\mathrm{SST} = 16 + 4 + 4 = 24$, $R^2 = 1 - \frac{6}{24} = 0{,}75$.
+
+Đây là cấu hình mặc định của minh hoạ trong $\mathbb{R}^3$: cùng các số $\hat x = (5, -3)$, $p$, $e$.
+
+</ViDu>
+
+<ViDu tieu_de="hồi quy bằng công thức trung bình">
+
+Bốn quan sát $(1; 1), (2; 3), (3; 2), (4; 5)$. Tìm đường hồi quy, $R^2$ và dự đoán tại $x = 5$.
+
+**Bước 1.** $\bar x = 2{,}5$, $\bar y = 2{,}75$. Độ lệch: $x_i - \bar x = -1{,}5;\ -0{,}5;\ 0{,}5;\ 1{,}5$ và $y_i - \bar y = -1{,}75;\ 0{,}25;\ -0{,}75;\ 2{,}25$.
+
+**Bước 2.** $S_{xx} = 2{,}25 + 0{,}25 + 0{,}25 + 2{,}25 = 5$; $S_{xy} = 2{,}625 - 0{,}125 - 0{,}375 + 3{,}375 = 5{,}5$. Vậy $b = 1{,}1$, $a = 2{,}75 - 1{,}1 \cdot 2{,}5 = 0$: $\hat y = 1{,}1x$.
+
+**Bước 3.** Phần dư: $-0{,}1;\ 0{,}8;\ -1{,}3;\ 0{,}6$ (tổng bằng 0). $\mathrm{SSE} = 0{,}01 + 0{,}64 + 1{,}69 + 0{,}36 = 2{,}7$; $S_{yy} = \mathrm{SST} = 8{,}75$; $R^2 = 1 - \frac{2{,}7}{8{,}75} \approx 0{,}691$.
+
+**Kiểm tra.** $r^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}} = \dfrac{30{,}25}{43{,}75} \approx 0{,}691$. Khớp.
+
+**Bước 4.** Dự đoán tại $x = 5$: $\hat y = 5{,}5$. (Dự đoán ngoài khoảng dữ liệu $[1; 4]$ là **ngoại suy**, kém tin cậy hơn.)
+
+</ViDu>
+
+<ViDu tieu_de="khớp một parabol">
+
+Khớp $y \approx c_0 + c_1t + c_2t^2$ với dữ liệu $t = -1, 0, 1, 2$ và $y = 2, 1, 0, 4$.
+
+**Bước 1.** Các hàng của $A$ là $(1, t_i, t_i^2)$: $(1, -1, 1), (1, 0, 0), (1, 1, 1), (1, 2, 4)$.
+
+**Bước 2.** $A^TA = \begin{pmatrix} 4 & \sum t & \sum t^2 \\ \sum t & \sum t^2 & \sum t^3 \\ \sum t^2 & \sum t^3 & \sum t^4\end{pmatrix} = \begin{pmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18\end{pmatrix}$, $A^Ty = \begin{pmatrix} \sum y \\ \sum ty \\ \sum t^2y\end{pmatrix} = \begin{pmatrix} 7 \\ 6 \\ 18\end{pmatrix}$.
+
+**Bước 3 (khử Gauss).**
+
+$$
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 7 \\ 2 & 6 & 8 & 6 \\ 6 & 8 & 18 & 18\end{array}\right)
+\xrightarrow[2h_3 - 3h_1]{2h_2 - h_1}
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 7 \\ 0 & 10 & 10 & 5 \\ 0 & 10 & 18 & 15\end{array}\right)
+\xrightarrow{h_3 - h_2}
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 7 \\ 0 & 10 & 10 & 5 \\ 0 & 0 & 8 & 10\end{array}\right).
+$$
+
+Thế ngược: $c_2 = \frac54$; $10c_1 = 5 - \frac{50}{4}$, $c_1 = -\frac34$; $4c_0 = 7 + \frac32 - \frac{30}{4} = 1$, $c_0 = \frac14$.
+
+**Kết luận.** $\hat y = \frac14 - \frac34t + \frac54t^2$. Phần dư $e = \left(-\frac14, \frac34, -\frac34, \frac14\right)$, tổng bình phương $\frac54$. Kiểm tra $A^Te = 0$: $\sum e_i = 0$, $\sum t_ie_i = \frac14 + 0 - \frac34 + \frac12 = 0$, $\sum t_i^2e_i = -\frac14 + 0 - \frac34 + 1 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="khi các cột phụ thuộc">
+
+Mô hình $y \approx c_1x + c_2(2x)$ với dữ liệu $(1; 1), (2; 3)$: cột thứ hai gấp đôi cột thứ nhất (như cùng một chiều dài được ghi hai lần, một lần theo mét, một lần theo nửa mét).
+
+$A = \begin{pmatrix} 1 & 2 \\ 2 & 4\end{pmatrix}$, $A^TA = \begin{pmatrix} 5 & 10 \\ 10 & 20\end{pmatrix}$ suy biến, $A^Tb = \begin{pmatrix} 7 \\ 14\end{pmatrix}$. Phương trình chuẩn rút về $c_1 + 2c_2 = \frac75$: vô số nghiệm. Nhưng mọi nghiệm cho cùng dự đoán $\hat y = (c_1 + 2c_2)x = \frac75x$, tức $p = \left(\frac75, \frac{14}{5}\right)$: hình chiếu của $b = (1, 3)$ lên đường thẳng $\operatorname{span}\{(1, 2)\}$. Trong học máy đây là hiện tượng **đa cộng tuyến**: hệ số không giải thích được, dù dự đoán vẫn ổn; ridge chọn ra một nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="mô hình mũ qua logarit">
+
+Số lượng vi khuẩn đo được $y = 1,\ e,\ e^3$ tại $t = 0, 1, 2$ (đơn vị tuỳ ý). Khớp $y \approx Ce^{kt}$.
+
+**Bước 1.** Đặt $z = \ln y$: $z = 0, 1, 3$. Mô hình thành $z \approx \alpha + kt$ với $\alpha = \ln C$.
+
+**Bước 2.** $\bar t = 1$, $\bar z = \frac43$, $S_{tt} = 1 + 0 + 1 = 2$, $S_{tz} = (-1)\left(-\frac43\right) + 0 + 1 \cdot \frac53 = 3$. Vậy $k = \frac32$, $\alpha = \frac43 - \frac32 = -\frac16$.
+
+**Kết luận.** $y \approx e^{-1/6}e^{1{,}5t}$. Ghi nhớ: đây là nghiệm bình phương tối thiểu cho $\ln y$; cực tiểu $\sum (y_i - Ce^{kt_i})^2$ trực tiếp là bài toán phi tuyến, cho nghiệm khác.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với $A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \\ 1 & 3\end{pmatrix}$, ma trận $A^TA$ là:
+
+<TracNghiem lua_chon={["(3 6 ; 6 14)", "(1 1 1 ; 1 2 3)", "(2 3 4 ; 3 5 7 ; 4 7 10)", "(3 6 ; 6 12)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $A^T = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 3\end{pmatrix}$ cỡ $2 \times 3$, nên $A^TA$ cỡ $2 \times 2$ (loại phương án 2, 3; phương án 3 là $AA^T$).
+
+**Bước 2.** Các phần tử là tích vô hướng của các cột: $\langle \mathbf 1, \mathbf 1\rangle = 3$, $\langle \mathbf 1, x\rangle = 1 + 2 + 3 = 6$, $\langle x, x\rangle = 1 + 4 + 9 = 14$. Vậy $A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 14\end{pmatrix}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Gọi $\hat x$ là nghiệm bình phương tối thiểu của $Ax = b$ và $e = b - A\hat x$. Khẳng định nào luôn đúng?
+
+<TracNghiem lua_chon={["e = 0", "e vuông góc với mọi cột của A", "e vuông góc với b", "A x̂ = b"]} dung={1} />
+
+<LoiGiai>
+
+Theo định lý phương trình chuẩn, $A^T e = 0$: $e$ trực giao với mọi cột của $A$ (và với cả $\operatorname{Col}(A)$).
+
+$e = 0$ và $A\hat x = b$ chỉ đúng khi hệ có nghiệm. $e \perp b$ nói chung sai: $\langle e, b\rangle = \langle e, p + e \rangle = \|e\|^2$, khác 0 khi hệ vô nghiệm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm nghiệm bình phương tối thiểu của hệ $\begin{cases} a + b = 1 \\ a + 2b = 2 \\ a + 3b = 2\end{cases}$ (khớp đường $y = a + bx$ với các điểm $(1; 1), (2; 2), (3; 2)$). Nhập $b$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 14\end{pmatrix}$ (bài 1), $A^Tb = \begin{pmatrix} 1 + 2 + 2 \\ 1 + 4 + 6\end{pmatrix} = \begin{pmatrix} 5 \\ 11\end{pmatrix}$.
+
+**Bước 2.** $\det = 42 - 36 = 6$, $\begin{pmatrix} a \\ b\end{pmatrix} = \frac16\begin{pmatrix} 14 & -6 \\ -6 & 3\end{pmatrix}\begin{pmatrix} 5 \\ 11\end{pmatrix} = \frac16\begin{pmatrix} 4 \\ 3\end{pmatrix} = \begin{pmatrix} 2/3 \\ 1/2\end{pmatrix}$.
+
+**Bước 3 (kiểm tra).** $\hat y = \frac23 + \frac12x$ cho $\frac76, \frac53, \frac{13}{6}$; phần dư $e = \left(-\frac16, \frac13, -\frac16\right)$. $\sum e_i = 0$ và $\sum x_ie_i = -\frac16 + \frac23 - \frac12 = 0$.
+
+**Cách thứ hai.** $\bar x = 2$, $\bar y = \frac53$, $S_{xx} = 2$, $S_{xy} = (-1)\left(-\frac23\right) + 0 + 1 \cdot \frac13 = 1$, nên $b = \frac12$, $a = \frac53 - 1 = \frac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dữ liệu $(0; 1), (1; 3), (2; 4), (3; 4)$. Tìm đường hồi quy $y = a + bx$ và dự đoán $y$ tại $x = 4$.
+
+<DapSo gia_tri="11/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\bar x = 1{,}5$, $\bar y = 3$. $x_i - \bar x = -1{,}5;\ -0{,}5;\ 0{,}5;\ 1{,}5$; $y_i - \bar y = -2;\ 0;\ 1;\ 1$.
+
+**Bước 2.** $S_{xx} = 5$, $S_{xy} = 3 + 0 + 0{,}5 + 1{,}5 = 5$, nên $b = 1$, $a = 3 - 1{,}5 = 1{,}5$.
+
+**Bước 3.** $\hat y = 1{,}5 + x$; tại $x = 4$: $\hat y = 5{,}5 = \frac{11}{2}$.
+
+**Kiểm tra.** Phần dư $-0{,}5;\ 0{,}5;\ 0{,}5;\ -0{,}5$, tổng 0; $\sum x_ie_i = 0 + 0{,}5 + 1 - 1{,}5 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tìm giá trị nhỏ nhất của $F(a, b) = (a + b - 1)^2 + (a + 2b - 2)^2 + (a + 3b - 2)^2$ trên $\mathbb{R}^2$.
+
+<DapSo gia_tri="1/6" />
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $F(a, b) = \|Ax - y\|^2$ với $A, y$ của bài 3. Giá trị nhỏ nhất đạt tại nghiệm bình phương tối thiểu $(a, b) = \left(\frac23, \frac12\right)$.
+
+**Bước 2.** Giá trị nhỏ nhất là $\|e\|^2 = \frac{1}{36} + \frac{4}{36} + \frac{1}{36} = \frac16$.
+
+**Cách thứ hai (Pythagore).** $\|y\|^2 = 9$ và $\|p\|^2 = \|y\|^2 - \|e\|^2$; tính trực tiếp $\|p\|^2 = \frac{49 + 100 + 169}{36} = \frac{318}{36} = \frac{53}{6}$, nên $\|e\|^2 = 9 - \frac{53}{6} = \frac16$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Khớp parabol $y \approx c_0 + c_1t + c_2t^2$ với dữ liệu $t = -1, 0, 1, 2$ và $y = 3, 1, 1, 5$. Nhập $c_2$.
+
+<DapSo gia_tri="3/2" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 4 & 2 & 6 \\ 2 & 6 & 8 \\ 6 & 8 & 18 \end{pmatrix}$ như ví dụ parabol (chỉ phụ thuộc các $t_i$). $A^Ty = (\sum y, \sum ty, \sum t^2y) = (10,\ -3 + 0 + 1 + 10,\ 3 + 0 + 1 + 20) = (10, 8, 24)$.
+
+**Bước 2 (khử Gauss).**
+
+$$
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 10 \\ 2 & 6 & 8 & 8 \\ 6 & 8 & 18 & 24\end{array}\right)
+\xrightarrow[2h_3 - 3h_1]{2h_2 - h_1}
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 10 \\ 0 & 10 & 10 & 6 \\ 0 & 10 & 18 & 18\end{array}\right)
+\xrightarrow{h_3 - h_2}
+\left(\begin{array}{ccc|c} 4 & 2 & 6 & 10 \\ 0 & 10 & 10 & 6 \\ 0 & 0 & 8 & 12\end{array}\right).
+$$
+
+**Bước 3.** $c_2 = \frac{12}{8} = \frac32$; $10c_1 = 6 - 15$, $c_1 = -\frac{9}{10}$; $4c_0 = 10 + \frac95 - 9 = \frac{14}{5}$, $c_0 = \frac{7}{10}$.
+
+**Bước 4 (kiểm tra).** $\hat y$ tại $t = -1, 0, 1, 2$: $\frac{7}{10} + \frac{9}{10} + \frac32 = \frac{31}{10}$; $\frac{7}{10}$; $\frac{7}{10} - \frac{9}{10} + \frac32 = \frac{13}{10}$; $\frac{7}{10} - \frac{18}{10} + 6 = \frac{49}{10}$. Phần dư $\left(-\frac{1}{10}, \frac{3}{10}, -\frac{3}{10}, \frac{1}{10}\right)$: tổng 0, $\sum t_ie_i = \frac{1}{10} - \frac{3}{10} + \frac{2}{10} = 0$, $\sum t_i^2e_i = -\frac{1}{10} - \frac{3}{10} + \frac{4}{10} = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Khớp đường thẳng **qua gốc** $y = kx$ với dữ liệu $(1; 2), (2; 3), (3; 7)$ theo bình phương tối thiểu. Tìm $k$.
+
+<DapSo gia_tri="29/14" />
+
+<LoiGiai>
+
+**Bước 1.** Ở đây $A$ chỉ có một cột $x = (1, 2, 3)$, $b = y = (2, 3, 7)$. Bài toán là chiếu $y$ lên đường thẳng $\operatorname{span}\{x\}$ (bài tích vô hướng).
+
+**Bước 2.** $k = \dfrac{\langle y, x\rangle}{\langle x, x\rangle} = \dfrac{2 + 6 + 21}{1 + 4 + 9} = \dfrac{29}{14} \approx 2{,}07$.
+
+**Kiểm tra.** Phương trình chuẩn một ẩn $(x^Tx)k = x^Ty$, tức $14k = 29$. Phần dư $e = y - kx$ thoả $\langle e, x\rangle = 29 - 14k = 0$. Lưu ý: không có cột $\mathbf 1$ nên tổng các phần dư nói chung **khác 0**; ở đây $\sum e_i = \sum y_i - k\sum x_i = 12 - 6k = \frac{168 - 174}{14} = -\frac37$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một đại lượng tăng theo hàm mũ $y \approx Ce^{kt}$. Đo được $y = 2,\ 2e^2,\ 2e^3$ tại $t = 0, 1, 2$. Dùng logarit và bình phương tối thiểu, tìm $k$.
+
+<DapSo gia_tri="3/2" />
+
+<LoiGiai>
+
+**Bước 1.** $z = \ln y = \ln 2,\ \ln 2 + 2,\ \ln 2 + 3$; mô hình $z \approx \alpha + kt$ với $\alpha = \ln C$.
+
+**Bước 2.** $\bar t = 1$; $\bar z = \ln 2 + \frac53$; $z_i - \bar z = -\frac53, \frac13, \frac43$. $S_{tt} = 2$, $S_{tz} = (-1)\left(-\frac53\right) + 0 + 1 \cdot \frac43 = 3$.
+
+**Bước 3.** $k = \frac32$, $\alpha = \bar z - k\bar t = \ln 2 + \frac16$, nên $C = 2e^{1/6}$ và $y \approx 2e^{1/6}e^{1{,}5t}$.
+
+**Nhận xét.** Hằng số $\ln 2$ có mặt trong mọi $z_i$ chỉ tịnh tiến dữ liệu theo phương thẳng đứng: nó không ảnh hưởng tới $k$, chỉ vào $C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho mô hình có hệ số chặn: cột $\mathbf 1 = (1, \ldots, 1)$ là một cột của $A$, $\hat y = A\hat x$ là hình chiếu của $y$ lên $\operatorname{Col}(A)$. Chứng minh
+
+$$
+\sum_{i=1}^n (y_i - \bar y)^2 = \sum_{i=1}^n (\hat y_i - \bar y)^2 + \sum_{i=1}^n (y_i - \hat y_i)^2,
+$$
+
+tức $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$, rồi suy ra $0 \le R^2 \le 1$.
+
+<LoiGiai>
+
+**Bước 1 (viết thành vectơ).** Đặt $\bar y\mathbf 1 = (\bar y, \ldots, \bar y)$, $e = y - \hat y$. Khi đó
+
+$$
+y - \bar y\mathbf 1 = (\hat y - \bar y\mathbf 1) + e .
+$$
+
+**Bước 2 (hai số hạng trực giao).** $\hat y \in \operatorname{Col}(A)$ và $\mathbf 1 \in \operatorname{Col}(A)$, nên $\hat y - \bar y\mathbf 1 \in \operatorname{Col}(A)$. Theo phương trình chuẩn, $e \perp \operatorname{Col}(A)$. Vậy $\langle \hat y - \bar y\mathbf 1, e\rangle = 0$.
+
+**Bước 3 (Pythagore).** $\|y - \bar y\mathbf 1\|^2 = \|\hat y - \bar y\mathbf 1\|^2 + \|e\|^2$, viết theo toạ độ chính là đẳng thức cần chứng minh.
+
+**Bước 4.** SSR, SSE $\ge 0$ và SST $= $ SSR $+$ SSE, nên khi SST $> 0$: $R^2 = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}} = \frac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$.
+
+**Ghi chú.** Bước 2 cần cột $\mathbf 1$ thuộc $\operatorname{Col}(A)$. Với mô hình không có hệ số chặn (bài 7), đẳng thức có thể sai và "$R^2$" tính theo công thức này có thể âm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $\lambda > 0$. Chứng minh hàm $G(x) = \|Ax - b\|^2 + \lambda\|x\|^2$ có điểm cực tiểu duy nhất $\hat x_\lambda = (A^TA + \lambda I)^{-1}A^Tb$ (hồi quy ridge), với mọi ma trận $A$ (kể cả khi các cột phụ thuộc). Áp dụng cho mô hình qua gốc $y = kx$ của bài 7: tìm $k_\lambda$.
+
+<LoiGiai>
+
+**Bước 1 (đưa về bình phương tối thiểu thường).** Đặt $\tilde A = \begin{pmatrix} A \\ \sqrt\lambda I_n\end{pmatrix}$ (cỡ $(m + n) \times n$) và $\tilde b = \begin{pmatrix} b \\ 0\end{pmatrix}$. Khi đó
+
+$$
+\|\tilde Ax - \tilde b\|^2 = \|Ax - b\|^2 + \|\sqrt\lambda x\|^2 = G(x).
+$$
+
+**Bước 2 (các cột của $\tilde A$ độc lập).** Nếu $\tilde Ax = 0$ thì phần dưới cho $\sqrt\lambda x = 0$, nên $x = 0$. Theo định lý về tính duy nhất, $\tilde A^T\tilde A$ khả nghịch và $G$ có cực tiểu duy nhất là nghiệm của $\tilde A^T\tilde A x = \tilde A^T\tilde b$.
+
+**Bước 3 (tính).** $\tilde A^T\tilde A = A^TA + \lambda I$ và $\tilde A^T\tilde b = A^Tb$, nên $\hat x_\lambda = (A^TA + \lambda I)^{-1}A^Tb$.
+
+**Bước 4 (áp dụng).** Với một cột $x = (1, 2, 3)$: $A^TA = 14$, $A^Tb = 29$, nên $k_\lambda = \dfrac{29}{14 + \lambda}$. Khi $\lambda \to 0$ được lại $\frac{29}{14}$; khi $\lambda$ tăng, hệ số bị **co** về 0. Đó là cách ridge chống quá khớp: chấp nhận sai số lớn hơn một chút trên dữ liệu huấn luyện để hệ số nhỏ và ổn định hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="'giản ước' Aᵀ ở hai vế">
+
+Từ $A^TA\hat x = A^Tb$ **không** suy ra được $A\hat x = b$: $A^T$ cỡ $n \times m$ với $n < m$ không khả nghịch, có thể "nuốt" mất phần $e$ vì $A^Te = 0$ dù $e \ne 0$. Nếu suy ra được thì mọi hệ đều có nghiệm.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết x̂ = A⁻¹b hoặc (AᵀA)⁻¹ = A⁻¹(Aᵀ)⁻¹">
+
+$A$ không vuông thì không có $A^{-1}$; công thức $(A^TA)^{-1} = A^{-1}(A^T)^{-1}$ chỉ đúng khi $A$ vuông khả nghịch (khi đó $\hat x = A^{-1}b$, hệ có nghiệm đúng).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm phần dư thẳng đứng với khoảng cách vuông góc">
+
+Bình phương tối thiểu đo phần dư theo **phương $y$** (đoạn thẳng đứng), không phải khoảng cách vuông góc từ điểm tới đường. Vì vậy hồi quy $y$ theo $x$ và hồi quy $x$ theo $y$ cho hai đường **khác nhau** (trừ khi $|r| = 1$). Đường làm cực tiểu tổng bình phương khoảng cách vuông góc là bài toán khác, liên quan tới thành phần chính (bài SVD).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên cột 1">
+
+Không đưa cột $\mathbf 1$ vào $A$ là ép đường thẳng đi qua gốc toạ độ. Khi đó $\sum e_i$ nói chung khác 0 và phân tích SST = SSR + SSE không còn đúng (bài 7, 9). Chỉ bỏ hệ số chặn khi mô hình thật sự phải qua gốc.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ khớp sau khi lấy log là khớp tốt nhất cho y">
+
+Khớp $\ln y \approx \alpha + kt$ cực tiểu tổng bình phương sai số **của $\ln y$**, tức sai số tương đối, không cực tiểu $\sum (y_i - Ce^{kt_i})^2$. Hai cách cho kết quả khác nhau; chọn cách nào là quyết định mô hình hoá, cần ghi rõ.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin dự đoán ngoài vùng dữ liệu">
+
+Đường hồi quy chỉ được kiểm chứng trong khoảng các $x_i$ đã quan sát. Dùng nó dự đoán xa ngoài khoảng đó (ngoại suy) giả định quan hệ tuyến tính còn đúng ở nơi chưa có dữ liệu, điều thường sai.
+
+</SaiLam>
