@@ -1,0 +1,25 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-002
+thu_tu: 3
+nguon_noi_bo: giai-tich-thuc-de-do-do-1
+---
+
+Cho $\mu_1, \mu_2$ là hai độ đo trong không gian đo được $(X, \mathcal{M})$ và cho $a, b > 0$. Hỏi $\mu = a\mu_1 + b\mu_2$ có xác định một độ đo dương trên $(X, \mathcal{M})$? Nếu $\mu_1, \mu_2$ là các độ đo xác suất thì khi nào $\mu$ là độ đo xác suất.
+
+<LoiGiai>
+
+**Bước 1 (giá trị).** $\mu(E) = a\mu_1(E) + b\mu_2(E) \in [0; +\infty]$ với mọi $E \in \mathcal{M}$ (quy ước $a \cdot \infty = \infty$ khi $a > 0$), và $\mu(\varnothing) = 0$.
+
+**Bước 2 (σ-cộng tính).** Cho $E_1, E_2, \dots \in \mathcal{M}$ đôi một rời nhau, $E = \bigcup E_n$. Hai chuỗi số hạng không âm cộng được từng số hạng (kể cả khi tổng bằng $+\infty$):
+
+$$
+\mu(E) = a\sum_n \mu_1(E_n) + b\sum_n \mu_2(E_n) = \sum_n \big(a\mu_1(E_n) + b\mu_2(E_n)\big) = \sum_n \mu(E_n) .
+$$
+
+Vậy $\mu$ là một độ đo (dương).
+
+**Bước 3 (xác suất).** Khi $\mu_1(X) = \mu_2(X) = 1$: $\mu(X) = a + b$. Do đó $\mu$ là độ đo xác suất khi và chỉ khi $a + b = 1$ (khi đó $\mu$ là hỗn hợp: chọn $\mu_1$ với xác suất $a$, $\mu_2$ với xác suất $b$).
+
+</LoiGiai>

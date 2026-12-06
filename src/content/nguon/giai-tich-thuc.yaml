@@ -32,3 +32,31 @@
   duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / METRIC TOPO"
   trang_thai: da-xac-minh
   ghi_chu: Câu toán tử tích phân trên C[0,1] để cho môn Giải tích hàm; câu tôpô không thuộc lộ trình.
+- id: giai-tich-thuc-de-do-do-1
+  ten: "269011074_2705352059770768_5494728912799768032_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / ĐỘ ĐO TÍCH PHÂN"
+  trang_thai: da-xac-minh
+  ghi_chu: Đề đánh máy 6 câu (độ đo xác suất, σ-đại số sinh, tổ hợp độ đo, độ đo Lebesgue, hầu khắp nơi, hàm đo được Borel).
+- id: giai-tich-thuc-de-do-do-2
+  ten: "434664682_966318327822338_2351156262787574440_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / ĐỘ ĐO TÍCH PHÂN"
+  trang_thai: da-xac-minh
+  ghi_chu: Đề chép tay 3 câu (tồn tại độ đo, σ-cộng tính, bắc cầu của bằng nhau hầu khắp nơi).
+- id: giai-tich-thuc-de-do-do-3
+  ten: "439014669_25361242776855940_11208788945314803_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / ĐỘ ĐO TÍCH PHÂN"
+  trang_thai: da-xac-minh
+  ghi_chu: Ảnh chụp bảng 3 câu (liên tục của độ đo, độ đo Lebesgue của hợp khoảng, tổ hợp hai độ đo thu hẹp). Bản trùng cùng nội dung có hậu tố "(1)".
+- id: giai-tich-thuc-de-gthbt-3
+  ten: "IMG_4856.JPG"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / GIẢI TÍCH HÀM BIẾN THỰC / GTHBT3"
+  trang_thai: da-xac-minh
+  ghi_chu: Chỉ dùng câu về tập đếm được có độ đo 0 nhưng thể tích khác 0; các câu tích phân bội thuộc Giải tích 2.
