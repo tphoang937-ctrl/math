@@ -1,0 +1,35 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/khong-gian-metric]
+muc: thong-hieu
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho không gian $\mathbb{R}^2$, trong đó $\mathbb{R}^2 = \{x = (x_1, x_2) \mid x_1, x_2 \in \mathbb{R}\}$. Với $x = (x_1, x_2), y = (y_1, y_2) \in \mathbb{R}^2$, ta đặt
+
+$$
+d(x, y) = \sqrt{|x_1 - y_1|^2 + |x_2 - y_2|^2} .
+$$
+
+Chứng minh rằng $d$ là mêtric trên $\mathbb{R}^2$.
+
+<LoiGiai>
+
+**Bước 1 (không âm, bằng 0).** Căn bậc hai số học nên $d(x, y) \ge 0$. $d(x, y) = 0 \iff (x_1 - y_1)^2 + (x_2 - y_2)^2 = 0 \iff x_1 = y_1,\ x_2 = y_2 \iff x = y$ (tổng hai số không âm bằng $0$ khi cả hai bằng $0$).
+
+**Bước 2 (đối xứng).** $|x_i - y_i| = |y_i - x_i|$ nên $d(x, y) = d(y, x)$.
+
+**Bước 3 (bất đẳng thức Cauchy–Schwarz).** Với $a = (a_1, a_2)$, $b = (b_1, b_2)$: $(a_1 b_1 + a_2 b_2)^2 \le (a_1^2 + a_2^2)(b_1^2 + b_2^2)$, vì hiệu hai vế bằng $(a_1 b_2 - a_2 b_1)^2 \ge 0$.
+
+**Bước 4 (tam giác).** Cho $x, y, z$, đặt $a_i = x_i - y_i$, $b_i = y_i - z_i$, nên $x_i - z_i = a_i + b_i$. Ký hiệu $\|a\| = \sqrt{a_1^2 + a_2^2}$. Theo bước 3:
+
+$$
+\|a + b\|^2 = \|a\|^2 + 2(a_1 b_1 + a_2 b_2) + \|b\|^2 \le \|a\|^2 + 2\|a\|\,\|b\| + \|b\|^2 = (\|a\| + \|b\|)^2 .
+$$
+
+Lấy căn: $d(x, z) = \|a + b\| \le \|a\| + \|b\| = d(x, y) + d(y, z)$.
+
+**Kết luận.** $d$ thoả ba tiên đề nên là mêtric trên $\mathbb{R}^2$ (mêtric Euclid $d_2$).
+
+</LoiGiai>

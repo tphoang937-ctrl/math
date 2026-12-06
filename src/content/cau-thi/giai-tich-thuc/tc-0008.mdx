@@ -1,0 +1,27 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/day-du-compact]
+muc: van-dung
+nguon_noi_bo: giai-tich-thuc-de-metric-2
+---
+
+Cho $X$ là một tập hợp khác rỗng, $d$ là một mêtric trên $X$ và $\delta(x, y) = \ln\big(d(x, y) + 1\big)$ (đã biết $\delta$ là một mêtric trên $X$). Giả sử $(X, d)$ là một không gian mêtric đầy đủ. Chứng minh $(X, \delta)$ là không gian mêtric đầy đủ.
+
+<LoiGiai>
+
+**Bước 1 (liên hệ hai mêtric).** $\delta = \ln(1 + d)$ và ngược lại $d = e^{\delta} - 1$. Hơn nữa $\ln(1 + t) \le t$ với $t \ge 0$, nên $\delta(x, y) \le d(x, y)$.
+
+**Bước 2 (δ-Cauchy kéo theo d-Cauchy).** Cho $(x_n)$ là dãy Cauchy theo $\delta$ và $\varepsilon > 0$. Đặt $\eta = \ln(1 + \varepsilon) > 0$; có $N$ với $\delta(x_m, x_n) < \eta$ khi $m, n \ge N$. Khi đó
+
+$$
+d(x_m, x_n) = e^{\delta(x_m, x_n)} - 1 < e^{\eta} - 1 = \varepsilon .
+$$
+
+Vậy $(x_n)$ là dãy Cauchy theo $d$.
+
+**Bước 3 (hội tụ theo d rồi theo δ).** $(X, d)$ đầy đủ nên $x_n \to x \in X$ theo $d$. Theo bước 1, $\delta(x_n, x) \le d(x_n, x) \to 0$, nên $x_n \to x$ theo $\delta$.
+
+**Kết luận.** Mọi dãy Cauchy trong $(X, \delta)$ hội tụ: $(X, \delta)$ đầy đủ.
+
+Lưu ý: $\delta$ và $d$ nói chung **không** tương đương mạnh (khi $d$ không bị chặn thì không có $C$ với $d \le C\delta$), nên không thể chỉ trích dẫn "metric tương đương bảo toàn tính đầy đủ"; phải chuyển $\varepsilon$ trực tiếp như bước 2.
+
+</LoiGiai>

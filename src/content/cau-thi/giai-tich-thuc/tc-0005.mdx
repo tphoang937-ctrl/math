@@ -1,0 +1,32 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/day-du-compact]
+muc: van-dung
+bo_de: bo-001
+thu_tu: 5
+diem: 1.5
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho $\big(B'(a_n, r_n)\big)$ là dãy các quả cầu đóng trong một không gian mêtric $(X, d)$ và $B'(a_{n+1}, r_{n+1}) \subset B'(a_n, r_n)$, $\forall n \in \mathbb{N}$ và $\lim\limits_{n \to +\infty} r_n = 0$.
+
+a. Chứng minh rằng $B'(a_{n+p}, r_{n+p}) \subset B'(a_n, r_n)$, $\forall n, p \in \mathbb{N}$;
+
+b. Chứng minh rằng $(a_n)$ là dãy hội tụ trong $(X, d)$.
+
+<LoiGiai>
+
+**a. Quy nạp theo $p$.** Với $p = 1$ đó là giả thiết. Giả sử $B'(a_{n+p}, r_{n+p}) \subset B'(a_n, r_n)$. Theo giả thiết với chỉ số $n + p$: $B'(a_{n+p+1}, r_{n+p+1}) \subset B'(a_{n+p}, r_{n+p}) \subset B'(a_n, r_n)$. Vậy khẳng định đúng với mọi $p$ (với $p = 0$ là hiển nhiên).
+
+**b. Bước 1 (dãy Cauchy).** Tâm $a_{n+p}$ thuộc $B'(a_{n+p}, r_{n+p}) \subset B'(a_n, r_n)$, nên
+
+$$
+d(a_{n+p}, a_n) \le r_n \quad \forall n, p .
+$$
+
+Cho $\varepsilon > 0$, vì $r_n \to 0$ có $N$ với $r_n < \varepsilon$ khi $n \ge N$. Với $m \ge n \ge N$, viết $m = n + p$: $d(a_m, a_n) \le r_n < \varepsilon$. Vậy $(a_n)$ là dãy Cauchy.
+
+**Bước 2 (hội tụ: cần X đầy đủ).** Đề không ghi rõ, nhưng kết luận "hội tụ" cần giả thiết $(X, d)$ **đầy đủ** (thường được ngầm hiểu trong dạng bài nguyên lý quả cầu lồng nhau). Khi $X$ đầy đủ, dãy Cauchy $(a_n)$ hội tụ về một $a \in X$. Hơn nữa, với $n$ cố định, mọi $a_{n+p}$ thuộc tập đóng $B'(a_n, r_n)$ nên giới hạn $a \in B'(a_n, r_n)$ với mọi $n$.
+
+**Nếu X không đầy đủ thì kết luận có thể sai.** Trong $X = \mathbb{Q}$, lấy $a_n$ là xấp xỉ thập phân của $\sqrt2$ tới $n$ chữ số sau dấu phẩy và $r_n = 2 \cdot 10^{-n}$. Mọi điểm $x$ của $B'(a_{n+1}, r_{n+1})$ thoả $|x - a_n| \le |x - a_{n+1}| + |a_{n+1} - a_n| \le 2 \cdot 10^{-n-1} + 10^{-n} \le r_n$, nên các quả cầu lồng nhau, $r_n \to 0$, nhưng $a_n \to \sqrt2 \notin \mathbb{Q}$: dãy không hội tụ trong $\mathbb{Q}$.
+
+</LoiGiai>

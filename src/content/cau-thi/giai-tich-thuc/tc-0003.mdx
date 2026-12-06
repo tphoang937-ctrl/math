@@ -1,0 +1,28 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/khong-gian-metric]
+muc: nhan-biet
+bo_de: bo-001
+thu_tu: 3
+diem: 2
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho không gian mêtric $(X, d)$. Chứng minh rằng $B(x, r) = \{y \in X \mid d(x, y) < r\}$ là tập mở trong $X$.
+
+<LoiGiai>
+
+**Bước 1.** Cần chứng minh: mọi $y \in B(x, r)$ là điểm trong, tức có $\varepsilon > 0$ với $B(y, \varepsilon) \subset B(x, r)$.
+
+**Bước 2 (chọn bán kính).** Với $y \in B(x, r)$ thì $d(x, y) < r$; đặt $\varepsilon = r - d(x, y) > 0$.
+
+**Bước 3 (kiểm tra).** Với $z \in B(y, \varepsilon)$, theo bất đẳng thức tam giác:
+
+$$
+d(x, z) \le d(x, y) + d(y, z) < d(x, y) + \varepsilon = r ,
+$$
+
+nên $z \in B(x, r)$. Vậy $B(y, \varepsilon) \subset B(x, r)$.
+
+**Kết luận.** Mọi điểm của $B(x, r)$ là điểm trong, nên $B(x, r)$ là tập mở.
+
+</LoiGiai>

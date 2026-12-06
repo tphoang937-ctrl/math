@@ -14,12 +14,12 @@ chuong:
     ten: Độ đo
     do_kho: 3
     bai:
-      - { id: sigma-dai-so, ten: σ-đại số và độ đo, do_kho: 3, tien_quyet: [co-so-toan/anh-xa/luc-luong, giai-tich-1/chuoi/chuoi-duong] }
+      - { id: sigma-dai-so, ten: σ-đại số và độ đo, do_kho: 3, tien_quyet: [co-so-toan/anh-xa/luc-luong, giai-tich-1/chuoi/chuoi-duong, xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat] }
       - { id: do-do-lebesgue, ten: Độ đo Lebesgue trên R, do_kho: 3, tien_quyet: [giai-tich-thuc/do-do/sigma-dai-so] }
   - id: tich-phan-lebesgue
     ten: Tích phân Lebesgue
     do_kho: 3
     bai:
       - { id: ham-do-duoc, ten: Hàm đo được, do_kho: 3, tien_quyet: [giai-tich-thuc/do-do/do-do-lebesgue] }
-      - { id: tich-phan-lebesgue, ten: Tích phân Lebesgue, do_kho: 3, tien_quyet: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc, giai-tich-1/tich-phan/tich-phan-xac-dinh] }
+      - { id: tich-phan-lebesgue, ten: Tích phân Lebesgue, do_kho: 3, tien_quyet: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc, giai-tich-1/tich-phan/tich-phan-xac-dinh, xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai] }
       - { id: dinh-ly-hoi-tu, ten: Các định lý qua giới hạn dưới dấu tích phân, do_kho: 3, tien_quyet: [giai-tich-thuc/tich-phan-lebesgue/tich-phan-lebesgue] }
