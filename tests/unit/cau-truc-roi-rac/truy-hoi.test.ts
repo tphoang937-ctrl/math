@@ -70,6 +70,11 @@ describe('giaiTruyHoi: phương trình đặc trưng và công thức nghiệm',
   it('nghiệm phức: a_n = -a_{n-2} vẫn có công thức đúng (dạng lượng giác)', () => {
     const g = khop([0, -1], [1, 2]);
     expect(g.loai).toBe('phuc');
+    expect(g.nghiemTex).toEqual(['i', '-i']);
+    expect(g.tex).toBe('a_n = \\cos \\frac{\\pi n}{2} + 2\\sin \\frac{\\pi n}{2}');
+    const h = khop([2, -2], [1, 0]);
+    expect(h.nghiemTex).toEqual(['1 + i', '1 - i']);
+    expect(h.tex).toBe('a_n = (\\sqrt{2})^n \\left(\\cos \\frac{\\pi n}{4} - \\sin \\frac{\\pi n}{4}\\right)');
   });
 
   it('c2 = 0 coi là bậc một, bậc 0 bị từ chối', () => {
