@@ -1,0 +1,44 @@
+---
+bai: [giai-tich-so/noi-suy/sai-so-noi-suy, giai-tich-so/noi-suy/noi-suy-da-thuc]
+muc: thong-hieu
+bo_de: bo-009
+thu_tu: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-ck-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+Cho $f(x) = x^4$ trên $[-1; 1]$.
+
+a) Viết dạng Lagrange của đa thức nội suy $P_2(x)$, bậc không quá 2, nội suy các giá trị của $f(x)$ tại 3 điểm
+Chebyshev.
+
+b) Giải thích ưu điểm của việc nội suy tại các điểm Chebyshev.
+
+<LoiGiai>
+
+**a)** Ba điểm Chebyshev là ba nghiệm của $T_3(x) = 4x^3 - 3x = x(4x^2 - 3)$:
+$x_0 = -\frac{\sqrt3}{2}$, $x_1 = 0$, $x_2 = \frac{\sqrt3}{2}$. Giá trị: $f(x_0) = f(x_2) = \left(\frac34\right)^2 = \frac{9}{16}$, $f(x_1) = 0$.
+
+Dạng Lagrange (số hạng ứng với $x_1$ bằng 0):
+$$
+P_2(x) = \frac{9}{16}\cdot\frac{(x - 0)\left(x - \frac{\sqrt3}{2}\right)}{\left(-\frac{\sqrt3}{2} - 0\right)\left(-\frac{\sqrt3}{2} - \frac{\sqrt3}{2}\right)} + \frac{9}{16}\cdot\frac{(x - 0)\left(x + \frac{\sqrt3}{2}\right)}{\left(\frac{\sqrt3}{2} - 0\right)\left(\frac{\sqrt3}{2} + \frac{\sqrt3}{2}\right)} .
+$$
+Hai mẫu số đều bằng $\frac32$, nên
+$$
+P_2(x) = \frac{9}{16}\cdot\frac23\left[x^2 - \tfrac{\sqrt3}{2}x + x^2 + \tfrac{\sqrt3}{2}x\right] = \frac{3}{4}x^2 .
+$$
+Kiểm tra: $P_2(\pm\frac{\sqrt3}{2}) = \frac34\cdot\frac34 = \frac{9}{16}$, $P_2(0) = 0$.
+
+**b)** Sai số nội suy là $f(x) - P_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega(x)$ với $\omega(x) = \prod_{i=0}^n(x - x_i)$. Thừa số
+$\omega$ chỉ phụ thuộc vị trí mốc. Trong mọi đa thức bậc $n + 1$ hệ số cao nhất 1, $2^{-n}T_{n+1}$ có max trên
+$[-1; 1]$ nhỏ nhất, bằng $2^{-n}$; chọn mốc là nghiệm của $T_{n+1}$ thì $\omega = 2^{-n}T_{n+1}$, nên cận sai số
+$\frac{M_{n+1}}{2^n(n+1)!}$ là nhỏ nhất có thể. Mốc Chebyshev dồn về hai đầu đoạn, tránh được hiện tượng Runge của
+mốc cách đều: với hàm trơn, nội suy tại mốc Chebyshev hội tụ khi tăng số mốc.
+
+Áp dụng vào câu a: $x^4 - \frac34x^2 = x\left(x^3 - \frac34x\right) = x\cdot\frac{T_3(x)}{4}$, có max trên $[-1; 1]$ bằng
+$\frac14$ (tại $x = \pm1$). Với ba mốc cách đều $-1, 0, 1$ thì $P_2 = x^2$ và $\max|x^4 - x^2| = \frac14$ (tại $x^2 = \frac12$), bằng
+nhau ở bậc thấp này; ưu thế của mốc Chebyshev lớn dần khi tăng số mốc.
+
+</LoiGiai>

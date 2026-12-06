@@ -1,0 +1,414 @@
+---
+mo_ta: Tỷ sai phân và bảng tỷ sai phân; đa thức nội suy dạng Newton, thêm mốc không phải tính lại; sơ đồ Horner lồng nhau; sai phân hữu hạn, công thức Newton tiến và lùi với mốc cách đều; dùng sai phân phát hiện số liệu sai.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 2, mục Sai phân và đa thức nội suy Newton"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 4, mục 4.3 Newton's divided differences"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 3, mục 3.4 Newton's form, 3.6 divided differences"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Interpolation, bài Polynomial interpolation"
+cap_nhat: 2026-12-06
+---
+
+import BangTySaiPhan from '../../../../components/tuong-tac/giai-tich-so/BangTySaiPhan.tsx';
+
+## Trực giác
+
+Dạng Lagrange có một nhược điểm thực tế: đã nội suy qua 4 mốc, nay có thêm số liệu thứ 5, thì **mọi**
+đa thức cơ sở $\ell_i$ đều đổi và phải tính lại từ đầu. Ta muốn đa thức mới bằng đa thức cũ **cộng thêm một số
+hạng**:
+$$
+P_n(x) = P_{n-1}(x) + c_n(x - x_0)(x - x_1)\cdots(x - x_{n-1}) .
+$$
+Số hạng thêm vào bằng $0$ tại mọi mốc cũ, nên không làm hỏng các mốc đã khớp; chỉ cần chọn $c_n$ để khớp mốc
+mới. Lặp lại từ $P_0(x) = y_0$, ta dựng đa thức nội suy **từng bậc một**.
+
+Hệ số $c_k$ hoá ra là một "độ dốc bậc $k$", gọi là **tỷ sai phân**: $c_1$ là độ dốc dây cung qua hai mốc đầu,
+$c_2$ đo độ dốc thay đổi nhanh cỡ nào (giống đạo hàm cấp hai chia 2), và nói chung
+$c_k \approx f^{(k)}/k!$. Vì thế dạng Newton giống như một khai triển Taylor nhưng dùng giá trị hàm tại nhiều
+điểm thay cho đạo hàm tại một điểm.
+
+## Minh hoạ tương tác
+
+Bấm "Bước tiếp" để thêm từng mốc. Mỗi bước bảng thêm một hàng (chỉ tính các tỷ sai phân mới) và đa thức thêm
+một số hạng; các hệ số Newton cũ (in đậm trên đường chéo) **không đổi**. Đường mờ là đa thức của các bước
+trước, đường đứt là hàm $f$.
+
+- Dữ liệu $x^4 - 3x^2 + 2$: tới mốc thứ năm, tỷ sai phân cấp 4 bằng $1$ đúng bằng hệ số cao nhất, và đa thức
+  nội suy trùng hẳn với $f$.
+- Dữ liệu $\sqrt x$: mốc thứ năm $0{,}25$ nằm ngoài, sát chỗ $\sqrt x$ có đạo hàm lớn; xem đa thức thay đổi mạnh.
+
+<BangTySaiPhan client:visible preset="umd" buoc={2} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="tỷ sai phân">
+
+Cho các mốc đôi một khác nhau và $f$ xác định tại đó. **Tỷ sai phân** được định nghĩa truy hồi:
+
+- cấp 0: $f[x_i] = f(x_i)$;
+- cấp 1: $f[x_i, x_{i+1}] = \dfrac{f[x_{i+1}] - f[x_i]}{x_{i+1} - x_i}$;
+- cấp $k$: $f[x_i, \ldots, x_{i+k}] = \dfrac{f[x_{i+1}, \ldots, x_{i+k}] - f[x_i, \ldots, x_{i+k-1}]}{x_{i+k} - x_i}$.
+
+Xếp thành **bảng tỷ sai phân**: hàng $i$ ghi $x_i$, $f(x_i)$ rồi các tỷ sai phân kết thúc tại $x_i$; mỗi ô
+tính từ hai ô kề bên trái (ô cùng hàng và ô hàng trên), chia cho hiệu của hai mốc ở hai đầu.
+
+</DinhNghia>
+
+<DinhLy tieu_de="đa thức nội suy dạng Newton">
+
+Đa thức nội suy của $f$ tại $x_0, \ldots, x_n$ là
+$$
+P_n(x) = f[x_0] + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) + \dots + f[x_0, \ldots, x_n]\prod_{j=0}^{n-1}(x - x_j) .
+$$
+Nói cách khác, $f[x_0, \ldots, x_k]$ chính là **hệ số của $x^k$** trong đa thức nội suy của $f$ tại $x_0, \ldots, x_k$.
+
+</DinhLy>
+
+**Chứng minh.** Gọi $P_{i,k}$ là đa thức nội suy của $f$ tại $x_i, \ldots, x_{i+k}$ và $a_{i,k}$ là hệ số của $x^k$
+trong nó.
+
+*Bước 1: dạng Newton với hệ số $a$.* $P_{0,k} - P_{0,k-1}$ có bậc $\le k$ và bằng 0 tại $x_0, \ldots, x_{k-1}$, nên
+nó bằng $c(x - x_0)\cdots(x - x_{k-1})$ với một hằng số $c$; so hệ số của $x^k$ được $c = a_{0,k}$. Cộng dồn từ
+$k = 1$ tới $n$ ra đúng dạng trong định lý, với $a_{0,k}$ thay cho $f[x_0, \ldots, x_k]$.
+
+*Bước 2: $a$ thoả cùng công thức truy hồi.* Đặt
+$$
+Q(x) = \frac{(x - x_i)P_{i+1,k-1}(x) - (x - x_{i+k})P_{i,k-1}(x)}{x_{i+k} - x_i} .
+$$
+$Q$ có bậc $\le k$. Tại $x_i$: $Q = P_{i,k-1}(x_i) = f(x_i)$; tại $x_{i+k}$: $Q = P_{i+1,k-1}(x_{i+k}) = f(x_{i+k})$;
+tại các mốc ở giữa, cả hai đa thức con đều bằng $f$ nên $Q = f\cdot\frac{(x - x_i) - (x - x_{i+k})}{x_{i+k} - x_i} = f$.
+Vậy $Q = P_{i,k}$ (duy nhất). So hệ số của $x^k$:
+$a_{i,k} = \dfrac{a_{i+1,k-1} - a_{i,k-1}}{x_{i+k} - x_i}$, và $a_{i,0} = f(x_i)$. Đây đúng là truy hồi của tỷ sai
+phân, nên $a_{i,k} = f[x_i, \ldots, x_{i+k}]$. $\square$
+
+<TinhChat tieu_de="tính chất của tỷ sai phân">
+
+1. **Đối xứng:** $f[x_0, \ldots, x_k]$ không phụ thuộc thứ tự các mốc (vì đa thức nội suy không phụ thuộc thứ
+   tự), và
+   $$
+   f[x_0, \ldots, x_k] = \sum_{i=0}^k \frac{f(x_i)}{\prod_{j \ne i}(x_i - x_j)} .
+   $$
+2. **Tuyến tính:** $(\alpha f + \beta g)[x_0, \ldots, x_k] = \alpha f[\ldots] + \beta g[\ldots]$.
+3. **Liên hệ với đạo hàm:** nếu $f \in C^k$ trên đoạn chứa các mốc thì có $\xi$ trong đoạn đó với
+   $f[x_0, \ldots, x_k] = \dfrac{f^{(k)}(\xi)}{k!}$.
+4. Hệ quả: nếu $f$ là đa thức bậc $m$ thì tỷ sai phân cấp $m$ là hằng số (bằng hệ số cao nhất), cấp $m + 1$
+   trở lên bằng 0.
+
+</TinhChat>
+
+<DinhNghia tieu_de="sai phân hữu hạn">
+
+Với mốc cách đều $x_i = x_0 + ih$ và $y_i = f(x_i)$:
+
+- sai phân tiến: $\Delta y_i = y_{i+1} - y_i$, $\Delta^k y_i = \Delta^{k-1}y_{i+1} - \Delta^{k-1}y_i$;
+- sai phân lùi: $\nabla y_i = y_i - y_{i-1}$, $\nabla^k y_i = \nabla^{k-1}y_i - \nabla^{k-1}y_{i-1}$.
+
+Quy nạp theo $k$ cho liên hệ $\Delta^k y_i = k!\,h^k f[x_i, \ldots, x_{i+k}]$ và $\nabla^k y_n = \Delta^k y_{n-k}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức Newton tiến và lùi">
+
+Mốc cách đều $x_i = x_0 + ih$, $i = 0, \ldots, n$.
+
+- **Newton tiến** (dùng khi $x$ gần đầu bảng), đặt $x = x_0 + th$:
+  $$
+  P_n(x) = y_0 + t\,\Delta y_0 + \frac{t(t-1)}{2!}\Delta^2 y_0 + \dots + \frac{t(t-1)\cdots(t-n+1)}{n!}\Delta^n y_0 .
+  $$
+- **Newton lùi** (dùng khi $x$ gần cuối bảng), đặt $x = x_n + th$ (thường $t < 0$):
+  $$
+  P_n(x) = y_n + t\,\nabla y_n + \frac{t(t+1)}{2!}\nabla^2 y_n + \dots + \frac{t(t+1)\cdots(t+n-1)}{n!}\nabla^n y_n .
+  $$
+
+</DinhLy>
+
+**Chứng minh (Newton tiến).** Trong dạng Newton, $x - x_j = (t - j)h$, nên
+$f[x_0, \ldots, x_k]\prod_{j<k}(x - x_j) = \dfrac{\Delta^k y_0}{k!\,h^k}\cdot h^k\,t(t-1)\cdots(t-k+1)$. Newton lùi làm
+tương tự với các mốc lấy theo thứ tự $x_n, x_{n-1}, \ldots, x_0$ (tỷ sai phân đối xứng) và $x - x_{n-j} = (t + j)h$. $\square$
+
+<LuuY tieu_de="tính giá trị bằng sơ đồ lồng nhau">
+
+Không khai triển dạng Newton thành luỹ thừa. Tính lồng nhau như sơ đồ Horner:
+$$
+P_n(x) = c_0 + (x - x_0)\Big(c_1 + (x - x_1)\big(c_2 + \dots + (x - x_{n-1})c_n\big)\Big) ,
+$$
+tức là $p \leftarrow c_n$, rồi với $k = n - 1, \ldots, 0$: $p \leftarrow c_k + (x - x_k)p$. Chỉ cần $n$ phép nhân;
+lập bảng tỷ sai phân tốn khoảng $n^2/2$ phép chia, và thêm một mốc chỉ tốn thêm $n$ phép chia.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="bảng tỷ sai phân và thêm một mốc">
+
+Bảng $(0; 1)$, $(1; 3)$, $(3; 2)$ (đã nội suy theo Lagrange ở bài trước), rồi thêm mốc $(4; 5)$.
+
+| $x_i$ | $f[x_i]$ | cấp 1 | cấp 2 | cấp 3 |
+|---|---|---|---|---|
+| 0 | **1** | | | |
+| 1 | 3 | **2** | | |
+| 3 | 2 | $-0{,}5$ | $\mathbf{-5/6}$ | |
+| 4 | 5 | 3 | $7/6$ | $\mathbf{1/2}$ |
+
+Cách tính: $f[1, 3] = \frac{2 - 3}{3 - 1} = -0{,}5$; $f[0, 1, 3] = \frac{-0{,}5 - 2}{3 - 0} = -\frac56$; $f[3, 4] = \frac{5 - 2}{1} = 3$;
+$f[1, 3, 4] = \frac{3 - (-0{,}5)}{4 - 1} = \frac76$; $f[0, 1, 3, 4] = \frac{7/6 - (-5/6)}{4 - 0} = \frac12$.
+
+Ba mốc đầu: $P_2(x) = 1 + 2x - \frac56x(x - 1) = -\frac56x^2 + \frac{17}{6}x + 1$, trùng với kết quả dạng Lagrange.
+
+Thêm mốc $(4; 5)$: chỉ tính thêm hàng cuối và
+$$
+P_3(x) = P_2(x) + \tfrac12x(x - 1)(x - 3) .
+$$
+Kiểm tra: $P_3(4) = P_2(4) + \frac12\cdot 4\cdot 3\cdot 1 = \left(-\frac{80}{6} + \frac{68}{6} + 1\right) + 6 = -1 + 6 = 5$.
+
+</ViDu>
+
+<ViDu tieu_de="tính giá trị bằng sơ đồ lồng nhau">
+
+Tính $P_3(2)$ của ví dụ trước: $c = (1; 2; -\frac56; \frac12)$, mốc $x_0 = 0$, $x_1 = 1$, $x_2 = 3$.
+
+- $p = c_3 = 0{,}5$
+- $p = c_2 + (2 - x_2)p = -\frac56 + (-1)(0{,}5) = -\frac43$
+- $p = c_1 + (2 - x_1)p = 2 + 1\cdot(-\frac43) = \frac23$
+- $p = c_0 + (2 - x_0)p = 1 + 2\cdot\frac23 = \frac73$
+
+Vậy $P_3(2) = \frac73 \approx 2{,}3333$. Kiểm tra bằng dạng cộng dồn: $P_2(2) = -\frac{20}{6} + \frac{34}{6} + 1 = \frac{10}{3}$,
+cộng $\frac12\cdot 2\cdot 1\cdot(-1) = -1$, được $\frac73$.
+
+</ViDu>
+
+<ViDu tieu_de="Newton tiến và Newton lùi với mốc cách đều">
+
+Bảng $y = e^x$ (6 chữ số): $x = 1{,}0;\ 1{,}1;\ 1{,}2;\ 1{,}3$ và $y = 2{,}718282;\ 3{,}004166;\ 3{,}320117;\ 3{,}669297$.
+Bảng sai phân:
+
+| $x_i$ | $y_i$ | $\Delta y$ | $\Delta^2 y$ | $\Delta^3 y$ |
+|---|---|---|---|---|
+| 1,0 | **2,718282** | **0,285884** | **0,030067** | **0,003162** |
+| 1,1 | 3,004166 | 0,315951 | 0,033229 | |
+| 1,2 | 3,320117 | 0,349180 | | |
+| 1,3 | 3,669297 | | | |
+
+**Tính $e^{1{,}05}$ (gần đầu bảng): Newton tiến**, $t = (1{,}05 - 1)/0{,}1 = 0{,}5$:
+$$
+P_3 = 2{,}718282 + 0{,}5\cdot 0{,}285884 + \frac{0{,}5\cdot(-0{,}5)}{2}\cdot 0{,}030067 + \frac{0{,}5\cdot(-0{,}5)\cdot(-1{,}5)}{6}\cdot 0{,}003162 = 2{,}857663 .
+$$
+Giá trị đúng $2{,}857651$.
+
+**Tính $e^{1{,}25}$ (gần cuối bảng): Newton lùi**, $t = (1{,}25 - 1{,}3)/0{,}1 = -0{,}5$, dùng đường chéo dưới
+$\nabla y_3 = 0{,}349180$, $\nabla^2 y_3 = 0{,}033229$, $\nabla^3 y_3 = 0{,}003162$:
+$$
+P_3 = 3{,}669297 - 0{,}5\cdot 0{,}349180 + \frac{(-0{,}5)(0{,}5)}{2}\cdot 0{,}033229 + \frac{(-0{,}5)(0{,}5)(1{,}5)}{6}\cdot 0{,}003162 = 3{,}490356 .
+$$
+Giá trị đúng $3{,}490343$. Cả hai công thức cho **cùng** đa thức $P_3$ (cùng bốn mốc), chỉ khác thứ tự cộng: chọn
+công thức để các số hạng đầu đã gần đúng, các số hạng sau giảm nhanh.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f(1) = 2$, $f(3) = 8$, $f(4) = 17$. Tính tỷ sai phân $f[1, 3, 4]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Cấp 1: $f[1, 3] = \frac{8 - 2}{3 - 1} = 3$, $f[3, 4] = \frac{17 - 8}{4 - 3} = 9$.
+
+**Bước 2.** Cấp 2: $f[1, 3, 4] = \frac{9 - 3}{4 - 1} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Bảng giá trị của $y = x^2$ tại $x = 0, 1, 2, 3, 4$ là $0, 1, 4, 9, 16$. Sai phân cấp ba $\Delta^3 y_0$ bằng bao nhiêu?
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $\Delta y$: $1, 3, 5, 7$. $\Delta^2 y$: $2, 2, 2$. $\Delta^3 y$: $0, 0$.
+
+**Bước 2.** $\Delta^3 y_0 = 0$, đúng như tính chất: đa thức bậc 2 có sai phân cấp 2 hằng số
+($2!\,h^2\cdot 1 = 2$) và sai phân cấp 3 bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Lập bảng tỷ sai phân của $(0; 1)$, $(1; 2)$, $(2; 5)$, viết đa thức nội suy dạng Newton và tính $P_2(1{,}5)$.
+
+<DapSo gia_tri="3,25" />
+
+<LoiGiai>
+
+**Bước 1.** $f[0, 1] = 1$, $f[1, 2] = 3$, $f[0, 1, 2] = \frac{3 - 1}{2 - 0} = 1$.
+
+**Bước 2.** $P_2(x) = 1 + 1\cdot x + 1\cdot x(x - 1) = x^2 + 1$.
+
+**Bước 3.** $P_2(1{,}5) = 2{,}25 + 1 = 3{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Thêm mốc $(3; 16)$ vào bảng của bài trước. Chỉ tính thêm những gì cần, tìm $P_3$ và $P_3(1{,}5)$.
+
+<DapSo gia_tri="2,875" />
+
+<LoiGiai>
+
+**Bước 1.** Hàng mới của bảng: $f[2, 3] = \frac{16 - 5}{1} = 11$, $f[1, 2, 3] = \frac{11 - 3}{3 - 1} = 4$,
+$f[0, 1, 2, 3] = \frac{4 - 1}{3 - 0} = 1$.
+
+**Bước 2.** $P_3(x) = P_2(x) + 1\cdot x(x - 1)(x - 2) = x^2 + 1 + x(x - 1)(x - 2)$.
+
+**Bước 3.** $P_3(1{,}5) = 3{,}25 + 1{,}5\cdot 0{,}5\cdot(-0{,}5) = 3{,}25 - 0{,}375 = 2{,}875$. Kiểm tra $P_3(3) = 10 + 6 = 16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Bảng $y = \cos x$ (6 chữ số): $x = 0;\ 0{,}1;\ 0{,}2;\ 0{,}3$, $y = 1;\ 0{,}995004;\ 0{,}980067;\ 0{,}955336$. Dùng công
+thức Newton tiến bậc ba, tính gần đúng $\cos 0{,}05$ (6 chữ số thập phân).
+
+<DapSo gia_tri="0,998754" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1.** Bảng sai phân (đường chéo trên): $\Delta y_0 = -0{,}004996$; $\Delta y_1 = -0{,}014937$; $\Delta y_2 = -0{,}024731$;
+$\Delta^2 y_0 = -0{,}009941$; $\Delta^2 y_1 = -0{,}009794$; $\Delta^3 y_0 = 0{,}000147$.
+
+**Bước 2.** $t = (0{,}05 - 0)/0{,}1 = 0{,}5$. Các số hạng:
+
+- $t\,\Delta y_0 = -0{,}002498$
+- $\frac{t(t-1)}{2}\Delta^2 y_0 = \frac{0{,}5\cdot(-0{,}5)}{2}\cdot(-0{,}009941) = 0{,}0012426$
+- $\frac{t(t-1)(t-2)}{6}\Delta^3 y_0 = \frac{0{,}5\cdot(-0{,}5)\cdot(-1{,}5)}{6}\cdot 0{,}000147 = 0{,}0000092$
+
+**Bước 3.** $P_3 = 1 - 0{,}002498 + 0{,}0012426 + 0{,}0000092 = 0{,}998754$. Giá trị đúng $\cos 0{,}05 = 0{,}998750$;
+phần chênh $4\cdot 10^{-6}$ chủ yếu do bảng chỉ có 6 chữ số (sai số làm tròn bị sai phân khuếch đại).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Bảng sau ghi giá trị của một đa thức bậc ba tại $x = 0, 1, \ldots, 6$ nhưng chép sai **một** số:
+$0,\ 1,\ 8,\ 27,\ 65,\ 125,\ 216$. Dùng bảng sai phân tìm số chép sai và sửa lại.
+
+<LoiGiai>
+
+**Bước 1.** Sai phân: $\Delta y$: $1, 7, 19, 38, 60, 91$; $\Delta^2 y$: $6, 12, 19, 22, 31$; $\Delta^3 y$: $6, 7, 3, 9$.
+
+**Bước 2.** Với đa thức bậc ba, $\Delta^3 y$ phải là hằng số. Giả sử $y_k$ chép thừa một lượng $\varepsilon$. Vì
+$\Delta^3 y_i = y_{i+3} - 3y_{i+2} + 3y_{i+1} - y_i$, sai số $\varepsilon$ đi vào các $\Delta^3 y_i$ với hệ số $-1, 3, -3, 1$
+(theo thứ tự $i = k, k-1, k-2, k-3$), tức là một mẫu $\varepsilon(1, -3, 3, -1)$ khi đọc theo $i$ tăng dần.
+
+**Bước 3.** Ở đây $\Delta^3 y = 6, 7, 3, 9$. Nếu giá trị đúng là $c$ thì độ lệch là $6 - c, 7 - c, 3 - c, 9 - c$; với
+$c = 6$ được $0, 1, -3, 3$: khớp mẫu $\varepsilon(1, -3, 3, \ldots)$ bắt đầu ở $i = 1$, với $\varepsilon = 1$. Vậy $k - 3 = 1$,
+tức $k = 4$: số $y_4 = 65$ chép thừa 1, đúng là $64$.
+
+**Bước 4.** Kiểm tra: dãy $0, 1, 8, 27, 64, 125, 216$ là $x^3$, có $\Delta^3 y \equiv 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh công thức đối xứng $f[x_0, \ldots, x_k] = \sum_{i=0}^k \dfrac{f(x_i)}{\prod_{j \ne i}(x_i - x_j)}$ và dùng nó tính lại
+$f[1, 3, 4]$ của bài tập 1.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý dạng Newton, $f[x_0, \ldots, x_k]$ là hệ số của $x^k$ trong đa thức nội suy $P_k$ tại
+$x_0, \ldots, x_k$.
+
+**Bước 2.** Viết $P_k$ theo Lagrange: $P_k = \sum_i f(x_i)\ell_i(x)$ với
+$\ell_i(x) = \prod_{j \ne i}(x - x_j)\big/\prod_{j \ne i}(x_i - x_j)$. Tử số là đa thức bậc $k$ có hệ số của $x^k$ bằng
+1, nên hệ số của $x^k$ trong $\ell_i$ là $1/\prod_{j \ne i}(x_i - x_j)$. Cộng lại được công thức. Vế phải không đổi khi
+hoán vị các mốc, nên tỷ sai phân đối xứng.
+
+**Bước 3.** Với $f(1) = 2$, $f(3) = 8$, $f(4) = 17$:
+$$
+f[1, 3, 4] = \frac{2}{(1 - 3)(1 - 4)} + \frac{8}{(3 - 1)(3 - 4)} + \frac{17}{(4 - 1)(4 - 3)} = \frac{2}{6} - 4 + \frac{17}{3} = 2 .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $f \in C^k[a; b]$ và $k + 1$ mốc đôi một khác nhau trong $[a; b]$. Chứng minh tồn tại $\xi \in (a; b)$ sao cho
+$f[x_0, \ldots, x_k] = \dfrac{f^{(k)}(\xi)}{k!}$. Suy ra: với mốc cách đều bước $h$, $\Delta^k y_0 \approx h^k f^{(k)}(x_0)$ khi $h$ nhỏ.
+
+<LoiGiai>
+
+**Bước 1.** Gọi $P_k$ là đa thức nội suy của $f$ tại các mốc và $g = f - P_k$. Khi đó $g \in C^k[a; b]$ và $g$ có
+$k + 1$ nghiệm phân biệt $x_0 < \dots < x_k$ (sắp lại thứ tự nếu cần).
+
+**Bước 2.** Áp dụng định lý Rolle trên mỗi đoạn $[x_{i}; x_{i+1}]$: $g'$ có ít nhất $k$ nghiệm phân biệt, nằm giữa
+các mốc. Lặp lại: $g''$ có ít nhất $k - 1$ nghiệm, …, $g^{(k)}$ có ít nhất một nghiệm $\xi \in (x_0; x_k) \subset (a; b)$.
+
+**Bước 3.** $P_k$ có bậc $\le k$ với hệ số của $x^k$ là $f[x_0, \ldots, x_k]$, nên $P_k^{(k)} \equiv k!\,f[x_0, \ldots, x_k]$.
+Từ $g^{(k)}(\xi) = 0$: $f^{(k)}(\xi) = k!\,f[x_0, \ldots, x_k]$.
+
+**Bước 4.** Với mốc cách đều, $\Delta^k y_0 = k!\,h^k f[x_0, \ldots, x_k] = h^k f^{(k)}(\xi)$, $\xi \in (x_0; x_0 + kh)$. Khi $h \to 0$,
+$\xi \to x_0$ và do $f^{(k)}$ liên tục, $\Delta^k y_0 / h^k \to f^{(k)}(x_0)$. Đây là cơ sở của bài đạo hàm số: sai phân chia
+cho $h^k$ xấp xỉ đạo hàm cấp $k$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho hiệu hai mốc kề nhau thay vì hai mốc ở hai đầu">
+
+Trong $f[x_i, \ldots, x_{i+k}]$, mẫu là $x_{i+k} - x_i$ (mốc đầu và mốc cuối của nhóm), không phải
+$x_{i+k} - x_{i+k-1}$. Với mốc không cách đều, nhầm chỗ này cho kết quả sai từ cấp 2 trở đi.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng sai phân Δ thay tỷ sai phân khi mốc không cách đều">
+
+Công thức Newton tiến, lùi chỉ dùng được với mốc **cách đều**. Mốc không đều thì phải dùng tỷ sai phân.
+Ngay cả với mốc đều, nhớ hệ số $\frac{1}{k!}$ và biến $t = (x - x_0)/h$, không phải $x - x_0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy nhầm đường chéo trong Newton lùi">
+
+Newton tiến dùng đường chéo **trên** ($y_0, \Delta y_0, \Delta^2 y_0, \ldots$); Newton lùi dùng đường chéo **dưới**
+($y_n, \nabla y_n = \Delta y_{n-1}, \nabla^2 y_n = \Delta^2 y_{n-2}, \ldots$) và $t = (x - x_n)/h$ thường âm.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin vào sai phân bậc cao của số liệu đã làm tròn">
+
+Mỗi lần lấy sai phân, sai số làm tròn của bảng có thể nhân lên (tới $2^k$ lần sau $k$ cấp). Khi các sai phân
+bậc cao chỉ còn vài đơn vị ở chữ số cuối và đổi dấu thất thường, chúng chủ yếu là nhiễu: dừng ở bậc thấp hơn.
+
+</SaiLam>
