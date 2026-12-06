@@ -94,7 +94,7 @@ export default function Mat3D({ luoi, x, y, z, quay, nghieng, onXoay, lopPhu, nh
       role="img"
       aria-label={nhan}
       tabIndex={0}
-      style={{ touchAction: 'none', cursor: 'grab' }}
+      style={{ touchAction: 'pan-y', cursor: 'grab' }}
       onKeyDown={xoayPhim}
       onPointerDown={(e) => {
         (e.currentTarget as Element).setPointerCapture?.(e.pointerId);

@@ -8,7 +8,7 @@ import { fmt } from '../../../lib/math/format';
 import Mat3D from './Mat3D';
 import BanDoDuongMuc from './BanDoDuongMuc';
 import { bienDichHam2, luoiMat, type Diem2, type Diem3 } from './lib/mat-cong';
-import { HAM_GIOI_HAN, DUONG_TIEN, gioiHanDocDuong, ketLuanGioiHan } from './lib/gioi-han';
+import { HAM_GIOI_HAN, DUONG_TIEN, gioiHanDocDuong, ketLuanGioiHan, tenDuong } from './lib/gioi-han';
 
 /** Đường gấp khúc theo toạ độ toán, vẽ trong <Plot>. */
 export function DuongGapKhuc({ diem, tone = 'nhan', net = 3 }: { diem: Diem2[]; tone?: string; net?: number }) {
@@ -50,7 +50,8 @@ export default function GioiHanTheoDuong({ preset = '2xy', presets }: { preset?:
   const L = gioiHanDocDuong(f, D, k);
   const kl = ketLuanGioiHan(ghi.map((g) => g.L));
   const g = useMemo(() => (s: number) => f(...D.diem(k, s)), [f, D, k]);
-  const tenDuong = D.ten.replace('k', fmt(k, 2));
+  const tenD = tenDuong(D, k);
+  const pad = (H.z[1] - H.z[0]) * 0.15;
 
   return (
     <Demo
@@ -62,7 +63,7 @@ export default function GioiHanTheoDuong({ preset = '2xy', presets }: { preset?:
           <Slider label="k" value={k} min={-3} max={3} step={0.1} onChange={setK} />
           <Slider label="tham số t trên đường" value={t} min={0.01} max={1} step={0.01} onChange={setT} />
           <div class="tt-buttons">
-            <button type="button" onClick={() => setGhi([...ghi, { ten: tenDuong, L }])}>
+            <button type="button" onClick={() => setGhi([...ghi, { ten: tenD, L }])}>
               Ghi lại giới hạn dọc đường này
             </button>
             <button type="button" onClick={() => setGhi([])}>
@@ -74,7 +75,7 @@ export default function GioiHanTheoDuong({ preset = '2xy', presets }: { preset?:
       readout={
         <>
           <p>
-            Trên {tenDuong}, tại t = {fmt(t, 2)}: điểm ({fmt(P[0], 3)}; {fmt(P[1], 3)}), f = {fmt(giaTri, 4)}. Khi t → 0, f → {fmt(L, 4)}.
+            Trên {tenD}, tại t = {fmt(t, 2)}: điểm ({fmt(P[0], 3)}; {fmt(P[1], 3)}), f = {fmt(giaTri, 4)}. Khi t → 0, f → {fmt(L, 4)}.
           </p>
           {ghi.length > 0 && (
             <table class="tt-table">
@@ -120,7 +121,7 @@ export default function GioiHanTheoDuong({ preset = '2xy', presets }: { preset?:
           <Point x={0} y={0} hollow tone="chinh" />
         </BanDoDuongMuc>
       </div>
-      <Plot x={[-1, 1]} y={H.z} width={560} height={200} xLabel="t" yLabel="f" label={`Giá trị f dọc ${D.ten} theo t`}>
+      <Plot x={[-1, 1]} y={[H.z[0] - pad, H.z[1] + pad]} width={560} height={200} xLabel="t" yLabel="f" label={`Giá trị f dọc ${D.ten} theo t`}>
         <FunctionGraph f={g} tone="nhan" />
         <Point x={t} y={giaTri} tone="xau" />
         <Point x={0} y={L} hollow tone="chinh" />

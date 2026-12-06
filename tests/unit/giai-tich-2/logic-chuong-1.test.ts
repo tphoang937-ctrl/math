@@ -18,6 +18,7 @@ import {
   diemTrenDuong,
   gioiHanDocDuong,
   ketLuanGioiHan,
+  tenDuong,
 } from '../../../src/components/tuong-tac/giai-tich-2/lib/gioi-han';
 
 const tap = (id: string) => TAP_MAU.find((t) => t.id === id)!;
@@ -183,5 +184,12 @@ describe('giới hạn dọc theo đường tiến về gốc', () => {
     expect(ketLuanGioiHan([0, 1])).toBe('khong-ton-tai');
     expect(ketLuanGioiHan([0.5, 0.5000000001])).toBe('chua-ket-luan');
     expect(ketLuanGioiHan([0.5])).toBe('chua-ket-luan');
+  });
+  it('tên đường gọn: y = x, y = −2x, y = 0, x = 0,5y²', () => {
+    expect(tenDuong(duong('thang'), 1)).toBe('đường thẳng y = x');
+    expect(tenDuong(duong('thang'), -2)).toBe('đường thẳng y = −2x');
+    expect(tenDuong(duong('thang'), 0)).toBe('đường thẳng y = 0');
+    expect(tenDuong(duong('parabol'), -1)).toBe('parabol y = −x²');
+    expect(tenDuong(duong('parabol-ngang'), 0.5)).toBe('parabol x = 0,5y²');
   });
 });

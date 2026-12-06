@@ -2,18 +2,24 @@
  * Logic cho minh hoạ "giới hạn theo các đường khác nhau" (Giải tích 2, chương 1).
  */
 import type { Ham2, Diem2 } from './mat-cong';
+import { fmt } from '../../../../lib/math/format';
 
 export interface DuongTien {
   id: string;
   ten: string;
   /** điểm trên đường ứng với tham số t (t → 0 thì điểm → gốc) */
   diem: (k: number, t: number) => Diem2;
+  /** tên cụ thể với hệ số k, ví dụ "đường thẳng y = −2x" */
+  ten_k: (k: number) => string;
 }
 
+/** Hệ số k nhân với một biểu thức: 1·x → x, −1·x → −x, 0·x → 0. */
+const heSo = (k: number, bien: string) => (k === 0 ? '0' : k === 1 ? bien : k === -1 ? `−${bien}` : `${fmt(k, 2)}${bien}`);
+
 export const DUONG_TIEN: DuongTien[] = [
-  { id: 'thang', ten: 'đường thẳng y = kx', diem: (k, t) => [t, k * t] },
-  { id: 'parabol', ten: 'parabol y = kx²', diem: (k, t) => [t, k * t * t] },
-  { id: 'parabol-ngang', ten: 'parabol x = ky²', diem: (k, t) => [k * t * t, t] },
+  { id: 'thang', ten: 'đường thẳng y = kx', diem: (k, t) => [t, k * t], ten_k: (k) => `đường thẳng y = ${heSo(k, 'x')}` },
+  { id: 'parabol', ten: 'parabol y = kx²', diem: (k, t) => [t, k * t * t], ten_k: (k) => `parabol y = ${heSo(k, 'x²')}` },
+  { id: 'parabol-ngang', ten: 'parabol x = ky²', diem: (k, t) => [k * t * t, t], ten_k: (k) => `parabol x = ${heSo(k, 'y²')}` },
 ];
 
 export interface HamGioiHan {
@@ -61,6 +67,8 @@ export const HAM_GIOI_HAN: HamGioiHan[] = [
     ghiChu: 'f chỉ phụ thuộc r² = x² + y²; đặt u = r² → 0 đưa về giới hạn một biến sin u / u → 1.',
   },
 ];
+
+export const tenDuong = (d: DuongTien, k: number) => d.ten_k(k);
 
 export const diemTrenDuong = (d: DuongTien, k: number, t: number): Diem2 => d.diem(k, t);
 
