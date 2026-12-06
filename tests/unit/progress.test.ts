@@ -50,13 +50,27 @@ describe('progress', () => {
       exercises: { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': rec, 'm/c/b#bt-1': rec },
       reviews: { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': card },
     };
-    const s = p.migrate(v1, { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': 'de-thi:m/tc-0001' });
+    const { bamId } = await import('../../src/lib/bam-id');
+    // khoá của bản đồ là dạng băm của id cũ (id cũ chứa năm học, học kỳ… không được đóng gói vào JS)
+    const s = p.migrate(v1, { [bamId('de-thi:m/ck-2024-2025-hk1-01/cau-01')]: 'de-thi:m/tc-0001' });
     expect(s.version).toBe(2);
     expect(Object.keys(s.exercises).sort()).toEqual(['de-thi:m/tc-0001', 'm/c/b#bt-1']);
     expect(s.reviews['de-thi:m/tc-0001']).toMatchObject({ id: 'de-thi:m/tc-0001', due: 9 });
     expect(s.lessons['m/c/b']!.status).toBe('da-hoc');
     // đã là v2 thì không đổi nữa
     expect(p.migrate(s, { 'de-thi:m/tc-0001': 'x' }).exercises['de-thi:m/tc-0001']).toBeDefined();
+  });
+  it('bản đồ id đóng gói vào trang chỉ có khoá băm, không chứa id cũ đọc được', async () => {
+    const map = (await import('../../src/lib/doi-id-thuc-chien.json')).default as Record<string, string>;
+    const { bamId } = await import('../../src/lib/bam-id');
+    expect(Object.keys(map).length).toBeGreaterThan(0);
+    for (const [k, v] of Object.entries(map)) {
+      expect(k).toMatch(/^h:[0-9a-z]+$/);
+      expect(v).toMatch(/^de-thi:[a-z0-9-]+\/tc-\d{4}$/);
+    }
+    // băm ổn định, khác nhau cho id khác nhau
+    expect(bamId('de-thi:a/b/cau-01')).toBe(bamId('de-thi:a/b/cau-01'));
+    expect(bamId('de-thi:a/b/cau-01')).not.toBe(bamId('de-thi:a/b/cau-02'));
   });
   it('xuất/nhập JSON và báo cho người nghe', async () => {
     const p = await import('../../src/lib/progress');

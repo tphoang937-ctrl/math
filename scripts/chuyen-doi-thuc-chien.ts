@@ -3,12 +3,13 @@
  *
  * Chuyển mọi đề/câu thi dạng cũ trong src/content/de-thi và src/content/cau-thi sang bộ luyện ẩn danh
  * (bo-NNN) và câu Thực chiến (tc-NNNN), bỏ thông tin đề, giữ liên kết câu → bài học. Ghi thêm bản đồ
- * id cũ → mới vào src/lib/doi-id-thuc-chien.json để giữ tiến độ người học. Chạy lại không đổi gì.
+ * id cũ → mới (khoá băm bằng src/lib/bam-id.ts) vào src/lib/doi-id-thuc-chien.json để giữ tiến độ người học. Chạy lại không đổi gì.
  * Logic: scripts/lib/chuyen-doi-thuc-chien.ts (có test).
  */
 import { mkdirSync, readdirSync, readFileSync, rmSync, rmdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, sep } from 'node:path';
 import { convertLegacy } from './lib/chuyen-doi-thuc-chien.ts';
+import { bamBanDo } from '../src/lib/bam-id.ts';
 import type { Files } from './lib/kiem-tra.ts';
 
 const root = join(import.meta.dirname, '..');
@@ -41,6 +42,7 @@ for (const [p, txt] of Object.entries(write)) {
 }
 const mapFile = join(root, 'src/lib/doi-id-thuc-chien.json');
 const old = JSON.parse(readFileSync(mapFile, 'utf8')) as Record<string, string>;
-const merged = { ...old, ...idMap };
+// khoá băm: JS của trang không chứa id cũ (mã hoá năm học, học kỳ, mã đề…)
+const merged = bamBanDo({ ...old, ...idMap });
 writeFileSync(mapFile, JSON.stringify(Object.fromEntries(Object.entries(merged).sort()), null, 2) + '\n');
 console.log(`Đã chuyển ${remove.length} file cũ thành ${Object.keys(write).length} file mới.`);

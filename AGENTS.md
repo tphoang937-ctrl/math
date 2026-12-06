@@ -211,7 +211,7 @@ Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ 
 
 ## 8. Tiến độ và ôn tập
 
-- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu Thực chiến `de-thi:<mon>/tc-NNNN`), thẻ ôn tập. `VERSION` 2 đổi khoá câu Thực chiến cũ theo `src/lib/doi-id-thuc-chien.json`.
+- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu Thực chiến `de-thi:<mon>/tc-NNNN`), thẻ ôn tập. `VERSION` 2 đổi khoá câu Thực chiến cũ theo `src/lib/doi-id-thuc-chien.json` (khoá là dạng băm `bamId` của id cũ, để JS của trang không chứa thông tin đề).
 - Ôn tập ngắt quãng: `src/lib/srs.ts` (SM-2). Trang `/on-tap/` mới liệt kê thẻ đến hạn; chế độ ôn theo thẻ là việc sau.
 - Đổi cấu trúc dữ liệu: tăng `VERSION`, viết `migrate()` có test.
 
