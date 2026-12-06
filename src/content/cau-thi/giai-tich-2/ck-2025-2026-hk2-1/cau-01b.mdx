@@ -1,0 +1,23 @@
+---
+de_thi: giai-tich-2/ck-2025-2026-hk2-1
+so_cau: 1
+y: b
+bai: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+Tìm cực trị của hàm số: $z = (x + y)^2 - \dfrac{x^4}{2} - \dfrac{y^4}{2}$.
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** $z_x = 2(x + y) - 2x^3 = 0$, $z_y = 2(x + y) - 2y^3 = 0$ ⇒ $x^3 = y^3$ ⇒ $x = y$; thay: $4x - 2x^3 = 0 \iff x \in \{0, \sqrt2, -\sqrt2\}$. Điểm dừng $O(0, 0)$, $M_{1,2} = \pm(\sqrt2, \sqrt2)$.
+
+**Bước 2.** $A = 2 - 6x^2$, $B = 2$, $C = 2 - 6y^2$.
+
+**Bước 3. Tại $M_{1,2}$:** $A = C = -10$, $\Delta = 100 - 4 = 96 > 0$, $A < 0$: cực đại, $z = (2\sqrt2)^2 - 2 - 2 = 4$.
+
+**Bước 4. Tại $O$:** $\Delta = 4 - 4 = 0$. $z(0, 0) = 0$; dọc $y = -x$: $z = -x^4 < 0$; dọc $y = x$: $z = 4x^2 - x^4 > 0$ khi $0 < \lvert x\rvert < 2$. Không là cực trị.
+
+**Kết luận.** $z_{\text{CĐ}} = 4$ tại $(\sqrt2, \sqrt2)$ và $(-\sqrt2, -\sqrt2)$.
+
+</LoiGiai>
