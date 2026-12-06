@@ -70,6 +70,8 @@ Với $X$ rời rạc: $F(x) = \sum_{x_i \le x} p_i$.
 
 </TinhChat>
 
+*Chứng minh.* Mọi tính chất suy từ tính đơn điệu và tính liên tục của xác suất (bài Các định nghĩa xác suất). Nếu $x < y$ thì $\{X \le x\} \subset \{X \le y\}$, nên $F(x) \le F(y)$ và $P(x < X \le y) = F(y) - F(x)$: được 1 và vế đầu của 4. Vì $F$ đơn điệu, các giới hạn ở 2, 3 tồn tại và chỉ cần tính dọc một dãy: các biến cố $\{X \le -n\}$ giảm về $\varnothing$, $\{X \le n\}$ tăng lên $\Omega$, $\{X \le x + \tfrac1n\}$ giảm về $\{X \le x\}$, nên $F(-n) \to 0$, $F(n) \to 1$, $F(x + \tfrac1n) \to F(x)$. Cuối cùng $\{X \le a - \tfrac1n\}$ tăng lên $\{X < a\}$, nên $F(a^-) = P(X < a)$ và $P(X = a) = F(a) - F(a^-)$.
+
 <LuuY tieu_de="hai quy ước về hàm phân phối">
 
 Một số giáo trình tiếng Việt định nghĩa $F(x) = P(X < x)$ (dấu nhỏ hơn ngặt). Khi đó $F$ liên tục **trái**, và tại các điểm nhảy giá trị của $F$ khác với quy ước ở đây. Hai quy ước chỉ khác nhau tại các điểm $x_i$; công thức $P(a \le X < b) = F(b) - F(a)$ là phiên bản tương ứng. Khi làm bài thi, dùng đúng quy ước của học phần mình.

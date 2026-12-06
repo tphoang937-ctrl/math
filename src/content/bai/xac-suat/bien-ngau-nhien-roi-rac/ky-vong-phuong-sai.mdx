@@ -22,7 +22,7 @@ Trong học máy, hàm mất mát trung bình (sai số bình phương trung bì
 
 ## Minh hoạ tương tác
 
-Ở chế độ "Tự chỉnh trọng số", kéo các thanh để đổi khối lượng tại $0, 1, \dots, 5$; tam giác đỏ (điểm kê) luôn nằm ở $E(X)$, dải xanh là $[E(X) - \sigma;\ E(X) + \sigma]$. Thử dồn khối lượng ra hai đầu: kỳ vọng có thể không đổi nhưng dải xanh rộng ra. Sau đó chọn "Lãi dự án X" và "Lãi dự án Y" (số liệu của một đề thi cuối kỳ) để so lãi trung bình và độ rủi ro.
+Ở chế độ "Tự chỉnh trọng số", kéo các thanh để đổi khối lượng tại $0, 1, \dots, 5$; tam giác đỏ (điểm kê) luôn nằm ở $E(X)$, dải xanh là $[E(X) - \sigma;\ E(X) + \sigma]$. Thử dồn khối lượng ra hai đầu: kỳ vọng có thể không đổi nhưng dải xanh rộng ra. Sau đó chọn "Lãi dự án X" và "Lãi dự án Y" để so lãi trung bình và độ rủi ro.
 
 <DiemCanBang client:visible mau="tu-chinh" />
 
@@ -52,6 +52,16 @@ Không cần lập bảng phân phối của $g(X)$ trước.
 
 </DinhLy>
 
+*Chứng minh.* Gộp các $x_i$ theo giá trị $y = g(x_i)$: $\sum_i g(x_i) p_i = \sum_y y \sum_{i:\, g(x_i) = y} p_i = \sum_y y\, P\big(g(X) = y\big)$, đúng là định nghĩa kỳ vọng của $g(X)$. Hội tụ tuyệt đối cho phép sắp xếp lại các số hạng.
+
+Các tính chất dưới đây cần khái niệm độc lập của biến ngẫu nhiên. Với biến rời rạc (định nghĩa tổng quát ở bài Phân phối đồng thời và phân phối biên):
+
+<DinhNghia tieu_de="hai biến ngẫu nhiên rời rạc độc lập">
+
+$X$ (giá trị $x_i$) và $Y$ (giá trị $y_j$) **độc lập** nếu $P(X = x_i, Y = y_j) = P(X = x_i)\,P(Y = y_j)$ với mọi $i, j$, tức mọi biến cố $\{X = x_i\}$ độc lập với mọi biến cố $\{Y = y_j\}$. Các biến $X_1, \dots, X_n$ độc lập nếu $P(X_1 = a_1, \dots, X_n = a_n) = P(X_1 = a_1)\cdots P(X_n = a_n)$ với mọi bộ giá trị.
+
+</DinhNghia>
+
 <TinhChat tieu_de="của kỳ vọng">
 
 Với $a, b, c$ là hằng số và $X, Y$ có kỳ vọng hữu hạn:
@@ -62,6 +72,10 @@ Với $a, b, c$ là hằng số và $X, Y$ có kỳ vọng hữu hạn:
 4. Nếu $X, Y$ độc lập thì $E(XY) = E(X)\, E(Y)$.
 
 </TinhChat>
+
+*Chứng minh 2 và 4.* Đặt $p_{ij} = P(X = x_i, Y = y_j)$; khi đó $\sum_j p_{ij} = P(X = x_i)$ và $\sum_i p_{ij} = P(Y = y_j)$ (các biến cố $\{Y = y_j\}$ lập thành hệ đầy đủ). Áp dụng định lý trên cho hàm của cặp $(X, Y)$:
+$$E(X + Y) = \sum_{i,j} (x_i + y_j)\, p_{ij} = \sum_i x_i \sum_j p_{ij} + \sum_j y_j \sum_i p_{ij} = E(X) + E(Y).$$
+Khi độc lập, $p_{ij} = P(X = x_i)P(Y = y_j)$ nên $E(XY) = \sum_{i,j} x_i y_j P(X = x_i)P(Y = y_j) = E(X)\,E(Y)$. Tính chất 3: $Y - X \ge 0$ nên $E(Y) - E(X) = E(Y - X) \ge 0$.
 
 <DinhNghia tieu_de="phương sai và độ lệch chuẩn">
 
@@ -84,6 +98,8 @@ Công thức thứ hai có được bằng cách khai triển $(X - m)^2 = X^2 -
 3. Nếu $X, Y$ độc lập thì $D(X + Y) = D(X) + D(Y)$ và $D(X - Y) = D(X) + D(Y)$.
 
 </TinhChat>
+
+*Chứng minh.* (1) $D(X) = \sum_i (x_i - m)^2 p_i$ là tổng các số hạng không âm, bằng 0 khi và chỉ khi $p_i = 0$ với mọi $x_i \ne m$, tức $P(X = m) = 1$. (2) $aX + b - E(aX + b) = a(X - m)$. (3) Đặt $U = X - E X$, $V = Y - E Y$ (vẫn độc lập, $E U = E V = 0$): $D(X + Y) = E(U + V)^2 = E(U^2) + 2E(U)E(V) + E(V^2) = D(X) + D(Y)$; với $X - Y$ thay $V$ bằng $-V$.
 
 <DinhLy tieu_de="phương pháp biến chỉ báo">
 
@@ -117,9 +133,9 @@ Một công ty thu phí bảo hiểm 200 nghìn đồng mỗi xe mỗi năm; n�
 |---|---|---|
 | $P$ | $0{,}02$ | $0{,}98$ |
 
-$E(L) = -4800 \cdot 0{,}02 + 200 \cdot 0{,}98 = -96 + 196 = 100$ nghìn đồng. Cách nhanh hơn: $L = 200 - 5000\,\mathbf 1_{\text{tai nạn}}$, nên $E(L) = 200 - 5000 \cdot 0{,}02 = 100$.
+$E(L) = -4800 \cdot 0{,}02 + 200 \cdot 0{,}98 = -96 + 196 = 100$ nghìn đồng. Cách nhanh hơn: gọi $T$ là biến cố "xe gặp tai nạn"; $L = 200 - 5000\,\mathbf 1_T$, nên $E(L) = 200 - 5000 \cdot 0{,}02 = 100$.
 
-Phương sai: $D(L) = 5000^2 \cdot D(\mathbf 1_{\text{tai nạn}}) = 25\,000\,000 \cdot 0{,}02 \cdot 0{,}98 = 490\,000$, $\sigma(L) = 700$ nghìn đồng. Mỗi hợp đồng rủi ro cao, nhưng bán cho rất nhiều xe thì lợi nhuận trung bình mỗi xe ổn định quanh 100 nghìn (luật số lớn, chương 6).
+Phương sai: $D(L) = 5000^2 \cdot D(\mathbf 1_T) = 25\,000\,000 \cdot 0{,}02 \cdot 0{,}98 = 490\,000$, $\sigma(L) = 700$ nghìn đồng. Mỗi hợp đồng rủi ro cao, nhưng bán cho rất nhiều xe thì lợi nhuận trung bình mỗi xe ổn định quanh 100 nghìn (luật số lớn, chương 6).
 
 </ViDu>
 
@@ -276,7 +292,7 @@ Một người có 4 chìa khoá, chỉ một chìa mở được cửa. Tính s
 
 **Bước 2 (b).** Mỗi lần thử độc lập, mở được với xác suất $\tfrac14$: $P(Y = k) = \left(\tfrac34\right)^{k-1} \tfrac14$, $k \ge 1$. Dùng $\sum_{k \ge 1} k q^{k-1} = \tfrac{1}{(1-q)^2}$ với $q = \tfrac34$: $E(Y) = \tfrac14 \cdot 16 = 4$.
 
-**Bước 3.** Không loại chìa sai thì trung bình phải thử thêm $1{,}5$ lần. Phân phối của $Y$ là phân phối hình học (bài 3.5).
+**Bước 3.** Không loại chìa sai thì trung bình phải thử thêm $1{,}5$ lần. Phân phối của $Y$ là phân phối hình học (bài Phân phối hình học và phân phối siêu bội).
 
 </LoiGiai>
 

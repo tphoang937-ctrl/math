@@ -35,9 +35,12 @@ describe('BangPhanPhoi', () => {
 });
 
 describe('DiemCanBang', () => {
-  it('hai dự án đầu tư (đề cuối kỳ 2024-2025)', () => {
+  it('hai dự án đầu tư (số liệu một câu Thực chiến)', () => {
     const { container } = render(<DiemCanBang mau="du-an-x" />);
     expect(readout(container)).toContain('E(X) = 120');
+    // lãi tính bằng nghìn đồng trên một triệu đồng vốn, không phải triệu đồng
+    expect(container.textContent).not.toContain('triệu đồng)');
+    expect(readout(container)).toContain('120 nghìn');
     expect(readout(container)).toContain('D(X) = 41600');
     fireEvent.change(screen.getByLabelText('Phân phối'), { target: { value: 'du-an-y' } });
     expect(readout(container)).toContain('E(X) = 100');
