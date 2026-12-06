@@ -168,6 +168,44 @@ export function bangDuongDi(rong: number, cao: number, cam: [number, number][] =
   return b;
 }
 
+/** Một đường ngẫu nhiên từ (0,0) tới (rong,cao) tránh điểm cấm, lấy đều trên mọi đường đó: đi ngược từ đích, chọn ô trước theo tỉ lệ số đường. Xâu rỗng nếu không có đường. */
+function doanNgauNhien(rong: number, cao: number, cam: [number, number][], rand: () => number): string | null {
+  const b = bangDuongDi(rong, cao, cam);
+  if (b[rong]![cao]! === 0) return null;
+  const buoc: string[] = [];
+  let i = rong;
+  let j = cao;
+  while (i > 0 || j > 0) {
+    const trai = i > 0 ? b[i - 1]![j]! : 0;
+    const duoi = j > 0 ? b[i]![j - 1]! : 0;
+    if (rand() * (trai + duoi) < trai) {
+      buoc.push('→');
+      i--;
+    } else {
+      buoc.push('↑');
+      j--;
+    }
+  }
+  return buoc.reverse().join('');
+}
+
+/** Đường ngẫu nhiên đều trên mọi đường từ (0,0) tới (rong,cao) tránh `cam` và (nếu có) đi qua `qua`; '' nếu không có đường nào. */
+export function duongNgauNhien(
+  rong: number,
+  cao: number,
+  cam: [number, number][],
+  qua: [number, number] | null,
+  rand: () => number = Math.random,
+): string {
+  if (!qua) return doanNgauNhien(rong, cao, cam, rand) ?? '';
+  const [qx, qy] = qua;
+  if (qx < 0 || qy < 0 || qx > rong || qy > cao) return '';
+  const dau = doanNgauNhien(qx, qy, cam, rand);
+  const camSau = cam.map(([a, c]) => [a - qx, c - qy] as [number, number]).filter(([a, c]) => a >= 0 && c >= 0);
+  const sau = doanNgauNhien(rong - qx, cao - qy, camSau, rand);
+  return dau === null || sau === null ? '' : dau + sau;
+}
+
 /** Nghiệm (x1, …, xk) ↦ xâu gồm x1 sao, vạch, x2 sao, vạch, … */
 export function maHoaSaoVach(x: number[]): string {
   return x.map((v) => '*'.repeat(v)).join('|');
