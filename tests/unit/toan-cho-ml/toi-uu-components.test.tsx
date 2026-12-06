@@ -78,6 +78,14 @@ describe('QuyDaoGD', () => {
     expect(readout(container)).toMatch(/Trạng thái:\s*dao động/i);
   });
 
+  it('hồi quy logistic: η > 2/L vẫn hội tụ, nên ghi chú nói rõ 2/L không phải ngưỡng phân kỳ cho hàm không bậc hai', () => {
+    const { container } = render(<QuyDaoGD preset="hoi-quy-logistic" />);
+    setSlider(/số bước/i, 150);
+    setSlider(/tốc độ học/i, Math.log10(3.2));
+    expect(readout(container)).toMatch(/Trạng thái:\s*hội tụ/i);
+    expect(container.textContent).toMatch(/2\/L không phải ngưỡng phân kỳ/);
+  });
+
   it('chuyển sang hồi quy logistic và thử các phương pháp Armijo / SGD lô nhỏ', () => {
     const { container } = render(<QuyDaoGD preset="hoi-quy-logistic" />);
     expect(readout(container)).toMatch(/L = 0,725/);

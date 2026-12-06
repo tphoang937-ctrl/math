@@ -108,6 +108,24 @@ describe('Hướng giảm gradient, cận hội tụ và các biến thể', () 
     expect(phanLoaiQuyDao(kqDaoDong, m)).toBe('dao-dong');
   });
 
+  it('trường hợp biên η = 2/L từ điểm mặc định: thành phần dốc dao động mãi, không gắn nhãn "đang giảm"', () => {
+    // x₀ = (2,2; 0,4) có thành phần theo cả hai vectơ riêng; với η = 2/9 thành phần ứng với λ = 1 tắt dần
+    // nhưng thành phần ứng với λ = 9 đổi dấu mãi với biên độ không đổi: f(x_k) − f* không về 0.
+    const m = MAU_GD.find((p) => p.id === 'bat-nghieng')!;
+    for (const soBuoc of [20, 40, 150]) {
+      const q = chayGD(m, m.diem0, { phuongPhap: 'gd', eta: 2 / 9, soBuoc });
+      expect(phanLoaiQuyDao(q, m)).toBe('dao-dong');
+    }
+    const qBatDet = chayGD(MAU_GD.find((p) => p.id === 'bat-det')!, [-2.4, 1.2], { phuongPhap: 'gd', eta: 2 / 16, soBuoc: 20 });
+    expect(phanLoaiQuyDao(qBatDet, MAU_GD.find((p) => p.id === 'bat-det')!)).toBe('dao-dong');
+  });
+
+  it('quán tính vọt qua đáy một bước nhưng vẫn giảm mạnh: không gắn nhãn "dao động"', () => {
+    const m = MAU_GD.find((p) => p.id === 'bat-det')!;
+    const q = chayGD(m, m.diem0, { phuongPhap: 'momentum', eta: 0.06, gamma: 0.7, soBuoc: 20 });
+    expect(phanLoaiQuyDao(q, m)).toBe('dang-giam');
+  });
+
   it('hồi quy logistic L2: L-trơn và μ-lồi mạnh, quỹ đạo với η ≤ 1/L thoả mãn cả hai cận lý thuyết', () => {
     const m = MAU_GD.find((p) => p.id === 'hoi-quy-logistic')!;
     expect(m.loi).toBe(true);
