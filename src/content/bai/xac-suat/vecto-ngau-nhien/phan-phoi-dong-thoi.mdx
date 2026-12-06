@@ -30,7 +30,7 @@ Trong khoa học dữ liệu, bảng phân phối đồng thời chính là **b�
 
 <BangDongThoi client:visible />
 
-**Mật độ liên tục.** Chọn một mật độ đồng thời trên hình vuông $[0; 1]^2$ và một biến cố. Kéo $a$, $b$ (hoặc $t$) để tô miền và đọc xác suất là tích phân kép trên miền đó. So sánh mật độ $x + y$ với $4xy$: cả hai không độc lập trông như nhau trên bản đồ nhiệt, nhưng chỉ $4xy$ tách được thành tích $f_X(x) f_Y(y)$. Với mật độ trên tam giác, chú ý mật độ biên $f_Y(y) = 2(1 - y)$ phải lấy tích phân theo $x$ từ $y$ đến $1$, không phải từ $0$ đến $1$.
+**Mật độ liên tục.** Chọn một mật độ đồng thời trên hình vuông $[0; 1]^2$ và một biến cố. Kéo $a$, $b$ (hoặc $t$) để tô miền và đọc xác suất là tích phân kép trên miền đó. So sánh mật độ $x + y$ với $4xy$: hai mật độ trông khá giống nhau trên bản đồ nhiệt, nhưng chỉ $4xy$ tách được thành tích $f_X(x) f_Y(y)$, tức chỉ với $4xy$ thì $X, Y$ độc lập. Với mật độ trên tam giác, chú ý mật độ biên $f_Y(y) = 2(1 - y)$ phải lấy tích phân theo $x$ từ $y$ đến $1$, không phải từ $0$ đến $1$.
 
 <MatDoDongThoi client:visible mau="tong" su_kien="goc" a={0.5} b={0.5} />
 
@@ -174,7 +174,13 @@ Phân phối có điều kiện của $Y$ khi $X = x_i$ là **hàng** $i$ của 
 Với hàm $g : \mathbb R^2 \to \mathbb R$ (sao cho tổng hoặc tích phân hội tụ tuyệt đối):
 
 $$
-E\, g(X, Y) = \sum_i \sum_j g(x_i, y_j)\, p_{ij} \qquad \text{hoặc} \qquad E\, g(X, Y) = \iint g(x, y) f(x, y)\, dx\, dy .
+E\, g(X, Y) = \sum_i \sum_j g(x_i, y_j)\, p_{ij}
+$$
+
+trong trường hợp rời rạc, và trong trường hợp liên tục
+
+$$
+E\, g(X, Y) = \iint g(x, y) f(x, y)\, dx\, dy .
 $$
 
 Hệ quả: $E(X + Y) = E(X) + E(Y)$ luôn đúng; nếu $X, Y$ độc lập thì $E(XY) = E(X)\, E(Y)$.
@@ -312,7 +318,14 @@ Với bảng ở bài 1 (đã có $k = 0{,}2$), tính $P(Y = 1)$ và $P(X = 1)$.
 
 <BaiTap id="bt-3" muc="thong-hieu">
 
-Với bảng ở bài 1, tính $P(X = 2 \mid Y = 0)$.
+Với bảng phân phối đồng thời
+
+| $X \backslash Y$ | 0 | 1 | 2 |
+|---|---|---|---|
+| 1 | 0,10 | 0,15 | 0,20 |
+| 2 | 0,20 | 0,25 | 0,10 |
+
+(bảng của bài tập tìm $k$, với $k = 0{,}2$), tính $P(X = 2 \mid Y = 0)$.
 
 <DapSo gia_tri="2/3" />
 
@@ -328,7 +341,7 @@ Với bảng ở bài 1, tính $P(X = 2 \mid Y = 0)$.
 
 <BaiTap id="bt-4" muc="thong-hieu">
 
-Với bảng ở bài 1, $X$ và $Y$ có độc lập không?
+Với bảng ở bài tập trước, $X$ và $Y$ có độc lập không?
 
 <TracNghiem lua_chon={["Độc lập", "Không độc lập", "Không đủ dữ kiện để kết luận"]} dung={1} />
 
@@ -366,7 +379,7 @@ $$
 
 <BaiTap id="bt-6" muc="van-dung">
 
-Với mật độ ở bài 5, tìm hai mật độ biên, cho biết $X, Y$ có độc lập không, rồi tính $P\left(X < \tfrac12,\ Y > 1\right)$.
+$(X, Y)$ có mật độ $f(x, y) = \tfrac34\, x y^2$ với $0 \le x \le 1$, $0 \le y \le 2$ (bằng 0 ở ngoài; hằng số $\tfrac34$ tìm ở bài tập trước). Tìm hai mật độ biên, cho biết $X, Y$ có độc lập không, rồi tính $P\left(X < \tfrac12,\ Y > 1\right)$.
 
 <DapSo gia_tri="7/32" />
 
