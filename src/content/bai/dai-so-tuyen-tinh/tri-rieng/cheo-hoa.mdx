@@ -33,8 +33,8 @@ Không phải ma trận nào cũng chéo hoá được. Phép trượt $(x, y) \
 
 Trong khung 3D, mỗi màu là một không gian riêng. Mũi tên mảnh là vectơ riêng $p$, mũi tên đậm là $Ap = \lambda p$. Nạp lần lượt các ma trận mẫu và đếm xem các không gian riêng có "lấp đầy" đủ 3 chiều không:
 
-- chéo hoá được khi có ba đường, hoặc một mặt phẳng và một đường;
-- không chéo hoá được khi chỉ có hai đường.
+- chéo hoá được khi tổng số chiều các không gian riêng bằng 3 (ba đường, một mặt phẳng và một đường, hoặc cả không gian khi $A = \lambda I$);
+- không chéo hoá được khi tổng đó nhỏ hơn 3 (ví dụ chỉ có hai đường).
 
 <CheoHoa3D A={[[4, 0, 1], [2, 3, 2], [1, 0, 4]]} />
 
@@ -84,7 +84,13 @@ $$
 
 Theo giả thiết quy nạp, $c_i(\lambda_i - \lambda_k) = 0$ với mọi $i < k$. Vì $\lambda_i \ne \lambda_k$ nên $c_i = 0$ với mọi $i < k$. Còn lại $c_kv_k = 0$, mà $v_k \ne 0$, nên $c_k = 0$. $\square$
 
-Tổng quát hơn: nếu ghép các cơ sở của các không gian riêng khác nhau thì được một hệ độc lập tuyến tính (chứng minh tương tự).
+<HeQua tieu_de="ghép cơ sở của các không gian riêng">
+
+Nếu $\lambda_1, \ldots, \lambda_k$ là các trị riêng đôi một khác nhau và ta ghép một cơ sở của $E(\lambda_1)$, một cơ sở của $E(\lambda_2)$, …, một cơ sở của $E(\lambda_k)$ thành một hệ, thì hệ đó độc lập tuyến tính.
+
+</HeQua>
+
+*Chứng minh.* Giả sử một tổ hợp tuyến tính của cả hệ bằng $0$. Gom các số hạng theo từng không gian riêng: $w_1 + \cdots + w_k = 0$, trong đó $w_i \in E(\lambda_i)$ là phần tổ hợp của các vectơ cơ sở của $E(\lambda_i)$. Nếu có $w_i \ne 0$ thì các $w_i \ne 0$ là những vectơ riêng ứng với các trị riêng khác nhau, có tổng bằng $0$ với hệ số $1$: trái với định lý trên. Vậy mọi $w_i = 0$; mỗi $w_i$ là tổ hợp của một cơ sở của $E(\lambda_i)$ nên mọi hệ số trong $w_i$ bằng $0$. $\square$
 
 <DinhLy tieu_de="tiêu chuẩn chéo hoá">
 
@@ -103,7 +109,12 @@ $$
 
 Ma trận này đồng dạng với $A$, nên $P_A(\lambda) = (\lambda_0 - \lambda)^k\det(C - \lambda I)$. Do đó bội đại số của $\lambda_0$ ít nhất bằng $k$.
 
-*Chứng minh tiêu chuẩn.* Ghép cơ sở của các không gian riêng được một hệ độc lập gồm $\sum\dim E(\lambda_i)$ vectơ. Tổng này bằng $n$ khi và chỉ khi các bội hình học bằng các bội đại số và tổng các bội đại số bằng $n$. $\square$
+*Chứng minh tiêu chuẩn.* Gọi $\lambda_1, \ldots, \lambda_k$ là các trị riêng (trong $\mathbb{K}$), $g_i = \dim E(\lambda_i)$, $a_i$ là bội đại số. Ta chứng minh: $A$ chéo hoá được $\iff g_1 + \cdots + g_k = n$.
+
+- Nếu $\sum g_i = n$: ghép cơ sở của các không gian riêng được $n$ vectơ riêng độc lập (hệ quả trên), nên $A$ chéo hoá được.
+- Nếu $A$ chéo hoá được: có $n$ vectơ riêng độc lập, mỗi vectơ nằm trong một $E(\lambda_i)$. Các vectơ nằm trong $E(\lambda_i)$ độc lập nên có không quá $g_i$ vectơ; do đó $n \le \sum g_i$. Mặt khác hệ ghép có $\sum g_i$ vectơ độc lập trong $\mathbb{K}^n$ nên $\sum g_i \le n$.
+
+Cuối cùng $\sum g_i \le \sum a_i \le n$ (bất đẳng thức trên và bậc của $P_A$ bằng $n$). Vậy $\sum g_i = n$ khi và chỉ khi $\sum a_i = n$ (điều kiện 1) và $g_i = a_i$ với mọi $i$ (điều kiện 2). $\square$
 
 <CacBuoc>
 
@@ -337,7 +348,7 @@ Chéo hoá $A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & -1 \\ 1 & 0 & 1 \end{pmatri
 
 <LoiGiai>
 
-**Bước 1.** Theo ví dụ 2 của bài Trị riêng và vectơ riêng:
+**Bước 1.** Theo ví dụ Ma trận 3×3 có trị riêng bội 2 của bài Trị riêng và vectơ riêng:
 
 - $\lambda = 2$ có bội đại số 2, cơ sở của $E(2)$ là $(0, 1, 0)$, $(1, 0, 1)$;
 - $\lambda = 1$ có $E(1) = \operatorname{span}\{(0, 1, 1)\}$.
@@ -416,7 +427,7 @@ Cho $A$ vuông cấp $n$ với $A^2 = A$. Chứng minh $A$ chéo hoá được v
 
 **Bước 1 (trị riêng).** Nếu $Av = \lambda v$ với $v \ne 0$ thì $\lambda v = Av = A^2v = \lambda^2v$. Do đó $\lambda^2 = \lambda$, tức $\lambda \in \{0, 1\}$.
 
-**Bước 2 (đủ vectơ riêng).** Theo bài tập 10 của bài Hạt nhân và ảnh, $\mathbb{K}^n = \operatorname{Ker}A \oplus \operatorname{Im}A$. Mọi $w = Av \in \operatorname{Im}A$ thoả $Aw = A^2v = Av = w$, nên $\operatorname{Im}A \subseteq E(1)$. Còn $\operatorname{Ker}A = E(0)$.
+**Bước 2 (đủ vectơ riêng).** Theo bài tập về phép chiếu $f \circ f = f$ ở bài Hạt nhân và ảnh (áp dụng cho $f(x) = Ax$), $\mathbb{K}^n = \operatorname{Ker}A \oplus \operatorname{Im}A$. Mọi $w = Av \in \operatorname{Im}A$ thoả $Aw = A^2v = Av = w$, nên $\operatorname{Im}A \subseteq E(1)$. Còn $\operatorname{Ker}A = E(0)$.
 
 **Bước 3.** Ghép một cơ sở của $\operatorname{Ker}A$ với một cơ sở của $\operatorname{Im}A$ được một cơ sở của $\mathbb{K}^n$ gồm toàn vectơ riêng. Vậy $A$ chéo hoá được, với $D = \operatorname{diag}(1, \ldots, 1, 0, \ldots, 0)$, trong đó có $r(A)$ số 1.
 
@@ -454,7 +465,7 @@ Cột $j$ của $P$ là vectơ riêng ứng với phần tử chéo thứ $j$ c�
 
 <SaiLam tieu_de="cho rằng trị riêng bội thì không chéo hoá được">
 
-Trị riêng bội không cản trở chéo hoá. Điều quan trọng là bội hình học có bằng bội đại số hay không. Ví dụ 2 có trị riêng $3$ bội 2 nhưng vẫn chéo hoá được, và $2I$ có trị riêng bội 2 nhưng đã là ma trận chéo.
+Trị riêng bội không cản trở chéo hoá. Điều quan trọng là bội hình học có bằng bội đại số hay không. Ví dụ "Trị riêng bội 2 vẫn chéo hoá được" có trị riêng $3$ bội 2 mà vẫn chéo hoá được, và $2I$ có trị riêng bội 2 nhưng đã là ma trận chéo.
 
 </SaiLam>
 

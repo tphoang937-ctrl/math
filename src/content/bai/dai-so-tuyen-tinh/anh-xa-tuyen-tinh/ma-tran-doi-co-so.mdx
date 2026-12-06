@@ -100,7 +100,7 @@ Nếu $A' = P^{-1}AP$ thì:
 
 *Chứng minh.* (1) $\det A' = \det P^{-1}\det A\det P = \det A$. (2) Với mọi $X$, $Y$ vuông cùng cấp, $\operatorname{tr}(XY) = \sum_{i,k}x_{ik}y_{ki} = \operatorname{tr}(YX)$; lấy $X = P^{-1}A$, $Y = P$: $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(PP^{-1}A) = \operatorname{tr}A$. (3) Nhân với ma trận khả nghịch không đổi hạng. (4) Các nhân tử $PP^{-1}$ ở giữa triệt tiêu. $\square$
 
-Vì vậy có thể nói về $\det f$, $\operatorname{tr} f$ của một phép biến đổi $f : V \to V$ mà không cần chỉ rõ cơ sở. Các bất biến chỉ giúp **chứng minh hai ma trận không đồng dạng**; trùng bất biến chưa đủ để kết luận đồng dạng (xem ví dụ 5).
+Vì vậy có thể nói về $\det f$, $\operatorname{tr} f$ của một phép biến đổi $f : V \to V$ mà không cần chỉ rõ cơ sở. Các bất biến chỉ giúp **chứng minh hai ma trận không đồng dạng**; trùng bất biến chưa đủ để kết luận đồng dạng (xem câu c của ví dụ Đồng dạng hay không).
 
 ## Ví dụ
 
@@ -154,7 +154,7 @@ Cho $f(x, y, z) = (x + y,\ y - z)$, $B = \big((1, 1, 0), (0, 1, 1), (1, 0, 1)\bi
 
 <ViDu tieu_de="tính ảnh bằng công thức toạ độ">
 
-Với dữ liệu ví dụ 3, tính $f(1, 2, 3)$ qua $[f]_{B,C}$.
+Với dữ liệu của ví dụ ma trận theo cặp cơ sở của ánh xạ $\mathbb{R}^3 \to \mathbb{R}^2$ ở trên, tính $f(1, 2, 3)$ qua $[f]_{B,C}$.
 
 **Bước 1.** $[x]_B$: giải $a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 1) = (1, 2, 3)$, tức $a + c = 1$, $a + b = 2$, $b + c = 3$. Cộng ba phương trình: $a + b + c = 3$, nên $b = 2$, $c = 1$, $a = 0$.
 
@@ -202,7 +202,7 @@ Cho $f : V \to V$ và cơ sở $B = (b_1, b_2)$ với $f(b_1) = 3b_1 - b_2$, $f(
 
 **Bước 1.** Cột 1 là $[f(b_1)]_B = (3, -1)^T$, cột 2 là $[f(b_2)]_B = (0, 2)^T$.
 
-**Bước 2.** $[f]_B = \begin{pmatrix} 3 & 0 \\ -1 & 2 \end{pmatrix}$. Phương án 1 là chuyển vị, lỗi xếp hệ số theo hàng.
+**Bước 2.** $[f]_B = \begin{pmatrix} 3 & 0 \\ -1 & 2 \end{pmatrix}$. Phương án A là chuyển vị, lỗi xếp hệ số theo hàng.
 
 </LoiGiai>
 
@@ -302,7 +302,7 @@ $$
 
 <BaiTap id="bt-8" muc="van-dung">
 
-Cho $T : M_2(\mathbb{R}) \to M_2(\mathbb{R})$, $T(X) = X^T$. Viết ma trận $M$ của $T$ theo cơ sở $(E_{11}, E_{12}, E_{21}, E_{22})$ (ma trận đơn vị ở vị trí $(i, j)$) và tính $\det M$.
+Cho $T : M_2(\mathbb{R}) \to M_2(\mathbb{R})$, $T(X) = X^T$. Viết ma trận $M$ của $T$ theo cơ sở $(E_{11}, E_{12}, E_{21}, E_{22})$ ($E_{ij}$ có phần tử $(i, j)$ bằng $1$, các phần tử khác bằng $0$) và tính $\det M$.
 
 <DapSo gia_tri="-1" />
 
@@ -370,7 +370,7 @@ Cột $j$ (không phải hàng $j$) của $[f]_B$ là $[f(b_j)]_B$. Xếp nhầm
 
 <SaiLam tieu_de="lấy ảnh f(b_j) làm cột thay vì toạ độ của nó">
 
-Khi cơ sở đích không phải chính tắc, cột $j$ là **toạ độ** của $f(b_j)$ theo cơ sở đích, không phải chính vectơ $f(b_j)$. Trong ví dụ 3, $f(1, 1, 0) = (2, 1)$ nhưng cột 1 là $(3, -1)$.
+Khi cơ sở đích không phải chính tắc, cột $j$ là **toạ độ** của $f(b_j)$ theo cơ sở đích, không phải chính vectơ $f(b_j)$. Trong ví dụ ma trận theo cặp cơ sở của ánh xạ $\mathbb{R}^3 \to \mathbb{R}^2$, $f(1, 1, 0) = (2, 1)$ nhưng cột 1 là $(3, -1)$.
 
 </SaiLam>
 
@@ -382,6 +382,6 @@ Với $P$ có các cột là vectơ của cơ sở mới $B'$ (viết theo cơ s
 
 <SaiLam tieu_de="kết luận đồng dạng vì cùng định thức và vết">
 
-Định thức, vết, hạng trùng nhau chỉ là điều kiện cần. $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ và $2I$ có cùng ba bất biến nhưng không đồng dạng (ví dụ 5c).
+Định thức, vết, hạng trùng nhau chỉ là điều kiện cần. $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ và $2I$ có cùng ba bất biến nhưng không đồng dạng (câu c của ví dụ Đồng dạng hay không).
 
 </SaiLam>

@@ -113,7 +113,7 @@ có **cột thứ $j$ là ảnh của vectơ chính tắc $e_j$**, gọi là ma 
 
 </TinhChat>
 
-*Chứng minh (2) và (3).* $(g \circ f)(ku + lv) = g(kf(u) + lf(v)) = kg(f(u)) + lg(f(v))$. Với (3): lấy $w_1 = f(v_1)$, $w_2 = f(v_2)$; khi đó $f(kv_1 + lv_2) = kw_1 + lw_2$, tức $f^{-1}(kw_1 + lw_2) = kv_1 + lv_2 = kf^{-1}(w_1) + lf^{-1}(w_2)$. $\square$
+*Chứng minh (2) và (3).* $(g \circ f)(ku + lv) = g(kf(u) + lf(v)) = kg(f(u)) + lg(f(v))$. Khi $f(x) = Ax$, $g(y) = By$ thì $(g \circ f)(x) = B(Ax) = (BA)x$, nên ma trận chính tắc của $g \circ f$ là $BA$. Với (3): lấy $w_1 = f(v_1)$, $w_2 = f(v_2)$; khi đó $f(kv_1 + lv_2) = kw_1 + lw_2$, tức $f^{-1}(kw_1 + lw_2) = kv_1 + lv_2 = kf^{-1}(w_1) + lf^{-1}(w_2)$. $\square$
 
 ## Ví dụ
 
@@ -211,7 +211,7 @@ khớp với $(2y, x + y)$. Còn $AB = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatr
 
 **Bước 2.** $(x + 1, y)$ có $f(0) \ne 0$. $(x^2, y)$: $f(2, 0) = (4, 0) \ne 2f(1, 0) = (2, 0)$. $(xy, x)$: $f(2, 2) = (4, 2) \ne 2f(1, 1) = (2, 2)$.
 
-**Kết luận.** Chỉ phương án thứ nhất.
+**Kết luận.** Chỉ phương án A.
 
 </LoiGiai>
 
@@ -407,6 +407,6 @@ Ma trận chính tắc có **cột** thứ $j$ là $f(e_j)$. Với $f : \mathbb{
 
 <SaiLam tieu_de="nhầm thứ tự khi hợp thành">
 
-$g \circ f$ (làm $f$ trước) ứng với $BA$, không phải $AB$. Phép nhân ma trận không giao hoán, nên thứ tự sai cho ánh xạ khác hẳn (ví dụ 5).
+$g \circ f$ (làm $f$ trước) ứng với $BA$, không phải $AB$. Phép nhân ma trận không giao hoán, nên thứ tự sai cho ánh xạ khác hẳn (xem ví dụ về hợp thành và tích ma trận).
 
 </SaiLam>
