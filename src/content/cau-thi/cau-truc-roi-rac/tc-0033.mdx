@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 2
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Xét ánh xạ $f : \mathbb{N} \to \mathbb{N}$ với $f(x) = x^2 + 1$ ($\mathbb{N}$ là tập các số tự nhiên không âm).
+
+a. Chứng minh $f$ là đơn ánh.
+
+b. $f$ có phải là toàn ánh không? Vì sao?
+
+<LoiGiai>
+
+**a.**
+
+**Bước 1.** Giả sử $x_1, x_2 \in \mathbb{N}$ và $f(x_1) = f(x_2)$, tức $x_1^2 + 1 = x_2^2 + 1$, nên $x_1^2 = x_2^2$.
+
+**Bước 2.** Suy ra $(x_1 - x_2)(x_1 + x_2) = 0$. Nếu $x_1 + x_2 = 0$ thì vì $x_1, x_2 \ge 0$ nên $x_1 = x_2 = 0$; nếu không thì $x_1 - x_2 = 0$. Trong cả hai trường hợp $x_1 = x_2$.
+
+**Bước 3.** Vậy $f$ là đơn ánh. (Điều kiện $x \ge 0$ là then chốt: trên $\mathbb{Z}$, $f(-1) = f(1) = 2$ nên $f$ không đơn ánh.)
+
+**b.**
+
+**Bước 1.** $f$ toàn ánh nghĩa là mọi $y \in \mathbb{N}$ đều có tạo ảnh. Để bác bỏ, chỉ cần một phần tử không có tạo ảnh.
+
+**Bước 2.** Với mọi $x \in \mathbb{N}$, $f(x) = x^2 + 1 \ge 1$, nên $y = 0$ không có tạo ảnh. (Một phản ví dụ khác: $y = 3$, vì $x^2 = 2$ không có nghiệm tự nhiên.)
+
+**Bước 3.** Vậy $f$ **không** là toàn ánh. Tập ảnh của $f$ là $\{1, 2, 5, 10, 17, \dots\} = \{k^2 + 1 \mid k \in \mathbb{N}\}$.
+
+</LoiGiai>

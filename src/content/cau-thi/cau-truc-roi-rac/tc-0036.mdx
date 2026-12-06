@@ -1,0 +1,42 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-013
+thu_tu: 2
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d2
+---
+
+Giả sử có ánh xạ $f : A \to B$, với $A$ là một tập hợp có $m$ phần tử $A = \{a_1, a_2, \dots, a_m\}$ và $B$ là một tập hợp có $n$ phần tử $B = \{b_1, b_2, \dots, b_n\}$.
+
+1. Tìm các điều kiện để tồn tại đơn ánh, toàn ánh, song ánh từ $A$ đến $B$.
+2. Tìm số đơn ánh, toàn ánh, song ánh từ $A$ đến $B$ trong trường hợp tồn tại.
+3. Cho $A = \{1, 2, 3, 4\}$, $B = \{a, b, c, d\}$. Hãy tìm một ánh xạ $f$, một đơn ánh $g$, một toàn ánh $k$, và một song ánh $l$ từ $A$ đến $B$ (nếu có).
+
+<LoiGiai>
+
+**1. Điều kiện tồn tại** ($m, n \ge 1$): đơn ánh $\iff m \le n$; toàn ánh $\iff m \ge n$; song ánh $\iff m = n$.
+
+Lý do: một đơn ánh cho $m$ ảnh đôi một khác nhau trong $B$ nên $m \le n$; một toàn ánh cần mỗi $b_j$ có tạo ảnh riêng nên $m \ge n$. Chiều ngược lại: khi $m \le n$, $a_i \mapsto b_i$ là đơn ánh; khi $m \ge n$, $a_i \mapsto b_{\min(i, n)}$ là toàn ánh.
+
+**2. Số lượng.**
+
+- Đơn ánh ($m \le n$): $A_n^m = \dfrac{n!}{(n - m)!}$ (chọn ảnh lần lượt: $n, n-1, \dots, n-m+1$ cách).
+- Song ánh ($m = n$): $n!$.
+- Toàn ánh ($m \ge n$), theo nguyên lý bù trừ (trừ đi các ánh xạ bỏ sót ít nhất một phần tử của $B$):
+
+$$
+\sum_{i=0}^{n} (-1)^i C_n^i (n - i)^m.
+$$
+
+**3.** Ở đây $m = n = 4$, nên cả bốn loại đều tồn tại.
+
+- Ánh xạ: $f(1) = f(2) = f(3) = f(4) = a$.
+- Đơn ánh: $g(1) = b$, $g(2) = a$, $g(3) = d$, $g(4) = c$.
+- Toàn ánh: $k(1) = a$, $k(2) = b$, $k(3) = c$, $k(4) = d$.
+- Song ánh: $l = k$, hoặc $l(1) = d$, $l(2) = c$, $l(3) = b$, $l(4) = a$.
+
+Khi $|A| = |B|$ hữu hạn, một ánh xạ là đơn ánh $\iff$ là toàn ánh $\iff$ là song ánh (bốn ảnh khác nhau thì phủ hết bốn phần tử và ngược lại). Vì vậy $g$ ở trên cũng là song ánh. Số đơn ánh = số toàn ánh = số song ánh $= 4! = 24$; kiểm tra bằng công thức bù trừ: $4^4 - 4 \cdot 3^4 + 6 \cdot 2^4 - 4 \cdot 1^4 + 0 = 256 - 324 + 96 - 4 = 24$.
+
+</LoiGiai>

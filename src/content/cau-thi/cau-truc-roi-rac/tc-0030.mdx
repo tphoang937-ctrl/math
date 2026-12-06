@@ -1,0 +1,31 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/anh-xa, cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2022-2023-hk1-d2
+---
+
+Cho tập hợp $A = \{a_1, a_2\}$ và tập hợp $B = \{b_1, b_2, b_3\}$.
+
+a. Hãy chỉ ra một ánh xạ từ $A$ đến $B$.
+
+b. Tính số ánh xạ từ $A$ đến $B$.
+
+<LoiGiai>
+
+**a.** Chẳng hạn $f(a_1) = b_1$, $f(a_2) = b_1$. Mỗi phần tử của $A$ có đúng một ảnh trong $B$, nên $f$ là một ánh xạ (hai phần tử cùng ảnh vẫn được phép; $b_2, b_3$ không có tạo ảnh cũng được phép).
+
+**b.**
+
+**Bước 1.** Một ánh xạ $f : A \to B$ được xác định hoàn toàn khi chọn xong $f(a_1)$ và $f(a_2)$; hai lựa chọn này độc lập, không có ràng buộc nào.
+
+**Bước 2.** $f(a_1)$ có $3$ cách chọn, $f(a_2)$ có $3$ cách chọn.
+
+**Bước 3.** Theo quy tắc nhân: $3 \cdot 3 = 3^2 = 9$ ánh xạ. Tổng quát có $|B|^{|A|}$ ánh xạ $A \to B$.
+
+**Kiểm tra (liệt kê theo cặp ảnh).** $(b_1, b_1), (b_1, b_2), (b_1, b_3), (b_2, b_1), (b_2, b_2), (b_2, b_3), (b_3, b_1), (b_3, b_2), (b_3, b_3)$: đủ $9$ cặp.
+
+</LoiGiai>

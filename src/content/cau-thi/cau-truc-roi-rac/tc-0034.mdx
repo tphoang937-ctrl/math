@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-009
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+Xét ánh xạ $f : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z}$ được xác định bởi $f(m, n) = 3m + 4n$. Chứng minh rằng $f$ là một toàn ánh nhưng không phải là đơn ánh. Hãy xác định tập tạo ảnh $f^{-1}(\{1\})$.
+
+<LoiGiai>
+
+**Bước 1 (toàn ánh).** Lấy $k \in \mathbb{Z}$ tuỳ ý. Vì $3 \cdot (-1) + 4 \cdot 1 = 1$, nhân với $k$ được $f(-k, k) = -3k + 4k = k$, và $(-k, k) \in \mathbb{Z} \times \mathbb{Z}$. Vậy mọi số nguyên đều có tạo ảnh: $f$ là toàn ánh.
+
+**Bước 2 (không đơn ánh).** $f(0, 0) = 0$ và $f(4, -3) = 12 - 12 = 0$, trong khi $(0, 0) \ne (4, -3)$. Hai phần tử khác nhau có cùng ảnh nên $f$ không là đơn ánh.
+
+**Bước 3 (tìm $f^{-1}(\{1\})$).** Cần mọi $(m, n) \in \mathbb{Z}^2$ với $3m + 4n = 1$. Một nghiệm riêng là $(-1, 1)$. Trừ hai đẳng thức $3m + 4n = 1$ và $3 \cdot(-1) + 4 \cdot 1 = 1$:
+
+$$
+3(m + 1) = -4(n - 1).
+$$
+
+**Bước 4.** Vế phải chia hết cho $4$, mà $\gcd(3, 4) = 1$, nên $4 \mid m + 1$: đặt $m + 1 = 4t$ với $t \in \mathbb{Z}$. Thay vào: $12t = -4(n - 1)$, nên $n - 1 = -3t$.
+
+**Bước 5.** Ngược lại, với mọi $t \in \mathbb{Z}$, cặp $(4t - 1, 1 - 3t)$ thoả $3(4t - 1) + 4(1 - 3t) = 12t - 3 + 4 - 12t = 1$. Vậy
+
+$$
+f^{-1}(\{1\}) = \{(4t - 1,\ 1 - 3t) \mid t \in \mathbb{Z}\} = \{\dots, (-5, 4), (-1, 1), (3, -2), (7, -5), \dots\}.
+$$
+
+Tập này vô hạn, khẳng định lại rằng $f$ không đơn ánh.
+
+</LoiGiai>

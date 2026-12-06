@@ -1,0 +1,31 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-002
+thu_tu: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2022-2023-hk1-d1
+---
+
+Cho tập hợp $A = \{a_1, a_2\}$ và tập hợp $B = \{b_1, b_2, b_3\}$.
+
+a. Hãy chỉ ra một đơn ánh từ $A$ đến $B$.
+
+b. Tính số đơn ánh từ $A$ đến $B$.
+
+<LoiGiai>
+
+**a.** Đặt $f(a_1) = b_1$, $f(a_2) = b_2$. Mỗi phần tử của $A$ có đúng một ảnh nên $f$ là ánh xạ; hai phần tử khác nhau $a_1 \ne a_2$ có hai ảnh khác nhau $b_1 \ne b_2$ nên $f$ là đơn ánh. (Còn $b_3$ không có tạo ảnh: $f$ không toàn ánh, điều đó không ảnh hưởng.)
+
+**b.**
+
+**Bước 1.** Một đơn ánh $f : A \to B$ được xác định bởi cặp $(f(a_1), f(a_2))$ với hai thành phần **khác nhau**.
+
+**Bước 2.** Chọn $f(a_1)$: $3$ cách. Chọn $f(a_2) \ne f(a_1)$: còn $2$ cách.
+
+**Bước 3.** Theo quy tắc nhân có $3 \cdot 2 = 6$ đơn ánh, đúng bằng số chỉnh hợp $A_3^2 = \dfrac{3!}{1!} = 6$.
+
+**Kiểm tra.** Có $3^2 = 9$ ánh xạ $A \to B$; ánh xạ không đơn ánh là ánh xạ hằng ($f(a_1) = f(a_2)$), có $3$ cái. $9 - 3 = 6$.
+
+</LoiGiai>

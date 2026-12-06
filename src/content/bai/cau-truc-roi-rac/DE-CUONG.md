@@ -48,7 +48,7 @@ và bám đề thi của học phần, nên không lấy các bài đó làm ti�
 |---|---|---|---|---|
 | Tập hợp và các phép toán tập hợp (`tap-hop`) | 1 | tập con, tập rỗng, tập lũy thừa, hợp, giao, hiệu, phần bù, hiệu đối xứng, tích Descartes, họ tập hợp | `logic/menh-de` | `VennTuongTac`: gõ biểu thức tập hợp, tô miền; so sánh hai biểu thức |
 | Ánh xạ, ảnh và nghịch ảnh (`anh-xa`) | 1 | ánh xạ, tập nguồn/đích, ảnh, nghịch ảnh, đồ thị ánh xạ, ánh xạ bằng nhau | `tap-hop` | `AnhXaMuiTen`: nối mũi tên giữa hai tập, kiểm tra có là ánh xạ, xem f(S), f⁻¹(T) |
-| Đơn ánh, toàn ánh, song ánh; ánh xạ hợp, ánh xạ ngược (`don-toan-song-anh`) | 2 | đơn ánh, toàn ánh, song ánh, ánh xạ hợp, ánh xạ ngược, đếm số ánh xạ giữa tập hữu hạn | `anh-xa` | `AnhXaMuiTen` chế độ tính chất: chỉ ra cặp vi phạm |
+| Đơn ánh, toàn ánh, song ánh; ánh xạ hợp, ánh xạ ngược (`don-toan-song-anh`) | 2 | đơn ánh, toàn ánh, song ánh, ánh xạ hợp, ánh xạ ngược, đếm số ánh xạ giữa tập hữu hạn | `anh-xa` | `DemAnhXa`: liệt kê mọi ánh xạ giữa hai tập nhỏ, lọc đơn/toàn/song ánh, so số đếm với công thức; `SoDoAnhXa` (Cơ sở toán) chế độ hợp |
 
 ## Chương 3. Bài toán đếm (`dem`, độ khó 1)
 
