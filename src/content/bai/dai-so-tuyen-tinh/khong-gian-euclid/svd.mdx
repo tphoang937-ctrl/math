@@ -1,0 +1,610 @@
+---
+mo_ta: Mọi ma trận đều là quay – co giãn – quay, A = UΣVᵀ. Giá trị kỳ dị, cách tính SVD, bốn không gian con cơ bản, xấp xỉ hạng thấp (Eckart–Young) và PCA dựng từ SVD của ma trận dữ liệu đã trừ trung bình.
+thoi_luong: 90
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 7, §7.1–7.4 (SVD, bases and matrices in the SVD, principal component analysis, geometry of the SVD)"
+cap_nhat: 2026-12-06
+---
+
+import SvdHinhHoc from '../../../../components/tuong-tac/dai-so-tuyen-tinh/SvdHinhHoc.astro';
+import XapXiHangThap from '../../../../components/tuong-tac/dai-so-tuyen-tinh/XapXiHangThap.astro';
+import PcaDamDiem from '../../../../components/tuong-tac/dai-so-tuyen-tinh/PcaDamDiem.astro';
+
+## Trực giác
+
+Bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" /> cho thấy ma trận đối xứng là "quay – co giãn dọc trục – quay ngược lại": $A = Q\Lambda Q^T$. Câu hỏi tự nhiên: ma trận **bất kỳ** (không đối xứng, thậm chí chữ nhật $m \times n$) thì sao? Nó có thể không chéo hoá được, có thể có trị riêng phức, và nếu chữ nhật thì không có trị riêng.
+
+Câu trả lời đẹp bất ngờ: **mọi** ma trận đều viết được thành
+
+$$
+A = U\Sigma V^T,
+$$
+
+với $V$, $U$ trực giao và $\Sigma$ "chéo" với các số không âm $\sigma_1 \ge \sigma_2 \ge \dots \ge 0$. Khác với chéo hoá, ở đây dùng **hai** cơ sở trực chuẩn: $v_1, \dots, v_n$ ở không gian nguồn và $u_1, \dots, u_m$ ở không gian đích, sao cho
+
+$$
+Av_i = \sigma_iu_i.
+$$
+
+Hình học: lấy đường tròn (mặt cầu) đơn vị, $A$ biến nó thành một elip (elipxoit). Các $v_i$ là những hướng trên đường tròn được đưa tới các trục của elip; $u_i$ là hướng các trục; $\sigma_i$ là độ dài bán trục. Đọc $A = U\Sigma V^T$ từ phải sang trái: quay ($V^T$), co giãn dọc trục ($\Sigma$), quay ($U$).
+
+Hệ quả quan trọng nhất cho khoa học dữ liệu: $A = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots$ là tổng các "lớp" hạng 1 **xếp theo độ quan trọng**. Giữ vài lớp đầu ta được xấp xỉ tốt nhất có thể bằng ma trận hạng thấp: nén ảnh, khử nhiễu, hệ gợi ý (ma trận người dùng × sản phẩm), phân tích ngữ nghĩa tiềm ẩn trong văn bản. Và khi $A$ là ma trận dữ liệu đã trừ trung bình, các $v_i$ chính là các **thành phần chính** của PCA.
+
+## Minh hoạ tương tác
+
+Bấm **Bước kế** ba lần (hoặc kéo thanh tiến trình) để xem đường tròn đơn vị đi qua $V^T$ (chỉ quay), $\Sigma$ (kéo dãn thành elip nằm ngang) và $U$ (quay tới vị trí cuối, trùng elip nét đứt). Sau đó kéo đầu hai cột của $M$: kéo cho hai cột gần cùng phương để thấy $\sigma_2$ nhỏ dần và elip dẹt lại; kéo một cột qua phía bên kia để $\det M$ âm và thấy $U$ cần thêm một phép lật.
+
+<SvdHinhHoc m={[[1.5, 1], [0.5, 1.5]]} />
+
+Xấp xỉ hạng thấp: ảnh $10 \times 12$ dưới đây có hạng 5. Tăng $k$ từ 0 và xem mỗi lớp $\sigma_ku_kv_k^T$ (lưới thứ ba) thêm vào chi tiết gì: lớp đầu là "bóng mờ" chung, các lớp sau sửa dần. Để ý sai số tương đối chỉ phụ thuộc các $\sigma$ bị bỏ, và số con số cần lưu.
+
+<XapXiHangThap k={1} />
+
+PCA: năm điểm dữ liệu dưới đây là dữ liệu của Ví dụ 5. Xoay hướng $w$ để các hình chiếu (chấm cam) trải rộng nhất, rồi bấm **Đặt w theo thành phần chính** để so. Kéo các điểm: khi chúng gần nằm trên một đường thẳng, PC1 giải thích gần 100% phương sai.
+
+<PcaDamDiem diem={[[1, 1], [3, 3], [4, 3], [5, 5], [7, 3]]} />
+
+## Định nghĩa
+
+Trong cả bài, $A$ là ma trận thực cỡ $m \times n$, hạng $r$; $\mathbb R^n$, $\mathbb R^m$ có tích vô hướng chính tắc.
+
+### Giá trị kỳ dị
+
+<TinhChat tieu_de="ma trận AᵀA">
+
+$A^TA$ là ma trận đối xứng cấp $n$, nửa xác định dương (vì $x^TA^TAx = \|Ax\|^2 \ge 0$), nên có $n$ trị riêng thực không âm $\lambda_1 \ge \dots \ge \lambda_n \ge 0$ và một cơ sở trực chuẩn vectơ riêng $v_1, \dots, v_n$. Hơn nữa $\operatorname{Ker}(A^TA) = \operatorname{Ker} A$, nên $A^TA$ có hạng $r$: đúng $r$ trị riêng dương.
+
+</TinhChat>
+
+*Chứng minh $\operatorname{Ker}(A^TA) = \operatorname{Ker} A$.* Nếu $Ax = 0$ thì $A^TAx = 0$. Ngược lại nếu $A^TAx = 0$ thì $\|Ax\|^2 = x^TA^TAx = 0$, nên $Ax = 0$. Theo định lý số chiều, hai ma trận cùng có $n$ cột và cùng hạt nhân nên cùng hạng. Hạng của ma trận đối xứng (chéo hoá được) bằng số trị riêng khác 0. $\square$
+
+<DinhNghia tieu_de="giá trị kỳ dị">
+
+Các số $\sigma_i = \sqrt{\lambda_i}$, với $\lambda_1 \ge \dots \ge \lambda_n$ là trị riêng của $A^TA$, gọi là các **giá trị kỳ dị** của $A$. Ta có $\sigma_1 \ge \dots \ge \sigma_r > 0 = \sigma_{r+1} = \dots = \sigma_n$, và số giá trị kỳ dị dương bằng hạng của $A$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="ý nghĩa hình học của σ">
+
+Với $v_i$ là vectơ riêng đơn vị của $A^TA$ ứng với $\lambda_i$:
+
+$$
+\|Av_i\|^2 = v_i^TA^TAv_i = \lambda_i = \sigma_i^2, \qquad (Av_i) \cdot (Av_j) = v_i^TA^TAv_j = \lambda_j\, v_i \cdot v_j = 0 \;(i \ne j).
+$$
+
+Vậy $A$ đưa hệ trực chuẩn $v_1, \dots, v_n$ thành hệ **trực giao** $Av_1, \dots, Av_n$ có độ dài $\sigma_1, \dots, \sigma_n$. Hơn nữa (thương Rayleigh cho $A^TA$):
+
+$$
+\sigma_1 = \max_{\|x\| = 1}\|Ax\|, \qquad \sigma_n = \min_{\|x\| = 1}\|Ax\|.
+$$
+
+$\sigma_1$ gọi là **chuẩn phổ** (chuẩn 2) của $A$, ký hiệu $\|A\|_2$: hệ số kéo dãn lớn nhất.
+
+</TinhChat>
+
+### Định lý SVD
+
+<DinhLy tieu_de="phân tích giá trị kỳ dị">
+
+Mọi ma trận thực $A$ cỡ $m \times n$, hạng $r$, đều viết được thành
+
+$$
+A = U\Sigma V^T,
+$$
+
+trong đó $U$ ($m \times m$) và $V$ ($n \times n$) là ma trận trực giao, $\Sigma$ là ma trận cỡ $m \times n$ có $\Sigma_{ii} = \sigma_i$ ($i = 1, \dots, \min(m, n)$) và mọi phần tử khác bằng 0, với $\sigma_1 \ge \dots \ge \sigma_r > 0$ là các giá trị kỳ dị dương của $A$. Các cột $v_i$ của $V$ gọi là **vectơ kỳ dị phải**, các cột $u_i$ của $U$ là **vectơ kỳ dị trái**; $Av_i = \sigma_iu_i$ và $A^Tu_i = \sigma_iv_i$.
+
+</DinhLy>
+
+*Chứng minh (dựng trực tiếp).* Lấy $v_1, \dots, v_n$ và $\sigma_i$ như ở mục trên; đặt $V = (v_1 \cdots v_n)$, trực giao.
+
+Với $i \le r$, đặt $u_i = \dfrac{Av_i}{\sigma_i}$. Theo tính chất hình học của $\sigma$, $u_1, \dots, u_r$ trực chuẩn: $u_i \cdot u_j = \dfrac{(Av_i) \cdot (Av_j)}{\sigma_i\sigma_j}$ bằng $0$ khi $i \ne j$ và bằng $\dfrac{\sigma_i^2}{\sigma_i^2} = 1$ khi $i = j$. Bổ sung thành cơ sở trực chuẩn $u_1, \dots, u_m$ của $\mathbb R^m$ (Gram–Schmidt) và đặt $U = (u_1 \cdots u_m)$, trực giao.
+
+Kiểm tra $AV = U\Sigma$ theo từng cột: với $i \le r$, $Av_i = \sigma_iu_i$ theo cách đặt; với $i > r$, $\|Av_i\| = \sigma_i = 0$ nên $Av_i = 0 = \sigma_iu_i$ (cột thứ $i$ của $U\Sigma$ bằng $\sigma_iu_i$ nếu $i \le m$, bằng 0 nếu $i > m$). Nhân phải hai vế với $V^T = V^{-1}$ được $A = U\Sigma V^T$.
+
+Cuối cùng $A^Tu_i = \dfrac{A^TAv_i}{\sigma_i} = \dfrac{\sigma_i^2v_i}{\sigma_i} = \sigma_iv_i$ với $i \le r$. $\square$
+
+<HeQua tieu_de="SVD rút gọn và khai triển thành tổng hạng 1">
+
+Chỉ giữ $r$ cột đầu của $U$, $V$ và khối $r \times r$ của $\Sigma$:
+
+$$
+A = U_r\Sigma_rV_r^T = \sigma_1u_1v_1^T + \sigma_2u_2v_2^T + \dots + \sigma_ru_rv_r^T.
+$$
+
+Mỗi $u_iv_i^T$ là ma trận cỡ $m \times n$ hạng 1 (mọi cột tỉ lệ với $u_i$).
+
+</HeQua>
+
+<TinhChat tieu_de="bốn không gian con cơ bản">
+
+Từ SVD đọc được cơ sở trực chuẩn của cả bốn không gian con:
+
+- $u_1, \dots, u_r$: cơ sở của $\operatorname{Im} A$ (không gian cột);
+- $u_{r+1}, \dots, u_m$: cơ sở của $\operatorname{Ker} A^T$;
+- $v_1, \dots, v_r$: cơ sở của không gian hàng $\operatorname{Im} A^T$;
+- $v_{r+1}, \dots, v_n$: cơ sở của $\operatorname{Ker} A$.
+
+Ngoài ra $AA^T = U(\Sigma\Sigma^T)U^T$: các $u_i$ là vectơ riêng của $AA^T$, với cùng các trị riêng khác 0 $\sigma_1^2, \dots, \sigma_r^2$ như $A^TA$.
+
+</TinhChat>
+
+*Chứng minh.* $Av_i = 0$ với $i > r$, nên $v_{r+1}, \dots, v_n$ ($n - r$ vectơ độc lập) nằm trong $\operatorname{Ker} A$, có số chiều $n - r$: là cơ sở. $\operatorname{Im} A$ chứa $u_i = Av_i/\sigma_i$ với $i \le r$ và có số chiều $r$: là cơ sở. Hai khẳng định còn lại áp dụng cho $A^T = V\Sigma^TU^T$. Cuối cùng $AA^T = U\Sigma V^TV\Sigma^TU^T = U\Sigma\Sigma^TU^T$. $\square$
+
+<LuuY tieu_de="hình học trong mặt phẳng; SVD và chéo hoá">
+
+Với $A$ vuông cấp 2: $V^T$ là một phép quay (chọn được $\det V = 1$), $\Sigma$ co giãn theo hai trục, $U$ là phép quay, kèm một phép lật khi $\det A < 0$. Ảnh của đường tròn đơn vị là elip bán trục $\sigma_1$, $\sigma_2$, và $|\det A| = \sigma_1\sigma_2$.
+
+Nếu $A$ đối xứng thì $A^TA = A^2$ có trị riêng $\lambda_i^2$, nên $\sigma_i = |\lambda_i|$. Khi $A$ đối xứng nửa xác định dương, SVD chính là phân tích phổ ($U = V = Q$). Với ma trận không đối xứng, giá trị kỳ dị và trị riêng nói chung khác hẳn nhau: $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ có hai trị riêng bằng 0 nhưng $\sigma_1 = 1$.
+
+</LuuY>
+
+Cách tính SVD bằng tay:
+
+<CacBuoc>
+
+<Buoc>
+
+**Tính** $A^TA$ (nếu $m < n$, làm với $AA^T$ cho nhỏ rồi đổi vai trò $U$, $V$), tìm trị riêng, xếp giảm dần $\lambda_1 \ge \lambda_2 \ge \dots$; $\sigma_i = \sqrt{\lambda_i}$.
+
+</Buoc>
+
+<Buoc>
+
+**Tìm** cơ sở trực chuẩn vectơ riêng $v_1, v_2, \dots$ của $A^TA$ (chéo hoá trực giao) theo đúng thứ tự trên: các cột của $V$.
+
+</Buoc>
+
+<Buoc>
+
+**Tính** $u_i = Av_i/\sigma_i$ với mọi $\sigma_i > 0$. Không tìm $u_i$ riêng rẽ từ $AA^T$: dấu (hướng) của $u_i$ phải khớp với $v_i$.
+
+</Buoc>
+
+<Buoc>
+
+**Bổ sung** (nếu cần SVD đầy đủ) các $u$ còn thiếu thành cơ sở trực chuẩn của $\mathbb R^m$, ví dụ giải $A^Tu = 0$ rồi Gram–Schmidt. Kiểm tra $AV = U\Sigma$.
+
+</Buoc>
+
+</CacBuoc>
+
+### Xấp xỉ hạng thấp
+
+<DinhNghia tieu_de="chuẩn Frobenius">
+
+$\|A\|_F = \sqrt{\sum_{i,j}a_{ij}^2}$ (căn của tổng bình phương mọi phần tử, như độ dài của $A$ khi coi là vectơ $mn$ thành phần).
+
+</DinhNghia>
+
+<TinhChat tieu_de="chuẩn Frobenius theo giá trị kỳ dị">
+
+$\|A\|_F^2 = \sigma_1^2 + \dots + \sigma_r^2$.
+
+</TinhChat>
+
+*Chứng minh.* $\|A\|_F^2 = \sum_j\|\text{cột } j\|^2 = \operatorname{tr}(A^TA)$ = tổng các trị riêng của $A^TA$ = $\sum\sigma_i^2$. $\square$
+
+<DinhLy tieu_de="Eckart–Young">
+
+Với $k < r$, đặt $A_k = \sigma_1u_1v_1^T + \dots + \sigma_ku_kv_k^T$ (giữ $k$ lớp đầu). Khi đó với mọi ma trận $B$ cỡ $m \times n$ có hạng $\le k$:
+
+$$
+\|A - B\|_2 \ge \|A - A_k\|_2 = \sigma_{k+1}, \qquad \|A - B\|_F \ge \|A - A_k\|_F = \sqrt{\sigma_{k+1}^2 + \dots + \sigma_r^2}.
+$$
+
+Nói cách khác, $A_k$ là ma trận hạng $\le k$ gần $A$ nhất theo cả hai chuẩn.
+
+</DinhLy>
+
+*Chứng minh (chuẩn phổ).* $A - A_k = \sum_{i > k}\sigma_iu_iv_i^T$ là một SVD với giá trị kỳ dị lớn nhất $\sigma_{k+1}$, nên $\|A - A_k\|_2 = \sigma_{k+1}$; tương tự $\|A - A_k\|_F^2 = \sum_{i > k}\sigma_i^2$. Cho $B$ có hạng $\le k$: $\dim\operatorname{Ker} B \ge n - k$. Không gian $\operatorname{span}(v_1, \dots, v_{k+1})$ có số chiều $k + 1$; tổng hai số chiều vượt $n$ nên có $x$ chung với $\|x\| = 1$. Viết $x = \sum_{i \le k+1}c_iv_i$, $\sum c_i^2 = 1$:
+
+$$
+\|(A - B)x\|^2 = \|Ax\|^2 = \Big\|\sum_{i \le k+1}c_i\sigma_iu_i\Big\|^2 = \sum_{i \le k+1}c_i^2\sigma_i^2 \ge \sigma_{k+1}^2.
+$$
+
+Vậy $\|A - B\|_2 \ge \sigma_{k+1}$. Khẳng định cho chuẩn Frobenius chứng minh bằng cách áp dụng lập luận tương tự cho từng giá trị kỳ dị (bất đẳng thức Weyl); xem tài liệu tham khảo, chương 7. $\square$
+
+Lưu $A_k$ chỉ cần $k$ vectơ $u_i$ ($km$ số), $k$ vectơ $v_i$ ($kn$ số) và $k$ số $\sigma_i$: tổng $k(m + n + 1)$ số thay vì $mn$. Với ảnh $1000 \times 1000$ và $k = 50$, đó là khoảng $10\%$ dung lượng.
+
+### Nhập môn PCA
+
+Cho dữ liệu gồm $n$ mẫu, mỗi mẫu có $p$ đặc trưng, xếp thành ma trận $X$ cỡ $n \times p$ (hàng $i$ là mẫu $x_i^T$). Trừ mỗi cột cho trung bình cột được ma trận **đã trừ trung bình** $X_c$, và **ma trận hiệp phương sai mẫu**
+
+$$
+S = \frac{1}{n - 1}X_c^TX_c \quad (\text{đối xứng, nửa xác định dương}).
+$$
+
+Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x_i \cdot w$ bằng $w^TSw$ (xem bài tập 10 của bài dạng toàn phương).
+
+<DinhNghia tieu_de="thành phần chính">
+
+**Thành phần chính thứ nhất** (PC1) là hướng $w_1$, $\|w_1\| = 1$, làm phương sai hình chiếu $w^TSw$ lớn nhất. Thành phần chính thứ $k$ là hướng $w_k$ làm $w^TSw$ lớn nhất trong các hướng đơn vị vuông góc với $w_1, \dots, w_{k-1}$. Số $x_i \cdot w_k$ (hay $(x_i - \bar x) \cdot w_k$) gọi là **điểm số** của mẫu $i$ trên thành phần thứ $k$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="PCA là trị riêng của S, là SVD của X_c">
+
+1. Thành phần chính thứ $k$ là vectơ riêng $q_k$ của $S$ ứng với trị riêng lớn thứ $k$, $\lambda_k$; phương sai theo hướng đó bằng $\lambda_k$.
+2. Nếu $X_c = U\Sigma V^T$ thì $S = V\dfrac{\Sigma^T\Sigma}{n - 1}V^T$. Do đó các thành phần chính là các cột của $V$, $\lambda_k = \dfrac{\sigma_k^2}{n - 1}$, và ma trận điểm số là $X_cV = U\Sigma$.
+
+</DinhLy>
+
+*Chứng minh.* (1) là thương Rayleigh áp dụng cho $S$ (và bài tập 11 của bài dạng toàn phương cho các thành phần sau). (2): $X_c^TX_c = V\Sigma^TU^TU\Sigma V^T = V(\Sigma^T\Sigma)V^T$ với $\Sigma^T\Sigma = \operatorname{diag}(\sigma_1^2, \dots, \sigma_p^2)$; đây là một phân tích phổ của $S$ sau khi chia $n - 1$. Cuối cùng $X_cV = U\Sigma V^TV = U\Sigma$. $\square$
+
+<HeQua tieu_de="giảm chiều và tỉ lệ phương sai giải thích">
+
+Giữ $k$ thành phần chính đầu: mỗi mẫu được thay bằng $k$ điểm số, và dữ liệu được tái tạo xấp xỉ bởi $X_c \approx U_k\Sigma_kV_k^T$, chính là xấp xỉ hạng $k$ tốt nhất (Eckart–Young). Tỉ lệ phương sai được giữ lại là
+
+$$
+\frac{\lambda_1 + \dots + \lambda_k}{\lambda_1 + \dots + \lambda_p} = \frac{\sigma_1^2 + \dots + \sigma_k^2}{\|X_c\|_F^2}.
+$$
+
+Về hình học: không gian con $\operatorname{span}(v_1, \dots, v_k)$ (dịch tới tâm $\bar x$) là không gian con $k$ chiều làm **tổng bình phương khoảng cách vuông góc** từ các điểm dữ liệu tới nó nhỏ nhất. Khác với hồi quy (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />), nơi khoảng cách đo theo phương thẳng đứng và có một biến được chọn làm biến phụ thuộc.
+
+</HeQua>
+
+<LuuY tieu_de="trước khi chạy PCA">
+
+Phải trừ trung bình (không thì PC1 chủ yếu chỉ hướng tới tâm dữ liệu). Nếu các đặc trưng có đơn vị, thang đo khác nhau (mét và gam, thu nhập và tuổi), nên chuẩn hoá mỗi cột về độ lệch chuẩn 1 trước, tức làm PCA trên ma trận tương quan; nếu không, đặc trưng có số đo lớn sẽ áp đảo. Trong thực hành, thư viện tính PCA bằng SVD của $X_c$ (ổn định số hơn là lập $X_c^TX_c$). PCA ở mức ứng dụng (chọn $k$, diễn giải, PCA trên dữ liệu thật) học tiếp ở <LienKetBai id="toan-cho-ml/dai-so-tuyen-tinh-ml/pca" />.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="SVD của ma trận vuông 2×2">
+
+Tìm SVD của $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$.
+
+**Lời giải.** $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$, trị riêng $45$ và $5$ với vectơ riêng $(1, 1)$, $(-1, 1)$. Vậy $\sigma_1 = \sqrt{45} = 3\sqrt5$, $\sigma_2 = \sqrt5$, $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
+
+$$
+u_1 = \frac{Av_1}{\sigma_1} = \frac{1}{3\sqrt5} \cdot \frac{1}{\sqrt2}(3, 9) = \frac{1}{\sqrt{10}}(1, 3), \qquad u_2 = \frac{Av_2}{\sigma_2} = \frac{1}{\sqrt5} \cdot \frac{1}{\sqrt2}(-3, 1) = \frac{1}{\sqrt{10}}(-3, 1).
+$$
+
+$$
+A = \underbrace{\frac{1}{\sqrt{10}}\begin{pmatrix} 1 & -3 \\ 3 & 1 \end{pmatrix}}_{U}\underbrace{\begin{pmatrix} 3\sqrt5 & 0 \\ 0 & \sqrt5 \end{pmatrix}}_{\Sigma}\underbrace{\frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}}_{V^T}.
+$$
+
+Kiểm tra: $\sigma_1\sigma_2 = 15 = \det A$. Hình học: $V^T$ quay $-45^\circ$, $\Sigma$ kéo dãn $3\sqrt5 \approx 6{,}71$ lần theo trục hoành và $\sqrt5 \approx 2{,}24$ lần theo trục tung, $U$ quay một góc có $\tan = 3$. Trị riêng của $A$ là $3$ và $5$: khác các giá trị kỳ dị.
+
+</ViDu>
+
+<ViDu tieu_de="SVD của ma trận chữ nhật 2×3">
+
+Tìm SVD của $A = \begin{pmatrix} 3 & 2 & 2 \\ 2 & 3 & -2 \end{pmatrix}$.
+
+**Lời giải.** $m = 2 < n = 3$ nên làm với $AA^T = \begin{pmatrix} 17 & 8 \\ 8 & 17 \end{pmatrix}$: trị riêng $25$, $9$; $\sigma_1 = 5$, $\sigma_2 = 3$; vectơ riêng $u_1 = \frac{1}{\sqrt2}(1, 1)$, $u_2 = \frac{1}{\sqrt2}(1, -1)$.
+
+Đổi vai trò: $v_i = A^Tu_i/\sigma_i$:
+
+$$
+v_1 = \frac{1}{5\sqrt2}(5, 5, 0) = \frac{1}{\sqrt2}(1, 1, 0), \qquad v_2 = \frac{1}{3\sqrt2}(1, -1, 4).
+$$
+
+$v_3$ là vectơ đơn vị vuông góc với $v_1, v_2$ (cơ sở của $\operatorname{Ker} A$): giải $x_1 + x_2 = 0$, $x_1 - x_2 + 4x_3 = 0$ được $(2, -2, -1)$, $v_3 = \frac13(2, -2, -1)$. Kiểm tra $Av_3 = \frac13(6 - 4 - 2, 4 - 6 + 2) = 0$.
+
+$$
+A = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 5 & 0 & 0 \\ 0 & 3 & 0 \end{pmatrix}\begin{pmatrix} \frac{1}{\sqrt2} & \frac{1}{\sqrt2} & 0 \\ \frac{1}{3\sqrt2} & -\frac{1}{3\sqrt2} & \frac{4}{3\sqrt2} \\ \frac23 & -\frac23 & -\frac13 \end{pmatrix}.
+$$
+
+</ViDu>
+
+<ViDu tieu_de="xấp xỉ hạng 1 và sai số">
+
+Với $A$ ở Ví dụ 2, tìm xấp xỉ hạng 1 tốt nhất và sai số.
+
+**Lời giải.**
+
+$$
+A_1 = \sigma_1u_1v_1^T = 5 \cdot \frac{1}{\sqrt2}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \cdot \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 & 0 \end{pmatrix} = \begin{pmatrix} 2{,}5 & 2{,}5 & 0 \\ 2{,}5 & 2{,}5 & 0 \end{pmatrix}.
+$$
+
+$A - A_1 = \begin{pmatrix} 0{,}5 & -0{,}5 & 2 \\ -0{,}5 & 0{,}5 & -2 \end{pmatrix}$, có $\|A - A_1\|_F^2 = 4 \cdot 0{,}25 + 2 \cdot 4 = 9 = \sigma_2^2$. Kiểm tra chuẩn: $\|A\|_F^2 = 9 + 4 + 4 + 4 + 9 + 4 = 34 = 25 + 9$. Sai số tương đối $\dfrac{3}{\sqrt{34}} \approx 51{,}4\%$: lớp thứ nhất giữ được $\dfrac{25}{34} \approx 73{,}5\%$ "năng lượng" $\|A\|_F^2$.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận hạng 1 và bốn không gian con">
+
+Tìm SVD đầy đủ của $A = \begin{pmatrix} 2 & 2 \\ 1 & 1 \\ 2 & 2 \end{pmatrix}$ và đọc ra bốn không gian con.
+
+**Lời giải.** $A^TA = \begin{pmatrix} 9 & 9 \\ 9 & 9 \end{pmatrix}$ có trị riêng $18$ và $0$: hạng 1, $\sigma_1 = 3\sqrt2$, $\sigma_2 = 0$. $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
+
+$u_1 = \dfrac{Av_1}{3\sqrt2} = \dfrac{1}{3\sqrt2} \cdot \dfrac{1}{\sqrt2}(4, 2, 4) = \frac13(2, 1, 2)$. Bổ sung $u_2, u_3$ vuông góc với $(2, 1, 2)$, trực chuẩn: $u_2 = \frac{1}{\sqrt2}(1, 0, -1)$, $u_3 = \frac{1}{3\sqrt2}(1, -4, 1)$ (kiểm tra $2 - 4 + 2 = 0$ và $1 - 1 = 0$).
+
+$$
+A = \begin{pmatrix} \frac23 & \frac{1}{\sqrt2} & \frac{1}{3\sqrt2} \\ \frac13 & 0 & -\frac{4}{3\sqrt2} \\ \frac23 & -\frac{1}{\sqrt2} & \frac{1}{3\sqrt2} \end{pmatrix}\begin{pmatrix} 3\sqrt2 & 0 \\ 0 & 0 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} \frac{1}{\sqrt2} & \frac{1}{\sqrt2} \\ -\frac{1}{\sqrt2} & \frac{1}{\sqrt2} \end{pmatrix} = 3\sqrt2\, u_1v_1^T.
+$$
+
+Bốn không gian con: $\operatorname{Im} A = \operatorname{span}(u_1)$ (mọi cột tỉ lệ với $(2, 1, 2)$); $\operatorname{Ker} A^T = \operatorname{span}(u_2, u_3)$, mặt phẳng $2y_1 + y_2 + 2y_3 = 0$; không gian hàng $= \operatorname{span}(v_1)$; $\operatorname{Ker} A = \operatorname{span}(v_2)$, đường $x_1 + x_2 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="PCA bằng tay cho năm điểm">
+
+Dữ liệu 5 mẫu, 2 đặc trưng: $(1, 1), (3, 3), (4, 3), (5, 5), (7, 3)$. Tìm các thành phần chính, tỉ lệ phương sai giải thích và điểm số trên PC1; nối với SVD của $X_c$.
+
+**Lời giải.** Trung bình $\bar x = (4, 3)$. Ma trận đã trừ trung bình và hiệp phương sai:
+
+$$
+X_c = \begin{pmatrix} -3 & -2 \\ -1 & 0 \\ 0 & 0 \\ 1 & 2 \\ 3 & 0 \end{pmatrix}, \qquad X_c^TX_c = \begin{pmatrix} 20 & 8 \\ 8 & 8 \end{pmatrix}, \qquad S = \frac14X_c^TX_c = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}.
+$$
+
+$S$ có $\operatorname{tr} = 7$, $\det = 6$: $\lambda_1 = 6$, $\lambda_2 = 1$. Vectơ riêng: $w_1 = \frac{1}{\sqrt5}(2, 1)$, $w_2 = \frac{1}{\sqrt5}(-1, 2)$.
+
+- PC1 theo hướng $(2, 1)$, phương sai $6$; PC2 theo $(-1, 2)$, phương sai $1$. PC1 giải thích $\frac67 \approx 85{,}7\%$ tổng phương sai.
+- Điểm số trên PC1: $X_cw_1 = \frac{1}{\sqrt5}(-8, -2, 0, 4, 6)$. Kiểm tra: phương sai mẫu $\frac{1}{4} \cdot \frac{64 + 4 + 0 + 16 + 36}{5} = \frac{120}{20} = 6 = \lambda_1$.
+- Theo SVD: $X_c$ có giá trị kỳ dị $\sigma_k = \sqrt{(n - 1)\lambda_k}$, tức $\sigma_1 = \sqrt{24} = 2\sqrt6$, $\sigma_2 = 2$; vectơ kỳ dị phải chính là $w_1, w_2$.
+
+Giảm từ 2 chiều xuống 1 chiều: thay mỗi điểm bằng một số (điểm số PC1), và tái tạo $\bar x + (\text{điểm số})\,w_1$ mất đúng $\frac17$ phương sai.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Giá trị kỳ dị lớn nhất của $A = \begin{pmatrix} 3 & 0 \\ 0 & -5 \end{pmatrix}$ bằng bao nhiêu?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 9 & 0 \\ 0 & 25 \end{pmatrix}$, trị riêng $25$ và $9$.
+
+**Bước 2.** $\sigma_1 = \sqrt{25} = 5$, $\sigma_2 = 3$. (Giá trị kỳ dị luôn không âm; với ma trận chéo chúng là trị tuyệt đối các phần tử chéo, xếp giảm dần. SVD: $A = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}\begin{pmatrix} 5 & 0 \\ 0 & 3 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Ma trận $A$ cỡ $4 \times 3$ có các giá trị kỳ dị $7, 2, 0$. Hạng của $A$ là bao nhiêu?
+
+<TracNghiem lua_chon={["1", "2", "3", "4"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Số giá trị kỳ dị dương bằng hạng (vì $A^TA$ có hạng bằng hạng của $A$ và hạng của ma trận đối xứng bằng số trị riêng khác 0).
+
+**Bước 2.** Có hai giá trị dương ($7$ và $2$): hạng của $A$ bằng $2$. Hạt nhân của $A$ có số chiều $3 - 2 = 1$, sinh bởi $v_3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Ma trận $A$ có các giá trị kỳ dị $3$ và $4$. Tính $\|A\|_F$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $\|A\|_F^2 = \sigma_1^2 + \sigma_2^2 = 16 + 9 = 25$.
+
+**Bước 2.** $\|A\|_F = 5$. (Chuẩn phổ thì bằng $\sigma_1 = 4$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm SVD của $A = \begin{pmatrix} 2 & 2 \\ -1 & 1 \end{pmatrix}$. Nhập $\sigma_1$.
+
+<DapSo gia_tri="2*sqrt(2)" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 5 & 3 \\ 3 & 5 \end{pmatrix}$, trị riêng $8$ (vectơ riêng $(1, 1)$) và $2$ (vectơ riêng $(-1, 1)$). $\sigma_1 = 2\sqrt2$, $\sigma_2 = \sqrt2$.
+
+**Bước 2.** $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
+
+**Bước 3.** $u_1 = \dfrac{Av_1}{2\sqrt2} = \dfrac{1}{2\sqrt2} \cdot \dfrac{1}{\sqrt2}(4, 0) = (1, 0)$; $u_2 = \dfrac{Av_2}{\sqrt2} = \dfrac{1}{\sqrt2} \cdot \dfrac{1}{\sqrt2}(0, 2) = (0, 1)$.
+
+**Kết luận.**
+
+$$
+A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}\begin{pmatrix} 2\sqrt2 & 0 \\ 0 & \sqrt2 \end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}.
+$$
+
+Kiểm tra $\sigma_1\sigma_2 = 4 = \det A$. Hình học: quay $-45^\circ$ rồi kéo dãn hai trục, không cần quay lần hai ($U = I$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh: (a) mọi giá trị kỳ dị của ma trận trực giao $Q$ đều bằng 1; (b) giá trị kỳ dị của $cA$ là $|c|\sigma_i$; (c) $A$ và $A^T$ có cùng các giá trị kỳ dị dương.
+
+<LoiGiai>
+
+**(a)** $Q^TQ = I$ có mọi trị riêng bằng 1, nên mọi $\sigma_i = 1$. (Hình học: phép quay không kéo dãn hướng nào.)
+
+**(b)** $(cA)^T(cA) = c^2A^TA$ có trị riêng $c^2\lambda_i$, căn bậc hai là $|c|\sqrt{\lambda_i} = |c|\sigma_i$.
+
+**(c)** Từ $A = U\Sigma V^T$ suy ra $A^T = V\Sigma^TU^T$, cũng là một SVD (với $V$, $U$ trực giao và $\Sigma^T$ có cùng các số $\sigma_i$ trên đường chéo). Cách khác: $A^TA$ và $AA^T$ có cùng các trị riêng khác 0 (tính chất bốn không gian con).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Với $A$ ở bài tập 4, tìm xấp xỉ hạng 1 tốt nhất $A_1$ và tính $\|A - A_1\|_F$.
+
+<DapSo gia_tri="sqrt(2)" />
+
+<LoiGiai>
+
+**Bước 1.** $A_1 = \sigma_1u_1v_1^T = 2\sqrt2 \begin{pmatrix} 1 \\ 0 \end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 2 \\ 0 & 0 \end{pmatrix}$.
+
+**Bước 2.** $A - A_1 = \begin{pmatrix} 0 & 0 \\ -1 & 1 \end{pmatrix}$, $\|A - A_1\|_F = \sqrt{1 + 1} = \sqrt2$.
+
+**Kiểm tra.** Theo Eckart–Young, sai số bằng $\sigma_2 = \sqrt2$. Đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm SVD đầy đủ của $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{pmatrix}$.
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, trị riêng $3$ và $1$: $\sigma_1 = \sqrt3$, $\sigma_2 = 1$; $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
+
+**Bước 2.** $u_1 = \dfrac{Av_1}{\sqrt3} = \dfrac{1}{\sqrt6}(2, 1, 1)$, $u_2 = \dfrac{Av_2}{1} = \dfrac{1}{\sqrt2}(0, 1, -1)$.
+
+**Bước 3.** $u_3$ đơn vị vuông góc với $u_1, u_2$: giải $A^Ty = 0$, tức $y_1 + y_3 = 0$ và $y_1 + y_2 = 0$, được $y = (1, -1, -1)$; $u_3 = \frac{1}{\sqrt3}(1, -1, -1)$.
+
+**Kết luận.**
+
+$$
+A = \begin{pmatrix} \frac{2}{\sqrt6} & 0 & \frac{1}{\sqrt3} \\ \frac{1}{\sqrt6} & \frac{1}{\sqrt2} & -\frac{1}{\sqrt3} \\ \frac{1}{\sqrt6} & -\frac{1}{\sqrt2} & -\frac{1}{\sqrt3} \end{pmatrix}\begin{pmatrix} \sqrt3 & 0 \\ 0 & 1 \\ 0 & 0 \end{pmatrix}\frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ -1 & 1 \end{pmatrix}.
+$$
+
+Kiểm tra cột 1 của $U\Sigma V^T$: $\sqrt3 \cdot \frac{2}{\sqrt6} \cdot \frac{1}{\sqrt2} + 0 = 1$, đúng $a_{11}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm $\max_{\|x\| = 1}\|Ax\|$ với $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$ và một vectơ $x$ đạt giá trị đó. Nhập giá trị lớn nhất.
+
+<DapSo gia_tri="3*sqrt(5)" />
+
+<LoiGiai>
+
+**Bước 1.** $\|Ax\|^2 = x^T(A^TA)x$, nên theo thương Rayleigh, $\max_{\|x\| = 1}\|Ax\|^2 = \lambda_{\max}(A^TA)$.
+
+**Bước 2.** $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$ có $\lambda_{\max} = 45$ với vectơ riêng $(1, 1)$.
+
+**Kết luận.** $\max\|Ax\| = \sqrt{45} = 3\sqrt5 \approx 6{,}71$, đạt tại $x = \frac{1}{\sqrt2}(1, 1)$: $Ax = \frac{1}{\sqrt2}(3, 9)$, $\|Ax\| = \frac{\sqrt{90}}{\sqrt2} = \sqrt{45}$. Đây là $\sigma_1$ (Ví dụ 1).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Một bộ dữ liệu hai đặc trưng có ma trận hiệp phương sai mẫu $S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$. Tìm hướng của thành phần chính thứ nhất và tỉ lệ phương sai nó giải thích. Nhập tỉ lệ (dạng phân số).
+
+<DapSo gia_tri="6/7" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{tr} S = 7$, $\det S = 6$: $\lambda^2 - 7\lambda + 6 = 0$, $\lambda_1 = 6$, $\lambda_2 = 1$.
+
+**Bước 2.** $S - 6I = \begin{pmatrix} -1 & 2 \\ 2 & -4 \end{pmatrix}$, vectơ riêng $(2, 1)$: PC1 theo hướng $w_1 = \frac{1}{\sqrt5}(2, 1)$, phương sai $6$.
+
+**Bước 3.** Tỉ lệ $\dfrac{6}{6 + 1} = \dfrac67 \approx 85{,}7\%$. (Tổng phương sai bằng vết của $S$: $5 + 2 = 7$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Cho $A$ vuông cấp $n$ với SVD $A = U\Sigma V^T$. Chứng minh $|\det A| = \sigma_1\sigma_2\cdots\sigma_n$; $A$ khả nghịch khi và chỉ khi $\sigma_n > 0$, khi đó $A^{-1} = V\Sigma^{-1}U^T$ và các giá trị kỳ dị của $A^{-1}$ là $1/\sigma_n \ge \dots \ge 1/\sigma_1$.
+
+<LoiGiai>
+
+**Bước 1.** $\det Q = \pm1$ với $Q$ trực giao (vì $(\det Q)^2 = \det(Q^TQ) = 1$). Do đó $|\det A| = |\det U|\,\det\Sigma\,|\det V^T| = \sigma_1\cdots\sigma_n$.
+
+**Bước 2.** $A$ khả nghịch $\iff \det A \ne 0 \iff$ mọi $\sigma_i > 0 \iff \sigma_n > 0$ (vì $\sigma_n$ nhỏ nhất).
+
+**Bước 3.** Khi đó $(V\Sigma^{-1}U^T)(U\Sigma V^T) = V\Sigma^{-1}\Sigma V^T = I$, nên $A^{-1} = V\Sigma^{-1}U^T$.
+
+**Bước 4.** Đây là một SVD của $A^{-1}$ (vai trò $U$, $V$ đổi chỗ) với đường chéo $1/\sigma_1 \le \dots \le 1/\sigma_n$; xếp lại giảm dần (đổi thứ tự cột của $U$, $V$ tương ứng) được giá trị kỳ dị $1/\sigma_n \ge \dots \ge 1/\sigma_1$.
+
+**Ý nghĩa.** Tỉ số $\sigma_1/\sigma_n$ gọi là **số điều kiện** của $A$: khi nó rất lớn, giải $Ax = b$ rất nhạy với sai số của $b$ (một hướng bị co lại mạnh, nghịch đảo phải kéo dãn mạnh theo hướng đó).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Với $A = U_r\Sigma_rV_r^T$ (SVD rút gọn, hạng $r$), đặt $A^+ = V_r\Sigma_r^{-1}U_r^T$ (**giả nghịch đảo** Moore–Penrose). Chứng minh với mọi $b \in \mathbb R^m$, $x^+ = A^+b$ thoả phương trình chuẩn $A^TAx = A^Tb$, tức $x^+$ là một nghiệm bình phương tối thiểu của $Ax = b$; và $x^+$ nằm trong không gian hàng của $A$.
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = V_r\Sigma_rU_r^TU_r\Sigma_rV_r^T = V_r\Sigma_r^2V_r^T$ (vì $U_r^TU_r = I_r$).
+
+**Bước 2.** $A^TAx^+ = V_r\Sigma_r^2V_r^T \cdot V_r\Sigma_r^{-1}U_r^Tb = V_r\Sigma_r^2\Sigma_r^{-1}U_r^Tb = V_r\Sigma_rU_r^Tb$ (vì $V_r^TV_r = I_r$).
+
+**Bước 3.** $A^Tb = V_r\Sigma_rU_r^Tb$. Hai vế bằng nhau: $x^+$ thoả phương trình chuẩn, nên là nghiệm bình phương tối thiểu (xem <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />).
+
+**Bước 4.** $x^+ = V_r(\Sigma_r^{-1}U_r^Tb)$ là tổ hợp tuyến tính của $v_1, \dots, v_r$, cơ sở của không gian hàng. Hệ quả: khi phương trình chuẩn có vô số nghiệm (cột của $A$ phụ thuộc), mọi nghiệm có dạng $x^+ + z$ với $z \in \operatorname{Ker} A$, và vì $x^+ \perp z$, $\|x^+ + z\|^2 = \|x^+\|^2 + \|z\|^2$: $x^+$ là nghiệm bình phương tối thiểu có **độ dài nhỏ nhất**. Đây là cách các thư viện số giải hồi quy khi ma trận thiết kế suy biến.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Cho các điểm $x_1, \dots, x_n \in \mathbb R^p$ có trung bình $0$ (đã trừ trung bình), xếp thành hàng của $X_c$. Với đường thẳng qua gốc theo hướng đơn vị $w$, gọi $d_i$ là khoảng cách từ $x_i$ tới đường thẳng. Chứng minh
+
+$$
+\sum_{i=1}^n d_i^2 = \|X_c\|_F^2 - (n - 1)\,w^TSw,
+$$
+
+và suy ra đường thẳng làm tổng bình phương khoảng cách vuông góc nhỏ nhất có hướng là thành phần chính thứ nhất $v_1$, với giá trị nhỏ nhất $\sigma_2^2 + \dots + \sigma_p^2$.
+
+<LoiGiai>
+
+**Bước 1 (Pythagore).** Hình chiếu của $x_i$ lên đường thẳng là $(x_i \cdot w)w$, phần vuông góc có độ dài $d_i$, nên $\|x_i\|^2 = (x_i \cdot w)^2 + d_i^2$.
+
+**Bước 2 (cộng lại).** $\sum d_i^2 = \sum\|x_i\|^2 - \sum(x_i \cdot w)^2 = \|X_c\|_F^2 - \|X_cw\|^2$. Mà $\|X_cw\|^2 = w^TX_c^TX_cw = (n - 1)w^TSw$.
+
+**Bước 3 (cực tiểu).** $\|X_c\|_F^2$ không phụ thuộc $w$, nên cực tiểu $\sum d_i^2$ tương đương cực đại $w^TSw$ trên $\|w\| = 1$. Theo thương Rayleigh, cực đại đạt tại vectơ riêng ứng với trị riêng lớn nhất của $S$, tức $v_1$ (định lý PCA), với $w^TSw = \lambda_1 = \sigma_1^2/(n - 1)$.
+
+**Bước 4 (giá trị).** $\min\sum d_i^2 = \sum_k\sigma_k^2 - \sigma_1^2 = \sigma_2^2 + \dots + \sigma_p^2$, khớp với sai số $\|X_c - A_1\|_F^2$ của xấp xỉ hạng 1 trong định lý Eckart–Young: mỗi hàng của $A_1 = \sigma_1u_1v_1^T$ chính là hình chiếu của $x_i$ lên đường thẳng theo $v_1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm giá trị kỳ dị với trị riêng">
+
+Giá trị kỳ dị là căn bậc hai trị riêng của $A^TA$, không phải trị riêng của $A$. Với $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pmatrix}$, trị riêng là $3$, $5$ nhưng giá trị kỳ dị là $3\sqrt5$, $\sqrt5$. Hai khái niệm chỉ trùng (sai khác dấu) khi $A$ đối xứng. Giá trị kỳ dị luôn không âm và có cho mọi ma trận chữ nhật.
+
+</SaiLam>
+
+<SaiLam tieu_de="tìm U và V riêng rẽ từ AAᵀ và AᵀA">
+
+Mỗi vectơ riêng chỉ xác định sai khác dấu. Nếu chọn $u_i$ từ $AA^T$ và $v_i$ từ $A^TA$ một cách độc lập, có thể được $Av_i = -\sigma_iu_i$ và tích $U\Sigma V^T$ không bằng $A$. Cách an toàn: tìm $V$ trước, rồi đặt $u_i = Av_i/\sigma_i$; luôn kiểm tra lại $AV = U\Sigma$.
+
+</SaiLam>
+
+<SaiLam tieu_de="Σ sai cỡ hoặc σ không xếp giảm dần">
+
+Trong SVD đầy đủ, $\Sigma$ có **cùng cỡ** $m \times n$ với $A$ (ví dụ $2 \times 3$ ở Ví dụ 2), không phải vuông. Các $\sigma_i$ xếp giảm dần và thứ tự cột của $U$, $V$ phải đổi theo. Xếp sai thứ tự làm hỏng ý nghĩa "giữ $k$ lớp đầu" của xấp xỉ hạng thấp.
+
+</SaiLam>
+
+<SaiLam tieu_de="chạy PCA mà quên trừ trung bình hoặc quên chuẩn hoá">
+
+SVD của $X$ chưa trừ trung bình cho $v_1$ chỉ gần hướng từ gốc tới tâm dữ liệu, không phải hướng trải rộng nhất. Và khi các cột có đơn vị khác nhau, đổi đơn vị (mét sang centimét) làm thay đổi PC1: hãy chuẩn hoá từng cột trước khi so sánh.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng xấp xỉ hạng k là giữ k hàng hay k cột lớn nhất">
+
+$A_k$ không phải là xoá bớt hàng, cột hay phần tử nhỏ của $A$: mỗi lớp $\sigma_iu_iv_i^T$ trải trên **toàn bộ** ma trận. Trong minh hoạ, ngay $A_1$ đã có mọi ô khác 0 dù ảnh gốc nhiều ô bằng 0.
+
+</SaiLam>
