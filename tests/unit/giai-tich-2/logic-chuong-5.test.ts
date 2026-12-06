@@ -18,6 +18,7 @@ import {
   thongLuongQuaDuong,
   tichPhanKep,
   bienMien,
+  type Mien,
   kiemGreen,
   TRUONG_MAU,
   DUONG_MAU,
@@ -187,11 +188,12 @@ describe('tích phân kép trên miền và biên định hướng dương', () 
   });
   it('biên của miền đi ngược chiều kim đồng hồ: ∮ x dy = diện tích', () => {
     const F = bienDichTruong2('0', 'x');
-    for (const mien of [
+    const ds: Mien[] = [
       { loai: 'tron', tam: [0.5, 0.2], R: 1.5 },
       { loai: 'chu-nhat', x: [0, 2], y: [0, 3] },
       { loai: 'elip', tam: [0, 0], a: 2, b: 1 },
-    ] as const) {
+    ];
+    for (const mien of ds) {
       expect(tichPhanDuongLoai2(F, bienMien(mien))).toBeCloseTo(tichPhanKep(() => 1, mien), 4);
     }
   });

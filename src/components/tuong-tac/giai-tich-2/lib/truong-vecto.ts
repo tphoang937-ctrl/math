@@ -254,3 +254,50 @@ export const DUONG_MAU: DuongMau[] = [
   { id: 'tron', ten: 'Đường tròn r = 2 (ngược chiều kim đồng hồ)', r: (t) => [2 * Math.cos(t), 2 * Math.sin(t)], t: [0, 2 * Math.PI], kin: true },
   { id: 'tron-lech', ten: 'Đường tròn tâm (1,5; 0), r = 1 (không bao gốc)', r: (t) => [1.5 + Math.cos(t), Math.sin(t)], t: [0, 2 * Math.PI], kin: true },
 ];
+
+export interface MuiTen {
+  /** gốc (tâm ô) */
+  p: Diem2;
+  /** ngọn, đã co để mũi tên dài nhất bằng 0,8 cỡ ô */
+  q: Diem2;
+  doLon: number;
+}
+
+/** Lưới n × n mũi tên của trường (đặt ở tâm ô), độ dài tỉ lệ với độ lớn; bỏ điểm trường không xác định. */
+export function luoiMuiTen(F: Truong2, xr: Diem2, yr: Diem2, n: number): MuiTen[] {
+  const hx = (xr[1] - xr[0]) / n;
+  const hy = (yr[1] - yr[0]) / n;
+  const tho: { p: Diem2; v: Diem2; d: number }[] = [];
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) {
+      const p: Diem2 = [xr[0] + (i + 0.5) * hx, yr[0] + (j + 0.5) * hy];
+      const v = F(p[0], p[1]);
+      if (v.every(Number.isFinite)) tho.push({ p, v, d: Math.hypot(v[0], v[1]) });
+    }
+  const max = Math.max(1e-12, ...tho.map((m) => m.d));
+  const k = (0.8 * Math.min(hx, hy)) / max;
+  return tho.map(({ p, v, d }) => ({ p, q: [p[0] + k * v[0], p[1] + k * v[1]], doLon: d }));
+}
+
+export interface LuoiGiaTri {
+  o: { x: Diem2; y: Diem2; v: number }[];
+  maxAbs: number;
+}
+
+/** Chia khung thành n × n ô, mỗi ô mang giá trị g tại tâm (để tô màu div hoặc rot). */
+export function luoiGiaTri(g: Ham2, xr: Diem2, yr: Diem2, n: number): LuoiGiaTri {
+  const hx = (xr[1] - xr[0]) / n;
+  const hy = (yr[1] - yr[0]) / n;
+  const o: LuoiGiaTri['o'] = [];
+  let maxAbs = 0;
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < n; j++) {
+      const x: Diem2 = [xr[0] + i * hx, xr[0] + (i + 1) * hx];
+      const y: Diem2 = [yr[0] + j * hy, yr[0] + (j + 1) * hy];
+      const v = g((x[0] + x[1]) / 2, (y[0] + y[1]) / 2);
+      if (!Number.isFinite(v)) continue;
+      o.push({ x, y, v });
+      maxAbs = Math.max(maxAbs, Math.abs(v));
+    }
+  return { o, maxAbs };
+}
