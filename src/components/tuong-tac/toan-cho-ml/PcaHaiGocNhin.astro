@@ -1,0 +1,7 @@
+---
+import C, { type PcaHaiGocNhinProps } from './PcaHaiGocNhin';
+import './toan-cho-ml.css';
+type Props = PcaHaiGocNhinProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="PcaHaiGocNhin"><C client:visible {...props} /></div>
