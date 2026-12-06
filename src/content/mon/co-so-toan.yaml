@@ -1,37 +1,47 @@
-# Cấu trúc môn: chương → bài. Thứ tự trong file là thứ tự học, đi từ dễ tới khó
+# Lộ trình môn Cơ sở toán (Tập hợp – Lôgic). Đề cương cho người đọc: src/content/bai/co-so-toan/DE-CUONG.md.
+# Thứ tự trong file là thứ tự học, đi từ dễ tới khó
 # (do_kho của chương trong môn, và của bài trong chương, không được giảm).
 # tien_quyet: id đầy đủ mon/chuong/bai của bài cần học trước (có thể khác môn).
+# Giữ nguyên các id môn khác đang tham chiếu: logic/luong-tu, tap-hop/tap-hop-va-phep-toan,
+# anh-xa/anh-xa, anh-xa/don-toan-song-anh, anh-xa/luc-luong, so-thuc/truong-so-thuc.
 ten: Cơ sở toán học
 ten_ngan: Cơ sở toán
-mo_ta: Logic, tập hợp, ánh xạ, quan hệ và số thực – ngôn ngữ chung của mọi môn toán phía sau.
+mo_ta: Lôgic mệnh đề và lượng từ, các phương pháp chứng minh, tập hợp, quan hệ, ánh xạ, lực lượng và số thực – ngôn ngữ chung của mọi môn toán phía sau.
 thu_tu: 1
 nhom: nen-tang
 chuong:
   - id: logic
-    ten: Logic mệnh đề và lượng từ
+    ten: Lôgic mệnh đề, lượng từ và chứng minh
     do_kho: 1
     bai:
-      - { id: menh-de, ten: Mệnh đề và các phép toán logic, do_kho: 1 }
-      - { id: luong-tu, ten: Lượng từ với mọi và tồn tại, do_kho: 1, tien_quyet: [co-so-toan/logic/menh-de] }
-      - { id: phuong-phap-chung-minh, ten: Các phương pháp chứng minh, do_kho: 2, tien_quyet: [co-so-toan/logic/luong-tu] }
-      - { id: quy-nap, ten: Quy nạp toán học, do_kho: 2, tien_quyet: [co-so-toan/logic/phuong-phap-chung-minh] }
+      - { id: menh-de, ten: Mệnh đề và các phép toán lôgic, do_kho: 1 }
+      - { id: tuong-duong-logic, ten: "Công thức, tương đương lôgic và luật lôgic", do_kho: 1, tien_quyet: [co-so-toan/logic/menh-de] }
+      - { id: luong-tu, ten: Hàm mệnh đề và lượng từ, do_kho: 1, tien_quyet: [co-so-toan/logic/tuong-duong-logic] }
+      - { id: phuong-phap-chung-minh, ten: Suy luận và các phương pháp chứng minh, do_kho: 2, tien_quyet: [co-so-toan/logic/tuong-duong-logic, co-so-toan/logic/luong-tu] }
+      - { id: quy-nap, ten: Số tự nhiên và quy nạp toán học, do_kho: 2, tien_quyet: [co-so-toan/logic/phuong-phap-chung-minh] }
   - id: tap-hop
-    ten: Tập hợp và quan hệ
+    ten: Tập hợp
     do_kho: 1
     bai:
-      - { id: tap-hop-va-phep-toan, ten: Tập hợp và các phép toán, do_kho: 1, tien_quyet: [co-so-toan/logic/menh-de] }
-      - { id: tich-descartes, ten: Tích Descartes, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
-      - { id: quan-he, ten: Quan hệ tương đương và quan hệ thứ tự, do_kho: 2, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
+      - { id: tap-hop-va-phep-toan, ten: Tập hợp và các phép toán tập hợp, do_kho: 1, tien_quyet: [co-so-toan/logic/luong-tu, co-so-toan/logic/phuong-phap-chung-minh] }
+      - { id: khoang-bat-phuong-trinh, ten: "Tập số, khoảng và tập nghiệm bất phương trình", do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan] }
+      - { id: tich-descartes, ten: Tập các tập con và tích Descartes, do_kho: 2, tien_quyet: [co-so-toan/tap-hop/tap-hop-va-phep-toan, co-so-toan/logic/quy-nap] }
+  - id: quan-he
+    ten: Quan hệ
+    do_kho: 2
+    bai:
+      - { id: quan-he-hai-ngoi, ten: Quan hệ hai ngôi và các tính chất, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
+      - { id: quan-he-tuong-duong, ten: "Quan hệ tương đương, lớp tương đương và tập thương", do_kho: 2, tien_quyet: [co-so-toan/quan-he/quan-he-hai-ngoi] }
+      - { id: quan-he-thu-tu, ten: Quan hệ thứ tự và biểu đồ Hasse, do_kho: 2, tien_quyet: [co-so-toan/quan-he/quan-he-hai-ngoi] }
   - id: anh-xa
     ten: Ánh xạ
     do_kho: 2
     bai:
-      - { id: anh-xa, ten: Ánh xạ, ảnh và nghịch ảnh, do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
-      - { id: don-toan-song-anh, ten: Đơn ánh, toàn ánh, song ánh và ánh xạ ngược, do_kho: 2, tien_quyet: [co-so-toan/anh-xa/anh-xa] }
-      - { id: luc-luong, ten: Lực lượng của tập hợp, tập đếm được, do_kho: 3, tien_quyet: [co-so-toan/anh-xa/don-toan-song-anh] }
+      - { id: anh-xa, ten: "Ánh xạ, ảnh, tạo ảnh và ánh xạ hợp", do_kho: 1, tien_quyet: [co-so-toan/tap-hop/tich-descartes] }
+      - { id: don-toan-song-anh, ten: "Đơn ánh, toàn ánh, song ánh và ánh xạ ngược", do_kho: 2, tien_quyet: [co-so-toan/anh-xa/anh-xa] }
+      - { id: luc-luong, ten: "Lực lượng của tập hợp, tập đếm được và không đếm được", do_kho: 3, tien_quyet: [co-so-toan/anh-xa/don-toan-song-anh, co-so-toan/quan-he/quan-he-tuong-duong, co-so-toan/logic/quy-nap] }
   - id: so-thuc
-    ten: Số thực và số phức
+    ten: Số thực
     do_kho: 2
     bai:
-      - { id: truong-so-thuc, ten: Tiên đề số thực, cận trên đúng và cận dưới đúng, do_kho: 2, tien_quyet: [co-so-toan/logic/luong-tu, co-so-toan/tap-hop/quan-he] }
-      - { id: so-phuc, ten: Số phức, do_kho: 2, tien_quyet: [co-so-toan/so-thuc/truong-so-thuc] }
+      - { id: truong-so-thuc, ten: "Tiên đề số thực, cận trên đúng và cận dưới đúng", do_kho: 2, tien_quyet: [co-so-toan/logic/luong-tu, co-so-toan/quan-he/quan-he-thu-tu, co-so-toan/tap-hop/khoang-bat-phuong-trinh] }

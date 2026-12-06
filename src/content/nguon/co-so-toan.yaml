@@ -1,0 +1,61 @@
+# Danh mục nguồn của môn Cơ sở toán (Tập hợp – Lôgic).
+# Chỉ ghi tên file và đường dẫn thư mục (dạng chữ); không ghi liên kết Drive, không đưa file vào repo.
+# Tất cả là tài liệu riêng của chủ dự án (so_huu: chu-du-an), nằm trong một thư mục ôn tập
+# đồng bộ từ máy tính lên Drive; tên thư mục gốc được thay bằng mô tả "(thư mục ôn tập Cơ sở toán)".
+# Đã đối chiếu với danh mục Drive ngày 2026-12-06.
+- id: co-so-toan-giao-trinh
+  ten: "Giáo trình Cơ sở toán 1.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản scan 67 trang, không có lớp chữ. Chương 1 (tr. 6–35): tập hợp, quan hệ, ánh xạ; Chương 2 (tr. 36–62): lôgic mệnh đề, hàm mệnh đề và lượng từ, suy luận và chứng minh; bài tập ôn tập tr. 63–67. Số trang lấy theo bảng đối chiếu trong bộ ghi chú ôn tập."
+- id: co-so-toan-on-tap
+  ten: "README.md (bản đồ 8 dạng bài) cùng các thư mục 1_Phép toán tập hợp … 8_Quy nạp và suy luận, mỗi thư mục gồm README.md, Lý thuyết.md, Bài tập.md"
+  loai: bai-tap
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Ôn tập"
+  trang_thai: da-xac-minh
+  ghi_chu: "Ghi chú Markdown của chủ dự án theo từng dạng bài, có số trang giáo trình; dùng làm mục lục cho giáo trình bản scan."
+- id: co-so-toan-bai-tap-on-tap
+  ten: "Bài tập ôn tập giáo trình.md"
+  loai: bai-tap
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Ôn tập"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bài tập ôn tập cuối giáo trình (tr. 63–67), phân nhóm theo 8 dạng bài."
+- id: co-so-toan-de-2014-2015
+  ten: "Đề 2014-2015.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản gõ lại kèm lời giải: Đề 2014-2015.md trong Ôn tập / Đề thi và lời giải."
+- id: co-so-toan-de-2016-2017
+  ten: "Đề 2016-2017.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản gõ lại kèm lời giải: Đề 2016-2017.md trong Ôn tập / Đề thi và lời giải."
+- id: co-so-toan-de-2018-2019
+  ten: "Đề 2018-2019.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản gõ lại kèm lời giải: Đề 2018-2019.md trong Ôn tập / Đề thi và lời giải."
+- id: co-so-toan-de-2023-2024
+  ten: "Đề 2023-2024.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản gõ lại kèm lời giải: Đề 2023-2024.md trong Ôn tập / Đề thi và lời giải."
+- id: co-so-toan-de-2024-2025
+  ten: "Đề 2024-2025.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  duong_dan_drive: "Documents / (thư mục ôn tập Cơ sở toán) / Tài liệu tham khảo"
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản gõ lại kèm lời giải: Đề 2024-2025.md trong Ôn tập / Đề thi và lời giải."
