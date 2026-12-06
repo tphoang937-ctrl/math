@@ -1,49 +1,74 @@
 # Danh mục nguồn của môn Lý thuyết xác suất (id bắt đầu bằng "xac-suat-").
-# Mọi mục dưới đây thuộc thư viện Drive (của chủ dự án hoặc do người khác chia sẻ) nhưng chưa
-# đối chiếu với DANH-MUC-DRIVE.md, nên ghi so_huu: chia-se (chỉ tên file và môn, không liên kết)
-# và trang_thai: chua-xac-minh. Tên file đã được đọc trực tiếp trên Drive ngày 2026-12-06.
+# Đối chiếu với DANH-MUC-DRIVE.md (mục 6 "Lý thuyết xác suất") ngày 2026-12-06:
+# - thư viện riêng của chủ dự án (học phần 858005): so_huu: chu-du-an (repo công khai nên không ghi liên kết Drive, chỉ tên file và thư mục);
+# - thư viện đề thi do người khác chia sẻ: so_huu: chia-se, chỉ ghi tên file và thư mục.
 - id: xac-suat-durrett-elementary
-  ten: "Elementary Probability for Applications (R. Durrett) – file \"Elementary Probability for Applications.pdf\""
+  ten: "Elementary Probability for Applications.pdf"
   loai: sach
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 02 - Giáo trình và sách"
+  ghi_chu: "R. Durrett, bản 2.4 (2021), 6 chương. Sách bám sát nhất với môn xác suất nhập môn."
 - id: xac-suat-durrett-pte
-  ten: "Probability: Theory and Examples (R. Durrett) – file \"Probability- Theory and Examples.pdf\""
+  ten: "Probability- Theory and Examples.pdf"
   loai: sach
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 02 - Giáo trình và sách"
+  ghi_chu: "R. Durrett, bản 5 (2019), trình độ sau đại học (lý thuyết độ đo, luật số lớn, định lý giới hạn trung tâm)."
+- id: xac-suat-giao-trinh-nang-cao
+  ten: "Sách này coi lý thuyết thôi chứ bài tập không giống đâu.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 02 - Giáo trình và sách"
+  ghi_chu: "Giáo trình xác suất nâng cao tiếng Việt, 3 chương: cơ sở xác suất (σ-đại số, biến ngẫu nhiên, số đặc trưng), các định lý giới hạn, xác suất trên không gian Banach."
 - id: xac-suat-on-tap-2025-2026
-  ten: "Ghi chú \"Ôn tập của 2025-2026\" – học phần Lý thuyết xác suất (dặn dò cấu trúc đề thi)"
+  ten: "Ôn tập của 2025-2026"
   loai: khac
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương"
+  ghi_chu: "Google Docs: dặn dò ôn thi (đề hai phần cổ điển và hiện đại, mỗi phần 5 điểm), không có câu hỏi."
 - id: xac-suat-de-ck-2025-2026
-  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2025–2026, đề số 1 – file \"Cuối kì 2025-2026.pdf\""
+  ten: "Cuối kì 2025-2026.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương / 2025-2026"
+  ghi_chu: "Bản đánh máy lại, HK2, đề số 1, 90 phút."
 - id: xac-suat-de-ck-2024-2025
-  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2024–2025, đề số 2 – file \"cuối kì 2024-2025.jpg\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  ten: "Cuối kì 2024-2025.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương / 2024-2025"
+  ghi_chu: "Bản đánh máy lại, HK2, đề số 2, 90 phút. Thư viện chia sẻ có ảnh chụp cùng đề (cuối kì 2024-2025.jpg, thư mục LÝ THUYẾT XÁC SUẤT / 2024-2025)."
 - id: xac-suat-de-gk-2024-2025
-  ten: "Đề kiểm tra giữa kỳ Lý thuyết xác suất 2024–2025 – file \"giữa kì 2024-2025\" (ảnh, thư mục LÝ THUYẾT XÁC SUẤT)"
+  ten: "Giữa kì 2024-2025.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương / 2024-2025"
+  ghi_chu: "Bản đánh máy lại; đầu đề không ghi học kỳ, mã đề, thời gian. Thư viện chia sẻ có ảnh chụp màn chiếu cùng đề (giữa kì 2024-2025)."
 - id: xac-suat-de-ck-2023-2024
-  ten: "Đề thi kết thúc học phần Lý thuyết xác suất, HK2 2023–2024, đề số 2 – file \"Cuối kì - 2023-2024.jpg\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  ten: "Cuối kì 2023-2024.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương / 2023-2024"
+  ghi_chu: "Bản đánh máy lại, HK2, đề số 2, 90 phút. Thư viện chia sẻ có ảnh chụp cùng đề (Cuối kì - 2023-2024.jpg)."
 - id: xac-suat-de-gk-2023-2024
-  ten: "Đề kiểm tra giữa kỳ Lý thuyết xác suất 2023–2024 – file \"Giữa kì -2023-2024.png\" (thư mục LÝ THUYẾT XÁC SUẤT)"
+  ten: "Giữa kì 2023-2024.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858005 - Lý thuyết xác suất / 04 - Đề thi và đề cương / 2023-2024"
+  ghi_chu: "Bản đánh máy lại; đầu đề không ghi học kỳ, mã đề, thời gian. Thư viện chia sẻ có ảnh chụp cùng đề (Giữa kì -2023-2024.png)."
 - id: xac-suat-de-xstk-ck-2022-2023
-  ten: "Đề thi kết thúc học phần Xác suất và thống kê Toán, HK2 2022–2023, đề số 02 – hai ảnh trang 1, 2 trong thư mục XÁC SUẤT THỐNG KÊ / TOÁN ỨNG DỤNG"
+  ten: "Đề thi kết thúc học phần Xác suất và thống kê Toán, HK2 2022–2023, đề số 02 (hai ảnh trang 1, 2)"
   loai: de-thi
   so_huu: chia-se
   trang_thai: chua-xac-minh
+  duong_dan_drive: "Thư viện chia sẻ / XÁC SUẤT THỐNG KÊ / TOÁN ỨNG DỤNG"
+  ghi_chu: "Thư viện đề do người khác chia sẻ: chỉ ghi tên và thư mục. Danh mục Drive chưa ghi rõ năm, mã đề của từng ảnh trong thư mục này; năm học và mã đề lấy từ đầu đề trên ảnh."

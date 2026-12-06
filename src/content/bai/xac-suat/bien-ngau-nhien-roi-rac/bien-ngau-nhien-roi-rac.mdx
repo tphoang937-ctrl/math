@@ -1,0 +1,361 @@
+---
+mo_ta: Biến ngẫu nhiên là quy tắc gán số cho mỗi kết quả của phép thử. Bảng phân phối của biến ngẫu nhiên rời rạc, hàm phân phối bậc thang, phân phối của g(X) và mốt.
+thoi_luong: 60
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 1, mục 1.4 Random variables, Expected value, tr. 15; Chương 3, mục 3.1 Distributions và 3.2 Distribution Functions, tr. 57–64"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, mục 1.2 Ánh xạ đo được và biến ngẫu nhiên; mục 1.3 Phân phối xác suất của biến ngẫu nhiên"
+cap_nhat: 2026-12-06
+---
+
+import BangPhanPhoi from '../../../../components/tuong-tac/xac-suat/BangPhanPhoi.tsx';
+
+## Trực giác
+
+Khi làm phép thử, ta thường không quan tâm tới toàn bộ kết quả mà chỉ để ý **một con số** gắn với nó: tung ba đồng xu thì đếm số mặt ngửa, ba xạ thủ bắn thì đếm số viên trúng, kiểm tra một lô hàng thì đếm số phế phẩm. Quy tắc "kết quả ↦ con số" đó gọi là **biến ngẫu nhiên**.
+
+- Trước khi làm phép thử, ta chưa biết biến ngẫu nhiên nhận giá trị nào; ta chỉ biết nó **có thể** nhận những giá trị nào và mỗi giá trị **khả năng bao nhiêu**.
+- Nếu các giá trị có thể liệt kê thành dãy (hữu hạn hoặc đếm được: $0, 1, 2, \dots$), ta gọi là biến ngẫu nhiên **rời rạc**. Toàn bộ thông tin về nó nằm trong một **bảng phân phối** hai dòng: giá trị và xác suất.
+- Cộng dồn các xác suất từ trái sang phải được **hàm phân phối** $F(x) = P(X \le x)$. Với biến rời rạc, đồ thị của $F$ là một cầu thang: bằng phẳng giữa hai giá trị, nhảy lên đúng bằng xác suất tại mỗi giá trị.
+
+Với người làm khoa học dữ liệu: một cột dữ liệu đếm (số lượt nhấp, số lỗi, số khách) chính là các lần quan sát của một biến ngẫu nhiên rời rạc; biểu đồ tần suất của cột đó là ước lượng của bảng phân phối.
+
+## Minh hoạ tương tác
+
+Chọn ví dụ "Số xạ thủ bắn trúng", chỉnh xác suất trúng của từng người và xem bảng phân phối thay đổi (tổng luôn bằng 1). Kéo thanh $t$ chạy từ trái sang phải: các ô được tô trong bảng là các giá trị không vượt quá $t$, tổng của chúng chính là $F(t)$; trên đồ thị bên phải, chấm đỏ leo theo bậc thang. Thử đặt $t$ đúng bằng một giá trị (ví dụ $t = 2$) và hơi nhỏ hơn ($t = 1{,}9$) để thấy bước nhảy.
+
+<BangPhanPhoi client:visible mau="ba-xa-thu" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="biến ngẫu nhiên">
+
+Cho không gian xác suất $(\Omega, \mathcal F, P)$. Một **biến ngẫu nhiên** là một hàm $X : \Omega \to \mathbb R$ sao cho với mọi số thực $x$, tập $\{\omega : X(\omega) \le x\}$ là một biến cố (thuộc $\mathcal F$). Ta viết gọn $\{X \le x\}$, $\{X = a\}$, $\{a < X \le b\}$ cho các biến cố tương ứng.
+
+</DinhNghia>
+
+Điều kiện "là biến cố" bảo đảm ta tính được xác suất của mọi câu hỏi kiểu "$X$ có nằm trong khoảng này không". Với không gian mẫu hữu hạn và $\mathcal F$ là mọi tập con, hàm nào cũng là biến ngẫu nhiên.
+
+<DinhNghia tieu_de="biến ngẫu nhiên rời rạc và bảng phân phối">
+
+$X$ là **biến ngẫu nhiên rời rạc** nếu tập giá trị của nó hữu hạn hoặc đếm được: $\{x_1, x_2, \dots\}$. Đặt $p_i = P(X = x_i)$. **Bảng phân phối** của $X$ là
+
+| $X$ | $x_1$ | $x_2$ | $\cdots$ |
+|---|---|---|---|
+| $P$ | $p_1$ | $p_2$ | $\cdots$ |
+
+với $p_i \ge 0$ và $\sum_i p_i = 1$. Khi đó với mọi tập $B \subset \mathbb R$: $P(X \in B) = \sum_{x_i \in B} p_i$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hàm phân phối">
+
+Hàm phân phối (hàm phân phối tích luỹ) của biến ngẫu nhiên $X$ là
+
+$$
+F(x) = P(X \le x), \qquad x \in \mathbb R .
+$$
+
+Với $X$ rời rạc: $F(x) = \sum_{x_i \le x} p_i$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của hàm phân phối">
+
+1. $0 \le F(x) \le 1$ và $F$ không giảm.
+2. $\lim_{x \to -\infty} F(x) = 0$, $\lim_{x \to +\infty} F(x) = 1$.
+3. $F$ liên tục phải: $\lim_{t \to x^+} F(t) = F(x)$.
+4. $P(a < X \le b) = F(b) - F(a)$ và $P(X = a) = F(a) - F(a^-)$, trong đó $F(a^-) = \lim_{t \to a^-} F(t)$: bước nhảy của $F$ tại $a$ đúng bằng $P(X = a)$.
+
+</TinhChat>
+
+<LuuY tieu_de="hai quy ước về hàm phân phối">
+
+Một số giáo trình tiếng Việt định nghĩa $F(x) = P(X < x)$ (dấu nhỏ hơn ngặt). Khi đó $F$ liên tục **trái**, và tại các điểm nhảy giá trị của $F$ khác với quy ước ở đây. Hai quy ước chỉ khác nhau tại các điểm $x_i$; công thức $P(a \le X < b) = F(b) - F(a)$ là phiên bản tương ứng. Khi làm bài thi, dùng đúng quy ước của học phần mình.
+
+</LuuY>
+
+<DinhNghia tieu_de="phân phối của hàm một biến ngẫu nhiên">
+
+Nếu $g : \mathbb R \to \mathbb R$ thì $Y = g(X)$ cũng là biến ngẫu nhiên rời rạc, với
+
+$$
+P(Y = y) = \sum_{i:\ g(x_i) = y} p_i .
+$$
+
+Nghĩa là: tính $g(x_i)$ cho từng cột rồi **gộp** các cột cho cùng một giá trị $y$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="mốt">
+
+**Mốt** (mode) của biến rời rạc $X$ là giá trị $x_i$ có xác suất $p_i$ lớn nhất, tức giá trị "dễ xảy ra nhất". Một phân phối có thể có nhiều mốt.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="số mặt ngửa khi tung ba đồng xu">
+
+Tung ba đồng xu cân đối, $X$ là số mặt ngửa. Không gian mẫu có $2^3 = 8$ kết quả đồng khả năng; số kết quả có đúng $k$ mặt ngửa là $C_3^k$. Bảng phân phối:
+
+| $X$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P$ | $1/8$ | $3/8$ | $3/8$ | $1/8$ |
+
+Hàm phân phối:
+
+$$
+F(x) = \begin{cases} 0, & x < 0 \\ 1/8, & 0 \le x < 1 \\ 1/2, & 1 \le x < 2 \\ 7/8, & 2 \le x < 3 \\ 1, & x \ge 3. \end{cases}
+$$
+
+Chẳng hạn $P(0 < X \le 2) = F(2) - F(0) = \tfrac78 - \tfrac18 = \tfrac34$. Kiểm tra lại: $P(X = 1) + P(X = 2) = \tfrac38 + \tfrac38$. Phân phối có hai mốt là 1 và 2.
+
+</ViDu>
+
+<ViDu tieu_de="số phế phẩm khi lấy hai sản phẩm">
+
+Một hộp có 10 sản phẩm, trong đó 3 phế phẩm. Lấy ngẫu nhiên đồng thời 2 sản phẩm; $X$ là số phế phẩm lấy được. Có $C_{10}^2 = 45$ cách lấy đồng khả năng.
+
+- $P(X = 0) = \dfrac{C_7^2}{45} = \dfrac{21}{45} = \dfrac{7}{15}$.
+- $P(X = 1) = \dfrac{C_3^1 C_7^1}{45} = \dfrac{21}{45} = \dfrac{7}{15}$.
+- $P(X = 2) = \dfrac{C_3^2}{45} = \dfrac{3}{45} = \dfrac{1}{15}$.
+
+Tổng: $\tfrac{7 + 7 + 1}{15} = 1$. Đây là một trường hợp của phân phối siêu bội (bài sau).
+
+</ViDu>
+
+<ViDu tieu_de="bắn cho tới khi trúng, tối đa ba viên">
+
+Một xạ thủ có 3 viên đạn, bắn lần lượt cho tới khi trúng hoặc hết đạn; mỗi lần bắn trúng với xác suất $0{,}8$, các lần độc lập. $X$ là số viên đạn đã dùng.
+
+- $X = 1$: trúng ngay, $P = 0{,}8$.
+- $X = 2$: trượt rồi trúng, $P = 0{,}2 \cdot 0{,}8 = 0{,}16$.
+- $X = 3$: trượt hai lần đầu (lần thứ ba trúng hay trượt cũng dừng), $P = 0{,}2^2 = 0{,}04$.
+
+| $X$ | 1 | 2 | 3 |
+|---|---|---|---|
+| $P$ | $0{,}8$ | $0{,}16$ | $0{,}04$ |
+
+Chú ý giá trị $X = 3$ gộp hai tình huống "trượt, trượt, trúng" và "trượt cả ba".
+
+</ViDu>
+
+<ViDu tieu_de="phân phối của Y = |X|">
+
+$X$ nhận các giá trị $-2, -1, 0, 1, 2$ với xác suất $0{,}1;\ 0{,}2;\ 0{,}3;\ 0{,}25;\ 0{,}15$. Đặt $Y = |X|$. Tính $|x_i|$ cho từng cột: $2, 1, 0, 1, 2$. Gộp:
+
+- $P(Y = 0) = 0{,}3$;
+- $P(Y = 1) = P(X = -1) + P(X = 1) = 0{,}2 + 0{,}25 = 0{,}45$;
+- $P(Y = 2) = 0{,}1 + 0{,}15 = 0{,}25$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Biến ngẫu nhiên $X$ có bảng phân phối
+
+| $X$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P$ | $0{,}1$ | $a$ | $2a$ | $0{,}3$ |
+
+Tìm $a$.
+
+<DapSo gia_tri="0.2" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng các xác suất bằng 1: $0{,}1 + a + 2a + 0{,}3 = 1$, tức $3a = 0{,}6$.
+
+**Bước 2.** $a = 0{,}2$. Kiểm tra: các xác suất $0{,}1;\ 0{,}2;\ 0{,}4;\ 0{,}3$ đều không âm và có tổng bằng 1.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với bảng phân phối ở bài 1 (đã tìm được $a$), tính $P(1 \le X < 3)$.
+
+<DapSo gia_tri="0.6" />
+
+<LoiGiai>
+
+**Bước 1.** Các giá trị thoả $1 \le x < 3$ là $x = 1$ và $x = 2$ (không lấy $x = 3$).
+
+**Bước 2.** $P(1 \le X < 3) = P(X = 1) + P(X = 2) = 0{,}2 + 0{,}4 = 0{,}6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Với bảng phân phối ở bài 1, tính giá trị hàm phân phối $F(2{,}5) = P(X \le 2{,}5)$.
+
+<DapSo gia_tri="0.7" />
+
+<LoiGiai>
+
+**Bước 1.** Các giá trị không vượt quá $2{,}5$ là $0, 1, 2$.
+
+**Bước 2.** $F(2{,}5) = 0{,}1 + 0{,}2 + 0{,}4 = 0{,}7$. Cũng có $F(2) = 0{,}7$: $F$ không đổi trên $[2; 3)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tung hai con xúc xắc cân đối, $X$ là số chấm lớn nhất của hai con. Tính $P(X = 4)$.
+
+<DapSo gia_tri="7/36" />
+
+<LoiGiai>
+
+**Bước 1.** $\{X \le k\}$ nghĩa là cả hai con đều không quá $k$ chấm: $P(X \le k) = \dfrac{k^2}{36}$.
+
+**Bước 2.** $P(X = 4) = P(X \le 4) - P(X \le 3) = \dfrac{16 - 9}{36} = \dfrac{7}{36}$.
+
+**Kiểm tra bằng đếm.** Các cặp có số lớn nhất bằng 4: $(4, 1), (4, 2), (4, 3), (1, 4), (2, 4), (3, 4), (4, 4)$, đúng 7 cặp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Một hộp có 5 bi trắng và 3 bi đen. Lấy ngẫu nhiên đồng thời 3 bi; $X$ là số bi đen lấy được. Lập bảng phân phối của $X$ và cho biết $P(X = 2)$.
+
+<DapSo gia_tri="15/56" />
+
+<LoiGiai>
+
+**Bước 1.** Số cách lấy 3 bi trong 8 bi: $C_8^3 = 56$, đồng khả năng. $X$ nhận các giá trị $0, 1, 2, 3$.
+
+**Bước 2.** $P(X = k) = \dfrac{C_3^k\, C_5^{3-k}}{56}$:
+
+| $X$ | 0 | 1 | 2 | 3 |
+|---|---|---|---|---|
+| $P$ | $10/56$ | $30/56$ | $15/56$ | $1/56$ |
+
+**Bước 3.** Kiểm tra tổng: $10 + 30 + 15 + 1 = 56$. Vậy $P(X = 2) = \dfrac{15}{56} \approx 0{,}2679$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Biến ngẫu nhiên $X$ có hàm phân phối
+
+$$
+F(x) = \begin{cases} 0, & x < 1 \\ 0{,}3, & 1 \le x < 3 \\ 0{,}5, & 3 \le x < 5 \\ 1, & x \ge 5. \end{cases}
+$$
+
+Lập bảng phân phối của $X$ và tính $P(2 < X \le 5)$.
+
+<DapSo gia_tri="0.7" />
+
+<LoiGiai>
+
+**Bước 1.** $X$ nhận giá trị tại các điểm nhảy của $F$; xác suất bằng độ cao bước nhảy: $P(X = 1) = 0{,}3$, $P(X = 3) = 0{,}5 - 0{,}3 = 0{,}2$, $P(X = 5) = 1 - 0{,}5 = 0{,}5$.
+
+**Bước 2.** $P(2 < X \le 5) = F(5) - F(2) = 1 - 0{,}3 = 0{,}7$. Kiểm tra: $P(X = 3) + P(X = 5) = 0{,}2 + 0{,}5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một người có 4 chìa khoá giống nhau, trong đó chỉ một chìa mở được cửa. Người đó thử lần lượt từng chìa, chìa nào không mở được thì bỏ ra (không thử lại). $X$ là số lần thử cho tới khi mở được cửa. Lập bảng phân phối của $X$ và tính $P(X \le 2)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $P(X = 1) = \dfrac14$. $P(X = 2) = \dfrac34 \cdot \dfrac13 = \dfrac14$ (lần một sai, lần hai đúng trong 3 chìa còn lại).
+
+**Bước 2.** $P(X = 3) = \dfrac34 \cdot \dfrac23 \cdot \dfrac12 = \dfrac14$, $P(X = 4) = \dfrac34 \cdot \dfrac23 \cdot \dfrac12 \cdot 1 = \dfrac14$. Vậy $X$ có phân phối đều trên $\{1, 2, 3, 4\}$. Lý do trực quan: thứ tự thử là một hoán vị ngẫu nhiên của 4 chìa, và chìa đúng đứng ở mỗi vị trí với khả năng như nhau.
+
+**Bước 3.** $P(X \le 2) = \dfrac14 + \dfrac14 = \dfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+$X$ có bảng phân phối
+
+| $X$ | $-1$ | 0 | 1 | 2 |
+|---|---|---|---|---|
+| $P$ | $0{,}2$ | $0{,}3$ | $0{,}4$ | $0{,}1$ |
+
+Lập bảng phân phối của $Y = X^2$ và tính $P(Y = 1)$.
+
+<DapSo gia_tri="0.6" />
+
+<LoiGiai>
+
+**Bước 1.** Tính $x^2$ cho từng cột: $1, 0, 1, 4$.
+
+**Bước 2.** Gộp các cột cùng giá trị: $P(Y = 0) = 0{,}3$; $P(Y = 1) = P(X = -1) + P(X = 1) = 0{,}2 + 0{,}4 = 0{,}6$; $P(Y = 4) = 0{,}1$.
+
+**Bước 3.** Kiểm tra tổng $0{,}3 + 0{,}6 + 0{,}1 = 1$. Vậy $P(Y = 1) = 0{,}6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tung một đồng xu cân đối cho tới khi xuất hiện mặt ngửa thì dừng, nhưng tung nhiều nhất 4 lần. $X$ là số lần đã tung. Lập bảng phân phối của $X$, tìm mốt và tính $P(X \ge 3)$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** Với $k = 1, 2, 3$: $X = k$ khi $k - 1$ lần đầu sấp và lần thứ $k$ ngửa, nên $P(X = k) = \left(\tfrac12\right)^k$: lần lượt $\tfrac12, \tfrac14, \tfrac18$.
+
+**Bước 2.** $X = 4$ khi ba lần đầu đều sấp (lần thứ tư ra gì cũng dừng): $P(X = 4) = \left(\tfrac12\right)^3 = \tfrac18$. Kiểm tra: $\tfrac12 + \tfrac14 + \tfrac18 + \tfrac18 = 1$.
+
+**Bước 3.** Mốt là $1$ (xác suất lớn nhất $\tfrac12$). $P(X \ge 3) = \tfrac18 + \tfrac18 = \tfrac14$; cũng bằng xác suất hai lần đầu đều sấp, $\left(\tfrac12\right)^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="không kiểm tra tổng xác suất bằng 1">
+
+Lập bảng phân phối xong mà không cộng lại thường để lọt một trường hợp (như giá trị $X = 3$ ở ví dụ bắn tối đa ba viên, gồm cả "trượt cả ba"). Luôn kiểm tra $\sum p_i = 1$; nếu tổng khác 1 thì có trường hợp bị thiếu hoặc bị đếm hai lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm P(X ≤ a) với P(X < a) tại điểm nhảy">
+
+Với biến rời rạc, $P(X \le 2)$ và $P(X < 2)$ khác nhau đúng bằng $P(X = 2)$. Đọc kỹ đề ("không quá", "ít hơn", "từ … đến …") và quy ước hàm phân phối của giáo trình mình đang dùng.
+
+</SaiLam>
+
+<SaiLam tieu_de="không gộp giá trị trùng khi lập bảng của g(X)">
+
+Với $Y = X^2$, hai cột $X = -1$ và $X = 1$ cho cùng $Y = 1$; bảng của $Y$ chỉ có **một** cột $Y = 1$ với xác suất là tổng. Để hai cột riêng thì bảng có giá trị trùng và không còn là bảng phân phối.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi các giá trị của X là đồng khả năng">
+
+Tổng số chấm của hai con xúc xắc nhận 11 giá trị nhưng $P(X = 7) = \tfrac{6}{36}$ còn $P(X = 2) = \tfrac{1}{36}$. Chỉ các **kết quả** của không gian mẫu cổ điển mới đồng khả năng, các **giá trị** của biến ngẫu nhiên thì thường không.
+
+</SaiLam>

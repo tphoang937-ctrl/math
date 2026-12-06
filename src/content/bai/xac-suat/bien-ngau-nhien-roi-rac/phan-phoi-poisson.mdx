@@ -1,0 +1,301 @@
+---
+mo_ta: Phân phối Poisson cho số biến cố hiếm trong một khoảng thời gian hay không gian; kỳ vọng bằng phương sai bằng λ; đổi đơn vị thì λ đổi theo; xấp xỉ nhị thức khi n lớn, p nhỏ.
+thoi_luong: 60
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 2, mục 2.3 Poisson Approximation to the Binomial, tr. 38–42"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 2, mục 2.2 Hàm đặc trưng và một số định lý giới hạn theo phân phối (định lý Poisson)"
+cap_nhat: 2026-12-06
+---
+
+import PoissonXapXi from '../../../../components/tuong-tac/xac-suat/PoissonXapXi.tsx';
+
+## Trực giác
+
+Đếm số cuộc gọi đến tổng đài trong một phút, số lỗi chính tả trên một trang, số yêu cầu tới máy chủ trong một giây, số tai nạn ở một ngã tư trong một tháng. Các tình huống này có chung một cấu trúc:
+
+- chia khoảng quan sát thành **rất nhiều** ô nhỏ (rất nhiều giây, rất nhiều chữ);
+- ở mỗi ô, biến cố xảy ra với xác suất **rất nhỏ**, độc lập giữa các ô;
+- điều ta biết là **số biến cố trung bình** $\lambda$ trong cả khoảng.
+
+Số biến cố là nhị thức $B(n, p)$ với $n$ rất lớn, $p$ rất nhỏ và $np = \lambda$. Khi $n \to \infty$, phân phối đó tiến tới một phân phối chỉ phụ thuộc $\lambda$: **phân phối Poisson**. Vì thế Poisson còn gọi là "luật của biến cố hiếm".
+
+Với dữ liệu đếm (số lượt mua, số lỗi), Poisson là mô hình đầu tiên nên thử; hồi quy Poisson trong học máy cũng bắt đầu từ đây.
+
+## Minh hoạ tương tác
+
+Giữ $\lambda = 3$ và kéo $n$ từ 5 lên 2000. Các cột xám là $B(n, \lambda/n)$, các chấm đỏ là Poisson$(\lambda)$. Quan sát cột khít dần vào chấm và con số "khoảng cách biến phân" giảm gần như tỉ lệ với $1/n$. Sau đó đổi $\lambda$ để thấy hình dạng Poisson: lệch phải khi $\lambda$ nhỏ, gần hình chuông khi $\lambda$ lớn.
+
+<PoissonXapXi client:visible lambda={3} n={10} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phân phối Poisson">
+
+Biến ngẫu nhiên $X$ nhận các giá trị $0, 1, 2, \dots$ có **phân phối Poisson** với tham số $\lambda > 0$, ký hiệu $X \sim \mathcal P(\lambda)$, nếu
+
+$$
+P(X = k) = e^{-\lambda}\, \frac{\lambda^k}{k!}, \qquad k = 0, 1, 2, \dots
+$$
+
+</DinhNghia>
+
+Tổng các xác suất bằng 1 nhờ khai triển Taylor $e^{\lambda} = \sum_{k \ge 0} \lambda^k / k!$.
+
+<DinhLy tieu_de="các số đặc trưng">
+
+Nếu $X \sim \mathcal P(\lambda)$ thì
+
+$$
+E(X) = \lambda, \qquad D(X) = \lambda .
+$$
+
+**Mốt**: nếu $\lambda$ không nguyên thì mốt là $\lfloor \lambda \rfloor$; nếu $\lambda$ nguyên thì có hai mốt $\lambda - 1$ và $\lambda$.
+
+</DinhLy>
+
+**Chứng minh kỳ vọng.** $E(X) = \sum_{k \ge 1} k\, e^{-\lambda} \frac{\lambda^k}{k!} = \lambda e^{-\lambda} \sum_{k \ge 1} \frac{\lambda^{k-1}}{(k-1)!} = \lambda e^{-\lambda} e^{\lambda} = \lambda$. Làm tương tự với $E\big(X(X - 1)\big) = \lambda^2$ rồi suy ra $D(X) = \lambda^2 + \lambda - \lambda^2 = \lambda$. Mốt suy ra từ tỉ số $\frac{P(X = k)}{P(X = k - 1)} = \frac{\lambda}{k}$: các xác suất tăng khi $k < \lambda$ và giảm khi $k > \lambda$.
+
+<DinhLy tieu_de="định lý Poisson (xấp xỉ nhị thức)">
+
+Nếu $X_n \sim B(n, p_n)$ và $n p_n \to \lambda$ khi $n \to \infty$ thì với mọi $k$ cố định,
+
+$$
+P(X_n = k) \to e^{-\lambda} \frac{\lambda^k}{k!} .
+$$
+
+Trong thực hành: khi $n$ lớn và $p$ nhỏ (thường dùng $n \ge 50$, $p \le 0{,}1$ hoặc $np \le 10$), $B(n, p) \approx \mathcal P(np)$.
+
+</DinhLy>
+
+**Ý chứng minh.** $C_n^k p^k (1 - p)^{n-k} = \frac{n(n-1)\cdots(n-k+1)}{n^k} \cdot \frac{(np)^k}{k!} \cdot (1 - p)^{n} (1 - p)^{-k}$. Phân số đầu tiến về 1, $(np)^k \to \lambda^k$, $(1 - p)^n = \big(1 - \tfrac{np}{n}\big)^n \to e^{-\lambda}$, $(1 - p)^{-k} \to 1$.
+
+<TinhChat tieu_de="đổi đơn vị và cộng các biến Poisson">
+
+1. **Đổi đơn vị.** Nếu biến cố xảy ra trung bình $\lambda$ lần trong một đơn vị thời gian (một cách ngẫu nhiên, độc lập giữa các khoảng rời nhau) thì số lần trong khoảng dài $t$ đơn vị có phân phối $\mathcal P(\lambda t)$.
+2. **Cộng.** Nếu $X_1 \sim \mathcal P(\lambda_1)$, $X_2 \sim \mathcal P(\lambda_2)$ độc lập thì $X_1 + X_2 \sim \mathcal P(\lambda_1 + \lambda_2)$. (Chứng minh bằng hàm đặc trưng ở chương 6, hoặc trực tiếp bằng công thức nhị thức Newton.)
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="tổng đài">
+
+Trung bình có 3 cuộc gọi đến tổng đài mỗi phút. Gọi $X$ là số cuộc gọi trong một phút, $X \sim \mathcal P(3)$.
+
+- $P(X = 2) = e^{-3}\frac{3^2}{2!} = 4{,}5\, e^{-3} \approx 0{,}2240$.
+- $P(X \ge 1) = 1 - P(X = 0) = 1 - e^{-3} \approx 0{,}9502$.
+- Mốt: $\lambda = 3$ nguyên nên có hai mốt $2$ và $3$, cùng xác suất $\approx 0{,}2240$.
+
+</ViDu>
+
+<ViDu tieu_de="xấp xỉ nhị thức bằng Poisson">
+
+Một lô 1000 sản phẩm, mỗi sản phẩm lỗi độc lập với xác suất $0{,}002$. $X$ là số sản phẩm lỗi, $X \sim B(1000;\ 0{,}002)$. Tính $P(X \le 2)$.
+
+Tính đúng cần $C_{1000}^k$, khá cồng kềnh. Xấp xỉ $X \approx \mathcal P(2)$ vì $np = 2$:
+
+$$
+P(X \le 2) \approx e^{-2}\left(1 + 2 + \frac{2^2}{2}\right) = 5 e^{-2} \approx 0{,}6767 .
+$$
+
+Giá trị đúng theo nhị thức là $0{,}676677\ldots$; sai khác ở chữ số thứ bảy.
+
+</ViDu>
+
+<ViDu tieu_de="đổi đơn vị">
+
+Một cuốn sách có trung bình 2 lỗi in mỗi trang. Xác suất 3 trang liên tiếp không có lỗi nào: số lỗi trên 3 trang có phân phối $\mathcal P(2 \cdot 3) = \mathcal P(6)$, nên
+
+$$
+P = e^{-6} \approx 0{,}0025 .
+$$
+
+Cách khác: số lỗi trên mỗi trang là $\mathcal P(2)$, độc lập giữa các trang, nên $P = (e^{-2})^3 = e^{-6}$. Hai cách khớp nhau nhờ tính chất cộng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $X \sim \mathcal P(2)$. Tính $P(X = 0)$ (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0.1353" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X = 0) = e^{-2} \dfrac{2^0}{0!} = e^{-2}$.
+
+**Bước 2.** $e^{-2} \approx 0{,}1353$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X \sim \mathcal P(4)$. Tính độ lệch chuẩn của $X$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Với phân phối Poisson, $D(X) = \lambda = 4$.
+
+**Bước 2.** $\sigma(X) = \sqrt{4} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $X \sim \mathcal P(3)$. Tính $P(X = 2)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.2240" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X = 2) = e^{-3} \dfrac{3^2}{2!} = \dfrac{9}{2} e^{-3}$.
+
+**Bước 2.** $e^{-3} \approx 0{,}049787$, nhân $4{,}5$ được $\approx 0{,}2240$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Số khách đến một quầy trong 5 phút có phân phối Poisson với trung bình $1{,}5$. Tính xác suất trong 5 phút có ít nhất 2 khách.
+
+<DapSo gia_tri="0.4422" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $X \sim \mathcal P(1{,}5)$. Dùng biến cố đối: $P(X \ge 2) = 1 - P(X = 0) - P(X = 1)$.
+
+**Bước 2.** $P(X = 0) = e^{-1{,}5}$, $P(X = 1) = 1{,}5\, e^{-1{,}5}$. Vậy $P(X \ge 2) = 1 - 2{,}5\, e^{-1{,}5} \approx 1 - 2{,}5 \cdot 0{,}22313 \approx 0{,}4422$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trung bình cứ 10 phút có 4 khách vào một cửa hàng (đến ngẫu nhiên, độc lập). Tính xác suất trong 30 phút có đúng 10 khách.
+
+<DapSo gia_tri="0.1048" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1 – đổi đơn vị.** 30 phút gồm 3 khoảng 10 phút, nên số khách trong 30 phút có phân phối $\mathcal P(4 \cdot 3) = \mathcal P(12)$.
+
+**Bước 2.** $P(X = 10) = e^{-12} \dfrac{12^{10}}{10!} \approx 6{,}144 \cdot 10^{-6} \cdot \dfrac{6{,}1917 \cdot 10^{10}}{3\,628\,800} \approx 0{,}1048$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tìm mốt (giá trị có xác suất lớn nhất) của $X \sim \mathcal P(4{,}5)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Tỉ số $\dfrac{P(X = k)}{P(X = k - 1)} = \dfrac{4{,}5}{k}$ lớn hơn 1 khi $k \le 4$ và nhỏ hơn 1 khi $k \ge 5$.
+
+**Bước 2.** Vậy các xác suất tăng tới $k = 4$ rồi giảm: mốt là $4 = \lfloor 4{,}5 \rfloor$. Kiểm tra: $P(X = 4) \approx 0{,}1898 > P(X = 5) \approx 0{,}1708$ và $> P(X = 3) \approx 0{,}1687$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một loại thuốc gây dị ứng cho mỗi người dùng với xác suất $0{,}004$, độc lập giữa những người. Cho 500 người dùng thuốc. Dùng xấp xỉ Poisson, tính xác suất có ít nhất 3 người bị dị ứng.
+
+<DapSo gia_tri="0.3233" sai_so={0.0003} />
+
+<LoiGiai>
+
+**Bước 1.** Số người dị ứng $X \sim B(500;\ 0{,}004)$, $n$ lớn, $p$ nhỏ, $np = 2$: xấp xỉ $X \approx \mathcal P(2)$.
+
+**Bước 2.** $P(X \le 2) \approx e^{-2}\left(1 + 2 + 2\right) = 5 e^{-2} \approx 0{,}6767$.
+
+**Bước 3.** $P(X \ge 3) \approx 1 - 0{,}6767 = 0{,}3233$. Giá trị đúng theo nhị thức là $0{,}32332\ldots$, khớp tới 4 chữ số.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Biến ngẫu nhiên $X$ có phân phối Poisson và $P(X = 1) = P(X = 2)$. Tìm $E(X)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $e^{-\lambda} \lambda = e^{-\lambda} \dfrac{\lambda^2}{2}$. Chia hai vế cho $e^{-\lambda}\lambda > 0$: $1 = \dfrac{\lambda}{2}$.
+
+**Bước 2.** $\lambda = 2$, do đó $E(X) = \lambda = 2$. Đây cũng là trường hợp $\lambda$ nguyên có hai mốt $1$ và $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Số email công việc $X_1 \sim \mathcal P(2)$ và số email quảng cáo $X_2 \sim \mathcal P(3)$ đến trong một giờ, độc lập. Biết trong giờ đó có tổng cộng 4 email. Tính xác suất có đúng 1 email công việc.
+
+<DapSo gia_tri="0.3456" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $X_1 + X_2 \sim \mathcal P(5)$. Biến cố $\{X_1 = 1, X_1 + X_2 = 4\} = \{X_1 = 1, X_2 = 3\}$.
+
+**Bước 2.** Theo công thức xác suất có điều kiện và tính độc lập:
+
+$$
+P(X_1 = 1 \mid X_1 + X_2 = 4) = \frac{e^{-2}\, 2 \cdot e^{-3} \frac{3^3}{3!}}{e^{-5} \frac{5^4}{4!}} = \frac{2 \cdot 27 / 6}{625 / 24} = \frac{9 \cdot 24}{625} = 0{,}3456 .
+$$
+
+**Bước 3 – nhận xét.** Kết quả bằng $C_4^1 \left(\tfrac25\right)^1 \left(\tfrac35\right)^3$: khi biết tổng bằng $n$, $X_1$ có phân phối nhị thức $B\!\left(n, \frac{\lambda_1}{\lambda_1 + \lambda_2}\right)$. Mỗi email, độc lập, là email công việc với xác suất $\tfrac25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="không đổi λ theo độ dài khoảng">
+
+Đề cho "trung bình 5 xe mỗi phút" và hỏi về 5 phút thì tham số là $\lambda = 25$, không phải 5. Luôn viết rõ đơn vị của $\lambda$ trước khi thay số.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng xấp xỉ Poisson khi p không nhỏ">
+
+$B(20;\ 0{,}5)$ có $np = 10$ nhưng $p$ lớn: xấp xỉ Poisson cho phương sai $10$ trong khi phương sai đúng là $npq = 5$. Xấp xỉ Poisson chỉ tốt khi $p$ nhỏ, lúc đó $npq \approx np$. Kiểm tra bằng minh hoạ: đặt $\lambda$ lớn và $n$ nhỏ, khoảng cách biến phân lớn.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết P(X ≥ 1) = 1 − P(X = 1)">
+
+Biến cố đối của "ít nhất một" là "không có cái nào": $P(X \ge 1) = 1 - P(X = 0)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng Poisson có giá trị lớn nhất">
+
+Khác nhị thức (không vượt quá $n$), biến Poisson nhận mọi số nguyên không âm. Khi tính $P(X \ge k)$ phải dùng biến cố đối, không thể cộng hữu hạn số hạng.
+
+</SaiLam>

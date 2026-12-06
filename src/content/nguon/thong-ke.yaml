@@ -1,22 +1,31 @@
 # Danh mục nguồn của môn Toán thống kê (id bắt đầu bằng "thong-ke-").
-# Chưa đối chiếu DANH-MUC-DRIVE.md nên ghi so_huu: chia-se (không liên kết), trang_thai: chua-xac-minh.
+# Đối chiếu với DANH-MUC-DRIVE.md (mục 7, 8) ngày 2026-12-06:
+# - thư viện riêng của chủ dự án: so_huu: chu-du-an (repo công khai nên không ghi liên kết Drive, chỉ tên file và thư mục);
+# - tài liệu người khác chia sẻ: so_huu: chia-se, chỉ ghi tên file và thư mục.
 - id: thong-ke-dang-hung-thang
-  ten: "Thống kê và ứng dụng (Đặng Hùng Thắng) – file \"1. Thong ke va ung dung - Dang Hung Thang 1999-2009.pdf\""
+  ten: "1. Thong ke va ung dung - Dang Hung Thang 1999-2009.pdf"
   loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858006 - Lý thuyết thống kê / 02 - Giáo trình và sách"
+  ghi_chu: "Giáo trình tiếng Việt chính: thống kê mô tả, đại cương xác suất, ước lượng, kiểm định, bài toán so sánh, tương quan và hồi quy."
 - id: thong-ke-practical-statistics
-  ten: "Practical Statistics for Data Scientists (P. Bruce, A. Bruce, 2017) – file \"Bruce, Bruce - 2017 - Practical Statistics for Data Scientists.pdf\""
+  ten: "Bruce, Bruce - 2017 - Practical Statistics for Data Scientists.pdf"
   loai: sach
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "Toán và thống kê"
 - id: thong-ke-de-cuong-on-tap
-  ten: "Đề cương ôn tập Toán thống kê – file \"DeCuong-OnTap_XSTK.pdf\" (thư mục TOÁN THỐNG KÊ)"
+  ten: "DeCuong-OnTap_XSTK.pdf"
   loai: bai-tap
   so_huu: chia-se
-  trang_thai: chua-xac-minh
+  trang_thai: da-xac-minh
+  duong_dan_drive: "TOÁN THỐNG KÊ / THAM KHẢO"
+  ghi_chu: "Đề cương ôn tập môn thống kê y sinh của ngành khác (độ nhạy, độ đặc hiệu, ước lượng, kiểm định, hồi quy); người khác chia sẻ."
 - id: thong-ke-de-tkud-ck-2024-2025
-  ten: "Đề thi kết thúc học phần Thống kê ứng dụng (848011), HK3 2024–2025, đề số 2 – file \"Đề Thống Kê Ứng Dụng.pdf\""
+  ten: "Đề Thống Kê Ứng Dụng.pdf"
   loai: de-thi
-  so_huu: chia-se
-  trang_thai: chua-xac-minh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  duong_dan_drive: "858006 - Lý thuyết thống kê / 04 - Đề thi và đề cương / Thống kê Ứng Dụng"
+  ghi_chu: "Đề thi kết thúc học phần Thống kê ứng dụng (848011), HK3 2024–2025, đề số 2; đọc và giải thích bảng kết quả SPSS."

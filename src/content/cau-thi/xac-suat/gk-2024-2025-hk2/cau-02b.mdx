@@ -1,0 +1,33 @@
+---
+de_thi: xac-suat/gk-2024-2025-hk2
+so_cau: 2
+y: b
+trang: "trang 1"
+bai: [xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-poisson]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+b. Tại một trạm thu phí, số xe ôtô đi qua trạm là ngẫu nhiên và độc lập. Biết rằng trung bình trong vòng 1 phút có 5 xe ôtô đi qua. Tính xác suất trong 5 phút có 10 xe ôtô đi qua trạm thu phí đó.
+
+<DapSo gia_tri="0.000365" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1 – chọn mô hình.** Xe đến ngẫu nhiên, độc lập, với cường độ trung bình 5 xe/phút: số xe trong một khoảng thời gian có phân phối Poisson. Trong 5 phút, số xe trung bình là $\lambda = 5 \cdot 5 = 25$. Gọi $X$ là số xe qua trạm trong 5 phút, $X \sim \mathcal P(25)$.
+
+**Bước 2 – tính xác suất.**
+
+$$
+P(X = 10) = e^{-25} \frac{25^{10}}{10!} .
+$$
+
+Với $e^{-25} \approx 1{,}3888 \cdot 10^{-11}$, $25^{10} \approx 9{,}5367 \cdot 10^{13}$, $10! = 3\,628\,800$:
+
+$$
+P(X = 10) \approx \frac{1{,}3888 \cdot 10^{-11} \cdot 9{,}5367 \cdot 10^{13}}{3\,628\,800} \approx 0{,}000365 .
+$$
+
+**Kết luận.** Xác suất khoảng $0{,}0004$ (rất nhỏ, vì 10 xe ít hơn nhiều so với trung bình 25 xe). Sai lầm hay gặp là dùng $\lambda = 5$, khi đó ra $P \approx 0{,}0181$.
+
+</LoiGiai>

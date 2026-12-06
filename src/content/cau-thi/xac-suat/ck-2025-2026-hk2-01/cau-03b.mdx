@@ -1,0 +1,31 @@
+---
+de_thi: xac-suat/ck-2025-2026-hk2-01
+so_cau: 3
+y: b
+trang: "trang 1"
+bai: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai]
+muc: van-dung-cao
+loai_loi_giai: tu-soan
+---
+
+b. Giả sử $X$ là một biến ngẫu nhiên có phương sai hữu hạn. Chứng minh rằng
+
+$$\operatorname{Var} X = \min_{a \in \mathbb R} \mathbb E(X - a)^2$$
+
+(với $\mathbb R$ là tập hợp các số thực).
+
+<LoiGiai>
+
+**Bước 1 – tách bình phương.** Đặt $m = \mathbb E X$ (hữu hạn vì $X$ có phương sai hữu hạn). Với mọi $a \in \mathbb R$:
+
+$$(X - a)^2 = \big[(X - m) + (m - a)\big]^2 = (X - m)^2 + 2(m - a)(X - m) + (m - a)^2 .$$
+
+**Bước 2 – lấy kỳ vọng.** Mọi số hạng đều khả tích. Vì $\mathbb E(X - m) = 0$:
+
+$$\mathbb E(X - a)^2 = \operatorname{Var} X + 2(m - a) \cdot 0 + (m - a)^2 = \operatorname{Var} X + (m - a)^2 .$$
+
+**Bước 3 – kết luận.** $(m - a)^2 \ge 0$ nên $\mathbb E(X - a)^2 \ge \operatorname{Var} X$ với mọi $a$, dấu bằng xảy ra khi và chỉ khi $a = m = \mathbb E X$. Vậy giá trị nhỏ nhất tồn tại, đạt tại $a = \mathbb E X$, và bằng $\operatorname{Var} X$.
+
+**Ý nghĩa.** Nếu phải đoán $X$ bằng một hằng số $a$ để sai số bình phương trung bình nhỏ nhất thì nên đoán kỳ vọng; sai số nhỏ nhất đạt được chính là phương sai.
+
+</LoiGiai>
