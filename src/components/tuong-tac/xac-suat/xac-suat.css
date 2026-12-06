@@ -21,3 +21,5 @@
 .xs-o-dt .xs-gt { position: relative; font-weight: 600; }
 .xs-o-dt button { position: relative; min-width: 1.8em; padding: 0 4px; margin: 2px 1px 0; }
 .xs-bien { text-align: center; color: var(--chu-nhat); font-variant-numeric: tabular-nums; align-self: center; }
+.xs-dd { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px; align-items: start; }
+.xs-dd-bien { display: grid; gap: 4px; }
