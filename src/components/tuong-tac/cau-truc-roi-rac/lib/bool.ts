@@ -181,7 +181,12 @@ export function dungMach(e: Expr): Mach {
     if (x.k === 'imp' || x.k === 'iff') throw new Error('Mạch chỉ dùng AND, OR, XOR, NOT.');
     const k = x.k;
     const con: Expr[] = [];
-    const gom = (y: Expr) => (y.k === k ? (gom(y.a), gom(y.b)) : con.push(y));
+    const gom = (y: Expr): void => {
+      if (y.k === k) {
+        gom(y.a);
+        gom(y.b);
+      } else con.push(y);
+    };
     gom(x);
     nut.push({ id, loai: k, vao: [], sau });
     nut[id]!.vao = con.map((c) => dung(c, sau + 1));
