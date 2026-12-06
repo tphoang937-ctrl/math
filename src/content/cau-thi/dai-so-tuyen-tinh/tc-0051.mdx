@@ -1,0 +1,56 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-001
+thu_tu: 8
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho ma trận
+
+$$
+A = \begin{pmatrix} 4 & -2 & 2 \\ -2 & 7 & -4 \\ 2 & -4 & 7 \end{pmatrix}.
+$$
+
+Tìm ma trận trực giao $Q$ và ma trận chéo $D$ sao cho $D = Q^TAQ$.
+
+<LoiGiai>
+
+$A$ đối xứng nên theo định lý phổ, $A$ chéo hoá trực giao được. Cần tìm một cơ sở trực chuẩn của $\mathbb R^3$ gồm các vectơ riêng của $A$.
+
+**Bước 1 (đa thức đặc trưng).** Khai triển $\det(A - \lambda I)$ theo hàng 1. Các định thức con:
+
+- $M_{11} = (7 - \lambda)^2 - 16 = (\lambda - 3)(\lambda - 11)$;
+- $M_{12} = \begin{vmatrix} -2 & -4 \\ 2 & 7 - \lambda \end{vmatrix} = -2(7 - \lambda) + 8 = 2(\lambda - 3)$;
+- $M_{13} = \begin{vmatrix} -2 & 7 - \lambda \\ 2 & -4 \end{vmatrix} = 8 - 2(7 - \lambda) = 2(\lambda - 3)$.
+
+$$
+\det(A - \lambda I) = (4 - \lambda)(\lambda - 3)(\lambda - 11) + 2 \cdot 2(\lambda - 3) + 2 \cdot 2(\lambda - 3) = (\lambda - 3)(-\lambda^2 + 15\lambda - 36) = -(\lambda - 3)^2(\lambda - 12).
+$$
+
+Trị riêng: $\lambda = 3$ (bội 2) và $\lambda = 12$. Kiểm tra: tổng $3 + 3 + 12 = 18 = \operatorname{tr} A$.
+
+**Bước 2 (không gian riêng).**
+
+- $\lambda = 12$: $A - 12I = \begin{pmatrix} -8 & -2 & 2 \\ -2 & -5 & -4 \\ 2 & -4 & -5 \end{pmatrix}$, hạng 2; nghiệm $(1, -2, 2)$ (thử: $-8 + 4 + 4 = 0$, $-2 + 10 - 8 = 0$, $2 + 8 - 10 = 0$).
+- $\lambda = 3$: $A - 3I = \begin{pmatrix} 1 & -2 & 2 \\ -2 & 4 & -4 \\ 2 & -4 & 4 \end{pmatrix}$ có hạng 1, hệ thu về $x_1 - 2x_2 + 2x_3 = 0$. Cơ sở: $a_1 = (2, 1, 0)$, $a_2 = (-2, 0, 1)$.
+
+**Bước 3 (trực giao hoá trong không gian riêng bội 2).** $a_1, a_2$ chưa vuông góc ($a_1 \cdot a_2 = -4$). Gram–Schmidt:
+
+$$
+b_2 = a_2 - \frac{a_2 \cdot a_1}{a_1 \cdot a_1} a_1 = (-2, 0, 1) + \frac{4}{5}(2, 1, 0) = \left(-\tfrac{2}{5}, \tfrac{4}{5}, 1\right),
+$$
+
+lấy $b_2 = (-2, 4, 5)$ (nhân 5 không đổi phương). Vectơ riêng ứng với hai trị riêng khác nhau của ma trận đối xứng tự vuông góc: $(1, -2, 2) \cdot (2, 1, 0) = 0$, $(1, -2, 2) \cdot (-2, 4, 5) = -2 - 8 + 10 = 0$.
+
+**Bước 4 (chuẩn hoá, kết luận).** $\|(2, 1, 0)\| = \sqrt 5$, $\|(-2, 4, 5)\| = \sqrt{45} = 3\sqrt 5$, $\|(1, -2, 2)\| = 3$.
+
+$$
+Q = \begin{pmatrix} \frac{2}{\sqrt 5} & -\frac{2}{3\sqrt 5} & \frac{1}{3} \\ \frac{1}{\sqrt 5} & \frac{4}{3\sqrt 5} & -\frac{2}{3} \\ 0 & \frac{5}{3\sqrt 5} & \frac{2}{3} \end{pmatrix}, \qquad D = Q^TAQ = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 12 \end{pmatrix}.
+$$
+
+Các cột của $Q$ trực chuẩn nên $Q^TQ = I$. Thứ tự cột của $Q$ quyết định thứ tự trị riêng trên đường chéo của $D$. Đáp án không duy nhất: có thể chọn cơ sở trực chuẩn khác của không gian riêng ứng với $\lambda = 3$, hoặc đổi dấu các cột.
+
+</LoiGiai>

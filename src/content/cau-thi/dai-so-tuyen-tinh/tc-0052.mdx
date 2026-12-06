@@ -1,0 +1,51 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1
+bo_de: bo-001
+thu_tu: 9
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Trong không gian véctơ thực 3-chiều $V$ với một cơ sở đã chọn, cho dạng toàn phương có biểu thức tọa độ như sau:
+
+$$
+H(u) = 2x_1^2 + 10x_3^2 - 4x_1x_2 - 4x_2x_3 + 8x_1x_3.
+$$
+
+Tìm chỉ số quán tính của $H$.
+
+<LoiGiai>
+
+Đưa $H$ về dạng chính tắc bằng phương pháp Lagrange (gom bình phương), rồi đếm số hệ số dương, âm. Theo luật quán tính Sylvester, hai số này không phụ thuộc cách đưa về dạng chính tắc.
+
+**Bước 1 (gom các số hạng chứa $x_1$).** Hệ số của $x_1^2$ là $2 \ne 0$:
+
+$$
+2x_1^2 - 4x_1x_2 + 8x_1x_3 = 2(x_1 - x_2 + 2x_3)^2 - 2x_2^2 - 8x_3^2 + 8x_2x_3,
+$$
+
+vì $2(x_1 - x_2 + 2x_3)^2 = 2x_1^2 + 2x_2^2 + 8x_3^2 - 4x_1x_2 + 8x_1x_3 - 8x_2x_3$. Do đó
+
+$$
+H = 2(x_1 - x_2 + 2x_3)^2 - 2x_2^2 + 4x_2x_3 + 2x_3^2.
+$$
+
+**Bước 2 (gom các số hạng chứa $x_2$).** $-2x_2^2 + 4x_2x_3 = -2(x_2 - x_3)^2 + 2x_3^2$, nên
+
+$$
+H = 2(x_1 - x_2 + 2x_3)^2 - 2(x_2 - x_3)^2 + 4x_3^2.
+$$
+
+**Bước 3 (đổi biến).** Đặt $y_1 = x_1 - x_2 + 2x_3$, $y_2 = x_2 - x_3$, $y_3 = x_3$. Ma trận của phép đổi biến là tam giác trên với đường chéo toàn số 1, định thức bằng $1 \ne 0$, nên đây là một phép đổi toạ độ (đổi cơ sở) hợp lệ. Trong toạ độ mới:
+
+$$
+H = 2y_1^2 - 2y_2^2 + 4y_3^2.
+$$
+
+**Bước 4 (kết luận).** Dạng chính tắc có hai hệ số dương và một hệ số âm: chỉ số quán tính dương $p = 2$, chỉ số quán tính âm $q = 1$ (hạng của $H$ là $3$).
+
+**Kiểm tra bằng định thức con chính.** Ma trận của $H$ là $\begin{pmatrix} 2 & -2 & 4 \\ -2 & 0 & -2 \\ 4 & -2 & 10 \end{pmatrix}$, có $\Delta_1 = 2$, $\Delta_2 = -4$, $\Delta_3 = -16$, đều khác 0. Theo phương pháp Jacobi, dạng chính tắc có các hệ số $\Delta_1 = 2$, $\Delta_2 / \Delta_1 = -2$, $\Delta_3 / \Delta_2 = 4$: cũng hai dương, một âm.
+
+</LoiGiai>
