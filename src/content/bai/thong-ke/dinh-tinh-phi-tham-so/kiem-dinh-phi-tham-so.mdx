@@ -1,0 +1,348 @@
+---
+mo_ta: Kiểm định phân phối chuẩn (Shapiro–Wilk, Kolmogorov–Smirnov) và các kiểm định phi tham số dựa trên hạng thay cho kiểm định t và ANOVA – Mann–Whitney U, Wilcoxon dấu hạng, Kruskal–Wallis; xếp hạng có trùng, xấp xỉ chuẩn, đọc bảng Ranks và Test Statistics của SPSS.
+thoi_luong: 90
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương V, §2 Phương pháp phi tham số, tr. 147–158; Chương VI, §2 So sánh các phân bố, tr. 178–186"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 03 Kiểm định phân phối chuẩn Shapiro-Wilk, Dạng 07 Kiểm định phi tham số về trung vị; Bài thực hành / Bài 02, Bài 06"
+  - tai_lieu: thong-ke-spss-tap-2
+    vi_tri: "Phần kiểm định phi tham số (Mann-Whitney, Wilcoxon, Kruskal-Wallis)"
+cap_nhat: 2026-12-06
+---
+
+import XepHang from '../../../../components/tuong-tac/thong-ke/XepHang.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Kiểm định $t$ và ANOVA cần dữ liệu (xấp xỉ) chuẩn, nhất là khi mẫu nhỏ. Với dữ liệu lệch mạnh, có ngoại lai, hoặc chỉ là điểm thứ bậc (thang 1–5), ta bỏ giá trị cụ thể và chỉ giữ **thứ tự**: xếp mọi quan sát từ nhỏ đến lớn, thay mỗi giá trị bằng **hạng** của nó.
+
+Nếu hai nhóm như nhau, các hạng sẽ trộn đều giữa hai nhóm; nếu một nhóm có xu hướng lớn hơn, hạng của nó dồn về phía cao. Ngoại lai lớn đến đâu cũng chỉ nhận hạng cao nhất, nên không kéo lệch kết quả.
+
+| Bài toán | Tham số (cần chuẩn) | Phi tham số (theo hạng) |
+|---|---|---|
+| Hai mẫu độc lập | Independent-Samples T Test | Mann–Whitney U |
+| Hai mẫu cặp | Paired-Samples T Test | Wilcoxon dấu hạng |
+| $k$ mẫu độc lập | One-Way ANOVA | Kruskal–Wallis H |
+
+Giá phải trả: khi dữ liệu thật sự chuẩn, kiểm định theo hạng kém mạnh hơn một chút.
+
+## Minh hoạ tương tác
+
+**Thay giá trị bằng hạng.** Thời gian phản hồi (giây) của hai phiên bản ứng dụng: 7 lần đo bản cũ, 6 lần bản mới. Số trên mỗi chấm là hạng chung. Dịch nhóm 2 để thấy tổng hạng và $U$ thay đổi; kéo thanh "ngoại lai" để đẩy một giá trị của nhóm 1 ra rất xa: $U$ gần như không đổi.
+
+<XepHang client:visible a={[12, 15, 9, 20, 15, 11, 18]} b={[22, 15, 25, 19, 30, 21]} nhan1="Bản cũ" nhan2="Bản mới" />
+
+**Bảng SPSS của kiểm định Mann–Whitney** cho cùng số liệu. Bấm Mean Rank, Mann-Whitney U, Wilcoxon W, Z.
+
+<BangSPSS client:visible mau="mann-whitney" so_lieu={{ ten: 'Thời gian phản hồi', nhom1: 'Bản cũ', nhom2: 'Bản mới', a: [12, 15, 9, 20, 15, 11, 18], b: [22, 15, 25, 19, 30, 21] }} />
+
+**Bảng SPSS của kiểm định Kruskal–Wallis** cho ba nhóm nhỏ ở ví dụ 4.
+
+<BangSPSS client:visible mau="kruskal" so_lieu={{ ten: 'Điểm', nhom: [{ ten: 'Nhóm 1', x: [1, 2, 3, 4, 10] }, { ten: 'Nhóm 2', x: [2, 3, 3, 4, 5] }, { ten: 'Nhóm 3', x: [5, 6, 8, 9, 12] }] }} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="kiểm định phân phối chuẩn">
+
+$H_0$: tổng thể có phân phối chuẩn; $H_1$: không chuẩn. SPSS (Explore → Normality plots with tests) in bảng *Tests of Normality* với hai kiểm định:
+
+- **Kolmogorov–Smirnov** (hiệu chỉnh Lilliefors): so hàm phân phối thực nghiệm với hàm phân phối chuẩn.
+- **Shapiro–Wilk**: mạnh hơn, thường dùng khi $n$ không quá lớn (SPSS tính tới 5000).
+
+Sig. $> 0{,}05$: chưa bác bỏ tính chuẩn, dùng được kiểm định tham số. Sig. $\le 0{,}05$ và mẫu nhỏ: chuyển sang kiểm định phi tham số. Với mẫu lớn, các kiểm định này rất nhạy (lệch nhỏ cũng bác bỏ) nhưng kiểm định $t$ vẫn dùng được nhờ định lý giới hạn trung tâm.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="xếp hạng">
+
+Sắp $N$ quan sát tăng dần, gán hạng $1, 2, \dots, N$. Các giá trị bằng nhau nhận **hạng trung bình** của các vị trí chúng chiếm. Tổng mọi hạng luôn bằng $\frac{N(N+1)}{2}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="Mann–Whitney U (hai mẫu độc lập)">
+
+$R_1$ là tổng hạng của nhóm 1 trong xếp hạng chung.
+
+$$
+U_1 = n_1n_2 + \frac{n_1(n_1 + 1)}{2} - R_1, \qquad U_2 = n_1n_2 - U_1, \qquad U = \min(U_1, U_2).
+$$
+
+Khi $H_0$ (hai tổng thể cùng phân phối) đúng, $E(U) = \frac{n_1n_2}{2}$, và với mẫu không quá nhỏ
+
+$$
+Z = \frac{U - n_1n_2/2}{\sqrt{\frac{n_1n_2}{12}\left(N + 1 - \frac{\sum (t^3 - t)}{N(N - 1)}\right)}} \approx N(0; 1),
+$$
+
+với $t$ là số giá trị trong mỗi nhóm trùng nhau (không có trùng thì tổng bằng 0). Mẫu nhỏ: so $U$ với bảng giá trị tới hạn (bác bỏ khi $U \le U_\alpha$).
+
+</DinhLy>
+
+<DinhLy tieu_de="Wilcoxon dấu hạng (mẫu cặp)">
+
+Tính hiệu $d_i$ của từng cặp, bỏ các hiệu bằng 0 (còn $n$ hiệu), xếp hạng $\lvert d_i\rvert$. $T_+$, $T_-$ là tổng hạng của các hiệu dương, âm ($T_+ + T_- = \frac{n(n+1)}{2}$). Khi $H_0$ (trung vị của hiệu bằng 0) đúng,
+
+$$
+Z = \frac{\min(T_+, T_-) - n(n+1)/4}{\sqrt{\frac{n(n+1)(2n+1)}{24} - \frac{\sum(t^3 - t)}{48}}} \approx N(0; 1).
+$$
+
+Mẫu nhỏ: bác bỏ khi $\min(T_+, T_-) \le T_\alpha$ tra bảng.
+
+</DinhLy>
+
+<DinhLy tieu_de="Kruskal–Wallis H (k mẫu độc lập)">
+
+$R_i$ là tổng hạng nhóm $i$ (cỡ $n_i$) trong xếp hạng chung của $N$ quan sát.
+
+$$
+H = \frac{12}{N(N + 1)}\sum_{i=1}^k \frac{R_i^2}{n_i} - 3(N + 1),
+$$
+
+chia thêm cho $1 - \frac{\sum(t^3 - t)}{N^3 - N}$ khi có trùng hạng. Khi $H_0$ đúng và mỗi nhóm có từ 5 quan sát, $H \approx \chi^2(k - 1)$.
+
+</DinhLy>
+
+<LuuY tieu_de="giả thuyết nói về gì">
+
+Các kiểm định theo hạng so sánh **phân phối** (nhóm này có xu hướng lớn hơn nhóm kia không). Chúng là so sánh **trung vị** khi các phân phối cùng hình dạng, chỉ lệch nhau về vị trí.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Chọn kiểm định từ bảng Tests of Normality">
+
+Thời gian chờ ở ca ngày (47 lượt) và ca tối (53 lượt). Shapiro–Wilk: ca ngày Sig. $= 0{,}233$, ca tối Sig. $= 0{,}020$. Mann–Whitney: Mean Rank $49{,}16$ và $51{,}69$; Sum of Ranks $2310{,}50$ và $2739{,}50$; U $= 1182{,}5$; W $= 2310{,}5$; Z $= -0{,}439$; Asymp. Sig. $= 0{,}660$.
+
+**Bước 1 – tính chuẩn.** Ca tối có Sig. $= 0{,}020 < 0{,}05$: bác bỏ tính chuẩn; chọn Mann–Whitney (cả hai mẫu lớn nên kiểm định $t$ cũng tạm chấp nhận được, nhưng đề yêu cầu so trung vị).
+
+**Bước 2 – nguồn gốc.** $R_1 + R_2 = 5050 = \frac{100\cdot 101}{2}$. $U_1 = 47\cdot 53 + \frac{47\cdot 48}{2} - 2310{,}5 = 1308{,}5$, $U_2 = 2491 - 1308{,}5 = 1182{,}5 = U$. W là tổng hạng của nhóm nhỏ hơn (47 lượt): $2310{,}5$.
+
+**Bước 3 – kết luận.** Sig. $= 0{,}660 > 0{,}05$: chưa đủ cơ sở bác bỏ $H_0$; thời gian chờ của hai ca như nhau.
+
+</ViDu>
+
+<ViDu tieu_de="2. Mann–Whitney tính tay">
+
+Số liệu ở minh hoạ: bản cũ 12, 15, 9, 20, 15, 11, 18; bản mới 22, 15, 25, 19, 30, 21. Thời gian phản hồi có khác nhau không, mức 5%?
+
+**Bước 1.** Sắp chung 13 giá trị: 9(1), 11(2), 12(3), 15, 15, 15 (vị trí 4, 5, 6 → hạng 5), 18(7), 19(8), 20(9), 21(10), 22(11), 25(12), 30(13).
+
+**Bước 2.** $R_1 = 3 + 5 + 1 + 9 + 5 + 2 + 7 = 32$; $R_2 = 11 + 5 + 12 + 8 + 13 + 10 = 59$ (tổng $91 = \frac{13\cdot 14}{2}$).
+
+**Bước 3.** $U_1 = 7\cdot 6 + 28 - 32 = 38$, $U_2 = 42 - 38 = 4$, $U = 4$. Có một nhóm 3 giá trị trùng: $\sum(t^3 - t) = 24$. $Z = \frac{4 - 21}{\sqrt{\frac{42}{12}\left(14 - \frac{24}{156}\right)}} = \frac{-17}{6{,}961} = -2{,}442$; p-value $= 0{,}015$.
+
+**Bước 4.** Bác bỏ $H_0$: thời gian phản hồi hai bản khác nhau; bản mới có hạng trung bình cao hơn ($9{,}83$ so với $4{,}57$) nên **chậm hơn**. Với mẫu nhỏ có thể tra bảng: $U_{0{,}05}(7, 6) = 6$, $U = 4 \le 6$, cùng kết luận.
+
+</ViDu>
+
+<ViDu tieu_de="3. Wilcoxon dấu hạng">
+
+Điểm của 8 học sinh trước và sau một khoá học: trước 10, 12, 9, 15, 11, 14, 8, 13; sau 12, 15, 9, 18, 10, 17, 12, 16. Điểm có thay đổi không, mức 5%?
+
+**Bước 1.** $d = \text{sau} - \text{trước}$: $2;\ 3;\ 0;\ 3;\ -1;\ 3;\ 4;\ 3$. Bỏ hiệu 0, còn $n = 7$.
+
+**Bước 2.** Xếp hạng $\lvert d\rvert$: $1 \to 1$; $2 \to 2$; bốn số $3$ ở vị trí 3–6 → hạng $4{,}5$; $4 \to 7$. $T_- = 1$ (chỉ hiệu $-1$), $T_+ = 27$; kiểm tra $1 + 27 = 28 = \frac{7\cdot 8}{2}$.
+
+**Bước 3.** $\sum(t^3 - t) = 4^3 - 4 = 60$. $Z = \frac{1 - 14}{\sqrt{\frac{7\cdot 8\cdot 15}{24} - \frac{60}{48}}} = \frac{-13}{\sqrt{33{,}75}} = -2{,}238$; p-value $= 0{,}025$.
+
+**Bước 4.** Bác bỏ $H_0$ ở mức 5%: điểm thay đổi sau khoá học, theo hướng tăng (6 người tăng, 1 người giảm). SPSS in Z $= -2{,}238$ với chú thích "Based on negative ranks".
+
+</ViDu>
+
+<ViDu tieu_de="4. Kruskal–Wallis so với ANOVA">
+
+Ba nhóm: (1, 2, 3, 4, 10), (2, 3, 3, 4, 5), (5, 6, 8, 9, 12). Nhóm 1 có ngoại lai 10.
+
+**Bước 1.** Xếp hạng chung 15 giá trị; hạng trung bình ba nhóm: $6{,}0$; $5{,}9$; $12{,}1$ (bảng Ranks ở minh hoạ thứ ba).
+
+**Bước 2.** $H$ (đã hiệu chỉnh trùng hạng) $= 6{,}385$, df $= 2$, Asymp. Sig. $= 0{,}041$.
+
+**Bước 3.** ANOVA trên cùng dữ liệu cho $F = 4{,}404$, Sig. $= 0{,}037$. Hai kết luận giống nhau ở mức 5%: nhóm 3 có xu hướng lớn hơn.
+
+**Bước 4.** Nhưng mỗi nhóm chỉ 5 quan sát, nhóm 1 có ngoại lai: điều kiện chuẩn của ANOVA đáng ngờ, nên Kruskal–Wallis là lựa chọn an toàn hơn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+So sánh hai nhóm độc lập, mỗi nhóm 15 người; Shapiro–Wilk của một nhóm có Sig. $= 0{,}02$. Kiểm định phù hợp là:
+
+<TracNghiem lua_chon={["Independent-Samples T Test", "Paired-Samples T Test", "Mann–Whitney U", "Wilcoxon dấu hạng"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Sig. $= 0{,}02 < 0{,}05$: bác bỏ tính chuẩn; mẫu nhỏ (15) nên không dựa vào định lý giới hạn trung tâm được.
+
+**Bước 2.** Hai nhóm **độc lập** → phi tham số tương ứng là Mann–Whitney. Wilcoxon dấu hạng dành cho mẫu cặp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Xếp hạng các giá trị 3, 5, 5, 8. Hạng của giá trị 5 là bao nhiêu?
+
+<DapSo gia_tri="2,5" />
+
+<LoiGiai>
+
+**Bước 1.** Hai số 5 chiếm vị trí 2 và 3.
+
+**Bước 2.** Hạng trung bình $= (2 + 3)/2 = 2{,}5$; mỗi số 5 nhận hạng 2,5. Kiểm tra tổng: $1 + 2{,}5 + 2{,}5 + 4 = 10 = \frac{4\cdot 5}{2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Hai nhóm $n_1 = 5$, $n_2 = 6$; tổng hạng nhóm 1 là $R_1 = 20$. Tính $U$ (giá trị SPSS in).
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $U_1 = n_1n_2 + \frac{n_1(n_1 + 1)}{2} - R_1 = 30 + 15 - 20 = 25$.
+
+**Bước 2.** $U_2 = 30 - 25 = 5$; $U = \min(25, 5) = 5$.
+
+**Bước 3.** Kiểm tra: $R_2 = 66 - 20 = 46$; $U_2 = 30 + 21 - 46 = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Đánh giá (thang 1–5) của cùng 30 khách về hai sản phẩm. Kiểm định thích hợp để so sánh là:
+
+<TracNghiem lua_chon={["Mann–Whitney U", "Wilcoxon dấu hạng", "Kruskal–Wallis", "Kiểm định khi bình phương phù hợp"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Cùng khách đánh giá hai sản phẩm: dữ liệu **cặp**.
+
+**Bước 2.** Thang thứ bậc 1–5 không phải số đo liên tục, phân phối không chuẩn: dùng kiểm định theo hạng cho mẫu cặp, tức Wilcoxon dấu hạng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Nhóm A: 3, 5, 8; nhóm B: 6, 9, 10, 12. Tính $U$ và kết luận ở mức 5% (hai phía) bằng p-value chính xác.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Xếp chung: 3(1), 5(2), 6(3), 8(4), 9(5), 10(6), 12(7). $R_A = 1 + 2 + 4 = 7$.
+
+**Bước 2.** $U_A = 3\cdot 4 + 6 - 7 = 11$; $U_B = 12 - 11 = 1$; $U = 1$.
+
+**Bước 3.** Có $C_7^3 = 35$ cách chia hạng đều có khả năng như nhau khi $H_0$ đúng; $U \le 1$ xảy ra ở 2 cách mỗi phía, nên p-value chính xác $= \frac{4}{35} \approx 0{,}114 > 0{,}05$: chưa đủ cơ sở bác bỏ $H_0$.
+
+**Bước 4.** Ngay cả khi hai nhóm tách hẳn ($U = 0$), p-value $= \frac{2}{35} \approx 0{,}057$: với 3 và 4 quan sát, kiểm định hai phía mức 5% không bao giờ bác bỏ được, nên bảng tra để trống ô này.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cân nặng (kg) 6 người trước/sau một chương trình tập: trước 68, 72, 75, 70, 80, 66; sau 72, 75, 74, 76, 85, 70. Tính $T_-$ của kiểm định Wilcoxon ($d = \text{sau} - \text{trước}$) và kết luận bằng bảng tra $T_{0{,}05}(6) = 0$ (hai phía).
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $d$: $4;\ 3;\ -1;\ 6;\ 5;\ 4$ (không có hiệu 0, $n = 6$).
+
+**Bước 2.** Xếp hạng $\lvert d\rvert$: $1 \to 1$; $3 \to 2$; hai số 4 → hạng $3{,}5$; $5 \to 5$; $6 \to 6$.
+
+**Bước 3.** $T_- = 1$ (hiệu $-1$); $T_+ = 2 + 3{,}5 + 6 + 5 + 3{,}5 = 20$; tổng $21 = \frac{6\cdot 7}{2}$.
+
+**Bước 4.** $\min(T_+, T_-) = 1 > T_{0{,}05}(6) = 0$: chưa đủ cơ sở bác bỏ $H_0$ (p-value chính xác $0{,}0625$). Xấp xỉ chuẩn cho $p \approx 0{,}046$: với $n = 6$ không nên tin xấp xỉ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Ba nhóm: (11, 13, 15), (14, 18, 17), (20, 19, 23). Tính $H$ của Kruskal–Wallis (3 chữ số thập phân).
+
+<DapSo gia_tri="6,489" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** Xếp chung 9 giá trị: 11(1), 13(2), 14(3), 15(4), 17(5), 18(6), 19(7), 20(8), 23(9). Không có trùng.
+
+**Bước 2.** $R_1 = 1 + 2 + 4 = 7$; $R_2 = 3 + 6 + 5 = 14$; $R_3 = 8 + 7 + 9 = 24$.
+
+**Bước 3.** $H = \frac{12}{9\cdot 10}\left(\frac{49 + 196 + 576}{3}\right) - 3\cdot 10 = \frac{12}{90}\cdot 273{,}667 - 30 = 36{,}489 - 30 = 6{,}489$.
+
+**Bước 4.** df $= 2$, $\chi^2_{0{,}05;\,2} = 5{,}991 < 6{,}489$ (Sig. xấp xỉ $0{,}039$). Nhưng mỗi nhóm chỉ 3 quan sát, xấp xỉ $\chi^2$ thô; với bảng chính xác cho $(3, 3, 3)$ ngưỡng 5% là $5{,}6$, vẫn bác bỏ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Mann–Whitney với $n_1 = 10$, $n_2 = 12$, không có giá trị trùng, $U = 25$. Tính $Z$ (3 chữ số thập phân) và kết luận ở mức 5%.
+
+<DapSo gia_tri="-2,308" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $E(U) = \frac{10\cdot 12}{2} = 60$.
+
+**Bước 2.** Không trùng: $\sigma_U = \sqrt{\frac{n_1n_2(N + 1)}{12}} = \sqrt{\frac{120\cdot 23}{12}} = \sqrt{230} = 15{,}166$.
+
+**Bước 3.** $Z = \frac{25 - 60}{15{,}166} = -2{,}308$; $\lvert Z\rvert > 1{,}96$ (p-value $\approx 0{,}021$): bác bỏ $H_0$, hai phân phối khác nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xếp hạng riêng từng nhóm">
+
+Mann–Whitney và Kruskal–Wallis xếp hạng **chung** mọi quan sát rồi mới chia theo nhóm.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hạng trung bình khi trùng giá trị">
+
+Các giá trị bằng nhau nhận hạng trung bình; kiểm tra lại bằng tổng hạng $N(N+1)/2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="giữ hiệu bằng 0 trong Wilcoxon">
+
+Các cặp có hiệu 0 bị loại; $n$ là số hiệu khác 0 (SPSS ghi ở dòng Ties).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Shapiro–Wilk để chọn kiểm định khi mẫu rất lớn">
+
+Với $n$ vài trăm, Shapiro–Wilk bác bỏ cả những lệch chuẩn rất nhỏ; kiểm định $t$ vẫn dùng được. Xem thêm biểu đồ và cỡ mẫu.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin xấp xỉ chuẩn khi mẫu rất nhỏ">
+
+Với vài quan sát mỗi nhóm, dùng bảng giá trị tới hạn hoặc p-value chính xác (bài tập 6).
+
+</SaiLam>
