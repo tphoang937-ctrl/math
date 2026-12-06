@@ -1,0 +1,44 @@
+---
+bai: [co-so-toan/anh-xa/don-toan-song-anh]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 6
+nguon_noi_bo: co-so-toan-de-2018-2019
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R^* &\to \mathbb R \setminus \{-3\} \\
+x &\mapsto \frac{1}{x} - 3
+\end{aligned}
+$$
+
+a) Chứng minh $f$ là song ánh.
+
+b) Tìm ánh xạ ngược của ánh xạ $f$.
+
+<LoiGiai>
+
+**Ghi chú ($f$ đúng là ánh xạ vào $\mathbb R \setminus \{-3\}$).** Với $x \ne 0$ thì $\tfrac1x$ xác định và $\tfrac1x \ne 0$, nên $f(x) = \tfrac1x - 3 \ne -3$: mỗi $x \in \mathbb R^*$ có đúng một ảnh trong $\mathbb R \setminus \{-3\}$.
+
+**a. Đơn ánh.** Lấy $x_1, x_2 \in \mathbb R^*$ với $f(x_1) = f(x_2)$:
+$$\frac{1}{x_1} - 3 = \frac{1}{x_2} - 3 \implies \frac{1}{x_1} = \frac{1}{x_2} \implies x_1 = x_2.$$
+Vậy $f$ là đơn ánh.
+
+**Toàn ánh.** Lấy tuỳ ý $y \in \mathbb R \setminus \{-3\}$. Giải $f(x) = y$: $\tfrac1x = y + 3$. Vì $y \ne -3$ nên $y + 3 \ne 0$, đặt $x = \dfrac{1}{y + 3}$; số này xác định và khác $0$, tức $x \in \mathbb R^*$. Khi đó $f(x) = (y + 3) - 3 = y$. Vậy $f$ là toàn ánh.
+
+Do đó $f$ là **song ánh**. (Điều kiện $y \ne -3$ của tập đích được dùng đúng ở bước này; nếu tập đích là cả $\mathbb R$ thì $y = -3$ không có tạo ảnh và $f$ không toàn ánh.)
+
+**b. Ánh xạ ngược.**
+$$
+\begin{aligned}
+f^{-1}\colon \mathbb R \setminus \{-3\} &\to \mathbb R^* \\
+y &\mapsto \frac{1}{y + 3}.
+\end{aligned}
+$$
+
+**Kiểm tra.** Với mọi $x \in \mathbb R^*$: $f^{-1}(f(x)) = \dfrac{1}{\frac1x - 3 + 3} = x$. Với mọi $y \ne -3$: $f(f^{-1}(y)) = (y + 3) - 3 = y$.
+
+</LoiGiai>

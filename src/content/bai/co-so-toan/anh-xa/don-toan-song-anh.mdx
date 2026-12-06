@@ -1,0 +1,407 @@
+---
+mo_ta: Đơn ánh, toàn ánh, song ánh, cách chứng minh và cách bác bỏ bằng phản ví dụ; trường hợp tập hữu hạn; hợp của đơn ánh, toàn ánh; ánh xạ ngược, điều kiện tồn tại và tính duy nhất.
+thoi_luong: 90
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 4 (đơn ánh, toàn ánh, song ánh, tr. 29–30; tích và đơn/toàn ánh, ánh xạ ngược, tr. 32–33; bài tập tr. 34–35)"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "5_Ánh xạ / Lý thuyết.md, mục 1.4–1.6, 1.8, Định lí 2–4; README.md, phương pháp giải"
+  - tai_lieu: co-so-toan-bai-tap-on-tap
+    vi_tri: "Nhóm 05 – Ánh xạ"
+cap_nhat: 2026-12-06
+---
+
+import AnhXaMuiTen from '../../../../components/tuong-tac/cau-truc-roi-rac/AnhXaMuiTen.astro';
+import SoDoAnhXa from '../../../../components/tuong-tac/co-so-toan/SoDoAnhXa.tsx';
+
+## Trực giác
+
+Bài trước: từ **mỗi** phần tử của $X$ đi ra **đúng một** mũi tên. Bài này hỏi về phía $Y$: mỗi phần tử của $Y$ nhận bao nhiêu mũi tên?
+
+- **Đơn ánh**: mỗi phần tử của $Y$ nhận **nhiều nhất một** mũi tên. Không có "va chạm": hai đầu vào khác nhau luôn cho hai đầu ra khác nhau. Mã số sinh viên ứng với sinh viên là đơn ánh; hàm băm (hash) rút gọn văn bản dài thành chuỗi ngắn thì không thể là đơn ánh, nên mới có va chạm băm.
+- **Toàn ánh**: mỗi phần tử của $Y$ nhận **ít nhất một** mũi tên. Ảnh "phủ kín" tập đích. Một mô hình phân loại ba lớp mà trên tập dữ liệu không bao giờ dự đoán lớp thứ ba thì, xét như ánh xạ từ tập dữ liệu vào tập lớp, không toàn ánh.
+- **Song ánh**: mỗi phần tử của $Y$ nhận **đúng một** mũi tên. Hai tập được ghép thành từng cặp, và ta **đi ngược** được: đảo chiều mọi mũi tên lại được một ánh xạ, gọi là ánh xạ ngược. Bộ mã hoá nhãn "mèo ↦ 0, chó ↦ 1, chim ↦ 2" là song ánh lên $\{0, 1, 2\}$, nên giải mã được.
+
+Đơn ánh và toàn ánh là hai điều kiện **độc lập**: một ánh xạ có thể có cả hai, có một, hoặc không có cái nào.
+
+## Minh hoạ tương tác
+
+**Phân loại.** Sơ đồ ban đầu là một ánh xạ nhưng không đơn ánh ($1$ và $2$ cùng ảnh $a$) và không toàn ánh ($d$ không nhận mũi tên nào). Bấm một phần tử của $X$ rồi một phần tử của $Y$ để thêm mũi tên, bấm lại cặp đó để xoá. Hãy sửa thành một song ánh. Để ý: $X$ và $Y$ cùng có $4$ phần tử, và hễ sơ đồ là một ánh xạ đơn ánh thì nó cũng tự là toàn ánh (và ngược lại). Định lí về tập hữu hạn dưới đây giải thích vì sao.
+
+<AnhXaMuiTen X={['1', '2', '3', '4']} Y={['a', 'b', 'c', 'd']} cap={[[0, 0], [1, 0], [2, 1], [3, 2]]} tieu_de="Đơn ánh, toàn ánh, song ánh" />
+
+**Ánh xạ ngược.** Bấm "Đảo chiều mũi tên". Ánh xạ ban đầu không song ánh nên chiều ngược **không** là ánh xạ: chỗ hỏng tô đỏ, kèm lí do (một phần tử có hai mũi tên đi ra, một phần tử không có mũi tên nào). Sửa mũi tên của $f$ (bấm phần tử của $X$ rồi của $Y$) cho đến khi chiều ngược thành ánh xạ, và đọc bảng giá trị của $f^{-1}$.
+
+<SoDoAnhXa client:visible che_do="nguoc" X={['1', '2', '3']} Y={['a', 'b', 'c']} f={[0, 0, 1]} />
+
+**Hợp và định lí.** Ở đây $g \circ f$ là song ánh, trong khi $f$ chỉ đơn ánh còn $g$ chỉ toàn ánh. Đọc các nhận xét bên dưới sơ đồ, rồi thử sửa mũi tên: bạn có làm được $g \circ f$ đơn ánh mà $f$ không đơn ánh không?
+
+<SoDoAnhXa client:visible che_do="hop" X={['1', '2']} Y={['a', 'b', 'c']} Z={['p', 'q']} f={[0, 1]} g={[0, 1, 1]} tieu_de="Định lí về hợp của đơn ánh, toàn ánh" />
+
+## Định nghĩa
+
+### Đơn ánh, toàn ánh, song ánh
+
+<DinhNghia tieu_de="đơn ánh">
+
+Ánh xạ $f\colon X \to Y$ là **đơn ánh** nếu hai phần tử khác nhau bất kì của $X$ có ảnh khác nhau:
+$$\forall x_1, x_2 \in X:\ x_1 \ne x_2 \Rightarrow f(x_1) \ne f(x_2).$$
+Dạng phản đảo, thường dùng để chứng minh:
+$$\forall x_1, x_2 \in X:\ f(x_1) = f(x_2) \Rightarrow x_1 = x_2.$$
+Tương đương: mỗi $y \in Y$ có **không quá một** tạo ảnh, tức $f^{-1}(y)$ rỗng hoặc có một phần tử.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="toàn ánh">
+
+Ánh xạ $f\colon X \to Y$ là **toàn ánh** nếu mọi phần tử của $Y$ đều là ảnh của ít nhất một phần tử của $X$:
+$$\forall y \in Y,\ \exists x \in X:\ f(x) = y.$$
+Tương đương: $f(X) = Y$; hay $f^{-1}(y) \ne \varnothing$ với mọi $y \in Y$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="song ánh">
+
+Ánh xạ $f\colon X \to Y$ là **song ánh** nếu nó vừa là đơn ánh vừa là toàn ánh, tức
+$$\forall y \in Y,\ \exists!\, x \in X:\ f(x) = y.$$
+
+</DinhNghia>
+
+<TinhChat tieu_de="phủ định: cách bác bỏ">
+
+- $f$ **không** đơn ánh $\iff \exists x_1, x_2 \in X:\ x_1 \ne x_2 \wedge f(x_1) = f(x_2)$. Chỉ cần **một cặp** cụ thể.
+- $f$ **không** toàn ánh $\iff \exists y \in Y:\ f^{-1}(y) = \varnothing$. Chỉ cần **một** $y$ cụ thể mà phương trình $f(x) = y$ vô nghiệm trong $X$.
+- $f$ **không** song ánh $\iff$ $f$ không đơn ánh hoặc không toàn ánh.
+
+</TinhChat>
+
+### Khuôn chứng minh
+
+<CacBuoc>
+
+<Buoc>**Đơn ánh.** "Lấy $x_1, x_2 \in X$ với $f(x_1) = f(x_2)$." Biến đổi đẳng thức tới $x_1 = x_2$. Mỗi bước phải là suy ra đúng chiều (chia cho số khác $0$, lấy căn bậc lẻ…); nếu gặp $x_1^2 = x_2^2$ thì dừng lại: chỉ suy ra $x_1 = \pm x_2$, đó là dấu hiệu nên tìm phản ví dụ.</Buoc>
+
+<Buoc>**Toàn ánh.** "Lấy tuỳ ý $y \in Y$." Giải phương trình $f(x) = y$ để **đoán** $x$, rồi kiểm tra hai điều: $x$ thuộc tập nguồn $X$ (đây là chỗ dùng điều kiện của $y$ trong $Y$), và $f(x) = y$ khi thay vào.</Buoc>
+
+<Buoc>**Bác bỏ.** Đưa ra cặp $x_1 \ne x_2$ có cùng ảnh, hoặc một $y \in Y$ mà $f(x) = y$ vô nghiệm trong $X$. Kiểm tra bằng số.</Buoc>
+
+<Buoc>**Ánh xạ ngược** (khi đã có song ánh). Công thức $x$ theo $y$ ở bước toàn ánh chính là $f^{-1}(y)$. Ghi đủ $f^{-1}\colon Y \to X$, $y \mapsto \ldots$ và kiểm tra $f^{-1}(f(x)) = x$, $f(f^{-1}(y)) = y$.</Buoc>
+
+</CacBuoc>
+
+### Tập hữu hạn
+
+<DinhLy tieu_de="ánh xạ giữa hai tập hữu hạn">
+
+Cho $X$, $Y$ hữu hạn và $f\colon X \to Y$.
+
+1. Nếu $f$ đơn ánh thì $|X| \le |Y|$; nếu $f$ toàn ánh thì $|X| \ge |Y|$.
+2. Nếu $|X| = |Y|$ thì: $f$ đơn ánh $\iff$ $f$ toàn ánh $\iff$ $f$ song ánh.
+
+**Chứng minh.** Các tập $f^{-1}(y)$, $y \in Y$, đôi một rời nhau (mỗi $x$ có đúng một ảnh) và hợp lại bằng $X$, nên
+$$|X| = \sum_{y \in Y} |f^{-1}(y)|.$$
+(1) Đơn ánh: mỗi số hạng $\le 1$, nên $|X| \le |Y|$. Toàn ánh: mỗi số hạng $\ge 1$, nên $|X| \ge |Y|$.
+
+(2) Đặt $n = |X| = |Y|$. Nếu $f$ đơn ánh mà có một $y_0$ với $f^{-1}(y_0) = \varnothing$, thì tổng gồm $n$ số hạng, mỗi số $\le 1$, có một số bằng $0$, nên tổng $\le n - 1 < n$: mâu thuẫn. Vậy $f$ toàn ánh. Nếu $f$ toàn ánh mà có $y_0$ với $|f^{-1}(y_0)| \ge 2$, thì tổng $\ge 2 + (n - 1) > n$: mâu thuẫn. Vậy $f$ đơn ánh.
+
+</DinhLy>
+
+<LuuY tieu_de="với tập vô hạn thì không còn đúng">
+
+$f\colon \mathbb N \to \mathbb N$, $n \mapsto n + 1$ là đơn ánh nhưng không toàn ánh ($0$ không có tạo ảnh), dù tập nguồn và tập đích "bằng nhau". Hiện tượng này là đặc trưng của tập vô hạn (bài Lực lượng).
+
+</LuuY>
+
+### Hợp của đơn ánh, toàn ánh
+
+<DinhLy tieu_de="hợp và đơn ánh, toàn ánh">
+
+Cho $f\colon X \to Y$, $g\colon Y \to Z$ và $h = g \circ f$.
+
+1. $f$, $g$ đơn ánh $\Rightarrow$ $h$ đơn ánh. $f$, $g$ toàn ánh $\Rightarrow$ $h$ toàn ánh. Do đó hợp của hai song ánh là song ánh.
+2. $h$ đơn ánh $\Rightarrow$ $f$ đơn ánh.
+3. $h$ toàn ánh $\Rightarrow$ $g$ toàn ánh.
+4. $h$ đơn ánh và $f$ toàn ánh $\Rightarrow$ $g$ đơn ánh; $h$ toàn ánh và $g$ đơn ánh $\Rightarrow$ $f$ toàn ánh.
+
+**Chứng minh (1), phần đơn ánh.** Giả sử $h(x_1) = h(x_2)$, tức $g(f(x_1)) = g(f(x_2))$. Vì $g$ đơn ánh nên $f(x_1) = f(x_2)$; vì $f$ đơn ánh nên $x_1 = x_2$.
+
+**Phần toàn ánh.** Lấy $z \in Z$. Vì $g$ toàn ánh, có $y \in Y$ với $g(y) = z$; vì $f$ toàn ánh, có $x \in X$ với $f(x) = y$. Khi đó $h(x) = g(f(x)) = z$.
+
+**Chứng minh (4), ý đầu.** Giả sử $g(y_1) = g(y_2)$. Vì $f$ toàn ánh, có $x_1, x_2$ với $f(x_1) = y_1$, $f(x_2) = y_2$. Khi đó $h(x_1) = g(y_1) = g(y_2) = h(x_2)$, mà $h$ đơn ánh nên $x_1 = x_2$, kéo theo $y_1 = f(x_1) = f(x_2) = y_2$. Ý thứ hai chứng minh tương tự.
+
+Ý (2), (3) nằm trong phần bài tập. Chú ý chiều **không** có: $h$ đơn ánh không buộc $g$ đơn ánh, $h$ toàn ánh không buộc $f$ toàn ánh (minh hoạ thứ ba là phản ví dụ).
+
+</DinhLy>
+
+### Ánh xạ ngược
+
+<DinhNghia tieu_de="ánh xạ ngược">
+
+Cho $f\colon X \to Y$. Ánh xạ $g\colon Y \to X$ gọi là **ánh xạ ngược** của $f$ nếu
+$$g \circ f = \mathrm{id}_X \quad\text{và}\quad f \circ g = \mathrm{id}_Y,$$
+tức $g(f(x)) = x$ với mọi $x \in X$ và $f(g(y)) = y$ với mọi $y \in Y$. Khi đó kí hiệu $g = f^{-1}$; và $f$ cũng là ánh xạ ngược của $g$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện tồn tại và tính duy nhất">
+
+1. $f\colon X \to Y$ có ánh xạ ngược **khi và chỉ khi** $f$ là song ánh. Khi đó $f^{-1}(y)$ là tạo ảnh duy nhất của $y$.
+2. Ánh xạ ngược, nếu có, là duy nhất.
+3. Nếu $f\colon X \to Y$ và $g\colon Y \to Z$ là song ánh thì $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$ và $(f^{-1})^{-1} = f$.
+
+**Chứng minh (1), chiều "$\Rightarrow$".** Giả sử có $g$ với $g \circ f = \mathrm{id}_X$, $f \circ g = \mathrm{id}_Y$. Ánh xạ $\mathrm{id}_X$ đơn ánh, nên theo định lí về hợp (ý 2) $f$ đơn ánh. Ánh xạ $\mathrm{id}_Y$ toàn ánh, nên theo ý 3 (áp dụng cho $f \circ g$) $f$ toàn ánh. Vậy $f$ song ánh.
+
+**Chiều "$\Leftarrow$".** Giả sử $f$ song ánh. Với mỗi $y \in Y$ có đúng một $x \in X$ để $f(x) = y$; đặt $g(y) = x$ đó. Quy tắc này cho mỗi $y$ đúng một ảnh, nên $g\colon Y \to X$ là ánh xạ. Theo cách đặt, $f(g(y)) = y$ với mọi $y$. Với $x \in X$, $g(f(x))$ là phần tử duy nhất có ảnh bằng $f(x)$, mà chính $x$ có tính chất đó, nên $g(f(x)) = x$.
+
+**Chứng minh (2).** Nếu $g$, $g'$ đều là ánh xạ ngược của $f$ thì, dùng tính kết hợp,
+$$g = g \circ \mathrm{id}_Y = g \circ (f \circ g') = (g \circ f) \circ g' = \mathrm{id}_X \circ g' = g'.$$
+
+**Chứng minh (3).** $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \mathrm{id}_X$; tương tự $(g \circ f) \circ (f^{-1} \circ g^{-1}) = \mathrm{id}_Z$. Đẳng thức $(f^{-1})^{-1} = f$ là do định nghĩa đối xứng giữa $f$ và $g$.
+
+</DinhLy>
+
+<LuuY tieu_de="hai nghĩa của f⁻¹">
+
+$f^{-1}(B)$ (tạo ảnh của tập $B$) có nghĩa với **mọi** ánh xạ; còn ánh xạ $f^{-1}$ chỉ có khi $f$ song ánh. Khi $f$ song ánh, hai nghĩa khớp nhau: tạo ảnh của $\{y\}$ là tập một phần tử $\{f^{-1}(y)\}$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="cùng công thức, khác tập nguồn và tập đích">
+
+Xét quy tắc $x \mapsto x^2$.
+
+**(a)** $f\colon \mathbb R \to \mathbb R$: không đơn ánh vì $-1 \ne 1$ mà $f(-1) = f(1) = 1$; không toàn ánh vì $f^{-1}(-1) = \varnothing$.
+
+**(b)** $g\colon [0, +\infty) \to \mathbb R$: đơn ánh, vì nếu $x_1, x_2 \ge 0$ và $x_1^2 = x_2^2$ thì $(x_1 - x_2)(x_1 + x_2) = 0$; nếu $x_1 + x_2 = 0$ thì cả hai bằng $0$; trong mọi trường hợp $x_1 = x_2$. Vẫn không toàn ánh ($-1$ không có tạo ảnh).
+
+**(c)** $h\colon [0, +\infty) \to [0, +\infty)$: đơn ánh như (b), và toàn ánh vì mọi $y \ge 0$ có $x = \sqrt y \ge 0$ với $h(x) = y$. Vậy $h$ là song ánh, $h^{-1}(y) = \sqrt y$.
+
+Thu hẹp tập nguồn để bỏ va chạm, thu hẹp tập đích về đúng tập ảnh để phủ kín: đây là cách định nghĩa các hàm ngược như $\sqrt{\ }$, $\arcsin$, $\ln$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh song ánh và tìm ánh xạ ngược của một phân thức">
+
+Cho $f\colon \mathbb R \setminus \{1\} \to \mathbb R \setminus \{2\}$, $f(x) = \dfrac{2x + 1}{x - 1}$. Chứng minh $f$ là song ánh và tìm $f^{-1}$.
+
+**Lời giải.** *$f$ đúng là ánh xạ vào $\mathbb R \setminus \{2\}$.* Với $x \ne 1$, nếu $\frac{2x + 1}{x - 1} = 2$ thì $2x + 1 = 2x - 2$, vô lí. Vậy $f(x) \ne 2$.
+
+*Đơn ánh.* Giả sử $f(x_1) = f(x_2)$ với $x_1, x_2 \ne 1$. Nhân chéo:
+$$(2x_1 + 1)(x_2 - 1) = (2x_2 + 1)(x_1 - 1) \iff 2x_1x_2 - 2x_1 + x_2 - 1 = 2x_1x_2 - 2x_2 + x_1 - 1 \iff 3x_2 = 3x_1,$$
+nên $x_1 = x_2$.
+
+*Toàn ánh.* Lấy $y \ne 2$. Giải $\frac{2x + 1}{x - 1} = y$: $2x + 1 = yx - y \iff x(2 - y) = -(y + 1) \iff x = \dfrac{y + 1}{y - 2}$ (chia được vì $y \ne 2$). Kiểm tra $x \ne 1$: nếu $\frac{y + 1}{y - 2} = 1$ thì $y + 1 = y - 2$, vô lí. Thay vào:
+$$f\left(\frac{y + 1}{y - 2}\right) = \frac{\frac{2(y + 1) + (y - 2)}{y - 2}}{\frac{(y + 1) - (y - 2)}{y - 2}} = \frac{3y}{3} = y.$$
+
+*Kết luận.* $f$ là song ánh, $f^{-1}\colon \mathbb R \setminus \{2\} \to \mathbb R \setminus \{1\}$, $y \mapsto \dfrac{y + 1}{y - 2}$.
+
+</ViDu>
+
+<ViDu tieu_de="vì sao định nghĩa ánh xạ ngược cần cả hai đẳng thức">
+
+Trên $\mathbb N = \{0, 1, 2, \ldots\}$ xét $f(n) = n + 1$ và $g(n) = n - 1$ nếu $n \ge 1$, $g(0) = 0$.
+
+- $f$ đơn ánh ($n_1 + 1 = n_2 + 1 \Rightarrow n_1 = n_2$) nhưng không toàn ánh ($f^{-1}(0) = \varnothing$).
+- $g$ toàn ánh (mọi $m$ có $g(m + 1) = m$) nhưng không đơn ánh ($g(0) = g(1) = 0$).
+- $(g \circ f)(n) = g(n + 1) = n$ với mọi $n$, nên $g \circ f = \mathrm{id}_{\mathbb N}$.
+- Nhưng $(f \circ g)(0) = f(0) = 1 \ne 0$, nên $f \circ g \ne \mathrm{id}_{\mathbb N}$.
+
+Chỉ một đẳng thức $g \circ f = \mathrm{id}$ là chưa đủ: $g$ **không** phải ánh xạ ngược của $f$, và đúng như định lí, $f$ không song ánh nên không có ánh xạ ngược. Đồng thời ví dụ minh hoạ định lí về hợp: $g \circ f$ đơn ánh kéo theo $f$ đơn ánh, $g \circ f$ toàn ánh kéo theo $g$ toàn ánh, nhưng không hơn.
+
+</ViDu>
+
+<ViDu tieu_de="ánh xạ ngược của một hợp">
+
+Cho $f, g\colon \mathbb R \to \mathbb R$, $f(x) = 2x$, $g(x) = x + 3$. Tìm $(g \circ f)^{-1}$ theo hai cách.
+
+**Lời giải.** *Cách 1.* $(g \circ f)(x) = 2x + 3$. Giải $2x + 3 = y$ được $x = \frac{y - 3}{2}$, nên $(g \circ f)^{-1}(y) = \frac{y - 3}{2}$.
+
+*Cách 2.* $f^{-1}(y) = \frac y2$, $g^{-1}(y) = y - 3$, nên $(f^{-1} \circ g^{-1})(y) = f^{-1}(y - 3) = \frac{y - 3}{2}$. Hai cách khớp nhau. Chú ý thứ tự đảo lại: muốn tháo dây chuyền "nhân $2$ rồi cộng $3$" thì **trừ $3$ trước**, chia $2$ sau. Thứ tự ngược $g^{-1} \circ f^{-1}$ cho $\frac y2 - 3$, sai.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Phủ định của mệnh đề "$f\colon X \to Y$ là đơn ánh" là
+
+<TracNghiem lua_chon={["∀x₁, x₂ ∈ X: x₁ ≠ x₂ ⇒ f(x₁) = f(x₂)", "∃x₁, x₂ ∈ X: x₁ ≠ x₂ và f(x₁) = f(x₂)", "∃y ∈ Y: f⁻¹(y) = ∅", "∃x₁, x₂ ∈ X: f(x₁) = f(x₂) và x₁ = x₂"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Đơn ánh: $\forall x_1, x_2\,(x_1 \ne x_2 \Rightarrow f(x_1) \ne f(x_2))$.
+
+**Bước 2.** Phủ định: $\forall$ thành $\exists$, và $\overline{p \Rightarrow q} \equiv p \wedge \overline q$. Được $\exists x_1, x_2:\ x_1 \ne x_2 \wedge f(x_1) = f(x_2)$.
+
+**Bước 3.** Chọn phương án thứ hai. Phương án thứ ba là phủ định của "toàn ánh"; phương án cuối luôn đúng (lấy $x_1 = x_2$), không nói gì về $f$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X = \{1, 2, 3, 4\}$, $Y = \{a, b, c\}$ và $f\colon 1 \mapsto a,\ 2 \mapsto b,\ 3 \mapsto a,\ 4 \mapsto c$. Ánh xạ $f$ là
+
+<TracNghiem lua_chon={["song ánh", "đơn ánh, không toàn ánh", "toàn ánh, không đơn ánh", "không đơn ánh, không toàn ánh"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1 (đơn ánh?).** $1 \ne 3$ nhưng $f(1) = f(3) = a$: không đơn ánh. (Cũng thấy ngay từ $|X| = 4 > 3 = |Y|$.)
+
+**Bước 2 (toàn ánh?).** $a = f(1)$, $b = f(2)$, $c = f(4)$: mọi phần tử của $Y$ đều có tạo ảnh, nên toàn ánh.
+
+**Bước 3.** Chọn "toàn ánh, không đơn ánh".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = 5x + 3$. Chứng minh $f$ là song ánh, tìm $f^{-1}$ rồi tính $f^{-1}(13)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (đơn ánh).** $5x_1 + 3 = 5x_2 + 3 \Rightarrow 5x_1 = 5x_2 \Rightarrow x_1 = x_2$.
+
+**Bước 2 (toàn ánh).** Với $y \in \mathbb R$, đặt $x = \frac{y - 3}{5} \in \mathbb R$; khi đó $f(x) = (y - 3) + 3 = y$.
+
+**Bước 3.** $f$ song ánh, $f^{-1}\colon \mathbb R \to \mathbb R$, $y \mapsto \frac{y - 3}{5}$. Do đó $f^{-1}(13) = \frac{10}{5} = 2$. Kiểm tra: $f(2) = 13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = x^2 - 4x + 7$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["f là song ánh", "f đơn ánh, không toàn ánh", "f toàn ánh, không đơn ánh", "f không đơn ánh, không toàn ánh"]} dung={3} />
+
+<LoiGiai>
+
+**Bước 1 (đơn ánh?).** $f(0) = 7$ và $f(4) = 16 - 16 + 7 = 7$, mà $0 \ne 4$: không đơn ánh.
+
+**Bước 2 (toàn ánh?).** $f(x) = (x - 2)^2 + 3 \ge 3$ với mọi $x$. Lấy $y = 0$: phương trình $f(x) = 0$ vô nghiệm, $f^{-1}(0) = \varnothing$. Không toàn ánh.
+
+**Bước 3.** Chọn phương án cuối.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Có bao nhiêu đơn ánh từ $X = \{1, 2, 3\}$ vào $Y = \{a, b, c, d\}$? Có toàn ánh nào từ $X$ lên $Y$ không?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Một đơn ánh chọn ảnh cho $1$, $2$, $3$ lần lượt, các ảnh đôi một khác nhau: $f(1)$ có $4$ cách, $f(2)$ có $3$ cách (khác $f(1)$), $f(3)$ có $2$ cách.
+
+**Bước 2.** Theo quy tắc nhân có $4 \cdot 3 \cdot 2 = 24$ đơn ánh.
+
+**Bước 3.** Không có toàn ánh: theo định lí về tập hữu hạn, toàn ánh cần $|X| \ge |Y|$, mà $3 < 4$. Trực tiếp: $f(X)$ có nhiều nhất $3$ phần tử nên không thể bằng $Y$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f\colon \mathbb R \setminus \{-1\} \to \mathbb R \setminus \{1\}$, $f(x) = \dfrac{x - 2}{x + 1}$. Chứng minh $f$ là song ánh, tìm $f^{-1}$ và tính $f^{-1}(3)$.
+
+<DapSo gia_tri="-5/2" />
+
+<LoiGiai>
+
+**Bước 1 ($f$ là ánh xạ vào $\mathbb R \setminus \{1\}$).** Với $x \ne -1$: nếu $\frac{x - 2}{x + 1} = 1$ thì $x - 2 = x + 1$, vô lí. Vậy $f(x) \ne 1$.
+
+**Bước 2 (đơn ánh).** Giả sử $\frac{x_1 - 2}{x_1 + 1} = \frac{x_2 - 2}{x_2 + 1}$. Nhân chéo: $(x_1 - 2)(x_2 + 1) = (x_2 - 2)(x_1 + 1)$, tức $x_1x_2 + x_1 - 2x_2 - 2 = x_1x_2 + x_2 - 2x_1 - 2$, nên $3x_1 = 3x_2$, $x_1 = x_2$.
+
+**Bước 3 (toàn ánh).** Lấy $y \ne 1$. Giải $\frac{x - 2}{x + 1} = y$: $x - 2 = yx + y \iff x(1 - y) = y + 2 \iff x = \frac{y + 2}{1 - y}$ (vì $y \ne 1$). Kiểm tra $x \ne -1$: $\frac{y + 2}{1 - y} = -1 \iff y + 2 = y - 1$, vô lí. Thay vào: $x - 2 = \frac{y + 2 - 2 + 2y}{1 - y} = \frac{3y}{1 - y}$, $x + 1 = \frac{y + 2 + 1 - y}{1 - y} = \frac{3}{1 - y}$, nên $f(x) = y$.
+
+**Bước 4.** $f$ song ánh, $f^{-1}\colon \mathbb R \setminus \{1\} \to \mathbb R \setminus \{-1\}$, $y \mapsto \frac{y + 2}{1 - y}$. Do đó $f^{-1}(3) = \frac{5}{-2} = -\frac52$. Kiểm tra: $f(-\frac52) = \frac{-9/2}{-3/2} = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f\colon X \to Y$, $g\colon Y \to Z$. Chứng minh:
+
+a) Nếu $g \circ f$ là đơn ánh thì $f$ là đơn ánh.
+
+b) Nếu $g \circ f$ là toàn ánh thì $g$ là toàn ánh.
+
+<LoiGiai>
+
+**a.** Lấy $x_1, x_2 \in X$ với $f(x_1) = f(x_2)$. Tác động $g$ vào hai vế (một ánh xạ cho cùng đầu vào thì cùng đầu ra): $g(f(x_1)) = g(f(x_2))$, tức $(g \circ f)(x_1) = (g \circ f)(x_2)$. Vì $g \circ f$ đơn ánh nên $x_1 = x_2$. Vậy $f$ đơn ánh.
+
+**b.** Lấy tuỳ ý $z \in Z$. Vì $g \circ f$ toàn ánh, có $x \in X$ với $g(f(x)) = z$. Đặt $y = f(x) \in Y$; khi đó $g(y) = z$. Vậy mọi $z$ có tạo ảnh qua $g$, tức $g$ toàn ánh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho ánh xạ $f\colon X \to Y$. Chứng minh $f$ là đơn ánh **khi và chỉ khi** $f(A \cap B) = f(A) \cap f(B)$ với mọi $A, B \subset X$.
+
+<LoiGiai>
+
+**Bước 1 (luôn có một chiều bao hàm).** Theo bài trước, với mọi ánh xạ: $f(A \cap B) \subset f(A) \cap f(B)$.
+
+**Bước 2 ("$\Rightarrow$").** Giả sử $f$ đơn ánh; ta chứng minh $f(A) \cap f(B) \subset f(A \cap B)$. Lấy $y \in f(A) \cap f(B)$: có $a \in A$ với $f(a) = y$ và $b \in B$ với $f(b) = y$. Khi đó $f(a) = f(b)$, mà $f$ đơn ánh nên $a = b$. Vậy $a \in A \cap B$ và $y = f(a) \in f(A \cap B)$. Kết hợp bước 1 được dấu bằng.
+
+**Bước 3 ("$\Leftarrow$", phản đảo).** Giả sử $f$ không đơn ánh: có $x_1 \ne x_2$ với $f(x_1) = f(x_2) = y$. Lấy $A = \{x_1\}$, $B = \{x_2\}$. Khi đó $A \cap B = \varnothing$ nên $f(A \cap B) = \varnothing$, còn $f(A) \cap f(B) = \{y\} \ne \varnothing$. Đẳng thức sai với cặp $A$, $B$ này.
+
+**Kết luận.** Hai chiều cho tương đương cần chứng minh. Ví dụ 3 của bài trước ($x^2$, $A = \{-1\}$, $B = \{1\}$) chính là bước 3 với số cụ thể.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chứng minh đơn ánh bằng cách chiều ngược">
+
+Viết "$x_1 = x_2 \Rightarrow f(x_1) = f(x_2)$" là đúng với **mọi** ánh xạ (đó là định nghĩa ánh xạ), không chứng minh được gì. Phải xuất phát từ $f(x_1) = f(x_2)$ và đi tới $x_1 = x_2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="toàn ánh: giải ra x nhưng quên kiểm tra x thuộc tập nguồn">
+
+Với $f\colon \mathbb R^* \to \mathbb R$, $f(x) = \frac1x - 3$, giải $f(x) = y$ được $x = \frac{1}{y + 3}$, nhưng công thức này **không** xác định khi $y = -3$: $f^{-1}(-3) = \varnothing$ và $f$ không toàn ánh lên $\mathbb R$. Chỉ khi tập đích là $\mathbb R \setminus \{-3\}$ mới có song ánh. Luôn kiểm tra $x$ tìm được nằm trong tập nguồn với **mọi** $y$ của tập đích.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng một ví dụ để chứng minh đơn ánh hay toàn ánh">
+
+"$f(1) \ne f(2)$ nên $f$ đơn ánh" là sai: đơn ánh là mệnh đề "với mọi" cặp. Ngược lại, để bác bỏ thì **một** phản ví dụ là đủ.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết ánh xạ ngược trước khi biết f song ánh">
+
+Chỉ song ánh mới có ánh xạ ngược. Với $f(x) = x^2$ trên $\mathbb R$, "$f^{-1}(y) = \sqrt y$" là sai: $f$ không đơn ánh, không toàn ánh. Khi đã có ánh xạ ngược, ghi đủ tập nguồn, tập đích (đảo vai của $f$) và kiểm tra cả $f^{-1}(f(x)) = x$ lẫn $f(f^{-1}(y)) = y$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đảo sai thứ tự khi lấy ngược một hợp">
+
+$(g \circ f)^{-1} = f^{-1} \circ g^{-1}$, không phải $g^{-1} \circ f^{-1}$: mặc áo rồi mặc áo khoác, thì cởi áo khoác trước.
+
+</SaiLam>

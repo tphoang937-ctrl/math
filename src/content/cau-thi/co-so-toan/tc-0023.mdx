@@ -1,0 +1,40 @@
+---
+bai: [co-so-toan/anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 5
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x^5 + 2
+\end{aligned}
+$$
+
+a. Chứng minh $f$ là song ánh.
+
+b. Tìm ánh xạ ngược của ánh xạ $f$.
+
+<LoiGiai>
+
+**a. Đơn ánh.** Hàm $t \mapsto t^5$ tăng ngặt trên $\mathbb R$: nếu $0 \le s < t$ thì $s^5 < t^5$ (nhân các bất đẳng thức dương); nếu $s < t \le 0$ thì $0 \le -t < -s$ nên $(-t)^5 < (-s)^5$, tức $s^5 < t^5$; nếu $s < 0 < t$ thì $s^5 < 0 < t^5$. Lấy $x_1, x_2 \in \mathbb R$ với $x_1 \ne x_2$, chẳng hạn $x_1 < x_2$. Khi đó $x_1^5 < x_2^5$, nên $f(x_1) = x_1^5 + 2 < x_2^5 + 2 = f(x_2)$, do đó $f(x_1) \ne f(x_2)$. Vậy $f$ là đơn ánh.
+
+**Toàn ánh.** Lấy tuỳ ý $y \in \mathbb R$. Giải $f(x) = y$: $x^5 + 2 = y \iff x^5 = y - 2$. Căn bậc năm (bậc lẻ) xác định với mọi số thực, nên đặt $x = \sqrt[5]{y - 2} \in \mathbb R$; khi đó $f(x) = (y - 2) + 2 = y$. Vậy mọi $y$ đều có tạo ảnh, $f$ là toàn ánh.
+
+Vừa đơn ánh vừa toàn ánh nên $f$ là **song ánh**.
+
+**b. Ánh xạ ngược.** Từ bước toàn ánh, tạo ảnh duy nhất của $y$ là $\sqrt[5]{y - 2}$. Đặt
+$$
+\begin{aligned}
+f^{-1}\colon \mathbb R &\to \mathbb R \\
+y &\mapsto \sqrt[5]{y - 2}.
+\end{aligned}
+$$
+
+**Kiểm tra.** Với mọi $x \in \mathbb R$: $f^{-1}(f(x)) = \sqrt[5]{x^5 + 2 - 2} = \sqrt[5]{x^5} = x$; với mọi $y \in \mathbb R$: $f(f^{-1}(y)) = (\sqrt[5]{y - 2})^5 + 2 = y$. Vậy $f^{-1} \circ f = \mathrm{id}_{\mathbb R}$ và $f \circ f^{-1} = \mathrm{id}_{\mathbb R}$.
+
+</LoiGiai>

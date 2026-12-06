@@ -1,0 +1,36 @@
+---
+bai: [co-so-toan/anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 3
+bo_de: bo-004
+thu_tu: 5
+nguon_noi_bo: co-so-toan-de-2023-2024
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R &\to \mathbb R \\
+x &\mapsto f(x) = 3x - 2
+\end{aligned}
+$$
+Chứng minh $f$ là một song ánh; tìm ánh xạ ngược của ánh xạ $f$.
+
+<LoiGiai>
+
+**Bước 1 (đơn ánh).** Lấy $x_1, x_2 \in \mathbb R$ với $f(x_1) = f(x_2)$: $3x_1 - 2 = 3x_2 - 2 \implies 3x_1 = 3x_2 \implies x_1 = x_2$. Vậy $f$ là đơn ánh.
+
+**Bước 2 (toàn ánh).** Lấy tuỳ ý $y \in \mathbb R$. Giải $3x - 2 = y$ được $x = \dfrac{y + 2}{3} \in \mathbb R$, và $f\left(\dfrac{y + 2}{3}\right) = (y + 2) - 2 = y$. Vậy $f$ là toàn ánh.
+
+**Bước 3.** $f$ vừa đơn ánh vừa toàn ánh nên là **song ánh**, do đó có ánh xạ ngược:
+$$
+\begin{aligned}
+f^{-1}\colon \mathbb R &\to \mathbb R \\
+y &\mapsto \frac{y + 2}{3}.
+\end{aligned}
+$$
+
+**Bước 4 (kiểm tra).** $f^{-1}(f(x)) = \dfrac{3x - 2 + 2}{3} = x$ với mọi $x \in \mathbb R$, và $f(f^{-1}(y)) = 3 \cdot \dfrac{y + 2}{3} - 2 = y$ với mọi $y \in \mathbb R$.
+
+</LoiGiai>

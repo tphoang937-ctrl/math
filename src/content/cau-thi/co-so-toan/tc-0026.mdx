@@ -1,0 +1,30 @@
+---
+bai: [co-so-toan/anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 6
+nguon_noi_bo: co-so-toan-de-2016-2017
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x^2 - 3x + 4
+\end{aligned}
+$$
+
+Ánh xạ $f$ có là đơn ánh, toàn ánh, song ánh không? Tại sao?
+
+<LoiGiai>
+
+**Bước 1 (không đơn ánh).** Chỉ cần một phản ví dụ: $0 \ne 3$ nhưng $f(0) = 4 = f(3)$. Vậy $f$ **không** là đơn ánh.
+
+**Bước 2 (không toàn ánh).** Biến đổi
+$$f(x) = x^2 - 3x + 4 = \left(x - \tfrac{3}{2}\right)^2 + \tfrac{7}{4} \ge \tfrac{7}{4} \quad \text{với mọi } x \in \mathbb R.$$
+Lấy $y = 0 \in \mathbb R$: phương trình $f(x) = 0$ vô nghiệm (vế trái luôn $\ge \tfrac74 > 0$; hoặc: biệt thức $9 - 16 = -7 < 0$), tức $f^{-1}(0) = \varnothing$. Vậy $f$ **không** là toàn ánh.
+
+**Bước 3 (kết luận).** $f$ không đơn ánh (cũng không toàn ánh) nên **không** là song ánh.
+
+</LoiGiai>

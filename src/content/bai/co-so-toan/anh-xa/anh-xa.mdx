@@ -1,0 +1,400 @@
+---
+mo_ta: Ánh xạ (mỗi phần tử có đúng một ảnh), tập nguồn, tập đích, đồ thị; ánh xạ bằng nhau; ảnh f(A) và tạo ảnh f⁻¹(B) cùng các tính chất với hợp, giao, hiệu, phần bù; ánh xạ hợp (tích) g ∘ f và tính kết hợp.
+thoi_luong: 75
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 4 (ánh xạ, ánh xạ bằng nhau, ảnh và tạo ảnh, tr. 26–28; tích ánh xạ và tính kết hợp, tr. 31–32)"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "5_Ánh xạ / Lý thuyết.md, mục 1.1–1.3, 1.7 và định lí về ảnh, tạo ảnh"
+  - tai_lieu: co-so-toan-bai-tap-on-tap
+    vi_tri: "Nhóm 05 – Ánh xạ"
+cap_nhat: 2026-12-06
+---
+
+import AnhXaMuiTen from '../../../../components/tuong-tac/cau-truc-roi-rac/AnhXaMuiTen.astro';
+import SoDoAnhXa from '../../../../components/tuong-tac/co-so-toan/SoDoAnhXa.tsx';
+
+## Trực giác
+
+Hãy nghĩ một ánh xạ như một **cái máy**: đưa vào một phần tử $x$ của tập $X$, máy trả ra **đúng một** phần tử $f(x)$ của tập $Y$. Hai điều kiện, không thiếu điều nào:
+
+- mọi đầu vào trong $X$ đều được máy nhận (không có $x$ nào "bị từ chối");
+- cùng một đầu vào thì luôn cho cùng một đầu ra (không có $x$ nào cho hai kết quả).
+
+Ngược lại, hai đầu vào khác nhau **được phép** cho cùng một đầu ra, và không phải phần tử nào của $Y$ cũng phải được trả ra. Trên sơ đồ mũi tên: từ **mỗi** phần tử của $X$ đi ra **đúng một** mũi tên; phía $Y$ thì nhận bao nhiêu mũi tên cũng được, kể cả không nhận mũi tên nào.
+
+Với người làm dữ liệu, ánh xạ có mặt khắp nơi: cột "mã tỉnh" ứng mỗi khách hàng với một tỉnh; bộ mã hoá nhãn ứng mỗi nhãn với một số; một mô hình phân loại ứng mỗi điểm dữ liệu với một lớp dự đoán. Ba thao tác của bài này cũng quen thuộc:
+
+- **Ảnh** $f(A)$: đưa cả một nhóm $A$ qua máy, gom các kết quả lại ("nhóm khách hàng này ở những tỉnh nào?").
+- **Tạo ảnh** $f^{-1}(B)$: lọc ra mọi đầu vào có kết quả rơi vào $B$, giống câu truy vấn "lấy mọi dòng có `tinh` thuộc $B$".
+- **Ánh xạ hợp** $g \circ f$: nối hai máy thành một dây chuyền, làm $f$ trước rồi $g$ sau.
+
+## Minh hoạ tương tác
+
+**Là ánh xạ hay không; ảnh và tạo ảnh.** Sơ đồ ban đầu **chưa** là ánh xạ: phần tử $2$ có hai mũi tên, phần tử $3$ không có mũi tên nào. Bấm một phần tử của $X$ rồi một phần tử của $Y$ để thêm mũi tên (bấm lại đúng cặp đó để xoá) cho tới khi kết luận báo "Đây là một ánh xạ". Sau đó tích chọn $S \subset X$ để thấy ảnh $f(S)$ sáng lên bên phải, và chọn $T \subset Y$ để thấy tạo ảnh $f^{-1}(T)$ sáng lên bên trái. Thử chọn $T$ chỉ gồm một phần tử không nhận mũi tên nào: tạo ảnh là $\varnothing$.
+
+<AnhXaMuiTen X={['1', '2', '3', '4']} Y={['a', 'b', 'c']} cap={[[0, 0], [1, 0], [1, 1], [3, 2]]} tieu_de="Ánh xạ, ảnh và tạo ảnh" />
+
+**Ánh xạ hợp.** Ba tập $X$, $Y$, $Z$ nối bởi $f\colon X \to Y$ và $g\colon Y \to Z$. Bấm một phần tử của $X$ để thấy đường đi $x \to f(x) \to g(f(x))$; đó chính là mũi tên của $g \circ f$. Bấm một phần tử của $X$ rồi của $Y$ (hoặc của $Y$ rồi của $Z$) để đổi mũi tên và xem bảng giá trị của $g \circ f$ đổi theo.
+
+<SoDoAnhXa client:visible che_do="hop" X={['1', '2', '3']} Y={['a', 'b', 'c']} Z={['p', 'q']} f={[0, 2, 2]} g={[1, 0, 0]} />
+
+## Định nghĩa
+
+### Ánh xạ
+
+<DinhNghia tieu_de="ánh xạ">
+
+Cho hai tập hợp $X$, $Y$. Một **ánh xạ** $f$ từ $X$ đến $Y$ là một quy tắc cho tương ứng **mỗi** phần tử $x \in X$ với **một phần tử duy nhất** $y \in Y$. Kí hiệu
+$$
+\begin{aligned}
+f\colon X &\to Y \\
+x &\mapsto y = f(x).
+\end{aligned}
+$$
+$X$ gọi là **tập nguồn**, $Y$ là **tập đích**; $f(x)$ là **ảnh** của $x$; nếu $y = f(x)$ thì $x$ là **một tạo ảnh** của $y$.
+
+</DinhNghia>
+
+Viết bằng lượng từ: quy tắc $f$ là ánh xạ từ $X$ đến $Y$ khi và chỉ khi
+$$\forall x \in X,\ \exists!\, y \in Y:\ y = f(x).$$
+Phủ định: có một $x \in X$ không có ảnh trong $Y$, **hoặc** có một $x$ ứng với hai phần tử khác nhau của $Y$.
+
+<DinhNghia tieu_de="đồ thị của ánh xạ">
+
+Đồ thị của ánh xạ $f\colon X \to Y$ là tập con của tích Descartes
+$$G_f = \{(x, f(x)) \mid x \in X\} \subset X \times Y.$$
+Ngược lại, một tập $G \subset X \times Y$ là đồ thị của một ánh xạ từ $X$ đến $Y$ khi và chỉ khi với mỗi $x \in X$ có đúng một $y \in Y$ để $(x, y) \in G$. Trên lưới $X \times Y$: mỗi **cột** $x$ có đúng một ô được chọn.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="vài ánh xạ đặc biệt">
+
+- **Ánh xạ đồng nhất** trên $X$: $\mathrm{id}_X\colon X \to X$, $x \mapsto x$.
+- **Ánh xạ hằng**: $f\colon X \to Y$, $x \mapsto y_0$ với $y_0 \in Y$ cố định.
+- **Ánh xạ nhúng** của tập con $A \subset X$: $A \to X$, $a \mapsto a$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ánh xạ bằng nhau">
+
+Hai ánh xạ $f, g\colon X \to Y$ (cùng tập nguồn, cùng tập đích) gọi là **bằng nhau**, viết $f = g$, nếu $f(x) = g(x)$ với mọi $x \in X$.
+
+</DinhNghia>
+
+<LuuY tieu_de="ánh xạ phải ghi đủ tập nguồn và tập đích">
+
+Một công thức chưa phải là ánh xạ. "$f(x) = \tfrac{1}{x}$" **không** xác định ánh xạ $\mathbb R \to \mathbb R$ (vì $x = 0$ không có ảnh), nhưng xác định ánh xạ $\mathbb R^* \to \mathbb R$, với $\mathbb R^* = \mathbb R \setminus \{0\}$. Tương tự, $x \mapsto \sqrt{x}$ là ánh xạ $[0, +\infty) \to \mathbb R$ chứ không phải $\mathbb R \to \mathbb R$.
+
+</LuuY>
+
+### Ảnh và tạo ảnh của một tập
+
+<DinhNghia tieu_de="ảnh, tạo ảnh">
+
+Cho ánh xạ $f\colon X \to Y$, $A \subset X$ và $B \subset Y$.
+
+- **Ảnh** của $A$ qua $f$: $f(A) = \{f(x) \mid x \in A\} = \{y \in Y \mid \exists x \in A:\ f(x) = y\} \subset Y$. Riêng $f(X)$ gọi là **tập ảnh** (tập giá trị) của $f$.
+- **Tạo ảnh** (tạo ảnh toàn phần) của $B$ qua $f$: $f^{-1}(B) = \{x \in X \mid f(x) \in B\} \subset X$. Khi $B = \{b\}$ ta viết gọn $f^{-1}(b)$.
+
+Như vậy $y \in f(A) \iff \exists x \in A:\ f(x) = y$, và $x \in f^{-1}(B) \iff f(x) \in B$.
+
+</DinhNghia>
+
+<LuuY tieu_de="f⁻¹(B) luôn có nghĩa">
+
+Kí hiệu $f^{-1}(B)$ là một **tập con của $X$**, xác định với **mọi** ánh xạ $f$, không cần $f$ có ánh xạ ngược (bài sau). Đặc biệt $f^{-1}(b)$ có thể rỗng hoặc có nhiều phần tử: với $f(x) = x^2$ trên $\mathbb R$, $f^{-1}(4) = \{-2, 2\}$ và $f^{-1}(-1) = \varnothing$.
+
+</LuuY>
+
+<DinhLy tieu_de="ảnh, tạo ảnh và các phép toán tập hợp">
+
+Cho $f\colon X \to Y$, $A, A_1, A_2 \subset X$, $B, B_1, B_2 \subset Y$. Khi đó:
+
+1. $A_1 \subset A_2 \Rightarrow f(A_1) \subset f(A_2)$ và $B_1 \subset B_2 \Rightarrow f^{-1}(B_1) \subset f^{-1}(B_2)$.
+2. $f(A_1 \cup A_2) = f(A_1) \cup f(A_2)$.
+3. $f(A_1 \cap A_2) \subset f(A_1) \cap f(A_2)$ (nói chung **không** có dấu bằng).
+4. $f^{-1}(B_1 \cup B_2) = f^{-1}(B_1) \cup f^{-1}(B_2)$ và $f^{-1}(B_1 \cap B_2) = f^{-1}(B_1) \cap f^{-1}(B_2)$.
+5. $f^{-1}(Y \setminus B) = X \setminus f^{-1}(B)$.
+6. $A \subset f^{-1}(f(A))$ và $f(f^{-1}(B)) \subset B$.
+
+**Chứng minh (2).** Với mọi $y \in Y$:
+$$
+\begin{aligned}
+y \in f(A_1 \cup A_2) &\iff \exists x\,\big(x \in A_1 \cup A_2 \ \wedge\ f(x) = y\big) \\
+&\iff \exists x\,\big((x \in A_1 \wedge f(x) = y) \vee (x \in A_2 \wedge f(x) = y)\big) \\
+&\iff \exists x\,(x \in A_1 \wedge f(x) = y) \ \vee\ \exists x\,(x \in A_2 \wedge f(x) = y) \\
+&\iff y \in f(A_1) \vee y \in f(A_2) \iff y \in f(A_1) \cup f(A_2).
+\end{aligned}
+$$
+Bước thứ ba dùng luật: $\exists$ phân phối với $\vee$.
+
+**Chứng minh (3).** Lấy $y \in f(A_1 \cap A_2)$: có $x \in A_1 \cap A_2$ với $f(x) = y$. Vì $x \in A_1$ nên $y \in f(A_1)$; vì $x \in A_2$ nên $y \in f(A_2)$. Vậy $y \in f(A_1) \cap f(A_2)$. Chiều ngược không chứng minh được theo cách này: $y \in f(A_1)$ cho một $x_1 \in A_1$, $y \in f(A_2)$ cho một $x_2 \in A_2$, nhưng $x_1$, $x_2$ có thể khác nhau ($\exists$ **không** phân phối với $\wedge$). Ví dụ 3 dưới đây cho phản ví dụ.
+
+**Chứng minh (4).** Với mọi $x \in X$: $x \in f^{-1}(B_1 \cap B_2) \iff f(x) \in B_1 \cap B_2 \iff f(x) \in B_1 \wedge f(x) \in B_2 \iff x \in f^{-1}(B_1) \cap f^{-1}(B_2)$. Với hợp, thay "$\wedge$" bằng "$\vee$". Tạo ảnh "đi cùng" mọi phép toán vì điều kiện $f(x) \in \ldots$ chỉ nói về **một** phần tử $x$.
+
+Các ý (1), (5), (6) chứng minh tương tự; (5) và (6) nằm trong phần bài tập.
+
+</DinhLy>
+
+### Ánh xạ hợp
+
+<DinhNghia tieu_de="ánh xạ hợp (tích ánh xạ)">
+
+Cho $f\colon X \to Y$ và $g\colon Y \to Z$ (tập đích của $f$ là tập nguồn của $g$). Ánh xạ
+$$
+\begin{aligned}
+g \circ f\colon X &\to Z \\
+x &\mapsto (g \circ f)(x) = g\big(f(x)\big)
+\end{aligned}
+$$
+gọi là **ánh xạ hợp** (tích) của $f$ và $g$; giáo trình còn viết $gf$. Đọc "$g$ sau $f$": $f$ làm **trước**, dù đứng bên phải.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất của ánh xạ hợp">
+
+1. **Kết hợp.** Với $f\colon X \to Y$, $g\colon Y \to Z$, $h\colon Z \to T$: $h \circ (g \circ f) = (h \circ g) \circ f$.
+2. **Đơn vị.** $f \circ \mathrm{id}_X = f$ và $\mathrm{id}_Y \circ f = f$.
+3. **Không giao hoán.** Nói chung $g \circ f \ne f \circ g$, kể cả khi cả hai đều xác định.
+
+**Chứng minh (1).** Hai vế đều là ánh xạ từ $X$ đến $T$. Với mọi $x \in X$:
+$$\big(h \circ (g \circ f)\big)(x) = h\big((g \circ f)(x)\big) = h\big(g(f(x))\big) = (h \circ g)\big(f(x)\big) = \big((h \circ g) \circ f\big)(x).$$
+Theo định nghĩa ánh xạ bằng nhau, hai vế bằng nhau. (2) suy ngay từ định nghĩa; (3) xem Ví dụ 4.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="tương ứng nào là ánh xạ">
+
+Cho $X = \{1, 2, 3\}$, $Y = \{a, b\}$. Tương ứng nào sau đây là ánh xạ từ $X$ đến $Y$?
+
+(i) $1 \mapsto a,\ 2 \mapsto a,\ 3 \mapsto a$; (ii) $1 \mapsto a,\ 2 \mapsto b$; (iii) $1 \mapsto a,\ 1 \mapsto b,\ 2 \mapsto b,\ 3 \mapsto a$.
+
+**Lời giải.** (i) là ánh xạ (ánh xạ hằng): mỗi phần tử có đúng một ảnh; việc $b$ không được nhận không vi phạm gì. (ii) **không** là ánh xạ: $3$ không có ảnh. (iii) **không** là ánh xạ: $1$ có hai ảnh $a$ và $b$. Tập đồ thị của (iii) là $\{(1, a), (1, b), (2, b), (3, a)\}$: cột $1$ có hai ô.
+
+</ViDu>
+
+<ViDu tieu_de="ảnh và tạo ảnh qua hàm bậc hai">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = x^2$. Tìm $f([-1, 2])$, $f^{-1}([1, 4])$ và $f^{-1}(-1)$.
+
+**Lời giải.** *Ảnh.* Với $x \in [-1, 2]$: nếu $-1 \le x \le 0$ thì $0 \le x^2 \le 1$; nếu $0 \le x \le 2$ thì $0 \le x^2 \le 4$. Vậy $f([-1, 2]) \subset [0, 4]$. Ngược lại mỗi $y \in [0, 4]$ có $\sqrt{y} \in [0, 2] \subset [-1, 2]$ với $f(\sqrt y) = y$. Do đó $f([-1, 2]) = [0, 4]$, **không** phải đoạn nối $f(-1) = 1$ và $f(2) = 4$.
+
+*Tạo ảnh.* $x \in f^{-1}([1, 4]) \iff 1 \le x^2 \le 4 \iff 1 \le |x| \le 2$, nên
+$$f^{-1}([1, 4]) = [-2, -1] \cup [1, 2].$$
+
+*Tạo ảnh của một điểm.* $x^2 = -1$ vô nghiệm trên $\mathbb R$, nên $f^{-1}(-1) = \varnothing$.
+
+</ViDu>
+
+<ViDu tieu_de="ảnh của giao có thể nhỏ hơn giao của ảnh">
+
+Với $f(x) = x^2$ trên $\mathbb R$, lấy $A_1 = \{-1\}$, $A_2 = \{1\}$. Khi đó $A_1 \cap A_2 = \varnothing$ nên $f(A_1 \cap A_2) = \varnothing$, trong khi $f(A_1) \cap f(A_2) = \{1\} \cap \{1\} = \{1\}$. Bao hàm ở định lí (3) là ngặt. Nguyên nhân: hai phần tử khác nhau $-1$, $1$ có chung ảnh. (Bài sau chứng minh: nếu $f$ là đơn ánh thì có dấu bằng.)
+
+</ViDu>
+
+<ViDu tieu_de="tính ánh xạ hợp theo hai thứ tự">
+
+Cho $f, g\colon \mathbb R \to \mathbb R$, $f(x) = 2x + 1$, $g(x) = x^2 - x$. Tìm $g \circ f$ và $f \circ g$.
+
+**Lời giải.** Hai ánh xạ cùng từ $\mathbb R$ vào $\mathbb R$ nên cả hai tích đều xác định. Với mọi $x \in \mathbb R$:
+$$(g \circ f)(x) = g(2x + 1) = (2x + 1)^2 - (2x + 1) = 4x^2 + 2x,$$
+$$(f \circ g)(x) = f(x^2 - x) = 2(x^2 - x) + 1 = 2x^2 - 2x + 1.$$
+Tại $x = 0$: $(g \circ f)(0) = 0$ còn $(f \circ g)(0) = 1$, nên $g \circ f \ne f \circ g$.
+
+</ViDu>
+
+<ViDu tieu_de="tập nguồn, tập đích quyết định tích">
+
+Cho $f\colon \mathbb R \to (0, +\infty)$, $f(x) = 2^x$ và $g\colon (0, +\infty) \to \mathbb R$, $g(x) = \log_2 x$. Tìm $g \circ f$ và $f \circ g$.
+
+**Lời giải.** Tập đích của $f$ là $(0, +\infty)$, đúng là tập nguồn của $g$, nên $g \circ f\colon \mathbb R \to \mathbb R$ xác định và $(g \circ f)(x) = \log_2 2^x = x$, tức $g \circ f = \mathrm{id}_{\mathbb R}$. Tương tự $f \circ g\colon (0, +\infty) \to (0, +\infty)$, $(f \circ g)(x) = 2^{\log_2 x} = x$, tức $f \circ g = \mathrm{id}_{(0, +\infty)}$. Hai tích đều "là $x \mapsto x$" nhưng **khác nhau** vì khác tập nguồn. Cặp $f$, $g$ như thế là một cặp ánh xạ ngược của nhau (bài sau).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $X = \{1, 2, 3\}$, $Y = \{a, b, c\}$. Tương ứng nào là một ánh xạ từ $X$ đến $Y$?
+
+<TracNghiem lua_chon={["1 ↦ a, 2 ↦ b", "1 ↦ a, 2 ↦ a, 3 ↦ a", "1 ↦ a, 2 ↦ b, 2 ↦ c, 3 ↦ c", "a ↦ 1, b ↦ 2, c ↦ 3"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện: mỗi phần tử của $X$ có **đúng một** ảnh trong $Y$.
+
+**Bước 2.** Phương án 1: $3$ không có ảnh. Phương án 3: $2$ có hai ảnh. Phương án 4: đi từ $Y$ sang $X$, là ánh xạ $Y \to X$ chứ không phải $X \to Y$.
+
+**Bước 3.** Phương án 2 là ánh xạ hằng: mọi phần tử đều có đúng một ảnh là $a$. Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = x^2 - 2x$. Tính $f(f(-1))$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f(-1) = (-1)^2 - 2 \cdot (-1) = 1 + 2 = 3$.
+
+**Bước 2.** $f(3) = 9 - 6 = 3$. Vậy $f(f(-1)) = (f \circ f)(-1) = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = |x - 1|$. Tìm $f^{-1}(2)$ (nhập các phần tử). Tập $f^{-1}(-1)$ bằng gì?
+
+<DapSo gia_tri={["-1", "3"]} />
+
+<LoiGiai>
+
+**Bước 1.** $f^{-1}(2) = \{x \in \mathbb R \mid |x - 1| = 2\}$.
+
+**Bước 2.** $|x - 1| = 2 \iff x - 1 = 2$ hoặc $x - 1 = -2 \iff x = 3$ hoặc $x = -1$. Vậy $f^{-1}(2) = \{-1, 3\}$.
+
+**Bước 3.** $|x - 1| \ge 0 > -1$ với mọi $x$, nên $f^{-1}(-1) = \varnothing$. Tạo ảnh của một điểm là một **tập**, có thể có hai phần tử hoặc rỗng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = x^2$. Tập $f([-3, 1])$ là
+
+<TracNghiem lua_chon={["[1, 9]", "[0, 9]", "[-3, 1]", "[0, 1]"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Với $x \in [-3, 1]$ thì $|x| \le 3$, nên $0 \le x^2 \le 9$: $f([-3, 1]) \subset [0, 9]$.
+
+**Bước 2.** Ngược lại, với $y \in [0, 9]$, lấy $x = -\sqrt{y} \in [-3, 0] \subset [-3, 1]$; khi đó $f(x) = y$. Vậy $[0, 9] \subset f([-3, 1])$.
+
+**Bước 3.** $f([-3, 1]) = [0, 9]$. Phương án $[1, 9]$ là bẫy "nối ảnh hai đầu mút": bỏ sót giá trị $0 = f(0)$ vì $0$ nằm trong đoạn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f\colon \mathbb R \to \mathbb R$, $f(x) = x^2$. Tập $f^{-1}([4, 9])$ là
+
+<TracNghiem lua_chon={["[2, 3]", "[16, 81]", "[-3, -2] ∪ [2, 3]", "[-3, 3]"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $x \in f^{-1}([4, 9]) \iff 4 \le x^2 \le 9 \iff 2 \le |x| \le 3$.
+
+**Bước 2.** $2 \le |x| \le 3 \iff x \in [-3, -2]$ hoặc $x \in [2, 3]$.
+
+**Bước 3.** $f^{-1}([4, 9]) = [-3, -2] \cup [2, 3]$. Phương án $[16, 81]$ là $f([4, 9])$, nhầm ảnh với tạo ảnh; phương án $[2, 3]$ quên nghiệm âm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f, g\colon \mathbb R \to \mathbb R$, $f(x) = x - 1$, $g(x) = x^2 + x$. Tìm $g \circ f$, $f \circ g$, rồi tìm mọi $x$ để $(g \circ f)(x) = (f \circ g)(x)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $(g \circ f)(x) = g(x - 1) = (x - 1)^2 + (x - 1) = x^2 - 2x + 1 + x - 1 = x^2 - x$.
+
+**Bước 2.** $(f \circ g)(x) = f(x^2 + x) = x^2 + x - 1$.
+
+**Bước 3.** $x^2 - x = x^2 + x - 1 \iff -2x = -1 \iff x = \tfrac12$.
+
+**Kiểm tra.** $f(\tfrac12) = -\tfrac12$, $g(-\tfrac12) = \tfrac14 - \tfrac12 = -\tfrac14$; $g(\tfrac12) = \tfrac34$, $f(\tfrac34) = -\tfrac14$. Hai giá trị bằng nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho ánh xạ $f\colon X \to Y$ và $B \subset Y$. Chứng minh $f^{-1}(Y \setminus B) = X \setminus f^{-1}(B)$.
+
+<LoiGiai>
+
+**Bước 1.** Hai vế đều là tập con của $X$; lấy tuỳ ý $x \in X$.
+
+**Bước 2.** Vì $f(x) \in Y$ nên $f(x) \in Y \setminus B \iff f(x) \notin B$. Do đó
+$$x \in f^{-1}(Y \setminus B) \iff f(x) \in Y \setminus B \iff f(x) \notin B \iff x \notin f^{-1}(B) \iff x \in X \setminus f^{-1}(B).$$
+
+**Bước 3.** Mọi bước là tương đương nên hai tập có cùng phần tử: đẳng thức đúng. (Ghi nhớ: tạo ảnh giữ nguyên phần bù; ảnh thì không, xem bài tiếp.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho ánh xạ $f\colon X \to Y$ và $A, B \subset X$.
+
+a) Chứng minh $f(A) \setminus f(B) \subset f(A \setminus B)$.
+
+b) Chỉ ra ví dụ dấu bao hàm là ngặt.
+
+c) Chứng minh $A \subset f^{-1}(f(A))$, và cho ví dụ hai tập này khác nhau.
+
+<LoiGiai>
+
+**a.** Lấy $y \in f(A) \setminus f(B)$: $y \in f(A)$ và $y \notin f(B)$. Từ $y \in f(A)$ có $x \in A$ với $f(x) = y$. Nếu $x \in B$ thì $y = f(x) \in f(B)$, mâu thuẫn; vậy $x \notin B$, tức $x \in A \setminus B$. Do đó $y = f(x) \in f(A \setminus B)$.
+
+**b.** Lấy $f(x) = x^2$ trên $\mathbb R$, $A = \{-1, 1\}$, $B = \{1\}$. Khi đó $f(A) \setminus f(B) = \{1\} \setminus \{1\} = \varnothing$, còn $f(A \setminus B) = f(\{-1\}) = \{1\}$.
+
+**c.** Lấy $x \in A$. Khi đó $f(x) \in f(A)$, nên theo định nghĩa tạo ảnh $x \in f^{-1}(f(A))$. Vậy $A \subset f^{-1}(f(A))$. Với $f(x) = x^2$ và $A = \{2\}$: $f(A) = \{4\}$, $f^{-1}(\{4\}) = \{-2, 2\} \ne A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="viết tạo ảnh của một điểm như một số">
+
+$f^{-1}(2)$ là **tập** các $x$ có $f(x) = 2$. Với $f(x) = x^2 - 3x + 4$ thì $f^{-1}(2) = \{1, 2\}$, không phải "$f^{-1}(2) = 1$" hay "$= 1; 2$". Nếu phương trình vô nghiệm, viết $f^{-1}(b) = \varnothing$ chứ không bỏ trống.
+
+</SaiLam>
+
+<SaiLam tieu_de="ảnh của một đoạn bằng đoạn nối ảnh hai đầu mút">
+
+Chỉ đúng khi ánh xạ đơn điệu và liên tục trên đoạn. Với $x^2$ trên $[-3, 1]$: $f(-3) = 9$, $f(1) = 1$ nhưng $f([-3, 1]) = [0, 9]$. Hãy chặn $f(x)$ khi $x$ chạy trong tập, rồi kiểm tra mọi giá trị trong khoảng thu được đều đạt được.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính g ∘ f theo thứ tự đọc">
+
+$(g \circ f)(x) = g(f(x))$: **$f$ trước, $g$ sau**. Muốn tính, thay cả biểu thức $f(x)$ vào chỗ biến của $g$. Đảo thứ tự cho ra $f \circ g$, nói chung là ánh xạ khác.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng f(A ∩ B) = f(A) ∩ f(B)">
+
+Chỉ có $f(A \cap B) \subset f(A) \cap f(B)$. Phản ví dụ: $f(x) = x^2$, $A = \{-1\}$, $B = \{1\}$. Trái lại, tạo ảnh giữ đúng cả hợp, giao và phần bù.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên tập nguồn, tập đích">
+
+Ánh xạ gồm ba thứ: tập nguồn, tập đích và quy tắc. "$x \mapsto \tfrac1x - 3$" từ $\mathbb R^*$ vào $\mathbb R \setminus \{-3\}$ khác hẳn khi viết từ $\mathbb R^*$ vào $\mathbb R$ (một cái là song ánh, cái kia không, xem bài sau). Khi viết $g \circ f$, kiểm tra tập đích của $f$ là tập nguồn của $g$.
+
+</SaiLam>

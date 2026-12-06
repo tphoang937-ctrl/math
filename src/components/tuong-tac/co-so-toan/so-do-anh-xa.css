@@ -1,0 +1,19 @@
+/* Kiểu cho minh hoạ SoDoAnhXa (sơ đồ mũi tên: ánh xạ hợp, ánh xạ ngược). Dùng biến màu của khung. */
+.cst-so-do { display: block; width: 100%; max-width: 460px; height: auto; margin: 0 auto; user-select: none; }
+.cst-so-do text { fill: var(--chu); font-size: 15px; }
+.cst-so-do .cst-ten-tap { font-weight: 700; font-size: 16px; }
+.cst-so-do .cst-ten-anh-xa { font-style: italic; fill: var(--chu-nhat); }
+.cst-khung-tap { fill: var(--nen-2); stroke: var(--vien); }
+.cst-mt { stroke: var(--chinh); stroke-width: 2; opacity: 0.75; }
+.cst-mt-g { stroke: var(--phu); }
+.cst-mt.cst-sang { stroke-width: 4; opacity: 1; }
+.cst-mt.cst-loi { stroke: var(--xau); opacity: 1; }
+.cst-dau-mt { fill: context-stroke; }
+.cst-nut-tap { cursor: pointer; }
+.cst-nut-tap circle { fill: var(--nen); stroke: var(--chu); stroke-width: 1.5; }
+.cst-nut-tap:focus-visible { outline: none; }
+.cst-nut-tap:focus-visible circle { stroke: var(--chinh); stroke-width: 3; }
+.cst-nut-tap.cst-chon circle { fill: color-mix(in srgb, var(--chinh) 40%, transparent); stroke: var(--chinh); stroke-width: 3; }
+.cst-nut-tap.cst-loi circle { stroke: var(--xau); stroke-width: 3; stroke-dasharray: 4 2; }
+.cst-ds-gon { margin: 4px 0; padding-left: 1.2em; }
+.cst-ds-gon li { margin: 1px 0; }

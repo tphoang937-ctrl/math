@@ -1,0 +1,39 @@
+---
+bai: [co-so-toan/anh-xa/anh-xa]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 7
+nguon_noi_bo: co-so-toan-de-2016-2017
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x^2 - 3x + 4
+\end{aligned}
+$$
+
+Cho thêm ánh xạ
+$$
+\begin{aligned}
+g\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x + 1
+\end{aligned}
+$$
+Tìm các ánh xạ tích: $g \circ f$ và $f \circ g$.
+
+<LoiGiai>
+
+**Bước 1 (điều kiện).** Cả $f$ và $g$ đều từ $\mathbb R$ vào $\mathbb R$, nên $g \circ f$ và $f \circ g$ đều xác định và là ánh xạ $\mathbb R \to \mathbb R$.
+
+**Bước 2 ($g \circ f$).** Với mọi $x \in \mathbb R$:
+$$(g \circ f)(x) = g\big(f(x)\big) = (x^2 - 3x + 4) + 1 = x^2 - 3x + 5.$$
+
+**Bước 3 ($f \circ g$).** Với mọi $x \in \mathbb R$, thay $x + 1$ vào chỗ của biến trong $f$:
+$$(f \circ g)(x) = f(x + 1) = (x + 1)^2 - 3(x + 1) + 4 = x^2 + 2x + 1 - 3x - 3 + 4 = x^2 - x + 2.$$
+
+**Kết luận.** $g \circ f\colon x \mapsto x^2 - 3x + 5$, $f \circ g\colon x \mapsto x^2 - x + 2$ (đều từ $\mathbb R$ vào $\mathbb R$). Kiểm tra tại $x = 0$: $g(f(0)) = g(4) = 5$ và $f(g(0)) = f(1) = 2$, khớp với hai công thức; hai ánh xạ khác nhau.
+
+</LoiGiai>
