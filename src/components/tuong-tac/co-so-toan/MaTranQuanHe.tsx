@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, NumberInput, Select } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, NumberInput, Select } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, tuQuyTac, type KetQua, type MaTran } from './lib/quan-he';
 import './co-so-toan.css';
 
@@ -106,6 +106,7 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
   const [src, setSrc] = useState(bieu_thuc);
   const [sua, setSua] = useState<{ key: string; M: MaTran } | null>(null);
   const inputId = useId();
+  const oNhap = useRef<HTMLInputElement>(null);
   const X = useMemo(() => [...Array(n).keys()].map((i) => i + 1), [n]);
 
   const goc = useMemo((): { M?: MaTran; loi?: string } => {
@@ -143,7 +144,8 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
       {qt === 'tu-nhap' && (
         <div class="cst-nhap">
           <label for={inputId}>a R b khi</label>
-          <input id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
+          <input ref={oNhap} id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.dieuKien} o_nhap={oNhap} />
         </div>
       )}
     </>

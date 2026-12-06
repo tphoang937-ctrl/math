@@ -1,8 +1,11 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, Toggle } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo, Toggle } from '../core';
 import { Tex } from '../core';
 import { parseFormula, truthTable, classify, compare, toTex, LogicError, type Formula, type Env } from './lib/logic';
 import './co-so-toan.css';
+
+/** ký hiệu parseFormula nhận (không có ⊕); hội còn viết liền được */
+const KY_HIEU_CONG_THUC = BO_KY_HIEU.logic.map((k) => (k === KY_HIEU.hoi ? { ...k, go_tat: '& hoặc viết liền pq' } : k));
 
 /**
  * Bảng chân lí tự sinh.
@@ -22,6 +25,8 @@ export default function BangChanTri({
   const [a, setA] = useState(cong_thuc);
   const [b, setB] = useState(so_sanh ?? '');
   const [trungGian, setTrungGian] = useState(true);
+  const oA = useRef<HTMLInputElement>(null);
+  const oB = useRef<HTMLInputElement>(null);
   const compareMode = so_sanh !== undefined;
 
   const pa = useParsed(a);
@@ -31,9 +36,10 @@ export default function BangChanTri({
   const controls = (
     <>
       <div class="cst-hang">
-        <FormulaInput label={compareMode ? 'Công thức A' : 'Công thức'} value={a} onInput={setA} />
-        {compareMode && <FormulaInput label="Công thức B" value={b} onInput={setB} />}
+        <FormulaInput label={compareMode ? 'Công thức A' : 'Công thức'} value={a} onInput={setA} oRef={oA} />
+        {compareMode && <FormulaInput label="Công thức B" value={b} onInput={setB} oRef={oB} />}
       </div>
+      <BanPhimKyHieu ky_hieu={KY_HIEU_CONG_THUC} o_nhap={[oA, oB]} nhac_go_tat />
       {goi_y.length > 0 && (
         <div class="cst-goi-y" aria-label="Công thức gợi ý">
           {goi_y.map((g) => (
@@ -44,9 +50,6 @@ export default function BangChanTri({
         </div>
       )}
       {!compareMode && <Toggle label="Hiện các cột trung gian" checked={trungGian} onChange={setTrungGian} />}
-      <p class="tt-note">
-        Gõ: ¬ (hoặc ~), ∧ (hoặc &amp;, hoặc viết liền pq), ∨ (hoặc |), → (hoặc -&gt;), ↔ (hoặc &lt;-&gt;), hằng 0 và 1.
-      </p>
     </>
   );
 
@@ -130,12 +133,13 @@ function useParsed(src: string): { f?: Formula; error?: string } {
   }, [src]);
 }
 
-function FormulaInput({ label, value, onInput }: { label: string; value: string; onInput: (v: string) => void }) {
+function FormulaInput({ label, value, onInput, oRef }: { label: string; value: string; onInput: (v: string) => void; oRef: { current: HTMLInputElement | null } }) {
   const id = useId();
   return (
     <div class="cst-nhap">
       <label for={id}>{label}</label>
       <input
+        ref={oRef}
         id={id}
         type="text"
         spellcheck={false}

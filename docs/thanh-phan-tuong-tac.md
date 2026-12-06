@@ -37,7 +37,7 @@ Cú pháp biểu thức (`src/lib/expr.ts`): `+ - * / ^`, so sánh `< <= > >= ==
 |---|---|---|
 | `<BaiTap>` | `id` (bắt buộc), `muc` (bắt buộc: `nhan-biet`/`thong-hieu`/`van-dung`/`van-dung-cao`), `tieu_de` | Phải chứa `<LoiGiai>` |
 | `<LoiGiai>` | `ghi_chu` | Nút bật/tắt, ẩn mặc định; có nút tự đánh giá khi bài không chấm tự động |
-| `<DapSo>` | `gia_tri` (chuỗi/số hoặc mảng), `sai_so` (tương đối, mặc định 1e-6), `don_vi` | Nhận `1/2`, `0,5`, `sqrt(2)`, `pi/4`, `√2`, `π` |
+| `<DapSo>` | `gia_tri` (chuỗi/số hoặc mảng), `sai_so` (tương đối, mặc định 1e-6), `don_vi`, `ky_hieu` (`dap-so` mặc định, `phan-so`, `khong`) | Nhận `1/2`, `0,5`, `sqrt(2)`, `pi/4`, `√2`, `π`. Dưới ô có hàng nút / − √ π ^ ( ); `ky_hieu="phan-so"` chỉ còn / −, `"khong"` ẩn hàng nút |
 | `<TracNghiem>` | `lua_chon` (mảng chuỗi), `dung` (chỉ số từ 0) | |
 | `<CacBuoc tieu_de>` + `<Buoc>` | | Hiện từng bước, có nút "Bước tiếp" |
 | `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` | `tieu_de` | Hộp nội dung |
@@ -55,6 +55,7 @@ Khối lõi (`src/components/tuong-tac/core`, Preact, SVG):
 - `<Point x y hollow tone label>`, `<Segment from to>`, `<Line x0 y0 m>`, `<HBand y0 y1>`, `<VBand x0 x1>`, `<Polygon points>`, `<Arrow from to>`, `<Label>`.
 - `<DraggablePoint x y onChange constrain step label>` – kéo bằng chuột/cảm ứng và **bàn phím** (mũi tên, Shift để nhanh). `constrain` dùng để bám trục hoặc bám đồ thị: `constrain={(x) => [x, f(x)]}`.
 - Điều khiển: `<Slider label value min max step log format onChange>`, `<Select>`, `<Toggle>`, `<NumberInput>`, khung `<Demo title controls readout note>`.
+- Ô nhập biểu thức: `<BanPhimKyHieu ky_hieu={BO_KY_HIEU.logic} o_nhap={ref} nhac_go_tat />` đặt dưới ô (input/textarea có `ref`). Bấm nút chèn ký hiệu tại con trỏ (thay vùng chọn), giữ focus ở ô, phát sự kiện `input` nên `onInput` của ô chạy như khi gõ; nút không lấy focus, cao ≥ 40px (44px trên màn cảm ứng), tự xuống dòng. `o_nhap` nhận mảng ref khi nhiều ô dùng chung một hàng nút (chèn vào ô được focus gần nhất). Bộ dựng sẵn `BO_KY_HIEU`: `logic`, `boole`, `tapHop`, `khoang`, `dieuKien` (cú pháp `src/lib/expr.ts`: `<=`, `==`, `&&`, `mod()`…), `dapSo`, `phanSo`; ký hiệu lẻ trong `KY_HIEU` (`{ nhan, chen, ten, con_tro?, go_tat? }`) để tự ghép. `nhac_go_tat` thêm một dòng nhỏ "Có thể gõ tắt: …" lấy từ `go_tat`, thay cho chú thích "Gõ: …" dài.
 - Hoạt ảnh: `const player = usePlayer({ duration, steps })` + `<PlayerControls player stepped />`; `player.t` chạy 0 → 1, `player.step` khi chia bước; tôn trọng `prefers-reduced-motion`.
 - Màu (`tone`): `chinh`, `phu`, `tot`, `xau`, `nhan`, `nhat` – tự đổi theo chế độ sáng/tối.
 

@@ -214,7 +214,8 @@ describe('Cơ sở toán – ô điều kiện theo cú pháp máy', () => {
     datConTro(o, 'x 2', 1);
     fireEvent.click(nut('Chèn dấu nhỏ hơn hoặc bằng (<=)'));
     expect(o.value).toBe('x<= 2');
-    expect(document.querySelector('.cst-loi')).toBeNull();
+    expect(document.body.textContent).not.toMatch(/Không đọc được/);
+    expect(document.body.textContent).toMatch(/Miền đúng của/);
   });
   it('MienDung: mod chèn mod() với con trỏ trong ngoặc', () => {
     render(<MienDung menh_de="tu-nhap" bieu_thuc="" tu={0} den={5} />);

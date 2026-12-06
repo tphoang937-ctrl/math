@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'preact/hooks';
-import { Demo, Slider } from '../../core';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Slider } from '../../core';
 import { ps, docPhanSo, toText, toNumber, type PhanSo } from '../lib/phan-so';
 import { dinhThuc, type MaTran } from '../lib/ma-tran';
 import { khuGauss, phanLoaiNghiem } from '../lib/khu-gauss';
@@ -36,6 +36,7 @@ export default function BienLuanThamSo({ heSo, giaTriDau = 0, min = -5, max = 5,
   );
   const [mv, setMv] = useState<PhanSo>(ps(giaTriDau));
   const [nhap, setNhap] = useState(toText(ps(giaTriDau)).replace('−', '-'));
+  const oNhap = useRef<HTMLInputElement>(null);
   const nAn = P[0]!.length - 1;
   const M: MaTran = P.map((h) => h.map((p) => giaTri(p, mv)));
   const ech = khuGauss(M, { soCotTruc: nAn }).ketQua;
@@ -65,6 +66,7 @@ export default function BienLuanThamSo({ heSo, giaTriDau = 0, min = -5, max = 5,
           <label class="tt-number">
             <span>Nhập {thamSo} chính xác (ví dụ 4/5)</span>
             <input
+              ref={oNhap}
               aria-label={`Nhập ${thamSo} chính xác`}
               value={nhap}
               size={8}
@@ -76,6 +78,7 @@ export default function BienLuanThamSo({ heSo, giaTriDau = 0, min = -5, max = 5,
               }}
             />
           </label>
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.phanSo} o_nhap={oNhap} />
         </>
       }
       readout={
