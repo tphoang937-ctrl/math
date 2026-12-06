@@ -45,7 +45,11 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
   if ('err' in res) readout = <p role="alert" class="tt-bad">{res.err}</p>;
   else {
     const pv = res.rows.filter((r) => r.phan);
-    readout =
+    readout = !res.rows.some((r) => r.all) ? (
+      <p class="tt-ok" data-testid="ket-qua-suy-luan">
+        Suy luận hợp lệ (hiển nhiên): không có dòng nào mà các tiền đề cùng đúng, tức các tiền đề mâu thuẫn nhau, nên không thể có phản ví dụ. Tức là {res.prem.map(boc).join(' ∧ ')} là hằng sai.
+      </p>
+    ) :
       pv.length === 0 ? (
         <p class="tt-ok" data-testid="ket-qua-suy-luan">
           Suy luận hợp lệ: ở mọi dòng (tô xanh) mà các tiền đề cùng đúng, kết luận cũng đúng. Tức là {res.prem.map(boc).join(' ∧ ')} → {boc(res.c)} là hằng đúng.
