@@ -1,0 +1,432 @@
+---
+mo_ta: Đồ thị tính toán, lan truyền xuôi; biến phụ trợ v̄ = ∂L/∂v và chứng minh tính đúng của lan truyền ngược; chi phí của chế độ ngược so với chế độ xuôi và sai phân; công thức ma trận cho lớp tuyến tính và mạng hai lớp; mất gradient.
+thoi_luong: 90
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 5, §5.6 Backpropagation and Automatic Differentiation"
+  - tai_lieu: toan-cho-ml-essential-math
+    vi_tri: "Chương 7 Neural Networks"
+cap_nhat: 2026-12-06
+---
+
+import DoThiTinhToan from '../../../../components/tuong-tac/toan-cho-ml/DoThiTinhToan.astro';
+
+## Trực giác
+
+Một mạng nơ-ron có thể có hàng triệu tham số, và mỗi bước huấn luyện cần gradient của hàm mất mát theo **tất cả** tham số. Tính bằng sai phân thì mỗi tham số cần ít nhất một lần chạy lại cả mạng: một triệu lần chạy cho một bước. Lan truyền ngược (backpropagation) cho toàn bộ gradient với chi phí chỉ cỡ **hai, ba lần** chạy mạng. Không có thuật toán này thì không có học sâu.
+
+Bí quyết nằm ở quy tắc dây chuyền (bài <LienKetBai id="giai-tich-2/dao-ham-rieng/dao-ham-ham-hop" />) cộng với một lựa chọn thứ tự. Chia phép tính thành nhiều bước sơ cấp (cộng, nhân, sigmoid…) xếp thành một **đồ thị**. Lượt xuôi tính giá trị từng nút. Lượt ngược đi từ đầu ra về, mang theo một con số cho mỗi nút: "nếu nút này nhích một chút thì đầu ra nhích bao nhiêu". Ở mỗi nút chỉ cần một phép tính nhỏ: **đạo hàm cục bộ** của nút đó nhân với con số đã có ở nút phía sau. Một nút đi tới đầu ra theo nhiều đường thì cộng các đóng góp.
+
+Vì đi từ đầu ra (một số duy nhất) về các tham số, mọi kết quả trung gian được dùng chung cho mọi tham số. Đó là lý do một lượt ngược đủ cho cả triệu đạo hàm.
+
+## Minh hoạ tương tác
+
+Bấm **Bước sau** để chạy lượt xuôi (giá trị hiện trong từng nút) rồi lượt ngược (gradient màu cam ở dòng dưới của nút). Ở mỗi bước ngược, khung chữ ghi rõ: đạo hàm cục bộ nhân gradient từ trên. Với đồ thị $(x + y)z$, để ý nút cộng **chia đều** gradient cho hai đầu vào, nút nhân **hoán đổi** giá trị hai đầu vào. Chọn đồ thị **rẽ nhánh**: $x$ đi tới đầu ra theo hai đường, gradient của nó là tổng hai đóng góp. Đổi đầu vào bằng thanh trượt, bấm **Chạy hết** và so với cột sai phân.
+
+<DoThiTinhToan do_thi="co-ban" />
+
+## Định nghĩa
+
+### Đồ thị tính toán
+
+<DinhNghia tieu_de="đồ thị tính toán, lan truyền xuôi">
+
+Một **đồ thị tính toán** là dãy biến $v_1, \dots, v_N$ trong đó $v_1, \dots, v_d$ là **đầu vào**, và mỗi biến còn lại được tính từ các biến đứng trước nó:
+
+$$
+v_j = \varphi_j\big(v_k : k \in \mathrm{pa}(j)\big), \qquad \mathrm{pa}(j) \subseteq \{1, \dots, j - 1\}, \quad j = d + 1, \dots, N.
+$$
+
+Các $\varphi_j$ là phép toán sơ cấp khả vi (cộng, nhân, sigmoid, $\exp$…), $\mathrm{pa}(j)$ là tập **nút cha** của $j$. Đầu ra là $L = v_N$. Vẽ một mũi tên từ $k$ tới $j$ khi $k \in \mathrm{pa}(j)$ được một đồ thị có hướng không có chu trình, và thứ tự $1, \dots, N$ là một thứ tự tô-pô. **Lan truyền xuôi** là tính $v_{d+1}, \dots, v_N$ lần lượt theo công thức.
+
+</DinhNghia>
+
+### Biến phụ trợ và lan truyền ngược
+
+Muốn nói "$L$ thay đổi bao nhiêu khi $v_i$ thay đổi" cho một nút trung gian, ta coi $v_1, \dots, v_i$ là biến tự do và tính phần còn lại theo công thức. Gọi $F_i(v_1, \dots, v_i)$ là giá trị $L$ thu được như vậy (khi $i \lt d$, các đầu vào $v_{i+1}, \dots, v_d$ giữ cố định). Như thế $F_N(v_1, \dots, v_N) = v_N$, và $F_d$ chính là $L$ như hàm của các đầu vào.
+
+<DinhNghia tieu_de="biến phụ trợ">
+
+**Biến phụ trợ** (adjoint) của nút $i$ là $\bar v_i = \dfrac{\partial F_i}{\partial v_i}$, đạo hàm riêng của $F_i$ theo biến cuối cùng của nó. Với đầu vào, $\bar v_k = \dfrac{\partial L}{\partial v_k}$ là thành phần của gradient cần tìm (định lý dưới).
+
+</DinhNghia>
+
+<DinhLy tieu_de="lan truyền ngược tính đúng gradient">
+
+Với các $\varphi_j$ khả vi liên tục:
+
+$$
+\bar v_N = 1, \qquad \bar v_i = \sum_{j \,:\, i \in \mathrm{pa}(j)}\bar v_j\,\frac{\partial\varphi_j}{\partial v_i}, \quad i = N - 1, \dots, 1,
+$$
+
+trong đó đạo hàm cục bộ $\partial\varphi_j/\partial v_i$ được tính tại các giá trị của lượt xuôi. Và với mọi đầu vào $k \le d$: $\dfrac{\partial L}{\partial v_k} = \bar v_k$.
+
+</DinhLy>
+
+*Chứng minh.* **Bước 1: liên hệ giữa $F_{j-1}$ và $F_j$.** Với $j \gt d$, cho $v_1, \dots, v_{j-1}$ tự do thì $v_j$ được tính bằng $\varphi_j$, nên
+
+$$
+F_{j-1}(v_1, \dots, v_{j-1}) = F_j\big(v_1, \dots, v_{j-1}, \varphi_j(v_{\mathrm{pa}(j)})\big).
+$$
+
+Theo quy tắc dây chuyền, với mọi $k \le j - 1$:
+
+$$
+\frac{\partial F_{j-1}}{\partial v_k} = \frac{\partial F_j}{\partial v_k} + \frac{\partial F_j}{\partial v_j}\cdot\frac{\partial\varphi_j}{\partial v_k} = \frac{\partial F_j}{\partial v_k} + \bar v_j\frac{\partial\varphi_j}{\partial v_k},
+$$
+
+với quy ước $\partial\varphi_j/\partial v_k = 0$ khi $k \notin \mathrm{pa}(j)$. Với $j \le d$ (nút đầu vào), $F_{j-1}$ chỉ là $F_j$ với $v_j$ cố định, nên $\partial F_{j-1}/\partial v_k = \partial F_j/\partial v_k$, cũng là công thức trên vì đầu vào không có $\varphi_j$ (coi số hạng thứ hai bằng 0).
+
+**Bước 2: cộng dồn.** Cộng các đẳng thức của bước 1 cho $j = N, N - 1, \dots, i + 1$ (chuỗi rút gọn), với $k \le i$:
+
+$$
+\frac{\partial F_i}{\partial v_k} = \frac{\partial F_N}{\partial v_k} + \sum_{j = i+1}^{N}\bar v_j\frac{\partial\varphi_j}{\partial v_k}.
+$$
+
+Vì $F_N = v_N$ nên $\partial F_N/\partial v_k = 0$ khi $k \lt N$.
+
+**Bước 3: kết luận.** Lấy $k = i \lt N$: vế trái là $\bar v_i$, và trong tổng chỉ còn các $j$ có $i \in \mathrm{pa}(j)$ (các $j$ đó đều lớn hơn $i$). Được công thức truy hồi. Lấy $i = d$ và $k \le d$: vế trái là $\partial F_d/\partial v_k = \partial L/\partial v_k$; vế phải là $\sum_{j \gt d}\bar v_j\,\partial\varphi_j/\partial v_k$, cũng chính là vế phải của công thức truy hồi cho $\bar v_k$ (các $j$ từ $k + 1$ tới $d$ là đầu vào, không góp gì). Vậy $\partial L/\partial v_k = \bar v_k$. $\square$
+
+Công thức truy hồi tính được theo thứ tự $N, N - 1, \dots, 1$, vì $\bar v_i$ chỉ cần các $\bar v_j$ với $j \gt i$: đó là **lan truyền ngược**.
+
+<TinhChat tieu_de="ba cổng thường gặp">
+
+Với $\bar u$ là gradient từ trên của nút $u$:
+
+1. Cổng cộng $u = a + b$: $\bar a \mathrel{+}= \bar u$, $\bar b \mathrel{+}= \bar u$ (chia đều, nguyên giá trị).
+2. Cổng nhân $u = ab$: $\bar a \mathrel{+}= \bar u\,b$, $\bar b \mathrel{+}= \bar u\,a$ (hoán đổi giá trị).
+3. Cổng hàm một biến $u = \varphi(a)$: $\bar a \mathrel{+}= \bar u\,\varphi'(a)$; riêng sigmoid $\varphi' = u(1 - u)$, dùng luôn giá trị $u$ của lượt xuôi.
+
+</TinhChat>
+
+Ký hiệu $\mathrel{+}=$ nhắc rằng một nút có nhiều nút con thì nhận đóng góp từ từng nút con, cộng lại.
+
+### Chi phí của lan truyền ngược
+
+<TinhChat tieu_de="chế độ ngược và chế độ xuôi">
+
+Gọi $E$ là số cạnh của đồ thị. Lượt xuôi tốn cỡ $E$ phép toán. Lượt ngược, với mỗi cạnh $(i \to j)$, tính một đạo hàm cục bộ và một phép nhân–cộng: cũng cỡ $E$ phép toán, cho **cả** $d$ thành phần của gradient. Ngược lại:
+
+- sai phân trung tâm cần $2d$ lượt xuôi;
+- **chế độ xuôi** của vi phân tự động mang theo đạo hàm theo một hướng $\dot v_i = \sum_k\frac{\partial\varphi_i}{\partial v_k}\dot v_k$; mỗi lượt cho một đạo hàm theo hướng $\nabla L^T u$, nên cần $d$ lượt để có cả gradient.
+
+</TinhChat>
+
+Tổng quát, với $f: \mathbb R^d \to \mathbb R^m$, chế độ xuôi tính tích $J_fu$ mỗi lượt, chế độ ngược tính $w^TJ_f$ mỗi lượt. Hàm mất mát có $m = 1$ và $d$ rất lớn, nên chế độ ngược thắng tuyệt đối. Cái giá phải trả là **bộ nhớ**: lượt ngược cần mọi giá trị trung gian của lượt xuôi, nên phải lưu chúng.
+
+### Lớp tuyến tính và mạng hai lớp
+
+Mạng nơ-ron gom các nút vô hướng thành vectơ. Dùng gradient theo vectơ và ma trận của bài <LienKetBai id="toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran" />, mỗi lớp có một quy tắc ngược gọn.
+
+<DinhLy tieu_de="lan truyền ngược qua lớp tuyến tính">
+
+Cho $z = Wa + b$ với $W \in \mathbb R^{m \times n}$, và biết $\bar z = \nabla_zL \in \mathbb R^m$. Khi đó
+
+$$
+\bar W = \bar z\,a^T, \qquad \bar b = \bar z, \qquad \bar a = W^T\bar z.
+$$
+
+Với lớp kích hoạt từng phần tử $a = \varphi(z)$: $\bar z = \bar a \odot \varphi'(z)$ (nhân từng phần tử).
+
+</DinhLy>
+
+*Chứng minh.* $L$ phụ thuộc $W, b, a$ qua $z$. Thay $W$ bởi $W + E$: $z$ đổi $Ea$, nên $L$ đổi $\bar z^TEa + o(\|E\|) = \langle\bar za^T, E\rangle + o(\|E\|)$, vậy $\bar W = \bar za^T$. Thay $b$ bởi $b + e$: $L$ đổi $\bar z^Te + o$, vậy $\bar b = \bar z$. Thay $a$ bởi $a + h$: $L$ đổi $\bar z^TWh + o = (W^T\bar z)^Th + o$, vậy $\bar a = W^T\bar z$. Với lớp kích hoạt, ma trận Jacobi của $\varphi$ từng phần tử là $\operatorname{diag}(\varphi'(z))$, nên $\bar z = \operatorname{diag}(\varphi'(z))\bar a = \bar a \odot \varphi'(z)$. $\square$
+
+Ghép lại cho mạng hai lớp $z_1 = W_1x + b_1$, $a_1 = \varphi(z_1)$, $z_2 = W_2a_1 + b_2$, $L = \ell(z_2, y)$, lượt ngược là:
+
+- $\bar z_2 = \nabla_{z_2}\ell$
+- $\bar W_2 = \bar z_2a_1^T$ và $\bar b_2 = \bar z_2$
+- $\bar a_1 = W_2^T\bar z_2$
+- $\bar z_1 = \bar a_1 \odot \varphi'(z_1)$
+- $\bar W_1 = \bar z_1x^T$ và $\bar b_1 = \bar z_1$
+
+Mỗi dòng đúng cỡ của biến tương ứng; ma trận trọng số được "đi ngược" bằng chuyển vị.
+
+<LuuY tieu_de="mất gradient">
+
+Qua mỗi lớp, gradient bị nhân với $W^T$ và với $\varphi'(z)$. Với sigmoid, $\varphi' \le \frac14$; qua 10 lớp, thừa số này có thể nhỏ tới $4^{-10} \approx 10^{-6}$: các lớp đầu gần như không học được (**mất gradient**). Hàm ReLU $\max(0, z)$ có đạo hàm bằng 1 trên miền dương nên giảm hẳn hiện tượng này; ngược lại, nếu các ma trận trọng số có chuẩn lớn, gradient có thể **bùng nổ**. Cách khởi tạo trọng số và kiến trúc mạng hiện đại được thiết kế để giữ tích này cỡ 1.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="lan truyền ngược bằng tay cho (x + y)z">
+
+Tính gradient của $f = (x + y)z$ tại $x = -2$, $y = 5$, $z = -4$ bằng lan truyền ngược.
+
+**Lời giải.** **Xuôi.** $q = x + y = 3$, $f = qz = -12$.
+
+**Ngược.**
+
+- $\bar f = 1$.
+- Cổng nhân $f = qz$: $\bar q = \bar f\cdot z = -4$, $\bar z = \bar f\cdot q = 3$.
+- Cổng cộng $q = x + y$: $\bar x = \bar q = -4$, $\bar y = \bar q = -4$.
+
+**Kiểm tra.** $f = xz + yz$, nên $\partial f/\partial x = z = -4$, $\partial f/\partial y = z = -4$, $\partial f/\partial z = x + y = 3$.
+
+</ViDu>
+
+<ViDu tieu_de="một nơ-ron sigmoid">
+
+Nơ-ron $z = wx + b$, $a = \sigma(z)$, mất mát $L = (a - y)^2$, với $w = 2$, $x = 1$, $b = -1$, $y = 1$. Tính $\partial L/\partial w$, $\partial L/\partial b$, $\partial L/\partial x$.
+
+**Lời giải.** **Xuôi.** $m = wx = 2$, $z = m + b = 1$, $a = \sigma(1) \approx 0{,}731059$, $e = a - y \approx -0{,}268941$, $L = e^2 \approx 0{,}072329$.
+
+**Ngược.**
+
+- $\bar e = 2e \approx -0{,}537883$; $\bar a = \bar e \approx -0{,}537883$.
+- $\bar z = \bar a\cdot a(1 - a) \approx -0{,}537883 \cdot 0{,}196612 \approx -0{,}105754$.
+- Cổng cộng: $\bar m = \bar b = \bar z \approx -0{,}105754$.
+- Cổng nhân $m = wx$: $\bar w = \bar m\cdot x \approx -0{,}105754$, $\bar x = \bar m\cdot w \approx -0{,}211508$.
+
+**Kiểm tra bằng công thức đóng.** $\partial L/\partial w = 2(a - y)\,\sigma'(z)\,x = 2(-0{,}268941)(0{,}196612)(1) \approx -0{,}105754$. Gradient âm: tăng $w$ làm $a$ tiến gần nhãn $1$, mất mát giảm.
+
+</ViDu>
+
+<ViDu tieu_de="nút rẽ nhánh: cộng các đóng góp">
+
+Cho $u = xy$, $v = x + y$, $f = uv$. Tính $\partial f/\partial x$ và $\partial f/\partial y$ tại $(2; 3)$.
+
+**Lời giải.** **Xuôi.** $u = 6$, $v = 5$, $f = 30$.
+
+**Ngược.**
+
+- $\bar f = 1$; $\bar u = \bar f\cdot v = 5$, $\bar v = \bar f\cdot u = 6$.
+- $x$ có hai nút con $u$ và $v$: $\bar x = \bar u\cdot y + \bar v\cdot 1 = 15 + 6 = 21$.
+- Tương tự $\bar y = \bar u\cdot x + \bar v\cdot 1 = 10 + 6 = 16$.
+
+**Kiểm tra.** $f = x^2y + xy^2$, $f_x = 2xy + y^2 = 12 + 9 = 21$, $f_y = x^2 + 2xy = 4 + 12 = 16$. Quên cộng đóng góp qua $v$ sẽ cho kết quả sai $15$ và $10$.
+
+</ViDu>
+
+<ViDu tieu_de="mạng hai lớp với ReLU">
+
+Đầu vào $x = (1; 2)$, $W_1 = \begin{pmatrix} 1 & -1 \\ 0 & 1 \end{pmatrix}$, $b_1 = 0$, kích hoạt ReLU, $W_2 = (2\ \ 1)$, $b_2 = 0$, nhãn $y = 1$, mất mát $L = \frac12(z_2 - y)^2$. Tính $\bar W_2$, $\bar W_1$.
+
+**Lời giải.** **Xuôi.** $z_1 = W_1x = (1 - 2;\ 2) = (-1; 2)$, $a_1 = \operatorname{ReLU}(z_1) = (0; 2)$, $z_2 = W_2a_1 = 0 + 2 = 2$, $L = \frac12(2 - 1)^2 = 0{,}5$.
+
+**Ngược (theo các dòng của lượt ngược mạng hai lớp).**
+
+- $\bar z_2 = z_2 - y = 1$.
+- $\bar W_2 = \bar z_2a_1^T = (0\ \ 2)$.
+- $\bar a_1 = W_2^T\bar z_2 = (2; 1)$.
+- $\bar z_1 = \bar a_1 \odot \operatorname{ReLU}'(z_1) = (2 \cdot 0;\ 1 \cdot 1) = (0; 1)$, vì $z_{1,1} = -1 \lt 0$.
+- $\bar W_1 = \bar z_1x^T = \begin{pmatrix} 0 & 0 \\ 1 & 2 \end{pmatrix}$.
+
+**Kiểm tra một phần tử.** $(W_1)_{22}$ chỉ ảnh hưởng $z_{1,2} = 0\cdot x_1 + (W_1)_{22}x_2$; với $z_{1,2} \gt 0$, $a_{1,2} = z_{1,2}$ và $z_2 = 2a_{1,1} + a_{1,2}$. Vậy $\partial L/\partial(W_1)_{22} = (z_2 - y)\cdot 1\cdot 1\cdot x_2 = 2$. Khớp. Hàng đầu của $\bar W_1$ bằng 0 vì nơ-ron ẩn thứ nhất "tắt" ($z \lt 0$): nó không học được gì từ mẫu này.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cổng nhân $f = xy$ với $x = 3$, $y = -2$ và gradient từ trên $\bar f = 1$. Tính $\bar x$.
+
+<DapSo gia_tri="-2" />
+
+<LoiGiai>
+
+**Bước 1.** Cổng nhân hoán đổi giá trị: $\bar x = \bar f\cdot y$.
+
+**Bước 2.** $\bar x = 1 \cdot (-2) = -2$. (Tương tự $\bar y = \bar f\cdot x = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Nút $q = x + y$ nhận gradient từ trên $\bar q = 5$, và $x, y$ không đi tới đầu ra theo đường nào khác. Phát biểu nào đúng?
+
+<TracNghiem lua_chon={["x̄ = ȳ = 5", "x̄ = ȳ = 2,5", "x̄ = 5y, ȳ = 5x", "x̄ = 5, ȳ = −5"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Đạo hàm cục bộ của cổng cộng theo mỗi đầu vào bằng 1.
+
+**Bước 2.** Vậy $\bar x = \bar q\cdot 1 = 5$ và $\bar y = 5$: cổng cộng chuyển nguyên gradient cho mọi đầu vào (không chia đôi). Phương án $5y, 5x$ là của cổng nhân, phương án $5, -5$ là của cổng trừ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Nút $a = \sigma(z)$ có giá trị xuôi $a = 0{,}8$ và nhận $\bar a = 1$. Tính $\bar z$ mà không cần biết $z$.
+
+<DapSo gia_tri="0.16" />
+
+<LoiGiai>
+
+**Bước 1.** $\sigma'(z) = \sigma(z)(1 - \sigma(z)) = a(1 - a)$: chỉ cần giá trị đã lưu từ lượt xuôi.
+
+**Bước 2.** $\bar z = \bar a\cdot a(1 - a) = 0{,}8 \cdot 0{,}2 = 0{,}16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $u = xy$, $v = u + z$, $f = v^2$. Tính $\partial f/\partial x$ tại $x = 1$, $y = 2$, $z = -1$ bằng lan truyền ngược.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 (xuôi).** $u = 2$, $v = 1$, $f = 1$.
+
+**Bước 2 (ngược).** $\bar f = 1$; $\bar v = 2v = 2$; cổng cộng: $\bar u = \bar z = 2$; cổng nhân: $\bar x = \bar u\cdot y = 4$, $\bar y = \bar u\cdot x = 2$.
+
+**Kiểm tra.** $f = (xy + z)^2$, $f_x = 2(xy + z)y = 2 \cdot 1 \cdot 2 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $u = x + 1$, $v = x^2$, $f = uv$. Tính $\partial f/\partial x$ tại $x = 2$ bằng cách cộng các đóng góp qua hai nhánh.
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1 (xuôi).** $u = 3$, $v = 4$, $f = 12$.
+
+**Bước 2 (ngược).** $\bar u = \bar f\cdot v = 4$, $\bar v = \bar f\cdot u = 3$.
+
+**Bước 3 (cộng dồn tại $x$).** Qua $u$: $\bar u\cdot 1 = 4$. Qua $v$: $\bar v\cdot 2x = 3 \cdot 4 = 12$. Tổng $\bar x = 16$.
+
+**Kiểm tra.** $f = x^3 + x^2$, $f' = 3x^2 + 2x = 12 + 4 = 16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Lớp tuyến tính $z = Wa$ với $W = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $a = (1; -1)$, nhận $\bar z = (1; 2)$. Tính $\bar W$ và $\bar a$; nhập thành phần thứ hai của $\bar a$.
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** $\bar W = \bar za^T = \begin{pmatrix} 1 \\ 2 \end{pmatrix}\begin{pmatrix} 1 & -1 \end{pmatrix} = \begin{pmatrix} 1 & -1 \\ 2 & -2 \end{pmatrix}$.
+
+**Bước 2.** $\bar a = W^T\bar z = \begin{pmatrix} 1 & 3 \\ 2 & 4 \end{pmatrix}\begin{pmatrix} 1 \\ 2 \end{pmatrix} = (7; 10)$. Thành phần thứ hai bằng $10$.
+
+**Kiểm tra cỡ.** $\bar W$ cùng cỡ $2 \times 2$ với $W$, $\bar a$ cùng cỡ với $a$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một mạng có $p = 10^6$ tham số, mỗi lượt xuôi mất 1 mili giây; một lượt ngược tốn khoảng gấp đôi lượt xuôi. Kiểm tra gradient bằng sai phân trung tâm cho **mọi** tham số mất bao nhiêu giây? Lan truyền ngược (một lượt xuôi và một lượt ngược) mất bao nhiêu mili giây? Nhập số giây của sai phân.
+
+<DapSo gia_tri="2000" />
+
+<LoiGiai>
+
+**Bước 1.** Sai phân trung tâm cần hai lượt xuôi cho mỗi tham số: $2p = 2 \cdot 10^6$ lượt.
+
+**Bước 2.** $2 \cdot 10^6 \cdot 1\ \mathrm{ms} = 2 \cdot 10^6\ \mathrm{ms} = 2000\ \mathrm s$ (hơn nửa giờ cho **một** gradient).
+
+**Bước 3.** Lan truyền ngược: $1\ \mathrm{ms} + 2\ \mathrm{ms} = 3\ \mathrm{ms}$, nhanh hơn khoảng $6{,}7 \cdot 10^5$ lần. Vì vậy sai phân chỉ dùng để kiểm tra gradient trên vài tham số chọn ngẫu nhiên, không dùng để huấn luyện.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Mạng hai lớp với $x = (2; 1)$, $W_1 = \begin{pmatrix} 1 & 1 \\ 1 & -3 \end{pmatrix}$, $b_1 = 0$, ReLU, $W_2 = (1\ \ -2)$, $b_2 = 0$, $y = 2$, $L = \frac12(z_2 - y)^2$. Tính $\bar W_1$; nhập phần tử hàng 1, cột 1.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (xuôi).** $z_1 = (2 + 1;\ 2 - 3) = (3; -1)$, $a_1 = (3; 0)$, $z_2 = 3 - 0 = 3$, $L = \frac12$.
+
+**Bước 2 (ngược).** $\bar z_2 = z_2 - y = 1$; $\bar W_2 = \bar z_2a_1^T = (3\ \ 0)$; $\bar a_1 = W_2^T\bar z_2 = (1; -2)$.
+
+**Bước 3.** $\bar z_1 = \bar a_1 \odot \operatorname{ReLU}'(z_1) = (1 \cdot 1;\ -2 \cdot 0) = (1; 0)$.
+
+**Bước 4.** $\bar W_1 = \bar z_1x^T = \begin{pmatrix} 2 & 1 \\ 0 & 0 \end{pmatrix}$; phần tử $(1, 1)$ bằng $2$.
+
+**Kiểm tra.** $z_2 = \operatorname{ReLU}((W_1)_{11}\cdot 2 + (W_1)_{12}\cdot 1) - 2\operatorname{ReLU}(\dots)$; quanh điểm đang xét, $\partial z_2/\partial(W_1)_{11} = x_1 = 2$, nên $\partial L/\partial(W_1)_{11} = (z_2 - y)\cdot 2 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chuỗi 10 nơ-ron sigmoid nối tiếp: $a_0 = x$, $a_k = \sigma(a_{k-1})$ với $k = 1, \dots, 10$ (mọi trọng số bằng 1, hệ số chặn bằng 0). Chứng minh $\left\lvert\dfrac{da_{10}}{dx}\right\rvert \le \left(\dfrac14\right)^{10}$ với mọi $x$. Nhập cận trên đó dưới dạng luỹ thừa.
+
+<DapSo gia_tri="(1/4)^10" />
+
+<LoiGiai>
+
+**Bước 1.** Theo quy tắc dây chuyền (lan truyền ngược qua chuỗi), $\dfrac{da_{10}}{dx} = \prod_{k=1}^{10}\sigma'(a_{k-1})$.
+
+**Bước 2.** $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \le \frac14$ vì $t(1 - t) \le \frac14$ với mọi $t$ (bất đẳng thức AM–GM, dấu bằng khi $t = \frac12$, tức $z = 0$).
+
+**Bước 3.** Mọi thừa số dương và không quá $\frac14$, nên tích không quá $4^{-10} \approx 9{,}5 \cdot 10^{-7}$. Thực ra còn nhỏ hơn: chỉ $a_0$ có thể bằng 0, còn $a_k = \sigma(\cdot) \in (0; 1)$ với $k \ge 1$ nên $\sigma'(a_k) \lt \frac14$.
+
+**Ý nghĩa.** Gradient tới lớp đầu nhỏ hơn gradient ở lớp cuối hàng triệu lần: đây chính là hiện tượng mất gradient.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $L = c^TA_kA_{k-1}\cdots A_1x$ với $c, x \in \mathbb R^n$ và các $A_i \in \mathbb R^{n \times n}$. Gradient theo $x$ là vectơ $\left(c^TA_k\cdots A_1\right)^T$. So sánh số phép nhân khi tính tích $c^TA_k\cdots A_1$ theo hai thứ tự: (a) từ trái sang phải, luôn giữ một **vectơ hàng** (chế độ ngược); (b) từ phải sang trái, lập ma trận $A_k\cdots A_1$ rồi mới nhân với $c^T$ (cách tính toàn bộ Jacobi trước, như chế độ xuôi cho mọi hướng). Giải thích kết quả theo ngôn ngữ của lan truyền ngược.
+
+<LoiGiai>
+
+**Bước 1 (thứ tự a).** Mỗi bước là vectơ hàng nhân ma trận $n \times n$: $n^2$ phép nhân. Có $k$ bước: tổng $kn^2$.
+
+**Bước 2 (thứ tự b).** Nhân hai ma trận $n \times n$ tốn $n^3$ phép nhân; lập $A_k\cdots A_1$ cần $k - 1$ phép nhân ma trận: $(k - 1)n^3$, cộng thêm $n^2$ cho phép nhân với $c^T$. Tổng cỡ $kn^3$.
+
+**Bước 3 (so sánh).** Tỉ lệ khoảng $n$: với $n = 1000$, thứ tự (a) nhanh hơn khoảng 1000 lần. Phép nhân ma trận có tính kết hợp nên kết quả như nhau, chỉ chi phí khác.
+
+**Bước 4 (giải thích).** Đây chính là đồ thị tính toán dạng chuỗi $v_0 = x$, $v_i = A_iv_{i-1}$, $L = c^Tv_k$. Lan truyền ngược bắt đầu với $\bar v_k = c$ và áp dụng quy tắc lớp tuyến tính $\bar v_{i-1} = A_i^T\bar v_i$: đúng là thứ tự (a), chỉ mang theo một vectơ. Vì đầu ra là **một số**, đi từ đầu ra về thì mọi đại lượng trung gian là vectơ; đi từ đầu vào lên (thứ tự b) thì phải mang theo cả ma trận Jacobi $\partial v_i/\partial x$. Khi đầu ra có $m$ chiều và đầu vào có $d$ chiều, chế độ ngược tốt hơn khi $m \ll d$, chế độ xuôi tốt hơn khi $d \ll m$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên cộng đóng góp ở nút rẽ nhánh">
+
+Biến được dùng ở nhiều chỗ (trọng số dùng chung, $x$ trong $x^2y + xy^2$) nhận gradient từ **mọi** nút con. Gán $\bar x = \dots$ thay vì cộng dồn $\bar x \mathrel{+}= \dots$ là lỗi kinh điển khi tự cài đặt; các thư viện khởi tạo mọi gradient bằng 0 rồi cộng dồn. Cũng vì thế khi huấn luyện phải đặt lại gradient về 0 trước mỗi bước.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính đạo hàm cục bộ tại giá trị sai">
+
+Đạo hàm cục bộ phải tính tại các giá trị của **lượt xuôi hiện tại**. Cập nhật tham số giữa lượt xuôi và lượt ngược, hoặc dùng giá trị của lượt trước, cho gradient sai mà không báo lỗi. Đó cũng là lý do lượt ngược cần lưu các giá trị trung gian.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm Wᵀ với W khi đi ngược">
+
+Lượt xuôi nhân với $W$, lượt ngược nhân với $W^T$: $\bar a = W^T\bar z$. Với ma trận không vuông, dùng nhầm $W$ thì sai cỡ ngay; với ma trận vuông thì lỗi lọt qua. Kiểm tra cỡ và kiểm tra gradient bằng sai phân trên mạng nhỏ.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng lan truyền ngược là một thuật toán học">
+
+Lan truyền ngược chỉ **tính gradient**; việc dùng gradient để cập nhật tham số là của thuật toán tối ưu (hướng giảm gradient và các biến thể). Hai việc tách biệt: cùng một gradient có thể đưa cho nhiều thuật toán tối ưu khác nhau.
+
+</SaiLam>
