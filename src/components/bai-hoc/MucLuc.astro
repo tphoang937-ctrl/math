@@ -1,0 +1,202 @@
+---
+/**
+ * Thanh mục lục của trang bài học. Gắn một lần trong src/pages/bai/[...id].astro, mọi bài có ngay.
+ * Dữ liệu từ plugin src/lib/rehype-muc-luc.ts (đầu mục cấp 2, 3 ở thân bài, id neo, số ví dụ / bài tập),
+ * bài viết không cần thêm gì. Logic thuần (scrollspy, đếm bài đã làm) ở src/lib/muc-luc.ts.
+ *
+ *  - Màn rộng: thanh dính ở lề phải, mục đang đọc được tô sáng theo vị trí cuộn.
+ *  - Màn hẹp: thanh gọn dính dưới đầu trang (nút "Mục lục · <mục đang đọc>"), bấm để mở danh sách.
+ *  - Số ví dụ / bài tập / câu Thực chiến; dấu đã làm đọc từ tiến độ (localStorage, src/lib/progress.ts).
+ */
+import katex from 'katex';
+import { chuNhan, ID_NGUON, type DoanNhan, type MucLuc } from '../../lib/muc-luc';
+
+interface Props {
+  muc: MucLuc[];
+  /** id bài (khoá tiến độ bài tập: `<bài>#<id bài tập>`) */
+  bai: string;
+  /** khoá tiến độ các câu Thực chiến gắn với bài (`de-thi:<mon>/tc-NNNN`) */
+  thucChien: string[];
+  /** thêm mục "Nguồn tham khảo" (trang tự sinh, id cố định) */
+  coNguon?: boolean;
+}
+const { muc, bai, thucChien, coNguon = false } = Astro.props;
+
+interface Dong {
+  id: string;
+  nhan: DoanNhan[];
+  ten: string;
+  /** số hiện cạnh nhãn và mô tả cho trình đọc màn hình */
+  dem?: { so: number; donVi: string; khoa?: string[] };
+  con: Dong[];
+}
+
+const dong = (m: MucLuc): Dong => {
+  const ten = chuNhan(m.nhan);
+  let dem: Dong['dem'];
+  if (m.baiTap.length) dem = { so: m.baiTap.length, donVi: 'bài', khoa: m.baiTap.map((id) => `${bai}#${id}`) };
+  else if (m.thucChien && thucChien.length) dem = { so: thucChien.length, donVi: 'câu', khoa: thucChien };
+  else if (m.viDu) dem = { so: m.viDu, donVi: 'ví dụ' };
+  return { id: m.id, nhan: m.nhan, ten, dem, con: [] };
+};
+
+// mục cấp 3 lồng dưới mục cấp 2 đứng trước nó
+const cay: Dong[] = [];
+for (const m of muc) {
+  const d = dong(m);
+  const cha = cay[cay.length - 1];
+  if (m.cap === 3 && cha) cha.con.push(d);
+  else cay.push(d);
+}
+if (coNguon) cay.push({ id: ID_NGUON, nhan: [{ loai: 'chu', gia_tri: 'Nguồn tham khảo' }], ten: 'Nguồn tham khảo', con: [] });
+
+const html = (nhan: DoanNhan[]) =>
+  nhan
+    .map((d) =>
+      d.loai === 'tex'
+        ? katex.renderToString(d.gia_tri, { throwOnError: false, strict: 'ignore' })
+        : d.gia_tri.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'),
+    )
+    .join('');
+const nhanAria = (d: Dong) => (d.dem ? `${d.ten}, ${d.dem.so} ${d.dem.donVi}` : undefined);
+---
+{cay.length > 0 && (
+  <nav class="muc-luc" aria-label="Mục lục bài học" data-muc-luc>
+    <button type="button" class="muc-luc-nut" aria-expanded="false" aria-controls="muc-luc-ds">
+      <span class="muc-luc-bieu-tuong" aria-hidden="true">☰</span>
+      <span>Mục lục</span><span class="muc-luc-hien-tai" data-muc-hien-tai></span>
+    </button>
+    <p class="muc-luc-tieu-de" aria-hidden="true">Trong bài này</p>
+    <ol class="muc-luc-ds" id="muc-luc-ds">
+      {cay.map((d) => (
+        <li>
+          <a href={`#${d.id}`} data-muc={d.id} data-ten={d.ten} data-khoa={d.dem?.khoa?.join(' ')} data-don-vi={d.dem?.donVi} aria-label={nhanAria(d)}>
+            <span class="muc-luc-nhan" set:html={html(d.nhan)} />
+            {d.dem && <span class="dem" data-tong={d.dem.so}>{d.dem.so}</span>}
+          </a>
+          {d.con.length > 0 && (
+            <ol>
+              {d.con.map((c) => (
+                <li><a href={`#${c.id}`} data-muc={c.id} data-ten={c.ten}><span class="muc-luc-nhan" set:html={html(c.nhan)} /></a></li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<script>
+  import { demXong, mucDangDoc } from '../../lib/muc-luc';
+  import { load, subscribe, type ProgressState } from '../../lib/progress';
+
+  const nav = document.querySelector<HTMLElement>('[data-muc-luc]');
+  if (nav) {
+    const root = document.documentElement;
+    const nut = nav.querySelector<HTMLButtonElement>('.muc-luc-nut')!;
+    const hienTai = nav.querySelector<HTMLElement>('[data-muc-hien-tai]')!;
+    const links = [...nav.querySelectorAll<HTMLAnchorElement>('a[data-muc]')];
+    const muc = links
+      .map((a) => ({ a, h: document.getElementById(a.dataset.muc!) }))
+      .filter((x): x is { a: HTMLAnchorElement; h: HTMLElement } => x.h !== null);
+    const hep = window.matchMedia('(max-width: 1099px)');
+
+    // Chiều cao các thanh dính ở đỉnh → scroll-padding-top của trang (CSS), để nhảy neo không bị che.
+    const dauTrang = document.querySelector<HTMLElement>('.dau-trang');
+    const doCao = () => {
+      const dinh = dauTrang && getComputedStyle(dauTrang).position === 'sticky';
+      root.style.setProperty('--cao-dau-trang', `${dinh ? dauTrang.offsetHeight : 0}px`);
+      root.style.setProperty('--cao-thanh-muc-luc', hep.matches ? `${nav.offsetHeight}px` : '0px');
+    };
+
+    // ---- mở / đóng danh sách (màn hẹp) ----
+    const dong = (traTieuDiem = false) => {
+      nav.classList.remove('mo');
+      nut.setAttribute('aria-expanded', 'false');
+      if (traTieuDiem) nut.focus();
+    };
+    nut.addEventListener('click', () => {
+      const mo = !nav.classList.contains('mo');
+      nav.classList.toggle('mo', mo);
+      nut.setAttribute('aria-expanded', String(mo));
+    });
+    nav.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && nav.classList.contains('mo')) {
+        e.preventDefault();
+        dong(true);
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (nav.classList.contains('mo') && !nav.contains(e.target as Node)) dong();
+    });
+    for (const a of links) a.addEventListener('click', () => dong());
+
+    // ---- scrollspy ----
+    let dangDoc: string | null | undefined;
+    const capNhat = () => {
+      const nguong = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8;
+      const chamDay = window.innerHeight + window.scrollY >= root.scrollHeight - 2 && window.scrollY > 0;
+      const id = mucDangDoc(
+        muc.map((m) => ({ id: m.h.id, top: m.h.getBoundingClientRect().top })),
+        nguong,
+        chamDay,
+      );
+      if (id === dangDoc) return;
+      dangDoc = id;
+      let a: HTMLAnchorElement | undefined;
+      for (const m of muc) {
+        const la = m.h.id === id;
+        if (la) a = m.a;
+        if (la) m.a.setAttribute('aria-current', 'location');
+        else m.a.removeAttribute('aria-current');
+      }
+      hienTai.textContent = a ? a.dataset.ten! : '';
+      // giữ mục đang đọc trong tầm nhìn của thanh khi thanh dài hơn màn hình (chỉ cuộn thanh, không cuộn trang)
+      if (a && !hep.matches && nav.scrollHeight > nav.clientHeight) {
+        const r = a.getBoundingClientRect();
+        const n = nav.getBoundingClientRect();
+        if (r.top < n.top || r.bottom > n.bottom) nav.scrollTop += r.top - n.top - n.height / 2;
+      }
+    };
+    let cho = false;
+    const henCapNhat = () => {
+      if (cho) return;
+      cho = true;
+      requestAnimationFrame(() => {
+        cho = false;
+        capNhat();
+      });
+    };
+    window.addEventListener('scroll', henCapNhat, { passive: true });
+    window.addEventListener('resize', () => {
+      doCao();
+      henCapNhat();
+    });
+    hep.addEventListener('change', () => {
+      dong();
+      doCao();
+    });
+    if ('ResizeObserver' in window && dauTrang) new ResizeObserver(doCao).observe(dauTrang);
+    doCao();
+    capNhat();
+    // Trang mở bằng liên kết sâu (#muc): đặt lại vị trí sau khi đã biết chiều cao thanh dính, nhảy thẳng (không cuộn mượt cả trang).
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start', behavior: 'instant' });
+
+    // ---- tiến độ: số bài đã làm (an toàn khi localStorage lỗi: load() trả trạng thái rỗng) ----
+    const tienDo = (s: ProgressState) => {
+      for (const a of links) {
+        const khoa = a.dataset.khoa?.split(' ').filter(Boolean);
+        const dem = a.querySelector<HTMLElement>('.dem');
+        if (!khoa?.length || !dem) continue;
+        const tong = khoa.length;
+        const xong = demXong(khoa, s.exercises);
+        dem.textContent = xong > 0 ? `${xong}/${tong}` : String(tong);
+        dem.classList.toggle('xong', xong === tong);
+        a.setAttribute('aria-label', `${a.dataset.ten}, ${xong > 0 ? `đã làm ${xong} trên ${tong}` : tong} ${a.dataset.donVi}`);
+      }
+    };
+    tienDo(load());
+    subscribe(tienDo);
+  }
+</script>

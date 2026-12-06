@@ -33,7 +33,9 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+/* nhảy neo không bị che: chiều cao đầu trang (và thanh mục lục gọn trên điện thoại) do script của thanh mục lục đo */
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--cao-dau-trang, 60px) + var(--cao-thanh-muc-luc, 0px) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 .tt-dao, .bai-tap, .khung-do-thi, .thuc-chien { scroll-margin-top: 72px; }
 body { margin: 0; background: var(--nen); color: var(--chu); font: 17px/1.65 var(--font); }
 a { color: var(--chinh); }
@@ -208,3 +210,47 @@ details.loi-giai[open] > summary .an { display: inline; }
 .mon-chuong li.chua-co > a { color: var(--chu-nhat); }
 .mon-chuong .xem-mon { margin: 8px 0 12px; }
 .mon-lien-quan p { margin: 4px 0; }
+
+/* ---------- Thanh mục lục bài học (src/components/bai-hoc/MucLuc.astro) ---------- */
+.muc-luc { font-size: 0.9rem; line-height: 1.4; }
+.muc-luc ol { list-style: none; margin: 0; padding: 0; }
+.muc-luc ol ol { padding-left: 12px; }
+.muc-luc a { display: flex; align-items: baseline; gap: 8px; padding: 4px 10px; border-left: 2px solid transparent; color: var(--chu-nhat); text-decoration: none; border-radius: 0 6px 6px 0; }
+.muc-luc ol ol a { font-size: 0.85rem; }
+.muc-luc a:hover { color: var(--chinh); background: var(--nen-2); }
+.muc-luc a[aria-current='location'] { color: var(--chinh); border-left-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 10%, transparent); font-weight: 600; }
+.muc-luc-nhan { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.muc-luc .katex { font-size: 1em; }
+.muc-luc .dem { flex: none; font-size: 0.75rem; font-weight: 600; border-radius: 99px; padding: 0 7px; background: var(--nen-2); color: var(--chu-nhat); }
+.muc-luc .dem.xong { background: color-mix(in srgb, var(--tot) 20%, transparent); color: var(--tot); }
+.muc-luc .dem.xong::before { content: '✓ '; }
+.muc-luc-tieu-de { margin: 0 0 6px 12px; font-weight: 700; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--chu-nhat); }
+.muc-luc-nut { display: none; }
+
+/* màn rộng: thanh dính ở lề phải, nội dung giữ bề rộng đọc như cũ */
+@media (min-width: 1100px) {
+  main:has(> .bo-cuc-bai > .muc-luc) { max-width: 1140px; }
+  .bo-cuc-bai:has(> .muc-luc) { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 0 32px; align-items: start; }
+  .bo-cuc-bai > article { grid-column: 1; grid-row: 1; min-width: 0; }
+  .muc-luc { grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--cao-dau-trang, 60px) + 20px); max-height: calc(100vh - var(--cao-dau-trang, 60px) - 40px); overflow-y: auto; overscroll-behavior: contain; padding: 4px 0; margin-top: 12px; }
+}
+
+/* màn hẹp: thanh gọn dính dưới đầu trang, bấm để mở danh sách (nổi trên nội dung, không đẩy bố cục) */
+@media (max-width: 1099px) {
+  .muc-luc { position: sticky; top: var(--cao-dau-trang, 0px); z-index: 4; margin: 0 -16px; padding: 4px 16px; background: var(--nen); border-bottom: 1px solid var(--vien); }
+  .muc-luc-tieu-de { display: none; }
+  .muc-luc-nut { display: flex; align-items: center; gap: 6px; width: 100%; max-width: 100%; min-height: 36px; text-align: left; border: none; background: none; padding: 4px 2px; color: var(--chu); font-weight: 600; }
+  .muc-luc-nut:hover:not(:disabled) { color: var(--chinh); }
+  .muc-luc-nut::after { content: '▾'; margin-left: auto; color: var(--chu-nhat); }
+  .muc-luc.mo .muc-luc-nut::after { content: '▴'; }
+  .muc-luc-hien-tai { font-weight: 400; color: var(--chinh); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .muc-luc-hien-tai:not(:empty)::before { content: '· '; color: var(--chu-nhat); }
+  .muc-luc-ds { display: none; }
+  .muc-luc.mo .muc-luc-ds { display: block; position: absolute; left: 8px; right: 8px; top: 100%; max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain; background: var(--nen-hop); border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); padding: 6px 0; }
+  .muc-luc a { padding: 8px 12px; }
+}
+/* điện thoại: đầu trang xuống nhiều dòng (~150px); trên trang bài học để nó cuộn đi theo trang, chỉ giữ thanh mục lục gọn
+   (script của thanh đo lại: đầu trang không dính thì không tính vào scroll-padding-top) */
+@media (max-width: 760px) {
+  body:has([data-muc-luc]) .dau-trang { position: static; }
+}

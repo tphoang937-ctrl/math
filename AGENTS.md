@@ -13,6 +13,7 @@ Repo này là khung tự học toán: trang tĩnh Astro, bài viết bằng MDX,
 | `<ThucChien />`, mô hình câu Thực chiến / bộ luyện (mục 6) | **Ổn định** | Đổi 2026-12-06, xem mục 11. |
 | Hộp nội dung `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` (prop `tieu_de`) | **Ổn định** | |
 | `<CacBuoc>/<Buoc>`, `<LienKetBai id>` | **Ổn định** | |
+| Id neo đầu mục (`#bai-tap`, `#vi-du`…) và thanh mục lục bài học (mục 3) | **Ổn định** | Tự sinh, không cần khai báo. |
 | Danh mục nguồn `src/content/nguon/<mon>.yaml` (mục 5) | **Ổn định** | |
 | Minh hoạ dựng sẵn (`<GioiHanHamSo>` …) và `preset` của chúng | Ổn định về tên; có thể **thêm** preset/props | Không xoá preset đã dùng. |
 | Thư viện lõi `src/components/tuong-tac/core` | Có thể mở rộng | Đổi chữ ký hàm sẽ ghi ở mục 11. |
@@ -61,6 +62,15 @@ Các tiêu đề cấp 2 bắt buộc, đúng thứ tự, không thêm mục c�
 7. `## Sai lầm thường gặp` – `<SaiLam>`.
 
 Mục "Nguồn tham khảo" do trang tự sinh từ frontmatter `nguon`.
+
+### Thanh mục lục (tự sinh)
+
+Trang bài học có thanh mục lục (màn rộng: dính ở lề phải; điện thoại: thanh "Mục lục" gọn ở đỉnh, bấm để mở) tô sáng mục đang đọc, kèm số ví dụ, bài tập, câu Thực chiến và số bài đã làm. Thanh **tự sinh lúc build** (`src/lib/rehype-muc-luc.ts`), bài viết không cần thêm gì; bài thiếu mục nào thì thanh không có mục đó.
+
+- Thanh liệt kê mọi đầu mục `##` và `###` ở **thân bài**, đúng thứ tự trong file, `###` lồng dưới `##` đứng trước nó, cuối cùng là "Nguồn tham khảo". Đầu mục `####` trở xuống và đầu mục nằm **bên trong thẻ thành phần** (`<ViDu>`, `<BaiTap>`…) không vào thanh.
+- Nhãn trên thanh là chữ của đầu mục (công thức `$...$` vẫn hiện bằng KaTeX). Đặt `###` ngắn, tự giải thích (≤ 6–7 từ, ít công thức) để thanh dễ đọc; muốn tách ý nhỏ mà không hiện lên thanh thì dùng `####` hoặc chữ đậm.
+- Số trên thanh: mục `## Ví dụ` đếm các `<ViDu>` trong mục; mục chứa `<BaiTap>` đếm bài tập (kể cả dưới `###` con) và hiện "đã làm/tổng" theo tiến độ; mục chứa `<ThucChien />` đếm câu Thực chiến của bài. Vì vậy đặt `<ViDu>` trong mục Ví dụ, `<BaiTap>` trong mục Bài tập như mẫu.
+- Id neo của đầu mục là chữ của đầu mục bỏ dấu, chữ thường, nối bằng gạch: `## Bài tập` → `#bai-tap`, `## Minh hoạ tương tác` → `#minh-hoa-tuong-tac`, `## Nguồn tham khảo` → `#nguon-tham-khao`; trùng tên thì thêm `-2`, `-3`; không trùng id bài tập. Id **chỉ đổi khi đổi chữ của đầu mục** (thêm bài tập, ví dụ không làm đổi), nên dùng được cho liên kết sâu: `[xem bài tập](#bai-tap)`. Đừng đổi tên đầu mục đã công bố chỉ để sửa câu chữ nhỏ.
 
 ### Bài tập
 
@@ -238,4 +248,5 @@ Không ghi tên riêng của người khác (tác giả bài giảng nội bộ,
 - 2026-12-06: (quyết định của chủ dự án) câu từ đề thi chỉ mang mác "Thực chiến", không lưu/hiển thị thông tin đề; id tự sinh bằng `npm run them-thuc-chien` (`cau-thi/<mon>/tc-NNNN.mdx`, `de-thi/<mon>/bo-NNN.yaml`); đề thành bộ luyện ẩn danh "Bộ luyện N". Schema mới: câu chỉ bắt buộc `bai`, `muc` (+ đề, lời giải); bỏ `de_thi`, `so_cau`, `y`, `trang`; bộ luyện bỏ `mon`, `loai_ky_thi`, `nam_hoc`, `hoc_ky`, `ma_de`, `tai_lieu`. Dữ liệu cũ: `npm run chuyen-doi-thuc-chien`. Tiến độ người học v2 (đổi khoá theo bản đồ id).
 - 2026-12-06: test e2e của khung dùng dữ liệu fixture riêng `tests/fixtures/noi-dung` (môn `e2e-mau`, chỉ có khi `NOI_DUNG_THU=1`), không dựa vào nội dung thật; `npm run test:e2e` tự build vào `dist-e2e/`.
 - 2026-12-06: thư mục thành phần riêng của môn thống nhất là `src/components/tuong-tac/<mon>/` (theo cách worker Giải tích 1 đã dùng), thay cho `src/components/mon/<mon>/` ghi trong bản nháp trước.
+- 2026-12-06: thanh mục lục bài học (mục 3). Id neo của đầu mục đổi từ dạng có dấu do Astro sinh (`#bài-tập`, công thức trong đầu mục làm id dài và đổi theo phiên bản KaTeX) sang dạng không dấu ổn định (`#bai-tap`). Trong repo không có liên kết nào tới id cũ; không cần sửa bài.
 - 2026-12-06: (quyết định của chủ dự án) cấm liên kết Google Drive/Docs ở mọi nơi trong repo, kể cả `lien_ket` của file chủ dự án; script kiểm tra báo lỗi. Thêm quy tắc chữ hiển thị không nhắc thông tin đề (mục 9).

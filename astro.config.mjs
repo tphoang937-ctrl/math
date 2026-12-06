@@ -5,6 +5,7 @@ import preact from '@astrojs/preact';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeCongThucDai from './src/lib/rehype-cong-thuc-dai.mjs';
+import rehypeMucLuc from './src/lib/rehype-muc-luc.ts';
 import { unified } from '@astrojs/markdown-remark';
 
 // GitHub Pages: trang nằm ở https://<tài-khoản>.github.io/math/
@@ -26,7 +27,8 @@ export default defineConfig({
     // Astro 7 mặc định dùng bộ xử lý Sätteri; dùng unified để có remark-math + rehype-katex.
     processor: unified({
       remarkPlugins: [remarkMath],
-      rehypePlugins: [[rehypeKatex, { strict: 'warn', throwOnError: false }], rehypeCongThucDai],
+      // rehypeMucLuc chạy trước KaTeX: cần mã TeX gốc của công thức trong đầu mục (thanh mục lục bài học)
+      rehypePlugins: [rehypeMucLuc, [rehypeKatex, { strict: 'warn', throwOnError: false }], rehypeCongThucDai],
     }),
   },
 });
