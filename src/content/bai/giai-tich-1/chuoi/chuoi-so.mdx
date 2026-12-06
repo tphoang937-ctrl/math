@@ -24,7 +24,7 @@ Hai bất ngờ cần chuẩn bị tinh thần:
 - Số hạng **phải** dần về $0$ thì mới có hy vọng hội tụ, nhưng dần về $0$ **chưa đủ**: $1 + \frac12 + \frac13 + \cdots$ lớn tuỳ ý, dù rất chậm.
 - Thứ tự và cách nhóm số hạng có thể quan trọng: $1 - 1 + 1 - 1 + \cdots$ nhóm kiểu $(1 - 1) + (1 - 1) + \cdots$ cho $0$, nhóm kiểu $1 + (-1 + 1) + \cdots$ cho $1$. Chuỗi này không có tổng.
 
-Trong học máy tăng cường, phần thưởng tích luỹ có chiết khấu $G = r_0 + \gamma r_1 + \gamma^2 r_2 + \cdots$ với $0 < \gamma < 1$ là một chuỗi; nó hữu hạn chính nhờ chuỗi hình học hội tụ khi $|\gamma| < 1$.
+Trong học máy tăng cường, phần thưởng tích luỹ có chiết khấu $G = r_0 + \gamma r_1 + \gamma^2 r_2 + \cdots$ với $0 < \gamma < 1$ là một chuỗi; khi phần thưởng bị chặn ($|r_k| \le M$), nó hữu hạn chính nhờ chuỗi hình học hội tụ khi $|\gamma| < 1$.
 
 ## Minh hoạ tương tác
 
@@ -56,8 +56,10 @@ Chuỗi có thể bắt đầu từ $n = 0$ hay từ $n = n_0$ bất kỳ; đị
 
 <DinhLy tieu_de="chuỗi hình học">
 
+Chuỗi hình học $\sum_{n=0}^{\infty}q^n$ hội tụ khi và chỉ khi $|q| < 1$, và khi đó
+
 $$
-\sum_{n=0}^{\infty}q^n = 1 + q + q^2 + \cdots\ \text{ hội tụ} \iff |q| < 1, \qquad\text{và khi đó}\quad \sum_{n=0}^{\infty}q^n = \frac{1}{1 - q} .
+\sum_{n=0}^{\infty}q^n = 1 + q + q^2 + \cdots = \frac{1}{1 - q} .
 $$
 
 </DinhLy>
@@ -102,7 +104,7 @@ Ví dụ: $\dfrac{1}{n(n + 1)} = \dfrac1n - \dfrac{1}{n + 1}$ cho $S_n = 1 - \df
 
 1. Nếu $\sum a_n = A$ và $\sum b_n = B$ hội tụ thì $\sum(a_n + b_n) = A + B$ và $\sum ca_n = cA$ với mọi hằng số $c$.
 2. Nếu $\sum a_n$ hội tụ còn $\sum b_n$ phân kỳ thì $\sum(a_n + b_n)$ phân kỳ.
-3. Thêm, bớt hay sửa **hữu hạn** số hạng không làm thay đổi tính hội tụ (chỉ làm thay đổi tổng).
+3. Thêm, bớt hay sửa **hữu hạn** số hạng không làm thay đổi tính hội tụ (nhưng có thể làm thay đổi tổng).
 
 </TinhChat>
 
@@ -123,7 +125,7 @@ Tổng của hai chuỗi phân kỳ có thể hội tụ: $\sum 1$ và $\sum(-1)
 $\sum a_n$ hội tụ khi và chỉ khi với mọi $\varepsilon > 0$, tồn tại $n_0$ sao cho
 
 $$
-|a_{n+1} + a_{n+2} + \cdots + a_{n+p}| < \varepsilon \qquad\text{với mọi } n \ge n_0,\ p \ge 1 .
+|a_{n+1} + a_{n+2} + \cdots + a_{n+p}| < \varepsilon \qquad \forall n \ge n_0,\ \forall p \ge 1 .
 $$
 
 </DinhLy>
@@ -244,7 +246,7 @@ Chuỗi nào dưới đây phân kỳ, và điều đó suy ra ngay từ điều
 
 <BaiTap id="bt-3" muc="nhan-biet">
 
-Chuỗi $\sum_{n=1}^{\infty}a_n$ có tổng riêng $S_n = \dfrac{2n}{n + 1}$. Tìm $a_1$, công thức của $a_n$ với $n \ge 2$, và tổng của chuỗi.
+Chuỗi $\sum_{n=1}^{\infty}a_n$ có tổng riêng $S_n = \dfrac{2n}{n + 1}$. Tìm $a_1$, công thức của $a_n$ với $n \ge 2$, và tổng của chuỗi. Nhập tổng của chuỗi.
 
 <DapSo gia_tri="2" />
 
