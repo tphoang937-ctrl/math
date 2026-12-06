@@ -1,0 +1,392 @@
+---
+mo_ta: Một bài toán, ba góc nhìn cho cùng một nghiệm – hình chiếu lên không gian cột, cực tiểu MSE (phương trình chuẩn từ gradient, hướng giảm gradient và ngưỡng bước), hợp lý cực đại với nhiễu Gauss (σ̂² = RSS/n); ridge theo ba góc nhìn và co giãn qua SVD; đặc trưng phi tuyến và quá khớp.
+thoi_luong: 100
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 9, §9.1–9.4 (Problem Formulation, Parameter Estimation, Bayesian Linear Regression, Maximum Likelihood as Orthogonal Projection)"
+  - tai_lieu: toan-cho-ml-essential-math
+    vi_tri: "Chương 5 Linear Regression"
+cap_nhat: 2026-12-06
+---
+
+import HoiQuyBaGocNhin from '../../../../components/tuong-tac/toan-cho-ml/HoiQuyBaGocNhin.astro';
+
+## Trực giác
+
+Hồi quy tuyến tính đã xuất hiện ba lần trong các môn trước, mỗi lần dưới một cái tên:
+
+- trong <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />, nó là **phép chiếu**: vectơ nhãn $y$ không nằm trong không gian cột của ma trận dữ liệu, nên ta lấy điểm gần nhất của không gian đó;
+- trong <LienKetBai id="giai-tich-2/toi-uu/gradient-descent" /> và chương Tối ưu, nó là **bài toán tối ưu**: cực tiểu sai số bình phương trung bình bằng gradient;
+- trong <LienKetBai id="toan-cho-ml/xac-suat-ml/mle-ham-mat-mat" />, nó là **ước lượng hợp lý cực đại** của một mô hình nhiễu Gauss.
+
+Bài này đặt ba góc nhìn cạnh nhau trên cùng một bộ dữ liệu và chứng minh chúng cho **cùng một nghiệm**. Mỗi góc nhìn trả lời một câu hỏi mà hai góc kia trả lời kém:
+
+- **Hình chiếu** cho biết nghiệm trông thế nào và khi nào duy nhất (phần dư vuông góc với mọi cột).
+- **Tối ưu** cho cách tính khi dữ liệu khổng lồ (hướng giảm gradient, lô nhỏ), và cho phép thay hàm mất mát.
+- **Xác suất** cho biết ước lượng chắc chắn tới đâu (phương sai nhiễu, phương sai của hệ số), và giải thích chính quy hoá như một niềm tin tiên nghiệm.
+
+## Minh hoạ tương tác
+
+Ba điểm dữ liệu có hoành độ $0, 1, 2$; kéo chúng theo phương đứng. Chọn **Góc nhìn**: (1) vectơ $y \in \mathbb R^3$, mặt phẳng sinh bởi cột $\mathbf 1$ và cột $x$, hình chiếu $\hat y$ và phần dư $e$ vuông góc (kéo khung để xoay); (2) bản đồ đường mức của MSE theo $(b; a)$ với quỹ đạo hướng giảm gradient: tăng tốc độ học qua ngưỡng ghi trên thanh để thấy quỹ đạo văng ra; (3) chuông Gauss quanh mỗi giá trị dự đoán, chỉnh $\sigma$ và tìm chỗ log-hợp lý lớn nhất. Dòng đầu của khung số liệu, nghiệm $(b; a)$ và RSS, **giống nhau** ở cả ba góc nhìn.
+
+<HoiQuyBaGocNhin y={[1, 2, 4]} goc_nhin="hinh-chieu" />
+
+## Định nghĩa
+
+Cả bài: dữ liệu $(x_i, y_i)$, $i = 1, \dots, n$, với $x_i \in \mathbb R^p$. Ma trận thiết kế $X \in \mathbb R^{n \times d}$ có hàng $i$ là $(1, x_i^T)$ (cột đầu toàn số 1 cho hệ số chặn, $d = p + 1$, như bài <LienKetBai id="toan-cho-ml/dai-so-tuyen-tinh-ml/du-lieu-la-ma-tran" />); tham số $w \in \mathbb R^d$; dự đoán $\hat y = Xw$; **tổng bình phương phần dư** $\mathrm{RSS}(w) = \|y - Xw\|^2$.
+
+### Góc nhìn 1: hình chiếu
+
+Bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" /> đã chứng minh: $\hat w$ cực tiểu $\|y - Xw\|$ khi và chỉ khi $X\hat w$ là hình chiếu trực giao của $y$ lên không gian cột $\operatorname{Col}(X)$, khi và chỉ khi phần dư $e = y - X\hat w$ vuông góc với mọi cột của $X$:
+
+$$
+X^T(y - X\hat w) = 0 \iff X^TX\hat w = X^Ty \qquad (\text{phương trình chuẩn}).
+$$
+
+Khi $X$ có hạng cột đầy đủ, $\hat w = (X^TX)^{-1}X^Ty$ và $\hat y = Py$ với ma trận chiếu $P = X(X^TX)^{-1}X^T$. Vì cột đầu của $X$ là $\mathbf 1$, điều kiện $\mathbf 1^Te = 0$ nói rằng **tổng các phần dư bằng 0**.
+
+### Góc nhìn 2: tối ưu
+
+<DinhLy tieu_de="phương trình chuẩn từ góc nhìn tối ưu">
+
+Đặt $L(w) = \frac1n\|Xw - y\|^2$ (sai số bình phương trung bình, MSE). Khi đó:
+
+1. $\nabla L(w) = \frac2nX^T(Xw - y)$ và với mọi $w, h$: $L(w + h) = L(w) + \nabla L(w)^Th + \frac1n\|Xh\|^2$.
+2. $w^*$ là điểm cực tiểu (toàn cục) của $L$ khi và chỉ khi $X^TXw^* = X^Ty$.
+3. Tập các điểm cực tiểu là $w^* + \ker X$; điểm cực tiểu duy nhất khi và chỉ khi $X$ có hạng cột đầy đủ.
+
+</DinhLy>
+
+*Chứng minh.* (1) Gradient lấy từ bảng đạo hàm của bài <LienKetBai id="toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran" />. Khai triển chính xác: $\|X(w + h) - y\|^2 = \|Xw - y\|^2 + 2(Xw - y)^TXh + \|Xh\|^2$; chia $n$ và nhận ra $\frac2n(Xw - y)^TXh = \nabla L(w)^Th$.
+
+(2) Nếu $w^*$ là điểm cực tiểu thì $\nabla L(w^*) = 0$ (điều kiện cần Fermat, bài <LienKetBai id="giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien" />), tức $X^TXw^* = X^Ty$. Ngược lại, nếu $\nabla L(w^*) = 0$ thì theo (1), $L(w^* + h) = L(w^*) + \frac1n\|Xh\|^2 \ge L(w^*)$ với **mọi** $h$: $w^*$ là cực tiểu toàn cục.
+
+(3) Cũng theo (1) với $\nabla L(w^*) = 0$: $L(w^* + h) = L(w^*)$ khi và chỉ khi $Xh = 0$, tức $h \in \ker X$. Tập này chỉ gồm $0$ khi và chỉ khi các cột của $X$ độc lập tuyến tính. $\square$
+
+Chứng minh này không dùng hình học: tính "điểm dừng là cực tiểu toàn cục" đến từ việc phần bậc hai $\frac1n\|Xh\|^2$ không âm, tức $L$ là **hàm lồi** (bài <LienKetBai id="toan-cho-ml/toi-uu/ham-loi" />). Đây là lý do hồi quy tuyến tính không có cực tiểu địa phương xấu.
+
+<DinhLy tieu_de="hướng giảm gradient trên MSE">
+
+Giả sử $X$ có hạng cột đầy đủ. Hesse $H = \frac2nX^TX$ xác định dương, các trị riêng $0 \lt m \le \dots \le M$. Dãy $w_{k+1} = w_k - \eta\nabla L(w_k)$ thoả $w_{k+1} - \hat w = (I - \eta H)(w_k - \hat w)$, và hội tụ về $\hat w$ với mọi điểm xuất phát khi và chỉ khi $0 \lt \eta \lt 2/M$.
+
+</DinhLy>
+
+*Chứng minh.* $\nabla L(w) = \frac2nX^T(Xw - y) = H(w - \hat w)$ vì $\frac2nX^Ty = \frac2nX^TX\hat w = H\hat w$. Do đó $w_{k+1} - \hat w = w_k - \hat w - \eta H(w_k - \hat w)$. Phần còn lại là định lý hướng giảm gradient trên hàm bậc hai của bài <LienKetBai id="giai-tich-2/toi-uu/gradient-descent" />. $\square$
+
+Với $n$ triệu mẫu và $d$ nghìn đặc trưng, giải phương trình chuẩn tốn cỡ $nd^2 + d^3$ phép tính và phải lưu $X^TX$; mỗi bước hướng giảm gradient chỉ tốn cỡ $nd$, và bản lô nhỏ (bài <LienKetBai id="toan-cho-ml/toi-uu/gradient-descent" />) còn rẻ hơn. Số điều kiện $M/m$ quyết định số bước, nên **chuẩn hoá đặc trưng** trước khi chạy.
+
+### Góc nhìn 3: xác suất
+
+<DinhLy tieu_de="MLE Gauss là bình phương tối thiểu">
+
+Giả sử $y = Xw + \varepsilon$ với $\varepsilon \sim N(0, \sigma^2I_n)$ (các nhiễu độc lập, cùng phương sai). Khi đó
+
+$$
+\log L(w, \sigma^2) = -\frac n2\log(2\pi\sigma^2) - \frac{\|y - Xw\|^2}{2\sigma^2},
+$$
+
+và các ước lượng hợp lý cực đại là: $\hat w$ là nghiệm của phương trình chuẩn (với **mọi** $\sigma$), và $\hat\sigma^2 = \dfrac{\mathrm{RSS}(\hat w)}{n}$.
+
+</DinhLy>
+
+*Chứng minh.* Mật độ của $y_i$ là $\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - x_i^Tw)^2}{2\sigma^2}\right)$ (ở đây $x_i^T$ là hàng $i$ của $X$); các $y_i$ độc lập nên log-hợp lý là tổng, được công thức trên. Với $\sigma$ cố định, $\log L$ lớn nhất khi và chỉ khi $\|y - Xw\|^2$ nhỏ nhất, tức $w = \hat w$ theo góc nhìn tối ưu; điều này không phụ thuộc $\sigma$. Thay $w = \hat w$ và đặt $s = \sigma^2$: $g(s) = -\frac n2\log(2\pi s) - \frac{R}{2s}$ với $R = \mathrm{RSS}(\hat w)$, $g'(s) = -\frac{n}{2s} + \frac{R}{2s^2}$ bằng 0 tại $s = R/n$, dương trước và âm sau, nên đó là cực đại. $\square$
+
+Đây là trường hợp riêng của định lý "bốn hàm mất mát là bốn log-hợp lý âm". Góc nhìn xác suất cho thêm thông tin mà hai góc nhìn kia không có:
+
+<TinhChat tieu_de="phân phối của ước lượng">
+
+Với giả thiết của định lý trên và $X$ có hạng cột đầy đủ: $\mathbb E[\hat w] = w$ (không chệch) và ma trận hiệp phương sai của $\hat w$ là $\sigma^2(X^TX)^{-1}$.
+
+</TinhChat>
+
+*Chứng minh.* $\hat w = (X^TX)^{-1}X^Ty = Ay$ với $A = (X^TX)^{-1}X^T$ cố định. $\mathbb E[\hat w] = A\,\mathbb E[y] = AXw = w$. Ma trận hiệp phương sai của $Ay$ là $A(\sigma^2I)A^T = \sigma^2(X^TX)^{-1}X^TX(X^TX)^{-1} = \sigma^2(X^TX)^{-1}$ (tính chất của ma trận hiệp phương sai, bài <LienKetBai id="xac-suat/vecto-ngau-nhien/hiep-phuong-sai" />). $\square$
+
+Từ đây có khoảng tin cậy và kiểm định cho hệ số, như bảng hồi quy ở bài <LienKetBai id="thong-ke/hoi-quy/hoi-quy-tuyen-tinh" /> (ở đó $\sigma^2$ được ước lượng không chệch bằng $\mathrm{RSS}/(n - d)$ thay vì $\mathrm{RSS}/n$).
+
+### Ridge theo ba góc nhìn
+
+<DinhLy tieu_de="hồi quy ridge">
+
+Với $\lambda \gt 0$, hàm $J(w) = \|Xw - y\|^2 + \lambda\|w\|^2$ có điểm cực tiểu **duy nhất** (với mọi $X$, kể cả khi các cột phụ thuộc):
+
+$$
+\hat w_\lambda = (X^TX + \lambda I)^{-1}X^Ty.
+$$
+
+Nếu $X = U\Sigma V^T$ (SVD, các giá trị kỳ dị dương $\sigma_1, \dots, \sigma_r$) thì $\hat w_\lambda = \sum_{i=1}^{r}\dfrac{\sigma_i}{\sigma_i^2 + \lambda}(u_i^Ty)\,v_i$.
+
+</DinhLy>
+
+*Chứng minh.* Khai triển như góc nhìn tối ưu: $J(w + h) = J(w) + 2\big((X^TX + \lambda I)w - X^Ty\big)^Th + \|Xh\|^2 + \lambda\|h\|^2$. Ma trận $X^TX + \lambda I$ xác định dương ($v^T(X^TX + \lambda I)v = \|Xv\|^2 + \lambda\|v\|^2 \gt 0$ khi $v \ne 0$), nên khả nghịch; tại $w = \hat w_\lambda$ số hạng bậc một bằng 0 và $J(\hat w_\lambda + h) - J(\hat w_\lambda) = \|Xh\|^2 + \lambda\|h\|^2 \gt 0$ với mọi $h \ne 0$: cực tiểu duy nhất.
+
+Với SVD: $X^TX + \lambda I = V(\Sigma^T\Sigma + \lambda I)V^T$ và $X^Ty = V\Sigma^TU^Ty$, nên $\hat w_\lambda = V(\Sigma^T\Sigma + \lambda I)^{-1}\Sigma^TU^Ty$; ma trận ở giữa chéo, phần tử thứ $i$ là $\frac{\sigma_i}{\sigma_i^2 + \lambda}$ (bằng 0 khi $\sigma_i = 0$). Viết theo cột được công thức tổng. $\square$
+
+Ba cách đọc cùng một công thức:
+
+- **Tối ưu**: phạt trọng số lớn, làm hàm mất mát lồi chặt nên nghiệm duy nhất và ổn định.
+- **Xác suất**: MAP với tiên nghiệm $w \sim N(0, \tau^2I)$, $\lambda = \sigma^2/\tau^2$ (bài <LienKetBai id="toan-cho-ml/xac-suat-ml/mle-ham-mat-mat" />).
+- **Hình học (SVD)**: không có ridge, hướng $v_i$ được nhân với $\frac1{\sigma_i}$, rất lớn khi $\sigma_i$ nhỏ (hướng dữ liệu gần như không biến thiên, nhiễu bị khuếch đại). Ridge thay bằng $\frac{\sigma_i}{\sigma_i^2 + \lambda}$: gần như giữ nguyên hướng có $\sigma_i^2 \gg \lambda$, **dập tắt** hướng có $\sigma_i^2 \ll \lambda$, giống một "PCA mềm".
+
+### Đặc trưng phi tuyến và quá khớp
+
+"Tuyến tính" là tuyến tính **theo tham số $w$**, không theo $x$. Thay $x$ bằng vectơ đặc trưng $\phi(x) = (1, x, x^2, \dots, x^m)$ và mọi kết quả trên vẫn đúng với ma trận thiết kế có hàng $\phi(x_i)^T$: đó là hồi quy đa thức. Nhưng đặc trưng càng nhiều, mô hình càng dễ **quá khớp**: với $n$ điểm (hoành độ khác nhau) và đa thức bậc $n - 1$, ma trận thiết kế là ma trận Vandermonde khả nghịch, đường cong đi qua đúng mọi điểm, RSS bằng 0, nhưng dự đoán ở điểm mới có thể rất tệ. Sai số trên dữ liệu huấn luyện vì thế không đo được chất lượng mô hình; phải đo trên dữ liệu chưa dùng để huấn luyện, và dùng chính quy hoá để kìm độ phức tạp.
+
+## Ví dụ
+
+<ViDu tieu_de="ba góc nhìn trên ba điểm">
+
+Dữ liệu $(0; 1), (1; 2), (2; 4)$, mô hình $\hat y = b + ax$. Tìm nghiệm theo ba góc nhìn và kiểm tra chúng trùng nhau.
+
+**Lời giải.** $X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$, $y = (1; 2; 4)$, $X^TX = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$, $X^Ty = (7; 10)$.
+
+**Hình chiếu.** Phương trình chuẩn $3b + 3a = 7$, $3b + 5a = 10$ cho $a = \frac32$, $b = \frac56$. Khi đó $\hat y = \left(\frac56;\ \frac73;\ \frac{23}{6}\right)$, $e = \left(\frac16;\ -\frac13;\ \frac16\right)$. Kiểm tra: $e\cdot\mathbf 1 = 0$, $e\cdot x = -\frac13 + \frac13 = 0$. $\mathrm{RSS} = \frac1{36} + \frac19 + \frac1{36} = \frac16$.
+
+**Tối ưu.** $\nabla L = \frac23\big(X^TXw - X^Ty\big)$ bằng 0 đúng tại nghiệm trên. Hesse $H = \frac23X^TX$ có trị riêng $\frac23(4 \pm \sqrt{10})$, tức $M \approx 4{,}775$ và $m \approx 0{,}558$. Hướng giảm gradient hội tụ khi $0 \lt \eta \lt \frac{2}{M} = \frac{3}{4 + \sqrt{10}} \approx 0{,}419$; số điều kiện $\kappa \approx 8{,}6$.
+
+**Xác suất.** $\hat w$ như trên, $\hat\sigma^2 = \frac{\mathrm{RSS}}{n} = \frac1{18}$, và log-hợp lý lớn nhất $= -\frac32\log\frac{2\pi}{18} - \frac32 \approx -\frac32(-1{,}0525) - 1{,}5 \approx 0{,}079$ (mật độ có thể lớn hơn 1 nên log-hợp lý có thể dương).
+
+Cả ba cho $\hat y = \frac56 + \frac32x$.
+
+</ViDu>
+
+<ViDu tieu_de="cột phụ thuộc: vô số nghiệm và ridge chọn một">
+
+Ba mẫu có cùng hoành độ $x = 1$, nhãn $y = (1; 2; 3)$, mô hình $b + ax$. Tìm mọi nghiệm bình phương tối thiểu, và nghiệm ridge.
+
+**Lời giải.** **Bình phương tối thiểu.** Hai cột của $X$ đều là $\mathbf 1$: $X^TX = \begin{pmatrix} 3 & 3 \\ 3 & 3 \end{pmatrix}$ suy biến, $X^Ty = (6; 6)$. Phương trình chuẩn chỉ còn $b + a = 2$: vô số nghiệm, đúng như định lý (tập nghiệm là $w^* + \ker X$, với $\ker X$ sinh bởi $(1; -1)$). Mọi nghiệm cho cùng $\hat y = (2; 2; 2)$.
+
+**Ridge.** $(X^TX + \lambda I)w = (6; 6)$. Do tính đối xứng, nghiệm duy nhất có $b = a$, và $(3 + \lambda)b + 3a = 6$ cho $b = a = \frac{6}{6 + \lambda}$. Khi $\lambda \to 0^+$, nghiệm tiến về $(1; 1)$: trong mọi nghiệm $b + a = 2$, đó là nghiệm có chuẩn nhỏ nhất.
+
+</ViDu>
+
+<ViDu tieu_de="độ bất định của hệ số">
+
+Với thiết kế $x = (0; 1; 2)$ của ví dụ đầu và nhiễu Gauss phương sai $\sigma^2$, tính phương sai của $\hat a$ và $\hat b$. Thêm hai điểm $x = -1$ và $x = 3$ thì phương sai của $\hat a$ đổi thế nào?
+
+**Lời giải.** $(X^TX)^{-1} = \frac16\begin{pmatrix} 5 & -3 \\ -3 & 3 \end{pmatrix}$, nên $\mathrm{Var}(\hat b) = \frac56\sigma^2$, $\mathrm{Var}(\hat a) = \frac12\sigma^2$, $\mathrm{Cov}(\hat b, \hat a) = -\frac12\sigma^2$ (tăng hệ số góc thì phải giảm hệ số chặn để đường vẫn đi qua đám điểm).
+
+Với $x = (-1; 0; 1; 2; 3)$: $X^TX = \begin{pmatrix} 5 & 5 \\ 5 & 15 \end{pmatrix}$, định thức $50$, nên $\mathrm{Var}(\hat a) = \frac{5}{50}\sigma^2 = 0{,}1\sigma^2$: nhỏ đi 5 lần. Các điểm trải rộng theo $x$ "kẹp" hệ số góc chặt hơn; công thức $\mathrm{Var}(\hat a) = \sigma^2/\sum(x_i - \bar x)^2$ của bài thống kê cho cùng kết quả ($\sum(x_i - \bar x)^2 = 10$).
+
+</ViDu>
+
+<ViDu tieu_de="đa thức bậc hai đi qua đúng ba điểm">
+
+Với ba điểm của ví dụ đầu, khớp $\hat y = c_0 + c_1x + c_2x^2$. So dự đoán tại $x = 3$ với đường thẳng.
+
+**Lời giải.** Ma trận thiết kế $\begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & 1 \\ 1 & 2 & 4 \end{pmatrix}$ khả nghịch nên hệ có nghiệm đúng: $c_0 = 1$; $c_1 + c_2 = 1$; $2c_1 + 4c_2 = 3$, suy ra $c_2 = \frac12$, $c_1 = \frac12$. Đường cong $1 + \frac x2 + \frac{x^2}{2}$ đi qua cả ba điểm, RSS $= 0$.
+
+Tại $x = 3$: đa thức dự đoán $1 + 1{,}5 + 4{,}5 = 7$, đường thẳng dự đoán $\frac56 + 4{,}5 \approx 5{,}33$. RSS bằng 0 không có nghĩa là mô hình đúng hơn: với ba điểm, mọi bộ dữ liệu đều được khớp hoàn hảo, nên mô hình bậc hai "học thuộc" cả nhiễu. Chỉ dữ liệu mới mới phân xử được.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hồi quy với $n = 4$ mẫu có $\mathrm{RSS}(\hat w) = 12$. Ước lượng hợp lý cực đại của phương sai nhiễu $\sigma^2$ là bao nhiêu?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý MLE Gauss, $\hat\sigma^2 = \mathrm{RSS}/n$.
+
+**Bước 2.** $\hat\sigma^2 = 12/4 = 3$. (Ước lượng không chệch của bài thống kê chia $n - d$ thay vì $n$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Mô hình hồi quy **có hệ số chặn** được khớp bằng bình phương tối thiểu. Khẳng định nào luôn đúng với các phần dư $e_i = y_i - \hat y_i$?
+
+<TracNghiem lua_chon={["Tổng các phần dư bằng 0", "Mọi phần dư bằng 0", "Các phần dư đều dương", "Tổng bình phương phần dư bằng 0"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Phương trình chuẩn nói $X^Te = 0$: phần dư vuông góc với mọi cột của $X$.
+
+**Bước 2.** Cột đầu của $X$ là $\mathbf 1$, nên $\mathbf 1^Te = \sum e_i = 0$. Các phương án khác chỉ đúng khi dữ liệu nằm hoàn toàn trên mô hình.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Gradient của $L(w) = \frac1n\|Xw - y\|^2$ là:
+
+<TracNghiem lua_chon={["(2/n)Xᵀ(Xw − y)", "(2/n)(Xw − y)", "(2/n)X(Xw − y)ᵀ", "(1/n)XᵀX"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo bảng đạo hàm, $\nabla\|Xw - y\|^2 = 2X^T(Xw - y)$; chia $n$.
+
+**Bước 2.** Kiểm tra cỡ: $X^T$ cỡ $d \times n$ nhân vectơ cỡ $n$ cho vectơ cỡ $d$, cùng cỡ với $w$. Phương án $(Xw - y)$ có cỡ $n$; $\frac1nX^TX$ là (một nửa) Hesse.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dữ liệu $(0; 0), (1; 1), (2; 1)$, mô hình $b + ax$. Giải phương trình chuẩn và nhập hệ số góc $a$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $X^TX = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$ (như ví dụ đầu), $X^Ty = (0 + 1 + 1;\ 0 + 1 + 2) = (2; 3)$.
+
+**Bước 2.** $3b + 3a = 2$, $3b + 5a = 3$; trừ: $2a = 1$, $a = \frac12$; $b = \frac{2 - 1{,}5}{3} = \frac16$.
+
+**Kiểm tra.** Phần dư $e = \left(-\frac16;\ \frac13;\ -\frac16\right)$, tổng 0, $e\cdot x = \frac13 - \frac13 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với thiết kế $x = (0; 1; 2)$ (có hệ số chặn) và $L = \frac13\|Xw - y\|^2$, tìm chính xác ngưỡng tốc độ học $\eta_{\max}$ để hướng giảm gradient hội tụ với mọi điểm xuất phát.
+
+<DapSo gia_tri="3/(4+sqrt(10))" />
+
+<LoiGiai>
+
+**Bước 1.** Hesse $H = \frac23X^TX = \frac23\begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$.
+
+**Bước 2.** $X^TX$ có vết $8$, định thức $6$, trị riêng $4 \pm \sqrt{10}$; nên $M = \lambda_{\max}(H) = \frac23(4 + \sqrt{10})$.
+
+**Bước 3.** $\eta_{\max} = \frac2M = \frac{3}{4 + \sqrt{10}} \approx 0{,}419$. (Không phụ thuộc $y$: ngưỡng do thiết kế dữ liệu quyết định.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Hồi quy không hệ số chặn $y = wx$, dữ liệu $(1; 2), (2; 2)$, ridge với $\lambda = 1$. Tính $\hat w_\lambda$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Một tham số: $\hat w_\lambda = \dfrac{\sum x_iy_i}{\sum x_i^2 + \lambda}$.
+
+**Bước 2.** $\sum x_iy_i = 2 + 4 = 6$, $\sum x_i^2 = 5$, nên $\hat w_\lambda = \frac{6}{6} = 1$ (bình phương tối thiểu cho $\frac65 = 1{,}2$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Với dữ liệu của ví dụ đầu và $\sigma = 1$ cố định, log-hợp lý của đường bình phương tối thiểu lớn hơn log-hợp lý của đường $y = 1 + x$ bao nhiêu?
+
+<DapSo gia_tri="5/12" />
+
+<LoiGiai>
+
+**Bước 1.** Với $\sigma$ cố định, $\log L(w) = -\frac n2\log(2\pi) - \frac12\mathrm{RSS}(w)$, nên hiệu log-hợp lý bằng $\frac12$ hiệu RSS.
+
+**Bước 2.** Đường $y = 1 + x$ dự đoán $(1; 2; 3)$, phần dư $(0; 0; 1)$, RSS $= 1$. Đường bình phương tối thiểu có RSS $= \frac16$.
+
+**Bước 3.** Hiệu $= \frac12\left(1 - \frac16\right) = \frac{5}{12}$. Dữ liệu "có khả năng" dưới đường tối ưu gấp $e^{5/12} \approx 1{,}52$ lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với thiết kế $x = (0; 1; 2)$ và nhiễu Gauss phương sai $\sigma^2 = 1$, dùng tính chất phân phối của ước lượng để tính $\mathrm{Var}(\hat a)$, rồi kiểm lại bằng cách viết $\hat a$ như tổ hợp tuyến tính của $y_1, y_2, y_3$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{Var}(\hat a) = \sigma^2\big[(X^TX)^{-1}\big]_{22} = \frac36 = \frac12$.
+
+**Bước 2 (kiểm lại).** Từ phương trình chuẩn, $\hat a = \dfrac{\sum(x_i - \bar x)y_i}{\sum(x_i - \bar x)^2} = \dfrac{-y_1 + y_3}{2}$ (với $\bar x = 1$).
+
+**Bước 3.** Các $y_i$ độc lập, phương sai 1: $\mathrm{Var}(\hat a) = \frac14(1 + 1) = \frac12$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chỉ từ góc nhìn tối ưu ($\nabla L(\hat w) = 0$), chứng minh $\hat y^Te = 0$ và $\|y\|^2 = \|\hat y\|^2 + \|e\|^2$. Khi có hệ số chặn, suy ra phân tích $\sum(y_i - \bar y)^2 = \sum(\hat y_i - \bar y)^2 + \sum e_i^2$ (nền của hệ số xác định $R^2$).
+
+<LoiGiai>
+
+**Bước 1.** $\nabla L(\hat w) = 0$ nghĩa là $X^T(X\hat w - y) = 0$, tức $X^Te = 0$.
+
+**Bước 2.** $\hat y^Te = (X\hat w)^Te = \hat w^TX^Te = 0$. Do đó $\|y\|^2 = \|\hat y + e\|^2 = \|\hat y\|^2 + 2\hat y^Te + \|e\|^2 = \|\hat y\|^2 + \|e\|^2$.
+
+**Bước 3.** Có hệ số chặn thì $\mathbf 1^Te = 0$, nên $\sum\hat y_i = \sum y_i$ và trung bình của $\hat y$ cũng là $\bar y$. Đặt $\tilde y = y - \bar y\mathbf 1$, $\tilde{\hat y} = \hat y - \bar y\mathbf 1$; khi đó $\tilde y = \tilde{\hat y} + e$ và $\tilde{\hat y}^Te = \hat y^Te - \bar y\,\mathbf 1^Te = 0$. Pythagore cho $\|\tilde y\|^2 = \|\tilde{\hat y}\|^2 + \|e\|^2$, tức $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$.
+
+**Kiểm tra với ví dụ đầu.** $\bar y = \frac73$; $\mathrm{SST} = \frac{16}{9} + \frac19 + \frac{25}{9} = \frac{42}{9}$; $\mathrm{SSR} = \frac{9}{4}\cdot 2 = \frac92$ (vì $\hat y_i - \bar y = \frac32(x_i - 1)$); $\mathrm{SSE} = \frac16$; $\frac92 + \frac16 = \frac{28}{6} = \frac{42}{9}$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Dùng công thức ridge qua SVD, chứng minh: khi $\lambda \to 0^+$, $\hat w_\lambda$ hội tụ về $w^\dagger = \sum_{i=1}^{r}\frac{1}{\sigma_i}(u_i^Ty)v_i$, và $w^\dagger$ là nghiệm bình phương tối thiểu **có chuẩn nhỏ nhất** (kể cả khi $X$ không có hạng cột đầy đủ). Kiểm tra với ví dụ cột phụ thuộc.
+
+<LoiGiai>
+
+**Bước 1 (giới hạn).** Mỗi hệ số $\frac{\sigma_i}{\sigma_i^2 + \lambda} \to \frac{1}{\sigma_i}$ khi $\lambda \to 0^+$ (vì $\sigma_i \gt 0$); tổng hữu hạn nên $\hat w_\lambda \to w^\dagger$.
+
+**Bước 2 ($w^\dagger$ là nghiệm).** $Xv_i = \sigma_iu_i$, nên $Xw^\dagger = \sum_{i \le r}(u_i^Ty)u_i$, hình chiếu của $y$ lên $\operatorname{Col}(X) = \operatorname{span}(u_1, \dots, u_r)$. Theo góc nhìn hình chiếu, $w^\dagger$ cực tiểu RSS.
+
+**Bước 3 (chuẩn nhỏ nhất).** Mọi nghiệm có dạng $w^\dagger + h$ với $h \in \ker X = \operatorname{span}(v_{r+1}, \dots, v_d)$ (định lý góc nhìn tối ưu). Vì $w^\dagger \in \operatorname{span}(v_1, \dots, v_r) \perp \ker X$, ta có $\|w^\dagger + h\|^2 = \|w^\dagger\|^2 + \|h\|^2 \ge \|w^\dagger\|^2$, dấu bằng khi và chỉ khi $h = 0$. $\square$
+
+**Kiểm tra.** Ví dụ cột phụ thuộc: ridge cho $b = a = \frac{6}{6 + \lambda} \to 1$. Trong các nghiệm $b + a = 2$, chuẩn $b^2 + a^2 = b^2 + (2 - b)^2$ nhỏ nhất khi $b = 1$: đúng là $(1; 1)$.
+
+**Ý nghĩa.** $w^\dagger = X^\dagger y$ với $X^\dagger$ là giả nghịch đảo Moore–Penrose; các thư viện (hàm bình phương tối thiểu dựa trên SVD) trả về chính nghiệm này khi $X$ suy biến.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="tính (XᵀX)⁻¹ trực tiếp">
+
+Lập $X^TX$ rồi nghịch đảo làm bình phương số điều kiện của $X$; khi các đặc trưng gần phụ thuộc (đa cộng tuyến), kết quả sai số lớn hoặc ma trận "khả nghịch" chỉ do sai số làm tròn. Dùng phân tích QR hoặc SVD (các hàm bình phương tối thiểu của thư viện), hoặc thêm ridge.
+
+</SaiLam>
+
+<SaiLam tieu_de="phạt cả hệ số chặn trong ridge">
+
+$\lambda\|w\|^2$ thường **không** gồm hệ số chặn: phạt nó làm kết quả phụ thuộc vào việc cộng một hằng số vào $y$. Cách làm chuẩn: định tâm $X$ và $y$, khớp ridge không hệ số chặn, rồi lấy $b = \bar y - \bar x^T\hat w$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chạy hướng giảm gradient trên đặc trưng chưa chuẩn hoá">
+
+Một đặc trưng tính bằng nghìn, một tính bằng phần nghìn làm $X^TX$ có số điều kiện khổng lồ: tốc độ học phải nhỏ theo hướng dốc nhất, nên theo hướng thoải gần như không đi được. Chuẩn hoá các cột trước (bài <LienKetBai id="toan-cho-ml/dai-so-tuyen-tinh-ml/du-lieu-la-ma-tran" />), rồi đổi hệ số về đơn vị gốc nếu cần.
+
+</SaiLam>
+
+<SaiLam tieu_de="đánh giá mô hình bằng sai số trên dữ liệu huấn luyện">
+
+Thêm đặc trưng không bao giờ làm RSS huấn luyện tăng (không gian cột chỉ lớn thêm), nên mô hình phức tạp luôn "thắng" trên dữ liệu đã dùng để khớp, như đa thức bậc hai có RSS bằng 0 trong ví dụ. Luôn đánh giá trên tập kiểm tra hoặc bằng kiểm định chéo.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm σ̂² = RSS/n với ước lượng không chệch">
+
+MLE của $\sigma^2$ là $\mathrm{RSS}/n$, chệch xuống; bảng hồi quy của phần mềm thống kê dùng $\mathrm{RSS}/(n - d)$. Hai số khác nhau rõ khi $n$ nhỏ (ví dụ đầu: $\frac1{18}$ so với $\frac16$).
+
+</SaiLam>
