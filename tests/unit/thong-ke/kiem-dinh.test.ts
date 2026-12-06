@@ -64,3 +64,11 @@ describe('lực kiểm định', () => {
     expect(lucKiemDinhZ(0, 0.05, 'hai')).toBeCloseTo(0.05, 8);
   });
 });
+
+describe('ghi p-value', () => {
+  it('rất nhỏ thì ghi < 0,0001', async () => {
+    const { ghiP } = await import('../../../src/components/tuong-tac/thong-ke/lib/kiem-dinh');
+    expect(ghiP(0.03681)).toBe('p-value = 0,0368');
+    expect(ghiP(2.7e-5)).toBe('p-value < 0,0001');
+  });
+});

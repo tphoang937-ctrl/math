@@ -5,6 +5,7 @@
  */
 import { binomialCdf, normalCdf } from '../../xac-suat/lib/phan-phoi';
 import { duoiPhai, phanVi, type PhanPhoi } from './bang-tra';
+import { fmt } from '../../../../lib/math/format';
 
 /** Đối thuyết: hai phía (≠), phía trái (<), phía phải (>). */
 export type Phia = 'hai' | 'trai' | 'phai';
@@ -87,4 +88,9 @@ export function lucKiemDinhZ(d: number, alpha: number, phia: Phia): number {
   if (phia === 'trai') return normalCdf(phanVi('z', alpha) - d);
   const c = phanVi('z', 1 - alpha / 2);
   return 1 - normalCdf(c - d) + normalCdf(-c - d);
+}
+
+/** Chuỗi "p-value = 0,0368"; nhỏ hơn 0,0001 thì "p-value < 0,0001" (tránh ký hiệu khoa học). */
+export function ghiP(p: number): string {
+  return p < 1e-4 ? 'p-value < 0,0001' : `p-value = ${fmt(p, 4)}`;
 }

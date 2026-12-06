@@ -1,12 +1,15 @@
 import { useState } from 'preact/hooks';
 import { Demo, Tex } from '../core';
-import { bangOneSample, bangBinomial, type KetQuaSpss, type BangSpss } from './lib/spss';
+import { bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, type KetQuaSpss, type BangSpss } from './lib/spss';
 import './thong-ke.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const MAU: Record<string, (so_lieu: any) => KetQuaSpss> = {
   'one-sample-t': bangOneSample,
   binomial: bangBinomial,
+  'paired-t': bangPaired,
+  'independent-t': bangIndependent,
+  anova: bangAnova,
 };
 
 export interface BangSPSSProps {
