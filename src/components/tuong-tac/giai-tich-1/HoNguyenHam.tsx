@@ -24,7 +24,20 @@ export default function HoNguyenHam({ preset = 'x2', presets }: { preset?: strin
   const FC = useMemo(() => (t: number) => F(t) + (haiKhoang && t > 0 ? C2 : C1), [F, C1, C2, haiKhoang]);
   const heSoGoc = daoHamSo((t) => F(t) + Cx, x);
   const V = M.view;
-  const yf: [number, number] = [Math.min(V.y[0], -1), Math.max(V.y[1], 1)];
+  // Khung trục tung cho đồ thị f: theo khoảng giá trị thật của f trên khung (cắt bớt nếu f không bị chặn).
+  const yf = useMemo((): [number, number] => {
+    let lo = 0;
+    let hi = 0;
+    for (let i = 0; i <= 200; i++) {
+      const v = f(V.x[0] + ((V.x[1] - V.x[0]) * i) / 200);
+      if (Number.isFinite(v)) {
+        lo = Math.min(lo, Math.max(v, -4));
+        hi = Math.max(hi, Math.min(v, 4));
+      }
+    }
+    const pad = (hi - lo) * 0.1 || 1;
+    return [lo - pad, hi + pad];
+  }, [f, V.x]);
   const mien = (k: number) =>
     haiKhoang
       ? [

@@ -523,7 +523,7 @@ export interface MauSuyRong {
 export const SUY_RONG_MAU: MauSuyRong[] = [
   {
     id: 'p-loai-1',
-    label: '∫₁^{+∞} dx/xᵖ (loại 1)',
+    label: '∫ dx/xᵖ trên [1; +∞) (loại 1)',
     loai: 1,
     a: 1,
     b: Infinity,
@@ -531,7 +531,7 @@ export const SUY_RONG_MAU: MauSuyRong[] = [
   },
   {
     id: 'p-loai-2',
-    label: '∫₀¹ dx/xᵖ (loại 2)',
+    label: '∫ dx/xᵖ trên (0; 1] (loại 2)',
     loai: 2,
     a: 0,
     b: 1,
@@ -539,7 +539,7 @@ export const SUY_RONG_MAU: MauSuyRong[] = [
   },
   {
     id: 'arctan',
-    label: '∫₀^{+∞} dx/(x² + 100) (Thực chiến)',
+    label: '∫ dx/(x² + 100) trên [0; +∞) (Thực chiến)',
     loai: 1,
     a: 0,
     b: Infinity,
@@ -551,7 +551,7 @@ export const SUY_RONG_MAU: MauSuyRong[] = [
   },
   {
     id: 'mu',
-    label: '∫₀^{+∞} e^(−x) dx',
+    label: '∫ e^(−x) dx trên [0; +∞)',
     loai: 1,
     a: 0,
     b: Infinity,
@@ -563,7 +563,7 @@ export const SUY_RONG_MAU: MauSuyRong[] = [
   },
   {
     id: 'ln',
-    label: '∫₀¹ ln x dx (loại 2)',
+    label: '∫ ln x dx trên (0; 1] (loại 2)',
     loai: 2,
     a: 0,
     b: 1,
