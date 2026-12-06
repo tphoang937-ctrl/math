@@ -25,13 +25,12 @@ Nhận biết → Thông hiểu → Vận dụng → Vận dụng cao.
 
 ## Đề thi dùng cho Thực chiến
 
-| Mã | Đề | Nguồn (danh mục) |
-|---|---|---|
-| CK20 | Thi kết thúc học phần 848010, ĐH Sài Gòn, HK1 2020–2021, đề số 1 (90 phút, 4 câu) | `giai-tich-so-sgu-ck-2020-2021-hk1-de1` |
-| GK25 | Kiểm tra giữa kỳ Giải tích số (75 phút, 3 câu, ảnh chụp bảng; năm học suy từ ngày tệp) | `giai-tich-so-sgu-gk-anh-bang` |
-
-Chưa dùng: một trang đề lẻ (câu 8b–13) không rõ trường, năm và loại kỳ thi; đề mẫu trắc nghiệm
-trong thư mục tài liệu mở (đề mẫu do người soạn tự đặt, không phải đề thi thật).
+Câu Thực chiến chỉ lấy từ đề thi thật, gõ lại (không commit ảnh hay PDF gốc), lời giải tự soạn. Nguồn:
+các đề trong thư mục Giải tích số của thư viện đề chia sẻ (ảnh chụp đề của học phần 848010) và các đề
+công khai đã tải về thư mục nguồn (Phương pháp tính và Toán ứng dụng của ĐH Sư phạm Kỹ thuật TP.HCM,
+AMSC/CMSC 460 của University of Maryland, bản dịch). Danh sách cụ thể nằm trong
+`src/content/nguon/giai-tich-so.yaml` và `src/content/de-thi/giai-tich-so/`. Thông tin hiển thị của đề
+(năm, học kỳ, mã đề) theo quy ước của khung.
 
 ## Sơ đồ phụ thuộc giữa các chương
 
@@ -186,7 +185,6 @@ riêng `giai-tich-2/...` chưa có bản của nhánh Giải tích nhiều biế
 - Phụ thuộc: 4.1, 3.1, trực giao hoá (ĐSTT).
 - Minh hoạ: **BinhPhuongToiThieu**: kéo điểm dữ liệu hoặc kéo đường thẳng thử, thấy các ô vuông sai lệch
   và tổng bình phương; nút "nghiệm tối ưu".
-- Thực chiến: CK20 câu 1a; GK25 câu 1a.
 
 ## Chương 5. Đạo hàm số và tích phân số (độ khó 2)
 
@@ -203,7 +201,6 @@ riêng `giai-tich-2/...` chưa có bản của nhánh Giải tích nhiều biế
 - Phụ thuộc: tích phân xác định, 4.3.
 - Minh hoạ: **HinhThangSimpson**: hình thang và cung parabol phủ dưới đồ thị, kèm đồ thị sai số theo $h$
   trên thang log (độ dốc 2 và 4).
-- Thực chiến: CK20 câu 1b, câu 2; GK25 câu 2a, 2b.
 
 ### 5.3 `tich-phan-so/romberg`: Richardson và Romberg (3)
 - Khái niệm: khai triển sai số theo $h^2$; ngoại suy Richardson; bảng Romberg; ước lượng sai số thực hành.
