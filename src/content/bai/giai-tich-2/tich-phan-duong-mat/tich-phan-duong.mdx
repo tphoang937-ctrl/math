@@ -1,0 +1,380 @@
+---
+mo_ta: Đường cong tham số và độ dài cung; tích phân đường loại một (khối lượng dây, giá trị trung bình) không phụ thuộc hướng; tích phân đường loại hai (công của lực) đổi dấu khi đổi hướng; định lý cơ bản của tích phân đường cho trường gradient.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 5, §1 Tích phân đường: I. Định nghĩa tích phân đường loại một, II. Định nghĩa tích phân đường loại hai, III. Bài toán tìm φ từ ∇φ, tr. 225–237"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 16, mục 16.2 Line Integrals và 16.3 The Fundamental Theorem for Line Integrals (đối chiếu ý nghĩa công)"
+cap_nhat: 2026-12-06
+---
+
+import CongDocDuong from '../../../../components/tuong-tac/giai-tich-2/CongDocDuong.astro';
+
+## Trực giác
+
+Tích phân một biến $\int_a^b f(x)\,dx$ cộng $f$ dọc một đoạn thẳng. Tích phân đường cộng dọc một **đường cong**, và có hai cách cộng tuỳ câu hỏi.
+
+**Loại một: cộng một đại lượng vô hướng theo độ dài.** Một sợi dây cong có mật độ khối lượng $f(x, y)$ (kg/m) thay đổi theo vị trí. Chia dây thành những mẩu ngắn dài $\Delta s$, mỗi mẩu nặng khoảng $f\,\Delta s$; cộng lại rồi cho mẩu nhỏ dần ta được khối lượng $\int_C f\,ds$. Đi từ đầu này hay đầu kia thì dây vẫn nặng như vậy: loại một **không phụ thuộc hướng**.
+
+**Loại hai: cộng phần lực dọc theo hướng đi.** Một hạt đi dọc đường cong trong trường lực $F$. Trên một bước nhỏ $\Delta\vec r$, lực sinh công $F\cdot\Delta\vec r$: chỉ phần lực **cùng phương** đường đi mới có tác dụng; lực vuông góc không sinh công, lực ngược chiều làm công âm. Cộng lại được công $\int_C F\cdot d\vec r = \int_C P\,dx + Q\,dy$. Đi ngược lại thì mọi bước $\Delta\vec r$ đổi dấu: loại hai **đổi dấu khi đổi hướng**.
+
+Với trường gradient $F = \nabla\varphi$, mỗi bước công bằng đúng độ thay đổi $\Delta\varphi$, nên tổng công chỉ là $\varphi(\text{cuối}) - \varphi(\text{đầu})$, không phụ thuộc đường đi. Đây cũng là nền tảng của phương pháp *integrated gradients* để giải thích mô hình học máy: lấy tích phân gradient của mô hình dọc đoạn thẳng từ một điểm mốc tới dữ liệu đầu vào, tổng các phần đóng góp đúng bằng độ chênh của đầu ra (bài tập 8).
+
+## Minh hoạ tương tác
+
+Chọn trường và đường cong, rồi kéo thanh tiến độ hoặc bấm chạy. Đồ thị dưới là công cộng dồn $W$: nó dốc lên khi mũi tên lực (xanh lá) cùng phía hướng đi (cam), đi ngang khi lực vuông góc, dốc xuống khi ngược phía. Thử với **trường quay**: đi nửa trên và nửa dưới đường tròn (cùng hai đầu mút) cho công khác dấu. Rồi chuyển sang **trường gradient của $xy$**: hai đường cho cùng một công.
+
+<CongDocDuong truong="quay" duong="nua-tren" />
+
+## Định nghĩa
+
+### Đường cong và độ dài cung
+
+<DinhNghia tieu_de="đường cong trơn, trơn từng khúc">
+
+Một **đường cong tham số** trong $\mathbb R^n$ là ánh xạ liên tục $\vec r: [a; b] \to \mathbb R^n$; điểm đầu $A = \vec r(a)$, điểm cuối $B = \vec r(b)$; **hướng** của đường là hướng $t$ tăng. Đường cong gọi là **trơn** nếu $\vec r$ khả vi liên tục và $\vec r\,'(t) \ne 0$ với mọi $t$; **trơn từng khúc** nếu chia được $[a; b]$ thành hữu hạn đoạn mà trên mỗi đoạn nó trơn (ví dụ biên của một đa giác). Đường cong **kín** nếu $A = B$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="độ dài cung">
+
+Nếu $C$ là đường cong trơn $\vec r(t)$, $t \in [a; b]$, đi qua mỗi điểm một lần, thì độ dài của $C$ là
+
+$$
+L = \int_a^b \lVert\vec r\,'(t)\rVert\,dt = \int_a^b \sqrt{x'(t)^2 + y'(t)^2 \,(+\, z'(t)^2)}\,dt,
+$$
+
+và số này không đổi khi ta tham số hoá lại $C$ (đổi biến $t = \tau(u)$ đơn điệu, khả vi liên tục).
+
+</DinhLy>
+
+*Ý chứng minh.* Độ dài là giới hạn của độ dài các đường gấp khúc nội tiếp $\sum\lVert\vec r(t_k) - \vec r(t_{k-1})\rVert$. Theo định lý giá trị trung bình cho từng toạ độ, mỗi số hạng bằng $\lVert\vec r\,'(\xi_k)\rVert\Delta t_k$ cộng một sai số nhỏ hơn bậc $\Delta t_k$ (do $\vec r\,'$ liên tục đều trên $[a; b]$), nên tổng hội tụ về tích phân. Bất biến khi đổi tham số là công thức đổi biến của tích phân một biến: $\int\lVert\vec r\,'(\tau(u))\rVert\,\lvert\tau'(u)\rvert\,du$. Quy ước ký hiệu $ds = \lVert\vec r\,'(t)\rVert\,dt$ (yếu tố độ dài).
+
+### Tích phân đường loại một
+
+<DinhNghia tieu_de="tích phân đường loại một">
+
+Cho $f$ xác định trên đường cong $C$ có độ dài hữu hạn. Chia $C$ bởi các điểm $A = M_0, M_1, \dots, M_n = B$ thành các cung nhỏ có độ dài $\Delta s_k$, chọn điểm $N_k$ trên cung thứ $k$. Nếu tổng $\sum_{k=1}^n f(N_k)\,\Delta s_k$ có giới hạn khi $\max\Delta s_k \to 0$, không phụ thuộc cách chia và cách chọn $N_k$, thì giới hạn đó là **tích phân đường loại một** của $f$ trên $C$, ký hiệu $\displaystyle\int_C f\,ds$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="cách tính">
+
+Nếu $C$ là đường cong trơn (hoặc trơn từng khúc) $\vec r(t)$, $t \in [a; b]$, và $f$ liên tục trên $C$, thì
+
+$$
+\int_C f\,ds = \int_a^b f\big(\vec r(t)\big)\,\lVert\vec r\,'(t)\rVert\,dt .
+$$
+
+Đặc biệt, nếu $C$ là đồ thị $y = g(x)$, $x \in [a; b]$, thì $\displaystyle\int_C f\,ds = \int_a^b f\big(x, g(x)\big)\sqrt{1 + g'(x)^2}\,dx$.
+
+</DinhLy>
+
+<TinhChat tieu_de="loại một">
+
+1. Tuyến tính theo $f$; cộng tính theo đường: nếu $C = C_1\cup C_2$ (chỉ chung điểm nối) thì $\int_C = \int_{C_1} + \int_{C_2}$.
+2. **Không phụ thuộc hướng**: $\int_{-C} f\,ds = \int_C f\,ds$, vì $\Delta s_k > 0$ dù đi chiều nào.
+3. $\int_C 1\,ds$ là độ dài $L$ của $C$; $\dfrac{1}{L}\int_C f\,ds$ là **giá trị trung bình** của $f$ trên $C$.
+4. Nếu $\rho$ là mật độ khối lượng của dây $C$ thì khối lượng $m = \int_C\rho\,ds$, trọng tâm $\bar x = \dfrac1m\int_C x\rho\,ds$, $\bar y = \dfrac1m\int_C y\rho\,ds$.
+
+</TinhChat>
+
+### Tích phân đường loại hai
+
+<DinhNghia tieu_de="tích phân đường loại hai">
+
+Cho trường $F = (P, Q)$ xác định trên đường cong có hướng $C$ từ $A$ tới $B$. Với cách chia như trên, đặt $\Delta x_k = x_k - x_{k-1}$, $\Delta y_k = y_k - y_{k-1}$ (toạ độ của $M_k$ trừ toạ độ của $M_{k-1}$). Nếu tổng $\sum_k \big(P(N_k)\Delta x_k + Q(N_k)\Delta y_k\big)$ có giới hạn khi $\max\Delta s_k \to 0$, không phụ thuộc cách chia và chọn điểm, thì giới hạn đó là **tích phân đường loại hai** của $F$ dọc $C$:
+
+$$
+\int_C P\,dx + Q\,dy = \int_C F\cdot d\vec r .
+$$
+
+Trong không gian thêm số hạng $R\,dz$. Khi $C$ kín, viết $\oint_C$; nếu không nói gì thêm, đường cong kín trong mặt phẳng lấy **hướng dương**: ngược chiều kim đồng hồ, tức miền bao bởi $C$ nằm bên tay trái khi đi.
+
+</DinhNghia>
+
+<DinhLy tieu_de="cách tính và liên hệ với loại một">
+
+Nếu $C$ trơn từng khúc, $\vec r(t)$, $t$ đi từ $a$ (ứng với $A$) tới $b$ (ứng với $B$), và $P, Q$ liên tục trên $C$, thì
+
+$$
+\int_C P\,dx + Q\,dy = \int_a^b \Big(P\big(\vec r(t)\big)\,x'(t) + Q\big(\vec r(t)\big)\,y'(t)\Big)\,dt = \int_a^b F\big(\vec r(t)\big)\cdot\vec r\,'(t)\,dt .
+$$
+
+Với $T = \vec r\,'/\lVert\vec r\,'\rVert$ là tiếp tuyến đơn vị theo hướng đi: $\displaystyle\int_C F\cdot d\vec r = \int_C (F\cdot T)\,ds$.
+
+</DinhLy>
+
+Công thức cuối giải thích ý nghĩa: tích phân loại hai là tích phân loại một của **thành phần tiếp tuyến** $F\cdot T$. Khi đổi hướng, $T$ đổi dấu, nên $\displaystyle\int_{-C} F\cdot d\vec r = -\int_C F\cdot d\vec r$. Nếu $C$ là đồ thị $y = g(x)$ đi từ $x = a$ tới $x = b$ thì $\int_C P\,dx + Q\,dy = \int_a^b \big(P(x, g(x)) + Q(x, g(x))\,g'(x)\big)\,dx$ (cận đi theo hướng, có thể $a > b$).
+
+### Định lý cơ bản của tích phân đường
+
+<DinhLy tieu_de="tích phân đường của trường gradient">
+
+Cho $\varphi$ khả vi liên tục trên tập mở $D$ và $C \subset D$ là đường cong trơn từng khúc từ $A$ tới $B$. Khi đó
+
+$$
+\int_C \nabla\varphi\cdot d\vec r = \varphi(B) - \varphi(A).
+$$
+
+Hệ quả: tích phân của trường thế không phụ thuộc đường đi, và bằng $0$ trên mọi đường cong kín trong $D$.
+
+</DinhLy>
+
+*Chứng minh.* Trên một khúc trơn $\vec r(t)$, $t \in [a; b]$, đặt $g(t) = \varphi(\vec r(t))$. Theo quy tắc đạo hàm hàm hợp, $g'(t) = \nabla\varphi(\vec r(t))\cdot\vec r\,'(t)$, liên tục. Theo công thức Newton–Leibniz,
+
+$$
+\int_C \nabla\varphi\cdot d\vec r = \int_a^b g'(t)\,dt = g(b) - g(a) = \varphi(\vec r(b)) - \varphi(\vec r(a)).
+$$
+
+Với đường trơn từng khúc, cộng các khúc lại thì các giá trị ở điểm nối triệt tiêu nhau (tổng lồng nhau). $\square$
+
+Điều ngược lại (không phụ thuộc đường đi thì có hàm thế) và cách nhận biết bằng điều kiện $P_y = Q_x$ được học ở bài <LienKetBai id="giai-tich-2/tich-phan-duong-mat/dinh-ly-green">Công thức Green và tích phân không phụ thuộc đường đi</LienKetBai>.
+
+## Ví dụ
+
+<ViDu tieu_de="khối lượng nửa vòng dây">
+
+Một nửa vòng dây $x^2 + y^2 = a^2$, $y \ge 0$, có mật độ khối lượng tỉ lệ với độ cao: $\rho = y$. Tính khối lượng và trọng tâm.
+
+**Lời giải.** Tham số hoá $\vec r(t) = (a\cos t, a\sin t)$, $t \in [0; \pi]$, $\lVert\vec r\,'\rVert = a$. Khối lượng $m = \int_0^\pi a\sin t\cdot a\,dt = 2a^2$. Do đối xứng qua $Oy$, $\bar x = 0$. $\int_C y\cdot\rho\,ds = \int_0^\pi a^2\sin^2 t\cdot a\,dt = \dfrac{\pi a^3}{2}$, nên $\bar y = \dfrac{\pi a^3/2}{2a^2} = \dfrac{\pi a}{4} \approx 0{,}785a$. (Với dây đồng chất, $\bar y = \tfrac{2a}{\pi} \approx 0{,}637a$: mật độ dồn lên cao kéo trọng tâm lên.)
+
+</ViDu>
+
+<ViDu tieu_de="tích phân loại một trong không gian">
+
+Tính $\displaystyle\int_C (x^2 + y^2 + z^2)\,ds$ với $C$: $\vec r(t) = (\cos t, \sin t, t)$, $t \in [0; 2\pi]$.
+
+**Lời giải.** $\vec r\,' = (-\sin t, \cos t, 1)$, $\lVert\vec r\,'\rVert = \sqrt2$. Trên $C$: $x^2 + y^2 + z^2 = 1 + t^2$. Vậy
+
+$$
+\int_C (x^2 + y^2 + z^2)\,ds = \sqrt2\int_0^{2\pi}(1 + t^2)\,dt = \sqrt2\left(2\pi + \frac{8\pi^3}{3}\right) \approx 125{,}8 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="cùng hai đầu mút, khác đường, khác kết quả">
+
+Tính $\displaystyle\int_C xy\,dx + x^2\,dy$ từ $O(0, 0)$ tới $B(1, 1)$ theo (a) đoạn thẳng $y = x$; (b) parabol $y = x^2$. Làm lại với $\displaystyle\int_C 2xy\,dx + x^2\,dy$.
+
+**Lời giải.** (a) $x = y = t$, $t: 0 \to 1$: $\int_0^1 (t^2 + t^2)\,dt = \tfrac23$. (b) $x = t$, $y = t^2$: $xy\,dx = t^3\,dt$, $x^2\,dy = t^2\cdot 2t\,dt$, nên $\int_0^1 3t^3\,dt = \tfrac34$. Hai kết quả khác nhau: trường $(xy, x^2)$ không phải trường thế (thật vậy $P_y = x \ne 2x = Q_x$).
+
+Với $(2xy, x^2) = \nabla(x^2 y)$, theo định lý cơ bản, cả hai đường cho $\varphi(B) - \varphi(O) = 1 - 0 = 1$. Kiểm (b): $\int_0^1 (2t^3 + 2t^3)\,dt = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="lưu số trên đường tròn">
+
+Tính $\displaystyle\oint_C (x - y)\,dx + (x + y)\,dy$ với $C$ là đường tròn đơn vị, hướng dương.
+
+**Lời giải.** $x = \cos t$, $y = \sin t$, $t: 0 \to 2\pi$. $(x - y)\,dx = (\cos t - \sin t)(-\sin t)\,dt$, $(x + y)\,dy = (\cos t + \sin t)\cos t\,dt$. Cộng lại: $(-\sin t\cos t + \sin^2 t + \cos^2 t + \sin t\cos t)\,dt = dt$. Vậy tích phân bằng $2\pi$. Đi theo chiều kim đồng hồ thì được $-2\pi$. Kết quả khác $0$ trên một đường kín chứng tỏ trường $(x - y, x + y)$ không phải trường thế.
+
+</ViDu>
+
+<ViDu tieu_de="dùng hàm thế để khỏi tham số hoá">
+
+Tính $\displaystyle\int_C yz\,dx + xz\,dy + xy\,dz$ dọc một đường cong trơn tuỳ ý từ $A(1, 0, 0)$ tới $B(1, 1, 2)$.
+
+**Lời giải.** $(yz, xz, xy) = \nabla(xyz)$, liên tục trên $\mathbb R^3$. Theo định lý cơ bản, tích phân bằng $\varphi(B) - \varphi(A) = 1\cdot 1\cdot 2 - 0 = 2$, dù đường đi thế nào.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\int_C (x + y)\,ds$ với $C$ là đoạn thẳng từ $O(0, 0)$ tới $A(3, 4)$.
+
+<DapSo gia_tri="35/2" />
+
+<LoiGiai>
+
+**Bước 1. Tham số hoá.** $\vec r(t) = (3t, 4t)$, $t \in [0; 1]$; $\lVert\vec r\,'(t)\rVert = \sqrt{9 + 16} = 5$.
+
+**Bước 2.** $x + y = 7t$ trên $C$, nên $\displaystyle\int_C (x + y)\,ds = \int_0^1 7t\cdot 5\,dt = \frac{35}{2}$.
+
+**Kiểm lại.** Giá trị trung bình của $x + y$ trên đoạn là giá trị tại trung điểm $(1{,}5; 2)$, bằng $3{,}5$; nhân độ dài $5$ được $17{,}5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\displaystyle\int_C y\,dx + x\,dy$ với $C$ là cung parabol $y = x^2$ đi từ $O(0, 0)$ tới $B(1, 1)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $x = t$, $y = t^2$, $t: 0 \to 1$; $dx = dt$, $dy = 2t\,dt$.
+
+**Bước 2.** $\displaystyle\int_0^1 \big(t^2 + t\cdot 2t\big)\,dt = \int_0^1 3t^2\,dt = 1$.
+
+**Kiểm lại.** $(y, x) = \nabla(xy)$ nên tích phân bằng $xy\big|_O^B = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính độ dài của một vòng đường đinh ốc $\vec r(t) = (3\cos t, 3\sin t, 4t)$, $t \in [0; 2\pi]$.
+
+<DapSo gia_tri="10*pi" />
+
+<LoiGiai>
+
+**Bước 1.** $\vec r\,'(t) = (-3\sin t, 3\cos t, 4)$, $\lVert\vec r\,'(t)\rVert = \sqrt{9\sin^2 t + 9\cos^2 t + 16} = 5$.
+
+**Bước 2.** $L = \int_0^{2\pi} 5\,dt = 10\pi \approx 31{,}42$.
+
+**Kiểm lại bằng hình học.** Trải mặt trụ bán kính $3$ ra phẳng, một vòng đinh ốc thành cạnh huyền của tam giác vuông có hai cạnh là chu vi $6\pi$ và bước $8\pi$: $\sqrt{36\pi^2 + 64\pi^2} = 10\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Biết $\displaystyle\int_C f\,ds = 3$ và $\displaystyle\int_C P\,dx + Q\,dy = 5$ với $C$ là một cung có hướng từ $A$ tới $B$. Gọi $-C$ là cùng cung đó nhưng đi từ $B$ về $A$. Khi đó $\displaystyle\int_{-C} f\,ds$ và $\displaystyle\int_{-C} P\,dx + Q\,dy$ lần lượt bằng
+
+<TracNghiem lua_chon={["3 và −5", "−3 và −5", "3 và 5", "−3 và 5"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1. Loại một.** Tổng tích phân dùng độ dài $\Delta s_k > 0$, không phụ thuộc chiều đi, nên $\int_{-C} f\,ds = 3$.
+
+**Bước 2. Loại hai.** Đổi hướng thì mọi số gia $\Delta x_k$, $\Delta y_k$ đổi dấu (tương đương: tiếp tuyến $T$ đổi dấu), nên $\int_{-C} P\,dx + Q\,dy = -5$.
+
+Kết luận: chọn "3 và −5".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một sợi dây có dạng cung parabol $y = x^2$, $0 \le x \le 1$, mật độ khối lượng $\rho(x, y) = x$. Tính khối lượng sợi dây.
+
+<DapSo gia_tri="(5*sqrt(5)-1)/12" />
+
+<LoiGiai>
+
+**Bước 1. Yếu tố độ dài.** Với $y = x^2$: $ds = \sqrt{1 + (2x)^2}\,dx = \sqrt{1 + 4x^2}\,dx$.
+
+**Bước 2.** $m = \displaystyle\int_0^1 x\sqrt{1 + 4x^2}\,dx$. Đặt $u = 1 + 4x^2$, $du = 8x\,dx$:
+
+$$
+m = \frac18\int_1^5 \sqrt u\,du = \frac18\cdot\frac23\Big[u^{3/2}\Big]_1^5 = \frac{5\sqrt5 - 1}{12} \approx 0{,}8484 .
+$$
+
+**Kiểm lại thô.** Dây dài khoảng $1{,}479$, mật độ trung bình theo độ dài lớn hơn $0{,}5$ một chút (phần dốc ở gần $x = 1$ dài hơn), nên khối lượng cỡ $0{,}8$ là hợp lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\oint_C y^2\,dx + x\,dy$ với $C$ là biên tam giác $O(0, 0)$, $A(1, 0)$, $B(0, 1)$, đi theo thứ tự $O \to A \to B \to O$.
+
+<DapSo gia_tri="1/6" />
+
+<LoiGiai>
+
+**Bước 1. Cạnh $OA$.** $y = 0$, $dy = 0$: tích phân bằng $0$.
+
+**Bước 2. Cạnh $AB$.** $x = 1 - t$, $y = t$, $t: 0 \to 1$; $dx = -dt$, $dy = dt$:
+$\displaystyle\int_0^1 \big(-t^2 + (1 - t)\big)\,dt = -\frac13 + 1 - \frac12 = \frac16$.
+
+**Bước 3. Cạnh $BO$.** $x = 0$, $dx = 0$: cả hai số hạng bằng $0$.
+
+**Bước 4.** Tổng $= \dfrac16$.
+
+**Kiểm lại** (dùng công thức Green ở bài sau): $Q_x - P_y = 1 - 2y$, $\iint_\triangle (1 - 2y)\,dA = \frac12 - 2\cdot\frac16 = \frac16$ (vì $\iint_\triangle y\,dA = \int_0^1 y(1 - y)\,dy = \frac16$). Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $F = (2xy + z,\ x^2,\ x)$. Chứng minh $F$ là trường thế trên $\mathbb R^3$ và tính công của $F$ dọc đường cong $\vec r(t) = \left(\cos t, \sin t, \dfrac{t}{\pi}\right)$, $t$ đi từ $0$ tới $\pi$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1. Tìm hàm thế.** $\varphi_x = 2xy + z \Rightarrow \varphi = x^2 y + xz + g(y, z)$. $\varphi_y = x^2 + g_y = x^2 \Rightarrow g = h(z)$. $\varphi_z = x + h'(z) = x \Rightarrow h$ hằng. Chọn $\varphi = x^2 y + xz$; $\nabla\varphi = F$ liên tục trên $\mathbb R^3$.
+
+**Bước 2. Hai đầu mút.** $\vec r(0) = (1, 0, 0)$, $\vec r(\pi) = (-1, 0, 1)$.
+
+**Bước 3. Định lý cơ bản.** $W = \varphi(-1, 0, 1) - \varphi(1, 0, 0) = (0 - 1) - 0 = -1$.
+
+Không cần tham số hoá: tính trực tiếp sẽ phải lấy tích phân các biểu thức như $\cos^2 t\sin t$ và $\tfrac{t}{\pi}\sin t$, dài hơn nhiều nhưng ra cùng kết quả.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+**Integrated gradients.** Cho $f: \mathbb R^n \to \mathbb R$ khả vi liên tục, điểm mốc $x'$ và đầu vào $x$. Phần đóng góp của toạ độ thứ $i$ được định nghĩa là
+
+$$
+A_i = (x_i - x'_i)\int_0^1 \frac{\partial f}{\partial x_i}\big(x' + t(x - x')\big)\,dt .
+$$
+
+(a) Chứng minh $\sum_{i=1}^n A_i = f(x) - f(x')$. (b) Với $f(x_1, x_2) = x_1 x_2$, $x' = (0, 0)$, $x = (2, 3)$, tính $A_1$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1. Nhận ra tích phân đường.** Gọi $C$ là đoạn thẳng $\vec r(t) = x' + t(x - x')$, $t: 0 \to 1$; $\vec r\,'(t) = x - x'$. Khi đó
+
+$$
+\sum_i A_i = \int_0^1 \sum_i \frac{\partial f}{\partial x_i}\big(\vec r(t)\big)\,(x_i - x'_i)\,dt = \int_0^1 \nabla f\big(\vec r(t)\big)\cdot\vec r\,'(t)\,dt = \int_C \nabla f\cdot d\vec r .
+$$
+
+**Bước 2. Định lý cơ bản.** $\int_C\nabla f\cdot d\vec r = f(\vec r(1)) - f(\vec r(0)) = f(x) - f(x')$. Đây là tính chất "đầy đủ" của phương pháp: các phần đóng góp cộng lại đúng bằng độ chênh của đầu ra so với điểm mốc.
+
+**Bước 3. Tính cụ thể.** $\vec r(t) = (2t, 3t)$. $\dfrac{\partial f}{\partial x_1} = x_2 = 3t$, nên $A_1 = 2\int_0^1 3t\,dt = 3$. Tương tự $\dfrac{\partial f}{\partial x_2} = x_1 = 2t$, $A_2 = 3\int_0^1 2t\,dt = 3$.
+
+**Kiểm lại.** $A_1 + A_2 = 6 = f(2, 3) - f(0, 0)$. Đúng như phần (a).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hệ số độ dài">
+
+Viết $\int_C f\,ds = \int_a^b f(\vec r(t))\,dt$ là sai: phải nhân với $\lVert\vec r\,'(t)\rVert$. Chỉ khi tham số hoá theo độ dài cung ($\lVert\vec r\,'\rVert = 1$) mới bỏ được.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy cận theo thứ tự tăng thay vì theo hướng">
+
+Với loại hai, cận dưới ứng với **điểm đầu**, cận trên ứng với **điểm cuối**, dù cận trên nhỏ hơn. Đổi lại cho "đẹp" là đổi dấu kết quả. Ngược lại, với loại một luôn lấy cận theo chiều tham số tăng vì $ds > 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức φ(B) − φ(A) khi chưa có hàm thế">
+
+Định lý cơ bản chỉ áp dụng khi $F = \nabla\varphi$ trên một miền chứa cả đường cong. Trường $(xy, x^2)$ trong ví dụ 3 cho hai kết quả khác nhau trên hai đường; trường xoáy điểm có hàm thế cục bộ (góc cực $\theta$) nhưng không có hàm thế trên một miền bao quanh gốc.
+
+</SaiLam>
+
+<SaiLam tieu_de="tham số hoá đường tròn mà quên hướng">
+
+$x = \cos t$, $y = \sin t$, $t: 0 \to 2\pi$ là chiều **ngược** kim đồng hồ. Nếu đề cho chiều kim đồng hồ thì dùng $t: 2\pi \to 0$ hoặc $y = -\sin t$, nếu không kết quả sai dấu.
+
+</SaiLam>
