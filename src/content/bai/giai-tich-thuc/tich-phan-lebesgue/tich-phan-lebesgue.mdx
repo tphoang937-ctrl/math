@@ -1,0 +1,349 @@
+---
+mo_ta: Tích phân Lebesgue dựng từ hàm đơn giản, hàm không âm và hàm khả tích; so với tích phân Riemann (hàm Dirichlet, tích phân suy rộng); bất đẳng thức Markov; kỳ vọng là tích phân theo độ đo xác suất.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 11, mục Integration và Comparison with the Riemann Integral (11.21–11.36)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương về tích phân Lebesgue (chưa đối chiếu)"
+cap_nhat: 2026-12-07
+---
+
+import RiemannLebesgue from '../../../../components/tuong-tac/giai-tich-thuc/RiemannLebesgue.astro';
+
+## Trực giác
+
+Tích phân Riemann (<LienKetBai id="giai-tich-1/tich-phan/tich-phan-xac-dinh" />) cắt diện tích dưới đồ thị thành các **dải dọc**:
+chia trục hoành, trên mỗi khoảng nhỏ coi hàm gần như hằng. Cách đó hỏng khi hàm dao động mạnh trên mọi khoảng nhỏ, như hàm
+Dirichlet. Lebesgue cắt thành các **lát ngang**: chia trục tung thành các mức, với mỗi mức $y$ hỏi "tập các $x$ có $f(x) > y$ đo
+được bao nhiêu", rồi cộng. Lebesgue tự ví: đếm tiền theo kiểu Riemann là cầm từng đồng xu theo thứ tự rút ra; theo kiểu Lebesgue
+là xếp theo mệnh giá rồi lấy mệnh giá nhân số lượng.
+
+Cách cắt lát ngang chỉ cần một độ đo trên miền, nên chạy được trên **mọi** không gian đo. Trên không gian xác suất, nó cho
+định nghĩa thống nhất của **kỳ vọng** $E X = \int X\,dP$: cùng một công thức cho biến rời rạc (tổng), biến có mật độ (tích phân),
+và cả những biến không thuộc loại nào (<LienKetBai id="xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai" />). Hàm mất mát
+kỳ vọng $L(\theta) = E\,\ell(\theta; X, Y)$ mà mọi thuật toán học máy tối ưu là một tích phân Lebesgue.
+
+## Minh hoạ tương tác
+
+Chọn **Cách chia** và tăng số phần $N$. Kiểu Riemann tô các dải dọc cao bằng giá trị nhỏ nhất của $f$ trên mỗi khoảng; kiểu
+Lebesgue tô các lát ngang: ở mức thứ $k$, tô đúng tập $\{f > y_k\}$ (với hàm $0{,}5 + 0{,}4\sin 6x$ tập này gồm nhiều khoảng
+rời nhau). Cả hai tổng tiến về cùng giá trị tích phân; hãy để ý cách Lebesgue không quan tâm tập mức có hình dạng gì.
+
+<RiemannLebesgue />
+
+## Định nghĩa
+
+Cố định không gian đo $(X, \mathcal{M}, \mu)$ và tập đo được $E$. Tích phân được dựng qua ba tầng.
+
+### Tầng 1: hàm đơn giản không âm
+
+<DinhNghia tieu_de="tích phân hàm đơn giản">
+
+Với hàm đơn giản $s = \sum_{i=1}^m c_i \mathbf{1}_{A_i} \ge 0$ (dạng chính tắc, $A_i$ rời nhau đo được), đặt
+
+$$
+\int_E s\,d\mu = \sum_{i=1}^m c_i\,\mu(A_i \cap E) ,
+$$
+
+với quy ước $0 \cdot \infty = 0$. Đây đúng là "mệnh giá nhân số lượng".
+
+</DinhNghia>
+
+<TinhChat tieu_de="tích phân hàm đơn giản">
+
+Với $s, t$ đơn giản không âm, $c \ge 0$: $\int (s + t) = \int s + \int t$; $\int cs = c\int s$; $s \le t \Rightarrow \int s \le \int t$; và
+$E \mapsto \int_E s\,d\mu$ là một độ đo trên $\mathcal{M}$. Công thức $\sum c_i \mu(A_i \cap E)$ cũng đúng với mọi biểu diễn $s = \sum c_i \mathbf{1}_{A_i}$ có $A_i$ rời nhau (không cần $c_i$ khác nhau).
+
+</TinhChat>
+
+**Chứng minh (ý chính).** Với $s = \sum c_i \mathbf{1}_{A_i}$, $t = \sum d_j \mathbf{1}_{B_j}$ (mỗi họ rời nhau, phủ $X$), các tập $A_i \cap B_j$ rời nhau, phủ $X$, và trên $A_i \cap B_j$ thì
+$s + t = c_i + d_j$. Vậy $\int (s + t) = \sum_{i,j} (c_i + d_j)\mu(A_i \cap B_j) = \sum_i c_i \mu(A_i) + \sum_j d_j \mu(B_j)$ (cộng tính của $\mu$ theo $j$, rồi theo $i$).
+Đơn điệu: trên $A_i \cap B_j \ne \varnothing$ có $c_i \le d_j$. Tính độ đo theo $E$: mỗi $E \mapsto \mu(A_i \cap E)$ là độ đo, tổ hợp dương của độ đo là độ đo.
+
+### Tầng 2: hàm đo được không âm
+
+<DinhNghia tieu_de="tích phân hàm không âm">
+
+Với $f: X \to [0; +\infty]$ đo được:
+
+$$
+\int_E f\,d\mu = \sup\left\{\int_E s\,d\mu : s \text{ đơn giản},\ 0 \le s \le f\right\} \in [0; +\infty] .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất cơ bản">
+
+Với $f, g \ge 0$ đo được:
+
+1. $f \le g \Rightarrow \int_E f \le \int_E g$; $\ A \subset B \Rightarrow \int_A f \le \int_B f$; $\int_E f = \int_X f\,\mathbf{1}_E$.
+2. (Bất đẳng thức Markov) Với $t > 0$: $\mu(\{f \ge t\} \cap E) \le \dfrac1t \int_E f\,d\mu$.
+3. $\int_X f\,d\mu = 0$ khi và chỉ khi $f = 0$ hầu khắp nơi.
+4. Nếu $\int_X f\,d\mu < \infty$ thì $f < \infty$ hầu khắp nơi.
+5. Nếu $\mu(E) = 0$ thì $\int_E f = 0$; nếu $f = g$ h.k.n. thì $\int f = \int g$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Mọi hàm đơn giản dưới $f$ cũng dưới $g$: sup trên tập lớn hơn thì lớn hơn. Các ý còn lại tương tự.
+
+(2) Hàm đơn giản $s = t\,\mathbf{1}_{\{f \ge t\}}$ thoả $0 \le s \le f$, nên $t\,\mu(\{f \ge t\} \cap E) = \int_E s \le \int_E f$.
+
+(3) *(⇐)* Mọi hàm đơn giản $0 \le s \le f$ bằng $0$ ngoài tập không đáng kể $N = \{f > 0\}$, nên $\int s = \sum c_i \mu(A_i) = 0$ (các $A_i$ với $c_i > 0$ nằm trong $N$). *(⇒)* Theo (2), $\mu\left(\left\{f \ge \tfrac1n\right\}\right) \le n \int f = 0$; $\{f > 0\} = \bigcup_n \left\{f \ge \tfrac1n\right\}$ là hợp đếm được tập độ đo $0$.
+
+(4) $\mu(\{f = \infty\}) \le \mu(\{f \ge n\}) \le \tfrac1n \int f \to 0$.
+
+(5) Hàm đơn giản trên $E$ có tích phân $\sum c_i \mu(A_i \cap E) = 0$. Nếu $N = \{f \ne g\}$ có độ đo $0$: $\int f = \int_{X \setminus N} f + \int_N f = \int_{X \setminus N} g + 0 = \int g$ (cộng tính theo miền chứng minh ở bài sau).
+
+Ý 5 nói: **tích phân không nhìn thấy tập độ đo $0$**. Đổi giá trị của hàm trên một tập đếm được không đổi tích phân Lebesgue.
+
+### Tầng 3: hàm khả tích
+
+<DinhNghia tieu_de="hàm khả tích Lebesgue">
+
+Với $f$ đo được, viết $f = f^+ - f^-$ với $f^+ = \max(f, 0)$, $f^- = \max(-f, 0)$ (cả hai không âm, đo được, $|f| = f^+ + f^-$). $f$ **khả tích** trên $E$ nếu
+$\int_E |f|\,d\mu < \infty$, và khi đó
+
+$$
+\int_E f\,d\mu = \int_E f^+\,d\mu - \int_E f^-\,d\mu .
+$$
+
+Họ các hàm khả tích ký hiệu $L^1(E, \mu)$. Tích phân trên $L^1$ là tuyến tính, đơn điệu, và $\left|\int_E f\right| \le \int_E |f|$ (tính tuyến tính chứng minh ở bài sau nhờ định lý hội tụ đơn điệu).
+
+</DinhNghia>
+
+### So với tích phân Riemann
+
+<DinhLy tieu_de="Riemann khả tích thì Lebesgue khả tích">
+
+1. Nếu $f$ khả tích Riemann trên $[a; b]$ thì $f$ khả tích Lebesgue trên $[a; b]$ (với độ đo Lebesgue $\lambda$) và hai tích phân bằng nhau.
+2. Nếu $f \ge 0$ liên tục trên $(a; b]$ thì $\int_{(a; b]} f\,d\lambda$ bằng tích phân suy rộng $\int_a^b f(x)\,dx$ (hữu hạn hay $+\infty$). Với $f$ đổi dấu: $f$ khả tích Lebesgue khi và chỉ khi tích phân suy rộng **hội tụ tuyệt đối**.
+
+</DinhLy>
+
+**Ý chứng minh 1.** Với phân hoạch $P$, tổng dưới Darboux $L(f, P)$ là tích phân (Lebesgue, cũng là Riemann) của hàm bậc thang $\ell_P \le f$, tổng trên là tích phân của $u_P \ge f$. Lấy dãy phân hoạch mịn dần, $\ell_{P_n}$ tăng, $u_{P_n}$ giảm, với $\int (u_{P_n} - \ell_{P_n}) \to 0$. Giới hạn $\ell = \lim \ell_{P_n} \le f \le u = \lim u_{P_n}$ đo được và $\int (u - \ell) = 0$ (định lý hội tụ đơn điệu), nên $\ell = f = u$ h.k.n.; do đó $f$ đo được Lebesgue và $\int f = \lim L(f, P_n)$ = tích phân Riemann. Ý 2 suy ra từ định lý hội tụ đơn điệu áp dụng cho $f\mathbf{1}_{[a + 1/n; b]}$ (bài sau).
+
+Chiều ngược lại sai (hàm Dirichlet). Một kết quả đẹp (định lý Lebesgue, không chứng minh ở đây): hàm bị chặn trên $[a; b]$ khả tích Riemann **khi và chỉ khi** tập điểm gián đoạn của nó có độ đo $0$.
+
+### Kỳ vọng
+
+<CongThuc tieu_de="kỳ vọng là tích phân Lebesgue">
+
+- định nghĩa: $E X = \int_\Omega X\,dP$, có nghĩa khi $E|X| < \infty$
+- qua phân phối: $E\,g(X) = \int_{\mathbb{R}} g\,dP_X$
+- biến rời rạc, $P_X = \sum_k p_k \delta_{x_k}$: $E\,g(X) = \sum_k g(x_k)\,p_k$
+- biến có mật độ $p$: $E\,g(X) = \int_{\mathbb{R}} g(x)\,p(x)\,dx$
+- Markov: $P(X \ge t) \le \dfrac{E X}{t}$ với $X \ge 0$, $t > 0$
+
+</CongThuc>
+
+## Ví dụ
+
+<ViDu tieu_de="hàm Dirichlet">
+
+Hàm $D = \mathbf{1}_{\mathbb{Q} \cap [0; 1]}$ không khả tích Riemann trên $[0; 1]$ nhưng khả tích Lebesgue. Tính $\int_{[0; 1]} D\,d\lambda$.
+
+**Lời giải.**
+
+1. *Không khả tích Riemann.* Mọi khoảng con chứa cả số hữu tỷ lẫn vô tỷ, nên trên mọi phân hoạch: tổng trên bằng $1$, tổng dưới bằng $0$.
+2. *Lebesgue.* $D$ là hàm đơn giản $1 \cdot \mathbf{1}_{\mathbb{Q} \cap [0; 1]}$, nên $\int D\,d\lambda = 1 \cdot \lambda(\mathbb{Q} \cap [0; 1]) = 0$.
+3. Cách nhìn khác: $D = 0$ hầu khắp nơi, nên $\int D = \int 0 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="tích phân của hàm đơn giản">
+
+Tính $\int_{\mathbb{R}} s\,d\lambda$ với $s = 2\cdot\mathbf{1}_{[0; 1]} + 5\cdot\mathbf{1}_{(1; 3]}$, và $\int_E s\,d\lambda$ với $E = [0{,}5; 2]$.
+
+**Lời giải.**
+
+1. $\int s = 2\lambda([0; 1]) + 5\lambda((1; 3]) = 2 + 10 = 12$. Ý nghĩa hình học: tổng diện tích hai hình chữ nhật $1 \times 2$ và $2 \times 5$.
+2. $\int_E s = 2\lambda([0{,}5; 1]) + 5\lambda((1; 2]) = 1 + 5 = 6$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm hữu tỷ và vô tỷ khác công thức">
+
+Cho $f(x) = 7$ khi $x \in \mathbb{Q}$, $f(x) = x^2$ khi $x \notin \mathbb{Q}$. Tính $\int_{[0; 3]} f\,d\lambda$.
+
+**Lời giải.**
+
+1. $f = x^2$ ngoài tập $\mathbb{Q}$ có độ đo $0$, tức $f = g$ h.k.n. với $g(x) = x^2$. Hai hàm bằng nhau h.k.n. có cùng tích phân.
+2. $g$ liên tục nên khả tích Riemann và tích phân Lebesgue bằng tích phân Riemann: $\int_{[0; 3]} f\,d\lambda = \int_0^3 x^2\,dx = 9$.
+
+</ViDu>
+
+<ViDu tieu_de="kỳ vọng của phân phối hỗn hợp">
+
+Biến $X \ge 0$ với $P(X = 0) = \tfrac12$, và trên $(0; +\infty)$ có mật độ $\tfrac12 e^{-x}$ (phân phối ở bài tập 7 của bài σ-đại số). Tính $E X$.
+
+**Lời giải.** $P_X = \tfrac12\delta_0 + \nu$ với $\nu(B) = \int_B \tfrac12 e^{-x}\mathbf{1}_{(0; \infty)}(x)\,dx$. Tích phân theo tổng hai độ đo là tổng hai tích phân:
+$E X = \tfrac12 \cdot 0 + \int_0^\infty x\cdot\tfrac12 e^{-x}\,dx = \tfrac12 \cdot 1 = \tfrac12$. Biến này không rời rạc cũng không có mật độ, nhưng kỳ vọng vẫn tính được bằng một công thức.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\int_{\mathbb{R}} s\,d\lambda$ với $s = 3\cdot\mathbf{1}_{[0; 2]} + \mathbf{1}_{[1; 4]}$.
+
+<DapSo gia_tri="9" />
+
+<LoiGiai>
+
+**Cách 1 (tuyến tính).** $\int s = 3\lambda([0; 2]) + \lambda([1; 4]) = 6 + 3 = 9$.
+
+**Cách 2 (dạng chính tắc).** $s = 3$ trên $[0; 1)$, $4$ trên $[1; 2]$, $1$ trên $(2; 4]$: $\int s = 3 \cdot 1 + 4 \cdot 1 + 1 \cdot 2 = 9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Giá trị của $\int_{[0; 5]} \mathbf{1}_{\mathbb{Q}}\,d\lambda$ là:
+
+<TracNghiem lua_chon={["0", "5", "1", "không tồn tại"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathbf{1}_{\mathbb{Q}}$ là hàm đơn giản, tích phân trên $[0; 5]$ bằng $1 \cdot \lambda(\mathbb{Q} \cap [0; 5])$.
+
+**Bước 2.** $\mathbb{Q} \cap [0; 5]$ đếm được nên có độ đo $0$. Tích phân bằng $0$ (tồn tại theo Lebesgue, dù không tồn tại theo Riemann).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f(x) = x^2$ khi $x$ vô tỷ, $f(x) = 7$ khi $x$ hữu tỷ. Tính $\int_{[0; 2]} f\,d\lambda$.
+
+<DapSo gia_tri="8/3" />
+
+<LoiGiai>
+
+**Bước 1.** $f = x^2$ hầu khắp nơi (ngoại lệ trong $\mathbb{Q}$, độ đo $0$), nên $\int_{[0; 2]} f = \int_{[0; 2]} x^2\,d\lambda$.
+
+**Bước 2.** $x^2$ liên tục, khả tích Riemann: $\int_0^2 x^2\,dx = \tfrac83$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Thời gian xử lý một yêu cầu là biến ngẫu nhiên $X \ge 0$ có $E X = 2$ giây. Theo bất đẳng thức Markov, xác suất một yêu cầu mất ít nhất $10$ giây không vượt quá bao nhiêu?
+
+<DapSo gia_tri="0,2" />
+
+<LoiGiai>
+
+**Bước 1.** Markov với $t = 10$: $P(X \ge 10) \le \dfrac{E X}{10}$.
+
+**Bước 2.** $\dfrac{2}{10} = 0{,}2$. Cận này không cần biết phân phối, chỉ cần $X \ge 0$ và kỳ vọng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f$ khả tích trên $E$. Chứng minh $\left|\int_E f\,d\mu\right| \le \int_E |f|\,d\mu$.
+
+<LoiGiai>
+
+**Bước 1.** $\int_E f = \int_E f^+ - \int_E f^-$, với hai số hạng không âm, hữu hạn.
+
+**Bước 2.** $\left|a - b\right| \le a + b$ khi $a, b \ge 0$, nên $\left|\int_E f\right| \le \int_E f^+ + \int_E f^-$.
+
+**Bước 3.** $\int_E f^+ + \int_E f^- = \int_E (f^+ + f^-) = \int_E |f|$ (cộng tính của tích phân hàm không âm, chứng minh ở bài sau nhờ hội tụ đơn điệu).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Xét $f(x) = x^{-1/2}$ và $g(x) = x^{-1}$ trên $(0; 1]$. Hàm nào khả tích Lebesgue? Tính $\int_{(0; 1]} f\,d\lambda$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Cả hai liên tục, dương trên $(0; 1]$; theo định lý so sánh với Riemann, tích phân Lebesgue bằng tích phân suy rộng.
+
+**Bước 2.** $\int_{1/n}^1 x^{-1/2}\,dx = 2 - \tfrac{2}{\sqrt n} \to 2$: $f$ khả tích, $\int f = 2$.
+
+**Bước 3.** $\int_{1/n}^1 x^{-1}\,dx = \ln n \to +\infty$: $\int g = +\infty$, $g$ không khả tích.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $f(x) = \dfrac{\sin x}{x}$ không khả tích Lebesgue trên $[\pi; +\infty)$, dù tích phân suy rộng $\int_\pi^\infty \frac{\sin x}{x}\,dx$ hội tụ.
+
+<LoiGiai>
+
+**Bước 1.** Cần chứng minh $\int_{[\pi; \infty)} |f|\,d\lambda = +\infty$.
+
+**Bước 2.** Trên $[k\pi; (k+1)\pi]$: $x \le (k + 1)\pi$ nên $\frac{|\sin x|}{x} \ge \frac{|\sin x|}{(k+1)\pi}$, và $\int_{k\pi}^{(k+1)\pi} |\sin x|\,dx = 2$. Vậy tích phân trên đoạn đó $\ge \frac{2}{(k+1)\pi}$.
+
+**Bước 3.** Cộng $k = 1, \dots, n$: $\int_\pi^{(n+1)\pi} |f| \ge \frac2\pi \sum_{k=1}^n \frac{1}{k + 1} \to +\infty$ (chuỗi điều hoà phân kỳ).
+
+**Kết luận.** $|f|$ không khả tích nên $f \notin L^1$. Tích phân Lebesgue đòi hội tụ **tuyệt đối**; tích phân suy rộng hội tụ có điều kiện (nhờ triệt tiêu dấu theo thứ tự) không đủ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+(Công thức lát ngang) Cho $X \ge 0$ là biến ngẫu nhiên đơn giản nhận các giá trị $0 = c_0 < c_1 < \dots < c_m$. Chứng minh $E X = \int_0^\infty P(X > t)\,dt$.
+
+<LoiGiai>
+
+**Bước 1.** Hàm $t \mapsto P(X > t)$ là hàm bậc thang: với $t \in [c_{j-1}; c_j)$, $P(X > t) = P(X \ge c_j) = \sum_{i \ge j} p_i$, trong đó $p_i = P(X = c_i)$; với $t \ge c_m$ nó bằng $0$.
+
+**Bước 2.** $\int_0^\infty P(X > t)\,dt = \sum_{j=1}^m (c_j - c_{j-1}) \sum_{i \ge j} p_i$.
+
+**Bước 3 (đổi thứ tự tổng hữu hạn).** $= \sum_{i=1}^m p_i \sum_{j=1}^{i} (c_j - c_{j-1}) = \sum_{i=1}^m p_i (c_i - c_0) = \sum_i c_i p_i = E X$.
+
+**Ý nghĩa.** Đây chính là cách cắt lát ngang của Lebesgue: lát ở mức $t$ có "độ dài" $P(X > t)$. Nhờ định lý hội tụ đơn điệu (bài sau) công thức đúng cho mọi $X \ge 0$, ví dụ với phân phối mũ $P(X > t) = e^{-t}$ cho $E X = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="khả tích suy rộng thì khả tích Lebesgue">
+
+Chỉ đúng khi hội tụ tuyệt đối. $\frac{\sin x}{x}$ trên $[\pi; \infty)$ có tích phân suy rộng hội tụ nhưng không thuộc $L^1$ (bài tập 7).
+
+</SaiLam>
+
+<SaiLam tieu_de="tính tích phân hàm Dirichlet bằng tổng Riemann">
+
+Tổng Riemann của $\mathbf{1}_{\mathbb{Q}}$ phụ thuộc cách chọn điểm (hữu tỷ cho $1$, vô tỷ cho $0$); không có giới hạn. Dùng độ đo của tập mức: $\lambda(\mathbb{Q} \cap [a; b]) = 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên tách phần dương, phần âm">
+
+$\int f$ chỉ định nghĩa khi $\int f^+$ và $\int f^-$ không cùng bằng $+\infty$. Viết $\int_{\mathbb{R}} \sin x\,dx = 0$ "vì đối xứng" là sai: $\int \sin^+ = \int \sin^- = +\infty$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Markov cho biến có thể âm">
+
+$P(X \ge t) \le E X / t$ cần $X \ge 0$. Với biến đổi dấu, áp dụng cho $|X|$ hoặc $(X - EX)^2$ (ra Chebyshev).
+
+</SaiLam>

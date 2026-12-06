@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/dinh-ly-hoi-tu]
+muc: van-dung-cao
+nguon_noi_bo: giai-tich-thuc-de-do-do-5
+---
+
+Đặt hàm $F(\theta) = \int_0^\infty e^{-x^2}\sin\theta x\,dx$. Chứng minh hàm $F$ có đạo hàm cấp 1 và đạo hàm cấp 2 theo biến $\theta$. Viết biểu thức của các đạo hàm này.
+
+<LoiGiai>
+
+**Bước 1 (F xác định).** $\left|e^{-x^2}\sin\theta x\right| \le e^{-x^2}$, khả tích trên $[0, \infty)$ (vì $e^{-x^2} \le e^{-x}$ khi $x \ge 1$). Vậy $F(\theta)$ xác định với mọi $\theta$.
+
+**Bước 2 (đạo hàm cấp 1).** $\frac{\partial}{\partial\theta}\left(e^{-x^2}\sin\theta x\right) = x e^{-x^2}\cos\theta x$, và $\left|x e^{-x^2}\cos\theta x\right| \le x e^{-x^2} = g_1(x)$ với mọi $\theta$, $\int_0^\infty g_1 = \frac12$. Theo định lý lấy đạo hàm dưới dấu tích phân:
+
+$$
+F'(\theta) = \int_0^\infty x e^{-x^2}\cos\theta x\,dx .
+$$
+
+**Bước 3 (đạo hàm cấp 2).** Áp dụng lại cho $F'$: $\frac{\partial}{\partial\theta}\left(x e^{-x^2}\cos\theta x\right) = -x^2 e^{-x^2}\sin\theta x$, bị chặn bởi $g_2(x) = x^2 e^{-x^2}$ khả tích ($\int_0^\infty x^2 e^{-x^2}dx = \frac{\sqrt\pi}{4}$). Do đó
+
+$$
+F''(\theta) = -\int_0^\infty x^2 e^{-x^2}\sin\theta x\,dx .
+$$
+
+**Bước 4 (dạng gọn hơn của F′).** Tích phân từng phần với $u = \cos\theta x$, $dv = x e^{-x^2}dx$, $v = -\frac12 e^{-x^2}$:
+
+$$
+F'(\theta) = \left[-\tfrac12 e^{-x^2}\cos\theta x\right]_0^\infty - \frac\theta2\int_0^\infty e^{-x^2}\sin\theta x\,dx = \frac12 - \frac\theta2 F(\theta) .
+$$
+
+Lấy đạo hàm tiếp: $F''(\theta) = -\frac12 F(\theta) - \frac\theta2 F'(\theta)$. Kiểm tra tại $\theta = 0$: $F(0) = 0$, $F'(0) = \int_0^\infty x e^{-x^2}dx = \frac12$, khớp với công thức.
+
+</LoiGiai>

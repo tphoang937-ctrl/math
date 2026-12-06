@@ -1,0 +1,25 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc]
+muc: thong-hieu
+nguon_noi_bo: giai-tich-thuc-de-do-do-5
+---
+
+Cho không gian đo $(X, \mathcal{M}, \mu)$ và các hàm đo được $f, g: X \to \mathbb{R}$, $f(2) = 3$, $g(2) = -2$. Đặt $A_n = f^{-1}\left(\left(3 - \frac1n, 3 + \frac{2}{n^2}\right)\right)$, $B_n = g^{-1}\left(\left(-2 - \frac{1}{n^2}, -2 + \frac{2}{n^3}\right)\right)$. Chứng minh $A_n \cap B_n \ne \varnothing$. Chọn $x_n \in A_n \cap B_n$. Tìm $\lim_{n \to +\infty}\left[2f(x_n) + 3g(x_n)\right]$.
+
+<LoiGiai>
+
+**Bước 1 (đo được).** Các khoảng mở là tập Borel, $f, g$ đo được nên $A_n, B_n \in \mathcal{M}$.
+
+**Bước 2 (khác rỗng).** $f(2) = 3 \in \left(3 - \frac1n, 3 + \frac2{n^2}\right)$ nên $2 \in A_n$; $g(2) = -2 \in \left(-2 - \frac1{n^2}, -2 + \frac2{n^3}\right)$ nên $2 \in B_n$. Vậy $2 \in A_n \cap B_n$.
+
+**Bước 3 (kẹp).** Với $x_n \in A_n \cap B_n$:
+
+$$
+3 - \frac1n < f(x_n) < 3 + \frac{2}{n^2}, \qquad -2 - \frac{1}{n^2} < g(x_n) < -2 + \frac{2}{n^3} .
+$$
+
+Theo nguyên lý kẹp, $f(x_n) \to 3$ và $g(x_n) \to -2$.
+
+**Bước 4.** $\lim\left[2f(x_n) + 3g(x_n)\right] = 2 \cdot 3 + 3 \cdot (-2) = 0$.
+
+</LoiGiai>

@@ -1,0 +1,364 @@
+---
+mo_ta: Định lý hội tụ đơn điệu, bổ đề Fatou, định lý hội tụ bị chặn, tích phân từng số hạng của chuỗi, tích phân phụ thuộc tham số (liên tục, lấy đạo hàm dưới dấu tích phân); khi nào được đổi chỗ giới hạn với kỳ vọng.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 11, mục 11.28 (hội tụ đơn điệu), 11.31 (Fatou), 11.32 (hội tụ bị chặn)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương về các định lý hội tụ (chưa đối chiếu)"
+cap_nhat: 2026-12-07
+---
+
+import GioiHanTichPhan from '../../../../components/tuong-tac/giai-tich-thuc/GioiHanTichPhan.astro';
+
+## Trực giác
+
+Rất nhiều phép tính trong giải tích, xác suất và học máy là một lần **đổi chỗ** giới hạn với tích phân:
+
+$$
+\lim_{n \to \infty} \int f_n \overset{?}{=} \int \lim_{n \to \infty} f_n, \qquad \frac{d}{d\theta} E\,\ell(\theta; X) \overset{?}{=} E\,\frac{\partial \ell}{\partial \theta}(\theta; X) .
+$$
+
+Dòng thứ hai là nền của gradient ngẫu nhiên: ta lấy gradient của mất mát trên một mẫu (hoặc một lô nhỏ) làm ước lượng **không chệch** cho
+gradient của mất mát kỳ vọng. Phép đổi chỗ không phải lúc nào cũng đúng: "khối lượng" dưới đồ thị có thể trốn đi, lên cao vô hạn trên
+một khoảng ngày càng hẹp, hoặc chạy ra vô cùng, trong khi tại từng điểm cố định hàm vẫn tiến về $0$.
+
+Bài này cho ba công cụ chặn đường trốn, đều chỉ đòi **hội tụ từng điểm** (thậm chí hầu khắp nơi), yếu hơn nhiều so với hội tụ đều mà tích
+phân Riemann cần:
+
+- **Hội tụ đơn điệu**: dãy hàm không âm tăng dần: luôn đổi chỗ được.
+- **Bổ đề Fatou**: với hàm không âm, khối lượng chỉ có thể mất đi, không thể sinh thêm.
+- **Hội tụ bị chặn**: nếu mọi $|f_n|$ nằm dưới **một** hàm khả tích chung, khối lượng không có chỗ trốn.
+
+## Minh hoạ tương tác
+
+Chọn dãy hàm và kéo $n$. Đường đậm là $f_n$, đường đứt là giới hạn từng điểm. So sánh $\int f_n$ với tích phân của giới hạn:
+
+- với **bướu nhọn** và **bướu trượt**, $\int f_n = 1$ mãi trong khi giới hạn bằng $0$: không đổi chỗ được;
+- với $x^n$ (bị chặn bởi $1$) và $(1 - x/n)^n$ (tăng dần), hai con số khớp nhau khi $n$ lớn.
+
+<GioiHanTichPhan />
+
+## Định nghĩa
+
+Cố định không gian đo $(X, \mathcal{M}, \mu)$; tích phân không ghi miền là tích phân trên $X$.
+
+### Định lý hội tụ đơn điệu
+
+<DinhLy tieu_de="hội tụ đơn điệu (Beppo Levi)">
+
+Cho $0 \le f_1 \le f_2 \le \dots$ là dãy hàm đo được và $f = \lim_n f_n$ (từng điểm, có thể bằng $+\infty$). Khi đó
+
+$$
+\lim_{n \to \infty} \int f_n\,d\mu = \int f\,d\mu .
+$$
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. $f$ đo được (giới hạn của dãy hàm đo được). Vì $f_n \le f_{n+1} \le f$, dãy $\int f_n$ tăng, có giới hạn $\alpha \in [0; +\infty]$ và $\alpha \le \int f$.
+2. Chiều ngược lại: cố định hàm đơn giản $0 \le s \le f$ và $c \in (0; 1)$. Đặt $E_n = \{x : f_n(x) \ge c\,s(x)\}$, đo được, tăng theo $n$. Ta có
+   $\bigcup_n E_n = X$: nếu $s(x) = 0$ thì $x \in E_1$; nếu $s(x) > 0$ thì $f(x) \ge s(x) > c\,s(x)$, nên $f_n(x) > c\,s(x)$ khi $n$ lớn.
+3. $\int f_n \ge \int_{E_n} f_n \ge c\int_{E_n} s$. Vì $E \mapsto \int_E s$ là một độ đo, tính liên tục trên dãy tăng cho $\int_{E_n} s \to \int_X s$. Vậy $\alpha \ge c\int s$.
+4. Cho $c \to 1$: $\alpha \ge \int s$; lấy sup trên mọi $s$: $\alpha \ge \int f$.
+
+<HeQua tieu_de="tuyến tính và tích phân từng số hạng">
+
+1. Với $f, g \ge 0$ đo được: $\int (f + g) = \int f + \int g$ (lấy dãy hàm đơn giản tăng $\varphi_n \uparrow f$, $\psi_n \uparrow g$, khi đó $\varphi_n + \psi_n \uparrow f + g$, và tích phân hàm đơn giản cộng tính).
+2. Với $g_k \ge 0$ đo được: $\int \sum_{k=1}^\infty g_k\,d\mu = \sum_{k=1}^\infty \int g_k\,d\mu$ (áp hội tụ đơn điệu cho tổng riêng, dùng ý 1 cho tổng hữu hạn).
+3. Từ ý 1 suy ra tích phân trên $L^1$ tuyến tính: $\int (af + bg) = a\int f + b\int g$.
+
+</HeQua>
+
+### Bổ đề Fatou
+
+<DinhLy tieu_de="bổ đề Fatou">
+
+Với mọi dãy hàm đo được $f_n \ge 0$:
+
+$$
+\int \liminf_{n \to \infty} f_n\,d\mu \le \liminf_{n \to \infty} \int f_n\,d\mu .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Đặt $g_k = \inf_{n \ge k} f_n$: đo được, $0 \le g_1 \le g_2 \le \dots$, và $g_k \uparrow \liminf f_n$. Với mọi $n \ge k$, $g_k \le f_n$ nên
+$\int g_k \le \inf_{n \ge k} \int f_n$. Cho $k \to \infty$: vế trái tiến về $\int \liminf f_n$ (hội tụ đơn điệu), vế phải tiến về $\liminf \int f_n$.
+
+Dấu bất đẳng thức có thể ngặt: với bướu trượt $f_n = \mathbf{1}_{[n; n + 1]}$, vế trái bằng $0$, vế phải bằng $1$. Giả thiết $f_n \ge 0$ là cần: $f_n = -\mathbf{1}_{[n; n+1]}$ cho $0 \le -1$, sai.
+
+### Định lý hội tụ bị chặn
+
+<DinhLy tieu_de="hội tụ bị chặn (Lebesgue)">
+
+Cho $f_n$ đo được, $f_n \to f$ hầu khắp nơi, và có hàm **khả tích** $g$ với $|f_n| \le g$ h.k.n. cho mọi $n$. Khi đó $f$ khả tích,
+
+$$
+\lim_{n \to \infty} \int |f_n - f|\,d\mu = 0 \qquad \text{và do đó} \qquad \lim_{n \to \infty} \int f_n\,d\mu = \int f\,d\mu .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Bỏ đi một tập độ đo $0$ (không đổi các tích phân), có thể coi hội tụ và chặn đúng tại mọi điểm. Khi đó $|f| \le g$ nên $f$ khả tích.
+Hàm $h_n = 2g - |f_n - f| \ge 0$ và $h_n \to 2g$. Theo Fatou:
+
+$$
+\int 2g \le \liminf_n \int (2g - |f_n - f|) = \int 2g - \limsup_n \int |f_n - f| .
+$$
+
+Vì $\int 2g < \infty$, trừ hai vế được $\limsup_n \int |f_n - f| \le 0$. Cuối cùng $\left|\int f_n - \int f\right| \le \int |f_n - f| \to 0$.
+
+Trường hợp hay dùng: $\mu(X) < \infty$ và $|f_n| \le M$ (hằng số khả tích trên không gian độ đo hữu hạn). Trong xác suất: nếu $X_n \to X$ h.c.c. và $|X_n| \le Y$ với $E\,Y < \infty$ thì $E X_n \to E X$.
+
+### Tích phân phụ thuộc tham số
+
+<DinhLy tieu_de="liên tục và lấy đạo hàm dưới dấu tích phân">
+
+Cho $T \subset \mathbb{R}$ là một khoảng, $f: X \times T \to \mathbb{R}$ với $f(\cdot, t)$ khả tích cho mọi $t$, và $F(t) = \int_X f(x, t)\,d\mu(x)$.
+
+1. (Liên tục) Nếu với hầu hết $x$, $t \mapsto f(x, t)$ liên tục tại $t_0$, và có $g \in L^1$ với $|f(x, t)| \le g(x)$ cho mọi $t$, thì $F$ liên tục tại $t_0$.
+2. (Đạo hàm) Nếu với mọi $x$, $t \mapsto f(x, t)$ khả vi trên $T$, và có $g \in L^1$ với $\left|\dfrac{\partial f}{\partial t}(x, t)\right| \le g(x)$ cho mọi $t \in T$, thì $F$ khả vi trên $T$ và
+
+$$
+F'(t) = \int_X \frac{\partial f}{\partial t}(x, t)\,d\mu(x) .
+$$
+
+</DinhLy>
+
+**Chứng minh.** (1) Cho $t_n \to t_0$. Hàm $f_n(x) = f(x, t_n) \to f(x, t_0)$ h.k.n. và $|f_n| \le g$. Hội tụ bị chặn cho $F(t_n) \to F(t_0)$; đúng với mọi dãy nên $F$ liên tục tại $t_0$.
+
+(2) Cố định $t$ và dãy $h_n \to 0$, $h_n \ne 0$, $t + h_n \in T$. Đặt $q_n(x) = \frac{f(x, t + h_n) - f(x, t)}{h_n}$. Theo định lý Lagrange, $q_n(x) = \frac{\partial f}{\partial t}(x, \xi_n)$ với $\xi_n$ giữa $t$ và $t + h_n$, nên $|q_n| \le g$; và $q_n(x) \to \frac{\partial f}{\partial t}(x, t)$. Hội tụ bị chặn cho $\frac{F(t + h_n) - F(t)}{h_n} = \int q_n \to \int \frac{\partial f}{\partial t}(x, t)$.
+
+<LuuY tieu_de="trong học máy">
+
+Với mất mát $\ell(\theta; z)$ khả vi theo $\theta$ và $\|\nabla_\theta \ell(\theta; z)\| \le G(z)$ trên một lân cận của $\theta$, với $E\,G(Z) < \infty$, định lý trên cho
+$\nabla_\theta E\,\ell(\theta; Z) = E\,\nabla_\theta \ell(\theta; Z)$. Do đó gradient trên một mẫu ngẫu nhiên là ước lượng không chệch của gradient thật: đó là lý do gradient ngẫu nhiên (SGD) hợp lệ. Điều kiện chặn thường được kiểm bằng cách giả thiết dữ liệu có mô-men hữu hạn và mất mát có gradient tăng không quá nhanh.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="tích phân từng số hạng ra π²/6">
+
+Tính $\displaystyle\int_0^\infty \frac{x}{e^x - 1}\,dx$.
+
+**Lời giải.**
+
+1. Với $x > 0$: $\frac{1}{e^x - 1} = \frac{e^{-x}}{1 - e^{-x}} = \sum_{k \ge 1} e^{-kx}$, nên $\frac{x}{e^x - 1} = \sum_{k \ge 1} x e^{-kx}$, các số hạng không âm.
+2. Theo hệ quả của hội tụ đơn điệu, được tích phân từng số hạng: $\int_0^\infty x e^{-kx}\,dx = \frac{1}{k^2}$ (tích phân từng phần).
+3. Vậy tích phân bằng $\sum_{k \ge 1} \frac{1}{k^2} = \frac{\pi^2}{6} \approx 1{,}6449$.
+
+</ViDu>
+
+<ViDu tieu_de="hội tụ bị chặn trên miền không bị chặn">
+
+Tính $\displaystyle\lim_{n \to \infty} \int_0^\infty \frac{n \sin(x/n)}{x\,(1 + x^2)}\,dx$.
+
+**Lời giải.**
+
+1. *Giới hạn từng điểm.* Với $x > 0$ cố định, $\frac{n\sin(x/n)}{x} = \frac{\sin(x/n)}{x/n} \to 1$. Vậy $f_n(x) \to \frac{1}{1 + x^2}$.
+2. *Hàm chặn.* $|\sin u| \le |u|$ nên $\left|\frac{n\sin(x/n)}{x}\right| \le 1$, do đó $|f_n(x)| \le \frac{1}{1 + x^2} = g(x)$, với $\int_0^\infty g = \frac\pi2 < \infty$.
+3. *Kết luận.* Theo hội tụ bị chặn, giới hạn bằng $\int_0^\infty \frac{dx}{1 + x^2} = \frac\pi2$.
+
+</ViDu>
+
+<ViDu tieu_de="khi nào Fatou ngặt: bướu nhọn">
+
+Với $f_n = n\,\mathbf{1}_{(0; 1/n)}$ trên $[0; 1]$, tính $\int \liminf f_n$ và $\liminf \int f_n$. Vì sao không có hàm chặn khả tích?
+
+**Lời giải.**
+
+1. Với mỗi $x \in (0; 1]$, khi $n > 1/x$ thì $f_n(x) = 0$; và $f_n(0) = 0$. Vậy $\liminf f_n = 0$, $\int \liminf f_n = 0$.
+2. $\int f_n = n \cdot \tfrac1n = 1$ với mọi $n$, nên $\liminf \int f_n = 1 > 0$: Fatou ngặt.
+3. Hàm chặn chung $g \ge \sup_n f_n$. Với $x \in \left[\tfrac{1}{n+1}; \tfrac1n\right)$ có $f_n(x) = n \ge \tfrac{1}{2x}$ (khi $n \ge 1$), nên $g(x) \ge \frac{1}{2x}$ trên $(0; 1)$, không khả tích. Đúng như định lý hội tụ bị chặn dự báo: nếu có $g$ khả tích thì đã đổi chỗ được.
+
+</ViDu>
+
+<ViDu tieu_de="lấy đạo hàm dưới dấu tích phân">
+
+Cho $F(t) = \int_0^\infty e^{-x}\cos(tx)\,dx$. Tính $F'(t)$ bằng cách đạo hàm dưới dấu tích phân và kiểm tra với công thức đóng $F(t) = \frac{1}{1 + t^2}$.
+
+**Lời giải.**
+
+1. $\frac{\partial}{\partial t}\left(e^{-x}\cos tx\right) = -x e^{-x}\sin tx$, bị chặn bởi $g(x) = x e^{-x}$, khả tích trên $[0; \infty)$ ($\int g = 1$), không phụ thuộc $t$.
+2. Theo định lý, $F'(t) = -\int_0^\infty x e^{-x}\sin(tx)\,dx$. Tích phân này (tính bằng phần ảo của $\int_0^\infty x e^{-(1 - it)x}\,dx = \frac{1}{(1 - it)^2}$) bằng $\frac{2t}{(1 + t^2)^2}$.
+3. Vậy $F'(t) = -\frac{2t}{(1 + t^2)^2}$, khớp với đạo hàm của $\frac{1}{1 + t^2}$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{n \to \infty} \int_0^1 \frac{nx}{1 + nx}\,dx$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (từng điểm).** Với $x \in (0; 1]$: $\frac{nx}{1 + nx} \to 1$; tại $x = 0$ bằng $0$. Giới hạn bằng $1$ hầu khắp nơi.
+
+**Bước 2 (chặn).** $0 \le \frac{nx}{1 + nx} \le 1$, hằng số $1$ khả tích trên $[0; 1]$.
+
+**Bước 3.** Hội tụ bị chặn: giới hạn bằng $\int_0^1 1\,dx = 1$. (Kiểm tra trực tiếp: $\int_0^1 \frac{nx}{1+nx}dx = 1 - \frac{\ln(1 + n)}{n} \to 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Dãy $f_n = (1 - x/n)^n\,\mathbf{1}_{[0; n]}$ hội tụ về $e^{-x}$ trên $[0; \infty)$ và tăng theo $n$. Định lý nào cho ngay $\int_0^\infty f_n \to \int_0^\infty e^{-x} = 1$?
+
+<TracNghiem lua_chon={["Hội tụ đơn điệu", "Không định lý nào áp dụng được", "Bổ đề Fatou (cho dấu bằng)", "Chỉ khi hội tụ đều"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f_n \ge 0$, đo được, tăng theo $n$ (bất đẳng thức $\left(1 - \tfrac xn\right)^n \le \left(1 - \tfrac{x}{n+1}\right)^{n+1}$ khi $0 \le x \le n$) và hội tụ từng điểm về $e^{-x}$.
+
+**Bước 2.** Đúng giả thiết hội tụ đơn điệu, nên $\int f_n \to \int e^{-x} = 1$. Fatou chỉ cho bất đẳng thức; hội tụ ở đây không đều trên $[0; \infty)$ theo nghĩa đủ cho Riemann.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{n \to \infty} \int_0^\infty \frac{e^{-x}}{1 + x/n}\,dx$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Với mỗi $x \ge 0$: $\frac{e^{-x}}{1 + x/n} \to e^{-x}$.
+
+**Bước 2.** $0 \le \frac{e^{-x}}{1 + x/n} \le e^{-x}$, khả tích trên $[0; \infty)$.
+
+**Bước 3.** Hội tụ bị chặn: giới hạn $= \int_0^\infty e^{-x}\,dx = 1$. (Cũng có thể dùng hội tụ đơn điệu vì dãy tăng theo $n$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\int_0^\infty \frac{x^2}{e^x - 1}\,dx$ (làm tròn 3 chữ số thập phân), biết $\sum_{k \ge 1} \frac{1}{k^3} \approx 1{,}2021$.
+
+<DapSo gia_tri="2,404" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** Như ví dụ 1: $\frac{x^2}{e^x - 1} = \sum_{k \ge 1} x^2 e^{-kx}$, số hạng không âm.
+
+**Bước 2.** Tích phân từng số hạng (hội tụ đơn điệu): $\int_0^\infty x^2 e^{-kx}\,dx = \frac{2}{k^3}$ (đổi biến $u = kx$, $\int_0^\infty u^2 e^{-u}du = 2$).
+
+**Bước 3.** Tổng: $2\sum \frac1{k^3} \approx 2{,}404$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f_n = \mathbf{1}_{[0; 1]}$ khi $n$ chẵn và $f_n = \mathbf{1}_{[1; 2]}$ khi $n$ lẻ (trên $\mathbb{R}$, độ đo Lebesgue). Tính $\int \liminf f_n$ và $\liminf \int f_n$; kiểm tra Fatou.
+
+<LoiGiai>
+
+**Bước 1.** Tại $x \in [0; 1)$: dãy $f_n(x)$ là $0, 1, 0, 1, \dots$ nên $\liminf = 0$; tương tự trên $(1; 2]$; tại $x = 1$ mọi $f_n(1) = 1$; ngoài $[0; 2]$ bằng $0$. Vậy $\liminf f_n = \mathbf{1}_{\{1\}}$, có tích phân $0$.
+
+**Bước 2.** $\int f_n = 1$ với mọi $n$, nên $\liminf \int f_n = 1$.
+
+**Bước 3.** $0 \le 1$: Fatou đúng, và ngặt. Dãy không hội tụ, nên không định lý hội tụ nào áp dụng cho dấu bằng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\lim_{n \to \infty} \int_0^n \left(1 + \frac xn\right)^n e^{-2x}\,dx$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Viết dưới dạng tích phân trên $[0; \infty)$ của $f_n(x) = \left(1 + \frac xn\right)^n e^{-2x}\mathbf{1}_{[0; n]}(x)$.
+
+**Bước 2 (từng điểm).** Với $x$ cố định, khi $n > x$: $f_n(x) = \left(1 + \tfrac xn\right)^n e^{-2x} \to e^x e^{-2x} = e^{-x}$.
+
+**Bước 3 (chặn).** $\ln(1 + u) \le u$ nên $\left(1 + \frac xn\right)^n \le e^x$, do đó $0 \le f_n(x) \le e^{-x}$, khả tích.
+
+**Bước 4.** Hội tụ bị chặn: giới hạn bằng $\int_0^\infty e^{-x}dx = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Với $t \ge 0$ đặt $F(t) = \displaystyle\int_0^1 \frac{x^t - 1}{\ln x}\,dx$. Bằng cách lấy đạo hàm dưới dấu tích phân, tính $F(1)$ (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0,6931" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** Với $x \in (0; 1)$: $\frac{\partial}{\partial t}\frac{x^t - 1}{\ln x} = \frac{x^t \ln x}{\ln x} = x^t$, và $0 < x^t \le 1$ với mọi $t \ge 0$: hàm chặn $g = 1$ khả tích trên $(0; 1)$.
+
+**Bước 2.** Hàm dưới dấu tích phân liên tục, bị chặn trên $(0; 1)$ với mỗi $t$ (giới hạn tại $1$ bằng $t$, tại $0^+$ bằng $0$ khi $t > 0$), nên khả tích. Theo định lý: $F'(t) = \int_0^1 x^t\,dx = \frac{1}{t + 1}$.
+
+**Bước 3.** $F(0) = \int_0^1 0\,dx = 0$, nên $F(t) = \ln(t + 1)$ và $F(1) = \ln 2 \approx 0{,}6931$.
+
+**Kiểm tra số.** Quy tắc điểm giữa với 1000 điểm cho $\int_0^1 \frac{x - 1}{\ln x}dx \approx 0{,}6931$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho biến ngẫu nhiên $X$ với $E X^2 < \infty$ và $L(\theta) = E(\theta - X)^2$. Chứng minh $L'(\theta) = E\,2(\theta - X)$ bằng định lý hội tụ bị chặn, suy ra $L$ nhỏ nhất tại $\theta^* = E X$.
+
+<LoiGiai>
+
+**Bước 1 (khả tích).** $E|X| \le \sqrt{E X^2} \lt \infty$ (hoặc $|X| \le 1 + X^2$), nên $(\theta - X)^2 \le 2\theta^2 + 2X^2$ khả tích: $L$ hữu hạn.
+
+**Bước 2 (chặn đạo hàm trên lân cận).** $\frac{\partial}{\partial \theta}(\theta - X)^2 = 2(\theta - X)$. Với $\theta \in (a - 1; a + 1)$: $|2(\theta - X)| \le 2(|a| + 1) + 2|X| = g$, và $E\,g \lt \infty$.
+
+**Bước 3 (định lý).** Lấy đạo hàm dưới dấu kỳ vọng: $L'(\theta) = E\,2(\theta - X) = 2(\theta - E X)$ trên lân cận của mọi $a$.
+
+**Bước 4.** $L'(\theta) = 0 \iff \theta = E X$; $L'' = 2 \gt 0$ nên đó là điểm nhỏ nhất. Trong học máy: dự đoán hằng số tốt nhất theo sai số bình phương là kỳ vọng, và gradient trên một mẫu $2(\theta - X_i)$ là ước lượng không chệch của $L'(\theta)$; SGD với bước giảm dần trên các mẫu chính là ước lượng trung bình mẫu chạy dần.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="hàm chặn phụ thuộc n">
+
+Định lý hội tụ bị chặn cần **một** hàm $g$ khả tích chặn mọi $f_n$. "Mỗi $f_n$ khả tích" hay "$|f_n| \le g_n$ với $g_n$ khả tích" đều không đủ (bướu nhọn).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng hội tụ đơn điệu cho dãy giảm">
+
+Với dãy giảm, cần thêm $\int f_1 < \infty$. $f_n = \mathbf{1}_{[n; \infty)}$ giảm về $0$ nhưng $\int f_n = +\infty$ với mọi $n$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra giới hạn từng điểm">
+
+Trước khi áp định lý phải tính được giới hạn từng điểm (hầu khắp nơi) của $f_n$. Với dãy như $\left(1 + \tfrac xn\right)^n \mathbf{1}_{[0; n]}$, cần lưu ý chỉ số $n > x$ mới có công thức.
+
+</SaiLam>
+
+<SaiLam tieu_de="chặn đạo hàm chỉ tại một điểm">
+
+Khi lấy đạo hàm dưới dấu tích phân, hàm chặn $g$ phải chặn $\partial f / \partial t$ trên **cả một lân cận** của $t$ (định lý Lagrange dùng các điểm $\xi$ giữa $t$ và $t + h$), không chỉ tại $t$.
+
+</SaiLam>
