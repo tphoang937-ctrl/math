@@ -1,0 +1,50 @@
+---
+bai: [dai-so-tuyen-tinh/tri-rieng/tri-rieng-vecto-rieng]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 7
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2023-2024
+---
+
+Cho ma trận
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & -1 \end{pmatrix}.
+$$
+
+Tìm tất cả các giá trị riêng và véc-tơ riêng của $A$.
+
+<LoiGiai>
+
+**Bước 1 (đa thức đặc trưng).** Cột 3 của $A - \lambda I$ là $(0, 0, -1 - \lambda)^T$. Khai triển theo cột 3:
+
+$$
+\det(A - \lambda I) = (-1 - \lambda)\det\begin{pmatrix} 1 - \lambda & 2 \\ 2 & 1 - \lambda \end{pmatrix} = -(\lambda + 1)\big[(1 - \lambda)^2 - 4\big] = -(\lambda + 1)^2(\lambda - 3).
+$$
+
+Các giá trị riêng: $\lambda_1 = -1$ (bội 2) và $\lambda_2 = 3$.
+
+**Bước 2 ($\lambda = -1$).** Giải $(A + I)x = 0$:
+
+$$
+A + I = \begin{pmatrix} 2 & 2 & 0 \\ 2 & 2 & 0 \\ -1 & -1 & 0 \end{pmatrix},
+$$
+
+hạng 1, hệ chỉ còn $x_1 + x_2 = 0$. Nghiệm: $(x_1, x_2, x_3) = (-s, s, t) = s(-1, 1, 0) + t(0, 0, 1)$.
+
+Các véc-tơ riêng ứng với $\lambda = -1$ là $s(-1, 1, 0) + t(0, 0, 1)$ với $(s, t) \ne (0, 0)$. Không gian riêng $E(-1) = \operatorname{span}\{(-1, 1, 0), (0, 0, 1)\}$ có số chiều 2.
+
+**Bước 3 ($\lambda = 3$).** Giải $(A - 3I)x = 0$:
+
+$$
+A - 3I = \begin{pmatrix} -2 & 2 & 0 \\ 2 & -2 & 0 \\ -1 & -1 & -4 \end{pmatrix}.
+$$
+
+Hàng 1 cho $x_2 = x_1$. Hàng 3 cho $-2x_1 - 4x_3 = 0$, tức $x_1 = -2x_3$. Đặt $x_3 = t$: nghiệm $t(-2, -2, 1)$.
+
+Các véc-tơ riêng ứng với $\lambda = 3$ là $t(-2, -2, 1)$ với $t \ne 0$, và $E(3) = \operatorname{span}\{(-2, -2, 1)\}$.
+
+**Kiểm tra.** $A(-2, -2, 1)^T = (-2 - 4,\ -4 - 2,\ 2 + 2 - 1)^T = (-6, -6, 3)^T = 3(-2, -2, 1)^T$. Tổng các giá trị riêng $-1 - 1 + 3 = 1 = \operatorname{tr}A$.
+
+</LoiGiai>

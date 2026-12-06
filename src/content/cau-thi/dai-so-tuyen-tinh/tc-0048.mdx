@@ -1,0 +1,37 @@
+---
+bai: [dai-so-tuyen-tinh/tri-rieng/cheo-hoa]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 8
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2023-2024
+---
+
+Cho ma trận
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & -1 \end{pmatrix}.
+$$
+
+Tìm một ma trận $P$ khả nghịch sao cho $P^{-1}AP$ là ma trận chéo.
+
+<LoiGiai>
+
+**Bước 1 (trị riêng, không gian riêng).** $\det(A - \lambda I) = -(\lambda + 1)^2(\lambda - 3)$. Hai không gian riêng:
+
+- $\lambda = -1$ (bội đại số 2): $E(-1) = \operatorname{span}\{(-1, 1, 0), (0, 0, 1)\}$, số chiều 2;
+- $\lambda = 3$ (bội 1): $E(3) = \operatorname{span}\{(-2, -2, 1)\}$.
+
+Cách tính chi tiết: giải $(A + I)x = 0$ (chỉ còn $x_1 + x_2 = 0$) và $(A - 3I)x = 0$ (cho $x_2 = x_1$, $x_1 = -2x_3$).
+
+**Bước 2 (điều kiện chéo hoá).** Mỗi giá trị riêng có số chiều không gian riêng bằng bội đại số, và tổng các bội là $2 + 1 = 3$. Do đó $A$ chéo hoá được.
+
+**Bước 3 (lập P và D).** Lấy các véc-tơ cơ sở của không gian riêng làm cột:
+
+$$
+P = \begin{pmatrix} -1 & 0 & -2 \\ 1 & 0 & -2 \\ 0 & 1 & 1 \end{pmatrix}, \qquad P^{-1}AP = D = \begin{pmatrix} -1 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 3 \end{pmatrix}.
+$$
+
+**Kiểm tra.** Khai triển theo cột 2 (chỉ có phần tử $1$ ở vị trí $(3, 2)$): $\det P = 1 \cdot (-1)^{3+2}\det\begin{pmatrix} -1 & -2 \\ 1 & -2 \end{pmatrix} = -(2 + 2) = -4 \ne 0$, nên $P$ khả nghịch. Ngoài ra $AP = PD$ đúng theo từng cột: $A(-1, 1, 0)^T = (1, -1, 0)^T$, $A(0, 0, 1)^T = (0, 0, -1)^T$, $A(-2, -2, 1)^T = (-6, -6, 3)^T$.
+
+</LoiGiai>

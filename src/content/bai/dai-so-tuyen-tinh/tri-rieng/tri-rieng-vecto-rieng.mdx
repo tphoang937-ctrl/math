@@ -1,0 +1,409 @@
+---
+mo_ta: Trị riêng, vectơ riêng và không gian riêng của ma trận và phép biến đổi tuyến tính; đa thức đặc trưng, ý nghĩa hình học (phương được giữ nguyên), liên hệ với vết, định thức và đa thức của ma trận.
+thoi_luong: 70
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 5, mục 5.1 Giá trị riêng và véc-tơ riêng; đa thức đặc trưng"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 6, §6.1 Introduction to eigenvalues"
+cap_nhat: 2026-12-06
+---
+
+import TimVectoRieng from '../../../../components/tuong-tac/dai-so-tuyen-tinh/TimVectoRieng.astro';
+
+## Trực giác
+
+Phần lớn các vectơ bị một phép biến đổi tuyến tính vừa kéo dài vừa **xoay đi**. Nhưng thường có vài phương đặc biệt mà phép biến đổi chỉ co giãn (hoặc lật ngược), không xoay. Một vectơ $v \ne 0$ nằm trên phương như vậy thỏa
+
+$$
+Av = \lambda v,
+$$
+
+và được gọi là **vectơ riêng**, còn hệ số co giãn $\lambda$ là **trị riêng**.
+
+- Phép chiếu lên một đường thẳng giữ nguyên các vectơ trên đường đó ($\lambda = 1$) và ép các vectơ vuông góc về $0$ ($\lambda = 0$).
+- Phép đối xứng qua một đường thẳng giữ nguyên trục ($\lambda = 1$) và lật phương vuông góc ($\lambda = -1$).
+- Phép quay $90^\circ$ trong mặt phẳng xoay mọi vectơ, nên không có vectơ riêng thực nào.
+
+Biết các phương riêng là biết "bộ xương" của phép biến đổi. Dọc theo mỗi phương, nhân ma trận chỉ còn là nhân một con số, nên tính $A^{100}v$ trở nên dễ. Đó là nền của chéo hoá (bài sau) và của nhiều thuật toán:
+
+- **PCA**: các phương riêng của ma trận hiệp phương sai.
+- **PageRank**: vectơ riêng ứng với trị riêng $1$ của ma trận liên kết.
+- **Chuỗi Markov**: tính phân phối dừng.
+
+## Minh hoạ tương tác
+
+Kéo đầu mút của $v$ đi một vòng tròn và quan sát $Av$. Phần lớn thời gian $Av$ lệch khỏi đường thẳng qua $v$. Tìm những vị trí mà $Av$ rơi đúng lên đường đó: khi ấy $v$ là vectơ riêng, và tỉ số độ dài cho ra $\lambda$. Thử lần lượt các ma trận mẫu:
+
+- phép quay: không có phương riêng;
+- phép trượt: chỉ có một phương riêng;
+- phép vị tự: mọi phương đều là phương riêng.
+
+<TimVectoRieng A={[[2, 1], [1, 2]]} />
+
+## Định nghĩa
+
+Cho $V$ là không gian vectơ trên $\mathbb{K}$ ($\mathbb{R}$ hoặc $\mathbb{C}$) và $f : V \to V$ tuyến tính, hoặc $A \in M_n(\mathbb{K})$ (xem như $f(x) = Ax$).
+
+<DinhNghia tieu_de="trị riêng, vectơ riêng, không gian riêng">
+
+- Số $\lambda \in \mathbb{K}$ là **trị riêng** (giá trị riêng) của $f$ nếu tồn tại $v \ne 0$ với $f(v) = \lambda v$. Mỗi $v \ne 0$ như vậy là một **vectơ riêng** ứng với $\lambda$.
+- Với $\lambda$ là trị riêng, $E(\lambda) = \operatorname{Ker}(f - \lambda\,\mathrm{id}) = \{v : f(v) = \lambda v\}$ là **không gian riêng** ứng với $\lambda$. Đây là một không gian con, gồm $0$ và mọi vectơ riêng ứng với $\lambda$. Số chiều $\dim E(\lambda) \ge 1$ gọi là **bội hình học** của $\lambda$.
+
+</DinhNghia>
+
+<LuuY>
+
+Vectơ riêng phải **khác** $0$ (vì $A0 = \lambda 0$ với mọi $\lambda$). Trị riêng thì được phép bằng $0$: $\lambda = 0$ là trị riêng khi và chỉ khi $\operatorname{Ker} A \ne \{0\}$.
+
+</LuuY>
+
+<DinhLy tieu_de="phương trình đặc trưng">
+
+$\lambda$ là trị riêng của $A \in M_n(\mathbb{K})$ khi và chỉ khi
+
+$$
+\det(A - \lambda I) = 0.
+$$
+
+$P_A(\lambda) = \det(A - \lambda I)$ là một đa thức bậc $n$ theo $\lambda$, gọi là **đa thức đặc trưng** của $A$. Bội của $\lambda_0$ như một nghiệm của $P_A$ gọi là **bội đại số** của $\lambda_0$.
+
+</DinhLy>
+
+*Chứng minh.* Có $v \ne 0$ với $Av = \lambda v$ $\iff$ hệ thuần nhất $(A - \lambda I)v = 0$ có nghiệm không tầm thường $\iff$ $A - \lambda I$ không khả nghịch $\iff \det(A - \lambda I) = 0$. $\square$
+
+Khi khai triển định thức, mỗi số hạng là tích $n$ phần tử, mỗi phần tử có bậc theo $\lambda$ không quá 1, và số hạng chứa cả $n$ phần tử chéo cho $(-1)^n\lambda^n$. Do đó
+
+$$
+P_A(\lambda) = (-1)^n\lambda^n + (-1)^{n-1}(\operatorname{tr}A)\lambda^{n-1} + \cdots + \det A.
+$$
+
+Với $n = 2$: $P_A(\lambda) = \lambda^2 - (\operatorname{tr}A)\lambda + \det A$.
+
+<CacBuoc>
+
+<Buoc>
+
+**Lập** $P_A(\lambda) = \det(A - \lambda I)$, rút gọn và phân tích thành nhân tử nếu được.
+
+</Buoc>
+
+<Buoc>
+
+**Giải** $P_A(\lambda) = 0$. Các nghiệm thuộc $\mathbb{K}$ là các trị riêng.
+
+</Buoc>
+
+<Buoc>
+
+**Với mỗi trị riêng** $\lambda_i$, giải hệ thuần nhất $(A - \lambda_iI)x = 0$. Cơ sở của không gian nghiệm là cơ sở của $E(\lambda_i)$, và vectơ riêng là mọi nghiệm khác $0$.
+
+</Buoc>
+
+</CacBuoc>
+
+<TinhChat tieu_de="của trị riêng">
+
+1. Ma trận đồng dạng có cùng đa thức đặc trưng, do đó cùng trị riêng (kể cả bội). Vì vậy đa thức đặc trưng của phép biến đổi $f$ (tính qua $[f]_B$) không phụ thuộc cơ sở $B$.
+2. Trị riêng của ma trận tam giác là các phần tử trên đường chéo chính.
+3. Nếu $Av = \lambda v$ thì $A^kv = \lambda^kv$, và với mọi đa thức $p$: $p(A)v = p(\lambda)v$. Nếu $A$ khả nghịch thì $\lambda \ne 0$ và $A^{-1}v = \lambda^{-1}v$.
+4. Nếu $P_A$ có đủ $n$ nghiệm $\lambda_1, \ldots, \lambda_n$ (tính cả bội; luôn đúng trên $\mathbb{C}$) thì $\lambda_1 + \cdots + \lambda_n = \operatorname{tr}A$ và $\lambda_1\lambda_2\cdots\lambda_n = \det A$.
+5. Với mỗi trị riêng, $1 \le$ bội hình học $\le$ bội đại số (chứng minh ở bài sau).
+
+</TinhChat>
+
+*Chứng minh.*
+
+(1) $\det(P^{-1}AP - \lambda I) = \det\big(P^{-1}(A - \lambda I)P\big) = \det(A - \lambda I)$.
+
+(2) $A - \lambda I$ cũng tam giác, nên định thức là tích các phần tử chéo $\prod(a_{ii} - \lambda)$.
+
+(3) Quy nạp: $A^{k}v = A(\lambda^{k-1}v) = \lambda^{k-1}Av = \lambda^kv$. Nhân $A^{-1}$ vào hai vế $Av = \lambda v$ được $v = \lambda A^{-1}v$, trong đó $\lambda \ne 0$ vì $v \ne 0$.
+
+(4) $P_A(\lambda) = (\lambda_1 - \lambda)\cdots(\lambda_n - \lambda)$. So hệ số tự do: $\det A = P_A(0) = \lambda_1\cdots\lambda_n$. So hệ số của $\lambda^{n-1}$ với khai triển ở trên: $(-1)^{n-1}\sum\lambda_i = (-1)^{n-1}\operatorname{tr}A$. $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="ma trận 2×2">
+
+Tìm trị riêng và vectơ riêng của $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$.
+
+**Bước 1.** $P_A(\lambda) = \lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$, vì $\operatorname{tr}A = 5$ và $\det A = 6$. Trị riêng: $\lambda_1 = 2$, $\lambda_2 = 3$.
+
+**Bước 2 ($\lambda = 2$).** $A - 2I = \begin{pmatrix} 2 & -2 \\ 1 & -1 \end{pmatrix}$, hệ cho $x = y$. $E(2) = \operatorname{span}\{(1, 1)\}$.
+
+**Bước 3 ($\lambda = 3$).** $A - 3I = \begin{pmatrix} 1 & -2 \\ 1 & -2 \end{pmatrix}$, hệ cho $x = 2y$. $E(3) = \operatorname{span}\{(2, 1)\}$.
+
+**Kiểm tra.** $A(2, 1)^T = (8 - 2,\ 2 + 1)^T = (6, 3)^T = 3(2, 1)^T$. Đây chính là cơ sở làm ma trận chéo ở ví dụ 1 của bài trước.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận 3×3 có trị riêng bội 2">
+
+Tìm trị riêng và cơ sở các không gian riêng của $A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & -1 \\ 1 & 0 & 1 \end{pmatrix}$.
+
+**Bước 1.** Khai triển theo hàng 1:
+
+$$
+P_A(\lambda) = (2 - \lambda)\det\begin{pmatrix} 2 - \lambda & -1 \\ 0 & 1 - \lambda \end{pmatrix} = (2 - \lambda)^2(1 - \lambda).
+$$
+
+Trị riêng: $\lambda = 2$ (bội đại số 2) và $\lambda = 1$ (bội 1).
+
+**Bước 2 ($\lambda = 2$).** $A - 2I = \begin{pmatrix} 0 & 0 & 0 \\ 1 & 0 & -1 \\ 1 & 0 & -1 \end{pmatrix}$ có hạng 1, hệ chỉ còn $x - z = 0$. Ẩn tự do là $y$ và $z$: $(x, y, z) = y(0, 1, 0) + z(1, 0, 1)$. $E(2)$ có cơ sở $(0, 1, 0)$, $(1, 0, 1)$, bội hình học 2.
+
+**Bước 3 ($\lambda = 1$).** $A - I = \begin{pmatrix} 1 & 0 & 0 \\ 1 & 1 & -1 \\ 1 & 0 & 0 \end{pmatrix}$ cho $x = 0$, $y = z$. $E(1) = \operatorname{span}\{(0, 1, 1)\}$.
+
+**Kiểm tra.** Tổng trị riêng $2 + 2 + 1 = 5 = \operatorname{tr}A$, tích $4 = \det A$.
+
+</ViDu>
+
+<ViDu tieu_de="nhìn hình học, không cần tính">
+
+**a)** Đối xứng qua đường thẳng $y = x$ trong $\mathbb{R}^2$, ma trận $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Các vectơ trên trục được giữ nguyên, nên $E(1) = \operatorname{span}\{(1, 1)\}$. Các vectơ vuông góc với trục bị lật, nên $E(-1) = \operatorname{span}\{(1, -1)\}$. Kiểm tra bằng đại số: $P(\lambda) = \lambda^2 - 1$.
+
+**b)** Quay $90^\circ$, ma trận $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$. Mọi vectơ khác $0$ đều bị đổi phương. Về đại số, $P(\lambda) = \lambda^2 + 1$ không có nghiệm thực: không có trị riêng thực. Trên $\mathbb{C}$, các trị riêng là $\pm i$.
+
+**c)** Chiếu vuông góc lên mặt phẳng $Oxy$ trong $\mathbb{R}^3$. $E(1)$ là mặt phẳng $Oxy$ (bội hình học 2), còn $E(0)$ là trục $Oz$, gồm các vectơ bị ép về $0$.
+
+</ViDu>
+
+<ViDu tieu_de="phép đạo hàm">
+
+Tìm trị riêng của $D(p) = p'$ trên $\mathbb{R}_2[x]$.
+
+**Bước 1.** Theo cơ sở $(1, x, x^2)$, $[D] = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$ là ma trận tam giác với đường chéo toàn $0$. Do đó $P_D(\lambda) = -\lambda^3$, và trị riêng duy nhất là $0$ (bội đại số 3).
+
+**Bước 2.** $E(0) = \operatorname{Ker}D$ là tập các đa thức hằng, có bội hình học 1.
+
+**Nhận xét.** Trên không gian mọi hàm khả vi, $D(e^{\lambda x}) = \lambda e^{\lambda x}$: mỗi số thực đều là trị riêng. Đây là lý do nghiệm của phương trình vi phân tuyến tính hệ số hằng có dạng $e^{\lambda x}$.
+
+</ViDu>
+
+<ViDu tieu_de="dùng tính chất, không cần biết A">
+
+Ma trận $A$ cấp 3 có các trị riêng $1, 2, -1$. Tính $\det A$, $\operatorname{tr}A$, các trị riêng của $A^2 + 2A$ và của $A^{-1}$, và $\det(A^2 + 2A)$.
+
+**Bước 1.** $\det A = 1 \cdot 2 \cdot (-1) = -2$, còn $\operatorname{tr}A = 1 + 2 - 1 = 2$.
+
+**Bước 2.** Gọi $v_i$ là vectơ riêng ứng với $\lambda_i$. Khi đó $(A^2 + 2A)v_i = (\lambda_i^2 + 2\lambda_i)v_i$, nên $A^2 + 2A$ có các trị riêng $3$, $8$, $-1$. Đây là ba trị riêng phân biệt của một ma trận cấp 3, nên chúng là toàn bộ trị riêng, và $\det(A^2 + 2A) = 3 \cdot 8 \cdot (-1) = -24$.
+
+**Bước 3.** $\det A \ne 0$ nên $A$ khả nghịch. $A^{-1}$ có các trị riêng $1$, $\tfrac{1}{2}$, $-1$.
+
+**Kiểm tra bằng cách khác.** $\det(A^2 + 2A) = \det A \cdot \det(A + 2I)$. Các trị riêng của $A + 2I$ là $3, 4, 1$, nên $\det(A + 2I) = 12$, và $\det(A^2 + 2A) = (-2)(12) = -24$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Kiểm tra rằng $v = (1, 1)$ là vectơ riêng của $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ và tìm trị riêng tương ứng.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $Av = (3 + 1,\ 1 + 3) = (4, 4)$.
+
+**Bước 2.** $(4, 4) = 4(1, 1)$ và $v \ne 0$, nên $v$ là vectơ riêng ứng với $\lambda = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm các trị riêng của $A = \begin{pmatrix} 2 & 5 & 7 \\ 0 & -1 & 3 \\ 0 & 0 & 4 \end{pmatrix}$.
+
+<DapSo gia_tri={["2", "-1", "4"]} />
+
+<LoiGiai>
+
+**Bước 1.** $A$ là ma trận tam giác trên, nên $A - \lambda I$ cũng tam giác trên, và $P_A(\lambda) = (2 - \lambda)(-1 - \lambda)(4 - \lambda)$.
+
+**Bước 2.** Các trị riêng là $2$, $-1$, $4$. Kiểm tra: tổng $5 = \operatorname{tr}A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm trị riêng và không gian riêng của $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$.
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{tr}A = 2$ và $\det A = -3$, nên $P_A(\lambda) = \lambda^2 - 2\lambda - 3 = (\lambda - 3)(\lambda + 1)$. Trị riêng: $3$ và $-1$.
+
+**Bước 2 ($\lambda = 3$).** $A - 3I = \begin{pmatrix} -2 & 2 \\ 2 & -2 \end{pmatrix}$ cho $x = y$. $E(3) = \operatorname{span}\{(1, 1)\}$.
+
+**Bước 3 ($\lambda = -1$).** $A + I = \begin{pmatrix} 2 & 2 \\ 2 & 2 \end{pmatrix}$ cho $x = -y$. $E(-1) = \operatorname{span}\{(1, -1)\}$.
+
+**Nhận xét.** Hai phương riêng vuông góc nhau. Đây là điều luôn đúng với ma trận đối xứng (chương sau).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm các trị riêng của $A = \begin{pmatrix} 0 & 1 \\ -2 & 3 \end{pmatrix}$ và một vectơ riêng cho mỗi trị riêng.
+
+<DapSo gia_tri={["1", "2"]} />
+
+<LoiGiai>
+
+**Bước 1.** $P_A(\lambda) = \lambda^2 - 3\lambda + 2 = (\lambda - 1)(\lambda - 2)$. Trị riêng: $1$ và $2$.
+
+**Bước 2 ($\lambda = 1$).** $A - I = \begin{pmatrix} -1 & 1 \\ -2 & 2 \end{pmatrix}$ cho $y = x$, vectơ riêng $(1, 1)$.
+
+**Bước 3 ($\lambda = 2$).** $A - 2I = \begin{pmatrix} -2 & 1 \\ -2 & 1 \end{pmatrix}$ cho $y = 2x$, vectơ riêng $(1, 2)$.
+
+**Kiểm tra.** $A(1, 2)^T = (2, -2 + 6)^T = (2, 4)^T = 2(1, 2)^T$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Ma trận $A$ cấp 3 có các trị riêng $1, 2, 3$. Tính $\det(A + I)$.
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Nếu $Av = \lambda v$ thì $(A + I)v = (\lambda + 1)v$. Do đó $A + I$ có các trị riêng $2, 3, 4$. Đây là ba giá trị phân biệt của một ma trận cấp 3, nên là toàn bộ trị riêng.
+
+**Bước 2.** $\det(A + I) = 2 \cdot 3 \cdot 4 = 24$.
+
+**Cách khác.** $P_A(\lambda) = (1 - \lambda)(2 - \lambda)(3 - \lambda)$ và $\det(A + I) = P_A(-1) = 2 \cdot 3 \cdot 4 = 24$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm trị riêng và cơ sở của mỗi không gian riêng của $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$.
+
+<LoiGiai>
+
+**Bước 1.** Cộng các cột 2, 3 vào cột 1 của $A - \lambda I$: cột 1 thành $(4 - \lambda)(1, 1, 1)^T$. Đưa $4 - \lambda$ ra ngoài, rồi trừ hàng 1 khỏi hàng 2, 3:
+
+$$
+P_A(\lambda) = (4 - \lambda)\det\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 - \lambda & 0 \\ 0 & 0 & 1 - \lambda \end{pmatrix} = (4 - \lambda)(1 - \lambda)^2.
+$$
+
+**Bước 2 ($\lambda = 4$).** $A - 4I = \begin{pmatrix} -2 & 1 & 1 \\ 1 & -2 & 1 \\ 1 & 1 & -2 \end{pmatrix}$ có hạng 2, và $(1, 1, 1)$ là nghiệm (mỗi hàng có tổng 0). $E(4) = \operatorname{span}\{(1, 1, 1)\}$.
+
+**Bước 3 ($\lambda = 1$).** $A - I$ có ba hàng đều bằng $(1, 1, 1)$, nên hệ chỉ còn $x + y + z = 0$. Cơ sở của $E(1)$: $(-1, 1, 0)$, $(-1, 0, 1)$. Bội hình học 2 bằng bội đại số.
+
+**Kiểm tra.** $4 + 1 + 1 = 6 = \operatorname{tr}A$ và $4 \cdot 1 \cdot 1 = 4 = \det A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm $a$, $b$ để $v = (1, 2, 1)$ là vectơ riêng của $A = \begin{pmatrix} a & 1 & 0 \\ 1 & b & 1 \\ 0 & 1 & 1 \end{pmatrix}$, và tìm trị riêng tương ứng.
+
+<LoiGiai>
+
+**Bước 1.** $Av = (a + 2,\ 1 + 2b + 1,\ 2 + 1) = (a + 2,\ 2b + 2,\ 3)$.
+
+**Bước 2.** Cần $Av = \lambda(1, 2, 1)$. Toạ độ thứ 3 cho $\lambda = 3$.
+
+**Bước 3.** Toạ độ thứ nhất cho $a + 2 = 3$, tức $a = 1$. Toạ độ thứ hai cho $2b + 2 = 6$, tức $b = 2$.
+
+**Kết luận.** $a = 1$, $b = 2$, $\lambda = 3$. Kiểm tra: $A(1, 2, 1)^T = (1 + 2,\ 1 + 4 + 1,\ 2 + 1)^T = (3, 6, 3)^T$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Gọi $S$ là phép đối xứng của $\mathbb{R}^3$ qua mặt phẳng $(\alpha) : x + y + z = 0$. Không lập ma trận, hãy tìm các trị riêng và không gian riêng của $S$.
+
+<LoiGiai>
+
+**Bước 1.** Mọi vectơ nằm trong $(\alpha)$ được giữ nguyên: $S(v) = v$. Do đó $\lambda = 1$ là trị riêng, và $E(1) \supseteq (\alpha)$, có cơ sở $(1, -1, 0)$, $(1, 0, -1)$.
+
+**Bước 2.** Vectơ pháp tuyến $n = (1, 1, 1)$ bị lật: $S(n) = -n$. Do đó $\lambda = -1$ là trị riêng, $E(-1) \supseteq \operatorname{span}\{n\}$.
+
+**Bước 3.** Ta có $\dim E(1) + \dim E(-1) \le 3$, mà các vectơ riêng của hai trị riêng khác nhau thì độc lập tuyến tính. Do đó $E(1) = (\alpha)$ và $E(-1) = \operatorname{span}\{(1, 1, 1)\}$, và không còn trị riêng nào khác.
+
+**Kiểm tra bằng đại số.** $S(x) = x - 2\dfrac{x \cdot n}{n \cdot n}n$ có ma trận $I - \tfrac{2}{3}J$, với $J$ là ma trận toàn số 1. Vết của nó là $3 - 2 = 1$, khớp với $1 + 1 - 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh $A$ và $A^T$ có cùng đa thức đặc trưng. Cho ví dụ chứng tỏ chúng có thể có vectơ riêng khác nhau.
+
+<LoiGiai>
+
+**Bước 1.** Định thức không đổi qua phép chuyển vị, và $(A - \lambda I)^T = A^T - \lambda I$. Do đó
+
+$$
+P_{A^T}(\lambda) = \det(A^T - \lambda I) = \det\big((A - \lambda I)^T\big) = \det(A - \lambda I) = P_A(\lambda).
+$$
+
+**Bước 2 (ví dụ).** Lấy $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, trị riêng $1$ và $2$. Với $\lambda = 2$, $A$ có $E(2) = \operatorname{span}\{(1, 1)\}$. Còn $A^T = \begin{pmatrix} 1 & 0 \\ 1 & 2 \end{pmatrix}$ có $A^T - 2I = \begin{pmatrix} -1 & 0 \\ 1 & 0 \end{pmatrix}$, cho $E(2) = \operatorname{span}\{(0, 1)\}$. Hai không gian riêng khác nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A$, $B$ vuông cấp $n$. Chứng minh $AB$ và $BA$ có cùng tập trị riêng.
+
+<LoiGiai>
+
+**Bước 1 ($\lambda \ne 0$).** Giả sử $ABv = \lambda v$ với $v \ne 0$. Đặt $w = Bv$. Nếu $w = 0$ thì $\lambda v = A w = 0$, vô lý vì $\lambda \ne 0$ và $v \ne 0$. Do đó $w \ne 0$, và $BA w = B(ABv) = B(\lambda v) = \lambda w$: $\lambda$ là trị riêng của $BA$.
+
+**Bước 2 ($\lambda = 0$).** $0$ là trị riêng của $AB$ $\iff \det(AB) = 0 \iff \det A \det B = 0 \iff \det(BA) = 0 \iff$ $0$ là trị riêng của $BA$.
+
+**Bước 3.** Đổi vai $A$, $B$ trong bước 1 được chiều ngược lại. Vậy hai tập trị riêng trùng nhau. (Thực ra hai đa thức đặc trưng trùng nhau, nhưng cần lập luận tinh hơn.)
+
+**Ứng dụng.** Trong học máy, các trị riêng khác 0 của $X^TX$ (cỡ $d \times d$) và $XX^T$ (cỡ $m \times m$) trùng nhau. Nhờ đó có thể tính PCA qua ma trận nhỏ hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhận v = 0 là vectơ riêng">
+
+Phương trình $(A - \lambda I)v = 0$ luôn có nghiệm $v = 0$, nhưng vectơ riêng phải khác $0$. Nếu chỉ tìm được $v = 0$ thì hoặc $\lambda$ không phải trị riêng, hoặc đã tính sai $\det(A - \lambda I)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy trị riêng từ đường chéo của ma trận không tam giác">
+
+Chỉ với ma trận tam giác (hoặc chéo), trị riêng mới là các phần tử chéo. Với $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$, trị riêng là $3$ và $-1$, không phải $1, 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="biến đổi hàng A trước khi tính trị riêng">
+
+Phép biến đổi hàng làm thay đổi trị riêng: $\begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix} \to \begin{pmatrix} 1 & 2 \\ 0 & -3 \end{pmatrix}$ có trị riêng $1, -3$, sai. Chỉ được biến đổi **ma trận $A - \lambda I$** khi tính định thức, hoặc khi đã thay một trị riêng cụ thể vào để giải hệ.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết vectơ riêng ứng với λ là toàn bộ E(λ)">
+
+"Vectơ riêng ứng với $\lambda = 2$ là $E(2)$" chưa chính xác. Viết đúng: các vectơ riêng là $t(1, 1)$ với $t \ne 0$; không gian riêng $E(2) = \operatorname{span}\{(1, 1)\}$ còn chứa thêm vectơ $0$.
+
+</SaiLam>
