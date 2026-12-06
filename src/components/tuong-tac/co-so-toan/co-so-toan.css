@@ -85,3 +85,8 @@
 .cst-dinh.cst-chan-duoi rect { stroke: var(--phu); stroke-width: 3.5; }
 .cst-dinh.cst-chan-tren.cst-chan-duoi rect { stroke-dasharray: 5 3; }
 .cst-dinh:focus-visible rect { outline: none; stroke: var(--xau); stroke-width: 3; }
+.cst-day-buoc { margin: 0 0 6px; padding-left: 1.4em; font-variant-numeric: tabular-nums; }
+.cst-day-buoc li { margin: 2px 0; }
+.cst-vach { stroke: var(--chu-nhat); stroke-width: 1.5; }
+.cst-vach.cst-mn { stroke: var(--phu); stroke-width: 3.5; }
+.cst-nhan-mn { font-weight: 700; fill: var(--phu); }
