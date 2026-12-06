@@ -1,0 +1,6 @@
+---
+import C from './TapLoi';
+import './toi-uu.css';
+const props = Astro.props as Record<string, unknown>;
+---
+<div class="tt-dao" data-thanh-phan="TapLoi"><C client:visible {...props} /></div>
