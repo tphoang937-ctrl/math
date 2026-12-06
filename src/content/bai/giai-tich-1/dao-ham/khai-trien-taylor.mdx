@@ -59,20 +59,21 @@ Phần dư Peano chỉ nói sai số **nhỏ hơn** $(x - x_0)^n$ khi $x \to x_0
 
 ### Khai triển Maclaurin cần nhớ
 
-Khi $x \to 0$:
+<CongThuc tieu_de="khai triển Maclaurin khi x → 0">
 
-$$
-\begin{aligned}
-e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n),\\
-\sin x &= x - \frac{x^3}{3!} + \frac{x^5}{5!} - \dots + (-1)^{k}\frac{x^{2k+1}}{(2k+1)!} + o(x^{2k+2}),\\
-\cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^k\frac{x^{2k}}{(2k)!} + o(x^{2k+1}),\\
-\ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n),\\
-(1 + x)^\mu &= 1 + \mu x + \frac{\mu(\mu - 1)}{2!}x^2 + \dots + \frac{\mu(\mu-1)\cdots(\mu - n + 1)}{n!}x^n + o(x^n),\\
-\arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \dots + (-1)^k\frac{x^{2k+1}}{2k+1} + o(x^{2k+2}).
-\end{aligned}
-$$
+- $e^x = 1 + x + \dfrac{x^2}{2!} + \dots + \dfrac{x^n}{n!} + o(x^n)$
+- $\sin x = x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \dots + (-1)^{k}\dfrac{x^{2k+1}}{(2k+1)!} + o(x^{2k+2})$
+- $\cos x = 1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \dots + (-1)^k\dfrac{x^{2k}}{(2k)!} + o(x^{2k+1})$
+- $\ln(1 + x) = x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dots + (-1)^{n-1}\dfrac{x^n}{n} + o(x^n)$
+- $(1 + x)^\mu = 1 + \mu x + \dfrac{\mu(\mu - 1)}{2!}x^2 + \dots + \dfrac{\mu(\mu-1)\cdots(\mu - n + 1)}{n!}x^n + o(x^n)$
+- $\arctan x = x - \dfrac{x^3}{3} + \dfrac{x^5}{5} - \dots + (-1)^k\dfrac{x^{2k+1}}{2k+1} + o(x^{2k+2})$
 
-Đặc biệt $\dfrac{1}{1 - x} = 1 + x + x^2 + \dots + x^n + o(x^n)$ và $\sqrt{1 + x} = 1 + \dfrac x2 - \dfrac{x^2}{8} + o(x^2)$.
+Hai trường hợp riêng hay dùng của $(1 + x)^\mu$:
+
+- $\mu = -1$, thay $x$ bởi $-x$: $\dfrac{1}{1 - x} = 1 + x + x^2 + \dots + x^n + o(x^n)$
+- $\mu = \frac12$: $\sqrt{1 + x} = 1 + \dfrac x2 - \dfrac{x^2}{8} + o(x^2)$
+
+</CongThuc>
 
 <LuuY tieu_de="khai triển hàm hợp và tích">
 

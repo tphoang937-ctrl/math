@@ -96,7 +96,7 @@ export function thongTinDe(text: string): string | null {
 }
 
 /** Công thức "cao" (phân số, tổng… dạng display) viết trong công thức dòng. */
-const CONG_THUC_CAO = /\\(dfrac|displaystyle)\b/;
+const CONG_THUC_CAO = /\\(dfrac|displaystyle)(?![a-zA-Z])/;
 
 /**
  * Quy ước trình bày công thức (AGENTS.md mục 3, "Danh sách công thức"): dấu câu không rơi xuống dòng riêng sau

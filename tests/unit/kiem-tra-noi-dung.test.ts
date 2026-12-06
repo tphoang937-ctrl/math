@@ -236,6 +236,11 @@ describe('trình bày công thức (AGENTS.md mục 3, "Danh sách công thức"
     f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(ex('bt-1', 'nhan-biet'), '\nĐặc biệt $\\dfrac{1}{1-x} = 1 + x$ và $\\sqrt{1+x} = 1 + \\dfrac x2$.\n');
     expect(canhBao(f)).toMatch(/hai công thức cao/);
   });
+  it('nhận cả \\dfrac viết liền số (\\dfrac12)', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(ex('bt-1', 'nhan-biet'), '\nTa có $a = \\dfrac12$ và $b = \\dfrac14$.\n');
+    expect(canhBao(f)).toMatch(/hai công thức cao/);
+  });
   it('không cảnh báo khi mỗi công thức cao một dòng hoặc một mục danh sách', () => {
     const f = base();
     f['src/content/bai/mon-a/c1/b1.mdx'] = lesson(
