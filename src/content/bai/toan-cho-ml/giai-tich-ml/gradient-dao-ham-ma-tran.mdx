@@ -1,0 +1,447 @@
+---
+mo_ta: Quy ước bố cục (gradient là vectơ cột, ma trận Jacobi m × n), cách đọc gradient từ khai triển f(x + h); bảng đạo hàm cần nhớ có chứng minh (aᵀx, xᵀAx, ‖Ax − b‖², softmax, sigmoid); quy tắc dây chuyền dạng ma trận, đạo hàm theo ma trận, Hesse; kiểm tra gradient bằng sai phân.
+thoi_luong: 90
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 5, §5.2–5.5 (Partial Differentiation and Gradients, Gradients of Vector-Valued Functions, Gradients of Matrices, Useful Identities for Computing Gradients)"
+cap_nhat: 2026-12-06
+---
+
+import KiemTraGradient from '../../../../components/tuong-tac/toan-cho-ml/KiemTraGradient.astro';
+
+## Trực giác
+
+Huấn luyện một mô hình là cực tiểu một hàm mất mát $L$ theo các tham số, và mọi thuật toán huấn luyện đều cần **gradient** $\nabla L$. Bài <LienKetBai id="giai-tich-2/dao-ham-rieng/vi-phan-gradient" /> đã định nghĩa gradient bằng các đạo hàm riêng. Nhưng tham số của mô hình là một vectơ $w \in \mathbb R^p$ hay một ma trận $W$ với hàng nghìn phần tử: tính từng đạo hàm riêng rồi xếp lại vừa dài vừa dễ sai. Ta cần các công thức **viết thẳng bằng vectơ và ma trận**, như
+
+$$
+\nabla_w \tfrac1n\|Xw - y\|^2 = \tfrac2nX^T(Xw - y).
+$$
+
+Có một kỹ thuật duy nhất đứng sau mọi công thức như thế: thay $x$ bằng $x + h$, khai triển, và **giữ lại phần tuyến tính theo $h$**. Phần đó luôn có dạng $g^Th$, và $g$ chính là gradient. Đây là định nghĩa khả vi đọc theo chiều ngược lại.
+
+Bài này cũng trả lời một câu hỏi thực hành: viết xong công thức gradient, làm sao biết nó đúng? Câu trả lời là so với **sai phân**, và minh hoạ dưới đây cho thấy chọn bước $h$ cho sai phân không đơn giản như "càng nhỏ càng tốt".
+
+## Minh hoạ tương tác
+
+Chọn hàm, kéo điểm $x$ trên bản đồ đường mức. Mũi tên liền là gradient tính bằng công thức (luôn vuông góc với đường mức); chấm cuối nét đứt là gradient tính bằng sai phân với bước $h$. Với hàm $x^TAx$ ($A$ không đối xứng), tự kiểm tra rằng công thức đúng là $(A + A^T)x$ chứ không phải $2Ax$. Rồi kéo thanh $\log_{10}h$ từ $-1$ xuống $-14$ và nhìn đồ thị bên phải: sai số giảm theo đường thẳng (độ dốc 1 cho sai phân tiến, 2 cho sai phân trung tâm), chạm đáy, rồi **tăng trở lại** khi $h$ quá nhỏ.
+
+<KiemTraGradient ham="bac-hai" x={[1, 0.5]} />
+
+## Định nghĩa
+
+### Quy ước bố cục
+
+Trong môn học: vectơ là cột. Với $f: \mathbb R^n \to \mathbb R$ khả vi, **gradient** $\nabla f(x) \in \mathbb R^n$ là vectơ cột các đạo hàm riêng (cùng cỡ với $x$). Với $f: \mathbb R^n \to \mathbb R^m$, **ma trận Jacobi** $J_f(x) \in \mathbb R^{m \times n}$ có phần tử $(i, j)$ là $\partial f_i/\partial x_j$: hàng $i$ là $\nabla f_i(x)^T$. Như vậy với $m = 1$ thì $J_f = \nabla f^T$. Đây là quy ước của bài <LienKetBai id="giai-tich-2/dao-ham-rieng/vi-phan-gradient" />; một số sách học máy dùng quy ước "chuyển vị" (Jacobi cỡ $n \times m$), nên khi tra công thức phải xem sách dùng quy ước nào.
+
+Nhắc lại: $f$ **khả vi** tại $x$ nếu có vectơ $g$ sao cho
+
+$$
+f(x + h) = f(x) + g^Th + r(h), \qquad \frac{r(h)}{\|h\|} \to 0 \text{ khi } h \to 0,
+$$
+
+và khi đó $g = \nabla f(x)$.
+
+<DinhLy tieu_de="đọc gradient từ khai triển">
+
+Nếu $f(x + h) = f(x) + g^Th + r(h)$ với $r(h)/\|h\| \to 0$, thì $g$ là duy nhất và $g_i = \dfrac{\partial f}{\partial x_i}(x)$, tức $g = \nabla f(x)$.
+
+</DinhLy>
+
+*Chứng minh.* Lấy $h = te_i$ với $t \to 0$: $\dfrac{f(x + te_i) - f(x)}{t} = g_i + \dfrac{r(te_i)}{t}$, và $\lvert r(te_i)/t\rvert = \lvert r(te_i)\rvert/\|te_i\| \to 0$. Vậy đạo hàm riêng thứ $i$ tồn tại và bằng $g_i$; đạo hàm riêng là duy nhất nên $g$ duy nhất. $\square$
+
+Cách dùng: khai triển $f(x + h)$, bỏ các số hạng bậc hai trở lên theo $h$ (chúng là $o(\|h\|)$), viết phần bậc một thành $g^Th$.
+
+### Bảng đạo hàm cần nhớ
+
+Với $a, b$ là vectơ hằng, $A$ là ma trận hằng (cỡ phù hợp):
+
+- $\nabla_x(a^Tx) = a$
+- $\nabla_x(x^TAx) = (A + A^T)x$; nếu $A$ đối xứng: $2Ax$
+- $\nabla_x\|x\|^2 = 2x$
+- $\nabla_x\|Ax - b\|^2 = 2A^T(Ax - b)$
+- $J_x(Ax) = A$
+- $\sigma'(z) = \sigma(z)\big(1 - \sigma(z)\big)$, với $\sigma(z) = \dfrac{1}{1 + e^{-z}}$
+- $\nabla_x\log\sum_k e^{x_k} = \operatorname{softmax}(x)$, với $\operatorname{softmax}(x)_k = \dfrac{e^{x_k}}{\sum_l e^{x_l}}$
+
+<DinhLy tieu_de="các đồng nhất thức của bảng">
+
+Các công thức trong bảng đúng với mọi $x$ (mọi $z$).
+
+</DinhLy>
+
+*Chứng minh.* **$a^Tx$:** $a^T(x + h) = a^Tx + a^Th$, phần dư bằng 0.
+
+**$x^TAx$:** $(x + h)^TA(x + h) = x^TAx + h^TAx + x^TAh + h^TAh$. Hai số hạng giữa là số thực nên $h^TAx = (h^TAx)^T = x^TA^Th$; phần tuyến tính là $x^T(A + A^T)h = \big((A + A^T)x\big)^Th$. Phần dư $\lvert h^TAh\rvert \le \|A\|\,\|h\|^2$ là $o(\|h\|)$. Với $A = I$ được $\nabla\|x\|^2 = 2x$.
+
+**$\|Ax - b\|^2$:** đặt $r = Ax - b$. Khi đó $\|A(x + h) - b\|^2 = \|r + Ah\|^2 = \|r\|^2 + 2r^TAh + \|Ah\|^2$. Phần tuyến tính $2r^TAh = \big(2A^Tr\big)^Th$, phần dư $\|Ah\|^2 = o(\|h\|)$.
+
+**$Ax$:** $A(x + h) = Ax + Ah$, nên ma trận Jacobi là $A$.
+
+**sigmoid:** $\sigma'(z) = \dfrac{e^{-z}}{(1 + e^{-z})^2} = \dfrac{1}{1 + e^{-z}}\cdot\dfrac{e^{-z}}{1 + e^{-z}} = \sigma(z)\big(1 - \sigma(z)\big)$.
+
+**log-sum-exp:** $\dfrac{\partial}{\partial x_k}\log\sum_l e^{x_l} = \dfrac{e^{x_k}}{\sum_l e^{x_l}}$. $\square$
+
+### Quy tắc dây chuyền dạng ma trận
+
+<DinhLy tieu_de="quy tắc dây chuyền cho hàm vectơ">
+
+Cho $f: \mathbb R^n \to \mathbb R^m$ khả vi tại $x$, $g: \mathbb R^m \to \mathbb R^k$ khả vi tại $f(x)$. Khi đó $g \circ f$ khả vi tại $x$ và
+
+$$
+J_{g \circ f}(x) = J_g\big(f(x)\big)\,J_f(x).
+$$
+
+Riêng khi $k = 1$ (hàm mất mát nhận giá trị thực): $\nabla(g \circ f)(x) = J_f(x)^T\,\nabla g\big(f(x)\big)$.
+
+</DinhLy>
+
+Định lý là dạng ma trận của quy tắc dây chuyền đã chứng minh ở bài <LienKetBai id="giai-tich-2/dao-ham-rieng/dao-ham-ham-hop" />; trường hợp $k = 1$ có được bằng cách chuyển vị hai vế ($J_{g\circ f} = \nabla(g\circ f)^T$). Thứ tự nhân quan trọng: Jacobi của hàm **ngoài** đứng trước.
+
+Hai trường hợp dùng liên tục trong học máy:
+
+- **Hàm tuyến tính bên trong.** Nếu $f(w) = Xw - y$ thì $J_f = X$, nên $\nabla_w L(Xw - y) = X^T\nabla L(Xw - y)$. Với $L(r) = \frac1n\|r\|^2$, $\nabla L(r) = \frac2nr$, ta được công thức của mục Trực giác.
+- **Hàm áp dụng từng phần tử.** Nếu $\varphi: \mathbb R \to \mathbb R$ và $f(z) = (\varphi(z_1), \dots, \varphi(z_m))$ thì $J_f(z) = \operatorname{diag}\big(\varphi'(z_1), \dots, \varphi'(z_m)\big)$, vì $f_i$ chỉ phụ thuộc $z_i$. Nhân với ma trận chéo chỉ là nhân từng phần tử.
+
+### Đạo hàm theo ma trận
+
+Tham số của một lớp mạng nơ-ron là ma trận $W \in \mathbb R^{m \times n}$. Coi $W$ như vectơ $mn$ phần tử, với tích vô hướng $\langle A, B\rangle = \sum_{i,j}a_{ij}b_{ij} = \operatorname{tr}(A^TB)$ và chuẩn Frobenius.
+
+<DinhNghia tieu_de="gradient theo ma trận">
+
+Cho $f: \mathbb R^{m \times n} \to \mathbb R$. **Gradient** $\nabla_Wf(W)$ là ma trận **cùng cỡ với $W$**, phần tử $(i, j)$ là $\partial f/\partial w_{ij}$. Tương đương: $f(W + E) = f(W) + \langle\nabla_Wf(W), E\rangle + o(\|E\|_F)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="ba gradient theo ma trận">
+
+1. $\nabla_W\operatorname{tr}(A^TW) = A$.
+2. $\nabla_W(u^TWv) = uv^T$ (với $u \in \mathbb R^m$, $v \in \mathbb R^n$).
+3. $\nabla_W\|XW - Y\|_F^2 = 2X^T(XW - Y)$.
+
+</DinhLy>
+
+*Chứng minh.* (1) $\operatorname{tr}(A^T(W + E)) = \operatorname{tr}(A^TW) + \langle A, E\rangle$. (2) $u^TWv = \operatorname{tr}(u^TWv) = \operatorname{tr}(vu^TW) = \langle uv^T, W\rangle$ (vết của tích không đổi khi hoán vị vòng), áp dụng (1). (3) Đặt $R = XW - Y$: $\|R + XE\|_F^2 = \|R\|_F^2 + 2\langle R, XE\rangle + \|XE\|_F^2$, và $\langle R, XE\rangle = \operatorname{tr}(R^TXE) = \langle X^TR, E\rangle$; phần dư $\|XE\|_F^2 \le \|X\|_F^2\|E\|_F^2 = o(\|E\|_F)$. $\square$
+
+Kiểm tra cỡ là cách bắt lỗi nhanh nhất: trong (3), nếu $X \in \mathbb R^{N \times m}$ và $W \in \mathbb R^{m \times k}$ thì $X^T(XW - Y)$ cỡ $m \times k$, đúng cỡ của $W$.
+
+### Hesse và Jacobi của softmax
+
+<TinhChat tieu_de="Hesse của các hàm bậc hai">
+
+1. $\nabla^2\left(\tfrac12x^TAx - b^Tx\right) = A$ khi $A$ đối xứng.
+2. $\nabla^2\|Ax - b\|^2 = 2A^TA$, một ma trận nửa xác định dương.
+
+</TinhChat>
+
+*Chứng minh.* Hesse là ma trận Jacobi của gradient (bài <LienKetBai id="giai-tich-2/dao-ham-rieng/dao-ham-cap-cao-taylor" />). (1) Gradient là $Ax - b$, Jacobi của nó là $A$. (2) Gradient là $2A^TAx - 2A^Tb$, Jacobi là $2A^TA$; và $v^T(2A^TA)v = 2\|Av\|^2 \ge 0$. $\square$
+
+<DinhLy tieu_de="Jacobi của softmax">
+
+Với $s = \operatorname{softmax}(z)$: $J_s(z) = \operatorname{diag}(s) - ss^T$, tức $\dfrac{\partial s_i}{\partial z_j} = s_i(\delta_{ij} - s_j)$.
+
+</DinhLy>
+
+*Chứng minh.* Đặt $Z = \sum_l e^{z_l}$, $s_i = e^{z_i}/Z$, $\partial Z/\partial z_j = e^{z_j}$. Theo quy tắc thương: $\dfrac{\partial s_i}{\partial z_j} = \dfrac{\delta_{ij}e^{z_i}Z - e^{z_i}e^{z_j}}{Z^2} = s_i\delta_{ij} - s_is_j$. $\square$
+
+Mỗi hàng của ma trận này có tổng bằng 0 (vì $\sum_i s_i = 1$ luôn đúng nên đạo hàm của tổng bằng 0); với hai lớp, softmax quy về sigmoid và công thức quy về $\sigma(1 - \sigma)$.
+
+### Kiểm tra gradient bằng sai phân
+
+<DinhLy tieu_de="sai số của sai phân">
+
+Cho $\varphi: \mathbb R \to \mathbb R$ và $h \gt 0$.
+
+1. Nếu $\varphi$ khả vi liên tục hai lần quanh $t$ thì $\dfrac{\varphi(t + h) - \varphi(t)}{h} = \varphi'(t) + \dfrac h2\varphi''(\xi)$ với $\xi \in (t; t + h)$: sai số $O(h)$.
+2. Nếu $\varphi$ khả vi liên tục ba lần quanh $t$ thì $\dfrac{\varphi(t + h) - \varphi(t - h)}{2h} = \varphi'(t) + \dfrac{h^2}{6}\varphi'''(\eta)$ với $\eta \in (t - h; t + h)$: sai số $O(h^2)$.
+
+Áp dụng cho $\varphi(t) = f(x + te_i)$ được sai số của từng thành phần gradient.
+
+</DinhLy>
+
+*Chứng minh.* (1) Công thức Taylor với phần dư Lagrange: $\varphi(t + h) = \varphi(t) + h\varphi'(t) + \frac{h^2}{2}\varphi''(\xi)$; chia cho $h$. (2) $\varphi(t \pm h) = \varphi(t) \pm h\varphi'(t) + \frac{h^2}{2}\varphi''(t) \pm \frac{h^3}{6}\varphi'''(\eta_\pm)$. Trừ hai đẳng thức, số hạng $\varphi''$ triệt tiêu: $\varphi(t + h) - \varphi(t - h) = 2h\varphi'(t) + \frac{h^3}{6}\big(\varphi'''(\eta_+) + \varphi'''(\eta_-)\big)$. Chia cho $2h$; theo định lý giá trị trung gian, $\frac12\big(\varphi'''(\eta_+) + \varphi'''(\eta_-)\big) = \varphi'''(\eta)$ với $\eta$ nằm giữa $\eta_-$ và $\eta_+$. $\square$
+
+<LuuY tieu_de="vì sao h quá nhỏ lại tệ">
+
+Máy tính lưu số thực với khoảng 16 chữ số (sai số tương đối $\varepsilon \approx 10^{-16}$, xem bài <LienKetBai id="giai-tich-so/sai-so/dau-phay-dong" />). Hiệu $f(x + h) - f(x)$ của hai số gần bằng nhau mất gần hết chữ số có nghĩa; sai số làm tròn cỡ $\varepsilon\lvert f\rvert/h$, **tăng** khi $h$ giảm. Cân bằng với sai số cắt cụt cho bước tốt nhất khoảng $h \approx \sqrt\varepsilon \approx 10^{-8}$ với sai phân tiến và $h \approx \varepsilon^{1/3} \approx 10^{-5}$ với sai phân trung tâm. Thư viện học máy kiểm tra gradient bằng sai phân trung tâm, chấp nhận khi sai số tương đối dưới khoảng $10^{-6}$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="gradient của dạng toàn phương không đối xứng">
+
+Cho $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$, $f(x) = x^TAx$. Tính $\nabla f(1; -1)$ bằng công thức và kiểm tra bằng khai triển.
+
+**Lời giải.** **Công thức.** $A + A^T = \begin{pmatrix} 2 & 2 \\ 2 & 6 \end{pmatrix}$, nên $\nabla f(x) = (2x_1 + 2x_2;\ 2x_1 + 6x_2)$ và $\nabla f(1; -1) = (0; -4)$.
+
+**Khai triển.** $f(x) = x_1^2 + 2x_1x_2 + 3x_2^2$ (phần tử $a_{21} = 0$ không góp gì). $\partial f/\partial x_1 = 2x_1 + 2x_2 = 0$, $\partial f/\partial x_2 = 2x_1 + 6x_2 = -4$. Khớp.
+
+Nếu dùng nhầm $2Ax = (2x_1 + 4x_2;\ 6x_2) = (-2; -6)$, sai cả hai thành phần.
+
+</ViDu>
+
+<ViDu tieu_de="gradient của sai số bình phương trung bình">
+
+Dữ liệu $X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$ (cột đầu là cột 1 của hệ số chặn), $y = (1; 2; 4)$. Tính gradient của $L(w) = \frac13\|Xw - y\|^2$ tại $w = (0; 1)$.
+
+**Lời giải.** **Phần dư.** $Xw = (0; 1; 2)$, $r = Xw - y = (-1; -1; -2)$.
+
+**Gradient.** $X^Tr = (-1 - 1 - 2;\ 0 - 1 - 4) = (-4; -5)$, nên $\nabla L(w) = \frac23X^Tr = \left(-\frac83;\ -\frac{10}{3}\right)$.
+
+**Kiểm tra bằng đạo hàm riêng.** $L = \frac13\big[(w_1 - 1)^2 + (w_1 + w_2 - 2)^2 + (w_1 + 2w_2 - 4)^2\big]$. Tại $(0; 1)$: $\partial L/\partial w_1 = \frac23\big[(-1) + (-1) + (-2)\big] = -\frac83$, $\partial L/\partial w_2 = \frac23\big[(-1) + 2(-2)\big] = -\frac{10}{3}$. Khớp. Cả hai thành phần âm: tăng hệ số chặn và hệ số góc sẽ làm sai số giảm, hợp lý vì đường $y = x$ đang nằm dưới các điểm.
+
+</ViDu>
+
+<ViDu tieu_de="Jacobi của softmax">
+
+Tính $\operatorname{softmax}(z)$ và ma trận Jacobi tại $z = (0;\ \ln3)$.
+
+**Lời giải.** $e^{z} = (1; 3)$, tổng $4$, nên $s = \left(\frac14;\ \frac34\right)$.
+
+$$
+J = \operatorname{diag}(s) - ss^T = \begin{pmatrix} \frac14 & 0 \\ 0 & \frac34 \end{pmatrix} - \begin{pmatrix} \frac1{16} & \frac3{16} \\ \frac3{16} & \frac9{16} \end{pmatrix} = \frac{3}{16}\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}.
+$$
+
+Mỗi hàng có tổng 0. Kiểm tra bằng sigmoid: với hai lớp, $s_1 = \sigma(z_1 - z_2)$, nên $\partial s_1/\partial z_1 = \sigma(1 - \sigma) = \frac14\cdot\frac34 = \frac{3}{16}$. Khớp.
+
+</ViDu>
+
+<ViDu tieu_de="gradient theo ma trận trọng số của một lớp">
+
+Lớp tuyến tính $\hat y = Wx$ với $W \in \mathbb R^{2 \times 2}$, mất mát $L(W) = \|Wx - y\|^2$, $x = (1; 2)$, $y = (0; 1)$. Tính $\nabla_WL$ tại $W = I$ và kiểm tra một phần tử.
+
+**Lời giải.** **Công thức.** Khai triển như chứng minh của định lý ba gradient theo ma trận. Đặt $r = Wx - y$: $\|(W + E)x - y\|^2 = \|r\|^2 + 2r^TEx + \|Ex\|^2$, và $r^TEx = \langle rx^T, E\rangle$. Vậy $\nabla_WL = 2rx^T$.
+
+**Tại $W = I$.** $r = x - y = (1; 1)$, nên
+
+$$
+\nabla_WL = 2\begin{pmatrix} 1 \\ 1 \end{pmatrix}\begin{pmatrix} 1 & 2 \end{pmatrix} = \begin{pmatrix} 2 & 4 \\ 2 & 4 \end{pmatrix}.
+$$
+
+**Kiểm tra phần tử $(1, 2)$.** $L = (w_{11} + 2w_{12})^2 + (w_{21} + 2w_{22} - 1)^2$, nên $\partial L/\partial w_{12} = 2(w_{11} + 2w_{12})\cdot 2 = 4$ tại $W = I$. Khớp. Dạng "ngoài" $rx^T$ (vectơ lỗi nhân vectơ đầu vào) chính là công thức cập nhật trọng số trong lan truyền ngược ở bài sau.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với $a = (3; -1; 2)$, gradient của $f(x) = a^Tx$ tại $x = (5; 5; 5)$ là:
+
+<TracNghiem lua_chon={["(3; −1; 2)", "(15; −5; 10)", "20", "(5; 5; 5)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo bảng, $\nabla(a^Tx) = a$ với mọi $x$ (hàm tuyến tính có gradient hằng).
+
+**Bước 2.** Vậy gradient là $(3; -1; 2)$, không phụ thuộc điểm. Số $20 = f(5; 5; 5)$ là giá trị hàm, không phải gradient.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm $f: \mathbb R^5 \to \mathbb R^3$. Theo quy ước của bài, ma trận Jacobi $J_f(x)$ có cỡ:
+
+<TracNghiem lua_chon={["3 × 5", "5 × 3", "5 × 5", "3 × 3"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Hàng $i$ của $J_f$ là gradient (chuyển vị) của thành phần $f_i$: có $m = 3$ hàng.
+
+**Bước 2.** Mỗi hàng có $n = 5$ phần tử (một đạo hàm riêng cho mỗi biến). Cỡ $3 \times 5$, để $J_f(x)h$ (với $h \in \mathbb R^5$) là vectơ thay đổi trong $\mathbb R^3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Tính $\sigma'(0)$ với $\sigma(z) = \dfrac{1}{1 + e^{-z}}$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** $\sigma'(z) = \sigma(z)(1 - \sigma(z))$ và $\sigma(0) = \frac12$.
+
+**Bước 2.** $\sigma'(0) = \frac12\cdot\frac12 = \frac14$. Đây là giá trị lớn nhất của $\sigma'$: qua mỗi lớp sigmoid, gradient bị nhân với số không quá $\frac14$, một nguyên nhân của hiện tượng mất gradient trong mạng sâu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $A = \begin{pmatrix} 1 & 4 \\ 2 & 3 \end{pmatrix}$ và $f(x) = x^TAx$. Tính $\dfrac{\partial f}{\partial x_2}$ tại $x = (1; 1)$.
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1.** $A + A^T = \begin{pmatrix} 2 & 6 \\ 6 & 6 \end{pmatrix}$, $\nabla f(x) = (A + A^T)x$.
+
+**Bước 2.** Tại $(1; 1)$: $\nabla f = (2 + 6;\ 6 + 6) = (8; 12)$. Thành phần thứ hai bằng $12$.
+
+**Kiểm tra.** $f = x_1^2 + 6x_1x_2 + 3x_2^2$ (hai phần tử $4$ và $2$ gộp thành $6x_1x_2$), $\partial f/\partial x_2 = 6x_1 + 6x_2 = 12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, $b = (1; 1)$. Tính thành phần thứ hai của $\nabla\|Ax - b\|^2$ tại $x = 0$.
+
+<DapSo gia_tri="-6" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla\|Ax - b\|^2 = 2A^T(Ax - b)$; tại $x = 0$ bằng $-2A^Tb$.
+
+**Bước 2.** $A^T = \begin{pmatrix} 1 & 0 \\ 1 & 2 \end{pmatrix}$, $A^Tb = (1;\ 1 + 2) = (1; 3)$.
+
+**Bước 3.** Gradient $= (-2; -6)$; thành phần thứ hai là $-6$.
+
+**Kiểm tra.** $\|Ax - b\|^2 = (x_1 + x_2 - 1)^2 + (2x_2 - 1)^2$; $\partial/\partial x_2 = 2(x_1 + x_2 - 1) + 4(2x_2 - 1) = -2 - 4 = -6$ tại $0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Cho $u = (1; 2)$, $v = (3; -1)$ và $f(W) = u^TWv$ với $W \in \mathbb R^{2 \times 2}$. Tính phần tử hàng 2, cột 1 của $\nabla_Wf$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý ba gradient theo ma trận, $\nabla_W(u^TWv) = uv^T$.
+
+**Bước 2.** $uv^T = \begin{pmatrix} 1 \\ 2 \end{pmatrix}\begin{pmatrix} 3 & -1 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ 6 & -2 \end{pmatrix}$. Phần tử $(2, 1)$ bằng $6$.
+
+**Kiểm tra.** $u^TWv = \sum_{i,j}u_iw_{ij}v_j$, nên $\partial f/\partial w_{21} = u_2v_1 = 2 \cdot 3 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Mất mát logistic của một mẫu $(x, y)$ với $y \in \{-1, 1\}$ là $\ell(w) = \log\left(1 + e^{-y\,w^Tx}\right)$. Chứng minh $\nabla\ell(w) = -y\,\sigma(-y\,w^Tx)\,x$, rồi tính thành phần thứ hai của gradient tại $w = 0$ với $x = (1; 2)$, $y = 1$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** $\ell = g(m(w))$ với $m(w) = -y\,w^Tx$ (vô hướng, $\nabla m = -yx$) và $g(m) = \log(1 + e^m)$, $g'(m) = \dfrac{e^m}{1 + e^m} = \sigma(m)$.
+
+**Bước 2.** Theo quy tắc dây chuyền, $\nabla\ell = g'(m)\nabla m = -y\,\sigma(-y\,w^Tx)\,x$.
+
+**Bước 3.** Tại $w = 0$: $\sigma(0) = \frac12$, nên $\nabla\ell = -\frac12(1; 2) = (-0{,}5; -1)$. Thành phần thứ hai là $-1$.
+
+**Ý nghĩa.** Hệ số $\sigma(-y\,w^Tx)$ gần 0 khi mẫu đã được phân loại đúng với độ tự tin cao ($y\,w^Tx$ lớn), gần 1 khi phân loại sai: mẫu sai đóng góp nhiều vào gradient.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với dữ liệu của ví dụ gradient MSE ($X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \end{pmatrix}$, $n = 3$), tính Hesse của $L(w) = \frac1n\|Xw - y\|^2$ và nhập phần tử $(2, 2)$. Hesse có phụ thuộc $w$ hay $y$ không?
+
+<DapSo gia_tri="10/3" />
+
+<LoiGiai>
+
+**Bước 1.** Theo tính chất Hesse của hàm bậc hai, $\nabla^2L = \frac2nX^TX$.
+
+**Bước 2.** $X^TX = \begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix}$ (tổng của $1$, tổng của $x_i$, tổng của $x_i^2 = 0 + 1 + 4$).
+
+**Bước 3.** $\nabla^2L = \frac23\begin{pmatrix} 3 & 3 \\ 3 & 5 \end{pmatrix} = \begin{pmatrix} 2 & 2 \\ 2 & \frac{10}{3} \end{pmatrix}$; phần tử $(2, 2)$ bằng $\frac{10}{3}$.
+
+**Bước 4.** Hesse không phụ thuộc $w$ (hàm bậc hai) và không phụ thuộc $y$ (nhãn chỉ nằm trong phần bậc một). Nó nửa xác định dương, ở đây xác định dương ($\det = \frac{20}{3} - 4 \gt 0$): hàm mất mát lồi chặt, sẽ dùng ở chương Tối ưu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Với $\varphi(t) = e^t$ tại $t = 0$ và $h = 0{,}1$, tính sai số của sai phân tiến và sai phân trung tâm so với $\varphi'(0) = 1$, rồi so với các ước lượng $\frac h2\varphi''$ và $\frac{h^2}{6}\varphi'''$ của định lý sai số.
+
+<LoiGiai>
+
+**Bước 1 (tiến).** $\dfrac{e^{0{,}1} - 1}{0{,}1} \approx \dfrac{0{,}1051709}{0{,}1} = 1{,}051709$; sai số $\approx 0{,}0517$. Ước lượng $\frac h2\varphi''(0) = 0{,}05$: đúng cỡ (phần chênh do $\xi \in (0; 0{,}1)$ chứ không phải đúng 0).
+
+**Bước 2 (trung tâm).** $\dfrac{e^{0{,}1} - e^{-0{,}1}}{0{,}2} = \dfrac{\sinh 0{,}1}{0{,}1} \approx 1{,}0016675$; sai số $\approx 0{,}00167$. Ước lượng $\frac{h^2}{6} = \frac{0{,}01}{6} \approx 0{,}001667$: khớp tới ba chữ số.
+
+**Bước 3 (so sánh).** Cùng $h = 0{,}1$, sai phân trung tâm chính xác hơn khoảng 30 lần; giảm $h$ đi 10 lần thì sai số tiến giảm 10 lần, sai số trung tâm giảm 100 lần (cho tới khi sai số làm tròn lấn át). Đó là lý do kiểm tra gradient luôn dùng sai phân trung tâm, dù tốn gấp đôi số lần tính hàm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Mất mát entropy chéo của phân loại $K$ lớp: $L(z) = -\sum_{k=1}^{K}y_k\log s_k$, với $s = \operatorname{softmax}(z)$ và $y$ là vectơ xác suất ($y_k \ge 0$, $\sum_ky_k = 1$; thường là one-hot của nhãn đúng). Chứng minh
+
+$$
+\nabla_zL = s - y.
+$$
+
+Suy ra gradient theo ma trận trọng số $W$ của mô hình $z = Wx$ là $(s - y)x^T$.
+
+<LoiGiai>
+
+**Bước 1.** $\log s_k = z_k - \log\sum_le^{z_l}$. Do đó
+
+$$
+L(z) = -\sum_ky_kz_k + \Big(\sum_ky_k\Big)\log\sum_le^{z_l} = -y^Tz + \log\sum_le^{z_l},
+$$
+
+dùng $\sum_ky_k = 1$.
+
+**Bước 2.** Theo bảng đạo hàm: $\nabla(-y^Tz) = -y$ và $\nabla\log\sum e^{z_l} = \operatorname{softmax}(z) = s$. Vậy $\nabla_zL = s - y$.
+
+**Bước 3 (kiểm tra bằng Jacobi của softmax).** Theo quy tắc dây chuyền, $\nabla_zL = J_s^T\nabla_sL$ với $\nabla_sL = (-y_k/s_k)_k$. Thành phần $j$: $\sum_k s_k(\delta_{kj} - s_j)\left(-\frac{y_k}{s_k}\right) = -y_j + s_j\sum_ky_k = s_j - y_j$. Khớp.
+
+**Bước 4 (theo $W$).** $L$ phụ thuộc $W$ qua $z = Wx$; với $E$ nhỏ, $z$ thay đổi $Ex$, nên $L(W + E) \approx L(W) + (s - y)^TEx = L(W) + \langle(s - y)x^T, E\rangle$. Vậy $\nabla_WL = (s - y)x^T$.
+
+**Ý nghĩa.** Gradient chỉ là "dự đoán trừ nhãn": gọn đến mức các thư viện gộp softmax và entropy chéo thành một hàm, vừa nhanh vừa tránh tính $\log$ của số rất nhỏ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="viết ∇(xᵀAx) = 2Ax khi A không đối xứng">
+
+Công thức $2Ax$ chỉ đúng khi $A = A^T$. Với $A$ bất kỳ phải là $(A + A^T)x$. Mẹo tránh: $x^TAx = x^T\frac{A + A^T}{2}x$, nên luôn có thể thay $A$ bằng phần đối xứng của nó trước khi lấy gradient.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân Jacobi sai thứ tự hoặc quên chuyển vị">
+
+Quy tắc dây chuyền là $J_{g\circ f} = J_g J_f$ (hàm ngoài trước), và gradient của hàm mất mát là $J_f^T\nabla g$. Viết $\nabla g\,J_f$ hay $J_f\nabla g$ thường cho sai cỡ, nhưng khi các ma trận vuông thì lỗi lọt qua. Luôn kiểm tra: gradient theo $w$ phải cùng cỡ với $w$.
+
+</SaiLam>
+
+<SaiLam tieu_de="trộn hai quy ước bố cục">
+
+Có sách định nghĩa $\partial f/\partial x$ là vectơ hàng (Jacobi cỡ $m \times n$), có sách là vectơ cột (Jacobi cỡ $n \times m$). Chép một công thức từ sách theo quy ước khác mà không chuyển vị sẽ cho kết quả chuyển vị của kết quả đúng. Chọn một quy ước và kiểm tra cỡ ở mọi bước.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra gradient với h càng nhỏ càng tốt">
+
+Sai phân với $h = 10^{-14}$ không chính xác hơn mà tệ hơn hẳn: hiệu $f(x + h) - f(x)$ chỉ còn vài chữ số có nghĩa. Dùng sai phân trung tâm với $h$ khoảng $10^{-5}$ (nhân thêm độ lớn của $x$ nếu $x$ lớn) và đo sai số **tương đối**.
+
+</SaiLam>
