@@ -1,26 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { loadCurriculum } from '../lib/curriculum';
+import type { OnTapInfo } from '../lib/on-tap';
+
+const { lessons } = await loadCurriculum();
+const tenBai = Object.fromEntries(lessons.map((l) => [l.id, l.title]));
+const baiCuaCau = Object.fromEntries((await getCollection('cauThi')).map((c) => [c.id, c.data.bai[0]!]));
+const info: Omit<OnTapInfo, 'base'> = { tenBai, baiCuaCau };
 ---
 <Base title="Ôn tập">
   <h1>Ôn tập ngắt quãng</h1>
   <p>
-    Mỗi lần bạn làm một bài tập (chấm tự động hoặc tự đánh giá sau khi xem lời giải), bài đó được xếp lịch ôn lại theo thuật toán SM-2:
-    nhớ tốt thì khoảng cách giãn dần (1 ngày → 6 ngày → …), quên thì quay về 1 ngày.
+    Mỗi lần bạn làm một bài tập hay câu Thực chiến (chấm tự động hoặc tự đánh giá sau khi xem lời giải), nó được xếp lịch ôn lại theo
+    thuật toán SM-2: nhớ tốt thì khoảng cách giãn dần (1 ngày → 6 ngày → …), quên thì quay về 1 ngày. Bấm vào một mục để mở đúng bài
+    tập, làm lại rồi tự đánh giá; lịch ôn cập nhật theo kết quả.
   </p>
-  <p><em>Đây là khung: hiện mới liệt kê bài tập đến hạn và dẫn về đúng bài học. Chế độ ôn tập theo thẻ sẽ làm sau (xem AGENTS.md).</em></p>
   <h2>Đến hạn ôn</h2>
   <ul id="den-han"><li>Đang tải…</li></ul>
   <h2>Sắp tới</h2>
   <ul id="sap-toi"></ul>
+  <script type="application/json" id="du-lieu-on-tap" set:html={JSON.stringify(info)} />
 </Base>
 <script>
   import { load } from '../lib/progress';
   import { dueCards } from '../lib/srs';
+  import { theOnTap, type OnTapInfo } from '../lib/on-tap';
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  const info: OnTapInfo = { base, ...JSON.parse(document.getElementById('du-lieu-on-tap')!.textContent!) };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
   const link = (id: string) => {
-    const [lesson, ex] = id.split('#');
-    if (lesson!.startsWith('de-thi:')) return `<a href="${base}/de-thi/">${id}</a>`;
-    return `<a href="${base}/bai/${lesson}/#${ex}">${lesson} – ${ex}</a>`;
+    const { href, nhan } = theOnTap(id, info);
+    return href ? `<a href="${esc(href)}">${esc(nhan)}</a>` : esc(nhan);
   };
   const s = load();
   const all = Object.values(s.reviews);

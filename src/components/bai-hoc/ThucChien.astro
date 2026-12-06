@@ -18,7 +18,7 @@ const list = (await getCollection('cauThi', (c) => c.data.bai.includes(lesson)))
 ---
 <div class="thuc-chien">
   {list.length === 0 ? (
-    <p class="trong">Chưa có câu Thực chiến nào gắn với bài này. Cách thêm: AGENTS.md, mục 6.</p>
+    <p class="trong">Chưa có câu Thực chiến nào gắn với bài này.</p>
   ) : (
     list.map((c) => <CauThi cau={c} />)
   )}

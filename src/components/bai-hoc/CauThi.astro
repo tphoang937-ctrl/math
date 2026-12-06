@@ -5,6 +5,7 @@
  */
 import { getEntry, render, type CollectionEntry } from 'astro:content';
 import DieuKien from './DieuKien.astro';
+import { anchorCauThi } from '../../lib/on-tap';
 import { loadCurriculum } from '../../lib/curriculum';
 import { lessonHref } from '../../lib/url';
 import { TEN_MUC_DO } from '../../lib/levels';
@@ -27,7 +28,7 @@ const { byId } = await loadCurriculum();
 const { Content } = await render(cau);
 const components = { ...coBan, LoiGiai: cau.data.loai_loi_giai === 'tu-soan' ? LoiGiaiTuSoan : LoiGiai };
 ---
-<section class="bai-tap cau-thi" data-bai-tap={`de-thi:${cau.id}`} data-muc={cau.data.muc}>
+<section class="bai-tap cau-thi" id={anchorCauThi(cau.id)} data-bai-tap={`de-thi:${cau.id}`} data-muc={cau.data.muc}>
   <header>
     <span class="nhan-bai-tap">{so !== undefined ? `Câu ${so}` : 'Thực chiến'}</span>
     {so !== undefined && cau.data.diem && <span class="diem">{cau.data.diem} điểm</span>}

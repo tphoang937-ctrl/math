@@ -189,3 +189,24 @@ test('trang thành phần và ôn tập tồn tại', async ({ page }) => {
   await page.goto('on-tap/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ôn tập');
 });
+
+test('ôn tập: thẻ đến hạn hiện tên bài, dẫn đúng bài tập và đúng câu Thực chiến', async ({ page }) => {
+  const card = (id: string) => ({ id, ease: 2.5, interval: 1, reps: 1, due: 1 });
+  const state = {
+    version: 2,
+    lessons: {},
+    exercises: {},
+    reviews: {
+      'e2e-mau/chuong-mau/bai-mau#bt-1': card('e2e-mau/chuong-mau/bai-mau#bt-1'),
+      'de-thi:e2e-mau/tc-0003': card('de-thi:e2e-mau/tc-0003'),
+    },
+  };
+  await page.addInitScript((s) => localStorage.setItem('math-tien-do', s), JSON.stringify(state));
+  await page.goto('on-tap/');
+  const links = page.locator('#den-han a');
+  await expect(links).toHaveText(['Bài mẫu – Bài tập 1', 'Bài mẫu – Thực chiến']);
+  await expect(page.locator('#den-han')).not.toContainText('de-thi:');
+  await links.nth(1).click();
+  await expect(page).toHaveURL(/bai\/e2e-mau\/chuong-mau\/bai-mau\/#tc-e2e-mau-tc-0003$/);
+  await expect(page.locator('#tc-e2e-mau-tc-0003')).toHaveCount(1);
+});
