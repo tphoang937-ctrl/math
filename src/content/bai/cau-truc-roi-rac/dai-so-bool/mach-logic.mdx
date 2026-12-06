@@ -178,7 +178,7 @@ Cộng ba bit $x, y, z$ ($z$ là số nhớ từ hàng trước) được một 
 | 1 | 1 | 0 | 2 | 1 | 0 |
 | 1 | 1 | 1 | 3 | 1 | 1 |
 
-$S = 1$ khi số bit $1$ lẻ: $S = x \oplus y \oplus z$ (như Ví dụ 3). $C = 1$ khi có ít nhất hai bit $1$: $C = xy + yz + xz$ (hàm đa số). Một cách tiết kiệm cổng là dùng lại dây $x \oplus y$:
+$S = 1$ khi số bit $1$ lẻ: $S = x \oplus y \oplus z$ (giống mạch đèn ba công tắc ở ví dụ trước). $C = 1$ khi có ít nhất hai bit $1$: $C = xy + yz + xz$ (hàm đa số). Một cách tiết kiệm cổng là dùng lại dây $x \oplus y$:
 
 $$
 C = xy + z(x \oplus y),
@@ -243,7 +243,7 @@ Thiết kế mạch cho $F(x, y, z) = (\overline{x} + y)(y + \overline{z})$, d�
 
 **Bước 4.** Đếm: $2$ NOT, $2$ OR, $1$ AND, tổng $5$ cổng.
 
-**Ghi chú.** Phân phối ngược: $(y + \overline{x})(y + \overline{z}) = y + \overline{x}\,\overline{z}$, nên một mạch tương đương là $y + \overline{x + z}$: một cổng OR, một cổng NOT (hoặc chung là một cổng NOR), rồi một cổng OR, chỉ $3$ cổng.
+**Ghi chú.** Phân phối ngược: $(y + \overline{x})(y + \overline{z}) = y + \overline{x}\,\overline{z}$, nên một mạch tương đương là $y + \overline{x + z}$: một cổng OR, một cổng NOT, rồi một cổng OR: $3$ cổng; gộp OR và NOT thành một cổng NOR thì còn $2$ cổng.
 
 </LoiGiai>
 
@@ -410,6 +410,6 @@ AND kết hợp nên cổng AND ba đầu vào là đủ nghĩa. NAND thì **kh�
 
 <SaiLam tieu_de="dựng mạch trước khi rút gọn">
 
-Vẽ thẳng mạch theo dạng tuyển chính tắc cho đúng hàm nhưng thường thừa rất nhiều cổng (Ví dụ 1: $3$ cổng thay vì $2$; bài tập 2: $5$ thay vì $3$). Đề yêu cầu "thiết kế lại mạch" hay "mạch gọn" thì rút gọn biểu thức trước, kiểm tra bằng bảng, rồi mới vẽ.
+Vẽ thẳng mạch theo biểu thức chưa rút gọn cho đúng hàm nhưng thường thừa rất nhiều cổng (Ví dụ 1: $3$ cổng thay vì $2$; bài tập 2: $5$ thay vì $3$). Đề yêu cầu "thiết kế lại mạch" hay "mạch gọn" thì rút gọn biểu thức trước, kiểm tra bằng bảng, rồi mới vẽ.
 
 </SaiLam>

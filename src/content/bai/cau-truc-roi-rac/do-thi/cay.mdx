@@ -348,7 +348,7 @@ Một cây nhị phân có $100$ lá. Chiều cao nhỏ nhất có thể của c
 
 <BaiTap id="bt-7" muc="van-dung">
 
-Với đồ thị của bài tập 5, chạy Prim từ đỉnh $f$ (khi có hai cạnh cắt ngang cùng trọng số nhẹ nhất, chọn cạnh tới đỉnh có tên đứng trước). Thứ tự các đỉnh được thêm vào cây là:
+Với đồ thị có các cạnh $ab = 3$, $ac = 1$, $bc = 7$, $bd = 5$, $cd = 2$, $ce = 7$, $de = 4$, $df = 6$, $ef = 3$ (như bài tập dùng Kruskal), chạy Prim từ đỉnh $f$ (khi có hai cạnh cắt ngang cùng trọng số nhẹ nhất, chọn cạnh tới đỉnh có tên đứng trước). Thứ tự các đỉnh được thêm vào cây là:
 
 <TracNghiem lua_chon={['f, e, d, c, a, b', 'f, e, d, b, c, a', 'f, d, c, a, b, e', 'f, e, c, a, d, b']} dung={0} />
 
@@ -440,7 +440,7 @@ Chứng minh: nếu mọi cạnh của đồ thị liên thông $G$ có trọng 
 
 **Bước 1: giả sử phản chứng.** Có hai cây khung nhỏ nhất khác nhau $T_1 \ne T_2$, cùng tổng trọng số $W$. Vì cùng có $n - 1$ cạnh mà khác nhau, tập cạnh nằm trong đúng một trong hai cây khác rỗng. Gọi $e$ là cạnh **nhẹ nhất** trong tập đó; không mất tổng quát $e \in T_1 \setminus T_2$.
 
-**Bước 2: hoán đổi.** Thêm $e$ vào $T_2$ tạo đúng một chu trình $C$ (bài tập 10). $C$ không nằm trọn trong $T_1$ (vì $T_1$ không có chu trình), nên có cạnh $f \in C$ với $f \notin T_1$; $f \ne e$, và $f \in T_2$. Vậy $f \in T_2 \setminus T_1$, nên theo cách chọn $e$: $w(f) > w(e)$ (khác nhau đôi một nên bất đẳng thức chặt).
+**Bước 2: hoán đổi.** Thêm $e$ vào $T_2$ tạo đúng một chu trình $C$ (thêm một cạnh vào cây tạo đúng một chu trình). $C$ không nằm trọn trong $T_1$ (vì $T_1$ không có chu trình), nên có cạnh $f \in C$ với $f \notin T_1$; $f \ne e$, và $f \in T_2$. Vậy $f \in T_2 \setminus T_1$, nên theo cách chọn $e$: $w(f) > w(e)$ (khác nhau đôi một nên bất đẳng thức chặt).
 
 **Bước 3: mâu thuẫn.** $T' = T_2 + e - f$ là cây khung (bỏ một cạnh trên chu trình duy nhất, vẫn liên thông, $n - 1$ cạnh) và $w(T') = W + w(e) - w(f) < W$, trái với $T_2$ nhỏ nhất. $\blacksquare$
 
