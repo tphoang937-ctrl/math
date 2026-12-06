@@ -1,0 +1,43 @@
+---
+de_thi: xac-suat/gk-2023-2024-hk2
+so_cau: 2
+y: b
+trang: "trang 1"
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho biến ngẫu nhiên $X$ có hàm mật độ xác suất
+
+$$
+f(x) = \begin{cases} k(x + 5) & \text{nếu } x \in [0; 5]; \\ 0 & \text{nếu } x \notin [0; 5]. \end{cases}
+$$
+
+b. Tính kỳ vọng và phương sai của biến ngẫu nhiên $X$.
+
+<LoiGiai>
+
+**Bước 1 – hằng số.** Từ câu a, $k = \dfrac{2}{75}$.
+
+**Bước 2 – kỳ vọng.**
+
+$$
+\mathbb E X = \frac{2}{75}\int_0^5 x(x + 5)\, dx = \frac{2}{75}\left[\frac{x^3}{3} + \frac{5x^2}{2}\right]_0^5 = \frac{2}{75}\left(\frac{125}{3} + \frac{125}{2}\right) = \frac{2}{75} \cdot \frac{625}{6} = \frac{25}{9} \approx 2{,}7778 .
+$$
+
+**Bước 3 – mômen bậc hai.**
+
+$$
+\mathbb E X^2 = \frac{2}{75}\int_0^5 x^2(x + 5)\, dx = \frac{2}{75}\left[\frac{x^4}{4} + \frac{5x^3}{3}\right]_0^5 = \frac{2}{75}\left(\frac{625}{4} + \frac{625}{3}\right) = \frac{2}{75} \cdot \frac{4375}{12} = \frac{175}{18} .
+$$
+
+**Bước 4 – phương sai.**
+
+$$
+\operatorname{Var} X = \mathbb E X^2 - (\mathbb E X)^2 = \frac{175}{18} - \frac{625}{81} = \frac{1575 - 1250}{162} = \frac{325}{162} \approx 2{,}0062 .
+$$
+
+**Kiểm tra hợp lý.** Mật độ tăng dần trên $[0; 5]$ nên kỳ vọng phải lớn hơn điểm giữa $2{,}5$: đúng, $2{,}7778$.
+
+</LoiGiai>
