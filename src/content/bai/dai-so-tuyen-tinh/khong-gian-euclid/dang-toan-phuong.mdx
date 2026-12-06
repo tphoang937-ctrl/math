@@ -86,7 +86,7 @@ Nếu $A$ đối xứng, $Au = \lambda u$, $Av = \mu v$ và $\lambda \ne \mu$ th
 Ma trận vuông thực $A$ là ma trận đối xứng **khi và chỉ khi** tồn tại ma trận trực giao $Q$ và ma trận chéo $\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ sao cho
 
 $$
-A = Q\Lambda Q^T \qquad (\text{tương đương } Q^TAQ = \Lambda).
+A = Q\Lambda Q^T \qquad (\iff Q^TAQ = \Lambda).
 $$
 
 Khi đó $\lambda_i$ là các trị riêng của $A$ (kể cả bội) và cột $q_i$ của $Q$ là vectơ riêng đơn vị ứng với $\lambda_i$. Nói cách khác: $\mathbb R^n$ có một cơ sở trực chuẩn gồm toàn vectơ riêng của $A$.
@@ -248,7 +248,7 @@ $A$ đối xứng xác định dương $\iff$ mọi trị riêng của $A$ dươ
 Với $A$ đối xứng có trị riêng $\lambda_1 \ge \dots \ge \lambda_n$:
 
 $$
-\lambda_n\|x\|^2 \le x^TAx \le \lambda_1\|x\|^2 \quad \text{với mọi } x,
+\lambda_n\|x\|^2 \le x^TAx \le \lambda_1\|x\|^2 \qquad \forall x \in \mathbb R^n,
 $$
 
 nên $\max_{\|x\| = 1} x^TAx = \lambda_1$, đạt tại $x = \pm q_1$, và $\min_{\|x\| = 1} x^TAx = \lambda_n$, đạt tại $x = \pm q_n$.

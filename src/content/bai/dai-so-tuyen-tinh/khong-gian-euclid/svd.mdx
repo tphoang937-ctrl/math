@@ -184,7 +184,7 @@ $\|A\|_F^2 = \sigma_1^2 + \dots + \sigma_r^2$.
 
 </TinhChat>
 
-*Chứng minh.* $\|A\|_F^2 = \sum_j\|\text{cột } j\|^2 = \operatorname{tr}(A^TA)$ = tổng các trị riêng của $A^TA$ = $\sum\sigma_i^2$. $\square$
+*Chứng minh.* $\|A\|_F^2$ bằng tổng bình phương độ dài các cột $a_j$, tức $\sum_j a_j^Ta_j = \operatorname{tr}(A^TA)$, bằng tổng các trị riêng của $A^TA$ = $\sum\sigma_i^2$. $\square$
 
 <DinhLy tieu_de="Eckart–Young">
 
@@ -213,8 +213,10 @@ Lưu $A_k$ chỉ cần $k$ vectơ $u_i$ ($km$ số), $k$ vectơ $v_i$ ($kn$ số
 Cho dữ liệu gồm $n$ mẫu, mỗi mẫu có $p$ đặc trưng, xếp thành ma trận $X$ cỡ $n \times p$ (hàng $i$ là mẫu $x_i^T$). Trừ mỗi cột cho trung bình cột được ma trận **đã trừ trung bình** $X_c$, và **ma trận hiệp phương sai mẫu**
 
 $$
-S = \frac{1}{n - 1}X_c^TX_c \quad (\text{đối xứng, nửa xác định dương}).
+S = \frac{1}{n - 1}X_c^TX_c.
 $$
+
+Ma trận $S$ đối xứng và nửa xác định dương.
 
 Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x_i \cdot w$ bằng $w^TSw$ (xem bài tập 10 của bài dạng toàn phương).
 
@@ -337,7 +339,7 @@ $S$ có $\operatorname{tr} = 7$, $\det = 6$: $\lambda_1 = 6$, $\lambda_2 = 1$. V
 - Điểm số trên PC1: $X_cw_1 = \frac{1}{\sqrt5}(-8, -2, 0, 4, 6)$. Kiểm tra: phương sai mẫu $\frac{1}{4} \cdot \frac{64 + 4 + 0 + 16 + 36}{5} = \frac{120}{20} = 6 = \lambda_1$.
 - Theo SVD: $X_c$ có giá trị kỳ dị $\sigma_k = \sqrt{(n - 1)\lambda_k}$, tức $\sigma_1 = \sqrt{24} = 2\sqrt6$, $\sigma_2 = 2$; vectơ kỳ dị phải chính là $w_1, w_2$.
 
-Giảm từ 2 chiều xuống 1 chiều: thay mỗi điểm bằng một số (điểm số PC1), và tái tạo $\bar x + (\text{điểm số})\,w_1$ mất đúng $\frac17$ phương sai.
+Giảm từ 2 chiều xuống 1 chiều: thay mỗi điểm bằng một số (điểm số PC1), và tái tạo mỗi điểm bằng $\bar x + t_iw_1$ ($t_i$ là điểm số) mất đúng $\frac17$ phương sai.
 
 </ViDu>
 

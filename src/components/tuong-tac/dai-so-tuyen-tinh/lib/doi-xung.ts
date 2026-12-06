@@ -299,7 +299,7 @@ function boSungTrucChuan(cot: (number[] | null)[], m: number): number[][] {
   return cot.map((x) => {
     if (x) return x;
     for (; e < m; e++) {
-      let w = Array.from({ length: m }, (_, i) => (i === e ? 1 : 0));
+      let w: number[] = Array.from({ length: m }, (_, i) => (i === e ? 1 : 0));
       for (const u of [...co, ...kq]) {
         const k = u.reduce((s, ui, i) => s + ui * w[i]!, 0);
         w = w.map((wi, i) => wi - k * u[i]!);
