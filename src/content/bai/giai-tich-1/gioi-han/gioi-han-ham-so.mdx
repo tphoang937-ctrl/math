@@ -1,9 +1,9 @@
 ---
-mo_ta: Giới hạn của hàm số tại một điểm – từ trực giác "x tiến tới a" tới định nghĩa ε–δ, giới hạn một phía và giới hạn không tồn tại.
-thoi_luong: 60
+mo_ta: Giới hạn của hàm số tại một điểm và tại vô cực – từ trực giác "x tiến tới a" tới định nghĩa ε–δ, tiêu chuẩn dãy, giới hạn một phía, phép toán và nguyên lý kẹp.
+thoi_luong: 90
 nguon:
-  - tai_lieu: giu-cho-giai-tich-1
-    vi_tri: "Chương Giới hạn và liên tục của hàm số – mục Giới hạn hàm số (chờ đối chiếu danh mục Drive)"
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương III, §1 Giới hạn hàm số (tr. 83–107)"
 cap_nhat: 2026-12-06
 ---
 
@@ -72,6 +72,34 @@ $\displaystyle\lim_{x\to a} f(x) = +\infty$ nếu $\forall M > 0\ \exists \delta
 
 </DinhNghia>
 
+<DinhNghia tieu_de="giới hạn tại vô cực">
+
+Cho $f$ xác định trên một khoảng $(c; +\infty)$. Ta viết $\displaystyle\lim_{x\to+\infty} f(x) = L$ nếu
+$$\forall \varepsilon > 0,\ \exists M > 0:\ \forall x > M \ \Longrightarrow\ |f(x) - L| < \varepsilon .$$
+Tương tự cho $x \to -\infty$ (thay $x > M$ bằng $x < -M$). Vai trò của "$x$ đủ gần $a$" nay là "$x$ đủ lớn", giống hệt giới hạn dãy số khi $n \to +\infty$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="phép toán trên giới hạn">
+
+Nếu $\lim_{x\to a} f(x) = A$ và $\lim_{x\to a} g(x) = B$ (hữu hạn) thì
+$\lim (f \pm g) = A \pm B$, $\lim (fg) = AB$, và $\lim \dfrac fg = \dfrac AB$ khi $B \ne 0$.
+Kết quả vẫn đúng khi $a$ được thay bằng $a^\pm$ hoặc $\pm\infty$.
+
+</DinhLy>
+
+<DinhLy tieu_de="nguyên lý kẹp">
+
+Nếu $g(x) \le f(x) \le h(x)$ trên một lân cận thủng của $a$ và $\lim_{x\to a} g(x) = \lim_{x\to a} h(x) = L$ thì $\lim_{x\to a} f(x) = L$.
+
+</DinhLy>
+
+<LuuY tieu_de="các dạng vô định">
+
+Phép toán trên giới hạn **không** áp dụng được cho bảy dạng $\frac00$, $\frac\infty\infty$, $0\cdot\infty$, $\infty - \infty$, $1^\infty$, $0^0$, $\infty^0$. Gặp chúng phải biến đổi trước: rút gọn, nhân liên hợp, chia cho số hạng trội, hoặc dùng các giới hạn cơ bản ở bài sau.
+
+</LuuY>
+
 ## Ví dụ
 
 <ViDu tieu_de="chứng minh bằng ε–δ cho hàm bậc nhất">
@@ -118,6 +146,24 @@ Lấy $x_n = \dfrac{1}{n\pi} \to 0$ thì $\sin\dfrac{1}{x_n} = \sin(n\pi) = 0 \t
 <ViDu tieu_de="chỉ xét được một phía">
 
 $f(x) = \sqrt{x}$ chỉ xác định khi $x \ge 0$. Với $\varepsilon > 0$, chọn $\delta = \varepsilon^2$: nếu $0 < x < \delta$ thì $\sqrt{x} < \sqrt{\delta} = \varepsilon$. Vậy $\lim_{x\to0^+}\sqrt x = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="giới hạn tại vô cực: chia cho số hạng trội">
+
+Tính $\displaystyle\lim_{x\to+\infty}\frac{3x^2 - x + 7}{2x^2 + 5}$.
+
+Dạng $\frac\infty\infty$. Chia tử và mẫu cho $x^2$ (luỹ thừa cao nhất của mẫu):
+$$\frac{3x^2 - x + 7}{2x^2 + 5} = \frac{3 - \frac1x + \frac{7}{x^2}}{2 + \frac{5}{x^2}} \to \frac{3 - 0 + 0}{2 + 0} = \frac32 .$$
+Đây cũng là đường tiệm cận ngang $y = \tfrac32$ của đồ thị.
+
+</ViDu>
+
+<ViDu tieu_de="nguyên lý kẹp tại vô cực">
+
+Tính $\displaystyle\lim_{x\to+\infty}\frac{\sin x}{x}$.
+
+Với $x > 0$: $-\dfrac1x \le \dfrac{\sin x}{x} \le \dfrac1x$ và cả hai biên tiến về $0$. Theo nguyên lý kẹp, giới hạn bằng $0$. So sánh: tại $x \to 0$ thì $\frac{\sin x}{x} \to 1$ (bài sau). Cùng một biểu thức, điểm tiến tới khác nhau cho giới hạn khác nhau.
 
 </ViDu>
 
@@ -197,6 +243,25 @@ $$
 
 </BaiTap>
 
+<BaiTap id="bt-9" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to-\infty}\frac{2x^3 - x + 1}{5x^3 + 4x^2}$.
+
+<DapSo gia_tri="2/5" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\frac\infty\infty$; luỹ thừa cao nhất ở mẫu là $x^3$. Chia tử và mẫu cho $x^3$ ($x \ne 0$):
+$$\frac{2x^3 - x + 1}{5x^3 + 4x^2} = \frac{2 - \frac{1}{x^2} + \frac{1}{x^3}}{5 + \frac4x}.$$
+
+**Bước 2.** Khi $x \to -\infty$: $\frac{1}{x^2} \to 0$, $\frac1{x^3} \to 0$, $\frac4x \to 0$. Dấu của $x$ không ảnh hưởng vì các số hạng này đều tiến về $0$.
+
+**Kết luận.** Giới hạn bằng $\dfrac25$.
+
+</LoiGiai>
+
+</BaiTap>
+
 <BaiTap id="bt-5" muc="van-dung">
 
 Với $f(x) = 3x - 2$, $a = 1$, $L = 1$ và $\varepsilon = 0{,}06$, tìm $\delta$ **lớn nhất** sao cho $0<|x-1|<\delta \Rightarrow |f(x) - 1| < \varepsilon$.
@@ -234,6 +299,27 @@ Do đó $|x^2 - 9| = |x-3||x+3| < \dfrac{\varepsilon}{7}\cdot 7 = \varepsilon$. 
 
 </BaiTap>
 
+<BaiTap id="bt-10" muc="van-dung">
+
+Chứng minh bằng định nghĩa ε–δ: $\displaystyle\lim_{x\to 2}\frac1x = \frac12$.
+
+<LoiGiai>
+
+**Phân tích.** $\left|\dfrac1x - \dfrac12\right| = \dfrac{|x-2|}{2|x|}$. Lần này thừa số cần chặn nằm ở **mẫu**: phải chặn $|x|$ từ **dưới**. Nếu $|x-2| < 1$ thì $1 < x < 3$, nên $|x| > 1$ và $\dfrac{1}{2|x|} < \dfrac12$.
+
+**Chứng minh.** Cho $\varepsilon > 0$, chọn $\delta = \min\{1, 2\varepsilon\}$. Khi $0 < |x - 2| < \delta$:
+
+- vì $\delta \le 1$ nên $x > 1$, do đó $\dfrac{1}{2|x|} < \dfrac12$;
+- vì $\delta \le 2\varepsilon$ nên $|x-2| < 2\varepsilon$.
+
+Vậy $\left|\dfrac1x - \dfrac12\right| < 2\varepsilon\cdot\dfrac12 = \varepsilon$.
+
+Lưu ý: không chặn được nếu cho $x$ lại gần $0$; điều kiện $\delta \le 1$ chính là để tránh điều đó.
+
+</LoiGiai>
+
+</BaiTap>
+
 <BaiTap id="bt-7" muc="van-dung-cao">
 
 Chứng minh $\displaystyle\lim_{x\to 0}\cos\frac1x$ không tồn tại.
@@ -261,6 +347,27 @@ Chứng minh $\displaystyle\lim_{x\to 0} x\sin\frac1x = 0$ (dù $\sin\frac1x$ kh
 **Bước 2.** Cho $\varepsilon > 0$, chọn $\delta = \varepsilon$. Khi $0 < |x| < \delta$ thì $\left|x\sin\frac1x\right| \le |x| < \varepsilon$.
 
 **Bước 3.** Theo định nghĩa, giới hạn bằng $0$. (Đây là nguyên lý kẹp: $-|x| \le x\sin\frac1x \le |x|$ và hai biên đều tiến về $0$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Kí hiệu $\lfloor t \rfloor$ là phần nguyên của $t$ (số nguyên lớn nhất không vượt quá $t$). Tính $\displaystyle\lim_{x\to 0} x\left\lfloor \frac1x \right\rfloor$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Với mọi $t$: $t - 1 < \lfloor t \rfloor \le t$. Áp dụng với $t = \frac1x$:
+$$\frac1x - 1 < \left\lfloor\frac1x\right\rfloor \le \frac1x .$$
+
+**Bước 2 (bên phải, $x > 0$).** Nhân với $x > 0$, chiều bất đẳng thức giữ nguyên: $1 - x < x\lfloor\frac1x\rfloor \le 1$. Hai biên tiến về $1$ khi $x \to 0^+$, nên theo nguyên lý kẹp giới hạn phải bằng $1$.
+
+**Bước 3 (bên trái, $x < 0$).** Nhân với $x < 0$, chiều bất đẳng thức **đổi**: $1 \le x\lfloor\frac1x\rfloor < 1 - x$. Hai biên tiến về $1$ khi $x \to 0^-$, nên giới hạn trái cũng bằng $1$.
+
+**Kết luận.** Hai giới hạn một phía bằng nhau nên $\lim_{x\to0} x\lfloor\frac1x\rfloor = 1$, dù hàm này nhảy bậc vô số lần gần $0$.
 
 </LoiGiai>
 
