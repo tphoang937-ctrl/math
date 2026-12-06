@@ -1,0 +1,58 @@
+---
+de_thi: dai-so-tuyen-tinh/ck-2024-2025-hk1-01
+so_cau: 2
+y: b
+diem: 2.5
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Cho hệ phương trình
+
+$$
+\begin{cases} 2x_1 + mx_2 + 5x_3 = -3 \\ 3x_1 - 2x_2 + 4mx_3 = -8 \\ x_1 + 4x_2 + 6x_3 = 2 \end{cases}
+$$
+
+trong đó $m$ là tham số.
+
+b) Xác định tất cả các giá trị của $m$ sao cho hệ phương trình trên vô nghiệm.
+
+*(Điểm 2,5 ghi trên đề là của cả câu 2, gồm ý a và ý b.)*
+
+<LoiGiai>
+
+**Bước 1.** Đưa phương trình 3 lên đầu, rồi khử cột 1:
+
+$$
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 2 & m & 5 & -3 \\ 3 & -2 & 4m & -8 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 0 & m - 8 & -7 & -7 \\ 0 & -14 & 4m - 18 & -14 \end{array}\right).
+$$
+
+**Bước 2.** Hàng 3 có hệ số hằng ở cột 2; chia nó cho $-2$ rồi đổi lên trên:
+
+$$
+\xrightarrow{h_3 \to -\frac12 h_3,\ h_2 \leftrightarrow h_3}
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 0 & 7 & 9 - 2m & 7 \\ 0 & m - 8 & -7 & -7 \end{array}\right).
+$$
+
+**Bước 3.** Thay $h_3$ bằng $7h_3 - (m - 8)h_2$ (hệ số $7 \ne 0$):
+
+- cột 3: $7 \cdot (-7) - (m - 8)(9 - 2m) = -49 + 2m^2 - 25m + 72 = 2m^2 - 25m + 23 = (m - 1)(2m - 23)$;
+- vế phải: $7 \cdot (-7) - 7(m - 8) = 7 - 7m = -7(m - 1)$.
+
+$$
+\longrightarrow
+\left(\begin{array}{ccc|c} 1 & 4 & 6 & 2 \\ 0 & 7 & 9 - 2m & 7 \\ 0 & 0 & (m - 1)(2m - 23) & -7(m - 1) \end{array}\right).
+$$
+
+**Bước 4 (biện luận).**
+
+- $m \ne 1$ và $m \ne \tfrac{23}{2}$: $r(A) = r(\bar A) = 3$, nghiệm duy nhất.
+- $m = 1$: hàng 3 toàn 0, $r(A) = r(\bar A) = 2$, vô số nghiệm (khớp với ý a).
+- $m = \tfrac{23}{2}$: hàng 3 thành $\left(0\ \ 0\ \ 0 \mid -\tfrac{147}{2}\right)$, $r(A) = 2 < r(\bar A) = 3$, vô nghiệm.
+
+**Kết luận.** Hệ vô nghiệm khi và chỉ khi $m = \tfrac{23}{2}$.
+
+</LoiGiai>
