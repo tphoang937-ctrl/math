@@ -11,6 +11,7 @@ import {
   dayCung,
   catTuyen,
   uocLuongBac,
+  bacHoiQuy,
 } from '../../../src/components/tuong-tac/giai-tich-so/lib/tim-nghiem';
 
 const SQRT2 = Math.SQRT2;
@@ -160,5 +161,24 @@ describe('dây cung và cát tuyến', () => {
   it('ước lượng bậc của chia đôi trung bình ≈ 1 (tỷ số 1/2)', () => {
     const e = Array.from({ length: 12 }, (_, n) => 2 ** -n);
     expect(uocLuongBac(e).every((p) => Math.abs(p - 1) < 1e-12)).toBe(true);
+  });
+});
+
+describe('bậc hội tụ theo hồi quy log|eₙ₊₁| theo log|eₙ|', () => {
+  it('dãy eₙ₊₁ = C·eₙ^p cho đúng p', () => {
+    const e = [0.1];
+    for (let i = 0; i < 4; i++) e.push(0.5 * e.at(-1)! ** 2);
+    expect(bacHoiQuy(e)).toBeCloseTo(2, 10);
+    const g = Array.from({ length: 20 }, (_, n) => 0.3 * 0.7 ** n);
+    expect(bacHoiQuy(g)).toBeCloseTo(1, 10);
+  });
+  it('chia đôi trên x³ − 2x − 5: sai số dao động nhưng độ dốc chung ≈ 1', () => {
+    const goc = 2.0945514815423265;
+    const e = chiaDoi((x) => x ** 3 - 2 * x - 5, 2, 3, { soBuoc: 40 }).buoc.map((b) => Math.abs(b.c - goc));
+    expect(bacHoiQuy(e)).toBeGreaterThan(0.8);
+    expect(bacHoiQuy(e)).toBeLessThan(1.2);
+  });
+  it('bỏ qua sai số đã chạm sai số máy (≤ 1e-13) và cần ít nhất 2 cặp', () => {
+    expect(bacHoiQuy([0.1, 1e-3, 1e-15, 0])).toBeNaN();
   });
 });
