@@ -1,5 +1,5 @@
 ---
-bai: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat]
+bai: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat, xac-suat/vecto-ngau-nhien/hiep-phuong-sai]
 muc: van-dung-cao
 loai_loi_giai: tu-soan
 bo_de: bo-002
@@ -21,5 +21,11 @@ $$\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \le a - ab = a(1 - b).$$
 **Bước 4 – bất đẳng thức AM–GM.** $a(1 - a) = \tfrac14 - \left(a - \tfrac12\right)^2 \le \tfrac14$.
 
 **Kết luận.** $\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \le \tfrac14$. Dấu bằng xảy ra chẳng hạn khi $A = B$ và $\mathbb P(A) = \tfrac12$.
+
+**Cách khác (hiệp phương sai).** Với biến chỉ thị $\mathbf 1_A$, $\mathbf 1_B$ ta có $\mathbb E(\mathbf 1_A \mathbf 1_B) = \mathbb P(AB)$, nên $\mathbb P(AB) - \mathbb P(A)\mathbb P(B) = \operatorname{cov}(\mathbf 1_A, \mathbf 1_B)$. Theo bất đẳng thức Cauchy–Schwarz,
+
+$$\operatorname{cov}(\mathbf 1_A, \mathbf 1_B) \le \sqrt{\operatorname{Var}\mathbf 1_A \cdot \operatorname{Var}\mathbf 1_B} = \sqrt{a(1 - a)\, b(1 - b)} \le \sqrt{\tfrac14 \cdot \tfrac14} = \tfrac14 .$$
+
+Cách này cho thêm chặn dưới $\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \ge -\tfrac14$.
 
 </LoiGiai>
