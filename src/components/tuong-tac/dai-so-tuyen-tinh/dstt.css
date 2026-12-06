@@ -37,3 +37,5 @@
 .dstt-toa-do .tt-number span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .dstt-toa-do .tt-number input { width: 3.6em; }
 .tt-controls .dstt-toa-do { grid-column: 1 / -1; }
+.dstt-hai-khung { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px; }
+.dstt-hai-khung .dstt-3d { max-width: 380px; }
