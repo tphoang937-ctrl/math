@@ -25,7 +25,7 @@ describe('HinhCauMetric', () => {
   it('metric d∞: hình cầu là hình vuông, điểm vẫn ở trong', () => {
     render(<HinhCauMetric />);
     fireEvent.change(screen.getByLabelText('Metric'), { target: { value: 'inf' } });
-    expect(screen.getByText(/hình vuông/)).toBeTruthy();
+    expect(screen.getByText(/hình cầu đơn vị là hình vuông/)).toBeTruthy();
     expect(screen.getByText(/nằm trong hình cầu đơn vị/)).toBeTruthy();
   });
 });
