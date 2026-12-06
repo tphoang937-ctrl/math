@@ -1,0 +1,430 @@
+---
+mo_ta: Các giới hạn cơ bản (sin x/x, số e, logarit, mũ, luỹ thừa), vô cùng bé và vô cùng lớn, so sánh bậc, thay tương đương trong tích và thương, khử dạng 1^∞.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương III, §1 Giới hạn hàm số (tr. 83–107); §6 Giới hạn và tính liên tục của hàm lượng giác, lượng giác ngược (tr. 131–132)"
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương II, §5 Tính chất của hàm mũ và hàm logarit (tr. 63–65)"
+cap_nhat: 2026-12-06
+---
+
+import VoCungBeTuongDuong from '../../../../components/tuong-tac/giai-tich-1/VoCungBeTuongDuong.astro';
+
+## Trực giác
+
+Phóng to đồ thị $y = \sin x$ quanh gốc toạ độ: càng phóng to, đường cong càng giống đường thẳng $y = x$.
+Nói cách khác, khi $x$ rất nhỏ thì $\sin x \approx x$, và sai lệch nhỏ hơn hẳn chính $x$. Điều này được viết gọn là
+$$\lim_{x\to0}\frac{\sin x}{x} = 1 .$$
+
+Rất nhiều hàm có tính chất như vậy: gần $0$ thì $\tan x$, $\ln(1+x)$, $e^x - 1$, $\arctan x$ đều "trông như" $x$;
+còn $1 - \cos x$ trông như $\frac{x^2}{2}$. Các đại lượng tiến về $0$ như thế gọi là **vô cùng bé**. Hai vô cùng bé
+có tỉ số tiến về $1$ gọi là **tương đương**.
+
+Điểm mạnh của ý tưởng này là: trong một **tích** hay **thương**, ta được thay mỗi vô cùng bé bằng một vô cùng bé
+tương đương đơn giản hơn mà giới hạn không đổi. Phần lớn câu giới hạn trong đề thi của học phần được giải theo cách
+đó, cùng với một mẹo cho dạng $1^\infty$: lấy logarit.
+
+## Minh hoạ tương tác
+
+Chọn một cặp vô cùng bé $\alpha(x)$, $\beta(x)$ rồi kéo thanh "cửa sổ" để thu nhỏ khoảng $|x| \le w$ quanh $0$.
+Đồ thị trên vẽ $\alpha$ (nét liền) và $\beta$ (nét đứt); đồ thị dưới vẽ tỉ số $\alpha/\beta$ cùng dải quanh giới hạn.
+Khi $w$ nhỏ dần, hai đường cong trên chồng khít lên nhau và tỉ số dồn về $1$. Hãy thử cặp "$1 - \cos x$ so với $x^2$":
+hai đường cong cùng dạng parabol nhưng tỉ số dồn về $\frac12$, không phải $1$. Cuối cùng thử cặp $\tan x - \sin x$:
+nó nhỏ hơn rất nhiều so với $x$, cỡ $\frac{x^3}{2}$.
+
+<VoCungBeTuongDuong preset="sin" />
+
+## Định nghĩa
+
+### Các giới hạn cơ bản
+
+<DinhLy tieu_de="giới hạn lượng giác cơ bản">
+
+$$\lim_{x\to0}\frac{\sin x}{x} = 1 .$$
+
+</DinhLy>
+
+Ý chứng minh: với $0 < x < \frac\pi2$, so sánh diện tích tam giác, hình quạt và tam giác lớn trên đường tròn đơn vị cho
+$\sin x < x < \tan x$, tức $\cos x < \dfrac{\sin x}{x} < 1$. Vì $\cos x \to 1$, theo nguyên lý kẹp giới hạn phải bằng $1$;
+hàm $\frac{\sin x}{x}$ chẵn nên giới hạn trái cũng vậy.
+
+<DinhLy tieu_de="giới hạn liên quan tới số e">
+
+$$\lim_{x\to\pm\infty}\left(1 + \frac1x\right)^x = e, \qquad \lim_{t\to0}(1 + t)^{1/t} = e .$$
+
+</DinhLy>
+
+Công thức đầu mở rộng giới hạn của dãy $\left(1 + \frac1n\right)^n \to e$ ở bài 2.3 cho biến liên tục; công thức thứ hai
+có được bằng cách đặt $t = \frac1x$.
+
+<HeQua tieu_de="các giới hạn suy ra">
+
+Khi $x \to 0$:
+
+$$
+\frac{\ln(1+x)}{x} \to 1, \qquad \frac{e^x - 1}{x} \to 1, \qquad \frac{a^x - 1}{x} \to \ln a\ (a > 0), \qquad \frac{(1+x)^\mu - 1}{x} \to \mu\ (\mu \in \mathbb R),
+$$
+
+$$
+\frac{\tan x}{x} \to 1, \qquad \frac{\arcsin x}{x} \to 1, \qquad \frac{\arctan x}{x} \to 1, \qquad \frac{1 - \cos x}{x^2} \to \frac12 .
+$$
+
+</HeQua>
+
+Ý chứng minh: $\dfrac{\ln(1+x)}{x} = \ln(1+x)^{1/x} \to \ln e = 1$ (hàm $\ln$ liên tục). Đặt $t = e^x - 1$ thì
+$x = \ln(1+t)$, nên $\dfrac{e^x-1}{x} = \dfrac{t}{\ln(1+t)} \to 1$. Với $1 - \cos x = 2\sin^2\frac x2$ ta có
+$\dfrac{1-\cos x}{x^2} = \dfrac12\left(\dfrac{\sin(x/2)}{x/2}\right)^2 \to \dfrac12$. Các công thức còn lại tương tự (đổi biến
+$t = \arcsin x$, $t = \arctan x$, hoặc viết $a^x = e^{x\ln a}$, $(1+x)^\mu = e^{\mu\ln(1+x)}$).
+
+### Vô cùng bé và vô cùng lớn
+
+<DinhNghia tieu_de="vô cùng bé, so sánh bậc">
+
+Hàm $\alpha(x)$ là **vô cùng bé** (VCB) khi $x \to a$ nếu $\lim_{x\to a}\alpha(x) = 0$ ($a$ có thể là $\pm\infty$).
+Cho $\alpha$, $\beta$ là hai VCB khi $x \to a$, $\beta(x) \ne 0$ gần $a$, và $\displaystyle\lim_{x\to a}\frac{\alpha(x)}{\beta(x)} = k$.
+
+- $k = 0$: $\alpha$ là VCB **bậc cao hơn** $\beta$, viết $\alpha = o(\beta)$.
+- $k \ne 0$ hữu hạn: $\alpha$ và $\beta$ **cùng bậc**.
+- $k = 1$: $\alpha$ và $\beta$ **tương đương**, viết $\alpha \sim \beta$.
+
+</DinhNghia>
+
+Từ các giới hạn cơ bản, khi $x \to 0$ ta có bảng tương đương thường dùng:
+
+| VCB | tương đương với |
+|---|---|
+| $\sin x$, $\tan x$, $\arcsin x$, $\arctan x$ | $x$ |
+| $\ln(1+x)$, $e^x - 1$ | $x$ |
+| $a^x - 1$ | $x\ln a$ |
+| $(1+x)^\mu - 1$ (đặc biệt $\sqrt{1+x} - 1$) | $\mu x$ (đặc biệt $\frac x2$) |
+| $1 - \cos x$ | $\frac{x^2}{2}$ |
+
+Bảng vẫn đúng khi thay $x$ bằng một VCB $u(x)$ bất kỳ: chẳng hạn $\sin 5x \sim 5x$, $\ln(1 + 4x) \sim 4x$,
+$1 - \cos 2x \sim \frac{(2x)^2}{2} = 2x^2$ khi $x \to 0$.
+
+<DinhLy tieu_de="thay tương đương trong tích và thương">
+
+Nếu $\alpha \sim \alpha_1$ và $\beta \sim \beta_1$ khi $x \to a$ thì
+$$\lim_{x\to a}\frac{\alpha(x)}{\beta(x)} = \lim_{x\to a}\frac{\alpha_1(x)}{\beta_1(x)}, \qquad \lim_{x\to a}\alpha(x) f(x) = \lim_{x\to a}\alpha_1(x) f(x),$$
+theo nghĩa vế này tồn tại thì vế kia tồn tại và bằng nhau.
+
+</DinhLy>
+
+Chứng minh một dòng: $\dfrac{\alpha}{\beta} = \dfrac{\alpha}{\alpha_1}\cdot\dfrac{\alpha_1}{\beta_1}\cdot\dfrac{\beta_1}{\beta}$, và hai thừa số ngoài tiến về $1$.
+
+<TinhChat tieu_de="ngắt bỏ VCB bậc cao">
+
+Tổng của các VCB tương đương với số hạng có **bậc thấp nhất** (nếu số hạng đó duy nhất). Ví dụ khi $x \to 0$:
+$x^2 + \sin^3 x + x^5 \sim x^2$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="vô cùng lớn">
+
+$f(x)$ là **vô cùng lớn** (VCL) khi $x \to a$ nếu $\lim_{x\to a}|f(x)| = +\infty$. So sánh bậc và tương đương của VCL
+định nghĩa giống VCB. Tổng các VCL tương đương với số hạng có **bậc cao nhất**: khi $x \to +\infty$,
+$3x^4 - 2x^2 + 7 \sim 3x^4$ và $e^x + x^{100} \sim e^x$.
+
+</DinhNghia>
+
+### Dạng $1^\infty$
+
+<DinhLy tieu_de="khử dạng 1 mũ vô cực">
+
+Nếu $u(x) \to 1$ và $v(x) \to \pm\infty$ khi $x \to a$, thì
+$$\lim_{x\to a} u(x)^{v(x)} = e^{\,\lim_{x\to a} v(x)\,\left(u(x) - 1\right)}$$
+(khi giới hạn ở số mũ tồn tại, kể cả $\pm\infty$ với quy ước $e^{+\infty} = +\infty$, $e^{-\infty} = 0$).
+
+</DinhLy>
+
+Lý do: $u^v = e^{v\ln u}$, và vì $u - 1 \to 0$ nên $\ln u = \ln\big(1 + (u-1)\big) \sim u - 1$; số mũ $v\ln u$ là một **tích**
+nên được thay tương đương.
+
+## Ví dụ
+
+<ViDu tieu_de="thay tương đương trong thương">
+
+Tính $\displaystyle\lim_{x\to0}\frac{\sin 3x}{\tan 5x}$.
+
+Khi $x \to 0$: $\sin 3x \sim 3x$ và $\tan 5x \sim 5x$. Do đó $\dfrac{\sin 3x}{\tan 5x} \sim \dfrac{3x}{5x} = \dfrac35$.
+Giới hạn bằng $\dfrac35$.
+
+</ViDu>
+
+<ViDu tieu_de="ngắt bỏ VCB bậc cao">
+
+Tính $\displaystyle\lim_{x\to0}\frac{x + \sin^2 x + \tan^3 x}{2x + x^2}$.
+
+Tử là tổng các VCB có bậc $1$, $2$, $3$ nên tử $\sim x$. Mẫu là tổng các VCB bậc $1$ và $2$ nên mẫu $\sim 2x$.
+Vậy giới hạn bằng $\lim \dfrac{x}{2x} = \dfrac12$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng 1 mũ vô cực">
+
+Tính $\displaystyle\lim_{x\to+\infty}\left(1 + \frac{2}{x}\right)^{x}$.
+
+Ở đây $u = 1 + \frac2x \to 1$, $v = x \to +\infty$. Số mũ giới hạn: $v(u - 1) = x\cdot\frac2x = 2$. Vậy giới hạn bằng $e^2$.
+
+</ViDu>
+
+<ViDu tieu_de="vô cùng lớn: hiệu hai căn">
+
+Tính $\displaystyle\lim_{x\to+\infty}\left(\sqrt{x^2 + x} - x\right)$.
+
+Dạng $\infty - \infty$, không thay tương đương trực tiếp được ($\sqrt{x^2+x} \sim x$ nhưng hiệu không về $0$!). Nhân liên hợp:
+$$\sqrt{x^2+x} - x = \frac{x}{\sqrt{x^2+x} + x} = \frac{1}{\sqrt{1 + \frac1x} + 1} \to \frac12 .$$
+
+</ViDu>
+
+<ViDu tieu_de="cẩn thận với hiệu">
+
+Tính $\displaystyle\lim_{x\to0}\frac{\tan x - \sin x}{x^3}$.
+
+Nếu thay $\tan x \sim x$ và $\sin x \sim x$ **trong hiệu** sẽ được tử bằng $0$ và kết luận sai rằng giới hạn bằng $0$.
+Cách đúng: biến hiệu thành tích, $\tan x - \sin x = \tan x\,(1 - \cos x) \sim x\cdot\dfrac{x^2}{2}$. Vậy giới hạn bằng $\dfrac12$.
+Trong minh hoạ, chọn cặp $\tan x - \sin x$ để thấy tỉ số với $\frac{x^3}{2}$ dồn về $1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{x\to0}\frac{\sin 7x}{x}$.
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Khi $x \to 0$ thì $7x \to 0$, nên $\sin 7x \sim 7x$.
+
+**Bước 2.** $\dfrac{\sin 7x}{x} \sim \dfrac{7x}{x} = 7$.
+
+**Kết luận.** Giới hạn bằng $7$. Cách khác: $\dfrac{\sin 7x}{x} = 7\cdot\dfrac{\sin 7x}{7x} \to 7\cdot 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Khi $x \to 0$, khẳng định nào **đúng**?
+
+<TracNghiem lua_chon={["1 − cos x ~ x²", "1 − cos x ~ x²/2", "ln(1 + 2x) ~ x", "e^(3x) − 1 ~ x"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Từ $\dfrac{1 - \cos x}{x^2} \to \dfrac12$ suy ra $\dfrac{1-\cos x}{x^2/2} \to 1$, tức $1 - \cos x \sim \dfrac{x^2}{2}$. Khẳng định thứ hai đúng, khẳng định thứ nhất sai (tỉ số về $\frac12$, chỉ cùng bậc).
+
+**Bước 2.** $\ln(1 + 2x) \sim 2x$, không tương đương với $x$ (tỉ số về $2$). Tương tự $e^{3x} - 1 \sim 3x$.
+
+**Kết luận.** Chỉ có $1 - \cos x \sim \frac{x^2}{2}$ đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to0}\frac{e^{2x} - 1}{\ln(1 + 3x)}$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** Khi $x \to 0$: $e^{2x} - 1 \sim 2x$ và $\ln(1 + 3x) \sim 3x$.
+
+**Bước 2 (thay trong thương).** $\dfrac{e^{2x}-1}{\ln(1+3x)} \sim \dfrac{2x}{3x} = \dfrac23$.
+
+**Kết luận.** Giới hạn bằng $\dfrac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to0}\frac{1 - \cos 4x}{x\sin x}$.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $1 - \cos 4x \sim \dfrac{(4x)^2}{2} = 8x^2$ và $x\sin x \sim x\cdot x = x^2$.
+
+**Bước 2.** $\dfrac{1-\cos 4x}{x\sin x} \sim \dfrac{8x^2}{x^2} = 8$.
+
+**Kết luận.** Giới hạn bằng $8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x} - 1}{\sin 2x}$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** $\sqrt{1+x} - 1 = (1+x)^{1/2} - 1 \sim \dfrac12 x$ (công thức $(1+x)^\mu - 1 \sim \mu x$ với $\mu = \frac12$).
+
+**Bước 2.** $\sin 2x \sim 2x$.
+
+**Bước 3.** Giới hạn bằng $\lim\dfrac{x/2}{2x} = \dfrac14$. Kiểm tra bằng cách nhân liên hợp: $\dfrac{\sqrt{1+x}-1}{\sin 2x} = \dfrac{x}{(\sqrt{1+x}+1)\sin 2x} \to \dfrac{1}{2\cdot 2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to+\infty}\left(1 + \frac3x\right)^{2x}$.
+
+<DapSo gia_tri="e^6" />
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $u = 1 + \frac3x \to 1$, $v = 2x \to +\infty$: dạng $1^\infty$.
+
+**Bước 2.** Số mũ giới hạn: $v(u-1) = 2x\cdot\dfrac3x = 6$.
+
+**Kết luận.** Giới hạn bằng $e^6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0}(\cos x)^{1/x^2}$.
+
+<DapSo gia_tri="e^(-1/2)" />
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $u = \cos x \to 1$, $v = \frac1{x^2} \to +\infty$: dạng $1^\infty$.
+
+**Bước 2.** $v(u - 1) = \dfrac{\cos x - 1}{x^2} = -\dfrac{1 - \cos x}{x^2} \to -\dfrac12$.
+
+**Kết luận.** Giới hạn bằng $e^{-1/2} = \dfrac{1}{\sqrt e}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0}\frac{x^2 + \sin^3 x + \ln(1 + x^4)}{1 - \cos x}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (tử).** $\sin^3 x \sim x^3$ và $\ln(1 + x^4) \sim x^4$ là VCB bậc cao hơn $x^2$. Ngắt bỏ chúng: tử $\sim x^2$.
+
+**Bước 2 (mẫu).** $1 - \cos x \sim \dfrac{x^2}{2}$.
+
+**Bước 3.** Giới hạn bằng $\lim\dfrac{x^2}{x^2/2} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to+\infty}\left(x - \sqrt{x^2 - 4x}\right)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\infty - \infty$. Nhân và chia cho biểu thức liên hợp $x + \sqrt{x^2 - 4x}$ (dương khi $x > 4$):
+$$x - \sqrt{x^2-4x} = \frac{x^2 - (x^2 - 4x)}{x + \sqrt{x^2-4x}} = \frac{4x}{x + \sqrt{x^2 - 4x}}.$$
+
+**Bước 2.** Chia tử và mẫu cho $x > 0$: $\dfrac{4}{1 + \sqrt{1 - \frac4x}} \to \dfrac{4}{1 + 1} = 2$.
+
+**Kết luận.** Giới hạn bằng $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tính $\displaystyle\lim_{x\to0}\frac{e^{x} - e^{\sin x}}{x - \sin x}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (biến hiệu thành tích).** $e^x - e^{\sin x} = e^{\sin x}\left(e^{x - \sin x} - 1\right)$.
+
+**Bước 2.** Đặt $u = x - \sin x$. Khi $x \to 0$ thì $u \to 0$ và $u \ne 0$ với $x \ne 0$ (vì $|\sin x| < |x|$). Do đó $e^{u} - 1 \sim u$.
+
+**Bước 3.** $\dfrac{e^x - e^{\sin x}}{x - \sin x} = e^{\sin x}\cdot\dfrac{e^u - 1}{u} \to e^0 \cdot 1 = 1$.
+
+**Kết luận.** Giới hạn bằng $1$. Thay tương đương trực tiếp $e^x \sim e^{\sin x}$ trong hiệu sẽ cho dạng vô nghĩa $\frac{0}{0}$; mấu chốt là đặt thừa số chung.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Tính $\displaystyle\lim_{x\to0}\left(\frac{2^x + 3^x}{2}\right)^{1/x}$.
+
+<DapSo gia_tri="sqrt(6)" />
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $u = \dfrac{2^x + 3^x}{2} \to \dfrac{1 + 1}{2} = 1$ và $v = \dfrac1x \to \pm\infty$: dạng $1^\infty$.
+
+**Bước 2.** $v(u - 1) = \dfrac{1}{x}\cdot\dfrac{(2^x - 1) + (3^x - 1)}{2} = \dfrac12\left(\dfrac{2^x-1}{x} + \dfrac{3^x-1}{x}\right)$.
+
+**Bước 3.** Dùng $\dfrac{a^x - 1}{x} \to \ln a$: số mũ tiến về $\dfrac{\ln 2 + \ln 3}{2} = \ln\sqrt6$. Giới hạn này giống nhau khi $x \to 0^+$ và $x \to 0^-$.
+
+**Kết luận.** Giới hạn bằng $e^{\ln\sqrt6} = \sqrt6$, tức trung bình nhân của $2$ và $3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="thay tương đương trong tổng hoặc hiệu">
+
+Định lý thay thế chỉ áp dụng cho **tích và thương**. Với $\tan x - \sin x$, thay cả hai bằng $x$ cho $0$, trong khi thực ra $\tan x - \sin x \sim \frac{x^3}{2}$. Muốn thay, hãy biến hiệu thành tích trước, hoặc dùng khai triển Taylor (chương 4).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng bảng tương đương ở sai điểm">
+
+$\sin x \sim x$ chỉ đúng khi $x \to 0$. Khi $x \to +\infty$, $\sin x$ không phải VCB và $\frac{\sin x}{x} \to 0$, không phải $1$. Trước khi thay, kiểm tra đại lượng cần thay có thật sự tiến về $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng 1 mũ vô cực bằng 1">
+
+$1^\infty$ là dạng vô định: $\left(1 + \frac2x\right)^x \to e^2$, không phải $1$. Cơ số chỉ **tiến tới** $1$, và số mũ khổng lồ khuếch đại phần lệch nhỏ đó.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm dạng vô cực mũ 0 với 1 mũ vô cực">
+
+$(1+x)^{1/x}$ khi $x \to +\infty$ là dạng $\infty^0$, không phải $1^\infty$; giới hạn bằng $1$, không phải $e$. Công thức $(1 + t)^{1/t} \to e$ chỉ dùng khi $t \to 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="thay tương đương ở số mũ">
+
+Khi $x \to +\infty$, $x^2 + x \sim x^2$ nhưng $\dfrac{e^{x^2+x}}{e^{x^2}} = e^x \to +\infty$: hai VCL tương đương không cho hai hàm mũ tương đương. Ở số mũ cần **hiệu** tiến về $0$, không chỉ tỉ số tiến về $1$.
+
+</SaiLam>
