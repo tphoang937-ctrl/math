@@ -144,7 +144,7 @@ Với mọi $x \in \mathbb R$ có $n \in \mathbb N^*$ sao cho $n > x$. Tương �
 
 </DinhLy>
 
-*Chứng minh.* Giả sử ngược lại: có $x$ với $n \le x$ với mọi $n \in \mathbb N^*$. Khi đó $\mathbb N^*$ khác rỗng, bị chặn trên, nên có $s = \sup \mathbb N^*$. Vì $s - 1 < s$, $s - 1$ không là chặn trên: có $n \in \mathbb N^*$ với $n > s - 1$. Nhưng khi đó $n + 1 \in \mathbb N^*$ và $n + 1 > s$, trái với $s$ là chặn trên. Dạng thứ hai: áp dụng dạng thứ nhất cho $x = \dfrac1\varepsilon$ được $n > \dfrac1\varepsilon$, tức $\dfrac1n < \varepsilon$ (Tính chất 4). $\blacksquare$
+*Chứng minh.* Giả sử ngược lại: có $x$ với $n \le x$ với mọi $n \in \mathbb N^*$. Khi đó $\mathbb N^*$ khác rỗng, bị chặn trên, nên có $s = \sup \mathbb N^*$. Vì $s - 1 < s$, $s - 1$ không là chặn trên: có $n \in \mathbb N^*$ với $n > s - 1$. Nhưng khi đó $n + 1 \in \mathbb N^*$ và $n + 1 > s$, trái với $s$ là chặn trên. Dạng thứ hai: áp dụng dạng thứ nhất cho $x = \frac1\varepsilon$ được $n > \frac1\varepsilon$, tức $\frac1n < \varepsilon$ (Tính chất 4). $\blacksquare$
 
 <LuuY tieu_de="Archimedes không hiển nhiên">
 
@@ -172,9 +172,9 @@ $$
 na < m \le na + 1 < na + (nb - na) = nb.
 $$
 
-Chia cho $n > 0$: $a < \dfrac mn < b$, và $r = \dfrac mn \in \mathbb Q$. $\blacksquare$
+Chia cho $n > 0$: $a < \frac mn < b$, và $r = \frac mn \in \mathbb Q$. $\blacksquare$
 
-Ý hình học (minh hoạ thứ hai): lưới các điểm $\dfrac kn$, $k \in \mathbb Z$, có bước $\dfrac1n$ ngắn hơn độ dài khoảng, nên không thể "bước qua" khoảng mà không đặt chân vào trong.
+Ý hình học (minh hoạ thứ hai): lưới các điểm $\frac kn$, $k \in \mathbb Z$, có bước $\frac1n$ ngắn hơn độ dài khoảng, nên không thể "bước qua" khoảng mà không đặt chân vào trong.
 
 <HeQua tieu_de="vô số số hữu tỉ, và số vô tỉ cũng trù mật">
 
@@ -238,9 +238,12 @@ So với Ví dụ 1: lập luận gần như y hệt, chỉ khác là trong $\ma
 
 <ViDu tieu_de="giao của các khoảng co dần">
 
-Chứng minh $\displaystyle\bigcap_{n \in \mathbb N^*} \left(0, \frac1n\right) = \varnothing$ và $\displaystyle\bigcap_{n \in \mathbb N^*} \left[0, \frac1n\right] = \{0\}$.
+Chứng minh:
 
-**Lời giải.** *Đẳng thức thứ nhất.* Giả sử có $x$ thuộc giao. Khi đó $0 < x < \dfrac1n$ với mọi $n \in \mathbb N^*$. Vì $x > 0$, theo Archimedes (dạng $\varepsilon = x$) có $n$ với $\dfrac1n < x$: mâu thuẫn. Vậy giao rỗng.
+- $\displaystyle\bigcap_{n \in \mathbb N^*} \left(0, \frac1n\right) = \varnothing$;
+- $\displaystyle\bigcap_{n \in \mathbb N^*} \left[0, \frac1n\right] = \{0\}$.
+
+**Lời giải.** *Đẳng thức thứ nhất.* Giả sử có $x$ thuộc giao. Khi đó $0 < x < \frac1n$ với mọi $n \in \mathbb N^*$. Vì $x > 0$, theo Archimedes (dạng $\varepsilon = x$) có $n$ với $\frac1n < x$: mâu thuẫn. Vậy giao rỗng.
 
 *Đẳng thức thứ hai.* ($\supset$) $0 \in \left[0, \tfrac1n\right]$ với mọi $n$. ($\subset$) Nếu $x$ thuộc giao thì $0 \le x \le \tfrac1n$ với mọi $n$. Nếu $x > 0$, Archimedes cho $n$ với $\tfrac1n < x$, mâu thuẫn; vậy $x = 0$.
 
@@ -258,7 +261,7 @@ Theo cách dựng trong chứng minh định lí trù mật, tìm một số h�
 2. $na = 4\sqrt 2 = \sqrt{32} \approx 5{,}657$, nên $\lfloor na \rfloor = 5$ (vì $25 \le 32 < 36$) và $m = 6$.
 3. $r = \dfrac64 = \dfrac32$. Kiểm tra không cần máy tính: $\left(\tfrac32\right)^2 = \tfrac94$ và $2 < \tfrac94 < 3$, các số đều dương nên $\sqrt 2 < \tfrac32 < \sqrt 3$.
 
-*Số vô tỉ.* Thử $x = \dfrac{\sqrt 2 + \sqrt 3}{2}$: nằm giữa hai đầu mút (trung điểm). Nếu $x = q \in \mathbb Q$ thì $\sqrt 2 + \sqrt 3 = 2q$, bình phương: $5 + 2\sqrt 6 = 4q^2$, suy ra $\sqrt 6 = \dfrac{4q^2 - 5}{2} \in \mathbb Q$. Nhưng $\sqrt 6 \notin \mathbb Q$ (lập luận như $\sqrt 2$: $p^2 = 6q^2$ thì $p$ chẵn, $p = 2t$, $2t^2 = 3q^2$ nên $q$ chẵn). Vậy $x$ vô tỉ.
+*Số vô tỉ.* Thử $x = \frac{\sqrt 2 + \sqrt 3}{2}$: nằm giữa hai đầu mút (trung điểm). Nếu $x = q \in \mathbb Q$ thì $\sqrt 2 + \sqrt 3 = 2q$, bình phương: $5 + 2\sqrt 6 = 4q^2$, suy ra $\sqrt 6 = \frac{4q^2 - 5}{2} \in \mathbb Q$. Nhưng $\sqrt 6 \notin \mathbb Q$ (lập luận như $\sqrt 2$: $p^2 = 6q^2$ thì $p$ chẵn, $p = 2t$, $2t^2 = 3q^2$ nên $q$ chẵn). Vậy $x$ vô tỉ.
 
 </ViDu>
 
@@ -329,13 +332,13 @@ Chứng minh $\sqrt 3$ không là số hữu tỉ.
 
 <BaiTap id="bt-4" muc="thong-hieu">
 
-Cho $x \in \mathbb R$ thoả $0 \le x \le \dfrac1n$ với mọi $n \in \mathbb N^*$. Chứng minh $x = 0$. Suy ra: nếu $a, b \in \mathbb R$ và $|a - b| \le \dfrac1n$ với mọi $n \in \mathbb N^*$ thì $a = b$.
+Cho $x \in \mathbb R$ thoả $0 \le x \le \frac1n$ với mọi $n \in \mathbb N^*$. Chứng minh $x = 0$. Suy ra: nếu $a, b \in \mathbb R$ và $|a - b| \le \frac1n$ với mọi $n \in \mathbb N^*$ thì $a = b$.
 
 <LoiGiai>
 
 **Bước 1.** Giả sử $x \ne 0$. Vì $x \ge 0$ nên $x > 0$.
 
-**Bước 2.** Theo tính chất Archimedes (dạng $\varepsilon = x > 0$) có $n \in \mathbb N^*$ với $\dfrac1n < x$, trái với giả thiết $x \le \dfrac1n$ với mọi $n$. Vậy $x = 0$.
+**Bước 2.** Theo tính chất Archimedes (dạng $\varepsilon = x > 0$) có $n \in \mathbb N^*$ với $\frac1n < x$, trái với giả thiết $x \le \frac1n$ với mọi $n$. Vậy $x = 0$.
 
 **Bước 3.** Áp dụng cho $x = |a - b|$: ta có $x \ge 0$ và $x \le \dfrac1n$ với mọi $n$, nên $|a - b| = 0$, tức $a = b$.
 
@@ -347,7 +350,7 @@ Cho $x \in \mathbb R$ thoả $0 \le x \le \dfrac1n$ với mọi $n \in \mathbb N
 
 <BaiTap id="bt-5" muc="thong-hieu">
 
-Theo đúng cách dựng trong chứng minh "$\mathbb Q$ trù mật trong $\mathbb R$" (lấy $n$ là số tự nhiên nhỏ nhất với $n > \frac{1}{b-a}$, rồi $m = \lfloor na \rfloor + 1$), tìm phân số $\dfrac mn$ (chưa rút gọn) nằm trong khoảng $(\sqrt 3,\ 1{,}74)$. Nhập $\dfrac mn$.
+Theo đúng cách dựng trong chứng minh "$\mathbb Q$ trù mật trong $\mathbb R$" (lấy $n$ là số tự nhiên nhỏ nhất với $n > \frac{1}{b-a}$, rồi $m = \lfloor na \rfloor + 1$), tìm phân số $\frac mn$ (chưa rút gọn) nằm trong khoảng $(\sqrt 3,\ 1{,}74)$. Nhập $\frac mn$.
 
 <DapSo gia_tri="219/126" />
 
@@ -361,7 +364,7 @@ Theo đúng cách dựng trong chứng minh "$\mathbb Q$ trù mật trong $\math
 
 **Kiểm tra.** $\left(\tfrac{73}{42}\right)^2 = \tfrac{5329}{1764}$ và $3 \cdot 1764 = 5292 < 5329$, nên $\tfrac{73}{42} > \sqrt 3$; và $73 < 1{,}74 \cdot 42 = 73{,}08$, nên $\tfrac{73}{42} < 1{,}74$.
 
-Đáp số: $\dfrac{219}{126}$ (tức $\dfrac{73}{42}$).
+Đáp số: $\frac{219}{126}$ (tức $\frac{73}{42}$).
 
 </LoiGiai>
 

@@ -149,7 +149,7 @@ Mọi tập con vô hạn của $\mathbb N$ đều đếm được.
 
 <DinhLy tieu_de="ℤ, ℕ × ℕ và ℚ đếm được">
 
-1. $\mathbb Z$ đếm được: $f : \mathbb N \to \mathbb Z$, $f(n) = \dfrac n2$ nếu $n$ chẵn, $f(n) = -\dfrac{n+1}{2}$ nếu $n$ lẻ, là song ánh (liệt kê $0, -1, 1, -2, 2, \ldots$).
+1. $\mathbb Z$ đếm được: $f : \mathbb N \to \mathbb Z$, $f(n) = \frac n2$ nếu $n$ chẵn, $f(n) = -\frac{n+1}{2}$ nếu $n$ lẻ, là song ánh (liệt kê $0, -1, 1, -2, 2, \ldots$).
 2. $\mathbb N \times \mathbb N$ đếm được.
 3. $\mathbb Q$ đếm được.
 
@@ -223,8 +223,8 @@ Chứng minh $(0; 1) \sim (a; b)$ với mọi $a < b$, và $(0; 1) \sim \mathbb 
 
 **Lời giải.** *Bước 1.* $\ell(x) = a + (b - a)x$ là song ánh $(0; 1) \to (a; b)$: hàm bậc nhất có hệ số $b - a > 0$ nên đồng biến ngặt (đơn ánh); với $t \in (a; b)$ thì $x = \dfrac{t - a}{b - a} \in (0; 1)$ và $\ell(x) = t$ (toàn ánh). Đặc biệt $(0; 1) \sim (-1; 1)$.
 
-*Bước 2.* Xét $\varphi : (-1; 1) \to \mathbb R$, $\varphi(t) = \dfrac{t}{1 - |t|}$ (mẫu dương vì $|t| < 1$) và $\psi : \mathbb R \to (-1; 1)$, $\psi(s) = \dfrac{s}{1 + |s|}$ (thuộc $(-1; 1)$ vì $\tfrac{|s|}{1 + |s|} < 1$).
-Với $s = \varphi(t)$: $|s| = \dfrac{|t|}{1 - |t|}$ nên $1 + |s| = \dfrac{1}{1 - |t|}$ và $\psi(s) = \dfrac{t}{1 - |t|} \cdot (1 - |t|) = t$. Với $t = \psi(s)$: $|t| = \dfrac{|s|}{1 + |s|}$ nên $1 - |t| = \dfrac1{1 + |s|}$ và $\varphi(t) = s$. Vậy $\psi \circ \varphi = \mathrm{id}$, $\varphi \circ \psi = \mathrm{id}$: $\varphi$ là song ánh.
+*Bước 2.* Xét $\varphi : (-1; 1) \to \mathbb R$, $\varphi(t) = \frac{t}{1 - |t|}$ (mẫu dương vì $|t| < 1$) và $\psi : \mathbb R \to (-1; 1)$, $\psi(s) = \frac{s}{1 + |s|}$ (thuộc $(-1; 1)$ vì $\tfrac{|s|}{1 + |s|} < 1$).
+Với $s = \varphi(t)$: $|s| = \frac{|t|}{1 - |t|}$ nên $1 + |s| = \frac{1}{1 - |t|}$ và $\psi(s) = \frac{t}{1 - |t|} \cdot (1 - |t|) = t$. Với $t = \psi(s)$: $|t| = \frac{|s|}{1 + |s|}$ nên $1 - |t| = \frac1{1 + |s|}$ và $\varphi(t) = s$. Vậy $\psi \circ \varphi = \mathrm{id}$, $\varphi \circ \psi = \mathrm{id}$: $\varphi$ là song ánh.
 
 *Bước 3.* Theo tính bắc cầu, $(0; 1) \sim (-1; 1) \sim \mathbb R$.
 
@@ -328,7 +328,7 @@ Chứng minh $(0; 1) \sim (2; 5)$ và $(0; 1) \sim (1; +\infty)$ bằng cách ch
 
 **Bước 1.** $f(x) = 3x + 2$. Với $0 < x < 1$ thì $2 < 3x + 2 < 5$, nên $f$ đi từ $(0; 1)$ vào $(2; 5)$. Đơn ánh: $3x + 2 = 3x' + 2 \Rightarrow x = x'$. Toàn ánh: với $t \in (2; 5)$, $x = \dfrac{t - 2}{3} \in (0; 1)$ và $f(x) = t$.
 
-**Bước 2.** $g(x) = \dfrac1x$. Với $0 < x < 1$ thì $\dfrac1x > 1$, nên $g$ đi từ $(0; 1)$ vào $(1; +\infty)$. Đơn ánh: $\dfrac1x = \dfrac1{x'} \Rightarrow x = x'$. Toàn ánh: với $t > 1$, $x = \dfrac1t \in (0; 1)$ và $g(x) = t$.
+**Bước 2.** $g(x) = \frac1x$. Với $0 < x < 1$ thì $\frac1x > 1$, nên $g$ đi từ $(0; 1)$ vào $(1; +\infty)$. Đơn ánh: $\frac1x = \frac1{x'} \Rightarrow x = x'$. Toàn ánh: với $t > 1$, $x = \frac1t \in (0; 1)$ và $g(x) = t$.
 
 **Kết luận.** $f$, $g$ là song ánh, nên $(0; 1) \sim (2; 5)$ và $(0; 1) \sim (1; +\infty)$.
 
