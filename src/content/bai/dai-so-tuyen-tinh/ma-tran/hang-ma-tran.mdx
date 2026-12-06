@@ -1,0 +1,420 @@
+---
+mo_ta: Hạng của ma trận là số hàng khác 0 sau khi đưa về bậc thang; so sánh hạng của ma trận hệ số và ma trận bổ sung (định lý Kronecker–Capelli) cho biết hệ vô nghiệm, có nghiệm duy nhất hay vô số nghiệm, kể cả khi hệ chứa tham số.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 1, mục 1.3.3 Hạng của ma trận, tr. 17–18; Chương 2, mục 2.1.2 Nghiệm của hệ phương trình tuyến tính, tr. 44–45 và mục 2.3 Hệ phương trình tuyến tính thuần nhất, tr. 51–52"
+cap_nhat: 2026-12-06
+---
+
+import BienLuanThamSo from '../../../../components/mon/dai-so-tuyen-tinh/BienLuanThamSo.astro';
+
+## Trực giác
+
+Một hệ có thể "nhìn" có 3 phương trình nhưng thực chất chỉ chứa 2 thông tin độc lập, vì phương trình thứ ba là tổng (hay bội) của hai phương trình kia. Khi khử Gauss, phương trình thừa đó biến thành hàng $0$. **Hạng** đếm số phương trình "thật sự có thông tin": số hàng khác $0$ còn lại sau khi khử.
+
+Với hệ $AX = B$ có $n$ ẩn, hãy so ba con số:
+
+- $r(A)$: số ràng buộc độc lập lên các ẩn;
+- $r(\bar A)$: hạng của ma trận bổ sung. Nếu nó **lớn hơn** $r(A)$ thì khi khử xuất hiện hàng $0 = c \ne 0$: các phương trình mâu thuẫn nhau;
+- $n$: số ẩn. Nếu số ràng buộc độc lập $r(A)$ ít hơn $n$ thì còn $n - r(A)$ ẩn được chọn tự do.
+
+Đó là toàn bộ nội dung định lý Kronecker–Capelli. Bài toán "biện luận theo tham số $m$" trong đề thi chỉ là: tìm các giá trị $m$ làm hạng **tụt xuống**.
+
+Hình học trong mặt phẳng: hai đường thẳng cắt nhau ($r(A) = r(\bar A) = 2$, một nghiệm), song song ($r(A) = 1 < r(\bar A) = 2$, vô nghiệm), trùng nhau ($r(A) = r(\bar A) = 1$, vô số nghiệm).
+
+## Minh hoạ tương tác
+
+Kéo thanh trượt $m$ và theo dõi hai đường thẳng của hệ $\begin{cases} x + my = 2 \\ mx + 9y = 6 \end{cases}$. Tìm giá trị $m$ làm hai đường **trùng nhau** và giá trị làm chúng **song song**; gõ chính xác các giá trị đó vào ô nhập để thấy $r(A)$, $r(\bar A)$ thay đổi.
+
+<BienLuanThamSo heSo={[["1", "m", "2"], ["m", "9", "6"]]} giaTriDau={1} />
+
+Hệ ba ẩn của ví dụ 3 dưới đây: thử $m = 1$, $m = -2$ và một giá trị khác.
+
+<BienLuanThamSo heSo={[["1", "1", "m", "1"], ["1", "m", "1", "1"], ["m", "1", "1", "1"]]} giaTriDau={0} min={-4} max={4} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hạng của ma trận">
+
+Cho $A$ là ma trận cỡ $m \times n$. Đưa $A$ về một ma trận dạng bậc thang $E$ bằng các phép biến đổi sơ cấp trên hàng. **Hạng** của $A$, ký hiệu $r(A)$ (hoặc $\operatorname{rank} A$), là số hàng khác $0$ của $E$, cũng bằng số phần tử trụ của $E$.
+
+</DinhNghia>
+
+Định nghĩa không phụ thuộc vào cách khử, vì dạng bậc thang rút gọn của $A$ là duy nhất và mọi dạng bậc thang của $A$ có cùng số trụ, cùng vị trí trụ với nó.
+
+<TinhChat tieu_de="hạng">
+
+1. $0 \le r(A) \le \min(m, n)$; $r(A) = 0 \iff A = O$.
+2. Các phép biến đổi sơ cấp trên hàng không làm thay đổi hạng.
+3. $r(A^T) = r(A)$; vì vậy biến đổi sơ cấp trên **cột** cũng không làm thay đổi hạng (chỉ dùng khi tính hạng, không dùng khi giải hệ).
+4. Ma trận vuông $A$ cấp $n$ có $r(A) = n$ khi và chỉ khi $A$ khả nghịch (bài sau), khi và chỉ khi $\det A \ne 0$ (chương 2).
+
+</TinhChat>
+
+<DinhLy tieu_de="Kronecker–Capelli">
+
+Cho hệ $AX = B$ gồm $m$ phương trình, $n$ ẩn, với ma trận bổ sung $\bar A = (A \mid B)$.
+
+1. Hệ có nghiệm khi và chỉ khi $r(A) = r(\bar A)$.
+2. Nếu $r(A) = r(\bar A) = n$ thì hệ có nghiệm duy nhất.
+3. Nếu $r(A) = r(\bar A) = r < n$ thì hệ có vô số nghiệm, phụ thuộc $n - r$ tham số (số ẩn tự do).
+
+</DinhLy>
+
+Chứng minh gọn: đưa $\bar A$ về bậc thang; phần $A$ của nó cũng là bậc thang. Hàng $(0 \cdots 0 \mid c)$, $c \ne 0$, xuất hiện đúng khi $\bar A$ có một trụ ở cột cuối, tức $r(\bar A) = r(A) + 1$. Nếu không có hàng đó, số ẩn cơ sở bằng $r(A)$ và số ẩn tự do bằng $n - r(A)$, như đã thấy trong thuật toán khử Gauss.
+
+<DinhNghia tieu_de="hệ thuần nhất">
+
+Hệ $AX = 0$ (mọi vế phải bằng 0) gọi là **hệ thuần nhất**. Nó luôn có **nghiệm tầm thường** $X = 0$.
+
+</DinhNghia>
+
+<HeQua tieu_de="nghiệm không tầm thường">
+
+Với hệ thuần nhất $AX = 0$ có $n$ ẩn:
+
+- Hệ có nghiệm không tầm thường $\iff r(A) < n$.
+- Nếu số phương trình ít hơn số ẩn ($m < n$) thì hệ luôn có nghiệm không tầm thường (vì $r(A) \le m < n$).
+- Nếu $A$ vuông cấp $n$: có nghiệm không tầm thường $\iff r(A) < n \iff \det A = 0$.
+
+</HeQua>
+
+### Quy trình biện luận hệ theo tham số
+
+1. Viết $\bar A$, đưa về bậc thang. Cố gắng để tham số dồn xuống các hàng dưới; đổi chỗ hàng/cột của $A$ (nhớ đổi tên ẩn nếu đổi cột) để tránh chia cho biểu thức chứa tham số.
+2. Nếu phải nhân/chia một hàng cho biểu thức chứa $m$, tách riêng các giá trị làm biểu thức đó bằng $0$.
+3. Từ dạng bậc thang, tìm các giá trị $m$ làm phần tử trụ bằng $0$ (với hệ vuông: giải $\det A = 0$). Ngoài các giá trị đó, $r(A) = n$: nghiệm duy nhất.
+4. Xét **riêng từng** giá trị đặc biệt: thay số vào, tính $r(A)$, $r(\bar A)$ và kết luận.
+
+## Ví dụ
+
+<ViDu tieu_de="tính hạng">
+
+Tính hạng của $A = \begin{pmatrix} 1 & 2 & -1 & 3 \\ 2 & 4 & 1 & 0 \\ 3 & 6 & 0 & 3 \end{pmatrix}$.
+
+**Lời giải.**
+
+$$
+A \xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 2h_1} \begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \\ 0 & 0 & 3 & -6 \end{pmatrix} \xrightarrow{h_3 \to h_3 - h_2} \begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Dạng bậc thang có 2 hàng khác 0, nên $r(A) = 2$. (Hàng 3 của $A$ bằng tổng hai hàng đầu.)
+
+</ViDu>
+
+<ViDu tieu_de="hạng phụ thuộc tham số">
+
+Tìm hạng của $A = \begin{pmatrix} 1 & 2 & -1 & 1 \\ 2 & 5 & -1 & 3 \\ 1 & 3 & m - 1 & 2m \end{pmatrix}$ theo $m$.
+
+**Lời giải.**
+
+$$
+A \xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1} \begin{pmatrix} 1 & 2 & -1 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 1 & m & 2m - 1 \end{pmatrix} \xrightarrow{h_3 \to h_3 - h_2} \begin{pmatrix} 1 & 2 & -1 & 1 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & m - 1 & 2(m - 1) \end{pmatrix}.
+$$
+
+- Nếu $m \ne 1$: hàng 3 khác 0, $r(A) = 3$.
+- Nếu $m = 1$: hàng 3 bằng 0, $r(A) = 2$.
+
+</ViDu>
+
+<ViDu tieu_de="biện luận hệ theo tham số">
+
+Biện luận theo $m$ số nghiệm của hệ $\begin{cases} x + y + mz = 1 \\ x + my + z = 1 \\ mx + y + z = 1 \end{cases}$
+
+**Lời giải.**
+
+**Bước 1 (khử).**
+
+$$
+\left(\begin{array}{ccc|c} 1 & 1 & m & 1 \\ 1 & m & 1 & 1 \\ m & 1 & 1 & 1 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - m h_1]{h_2 \to h_2 - h_1}
+\left(\begin{array}{ccc|c} 1 & 1 & m & 1 \\ 0 & m - 1 & 1 - m & 0 \\ 0 & 1 - m & 1 - m^2 & 1 - m \end{array}\right)
+\xrightarrow{h_3 \to h_3 + h_2}
+\left(\begin{array}{ccc|c} 1 & 1 & m & 1 \\ 0 & m - 1 & 1 - m & 0 \\ 0 & 0 & -(m - 1)(m + 2) & 1 - m \end{array}\right).
+$$
+
+(Ở hàng 3: $1 - m^2 + 1 - m = 2 - m - m^2 = -(m - 1)(m + 2)$.)
+
+**Bước 2 (giá trị đặc biệt).** Các trụ có thể bằng 0 khi $m = 1$ hoặc $m = -2$.
+
+- $m \ne 1$ và $m \ne -2$: $r(A) = r(\bar A) = 3$, nghiệm duy nhất. Từ hàng 3: $z = \dfrac{1 - m}{-(m - 1)(m + 2)} = \dfrac{1}{m + 2}$; hàng 2 chia cho $m - 1 \ne 0$: $y = z$; hàng 1: $x = 1 - y - mz = 1 - \dfrac{1 + m}{m + 2} = \dfrac{1}{m + 2}$. Vậy $x = y = z = \dfrac{1}{m + 2}$.
+- $m = 1$: hàng 2 và hàng 3 bằng 0; $r(A) = r(\bar A) = 1 < 3$: vô số nghiệm, $x = 1 - s - t$, $y = s$, $z = t$.
+- $m = -2$: hàng 2 là $(0, -3, 3 \mid 0)$, hàng 3 là $(0, 0, 0 \mid 3)$; $r(A) = 2 < r(\bar A) = 3$: vô nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="hệ thuần nhất có nghiệm không tầm thường">
+
+Tìm $m$ để hệ $\begin{cases} x + 2y - z = 0 \\ 2x + my + z = 0 \\ x - y + 2z = 0 \end{cases}$ có nghiệm không tầm thường, và tìm các nghiệm đó.
+
+**Lời giải.**
+
+$$
+\begin{pmatrix} 1 & 2 & -1 \\ 2 & m & 1 \\ 1 & -1 & 2 \end{pmatrix}
+\xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1}
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & m - 4 & 3 \\ 0 & -3 & 3 \end{pmatrix}
+\xrightarrow{h_2 \leftrightarrow h_3}
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & -3 & 3 \\ 0 & m - 4 & 3 \end{pmatrix}
+\xrightarrow{h_3 \to h_3 + \frac{m - 4}{3} h_2}
+\begin{pmatrix} 1 & 2 & -1 \\ 0 & -3 & 3 \\ 0 & 0 & m - 1 \end{pmatrix}.
+$$
+
+(Phép cuối hợp lệ với mọi $m$ vì ta chia cho $-3$, không chia cho biểu thức chứa $m$.) Nghiệm không tầm thường $\iff r(A) < 3 \iff m = 1$. Khi đó: $-3y + 3z = 0 \Rightarrow y = z = t$; $x = -2y + z = -t$. Các nghiệm là $t(-1, 1, 1)$, $t \in \mathbb{R}$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính hạng của ma trận bậc thang $\begin{pmatrix} 2 & -1 & 0 & 4 & 1 \\ 0 & 0 & 3 & 1 & 0 \\ 0 & 0 & 0 & 0 & 5 \\ 0 & 0 & 0 & 0 & 0 \end{pmatrix}$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Ma trận đã ở dạng bậc thang: trụ của các hàng lần lượt ở cột 1, cột 3, cột 5 (tăng dần), hàng 0 ở cuối.
+
+**Bước 2.** Hạng bằng số hàng khác 0, tức 3. Lưu ý không cần các trụ bằng 1 hay nằm trên đường chéo.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hệ $AX = B$ có 4 ẩn, $r(A) = 3$, $r(\bar A) = 3$. Kết luận nào đúng?
+
+<TracNghiem lua_chon={["Hệ vô nghiệm", "Hệ có nghiệm duy nhất", "Hệ có vô số nghiệm, phụ thuộc 1 tham số", "Hệ có vô số nghiệm, phụ thuộc 3 tham số"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $r(A) = r(\bar A)$ nên hệ có nghiệm (Kronecker–Capelli).
+
+**Bước 2.** $r = 3 < n = 4$ nên vô số nghiệm, số tham số (ẩn tự do) là $n - r = 4 - 3 = 1$. Chọn C.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính hạng của $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 3 & 4 \\ 3 & 4 & 5 \end{pmatrix}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.**
+
+$$
+A \xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 2h_1} \begin{pmatrix} 1 & 2 & 3 \\ 0 & -1 & -2 \\ 0 & -2 & -4 \end{pmatrix} \xrightarrow{h_3 \to h_3 - 2h_2} \begin{pmatrix} 1 & 2 & 3 \\ 0 & -1 & -2 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Bước 2.** Hai hàng khác 0, $r(A) = 2$. (Kiểm tra: hàng 3 của $A$ bằng $2 \cdot$ hàng 2 $-$ hàng 1.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải hệ thuần nhất $\begin{cases} x_1 - x_2 + 2x_3 + x_4 = 0 \\ 2x_1 - 2x_2 + 4x_3 + 2x_4 = 0 \\ x_1 + x_3 + 3x_4 = 0 \end{cases}$ và cho biết nghiệm phụ thuộc bao nhiêu tham số.
+
+<LoiGiai>
+
+**Bước 1.**
+
+$$
+\begin{pmatrix} 1 & -1 & 2 & 1 \\ 2 & -2 & 4 & 2 \\ 1 & 0 & 1 & 3 \end{pmatrix}
+\xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1}
+\begin{pmatrix} 1 & -1 & 2 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 1 & -1 & 2 \end{pmatrix}
+\xrightarrow{h_2 \leftrightarrow h_3}
+\begin{pmatrix} 1 & -1 & 2 & 1 \\ 0 & 1 & -1 & 2 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Bước 2.** $r(A) = 2 < 4$: có nghiệm không tầm thường, phụ thuộc $4 - 2 = 2$ tham số. Ẩn tự do $x_3 = s$, $x_4 = t$.
+
+**Bước 3.** Hàng 2: $x_2 = s - 2t$. Hàng 1: $x_1 = x_2 - 2s - t = -s - 3t$.
+
+**Bước 4.** Nghiệm: $(x_1, x_2, x_3, x_4) = s(-1, 1, 1, 0) + t(-3, -2, 0, 1)$, $s, t \in \mathbb{R}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tìm $m$ để $A = \begin{pmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 2 & 3 & 4 & m \end{pmatrix}$ có hạng bằng 2.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.**
+
+$$
+A \xrightarrow[h_3 \to h_3 - 2h_1]{h_2 \to h_2 - h_1} \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 1 & 2 & m - 2 \end{pmatrix} \xrightarrow{h_3 \to h_3 - h_2} \begin{pmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 0 & 0 & m - 5 \end{pmatrix}.
+$$
+
+**Bước 2.** Hai hàng đầu luôn khác 0. Hàng 3 bằng 0 $\iff m = 5$.
+
+**Bước 3.** $r(A) = 2 \iff m = 5$ (với $m \ne 5$ thì $r(A) = 3$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Biện luận theo $m$ hệ $\begin{cases} x + my = 1 \\ mx + 4y = 2 \end{cases}$
+
+<LoiGiai>
+
+**Bước 1.** $\left(\begin{array}{cc|c} 1 & m & 1 \\ m & 4 & 2 \end{array}\right) \xrightarrow{h_2 \to h_2 - m h_1} \left(\begin{array}{cc|c} 1 & m & 1 \\ 0 & 4 - m^2 & 2 - m \end{array}\right)$, với $4 - m^2 = (2 - m)(2 + m)$.
+
+**Bước 2 ($m \ne \pm 2$).** $r(A) = r(\bar A) = 2$: nghiệm duy nhất $y = \dfrac{2 - m}{(2 - m)(2 + m)} = \dfrac{1}{m + 2}$, $x = 1 - my = \dfrac{2}{m + 2}$.
+
+**Bước 3 ($m = 2$).** Hàng 2 thành $(0, 0 \mid 0)$: $r(A) = r(\bar A) = 1 < 2$, vô số nghiệm $x = 1 - 2t$, $y = t$ (hai phương trình tỉ lệ, hai đường trùng nhau).
+
+**Bước 4 ($m = -2$).** Hàng 2 thành $(0, 0 \mid 4)$: $r(A) = 1 < r(\bar A) = 2$, vô nghiệm (hai đường song song).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Biện luận theo $m$ hệ $\begin{cases} x + 2y - z = 1 \\ 2x + 5y + z = 4 \\ x + my - 4z = m \end{cases}$
+
+<LoiGiai>
+
+**Bước 1 (khử).**
+
+$$
+\left(\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\ 2 & 5 & 1 & 4 \\ 1 & m & -4 & m \end{array}\right)
+\xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\ 0 & 1 & 3 & 2 \\ 0 & m - 2 & -3 & m - 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 - (m - 2)h_2}
+\left(\begin{array}{ccc|c} 1 & 2 & -1 & 1 \\ 0 & 1 & 3 & 2 \\ 0 & 0 & -3(m - 1) & 3 - m \end{array}\right).
+$$
+
+(Hàng 3: $-3 - 3(m - 2) = -3m + 3$ và $m - 1 - 2(m - 2) = 3 - m$. Phép $h_3 \to h_3 - (m - 2)h_2$ hợp lệ với mọi $m$, kể cả $m = 2$.)
+
+**Bước 2 ($m \ne 1$).** $r(A) = r(\bar A) = 3$: nghiệm duy nhất.
+
+$$
+z = \frac{3 - m}{-3(m - 1)} = \frac{m - 3}{3(m - 1)},\quad y = 2 - 3z = \frac{m + 1}{m - 1},\quad x = 1 - 2y + z = -\frac{2(m + 6)}{3(m - 1)}.
+$$
+
+Thử với $m = 3$: $z = 0$, $y = 2$, $x = -3$; phương trình 3: $-3 + 6 - 0 = 3 = m$.
+
+**Bước 3 ($m = 1$).** Hàng 3 thành $(0, 0, 0 \mid 2)$: $r(A) = 2 < r(\bar A) = 3$, hệ vô nghiệm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm $m$ để hệ thuần nhất $\begin{cases} mx + y + z = 0 \\ x + my + z = 0 \\ x + y + mz = 0 \end{cases}$ có nghiệm không tầm thường.
+
+<TracNghiem lua_chon={["m = 1", "m = −2", "m = 1 hoặc m = −2", "Không có m nào"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Đổi chỗ để trụ đầu bằng 1 ($h_1 \leftrightarrow h_3$), rồi khử:
+
+$$
+\begin{pmatrix} 1 & 1 & m \\ 1 & m & 1 \\ m & 1 & 1 \end{pmatrix}
+\xrightarrow[h_3 \to h_3 - m h_1]{h_2 \to h_2 - h_1}
+\begin{pmatrix} 1 & 1 & m \\ 0 & m - 1 & 1 - m \\ 0 & 1 - m & 1 - m^2 \end{pmatrix}
+\xrightarrow{h_3 \to h_3 + h_2}
+\begin{pmatrix} 1 & 1 & m \\ 0 & m - 1 & 1 - m \\ 0 & 0 & -(m - 1)(m + 2) \end{pmatrix}.
+$$
+
+**Bước 2.** $r(A) < 3$ khi và chỉ khi một trụ bằng 0: $m = 1$ hoặc $m = -2$.
+
+- $m = 1$: $r(A) = 1$, nghiệm $x = -s - t$, $y = s$, $z = t$.
+- $m = -2$: $r(A) = 2$, nghiệm $x = y = z = t$ (thử: $-2t + t + t = 0$).
+
+Chọn C. (Cùng ma trận hệ số với ví dụ 3 sau khi đổi chỗ hàng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $A$ là ma trận cỡ $m \times n$. Chứng minh: hệ $AX = B$ có nghiệm với **mọi** $B \in M_{m \times 1}(\mathbb{R})$ khi và chỉ khi $r(A) = m$. Suy ra nếu $m > n$ thì luôn tồn tại $B$ làm hệ vô nghiệm.
+
+<LoiGiai>
+
+**Bước 1 ($\Leftarrow$).** Nếu $r(A) = m$ thì $\bar A$ có $m$ hàng nên $r(\bar A) \le m$; mặt khác $r(\bar A) \ge r(A) = m$ (thêm cột không làm giảm số trụ trong các cột của $A$). Vậy $r(\bar A) = r(A)$, hệ có nghiệm với mọi $B$.
+
+**Bước 2 ($\Rightarrow$, phản chứng).** Giả sử $r(A) = r < m$. Gọi $E$ là dạng bậc thang của $A$, $E = PA$ với $P$ là tích các ma trận sơ cấp (khả nghịch) tương ứng các phép biến đổi. Hàng cuối của $E$ bằng 0. Chọn $B = P^{-1}e_m$ với $e_m = (0, \dots, 0, 1)^T$. Áp dụng cùng các phép biến đổi lên $(A \mid B)$ được $(E \mid e_m)$, có hàng cuối $(0 \cdots 0 \mid 1)$: hệ vô nghiệm, mâu thuẫn.
+
+(Nếu chưa học ma trận sơ cấp: chỉ cần thực hiện ngược lại các phép biến đổi, theo thứ tự ngược, lên cột $e_m$ là được $B$.)
+
+**Bước 3 (hệ quả).** Nếu $m > n$ thì $r(A) \le n < m$, nên theo bước 2 có $B$ làm hệ vô nghiệm. Ý nghĩa: nhiều phương trình hơn ẩn thì nói chung không giải được, đây là xuất phát điểm của bình phương tối thiểu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tìm $a, b$ để hệ $\begin{cases} x + 2y + 3z = 1 \\ 2x + 5y + az = 3 \\ x + 3y + 4z = b \end{cases}$ có vô số nghiệm. Viết nghiệm tổng quát trong trường hợp đó.
+
+<LoiGiai>
+
+**Bước 1 (khử).**
+
+$$
+\left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 2 & 5 & a & 3 \\ 1 & 3 & 4 & b \end{array}\right)
+\xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 0 & 1 & a - 6 & 1 \\ 0 & 1 & 1 & b - 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 - h_2}
+\left(\begin{array}{ccc|c} 1 & 2 & 3 & 1 \\ 0 & 1 & a - 6 & 1 \\ 0 & 0 & 7 - a & b - 2 \end{array}\right).
+$$
+
+**Bước 2.** Vô số nghiệm $\iff r(A) = r(\bar A) < 3$. Cần $r(A) < 3$, tức $7 - a = 0$, $a = 7$; khi đó hàng 3 là $(0, 0, 0 \mid b - 2)$ và cần thêm $b - 2 = 0$ để $r(\bar A) = r(A) = 2$.
+
+(Nếu $a \ne 7$: nghiệm duy nhất; nếu $a = 7$, $b \ne 2$: vô nghiệm.)
+
+**Bước 3.** Với $a = 7$, $b = 2$: hàng 2 là $y + z = 1$. Đặt $z = t$: $y = 1 - t$, $x = 1 - 2y - 3z = -1 - t$. Nghiệm tổng quát $(x, y, z) = (-1 - t,\ 1 - t,\ t)$, $t \in \mathbb{R}$. Thử $t = 0$: $(-1, 1, 0)$ thoả $2(-1) + 5 = 3$ và $-1 + 3 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho biểu thức chứa tham số mà không tách trường hợp">
+
+Phép $h_3 \to \frac{1}{m - 1} h_3$ chỉ hợp lệ khi $m \ne 1$. Nếu dùng, phải xét riêng $m = 1$ bằng cách thay số vào ma trận **ban đầu**. Tốt nhất là sắp xếp để chỉ chia cho hằng số, dồn tham số xuống cuối.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ xét định thức rồi kết luận vô nghiệm">
+
+$\det A = 0$ chỉ cho biết hệ **không** có nghiệm duy nhất; hệ có thể vô nghiệm **hoặc** vô số nghiệm. Ở ví dụ 3, cả $m = 1$ và $m = -2$ đều làm $\det A = 0$ nhưng kết luận khác nhau. Luôn so $r(A)$ với $r(\bar A)$ tại từng giá trị.
+
+</SaiLam>
+
+<SaiLam tieu_de="đếm hạng trên ma trận chưa bậc thang">
+
+Hạng **không** phải số hàng khác 0 của ma trận ban đầu, cũng không phải số hàng "trông khác nhau". Phải khử tới dạng bậc thang rồi mới đếm.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm r(A) < n với vô nghiệm">
+
+$r(A) < n$ nói về **số ẩn tự do**, không nói về có nghiệm hay không. Có nghiệm hay không do $r(A)$ so với $r(\bar A)$ quyết định.
+
+</SaiLam>
