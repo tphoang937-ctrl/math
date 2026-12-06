@@ -5,7 +5,10 @@
 import { useState } from 'preact/hooks';
 import { Plot, usePlot, Polygon, Point, DraggablePoint, Slider, Select, Toggle, Demo } from '../core';
 import { fmt } from '../../../lib/math/format';
-import { TAP_MAU, phanLoaiDiem, quaCauNamTrong, type Diem, type HinhBien } from './lib/khong-gian';
+import { TAP_MAU, phanLoaiDiem, quaCauNamTrong, hutVeBien, type Diem, type HinhBien } from './lib/khong-gian';
+
+/** Điểm cách biên dưới ngưỡng này được đưa hẳn lên biên. */
+const NGUONG_HUT = 0.02;
 
 function Bien({ h }: { h: HinhBien }) {
   const s = usePlot();
@@ -39,13 +42,14 @@ export default function TapMoDong({ preset = 'tron-mo', presets, diem = [1, 0.5]
   const list = TAP_MAU.filter((t) => !presets || presets.includes(t.id));
   const [id, setId] = useState(preset);
   const T = list.find((t) => t.id === id) ?? list[0]!;
-  const [p, setP] = useState<Diem>(diem);
+  const [p0, setP] = useState<Diem>(diem);
+  const p = hutVeBien(T, p0, NGUONG_HUT);
   const [r, setR] = useState(0.5);
   const [hienTinhChat, setHienTinhChat] = useState(false);
-  const loai = phanLoaiDiem(T, p, 0.02);
+  const loai = phanLoaiDiem(T, p);
   const d = T.khoangCachBien(p);
   const thuoc = T.thuoc(p);
-  const trongTap = quaCauNamTrong(T, p, r) && loai === 'trong';
+  const trongTap = quaCauNamTrong(T, p, r);
   const tinhChat = `${T.mo ? 'mở' : 'không mở'}, ${T.dong ? 'đóng' : 'không đóng'}, ${T.biChan ? 'bị chặn' : 'không bị chặn'}${T.dong && T.biChan ? ', compact' : ''}`;
 
   return (

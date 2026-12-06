@@ -24,7 +24,7 @@ const tap = (id: string) => TAP_MAU.find((t) => t.id === id)!;
 describe('TapMoDong: điểm sát biên', () => {
   it('hình tròn mở, P = (1,99; 0): không được nói "thuộc tập và là điểm biên"', () => {
     const { container } = render(<TapMoDong preset="tron-mo" diem={[1.99, 0]} />);
-    expect(readout(container)).not.toMatch(/thuộc tập và là điểm biên/);
+    expect(readout(container)).not.toMatch(/\) thuộc tập và là điểm biên/);
     expect(readout(container)).toMatch(/không thuộc tập và là điểm biên/);
   });
   it('hutVeBien: điểm cách biên < ngưỡng được đưa đúng lên biên, điểm xa biên giữ nguyên', () => {
@@ -78,10 +78,17 @@ describe('minh hoạ tại điểm không khả vi', () => {
     const { container } = render(<LatCatDaoHamRieng bieu_thuc="sqrt(x^2 + y^2)" diem={[0, 0]} />);
     expect(readout(container)).toMatch(/∂f\/∂x\(0; 0\) không tồn tại/);
   });
-  it('GradientDuongMuc, nón tại gốc: không dùng công thức ∇f·u; D_u f = 1 theo mọi hướng', () => {
+  it('GradientDuongMuc, nón tại gốc: không dùng công thức ∇f·u; D_u f (giới hạn hai phía) không tồn tại', () => {
     const { container } = render(<GradientDuongMuc bieu_thuc="sqrt(x^2 + y^2)" diem={[0, 0]} />);
     expect(readout(container)).toMatch(/không khả vi tại P/);
-    expect(readout(container)).toMatch(/D_u f ≈ 1\b/);
+    expect(readout(container)).toMatch(/D_u f không tồn tại/);
+    expect(readout(container)).not.toMatch(/‖∇f‖ ≈/);
+  });
+  it('GradientDuongMuc, x²y/(x² + y²) tại gốc: không khả vi nhưng D_u f tồn tại, khác ∇f·u = 0', () => {
+    const { container } = render(<GradientDuongMuc bieu_thuc="(x == 0 && y == 0) ? 0 : x^2*y/(x^2 + y^2)" diem={[0, 0]} />);
+    // θ = 45°: u = (1, 1)/√2, D_u f = u₁²u₂ = 1/(2√2) ≈ 0,354
+    expect(readout(container)).toMatch(/không khả vi tại P/);
+    expect(readout(container)).toMatch(/D_u f ≈ 0,354/);
   });
 });
 

@@ -10,7 +10,7 @@ import BanDoDuongMuc from './BanDoDuongMuc';
 import { DuongGapKhuc } from './ve2d';
 import { MAT_MAU } from './lib/mat-mau';
 import { bienDichHam2, luoiMat, type Diem2, type Diem3 } from './lib/mat-cong';
-import { daoHamRiengSo } from './lib/vi-phan';
+import { daoHamRiengSo, daoHamRiengTonTaiSo } from './lib/vi-phan';
 
 export interface LatCatProps {
   bieu_thuc?: string;
@@ -39,6 +39,8 @@ export default function LatCatDaoHamRieng({ bieu_thuc, preset = 'gauss', presets
   const [x0, y0] = p;
   const f0 = f(x0, y0);
   const i = huong === 'x' ? 0 : 1;
+  // Sai phân trung tâm cho "đạo hàm" cả tại chỗ gãy (đỉnh nón), nên kiểm hai phía trước.
+  const tonTai = daoHamRiengTonTaiSo(f, p, i);
   const k = daoHamRiengSo(f, p, i);
   const [a, b] = huong === 'x' ? xr : yr;
   const g = useMemo(() => (s: number) => (huong === 'x' ? f(s, y0) : f(x0, s)), [f, huong, x0, y0]);
@@ -79,10 +81,17 @@ export default function LatCatDaoHamRieng({ bieu_thuc, preset = 'gauss', presets
           <p>
             P = ({fmt(x0, 2)}; {fmt(y0, 2)}), f(P) ≈ {fmt(f0, 3)}.
           </p>
-          <p>
-            {ten}({fmt(x0, 2)}; {fmt(y0, 2)}) ≈ {fmt(k, 3)}: hệ số góc tiếp tuyến của đường cong {huong === 'x' ? `z = f(x; ${fmt(y0, 2)})` : `z = f(${fmt(x0, 2)}; y)`} tại {bien} ={' '}
-            {fmt(huong === 'x' ? x0 : y0, 2)}.
-          </p>
+          {tonTai ? (
+            <p>
+              {ten}({fmt(x0, 2)}; {fmt(y0, 2)}) ≈ {fmt(k, 3)}: hệ số góc tiếp tuyến của đường cong{' '}
+              {huong === 'x' ? `z = f(x; ${fmt(y0, 2)})` : `z = f(${fmt(x0, 2)}; y)`} tại {bien} = {fmt(huong === 'x' ? x0 : y0, 2)}.
+            </p>
+          ) : (
+            <p class="tt-bad">
+              {ten}({fmt(x0, 2)}; {fmt(y0, 2)}) không tồn tại: đường cong lát cắt bị gãy tại P, hệ số góc bên phải và bên trái khác nhau, nên không có
+              tiếp tuyến.
+            </p>
+          )}
         </>
       }
       note="Kéo điểm P trên bản đồ đường mức (bên phải) và kéo hình 3D để xoay. Lát cắt chỉ giữ một biến thay đổi, biến kia cố định: đạo hàm riêng chính là đạo hàm một biến của hàm trên lát cắt."
@@ -103,7 +112,7 @@ export default function LatCatDaoHamRieng({ bieu_thuc, preset = 'gauss', presets
             da_giac: [{ diem: matPhang, tone: 'phu' }],
             duong: [
               { diem: ss.map(diemCat), tone: 'nhan', net: 3 },
-              { diem: tiep, tone: 'xau', net: 3 },
+              ...(tonTai ? [{ diem: tiep, tone: 'xau' as const, net: 3 }] : []),
             ],
             diem: [{ p: [x0, y0, f0], tone: 'xau', nhan: 'P' }],
           }}
@@ -122,7 +131,7 @@ export default function LatCatDaoHamRieng({ bieu_thuc, preset = 'gauss', presets
       </div>
       <Plot x={[a, b]} y={[zr[0] - pad, zr[1] + pad]} width={560} height={220} xLabel={bien} yLabel="z" label={`Lát cắt qua P theo biến ${bien}`}>
         <FunctionGraph f={g} tone="nhan" />
-        <Line x0={huong === 'x' ? x0 : y0} y0={f0} m={k} tone="xau" />
+        {tonTai && <Line x0={huong === 'x' ? x0 : y0} y0={f0} m={k} tone="xau" />}
         <Point x={huong === 'x' ? x0 : y0} y={f0} tone="xau" />
       </Plot>
     </Demo>
