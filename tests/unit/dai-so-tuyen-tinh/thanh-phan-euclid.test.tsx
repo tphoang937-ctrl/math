@@ -2,6 +2,8 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import TichVoHuong from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/TichVoHuong';
+import GramSchmidt3D from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/GramSchmidt3D';
+import ChieuMatPhang3D from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/ChieuMatPhang3D';
 
 afterEach(() => cleanup());
 
@@ -43,5 +45,82 @@ describe('TichVoHuong', () => {
   it('vectơ không: góc không xác định', () => {
     const { container } = render(<TichVoHuong u={[0, 0]} v={[2, 4]} />);
     expect(container.textContent).toMatch(/không xác định/);
+  });
+});
+
+describe('GramSchmidt3D', () => {
+  const he: [number, number, number][] = [
+    [1, 1, 0],
+    [1, 0, 1],
+    [0, 1, 1],
+  ];
+  const sau = () => fireEvent.click(screen.getByRole('button', { name: /Bước sau/ }));
+  it('bước 1: u₁ = v₁', () => {
+    const { container } = render(<GramSchmidt3D he={he} />);
+    expect(thuocTinh(container, 'data-buoc')).toBe('1');
+    expect(thuocTinh(container, 'data-u')).toBe('1,1,0');
+  });
+  it('bước 2: trừ hình chiếu lên u₁, được u₂ vuông góc u₁', () => {
+    const { container } = render(<GramSchmidt3D he={he} />);
+    sau();
+    expect(thuocTinh(container, 'data-buoc')).toBe('2');
+    expect(thuocTinh(container, 'data-u')).toBe('1/2,−1/2,1');
+    expect(thuocTinh(container, 'data-he-so')).toBe('1/2');
+    expect(container.textContent).toMatch(/⟨u₂, u₁⟩ = 0/);
+  });
+  it('bước 3: trừ hình chiếu lên mặt phẳng span{u₁, u₂}', () => {
+    const { container } = render(<GramSchmidt3D he={he} />);
+    sau();
+    sau();
+    expect(thuocTinh(container, 'data-u')).toBe('−2/3,2/3,2/3');
+    expect(thuocTinh(container, 'data-he-so')).toBe('1/2,1/3');
+    expect(container.querySelectorAll('[data-mat-phang]')).toHaveLength(1);
+  });
+  it('bước cuối: chuẩn hoá, hiện bình phương độ dài', () => {
+    const { container } = render(<GramSchmidt3D he={he} />);
+    sau();
+    sau();
+    sau();
+    expect(thuocTinh(container, 'data-buoc')).toBe('4');
+    expect(thuocTinh(container, 'data-binh-phuong-chuan')).toBe('2,3/2,4/3');
+    expect(screen.getByRole('button', { name: /Bước sau/ }).hasAttribute('disabled')).toBe(true);
+  });
+  it('vectơ phụ thuộc các vectơ trước thì bị bỏ, có giải thích', () => {
+    const { container } = render(<GramSchmidt3D he={[[1, 0, 0], [2, 0, 0], [0, 1, 1]]} />);
+    sau();
+    expect(thuocTinh(container, 'data-u')).toBe('0,0,0');
+    expect(container.textContent).toMatch(/phụ thuộc/);
+  });
+  it('sửa toạ độ thì quay về bước 1', () => {
+    const { container } = render(<GramSchmidt3D he={he} />);
+    sau();
+    fireEvent.input(screen.getByLabelText('v₁, toạ độ x'), { target: { value: '2' } });
+    expect(thuocTinh(container, 'data-buoc')).toBe('1');
+    expect(thuocTinh(container, 'data-u')).toBe('2,1,0');
+  });
+});
+
+describe('ChieuMatPhang3D', () => {
+  it('giải phương trình chuẩn, hiện hình chiếu và phần sai số vuông góc', () => {
+    const { container } = render(<ChieuMatPhang3D a1={[1, 1, 1]} a2={[0, 1, 2]} b={[6, 0, 0]} />);
+    expect(thuocTinh(container, 'data-x-mu')).toBe('5,−3');
+    expect(thuocTinh(container, 'data-p')).toBe('5,2,−1');
+    expect(thuocTinh(container, 'data-e')).toBe('1,−2,1');
+    expect(container.textContent).toMatch(/‖e‖² = 6/);
+  });
+  it('điểm thử trên mặt phẳng luôn xa b hơn (Pythagore)', () => {
+    const { container } = render(<ChieuMatPhang3D a1={[1, 1, 1]} a2={[0, 1, 2]} b={[6, 0, 0]} />);
+    expect(container.textContent).toMatch(/Điểm thử q/);
+    const kc = Number(thuocTinh(container, 'data-kc-thu'));
+    expect(kc).toBeGreaterThanOrEqual(6);
+  });
+  it('sửa b thành vectơ nằm trong mặt phẳng thì sai số bằng 0', () => {
+    const { container } = render(<ChieuMatPhang3D a1={[1, 1, 1]} a2={[0, 1, 2]} b={[1, 2, 3]} />);
+    expect(thuocTinh(container, 'data-e')).toBe('0,0,0');
+    expect(container.textContent).toMatch(/nằm trong mặt phẳng/);
+  });
+  it('hai cột cùng phương: báo không xác định mặt phẳng', () => {
+    const { container } = render(<ChieuMatPhang3D a1={[1, 1, 1]} a2={[2, 2, 2]} b={[1, 0, 0]} />);
+    expect(container.textContent).toMatch(/cùng phương/);
   });
 });

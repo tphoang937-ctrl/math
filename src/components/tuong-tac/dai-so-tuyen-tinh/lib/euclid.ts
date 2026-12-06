@@ -161,3 +161,21 @@ export function binhPhuongToiThieuPS(A: MaTran, b: VP) {
   const e = truPS(b, Ax);
   return { x, AtA, Atb, hinhChieu: Ax, saiSo: e, binhPhuongSaiSo: tichVoHuongPS(e, e) };
 }
+
+/**
+ * Từng bước Gram–Schmidt cho mỗi vectơ đầu vào (kể cả vectơ phụ thuộc, khi đó u = 0):
+ * hệ số ⟨vₖ, uⱼ⟩/‖uⱼ‖² với các uⱼ khác 0 đã có, hình chiếu lên span các uⱼ và uₖ = vₖ − hình chiếu.
+ */
+export function cacBuocGramSchmidtPS(he: VP[]) {
+  const truoc: { u: VP; bp: PhanSo; chiSo: number }[] = [];
+  return he.map((vk, k) => {
+    const heSo = truoc.map((t) => chia(tichVoHuongPS(vk, t.u), t.bp));
+    let hinhChieu = vk.map(() => KHONG);
+    truoc.forEach((t, j) => (hinhChieu = hinhChieu.map((x, i) => cong(x, nhan(heSo[j]!, t.u[i]!)))));
+    const u = truPS(vk, hinhChieu);
+    const phuThuoc = u.every(laKhong);
+    const dung = truoc.map((t) => t.chiSo);
+    if (!phuThuoc) truoc.push({ u, bp: tichVoHuongPS(u, u), chiSo: k });
+    return { heSo, dung, hinhChieu, u, phuThuoc, binhPhuongChuan: tichVoHuongPS(u, u) };
+  });
+}
