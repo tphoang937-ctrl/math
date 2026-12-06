@@ -18,7 +18,7 @@ import GradientDuongMuc from '../../../../components/tuong-tac/giai-tich-2/Gradi
 Điều bất ngờ: với hàm khả vi, chỉ cần biết hai số $f_x, f_y$ là biết độ dốc theo **mọi** hướng, vì độ dốc theo hướng $u$ là tích vô hướng $\nabla f\cdot u$. Từ đó suy ra ba hệ quả hình học dùng mãi về sau:
 
 - gradient chỉ hướng **tăng nhanh nhất**, và tốc độ tăng lớn nhất là độ dài $\lVert\nabla f\rVert$;
-- đi ngược gradient là hướng **giảm nhanh nhất** (ý tưởng của thuật toán hướng giảm gradient ở chương 3);
+- đi ngược gradient là hướng **giảm nhanh nhất** (ý tưởng của thuật toán hướng giảm gradient ở chương Tối ưu);
 - gradient **vuông góc với đường mức** đi qua điểm đó.
 
 ## Minh hoạ tương tác
@@ -315,7 +315,7 @@ $D_u f = \nabla f\cdot u$ chỉ đúng khi $\lVert u\rVert = 1$. Thay $v = (3, 4
 
 <SaiLam tieu_de="dùng công thức gradient cho hàm không khả vi">
 
-Công thức $D_u f = \nabla f\cdot u$ cần $f$ khả vi. Tại các điểm đặc biệt (hàm cho bởi nhiều công thức, căn thức tại gốc…), phải tính $D_u f$ bằng định nghĩa $\lim_{t\to0}\frac{f(a + tu) - f(a)}{t}$ (ví dụ 5, bài tập 10).
+Công thức $D_u f = \nabla f\cdot u$ cần $f$ khả vi. Tại các điểm đặc biệt (hàm cho bởi nhiều công thức, căn thức tại gốc…), phải tính $D_u f$ bằng định nghĩa $\lim_{t\to0}\frac{f(a + tu) - f(a)}{t}$ (ví dụ có đạo hàm theo mọi hướng mà không khả vi, và bài tập về $\sqrt[3]{x^2 y}$).
 
 </SaiLam>
 

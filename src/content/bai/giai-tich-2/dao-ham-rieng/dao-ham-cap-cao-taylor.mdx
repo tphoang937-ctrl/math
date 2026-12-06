@@ -17,7 +17,7 @@ Với hàm hai biến có ba đạo hàm cấp hai đáng kể: $f_{xx}$ (cong t
 
 ## Minh hoạ tương tác
 
-Chọn mặt, đặt điểm khai triển $(x_0, y_0)$ và chọn bậc xấp xỉ. Lưới dây là mặt xấp xỉ Taylor. Kéo "độ lệch $h$" và quan sát sai số lớn nhất trong cửa sổ: giảm $h$ một nửa thì sai số bậc 1 giảm khoảng 4 lần, còn sai số bậc 2 giảm khoảng 8 lần. Với mặt sóng tại gốc, đổi từ bậc 1 sang bậc 2 để thấy mặt yên ngựa xấp xỉ hiện ra.
+Chọn mặt, đặt điểm khai triển $(x_0, y_0)$ và chọn bậc xấp xỉ. Lưới dây là mặt xấp xỉ Taylor. Kéo "độ lệch $h$" và quan sát sai số tại điểm $(x_0 + h, y_0 + h)$: giảm $h$ một nửa thì sai số bậc 1 thường giảm khoảng 4 lần (cỡ $h^2$), còn sai số bậc 2 giảm khoảng 8 lần (cỡ $h^3$). Với mặt sóng, đặt $P$ tại $(0; 1{,}55)$, gần điểm dừng $\left(0; \frac\pi2\right)$, rồi đổi từ bậc 1 sang bậc 2 để thấy mặt yên ngựa xấp xỉ hiện ra. Còn tại gốc, mọi đạo hàm cấp hai của $\sin x\cos y$ bằng 0 nên hai xấp xỉ trùng nhau (cùng là mặt phẳng $z = x$). Chọn mặt nón và đặt $P$ ở đỉnh: minh hoạ báo không có xấp xỉ, vì hàm không khả vi tại đó.
 
 <XapXiTaylor preset="song" />
 
@@ -40,6 +40,20 @@ $f_{xy}$ và $f_{yx}$ gọi là các **đạo hàm hỗn hợp**. Giáo trình c
 Nếu $f_{xy}$ và $f_{yx}$ tồn tại trong một lân cận của $(x_0, y_0)$ và liên tục tại $(x_0, y_0)$ thì $f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$.
 
 </DinhLy>
+
+*Chứng minh.* Với $h, k \ne 0$ nhỏ, xét "sai phân hỗn hợp"
+
+$$
+\Delta = f(x_0 + h, y_0 + k) - f(x_0 + h, y_0) - f(x_0, y_0 + k) + f(x_0, y_0) .
+$$
+
+Đặt $\varphi(x) = f(x, y_0 + k) - f(x, y_0)$ thì $\Delta = \varphi(x_0 + h) - \varphi(x_0)$. Áp dụng định lý Lagrange hai lần (lần đầu cho $\varphi$ theo $x$, lần sau cho $f_x$ theo $y$):
+
+$$
+\Delta = h\,\varphi'(x_0 + \theta h) = h\big[f_x(x_0 + \theta h, y_0 + k) - f_x(x_0 + \theta h, y_0)\big] = hk\, f_{xy}(x_0 + \theta h, y_0 + \theta' k),
+$$
+
+với $\theta, \theta' \in (0; 1)$. Làm tương tự với $\psi(y) = f(x_0 + h, y) - f(x_0, y)$ (lần này lấy đạo hàm theo $y$ trước) được $\Delta = hk\, f_{yx}(x_0 + \theta'' h, y_0 + \theta''' k)$. Vậy $f_{xy}$ và $f_{yx}$ bằng nhau tại hai điểm có thể khác nhau nhưng cùng dần về $(x_0, y_0)$ khi $h, k \to 0$; do cả hai liên tục tại $(x_0, y_0)$, chuyển qua giới hạn được $f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$.
 
 Hệ quả: với hàm có đạo hàm riêng cấp $k$ liên tục (gọi là hàm lớp $C^k$), đạo hàm hỗn hợp không phụ thuộc thứ tự lấy đạo hàm. Hầu hết hàm sơ cấp thoả điều này tại các điểm trong miền xác định.
 
@@ -241,7 +255,7 @@ Vi phân cấp hai của $f = x^3 + y^3 - 3xy$ tại $(1, 1)$ là
 
 **Bước 1.** $f_{xx} = 6x = 6$, $f_{xy} = -3$, $f_{yy} = 6y = 6$ tại $(1, 1)$.
 
-**Bước 2.** $d^2 f = 6\,dx^2 + 2(-3)\,dx\,dy + 6\,dy^2 = 6dx^2 - 6dx\,dy + 6dy^2$. Lỗi thường gặp là quên hệ số 2 ở số hạng hỗn hợp (phương án thứ hai).
+**Bước 2.** $d^2 f = 6\,dx^2 + 2(-3)\,dx\,dy + 6\,dy^2 = 6dx^2 - 6dx\,dy + 6dy^2$. Lỗi thường gặp là quên hệ số 2 ở số hạng hỗn hợp (phương án B).
 
 </LoiGiai>
 
@@ -317,7 +331,7 @@ $d^2 f = f_{xx}dx^2 + 2f_{xy}\,dx\,dy + f_{yy}dy^2$: số hạng giữa có hệ
 
 <SaiLam tieu_de="dùng định lý Schwarz mà không kiểm điều kiện">
 
-Đạo hàm hỗn hợp bằng nhau là hệ quả của **tính liên tục** của chúng. Tại điểm nối của hàm cho bởi nhiều công thức, phải tính riêng $f_{xy}$ và $f_{yx}$ bằng định nghĩa (ví dụ 2).
+Đạo hàm hỗn hợp bằng nhau là hệ quả của **tính liên tục** của chúng. Tại điểm nối của hàm cho bởi nhiều công thức, phải tính riêng $f_{xy}$ và $f_{yx}$ bằng định nghĩa (ví dụ khi đạo hàm hỗn hợp khác nhau).
 
 </SaiLam>
 
@@ -329,6 +343,6 @@ Không được thay toạ độ điểm vào $f_x$ rồi lấy đạo hàm ti�
 
 <SaiLam tieu_de="nhầm tâm khai triển">
 
-Khai triển Taylor tại $(x_0, y_0)$ là đa thức theo $(x - x_0)$ và $(y - y_0)$, không phải theo $x$ và $y$. Ở bài tập 9, viết $1 + x + xy$ thay cho $1 + (x - 1) + (x - 1)(y - 1)$ cho kết quả sai hoàn toàn.
+Khai triển Taylor tại $(x_0, y_0)$ là đa thức theo $(x - x_0)$ và $(y - y_0)$, không phải theo $x$ và $y$. Ở bài tập khai triển $x^y$ tại $(1, 1)$, viết $1 + x + xy$ thay cho $1 + (x - 1) + (x - 1)(y - 1)$ cho kết quả sai hoàn toàn.
 
 </SaiLam>
