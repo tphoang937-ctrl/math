@@ -32,7 +32,7 @@ Chuyển sang "Dòng Poisson và thời gian chờ": các chấm trên trục l�
 $X$ có **phân phối đều** trên $[a; b]$ ($a < b$), ký hiệu $X \sim U[a; b]$, nếu
 
 $$
-f(x) = \begin{cases} \dfrac{1}{b - a}, & a \le x \le b \\ 0, & \text{ngược lại} \end{cases}
+f(x) = \begin{cases} \dfrac{1}{b - a}, & a \le x \le b \\ 0, & x \notin [a; b] \end{cases}
 \qquad
 F(x) = \begin{cases} 0, & x < a \\ \dfrac{x - a}{b - a}, & a \le x \le b \\ 1, & x > b. \end{cases}
 $$
@@ -49,6 +49,8 @@ Với $[c; d] \subset [a; b]$: $P(c \le X \le d) = \dfrac{d - c}{b - a}$ (tỉ l
 
 </DinhLy>
 
+*Chứng minh.* $E(X) = \dfrac{1}{b - a}\displaystyle\int_a^b x\, dx = \dfrac{b^2 - a^2}{2(b - a)} = \dfrac{a + b}{2}$, $E(X^2) = \dfrac{b^3 - a^3}{3(b - a)} = \dfrac{a^2 + ab + b^2}{3}$, nên $D(X) = \dfrac{a^2 + ab + b^2}{3} - \dfrac{(a + b)^2}{4} = \dfrac{(b - a)^2}{12}$.
+
 <DinhNghia tieu_de="phân phối mũ">
 
 $X$ có **phân phối mũ** với tham số $\lambda > 0$, ký hiệu $X \sim \mathrm{Exp}(\lambda)$, nếu
@@ -56,7 +58,7 @@ $X$ có **phân phối mũ** với tham số $\lambda > 0$, ký hiệu $X \sim \
 $$
 f(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases}
 \qquad
-F(x) = 1 - e^{-\lambda x} \ (x \ge 0), \qquad P(X > x) = e^{-\lambda x} .
+F(x) = 1 - e^{-\lambda x}, \qquad P(X > x) = e^{-\lambda x} \qquad (x \ge 0).
 $$
 
 </DinhNghia>
@@ -64,8 +66,10 @@ $$
 <DinhLy tieu_de="số đặc trưng của phân phối mũ">
 
 $$
-E(X) = \frac1\lambda, \qquad D(X) = \frac{1}{\lambda^2}, \qquad \text{trung vị} = \frac{\ln 2}{\lambda} .
+E(X) = \frac1\lambda, \qquad D(X) = \frac{1}{\lambda^2},
 $$
+
+và trung vị bằng $\dfrac{\ln 2}{\lambda}$ (nghiệm của $1 - e^{-\lambda m} = \tfrac12$).
 
 </DinhLy>
 
@@ -85,27 +89,29 @@ $$
 P(X > s + t \mid X > s) = P(X > t) .
 $$
 
-Phân phối mũ là phân phối liên tục duy nhất trên $[0; +\infty)$ có tính chất này.
+Ngược lại, nếu $X \ge 0$ có hàm phân phối liên tục, $P(X > s) > 0$ với mọi $s$ và $X$ có tính chất trên thì $X$ có phân phối mũ.
 
 </DinhLy>
 
 **Chứng minh.** $\dfrac{P(X > s + t)}{P(X > s)} = \dfrac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\lambda t}$.
 
+*Chiều ngược lại.* Đặt $g(t) = P(X > t)$: $g$ liên tục, không tăng, $g(0) = 1$ (vì $P(X = 0) = 0$) và $g(s + t) = g(s)\,g(t)$. Quy nạp cho $g(n) = g(1)^n$ và $g(1) = g(\tfrac1n)^n$, nên $g(r) = g(1)^r$ với mọi số hữu tỉ $r > 0$; do $g$ liên tục, đẳng thức đúng với mọi $t \ge 0$. Đặt $\lambda = -\ln g(1)$; $g(1) \in (0; 1)$ vì $g(1) > 0$ theo giả thiết và $g(1) = 1$ sẽ kéo theo $g \equiv 1$, trái với $g(t) \to 0$. Vậy $P(X > t) = e^{-\lambda t}$.
+
 <DinhLy tieu_de="liên hệ với dòng Poisson">
 
-Nếu số biến cố trong khoảng thời gian dài $t$ có phân phối $\mathcal P(\lambda t)$ (dòng Poisson cường độ $\lambda$) thì thời gian $T$ tới biến cố đầu tiên có phân phối $\mathrm{Exp}(\lambda)$, vì
+Nếu số biến cố trong khoảng thời gian dài $t$ có phân phối $\mathcal P(\lambda t)$ (dòng Poisson cường độ $\lambda$) thì thời gian $T$ tới biến cố đầu tiên có phân phối $\mathrm{Exp}(\lambda)$, vì biến cố $\{T > t\}$ chính là "không có biến cố nào trong $[0; t]$", nên
 
 $$
-P(T > t) = P(\text{không có biến cố nào trong } [0; t]) = e^{-\lambda t} .
+P(T > t) = e^{-\lambda t}\frac{(\lambda t)^0}{0!} = e^{-\lambda t} .
 $$
 
-Khoảng cách giữa hai biến cố liên tiếp cũng có phân phối $\mathrm{Exp}(\lambda)$, độc lập với nhau.
+Khoảng cách giữa hai biến cố liên tiếp cũng có phân phối $\mathrm{Exp}(\lambda)$ và độc lập với nhau (kết quả của lý thuyết quá trình Poisson, không chứng minh ở đây).
 
 </DinhLy>
 
 <DinhLy tieu_de="phương pháp biến đổi ngược">
 
-Nếu $U \sim U[0; 1]$ và $F$ là một hàm phân phối liên tục, tăng ngặt thì $X = F^{-1}(U)$ có hàm phân phối $F$. Ví dụ $X = -\dfrac{\ln(1 - U)}{\lambda} \sim \mathrm{Exp}(\lambda)$. Đây là cách các thư viện sinh số ngẫu nhiên theo phân phối cho trước (minh hoạ dòng Poisson ở trên dùng đúng công thức này).
+Nếu $U \sim U[0; 1]$ và $F$ là một hàm phân phối liên tục, tăng ngặt (trên khoảng mà $0 < F < 1$) thì $X = F^{-1}(U)$ có hàm phân phối $F$, vì $P(X \le x) = P\big(U \le F(x)\big) = F(x)$. Ví dụ $X = -\dfrac{\ln(1 - U)}{\lambda} \sim \mathrm{Exp}(\lambda)$. Đây là cách các thư viện sinh số ngẫu nhiên theo phân phối cho trước (minh hoạ dòng Poisson ở trên dùng đúng công thức này).
 
 </DinhLy>
 
@@ -260,7 +266,7 @@ Tuổi thọ của một máy có phân phối mũ với trung bình 10 năm. M�
 
 <BaiTap id="bt-8" muc="van-dung">
 
-Một hệ gồm 3 linh kiện mắc nối tiếp (hệ hỏng khi có một linh kiện hỏng). Tuổi thọ (năm) các linh kiện độc lập, mỗi cái có phân phối $\mathrm{Exp}(0{,}1)$. Tính xác suất hệ hoạt động hơn 2 năm và tuổi thọ trung bình của hệ.
+Một hệ gồm 3 linh kiện mắc nối tiếp (hệ hỏng khi có một linh kiện hỏng). Tuổi thọ (năm) các linh kiện độc lập, mỗi cái có phân phối $\mathrm{Exp}(0{,}1)$. Tính xác suất hệ hoạt động hơn 2 năm và tuổi thọ trung bình của hệ. Nhập xác suất.
 
 <DapSo gia_tri="0.5488" sai_so={0.0002} />
 
