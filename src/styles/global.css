@@ -52,6 +52,7 @@ h2 { margin-top: 2em; border-bottom: 1px solid var(--vien); padding-bottom: 4px;
 h3 { margin-top: 1.5em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 /* công thức dòng dài (src/lib/rehype-cong-thuc-dai.mjs): tự cuộn ngang thay vì đẩy rộng cả trang trên điện thoại */
+.tt-tex-khoi { display: block; overflow-x: auto; } /* Tex khối trong minh hoạ (core/Tex.tsx) */
 .cong-thuc-dai { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 0; }
 table { border-collapse: collapse; }
 /* bảng trong bài (số liệu lặp, bảng chân trị…) tự cuộn ngang trên màn hẹp thay vì đẩy rộng cả trang */
@@ -196,3 +197,14 @@ details.loi-giai[open] > summary .an { display: inline; }
 .chu-giai { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--chu-nhat); margin: 8px 0; }
 .bang { width: 100%; font-size: 0.92rem; }
 .bang th, .bang td { border-bottom: 1px solid var(--vien); padding: 4px 8px; text-align: left; }
+
+/* Trang Lộ trình: bài theo môn → chương (src/pages/index.astro) */
+.mon-chuong { border: 1px solid var(--vien); border-radius: 8px; background: var(--nen-hop); margin: 6px 0; padding: 0 12px; }
+.mon-chuong > summary { cursor: pointer; padding: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.mon-chuong > summary .ten { font-weight: 600; }
+.mon-chuong .chuong h4 { margin: 10px 0 4px; font-size: 1rem; }
+.mon-chuong ol { margin: 0 0 6px; padding-left: 1.6rem; }
+.mon-chuong li.co-noi-dung > a { font-weight: 600; }
+.mon-chuong li.chua-co > a { color: var(--chu-nhat); }
+.mon-chuong .xem-mon { margin: 8px 0 12px; }
+.mon-lien-quan p { margin: 4px 0; }

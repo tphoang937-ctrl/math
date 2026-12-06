@@ -46,6 +46,8 @@ Cú pháp biểu thức (`src/lib/expr.ts`): `+ - * / ^`, so sánh `< <= > >= ==
 
 ## 4. Viết minh hoạ mới
 
+Công thức trong minh hoạ: `<Tex tex="\frac{a}{b}" />` (dòng) hoặc `<Tex tex="…" display />` (khối, tự cuộn ngang), import từ `src/components/tuong-tac/core`; prop `class` để thêm lớp riêng của môn.
+
 Khối lõi (`src/components/tuong-tac/core`, Preact, SVG):
 
 - `<Plot x={[a,b]} y={[c,d]} label="…">` – khung toạ độ; con bên trong dùng toạ độ toán qua `usePlot()`.

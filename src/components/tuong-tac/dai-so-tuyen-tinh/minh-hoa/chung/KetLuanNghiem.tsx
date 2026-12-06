@@ -1,6 +1,6 @@
 import { toText, toTex, laKhong, type PhanSo } from '../../lib/phan-so';
 import type { PhanLoai } from '../../lib/khu-gauss';
-import { Tex } from './Tex';
+import { Tex } from '../../../core';
 import { chiSo } from './chu';
 
 /** Nghiệm tổng quát dạng x = x₀ + t₁v₁ + ... (LaTeX, vectơ cột). */

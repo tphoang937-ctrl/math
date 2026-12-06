@@ -218,3 +218,47 @@ test('điện thoại: bài học không cuộn ngang cả trang (công thức d
     expect(await page.evaluate(() => document.documentElement.scrollWidth), p).toBeLessThanOrEqual(390);
   }
 });
+
+test('thanh chuyển môn trên đầu trang: mọi môn theo nhóm, đánh dấu môn hiện tại, chuyển được', async ({ page }) => {
+  for (const w of [1280, 390]) {
+    await page.setViewportSize({ width: w, height: 800 });
+    await page.goto(LESSON);
+    const chon = page.locator('.chon-mon');
+    await expect(chon.locator('summary')).toContainText('Giải tích hàm một biến');
+    await chon.locator('summary').click();
+    const links = chon.locator('a[data-chon-mon]');
+    expect(await links.count()).toBeGreaterThanOrEqual(11);
+    await expect(chon.locator('a[aria-current="true"]')).toHaveText('Giải tích hàm một biến');
+    await expect(chon.getByRole('heading', { name: 'Giải tích' })).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), `rộng ${w}`).toBeLessThanOrEqual(w);
+    await links.filter({ hasText: 'Lý thuyết xác suất' }).click();
+    await expect(page).toHaveURL(/mon\/xac-suat\/$/);
+    await expect(page.locator('.chon-mon summary')).toContainText('Lý thuyết xác suất');
+  }
+  // trang chung: không có môn hiện tại
+  await page.goto('tien-do/');
+  await expect(page.locator('.chon-mon summary')).toContainText('Chọn môn');
+});
+
+test('trang môn: liên kết môn cần học trước và môn học tiếp', async ({ page }) => {
+  await page.goto('mon/giai-tich-2/');
+  const lq = page.locator('.mon-lien-quan');
+  await expect(lq.getByRole('link', { name: 'Giải tích hàm một biến' })).toBeVisible();
+});
+
+test('trang Lộ trình: bài nhóm theo môn và chương, giữ đánh dấu tiến độ, không cuộn ngang ở 390px', async ({ page }) => {
+  const state = { version: 2, lessons: { 'giai-tich-1/gioi-han/gioi-han-ham-so': { status: 'da-hoc', updatedAt: 1 } }, exercises: {}, reviews: {} };
+  await page.addInitScript((s) => localStorage.setItem('math-tien-do', s), JSON.stringify(state));
+  await page.goto('./');
+  const gt1 = page.locator('[data-lo-trinh-mon="giai-tich-1"]');
+  await expect(gt1.locator('summary')).toContainText('Giải tích hàm một biến');
+  await gt1.locator('summary').click();
+  await expect(gt1.locator('[data-chuong]').first()).toBeVisible();
+  await expect(gt1.getByRole('link', { name: 'Giới hạn của hàm số' })).toBeVisible();
+  await expect(gt1.locator('[data-trang-thai-bai="giai-tich-1/gioi-han/gioi-han-ham-so"]')).toHaveText('Đã học');
+  // không còn danh sách phẳng mọi bài của mọi môn
+  await expect(page.getByRole('heading', { name: 'Bài đã có nội dung' })).toHaveCount(0);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.reload();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});

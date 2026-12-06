@@ -3,16 +3,10 @@ import Base from '../layouts/Base.astro';
 import DoThiPhuThuoc from '../components/lo-trinh/DoThiPhuThuoc.astro';
 import TienDoClient from '../components/lo-trinh/TienDoClient.astro';
 import { loadCurriculum, subjectEdges } from '../lib/curriculum';
+import { NHOM_MON as NHOM, baiTheoChuong, nhomMon } from '../lib/dieu-huong';
 import { subjectHref, href } from '../lib/url';
 
 const { subjects, lessons } = await loadCurriculum();
-const NHOM: Record<string, string> = {
-  'nen-tang': 'Nền tảng',
-  'giai-tich': 'Giải tích',
-  'dai-so-roi-rac': 'Đại số và toán rời rạc',
-  'xac-suat-thong-ke': 'Xác suất – thống kê',
-  'ung-dung': 'Ứng dụng: tính toán và khoa học dữ liệu',
-};
 const edges = subjectEdges(lessons);
 const nodes = subjects.map((s) => ({
   id: s.id,
@@ -21,6 +15,7 @@ const nodes = subjects.map((s) => ({
   href: subjectHref(s.id),
 }));
 const written = lessons.filter((l) => l.written);
+const nhom = nhomMon(subjects.map((s) => ({ ...s, nhom: s.data.nhom })));
 ---
 <Base title="Lộ trình" wide>
   <h1>Lộ trình tự học toán</h1>
@@ -53,15 +48,35 @@ const written = lessons.filter((l) => l.written);
     );
   })}
 
-  {written.length > 0 && (
-    <section>
-      <h2>Bài đã có nội dung</h2>
-      <ul>
-        {written.map((l) => (
-          <li><a href={href(`bai/${l.id}/`)}>{l.title}</a> <span class="nhan">{l.subjectName}</span> <span data-trang-thai-bai={l.id} hidden></span></li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <section class="lo-trinh-chuong">
+    <h2>Bài theo môn và chương</h2>
+    <p>Bấm vào một môn để mở danh sách chương và bài. Bài in đậm đã có nội dung; nhãn “Đã học”, “Đang học” là tiến độ lưu trên trình duyệt của bạn.</p>
+    {nhom.map((g) => (
+      <>
+        <h3>{g.ten}</h3>
+        {g.mon.map((s) => {
+          const co = s.lessons.filter((l) => l.written).length;
+          return (
+            <details class="mon-chuong" data-lo-trinh-mon={s.id}>
+              <summary><span class="ten">{s.data.ten}</span> <span class="nhan">{co}/{s.lessons.length} bài có nội dung</span></summary>
+              {baiTheoChuong(s.lessons).map((c, i) => (
+                <div class="chuong" data-chuong={c.chuong}>
+                  <h4>Chương {i + 1}. {c.ten} <span class="nhan">{c.coNoiDung}/{c.bai.length}</span></h4>
+                  <ol>
+                    {c.bai.map((l) => (
+                      <li class={l.written ? 'co-noi-dung' : 'chua-co'}>
+                        <a href={href(`bai/${l.id}/`)}>{l.title}</a> <span data-trang-thai-bai={l.id} hidden></span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ))}
+              <p class="xem-mon"><a href={subjectHref(s.id)}>Trang môn và đồ thị phụ thuộc →</a></p>
+            </details>
+          );
+        })}
+      </>
+    ))}
+  </section>
   <TienDoClient />
 </Base>

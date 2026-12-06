@@ -9,3 +9,4 @@ export { Slider, Select, Toggle, NumberInput, Demo } from './controls';
 export { usePlayer, type PlayerState } from './usePlayer';
 export { PlayerControls } from './PlayerControls';
 export { makeScale, niceStep, ticks, type Scale } from './scale';
+export { Tex } from './Tex';

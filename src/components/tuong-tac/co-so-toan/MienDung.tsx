@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from 'preact/hooks';
 import { Demo, Select, Toggle, NumberInput } from '../core';
-import Tex from './Tex';
+import { Tex } from '../core';
 import {
   range,
   truthSet,
@@ -126,15 +126,15 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
       readout={
         <>
           <p>
-            <Tex tex={`P(x):\\ ${parsed.tex}`} />
+            <Tex class="cst-tex" tex={`P(x):\\ ${parsed.tex}`} />
             {neg && (
               <>
-                {' '}— phủ định của <Tex tex={`${KY_HIEU[q]} x, P(x)`} /> là <Tex tex={`${KY_HIEU[qq]} x, \\overline{P(x)}`} />
+                {' '}— phủ định của <Tex class="cst-tex" tex={`${KY_HIEU[q]} x, P(x)`} /> là <Tex class="cst-tex" tex={`${KY_HIEU[qq]} x, \\overline{P(x)}`} />
               </>
             )}
           </p>
           <p>
-            Miền đúng của <Tex tex={Ptex} /> có {E.size}/{D.length} phần tử. Mệnh đề <Tex tex={stmt} /> là{' '}
+            Miền đúng của <Tex class="cst-tex" tex={Ptex} /> có {E.size}/{D.length} phần tử. Mệnh đề <Tex class="cst-tex" tex={stmt} /> là{' '}
             <strong class={r.value ? 'cst-tot' : 'cst-loi'}>{r.value ? 'ĐÚNG' : 'SAI'}</strong>: {why}.
           </p>
           {b > hi && <p class="tt-note">Chỉ vẽ {MAX_DIEM} điểm đầu của miền.</p>}
@@ -206,7 +206,7 @@ function HaiBien(props: { menh_de: string; tu: number; den: number }) {
       }
       readout={
         <p>
-          Mệnh đề <Tex tex={stmt} /> là <strong class={r.value ? 'cst-tot' : 'cst-loi'}>{r.value ? 'ĐÚNG' : 'SAI'}</strong>: {why}. Dấu ✓/✗
+          Mệnh đề <Tex class="cst-tex" tex={stmt} /> là <strong class={r.value ? 'cst-tot' : 'cst-loi'}>{r.value ? 'ĐÚNG' : 'SAI'}</strong>: {why}. Dấu ✓/✗
           cạnh mỗi {outerName} cho biết mệnh đề theo {innerName} (với {outerName} cố định) đúng hay sai.
         </p>
       }

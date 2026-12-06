@@ -3,8 +3,9 @@ import Base from '../../layouts/Base.astro';
 import DoThiPhuThuoc from '../../components/lo-trinh/DoThiPhuThuoc.astro';
 import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
 import { getCollection } from 'astro:content';
-import { loadCurriculum, type SubjectInfo } from '../../lib/curriculum';
-import { lessonHref, examHref, href } from '../../lib/url';
+import { loadCurriculum, subjectEdges, type SubjectInfo } from '../../lib/curriculum';
+import { monLienQuan } from '../../lib/dieu-huong';
+import { lessonHref, examHref, href, subjectHref } from '../../lib/url';
 import { TEN_DO_KHO } from '../../lib/levels';
 
 export async function getStaticPaths() {
@@ -12,7 +13,9 @@ export async function getStaticPaths() {
   return subjects.map((s) => ({ params: { mon: s.id }, props: { subject: s } }));
 }
 const { subject } = Astro.props as { subject: SubjectInfo };
-const { byId } = await loadCurriculum();
+const { byId, subjects, lessons } = await loadCurriculum();
+const lq = monLienQuan(subject.id, subjectEdges(lessons), subjects.map((s) => s.id));
+const tenMon = (id: string) => subjects.find((s) => s.id === id)?.data.ten ?? id;
 const ownIds = new Set(subject.lessons.map((l) => l.id));
 const external = new Set(subject.lessons.flatMap((l) => l.prereqs).filter((p) => !ownIds.has(p)));
 const nodes = [
@@ -31,6 +34,12 @@ const exams = await getCollection('deThi', (d) => d.id.startsWith(`${subject.id}
   <p>{subject.data.mo_ta}</p>
   <div class="thanh-tien-do" data-thanh-mon data-ids={subject.lessons.map((l) => l.id).join(',')}><span></span></div>
   {exams.length > 0 && <p><a href={examHref(subject.id)}>Luyện đề của môn ({exams.length} bộ luyện) →</a></p>}
+  {(lq.truoc.length > 0 || lq.sau.length > 0) && (
+    <div class="mon-lien-quan">
+      {lq.truoc.length > 0 && <p><strong>Cần học trước:</strong> {lq.truoc.map((id, i) => <>{i > 0 && ', '}<a href={subjectHref(id)}>{tenMon(id)}</a></>)}</p>}
+      {lq.sau.length > 0 && <p><strong>Học tiếp:</strong> {lq.sau.map((id, i) => <>{i > 0 && ', '}<a href={subjectHref(id)}>{tenMon(id)}</a></>)}</p>}
+    </div>
+  )}
 
   <h2>Đồ thị phụ thuộc</h2>
   <div class="chu-giai">

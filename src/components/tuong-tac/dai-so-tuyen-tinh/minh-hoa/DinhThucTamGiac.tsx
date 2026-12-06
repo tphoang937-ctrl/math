@@ -5,7 +5,7 @@ import type { MaTran } from '../lib/ma-tran';
 import { moTaPhep, type PhepBienDoi } from '../lib/khu-gauss';
 import { dinhThucBangKhu } from '../lib/dinh-thuc';
 import { BangMaTran } from './chung/BangMaTran';
-import { Tex } from './chung/Tex';
+import { Tex } from '../../core';
 
 export interface DinhThucTamGiacProps {
   maTran: (number | string)[][];

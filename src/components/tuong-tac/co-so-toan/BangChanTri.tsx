@@ -1,6 +1,6 @@
 import { useId, useMemo, useState } from 'preact/hooks';
 import { Demo, Toggle } from '../core';
-import Tex from './Tex';
+import { Tex } from '../core';
 import { parseFormula, truthTable, classify, compare, toTex, LogicError, type Formula, type Env } from './lib/logic';
 import './co-so-toan.css';
 
@@ -105,7 +105,7 @@ export default function BangChanTri({
     const ten = { 'hang-dung': 'hằng đúng', 'hang-sai': 'hằng sai', 'thoa-duoc': 'thoả được' }[k];
     readout = (
       <p>
-        Công thức <Tex tex={toTex(pa.f)} /> là <strong>{ten}</strong>: đúng ở {nTrue}/{t.rows.length} dòng.
+        Công thức <Tex class="cst-tex" tex={toTex(pa.f)} /> là <strong>{ten}</strong>: đúng ở {nTrue}/{t.rows.length} dòng.
         {k === 'hang-dung' && ' Đây là một luật lôgic.'}
         {k === 'thoa-duoc' && ' Các dòng có kết quả 0 được tô đỏ ở cột cuối.'}
       </p>
@@ -166,12 +166,12 @@ function Table({
           <tr>
             {vars.map((x) => (
               <th key={x}>
-                <Tex tex={x} />
+                <Tex class="cst-tex" tex={x} />
               </th>
             ))}
             {heads.map((h, i) => (
               <th key={i} class={kq.includes(i) ? 'cst-kq' : ''}>
-                <Tex tex={h} />
+                <Tex class="cst-tex" tex={h} />
               </th>
             ))}
           </tr>

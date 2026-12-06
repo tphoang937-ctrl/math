@@ -2,6 +2,7 @@
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { href } from '../lib/url';
+import ChonMon from '../components/lo-trinh/ChonMon.astro';
 interface Props {
   title: string;
   description?: string;
@@ -31,6 +32,7 @@ const here = Astro.url.pathname;
     <a class="bo-qua" href="#noi-dung">Bỏ qua tới nội dung</a>
     <header class="dau-trang">
       <a class="logo" href={href()}>∑ Tự học toán</a>
+      <ChonMon />
       <nav aria-label="Điều hướng chính">
         {nav.map(([p, t]) => (
           <a href={href(p)} aria-current={here === href(p) ? 'page' : undefined}>{t}</a>
