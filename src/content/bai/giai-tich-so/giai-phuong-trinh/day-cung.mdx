@@ -1,0 +1,375 @@
+---
+mo_ta: Phương pháp dây cung (regula falsi) với đầu mút cố định và đánh giá sai số; phương pháp cát tuyến, bậc hội tụ (1 + √5)/2; so sánh tốc độ và độ an toàn của các phương pháp tìm nghiệm.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 3, mục 3.5 Phương pháp dây cung"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 2, mục 2.4 Secant method, regula falsi"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Root finding, bài Secant method và Order of convergence"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 2, mục Secant method"
+cap_nhat: 2026-12-06
+---
+
+import SoSanhHoiTu from '../../../../components/tuong-tac/giai-tich-so/SoSanhHoiTu.tsx';
+
+## Trực giác
+
+Newton cần đạo hàm $f'(x_n)$. Khi không có công thức đạo hàm (hàm cho bằng chương trình, bằng bảng số…), ta
+thay tiếp tuyến bằng **dây cung** nối hai điểm đã biết trên đồ thị: độ dốc dây cung
+$\dfrac{f(x_n) - f(x_{n-1})}{x_n - x_{n-1}}$ xấp xỉ $f'(x_n)$.
+
+Có hai cách chọn hai điểm:
+
+- **Dây cung (regula falsi, "vị trí sai")**: giống chia đôi, luôn giữ một khoảng có $f$ đổi dấu, nhưng thay trung
+  điểm bằng giao điểm của dây cung với trục hoành. An toàn như chia đôi; khi $f''$ không đổi dấu thì một đầu mút
+  đứng yên mãi, và phương pháp chỉ hội tụ **tuyến tính**.
+- **Cát tuyến**: luôn dùng **hai điểm mới nhất**, bỏ yêu cầu đổi dấu. Mất bảo đảm an toàn, nhưng hội tụ với bậc
+  $\frac{1 + \sqrt5}{2} \approx 1{,}618$ (tỷ lệ vàng!), mỗi bước chỉ tính **một** giá trị $f$ mới. Tính theo số lần gọi
+  $f$, cát tuyến thường còn nhanh hơn Newton (một bước Newton tốn một $f$ và một $f'$).
+
+## Minh hoạ tương tác
+
+Cả năm phương pháp cùng giải $x^3 - 2x - 5 = 0$ (nghiệm $2{,}0945514815\ldots$). Đồ thị vẽ $\log_{10}$ của sai số theo số
+bước: đường gần thẳng là hội tụ tuyến tính (độ dốc cho biết tỷ số), đường cong cắm xuống là hội tụ bậc cao.
+
+- Đọc bậc hội tụ ước lượng (hồi quy của $\ln e_{n+1}$ theo $\ln e_n$) ở phần kết quả: chia đôi, lặp đơn, dây cung
+  khoảng 1; cát tuyến khoảng 1,6; Newton khoảng 2.
+- Đếm số bước để đạt sai số $10^{-10}$ của từng phương pháp. Dây cung có nhanh hơn chia đôi không?
+
+<SoSanhHoiTu client:visible />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phương pháp dây cung (regula falsi)">
+
+Cho $f$ liên tục trên $[a; b]$, $f(a)f(b) < 0$. Dây cung nối $(a, f(a))$ và $(b, f(b))$ cắt trục hoành tại
+$$
+c = b - f(b)\,\frac{b - a}{f(b) - f(a)} = \frac{a f(b) - b f(a)}{f(b) - f(a)} .
+$$
+Giữ nửa khoảng $[a; c]$ hoặc $[c; b]$ mà $f$ đổi dấu ở hai đầu, rồi lặp lại.
+
+</DinhNghia>
+
+<DinhLy tieu_de="dây cung khi f′, f″ không đổi dấu">
+
+Giả sử $f \in C^2[a; b]$, $f(a)f(b) < 0$, $f'$ và $f''$ không đổi dấu trên $[a; b]$. Gọi $d$ là đầu mút có
+$f(d)f''(d) > 0$ (**đầu mút cố định**), $x_0$ là đầu mút còn lại. Khi đó
+$$
+x_{n+1} = x_n - \frac{f(x_n)\,(x_n - d)}{f(x_n) - f(d)}
+$$
+là dãy đơn điệu, hội tụ tới nghiệm $x^*$. Với $0 < m_1 \le |f'(x)| \le M_1$ trên $[a; b]$:
+$$
+|x_n - x^*| \le \frac{|f(x_n)|}{m_1}, \qquad |x_n - x^*| \le \frac{M_1 - m_1}{m_1}\,|x_n - x_{n-1}| .
+$$
+
+</DinhLy>
+
+Chú ý quy tắc chọn **ngược** với Newton: Newton **bắt đầu** ở đầu mút có $f f'' > 0$, còn dây cung **giữ cố định** đầu
+mút đó và bắt đầu từ đầu mút kia. Đánh giá thứ hai có hệ số $(M_1 - m_1)/m_1$, có thể lớn hơn 1, nên không được dừng
+chỉ vì $|x_n - x_{n-1}|$ nhỏ.
+
+<DinhNghia tieu_de="phương pháp cát tuyến">
+
+Chọn $x_0, x_1$ gần nghiệm (không cần $f$ đổi dấu). Lặp
+$$
+x_{n+1} = x_n - f(x_n)\,\frac{x_n - x_{n-1}}{f(x_n) - f(x_{n-1})}, \qquad n = 1, 2, \ldots
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="bậc hội tụ của cát tuyến">
+
+Nếu $f \in C^2$ quanh nghiệm đơn $x^*$ ($f'(x^*) \ne 0$) và $x_0, x_1$ đủ gần $x^*$ thì dãy cát tuyến hội tụ và
+$$
+e_{n+1} \approx \frac{f''(x^*)}{2f'(x^*)}\,e_n e_{n-1}, \qquad \text{bậc hội tụ } p = \frac{1 + \sqrt 5}{2} \approx 1{,}618 .
+$$
+
+</DinhLy>
+
+<TinhChat tieu_de="so sánh các phương pháp tìm nghiệm">
+
+| Phương pháp | Cần | Bảo đảm hội tụ | Bậc | Số lần tính mỗi bước |
+|---|---|---|---|---|
+| Chia đôi | $f$ đổi dấu | luôn | 1 (tỷ số $\frac12$) | 1 giá trị $f$ |
+| Lặp đơn | hàm lặp co | khi $\varphi$ co | 1 (tỷ số $\approx \lvert\varphi'(x^*)\rvert$) | 1 giá trị $\varphi$ |
+| Dây cung | $f$ đổi dấu | luôn | 1 | 1 giá trị $f$ |
+| Cát tuyến | 2 điểm đầu | chỉ khi đủ gần | 1,618 | 1 giá trị $f$ |
+| Newton | $f'$ | chỉ khi đủ gần (hoặc Fourier) | 2 | $f$ và $f'$ |
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="dây cung cho x² − 2 = 0 trên [1; 2]">
+
+$f(1) = -1$, $f(2) = 2$, $f' = 2x \in [2; 4]$, $f'' = 2 > 0$. $f(2)f''(2) > 0$ nên **$d = 2$ cố định**, $x_0 = 1$. Công thức
+$x_{n+1} = x_n - \dfrac{(x_n^2 - 2)(x_n - 2)}{x_n^2 - 2 - 2}$. Hệ số đánh giá $\dfrac{M_1 - m_1}{m_1} = \dfrac{4 - 2}{2} = 1$.
+
+| $n$ | $x_n$ | $f(x_n)$ | $\lvert x_n - x_{n-1}\rvert$ | sai số thật |
+|---|---|---|---|---|
+| 0 | 1 | $-1$ | | 0,4142 |
+| 1 | 1,3333333 | $-0{,}2222$ | 0,3333 | 0,0809 |
+| 2 | 1,4 | $-0{,}04$ | 0,0667 | 0,0142 |
+| 3 | 1,4117647 | $-0{,}00692$ | 0,0118 | 0,00245 |
+| 4 | 1,4137931 | $-0{,}00119$ | 0,00203 | 0,00042 |
+| 5 | 1,4141414 | $-0{,}000204$ | 0,00035 | 0,000072 |
+
+Dãy tăng đơn điệu, sai số giảm khoảng $3 - 2\sqrt2 \approx 0{,}17$ lần mỗi bước (tuyến tính). Đánh giá
+$|f(x_5)|/m_1 = 0{,}000102$ sát hơn đánh giá qua bước lặp ($0{,}00035$).
+
+</ViDu>
+
+<ViDu tieu_de="dây cung và cát tuyến cho x³ − 2x − 5 = 0 trên [2; 3]">
+
+$f(2) = -1$, $f(3) = 16$, $f'(x) = 3x^2 - 2 \in [10; 25]$, $f''(x) = 6x > 0$. $f(3)f''(3) > 0$: dây cung giữ **$d = 3$**,
+$x_0 = 2$. Cát tuyến lấy $x_0 = 2$, $x_1 = 3$ (hai bước đầu trùng với dây cung).
+
+| $n$ | dây cung $x_n$ | sai số | cát tuyến $x_n$ | sai số |
+|---|---|---|---|---|
+| 1 | 2,0588235 | 0,0357 | (3) | |
+| 2 | 2,0812637 | 0,0133 | 2,0588235 | 0,0357 |
+| 3 | 2,0896392 | 0,0049 | 2,0812637 | 0,0133 |
+| 4 | 2,0927396 | 0,0018 | 2,0948241 | 0,00027 |
+| 5 | 2,0938837 | 0,00067 | 2,0945494 | 0,0000021 |
+| 6 | 2,0943055 | 0,00025 | 2,0945514812 | $3{,}1 \cdot 10^{-10}$ |
+
+Dây cung giảm sai số khoảng $0{,}37$ lần mỗi bước; hệ số $\frac{M_1 - m_1}{m_1} = 1{,}5$ nên sau 6 bước chỉ bảo đảm
+$1{,}5 \cdot 0{,}00042 = 0{,}00063$. Cát tuyến, ngay khi thoát được đầu mút $3$, có số chữ số đúng tăng khoảng $1{,}6$ lần
+mỗi bước.
+
+</ViDu>
+
+<ViDu tieu_de="đọc bậc hội tụ từ dữ liệu">
+
+Với cát tuyến ở ví dụ trên, sai số $e_3 = 0{,}0133$, $e_4 = 2{,}73\cdot 10^{-4}$, $e_5 = 2{,}05\cdot 10^{-6}$, $e_6 = 3{,}15 \cdot 10^{-10}$.
+Ước lượng
+$$
+p \approx \frac{\ln(e_6/e_5)}{\ln(e_5/e_4)} = \frac{\ln(1{,}535\cdot 10^{-4})}{\ln(7{,}52\cdot 10^{-3})} = \frac{-8{,}78}{-4{,}89} \approx 1{,}80 ,
+$$
+và với bộ $(e_3, e_4, e_5)$: $\dfrac{\ln(7{,}52\cdot 10^{-3})}{\ln(0{,}0205)} = \dfrac{-4{,}89}{-3{,}89} \approx 1{,}26$. Ước lượng từ vài số
+dao động quanh $1{,}618$; minh hoạ phía trên dùng hồi quy trên nhiều bước để ổn định hơn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Giải $x^2 - 3 = 0$ trên $[1; 2]$ bằng dây cung. Xác định đầu mút cố định và tính $x_1$ (6 chữ số thập phân).
+
+<DapSo gia_tri="1,666667" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $f(1) = -2$, $f(2) = 1$, $f'' = 2 > 0$. $f(2) f''(2) > 0$: $d = 2$ cố định, $x_0 = 1$.
+
+**Bước 2.** $x_1 = x_0 - \dfrac{f(x_0)(x_0 - d)}{f(x_0) - f(d)} = 1 - \dfrac{(-2)(1 - 2)}{-2 - 1} = 1 + \dfrac23 = 1{,}666667$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Bậc hội tụ của phương pháp cát tuyến tại nghiệm đơn là bao nhiêu?
+
+<TracNghiem lua_chon={['1', '(1 + √5)/2 ≈ 1,618', '2', '3']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Sai số thoả $e_{n+1} \approx C e_n e_{n-1}$. Giả sử $|e_{n+1}| \approx K|e_n|^p$, thay vào được $p^2 = p + 1$.
+
+**Bước 2.** Nghiệm dương $p = \dfrac{1 + \sqrt5}{2} \approx 1{,}618$. Chọn **B**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dây cung trên khoảng có $2 \le |f'(x)| \le 4$ cho $|x_7 - x_6| = 0{,}001$. Đánh giá sai số của $x_7$.
+
+<DapSo gia_tri="0,001" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{M_1 - m_1}{m_1} = \dfrac{4 - 2}{2} = 1$.
+
+**Bước 2.** $|x_7 - x^*| \le 1 \cdot 0{,}001 = 0{,}001$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng cát tuyến cho $x^2 - 2 = 0$ với $x_0 = 1$, $x_1 = 2$. Tính $x_4$ (6 chữ số thập phân).
+
+<DapSo gia_tri="1,414634" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $x_2 = 2 - 2\cdot\dfrac{2 - 1}{2 - (-1)} = \dfrac43 = 1{,}333333$; $f(x_2) = -0{,}222222$.
+
+**Bước 2.** $x_3 = x_2 - f(x_2)\dfrac{x_2 - x_1}{f(x_2) - f(x_1)} = \dfrac43 - (-0{,}222222)\cdot\dfrac{-0{,}666667}{-2{,}222222} = 1{,}4$; $f(x_3) = -0{,}04$.
+
+**Bước 3.** $x_4 = 1{,}4 - (-0{,}04)\cdot\dfrac{1{,}4 - 1{,}333333}{-0{,}04 + 0{,}222222} = 1{,}4 + 0{,}04 \cdot 0{,}365854 = 1{,}414634$ $(= 58/41)$.
+
+**Nhận xét.** $x_2, x_3$ giống dây cung ở ví dụ 1; từ $x_4$ cát tuyến bỏ đầu mút $2$ nên vượt hẳn: sai số $4{,}2 \cdot 10^{-4}$
+so với $2{,}4 \cdot 10^{-3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Một phương pháp cho sai số $e_1 = 10^{-2}$, $e_2 = 10^{-3}$, $e_3 = 10^{-5}$. Ước lượng bậc hội tụ.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $p \approx \dfrac{\ln(e_3/e_2)}{\ln(e_2/e_1)} = \dfrac{\ln 10^{-2}}{\ln 10^{-1}}$.
+
+**Bước 2.** $= \dfrac{-2\ln 10}{-\ln 10} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Giải $e^x + x - 3 = 0$ trên $[0; 1]$ bằng dây cung với sai số $\le 10^{-4}$, dùng đánh giá
+$\frac{M_1 - m_1}{m_1}|x_n - x_{n-1}|$. Nhập nghiệm gần đúng (5 chữ số thập phân).
+
+<DapSo gia_tri="0,79206" sai_so={0.00001} />
+
+<LoiGiai>
+
+**Bước 1.** $f(0) = -2$, $f(1) = e - 2 = 0{,}71828$. $f'(x) = e^x + 1 \in [2; e + 1]$: $m_1 = 2$, $M_1 = 3{,}71828$, hệ số
+$\dfrac{M_1 - m_1}{m_1} = 0{,}85914$. $f'' = e^x > 0$; $f(1)f''(1) > 0$ nên $d = 1$ cố định, $x_0 = 0$.
+
+**Bước 2.** $x_{n+1} = x_n - \dfrac{f(x_n)(x_n - 1)}{f(x_n) - 0{,}71828}$:
+
+| $n$ | $x_n$ | $f(x_n)$ | $0{,}859\lvert x_n - x_{n-1}\rvert$ |
+|---|---|---|---|
+| 0 | 0 | $-2$ | |
+| 1 | 0,7357589 | $-0{,}177176$ | 0,632 |
+| 2 | 0,7880418 | $-0{,}012872$ | 0,0449 |
+| 3 | 0,7917734 | $-0{,}000919$ | 0,0032 |
+| 4 | 0,7920395 | $-0{,}0000656$ | 0,00023 |
+| 5 | 0,7920585 | $-0{,}0000047$ | 0,000016 |
+
+**Kết luận.** Tại $n = 5$ đánh giá $\le 10^{-4}$: $x^* \approx 0{,}79206$ (nghiệm đúng $0{,}7920600$). Đánh giá
+$|f(x_4)|/m_1 = 3{,}3\cdot 10^{-5}$ cho phép dừng sớm hơn một bước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Giải $x^3 - 2x - 5 = 0$ bằng cát tuyến với $x_0 = 2$, $x_1 = 3$. Tính $x_5$ (6 chữ số thập phân) và giải thích vì sao
+$x_2, x_3$ trùng với $x_1, x_2$ của dây cung ($d = 3$, xuất phát từ $2$).
+
+<DapSo gia_tri="2,094549" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $x_2 = 3 - 16\cdot\dfrac{3 - 2}{16 - (-1)} = 2{,}0588235$, $f(x_2) = -0{,}390800$.
+
+**Bước 2.** $x_3$ dùng $x_1 = 3$, $x_2$: $x_3 = x_2 - f(x_2)\dfrac{x_2 - 3}{f(x_2) - 16} = 2{,}0812637$, $f(x_3) = -0{,}147204$.
+
+**Bước 3.** $x_4$ dùng $x_2, x_3$ (cùng phía nghiệm, cát tuyến cho phép): $x_4 = 2{,}0812637 + 0{,}147204\cdot\dfrac{0{,}0224401}{0{,}243596} = 2{,}0948241$,
+$f(x_4) = 0{,}0030438$.
+
+**Bước 4.** $x_5 = x_4 - 0{,}0030438\cdot\dfrac{2{,}0948241 - 2{,}0812637}{0{,}0030438 + 0{,}147204} = 2{,}0945494$.
+
+**Giải thích.** Cát tuyến tính $x_2$ từ cặp $(2; 3)$ và $x_3$ từ cặp $(3; x_2)$: cả hai cặp đều chứa điểm $3$, đúng là đầu
+mút cố định của dây cung, nên hai giá trị này trùng với $x_1, x_2$ của dây cung. Từ $x_4$ cát tuyến dùng cặp $(x_2; x_3)$ và bỏ
+điểm $3$, còn dây cung vẫn bám vào $3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Xem dây cung với đầu mút cố định $d$ là lặp đơn $x_{n+1} = \varphi(x_n)$, $\varphi(x) = x - \dfrac{f(x)(x - d)}{f(x) - f(d)}$. Chứng minh
+$\varphi'(x^*) = 1 - \dfrac{f'(x^*)(d - x^*)}{f(d)}$, rồi tính tỷ số hội tụ cho $f(x) = x^2 - 2$, $d = 2$.
+
+<DapSo gia_tri="0,171573" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** Viết $\varphi(x) = x - f(x)g(x)$ với $g(x) = \dfrac{x - d}{f(x) - f(d)}$. Khi đó $\varphi'(x) = 1 - f'(x)g(x) - f(x)g'(x)$.
+
+**Bước 2.** Tại $x^*$: $f(x^*) = 0$ nên số hạng cuối mất, và $g(x^*) = \dfrac{x^* - d}{-f(d)} = \dfrac{d - x^*}{f(d)}$. Vậy
+$\varphi'(x^*) = 1 - \dfrac{f'(x^*)(d - x^*)}{f(d)}$.
+
+**Bước 3.** $f = x^2 - 2$, $x^* = \sqrt2$, $d = 2$, $f(d) = 2$, $f'(x^*) = 2\sqrt2$:
+$\varphi'(\sqrt2) = 1 - \dfrac{2\sqrt2(2 - \sqrt2)}{2} = 1 - 2\sqrt2 + 2 = 3 - 2\sqrt2 \approx 0{,}171573$.
+
+**Nhận xét.** $\varphi'(x^*) \ne 0$ (trừ trường hợp đặc biệt) nên dây cung chỉ hội tụ tuyến tính; tỷ số nhỏ khi $d$ gần $x^*$
+(dây cung gần tiếp tuyến).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Giả sử sai số của cát tuyến thoả đúng $|e_{n+1}| = C|e_n||e_{n-1}|$. Tìm $p$ để $|e_{n+1}| = K|e_n|^p$ (với hằng số $K$) thoả hệ
+thức này, từ đó suy ra bậc hội tụ.
+
+<LoiGiai>
+
+**Bước 1.** Từ $|e_n| = K|e_{n-1}|^p$ suy ra $|e_{n-1}| = (|e_n|/K)^{1/p}$.
+
+**Bước 2.** Thay vào: $K|e_n|^p = C|e_n|\cdot K^{-1/p}|e_n|^{1/p}$, tức $|e_n|^{p - 1 - 1/p} = C K^{-1 - 1/p}$ với mọi $n$.
+
+**Bước 3.** Vế phải là hằng số còn $|e_n| \to 0$, nên số mũ phải bằng 0: $p - 1 - \dfrac1p = 0 \iff p^2 - p - 1 = 0$.
+
+**Bước 4.** $p > 0$ nên $p = \dfrac{1 + \sqrt5}{2} \approx 1{,}618$, và $K = C^{p/(p+1)} = C^{1/p} = C^{p - 1}$ (dùng $p + 1 = p^2$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chọn nhầm đầu mút cố định">
+
+Dây cung giữ cố định đầu mút có $f(d)f''(d) > 0$, tức chính đầu mút Newton chọn làm $x_0$. Chọn ngược thì công thức với
+"đầu mút cố định" sai ngay từ $x_1$ (điểm mới có thể rơi ra ngoài khoảng).
+
+</SaiLam>
+
+<SaiLam tieu_de="dừng khi |xₙ − xₙ₋₁| nhỏ">
+
+Hệ số $\frac{M_1 - m_1}{m_1}$ có thể lớn hơn 1 nhiều (ví dụ $1{,}5$ ở ví dụ 2, càng lớn khi $f'$ biến thiên mạnh). Dây cung
+hội tụ chậm nên các bước liên tiếp gần nhau mà vẫn còn xa nghiệm. Luôn nhân với hệ số, hoặc dùng $|f(x_n)|/m_1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lẫn cát tuyến với dây cung">
+
+Cát tuyến dùng **hai điểm mới nhất** ($x_n, x_{n-1}$), không kiểm tra đổi dấu; dây cung dùng điểm mới và **đầu mút giữ
+khoảng đổi dấu**. Hai công thức giống nhau về hình thức nên dễ chép nhầm chỉ số.
+
+</SaiLam>
+
+<SaiLam tieu_de="mất chữ số khi f(xₙ) − f(xₙ₋₁) rất nhỏ">
+
+Gần nghiệm, $f(x_n)$ và $f(x_{n-1})$ đều rất nhỏ; mẫu số là hiệu hai số gần nhau (mất chữ số, bài 1.3). Dừng cát tuyến khi
+$|x_n - x_{n-1}|$ đã nhỏ cỡ $\sqrt{\varepsilon_{\text{máy}}}\,|x_n|$ hoặc khi $f(x_n) = f(x_{n-1})$.
+
+</SaiLam>

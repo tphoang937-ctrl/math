@@ -1,0 +1,389 @@
+---
+mo_ta: Đưa f(x) = 0 về dạng x = φ(x); ánh xạ co và định lý điểm bất động; đánh giá sai số tiên nghiệm, hậu nghiệm; cách chọn hàm lặp; hội tụ tuyến tính với tỷ số |φ′(x*)|.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 3, mục 3.3 Phương pháp lặp đơn"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 2, mục 2.2 Fixed-point iteration"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Root finding, bài Order of convergence (fixed-point iteration)"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 2, mục Fixed point iteration"
+cap_nhat: 2026-12-06
+---
+
+import LapDiemBatDong from '../../../../components/tuong-tac/giai-tich-so/LapDiemBatDong.tsx';
+
+## Trực giác
+
+Bấm phím $\cos$ trên máy tính bỏ túi liên tục (chế độ radian): bắt đầu từ số nào thì màn hình cũng dần
+dừng ở $0{,}739085\ldots$. Số đó thoả $x = \cos x$: nó là **điểm bất động** của hàm $\cos$, điểm mà áp
+dụng hàm thêm lần nữa cũng không đổi.
+
+Phương pháp lặp đơn khai thác hiện tượng này. Viết phương trình $f(x) = 0$ thành $x = \varphi(x)$, chọn
+$x_0$ rồi tính $x_1 = \varphi(x_0)$, $x_2 = \varphi(x_1)$, … Nếu $\varphi$ "co" khoảng cách, tức là hai điểm
+bất kỳ sau khi qua $\varphi$ gần nhau hơn ít nhất $q < 1$ lần, thì dãy bị kéo dần về điểm bất động, mỗi
+bước sai số nhỏ đi khoảng $q$ lần.
+
+Cùng một phương trình có rất nhiều cách viết thành $x = \varphi(x)$, và **cách viết quyết định tất cả**:
+$x^3 - x - 1 = 0$ viết thành $x = \sqrt[3]{x + 1}$ thì hội tụ nhanh, viết thành $x = x^3 - 1$ thì bay ra
+vô cực. Tiêu chí chọn là đạo hàm: $|\varphi'|$ càng nhỏ quanh nghiệm thì càng nhanh.
+
+## Minh hoạ tương tác
+
+Sơ đồ **mạng nhện**: từ $x_n$ đi thẳng đứng tới đồ thị $y = \varphi(x)$ (được $x_{n+1}$), rồi đi ngang tới
+đường $y = x$ (đặt $x_{n+1}$ lên trục hoành), lặp lại. Kéo $x_0$ và bấm "Bước tiếp".
+
+- Với $x = \cos x$ ($\varphi' < 0$): đường gấp khúc **xoáy** quanh nghiệm, các $x_n$ nằm luân phiên hai bên.
+- Với $x = \sqrt[4]{x + 10}$ ($0 < \varphi' \ll 1$): **bậc thang** đi một phía, chỉ 3–4 bước đã sát nghiệm.
+- Với $x = x^4 - 10$ (cùng phương trình!): bắt đầu cách nghiệm $0{,}004$ mà vài bước đã văng ra xa vì
+  $|\varphi'(x^*)| \approx 25 > 1$.
+- So cột "đánh giá hậu nghiệm" với sai số thật: cận luôn lớn hơn nhưng cùng bậc độ lớn.
+
+<LapDiemBatDong client:visible preset="cos" buoc={5} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="điểm bất động, phương pháp lặp đơn">
+
+Số $x^*$ là **điểm bất động** của $\varphi$ nếu $\varphi(x^*) = x^*$. Đưa phương trình $f(x) = 0$ về dạng
+tương đương $x = \varphi(x)$ trên khoảng cách ly nghiệm $[a; b]$; chọn $x_0 \in [a; b]$ và lập dãy
+$$
+x_{n+1} = \varphi(x_n), \qquad n = 0, 1, 2, \ldots
+$$
+Hàm $\varphi$ gọi là **hàm lặp**. Nếu $x_n \to x^*$ và $\varphi$ liên tục thì
+$x^* = \lim x_{n+1} = \varphi(\lim x_n) = \varphi(x^*)$, tức $x^*$ là nghiệm.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ánh xạ co">
+
+$\varphi$ là **ánh xạ co** trên $[a; b]$ với hệ số co $q \in [0; 1)$ nếu
+$|\varphi(x) - \varphi(y)| \le q\,|x - y|$ với mọi $x, y \in [a; b]$. Nếu $\varphi$ khả vi thì điều kiện đủ là
+$|\varphi'(x)| \le q < 1$ trên $[a; b]$ (theo định lý Lagrange); khi đó lấy $q = \max_{[a; b]} |\varphi'(x)|$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hội tụ của phương pháp lặp đơn (nguyên lý ánh xạ co)">
+
+Giả sử (i) $\varphi(x) \in [a; b]$ với mọi $x \in [a; b]$, và (ii) $\varphi$ là ánh xạ co trên $[a; b]$ với
+hệ số $q < 1$. Khi đó:
+
+1. $\varphi$ có duy nhất một điểm bất động $x^* \in [a; b]$;
+2. với mọi $x_0 \in [a; b]$, dãy $x_{n+1} = \varphi(x_n)$ hội tụ tới $x^*$;
+3. có các đánh giá sai số
+$$
+\underbrace{|x_n - x^*| \le \frac{q^n}{1 - q}\,|x_1 - x_0|}_{\text{tiên nghiệm}}, \qquad
+\underbrace{|x_n - x^*| \le \frac{q}{1 - q}\,|x_n - x_{n-1}|}_{\text{hậu nghiệm}} .
+$$
+
+</DinhLy>
+
+Đánh giá **tiên nghiệm** chỉ cần $x_0, x_1$ nên dùng để biết trước số bước. Đánh giá **hậu nghiệm** dùng
+khi đang lặp để quyết định dừng, và thường sát hơn nhiều. Khi $q \le 1/2$ thì $q/(1-q) \le 1$, nên chỉ cần
+$|x_n - x_{n-1}| \le \varepsilon$ là dừng được.
+
+<TinhChat tieu_de="tốc độ hội tụ">
+
+Nếu $\varphi'$ liên tục và $\varphi'(x^*) \ne 0$ thì $\dfrac{x_{n+1} - x^*}{x_n - x^*} = \varphi'(\xi_n) \to \varphi'(x^*)$:
+sai số giảm xấp xỉ $|\varphi'(x^*)|$ lần mỗi bước (hội tụ **tuyến tính**, bậc 1). Nếu $\varphi'(x^*) < 0$ thì
+$x_n$ nằm luân phiên hai bên $x^*$ (mạng nhện xoáy); nếu $\varphi'(x^*) > 0$ thì $x_n$ tiến về một phía (bậc
+thang). Nếu $|\varphi'(x^*)| > 1$ thì không có $x_0 \ne x^*$ nào gần nghiệm làm dãy hội tụ về $x^*$.
+
+</TinhChat>
+
+**Cách chọn hàm lặp.** Từ $f(x) = 0$ có thể (a) cô lập một số hạng: $x^3 - x - 1 = 0 \Rightarrow x = \sqrt[3]{x+1}$;
+(b) dạng tổng quát $\varphi(x) = x - \lambda f(x)$ với hằng số $\lambda$ cùng dấu $f'$ và
+$\lambda \approx 1/f'(x^*)$ để $\varphi'(x^*) = 1 - \lambda f'(x^*) \approx 0$. Sau đó **luôn kiểm tra** cả hai điều
+kiện (i), (ii) trên khoảng cách ly nghiệm.
+
+## Ví dụ
+
+<ViDu tieu_de="kiểm tra điều kiện hội tụ: x³ + x − 1 = 0 với φ(x) = 1/(1 + x²)">
+
+Phương trình tương đương $x(x^2 + 1) = 1 \iff x = \dfrac{1}{1 + x^2} = \varphi(x)$. Xét $[0{,}5; 1]$:
+
+- (i) $\varphi$ giảm trên $[0{,}5; 1]$, $\varphi(1) = 0{,}5$, $\varphi(0{,}5) = 0{,}8$: $\varphi$ biến $[0{,}5; 1]$ vào $[0{,}5; 0{,}8]$.
+- (ii) $\varphi'(x) = \dfrac{-2x}{(1 + x^2)^2}$. Hàm $g(x) = \dfrac{2x}{(1+x^2)^2}$ có $g'(x) = \dfrac{2(1 - 3x^2)}{(1+x^2)^3}$,
+  đạt cực đại tại $x = 1/\sqrt 3 \approx 0{,}577$: $q = g(1/\sqrt3) = \dfrac{3\sqrt 3}{8} \approx 0{,}6495 < 1$.
+
+Lặp từ $x_0 = 1$, cột cuối là đánh giá hậu nghiệm $\frac{q}{1-q}|x_n - x_{n-1}| \approx 1{,}853\,|x_n - x_{n-1}|$:
+
+| $n$ | $x_n$ | sai số thật | hậu nghiệm |
+|---|---|---|---|
+| 0 | 1 | 0,3177 | |
+| 1 | 0,5 | 0,1823 | 0,9266 |
+| 2 | 0,8 | 0,1177 | 0,5560 |
+| 3 | 0,609756 | 0,0726 | 0,3526 |
+| 4 | 0,728968 | 0,0466 | 0,2209 |
+| 5 | 0,653000 | 0,0293 | 0,1408 |
+| 6 | 0,701061 | 0,0187 | 0,0891 |
+
+Dãy dao động hai bên nghiệm $x^* = 0{,}682328$ ($\varphi' < 0$) và hội tụ chậm: tỷ số sai số
+$\approx |\varphi'(x^*)| \approx 0{,}64$. Hàm lặp này đúng nhưng không tốt.
+
+</ViDu>
+
+<ViDu tieu_de="chọn hàm lặp cho x³ − x − 1 = 0 trên [1; 2]">
+
+**Cách 1:** $x = x^3 - 1$. $\varphi'(x) = 3x^2 \ge 3$ trên $[1; 2]$: không phải ánh xạ co. Thử từ $x_0 = 1{,}3$:
+$x_1 = 1{,}197$, $x_2 = 0{,}715$, $x_3 = -0{,}634$, … phân kỳ khỏi nghiệm.
+
+**Cách 2:** $x = \sqrt[3]{x + 1} = \varphi(x)$. (i) $\varphi$ tăng, $\varphi(1) = \sqrt[3]2 \approx 1{,}26$,
+$\varphi(2) = \sqrt[3]3 \approx 1{,}44$, nên $\varphi([1; 2]) \subset [1; 2]$. (ii)
+$\varphi'(x) = \dfrac{1}{3\sqrt[3]{(x+1)^2}} \le \dfrac{1}{3\sqrt[3]4} \approx 0{,}21 = q$. Lặp từ $x_0 = 1$:
+
+| $n$ | $x_n$ | $\lvert x_n - x_{n-1}\rvert$ | hậu nghiệm $\frac{q}{1-q}\lvert x_n - x_{n-1}\rvert$ | sai số thật |
+|---|---|---|---|---|
+| 0 | 1 | | | 0,3247 |
+| 1 | 1,2599210 | 0,2599 | 0,0691 | 0,0648 |
+| 2 | 1,3122938 | 0,0524 | 0,0139 | 0,0124 |
+| 3 | 1,3223538 | 0,0101 | 0,0027 | 0,0024 |
+| 4 | 1,3242687 | 0,0019 | 0,00051 | 0,00045 |
+| 5 | 1,3246326 | 0,00036 | 0,000097 | 0,000085 |
+| 6 | 1,3247017 | 0,000069 | 0,000018 | 0,000016 |
+
+Vậy $x^* \approx 1{,}32470$ với sai số $\le 1{,}9 \cdot 10^{-5}$ (nghiệm đúng $1{,}3247180$). Dãy tăng đơn điệu
+(bậc thang) vì $\varphi' > 0$.
+
+</ViDu>
+
+<ViDu tieu_de="biết trước số bước nhờ đánh giá tiên nghiệm">
+
+Với hàm lặp ở cách 2 của ví dụ trên, cần bao nhiêu bước để sai số $\le 10^{-6}$?
+
+**Lời giải.** $q \approx 0{,}20999$, $|x_1 - x_0| \approx 0{,}259921$. Cần
+$\dfrac{q^n}{1-q}\cdot 0{,}259921 \le 10^{-6} \iff q^n \le 3{,}039 \cdot 10^{-6} \iff n \ge \dfrac{\ln(3{,}039\cdot 10^{-6})}{\ln 0{,}20999}
+\approx 8{,}14$. Vậy $n = 9$ bước. (Thử lại: $n = 8$ cho cận $1{,}24 \cdot 10^{-6}$, chưa đủ; $n = 9$ cho
+$2{,}6 \cdot 10^{-7}$.) Thực tế đánh giá hậu nghiệm cho phép dừng sớm hơn, ở $n = 8$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Phương trình $x^2 - 3 = 0$ có nghiệm $\sqrt 3 \approx 1{,}732$ trong $[1{,}5; 2]$. Hàm lặp nào dưới đây là ánh xạ co
+trên $[1{,}5; 2]$?
+
+<TracNghiem lua_chon={['φ(x) = x² + x − 3', 'φ(x) = 3/x', 'φ(x) = (x + 3/x)/2', 'φ(x) = x² − 3 + x/2']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Tính $\varphi'$: (A) $2x + 1 \ge 4$; (B) $-3/x^2$, tại $x = 1{,}5$ bằng $-1{,}33$, và tại nghiệm bằng đúng
+$-1$; (D) $2x + 1/2 \ge 3{,}5$.
+
+**Bước 2.** (C) $\varphi'(x) = \dfrac12\left(1 - \dfrac{3}{x^2}\right)$ tăng trên $[1{,}5; 2]$, từ $\dfrac12(1 - 1{,}333) = -0{,}167$
+tới $\dfrac12(1 - 0{,}75) = 0{,}125$, nên $|\varphi'| \le 0{,}167 < 1$. Chọn **C** (đây chính là phương pháp Newton
+cho $x^2 - 3$, bài sau).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm lặp $\varphi$ là ánh xạ co với $q = 0{,}5$, và $|x_1 - x_0| = 0{,}1$. Đánh giá tiên nghiệm cho $|x_3 - x^*|$ là bao
+nhiêu?
+
+<DapSo gia_tri="0,025" />
+
+<LoiGiai>
+
+**Bước 1.** $|x_n - x^*| \le \dfrac{q^n}{1 - q}|x_1 - x_0|$.
+
+**Bước 2.** $n = 3$: $\dfrac{0{,}5^3}{0{,}5}\cdot 0{,}1 = 0{,}25 \cdot 0{,}1 = 0{,}025$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Lặp đơn với $q = 0{,}2$ cho $x_4 = 1{,}2345$, $x_5 = 1{,}2355$. Đánh giá hậu nghiệm cho $|x_5 - x^*|$ là bao nhiêu?
+
+<DapSo gia_tri="0,00025" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{q}{1 - q} = \dfrac{0{,}2}{0{,}8} = 0{,}25$.
+
+**Bước 2.** $|x_5 - x_4| = 0{,}001$, nên $|x_5 - x^*| \le 0{,}25 \cdot 0{,}001 = 0{,}00025$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải $x = \cos x$ bằng lặp đơn từ $x_0 = 0{,}7$ (radian). Tính $x_3$ (6 chữ số thập phân).
+
+<DapSo gia_tri="0,750821" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $x_1 = \cos 0{,}7 = 0{,}764842$.
+
+**Bước 2.** $x_2 = \cos 0{,}764842 = 0{,}721492$.
+
+**Bước 3.** $x_3 = \cos 0{,}721492 = 0{,}750821$.
+
+**Nhận xét.** Các giá trị nằm luân phiên hai bên nghiệm $0{,}739085$ vì $\varphi'(x) = -\sin x < 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Hàm lặp có $q = 0{,}5$ và $|x_1 - x_0| = 0{,}2$. Theo đánh giá tiên nghiệm, cần ít nhất bao nhiêu bước để sai số
+$\le 10^{-4}$?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $\dfrac{0{,}5^n}{0{,}5}\cdot 0{,}2 \le 10^{-4} \iff 0{,}5^n \le 2{,}5 \cdot 10^{-4} \iff 2^n \ge 4000$.
+
+**Bước 2.** $2^{11} = 2048 < 4000 \le 4096 = 2^{12}$. Vậy $n = 12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Xét phương trình $2x - \cos x = 0$ trên $[0; 1]$ với hàm lặp $\varphi(x) = \dfrac{\cos x}{2}$.
+
+a) Chứng minh $\varphi$ thoả định lý ánh xạ co trên $[0; 1]$, tìm $q$.
+
+b) Lặp 4 bước từ $x_0 = 0{,}5$, đánh giá hậu nghiệm cho $x_4$. Nhập $x_4$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0,4503" sai_so={0.00005} />
+
+<LoiGiai>
+
+**Bước 1 (i).** $\cos$ giảm trên $[0; 1]$ nên $\varphi(x) \in [\tfrac{\cos 1}{2}; \tfrac12] = [0{,}2702; 0{,}5] \subset [0; 1]$.
+
+**Bước 2 (ii).** $|\varphi'(x)| = \dfrac{|\sin x|}{2} \le \dfrac{\sin 1}{2} \approx 0{,}4207 = q < 1$.
+
+**Bước 3.** Bảng lặp ($\frac{q}{1-q} \approx 0{,}7263$):
+
+| $n$ | $x_n$ | hậu nghiệm |
+|---|---|---|
+| 0 | 0,5 | |
+| 1 | 0,4387913 | 0,0445 |
+| 2 | 0,4526329 | 0,0101 |
+| 3 | 0,4496494 | 0,0022 |
+| 4 | 0,4502998 | 0,00047 |
+
+**Kết luận.** $x^* \approx 0{,}4503$ với sai số $\le 4{,}8 \cdot 10^{-4}$ (nghiệm đúng $0{,}4501836$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phương trình $x^3 + x - 1000 = 0$ có nghiệm trong $[9; 10]$. So sánh hai hàm lặp $\varphi_1(x) = 1000 - x^3$ và
+$\varphi_2(x) = \sqrt[3]{1000 - x}$. Dùng hàm lặp hội tụ, lặp từ $x_0 = 10$ và nhập $x_2$ (6 chữ số thập phân).
+
+<DapSo gia_tri="9,966667" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $|\varphi_1'(x)| = 3x^2 \ge 243$: phân kỳ.
+
+**Bước 2.** $\varphi_2$ giảm, $\varphi_2(10) = \sqrt[3]{990} \approx 9{,}9666$, $\varphi_2(9) = \sqrt[3]{991} \approx 9{,}9699$: biến
+$[9; 10]$ vào chính nó. $|\varphi_2'(x)| = \dfrac{1}{3\sqrt[3]{(1000 - x)^2}} \le \dfrac{1}{3\sqrt[3]{990^2}} \approx 0{,}00336 = q$.
+
+**Bước 3.** $x_1 = \sqrt[3]{990} = 9{,}966555$; $x_2 = \sqrt[3]{1000 - 9{,}966555} = \sqrt[3]{990{,}033445} = 9{,}966667$.
+
+**Bước 4.** Hậu nghiệm: $\frac{q}{1-q}|x_2 - x_1| \approx 0{,}00337 \cdot 0{,}000112 \approx 3{,}8 \cdot 10^{-7}$. Hai bước
+đã có 6 chữ số chắc nhờ $q$ rất nhỏ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh đánh giá hậu nghiệm $|x_n - x^*| \le \dfrac{q}{1-q}|x_n - x_{n-1}|$ và suy ra đánh giá tiên nghiệm.
+
+<LoiGiai>
+
+**Bước 1.** Vì $x^* = \varphi(x^*)$ và $x_n = \varphi(x_{n-1})$:
+$|x_n - x^*| = |\varphi(x_{n-1}) - \varphi(x^*)| \le q\,|x_{n-1} - x^*|$.
+
+**Bước 2.** Bất đẳng thức tam giác: $|x_{n-1} - x^*| \le |x_{n-1} - x_n| + |x_n - x^*|$. Thay vào bước 1:
+$|x_n - x^*| \le q|x_n - x_{n-1}| + q|x_n - x^*|$, tức $(1 - q)|x_n - x^*| \le q|x_n - x_{n-1}|$. Chia cho $1 - q > 0$
+được đánh giá hậu nghiệm.
+
+**Bước 3.** Mặt khác $|x_n - x_{n-1}| = |\varphi(x_{n-1}) - \varphi(x_{n-2})| \le q|x_{n-1} - x_{n-2}| \le \cdots \le q^{n-1}|x_1 - x_0|$.
+Thay vào: $|x_n - x^*| \le \dfrac{q}{1-q} q^{n-1}|x_1 - x_0| = \dfrac{q^n}{1-q}|x_1 - x_0|$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tìm $\sqrt 2$ bằng hàm lặp $\varphi(x) = x - \lambda(x^2 - 2)$ trên $[1{,}3; 1{,}5]$.
+
+a) Chọn $\lambda$ để $\varphi'(\sqrt 2) = 0$. b) Với $\lambda = 1/3$ (gần giá trị đó, dễ tính tay) hãy chứng minh điều kiện hội
+tụ, tìm $q$ và lặp từ $x_0 = 1{,}5$ đến $x_3$. Nhập $x_3$ (7 chữ số thập phân).
+
+<DapSo gia_tri="1,4142215" sai_so={0.0000001} />
+
+<LoiGiai>
+
+**Bước 1 (a).** $\varphi'(x) = 1 - 2\lambda x$; $\varphi'(\sqrt 2) = 0 \iff \lambda = \dfrac{1}{2\sqrt 2} \approx 0{,}354$.
+
+**Bước 2 (b).** $\lambda = 1/3$: $\varphi'(x) = 1 - \dfrac{2x}{3}$, trên $[1{,}3; 1{,}5]$ nằm trong $[0; 0{,}1333]$. Vậy $\varphi$
+tăng và $q = 0{,}1333$. $\varphi(1{,}3) = 1{,}3 + 0{,}31/3 = 1{,}4033$, $\varphi(1{,}5) = 1{,}5 - 0{,}25/3 = 1{,}4167$: $\varphi$
+biến đoạn vào chính nó.
+
+**Bước 3.** $x_1 = 1{,}5 - \dfrac{0{,}25}{3} = 1{,}4166667$; $x_2 = x_1 - \dfrac{x_1^2 - 2}{3} = 1{,}4143519$;
+$x_3 = 1{,}4142215$.
+
+**Bước 4.** Hậu nghiệm: $\frac{q}{1-q}|x_3 - x_2| = 0{,}1538 \cdot 0{,}00013 \approx 2 \cdot 10^{-5}$; sai số thật
+$7{,}9 \cdot 10^{-6}$. Vì $\varphi'(\sqrt2) = 1 - 2\sqrt2/3 \approx 0{,}057$, mỗi bước sai số giảm khoảng 17 lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chỉ kiểm tra |φ′| < 1 mà quên φ biến đoạn vào chính nó">
+
+Thiếu điều kiện (i), dãy có thể nhảy ra ngoài $[a; b]$, nơi $|\varphi'| > 1$. Ví dụ $\varphi(x) = x^2/4 + 1$ trên
+$[0; 3]$: $|\varphi'| \le 1{,}5$ đã hỏng; nhưng kể cả khi chọn đoạn có $|\varphi'| < 1$, vẫn phải kiểm tra
+$\varphi(a), \varphi(b)$ (hoặc giá trị lớn nhất, nhỏ nhất của $\varphi$) nằm trong đoạn.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy q tại một điểm thay vì giá trị lớn nhất trên cả đoạn">
+
+$q = \max_{[a; b]}|\varphi'(x)|$, không phải $|\varphi'(x_0)|$ hay $|\varphi'(x^*)|$. Khi $|\varphi'|$ không đơn điệu (như ví dụ
+$1/(1+x^2)$), phải khảo sát để tìm cực đại bên trong đoạn.
+
+</SaiLam>
+
+<SaiLam tieu_de="dừng khi |xₙ − xₙ₋₁| < ε với q gần 1">
+
+Với $q = 0{,}9$ thì $\frac{q}{1-q} = 9$: sai số có thể gấp 9 lần độ dài bước cuối. Chỉ được dùng tiêu chuẩn
+$|x_n - x_{n-1}| < \varepsilon$ khi $q \le 1/2$; ngược lại dừng khi $|x_n - x_{n-1}| \le \frac{1-q}{q}\varepsilon$.
+
+</SaiLam>
+
+<SaiLam tieu_de="để máy tính ở chế độ độ (degree)">
+
+Các hàm lượng giác trong giải tích số dùng radian. $\cos 0{,}7$ ở chế độ độ ra $0{,}99993$ và cả bảng lặp sai.
+
+</SaiLam>

@@ -1,0 +1,389 @@
+---
+mo_ta: Phương pháp Newton (tiếp tuyến); điều kiện Fourier chọn x₀ và định lý hội tụ đơn điệu; đánh giá sai số qua bước lặp; bậc hội tụ và hội tụ bậc hai; khi nào Newton thất bại; nghiệm bội.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 3, mục 3.4 Phương pháp tiếp tuyến (Newton)"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 2, mục 2.3 Newton's method"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Root finding, bài Newton's method và Order of convergence"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 2, mục Newton's method"
+cap_nhat: 2026-12-06
+---
+
+import NewtonTiepTuyen from '../../../../components/tuong-tac/giai-tich-so/NewtonTiepTuyen.tsx';
+
+## Trực giác
+
+Gần nghiệm, đồ thị của một hàm trơn trông gần như một đường thẳng. Ý tưởng của Newton: thay đồ thị bằng
+**tiếp tuyến** tại điểm đang có, và lấy giao điểm của tiếp tuyến với trục hoành làm điểm mới. Giải phương
+trình tuyến tính thì dễ, và nếu đang ở gần nghiệm thì đường thẳng đó xấp xỉ rất tốt.
+
+Điều đặc biệt là tốc độ: sai số của tiếp tuyến tỷ lệ với **bình phương** khoảng cách, nên mỗi bước số chữ
+số đúng **gần như nhân đôi**: $10^{-2} \to 10^{-4} \to 10^{-8} \to 10^{-16}$. Bốn, năm bước là đạt độ chính xác
+của máy. Cách máy tính lấy căn bậc hai ($x_{n+1} = \frac12(x_n + a/x_n)$, đã biết từ thời Babylon) chính
+là Newton.
+
+Cái giá: phải tính đạo hàm, và Newton **chỉ hội tụ khi bắt đầu đủ gần**. Đi xa nghiệm, tiếp tuyến có thể
+gần nằm ngang và ném điểm mới ra rất xa, hoặc dãy lặp quanh một chu trình mãi. Vì vậy cần một quy tắc chọn
+$x_0$ an toàn (điều kiện Fourier).
+
+## Minh hoạ tương tác
+
+Kéo điểm $x_0$ trên trục hoành rồi bấm "Bước tiếp": đoạn thẳng là tiếp tuyến tại $(x_n, f(x_n))$, nó cắt
+trục hoành tại $x_{n+1}$. Cột "chữ số đúng" trong bảng cho thấy số chữ số đúng nhân đôi.
+
+- Với $x^2 - 2$: từ $x_0 = 1$ chỉ 4 bước đã đúng 12 chữ số.
+- Chọn "chu trình" ($x^3 - 2x + 2$, $x_0 = 0$): dãy nhảy $0 \to 1 \to 0 \to \cdots$ mãi mãi.
+- Chọn $\arctan x$: kéo $x_0$ từ $1$ lên $1{,}5$, xem ranh giới giữa hội tụ và phân kỳ (khoảng $1{,}39$).
+- Chọn "nghiệm bội": hội tụ, nhưng số chữ số đúng chỉ tăng đều (tuyến tính), không nhân đôi.
+
+<NewtonTiepTuyen client:visible preset="x2-2" buoc={3} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phương pháp Newton (tiếp tuyến)">
+
+Cho $f$ khả vi, chọn $x_0$. Tiếp tuyến của đồ thị tại $(x_n, f(x_n))$ là $y = f(x_n) + f'(x_n)(x - x_n)$; cho
+$y = 0$ được
+$$
+x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \qquad n = 0, 1, 2, \ldots \quad (f'(x_n) \ne 0).
+$$
+Đây là lặp đơn với hàm lặp $\varphi(x) = x - f(x)/f'(x)$; chú ý $\varphi'(x^*) = \dfrac{f(x^*) f''(x^*)}{f'(x^*)^2} = 0$
+tại nghiệm đơn, nên Newton nhanh hơn hẳn lặp đơn thông thường.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="bậc hội tụ">
+
+Dãy $x_n \to x^*$ với sai số $e_n = x_n - x^*$ có **bậc hội tụ** $p \ge 1$ nếu tồn tại hằng số $C > 0$ (với $p = 1$
+cần thêm $C < 1$) sao cho
+$$
+\lim_{n \to \infty} \frac{|e_{n+1}|}{|e_n|^p} = C .
+$$
+$p = 1$: hội tụ tuyến tính (chia đôi, lặp đơn); $p = 2$: hội tụ bậc hai (Newton tại nghiệm đơn). Thực hành:
+$p \approx \dfrac{\ln(|e_{n+1}|/|e_n|)}{\ln(|e_n|/|e_{n-1}|)}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hội tụ đơn điệu của Newton (điều kiện Fourier)">
+
+Giả sử $f \in C^2[a; b]$, $f(a)f(b) < 0$, $f'$ và $f''$ đều **không đổi dấu** (và khác 0) trên $[a; b]$. Chọn
+$x_0 \in \{a, b\}$ sao cho
+$$
+f(x_0) \cdot f''(x_0) > 0 .
+$$
+Khi đó dãy Newton đơn điệu, nằm trong $[a; b]$ và hội tụ tới nghiệm duy nhất $x^*$. Đặt
+$m_1 = \min_{[a; b]}|f'(x)| > 0$, $M_2 = \max_{[a; b]}|f''(x)|$, ta có
+$$
+|x_n - x^*| \le \frac{|f(x_n)|}{m_1}, \qquad |x_n - x^*| \le \frac{M_2}{2m_1}\,(x_n - x_{n-1})^2 .
+$$
+
+</DinhLy>
+
+Trực quan: $f(x_0) f''(x_0) > 0$ nghĩa là bắt đầu ở phía mà đồ thị "cong về phía trục hoành", tiếp tuyến luôn
+nằm cùng phía với đồ thị và cắt trục hoành **giữa** $x_n$ và nghiệm, nên dãy không bao giờ vượt qua nghiệm.
+Đánh giá thứ hai suy ra từ khai triển Taylor
+$f(x_n) = f(x_{n-1}) + f'(x_{n-1})(x_n - x_{n-1}) + \frac{f''(\xi)}{2}(x_n - x_{n-1})^2$, trong đó hai số hạng đầu triệt tiêu
+theo công thức Newton, rồi áp dụng đánh giá thứ nhất.
+
+<DinhLy tieu_de="hội tụ bậc hai tại nghiệm đơn">
+
+Nếu $f \in C^2$ quanh $x^*$, $f(x^*) = 0$, $f'(x^*) \ne 0$ thì có $\delta > 0$ để mọi $x_0$ với $|x_0 - x^*| < \delta$ cho
+dãy Newton hội tụ, và
+$$
+e_{n+1} = \frac{f''(\xi_n)}{2f'(x_n)}\,e_n^2, \qquad \lim_{n\to\infty}\frac{e_{n+1}}{e_n^2} = \frac{f''(x^*)}{2f'(x^*)} .
+$$
+Nếu $x^*$ là nghiệm bội $m \ge 2$ thì Newton chỉ hội tụ tuyến tính với tỷ số $1 - 1/m$; dùng
+$x_{n+1} = x_n - m\,f(x_n)/f'(x_n)$ để lấy lại bậc hai.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="căn bậc hai của 2">
+
+$f(x) = x^2 - 2$ trên $[1; 2]$: $f' = 2x > 0$, $f'' = 2 > 0$, $f(2) = 2 > 0$ nên theo Fourier chọn $x_0 = 2$. Công thức:
+$x_{n+1} = x_n - \dfrac{x_n^2 - 2}{2x_n} = \dfrac12\left(x_n + \dfrac{2}{x_n}\right)$. Trên $[1; 2]$ có $m_1 = \min 2x = 2$, $M_2 = 2$, nên đánh giá $|x_n - x^*| \le \frac{2}{4}(x_n - x_{n-1})^2 = \frac12 (x_n - x_{n-1})^2$:
+
+| $n$ | $x_n$ | $f(x_n)$ | $\frac12(x_n - x_{n-1})^2$ | sai số thật |
+|---|---|---|---|---|
+| 0 | 2 | 2 | | 0,586 |
+| 1 | 1,5 | 0,25 | 0,125 | 0,0858 |
+| 2 | 1,4166667 | 0,0069444 | 0,0034722 | 0,0024531 |
+| 3 | 1,4142157 | 0,0000060 | 0,0000030 | 0,0000021 |
+| 4 | 1,4142135623747 | $4{,}5 \cdot 10^{-12}$ | $2{,}3 \cdot 10^{-12}$ | $1{,}6 \cdot 10^{-12}$ |
+
+Dãy giảm đơn điệu về $\sqrt2$, số chữ số đúng: 0, 1, 2, 5, 11, gần như nhân đôi mỗi bước.
+
+</ViDu>
+
+<ViDu tieu_de="x³ − 2x − 5 = 0 (ví dụ kinh điển của Newton)">
+
+**Cách ly nghiệm.** $f(2) = -1$, $f(3) = 16$; trên $[2; 3]$: $f'(x) = 3x^2 - 2 \ge 10 = m_1$, $f''(x) = 6x \in [12; 18]$,
+$M_2 = 18$. $f'$, $f''$ không đổi dấu nên $[2; 3]$ là khoảng cách ly nghiệm.
+
+**Chọn $x_0$.** $f(3) f''(3) = 16 \cdot 18 > 0$: chọn $x_0 = 3$. Đánh giá $|x_n - x^*| \le \frac{18}{20}(x_n - x_{n-1})^2 = 0{,}9(x_n - x_{n-1})^2$.
+
+| $n$ | $x_n$ | $f(x_n)$ | $f'(x_n)$ | $0{,}9(x_n - x_{n-1})^2$ |
+|---|---|---|---|---|
+| 0 | 3 | 16 | 25 | |
+| 1 | 2,36 | 3,424256 | 14,7088 | 0,369 |
+| 2 | 2,1271968 | 0,3711 | 11,5749 | 0,0488 |
+| 3 | 2,0951360 | 0,0065266 | 11,1688 | 0,00093 |
+| 4 | 2,0945517 | 0,0000021 | 11,1611 | $3{,}1 \cdot 10^{-7}$ |
+
+Vậy $x^* \approx 2{,}094552$ với sai số $\le 3{,}1 \cdot 10^{-7}$ (nghiệm đúng $2{,}0945514815$). Kiểm tra bằng cách thứ hai:
+$|f(x_4)|/m_1 = 2{,}1 \cdot 10^{-6}/10 = 2{,}1 \cdot 10^{-7}$.
+
+</ViDu>
+
+<ViDu tieu_de="ba kiểu thất bại">
+
+a) **Chu trình.** $f(x) = x^3 - 2x + 2$, $x_0 = 0$: $x_1 = 0 - \frac{2}{-2} = 1$, $x_2 = 1 - \frac{1}{1} = 0$, … lặp $0, 1, 0, 1$ mãi.
+(Nghiệm thật $\approx -1{,}7693$ nằm ở chỗ khác hẳn.)
+
+b) **Văng xa.** $f(x) = \arctan x$, nghiệm $0$. Từ $x_0 = 1{,}5$: $x_1 = 1{,}5 - \arctan(1{,}5)\cdot(1 + 1{,}5^2) \approx -1{,}694$,
+$x_2 \approx 2{,}321$, $x_3 \approx -5{,}114$, … $|x_n|$ tăng vọt. Vì $f''$ đổi dấu tại $0$, không có khoảng
+nào chứa nghiệm thoả điều kiện Fourier.
+
+c) **Nghiệm bội.** $f(x) = (x - 1)^2(x + 2)$, $x_0 = 2$: $x_n = 1{,}5556;\ 1{,}2979;\ 1{,}1554;\ 1{,}0796;\ 1{,}0403$; sai số chỉ giảm
+một nửa mỗi bước. Với công thức sửa $x_{n+1} = x_n - 2f(x_n)/f'(x_n)$: $1{,}1111;\ 1{,}00195;\ 1{,}0000006$, bậc hai trở lại.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Áp dụng một bước Newton cho $x^2 - 5 = 0$ từ $x_0 = 2$. Tính $x_1$.
+
+<DapSo gia_tri="2,25" />
+
+<LoiGiai>
+
+**Bước 1.** $f(2) = -1$, $f'(x) = 2x$, $f'(2) = 4$.
+
+**Bước 2.** $x_1 = 2 - \dfrac{-1}{4} = 2{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Giải $x^3 + x - 1 = 0$ trên $[0; 1]$ bằng Newton. Theo điều kiện Fourier nên chọn $x_0$ nào?
+
+<TracNghiem lua_chon={['x₀ = 0', 'x₀ = 1', 'x₀ = 0,5', 'Chọn đầu mút nào cũng được']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $f(0) = -1$, $f(1) = 1$; $f'(x) = 3x^2 + 1 > 0$, $f''(x) = 6x \ge 0$ trên $[0; 1]$ (bằng 0 chỉ tại $x = 0$).
+
+**Bước 2.** $f(1) f''(1) = 1 \cdot 6 > 0$, còn $f(0) f''(0) = 0$. Chọn **$x_0 = 1$**. (Thực ra từ $x_0 = 0$ dãy vẫn hội tụ,
+nhưng điều kiện Fourier chỉ bảo đảm cho $x_0 = 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm $\sqrt[3]{10}$ bằng Newton cho $f(x) = x^3 - 10$ từ $x_0 = 2$. Tính $x_2$ (6 chữ số thập phân).
+
+<DapSo gia_tri="2,154504" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** Công thức: $x_{n+1} = x_n - \dfrac{x_n^3 - 10}{3x_n^2} = \dfrac{2x_n^3 + 10}{3x_n^2}$.
+
+**Bước 2.** $x_1 = \dfrac{16 + 10}{12} = 2{,}166667$.
+
+**Bước 3.** $x_2 = \dfrac{2 \cdot 2{,}166667^3 + 10}{3 \cdot 2{,}166667^2} = \dfrac{30{,}342593}{14{,}083333} = 2{,}154504$.
+
+**Nhận xét.** $\sqrt[3]{10} = 2{,}1544347$; $x_0 = 2$ có $f(2) f''(2) = -2 \cdot 12 < 0$ nên $x_1$ vượt qua nghiệm, sau đó
+dãy giảm đơn điệu (từ $x_1$ trở đi điều kiện Fourier thoả).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Áp dụng Newton cho $f(x) = \dfrac1x - a$ để tính $1/a$ **không dùng phép chia**. Viết công thức lặp, rồi với $a = 3$,
+$x_0 = 0{,}3$, tính $x_2$.
+
+<DapSo gia_tri="0,3333" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = -\dfrac{1}{x^2}$, nên $x_{n+1} = x_n - \dfrac{1/x_n - a}{-1/x_n^2} = x_n + x_n - a x_n^2 = x_n(2 - a x_n)$: chỉ có
+nhân và trừ.
+
+**Bước 2.** $x_1 = 0{,}3(2 - 0{,}9) = 0{,}33$; $x_2 = 0{,}33(2 - 0{,}99) = 0{,}33 \cdot 1{,}01 = 0{,}3333$.
+
+**Nhận xét.** Sai số $1/3 - x_n$: $0{,}033;\ 0{,}0033;\ 0{,}000033$, bình phương lên mỗi bước (nhân với $a = 3$). Máy
+tính dùng ý tưởng này để chia số dấu phẩy động.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên khoảng cách ly nghiệm có $m_1 = 2$, $M_2 = 6$. Hai bước Newton liên tiếp cho $x_4 = 1{,}52$, $x_5 = 1{,}53$. Đánh giá
+sai số của $x_5$.
+
+<DapSo gia_tri="0,00015" />
+
+<LoiGiai>
+
+**Bước 1.** $|x_5 - x^*| \le \dfrac{M_2}{2m_1}(x_5 - x_4)^2$.
+
+**Bước 2.** $\dfrac{6}{4}\cdot 0{,}01^2 = 1{,}5 \cdot 10^{-4} = 0{,}00015$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Giải $\cos x - x = 0$ bằng Newton trên $[0; 1]$: kiểm tra điều kiện Fourier, chọn $x_0$, lặp đến khi đánh giá sai số
+$\le 10^{-6}$. Nhập nghiệm (7 chữ số thập phân).
+
+<DapSo gia_tri="0,7390851" sai_so={0.0000001} />
+
+<LoiGiai>
+
+**Bước 1.** $f(0) = 1 > 0$, $f(1) = \cos 1 - 1 = -0{,}4597 < 0$. $f'(x) = -\sin x - 1 \le -1 < 0$ nên $m_1 = 1$;
+$f''(x) = -\cos x < 0$ trên $[0; 1]$, $M_2 = 1$.
+
+**Bước 2.** $f(1) f''(1) = (-0{,}4597)(-0{,}5403) > 0$: chọn $x_0 = 1$. Đánh giá: $|x_n - x^*| \le \frac{1}{2}(x_n - x_{n-1})^2$.
+
+**Bước 3.** Bảng:
+
+| $n$ | $x_n$ | $f(x_n)$ | $\frac12(x_n - x_{n-1})^2$ |
+|---|---|---|---|
+| 0 | 1 | $-0{,}459698$ | |
+| 1 | 0,7503639 | $-0{,}018923$ | 0,0312 |
+| 2 | 0,7391129 | $-0{,}0000465$ | 0,0000633 |
+| 3 | 0,7390851 | $-2{,}8 \cdot 10^{-10}$ | $3{,}9 \cdot 10^{-10}$ |
+
+**Kết luận.** $x^* \approx 0{,}7390851$ (dãy giảm đơn điệu đúng như định lý). So với lặp đơn $x = \cos x$ cần khoảng 35
+bước cho cùng độ chính xác.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phương trình $x^4 - x - 10 = 0$ có một nghiệm dương. Tìm khoảng cách ly nghiệm $[1{,}5; 2]$, chọn $x_0$ theo Fourier và
+lặp Newton đến khi sai số $\le 10^{-6}$ (dùng đánh giá $\frac{M_2}{2m_1}(x_n - x_{n-1})^2$). Nhập nghiệm với 6 chữ số
+thập phân.
+
+<DapSo gia_tri="1,855585" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $f(1{,}5) = 5{,}0625 - 1{,}5 - 10 = -6{,}4375 < 0$, $f(2) = 16 - 2 - 10 = 4 > 0$. $f'(x) = 4x^3 - 1 \ge 4 \cdot 1{,}5^3 - 1 = 12{,}5 = m_1$;
+$f''(x) = 12x^2 \in [27; 48]$, $M_2 = 48$. Hệ số $\dfrac{M_2}{2m_1} = 1{,}92$.
+
+**Bước 2.** $f(2) f''(2) = 4 \cdot 48 > 0$: $x_0 = 2$.
+
+**Bước 3.** Bảng:
+
+| $n$ | $x_n$ | $f(x_n)$ | $f'(x_n)$ | $1{,}92(x_n - x_{n-1})^2$ |
+|---|---|---|---|---|
+| 0 | 2 | 4 | 31 | |
+| 1 | 1,8709677 | 0,382675 | 25,1974 | 0,0320 |
+| 2 | 1,8557807 | 0,004818 | 24,5647 | 0,00044 |
+| 3 | 1,8555846 | 0,0000008 | 24,5566 | $7{,}4 \cdot 10^{-8}$ |
+
+**Kết luận.** $x^* \approx 1{,}855585$ (nghiệm đúng $1{,}8555845$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng tại nghiệm đơn, $e_{n+1} = \dfrac{f''(\xi_n)}{2f'(x_n)} e_n^2$ với $\xi_n$ nằm giữa $x_n$ và $x^*$, rồi suy ra
+$\lim e_{n+1}/e_n^2$ khi dãy hội tụ.
+
+<LoiGiai>
+
+**Bước 1.** Khai triển Taylor $f$ quanh $x_n$, tính tại $x^*$:
+$0 = f(x^*) = f(x_n) + f'(x_n)(x^* - x_n) + \dfrac{f''(\xi_n)}{2}(x^* - x_n)^2$.
+
+**Bước 2.** Chia cho $f'(x_n) \ne 0$: $\dfrac{f(x_n)}{f'(x_n)} + x^* - x_n = -\dfrac{f''(\xi_n)}{2f'(x_n)}e_n^2$.
+
+**Bước 3.** Vế trái bằng $x^* - x_{n+1} = -e_{n+1}$ (vì $x_{n+1} = x_n - f(x_n)/f'(x_n)$). Do đó
+$e_{n+1} = \dfrac{f''(\xi_n)}{2f'(x_n)}e_n^2$.
+
+**Bước 4.** Khi $x_n \to x^*$ thì $\xi_n \to x^*$; $f'', f'$ liên tục nên
+$\dfrac{e_{n+1}}{e_n^2} \to \dfrac{f''(x^*)}{2f'(x^*)}$: hội tụ bậc 2 (nếu $f''(x^*) \ne 0$; nếu $f''(x^*) = 0$ thì còn nhanh hơn).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+$f(x) = (x - 1)^2(x + 2)$. Chứng minh rằng với Newton thông thường, $\dfrac{e_{n+1}}{e_n} \to \dfrac12$ (nghiệm $x^* = 1$).
+Sau đó lặp công thức sửa $x_{n+1} = x_n - 2\dfrac{f(x_n)}{f'(x_n)}$ từ $x_0 = 2$ và nhập $x_1$ (4 chữ số thập phân).
+
+<DapSo gia_tri="1,1111" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = (x - 1)(3x + 3)$, nên $\dfrac{f(x)}{f'(x)} = \dfrac{(x-1)(x+2)}{3(x+1)}$. Với $e = x - 1$:
+$e_{n+1} = e_n - \dfrac{e_n(x_n + 2)}{3(x_n + 1)} = e_n\cdot\dfrac{3x_n + 3 - x_n - 2}{3(x_n + 1)} = e_n\cdot\dfrac{2x_n + 1}{3(x_n + 1)}$.
+
+**Bước 2.** Khi $x_n \to 1$: $\dfrac{e_{n+1}}{e_n} \to \dfrac{3}{6} = \dfrac12 = 1 - \dfrac1m$ với $m = 2$. Hội tụ tuyến tính.
+
+**Bước 3.** Công thức sửa tại $x_0 = 2$: $f(2) = 4$, $f'(2) = 1 \cdot 9 = 9$; $x_1 = 2 - 2\cdot\dfrac49 = \dfrac{10}{9} \approx 1{,}1111$.
+
+**Bước 4.** Tiếp: $x_2 \approx 1{,}00195$, $x_3 \approx 1{,}0000006$: sai số $0{,}11 \to 0{,}0019 \to 6 \cdot 10^{-7}$, bậc hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chọn x₀ tuỳ ý hoặc lấy trung điểm">
+
+Newton không có bảo đảm toàn cục. Đề yêu cầu "chọn $x_0$ theo điều kiện hội tụ" thì phải kiểm tra $f'$, $f''$ không đổi
+dấu và chọn đầu mút có $f(x_0)f''(x_0) > 0$. Chọn sai đầu mút thường vẫn hội tụ nhưng lời giải mất điểm, và đôi khi
+$x_1$ rơi ra ngoài khoảng.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng hệ số M₂/(2m₁) mà lấy m₁, M₂ tại một điểm">
+
+$m_1$ là giá trị **nhỏ nhất** của $|f'|$, $M_2$ là giá trị **lớn nhất** của $|f''|$ trên cả khoảng cách ly nghiệm. Nếu
+$f'$ bằng 0 ở đâu đó trong khoảng (ví dụ $e^x - 8x + 1$ trên $[2; 4]$ có $f'(\ln 8) = 0$) thì $m_1 = 0$: phải thu hẹp khoảng
+trước.
+
+</SaiLam>
+
+<SaiLam tieu_de="dừng khi |f(xₙ)| nhỏ mà không đánh giá sai số">
+
+$|f(x_n)|$ nhỏ chỉ có nghĩa khi đã chia cho $m_1$. Ngược lại, khi đánh giá bằng bước lặp, nhớ bình phương:
+$\frac{M_2}{2m_1}(x_n - x_{n-1})^2$, không phải $\frac{M_2}{2m_1}|x_n - x_{n-1}|$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kỳ vọng hội tụ bậc hai ở nghiệm bội">
+
+Tại nghiệm bội ($f'(x^*) = 0$) Newton chỉ còn tuyến tính, và $f'(x_n)$ rất nhỏ làm phép chia kém ổn định. Dấu hiệu:
+bước lặp giảm đều theo tỷ số cố định thay vì bình phương.
+
+</SaiLam>
