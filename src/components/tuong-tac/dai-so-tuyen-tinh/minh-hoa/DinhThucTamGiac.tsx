@@ -69,7 +69,7 @@ export default function DinhThucTamGiac({ maTran, tieuDe }: DinhThucTamGiacProps
           {xong && (
             <p data-det={String(toNumber(r.giaTri))}>
               Ma trận đã có dạng tam giác trên, định thức của nó bằng tích các phần tử trên đường chéo:{' '}
-              <Tex tex={`\\det A = ${dau === 1 ? '' : '-'}${r.cheo.map((x) => ngoac(toTex(x))).join(' \\cdot ')} = ${toTex(r.giaTri)}`} />
+              <Tex tex={`\\det A = ${dau === 1 ? '' : '-\\left('}${r.cheo.map((x) => ngoac(toTex(x))).join(' \\cdot ')}${dau === 1 ? '' : '\\right)'} = ${toTex(r.giaTri)}`} />
             </p>
           )}
         </div>

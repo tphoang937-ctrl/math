@@ -2,6 +2,7 @@ import { useState } from 'preact/hooks';
 import { Arrow, Demo, DraggablePoint, Label, Plot, Polygon, Segment, Toggle, clamp } from '../../core';
 import { dienTichCoDau } from '../lib/dinh-thuc';
 import { so, thuaSo } from './chung/chu';
+import { Tex } from './chung/Tex';
 
 type V2 = [number, number];
 
@@ -13,6 +14,8 @@ export interface DinhThucDienTichProps {
 }
 
 const R = 5;
+/** số thập phân trong LaTeX dùng dấu phẩy */
+const texSo = (x: number) => String(x).replace('.', '{,}');
 const lam = (x: number) => Math.round(x * 100) / 100 + 0;
 
 /** Chiếu vuông góc điểm p lên đường thẳng đi qua g với vectơ chỉ phương d. */
@@ -92,8 +95,8 @@ export default function DinhThucDienTich({ u: u0 = [3, 1], v: v0 = [1, 2] }: Din
       readout={
         <div>
           <p data-det={String(D)}>
-            det [u v] = det(
-            {so(u[0])} {so(v[0])} ; {so(u[1])} {so(v[1])}) = {so(u[0])}·{thuaSo(so(v[1]))} − {so(u[1])}·{thuaSo(so(v[0]))} ={' '}
+            <Tex tex={`\\det\\begin{pmatrix} ${texSo(u[0])} & ${texSo(v[0])} \\\\ ${texSo(u[1])} & ${texSo(v[1])} \\end{pmatrix}`} />{' '}
+            = {so(u[0])}·{thuaSo(so(v[1]))} − {so(u[1])}·{thuaSo(so(v[0]))} ={' '}
             <strong>{so(D)}</strong>
           </p>
           <p>Diện tích hình bình hành: |det| = {so(Math.abs(D))}.</p>
@@ -107,15 +110,15 @@ export default function DinhThucDienTich({ u: u0 = [3, 1], v: v0 = [1, 2] }: Din
       }
       note="Kéo đầu hai mũi tên (hoặc dùng phím mũi tên). Màu xanh: det dương, màu đỏ: det âm."
     >
-      <Plot x={[-R, R]} y={[-R * 0.75, R * 0.75]} width={600} height={450} label="Hình bình hành dựng trên hai cột u, v">
+      <Plot x={[-R, R]} y={[-3, 4.5]} width={600} height={450} label="Hình bình hành dựng trên hai cột u, v">
         <Polygon points={[[0, 0], u, [u[0] + v[0], u[1] + v[1]], v]} tone={D > 0 ? 'tot' : D < 0 ? 'xau' : 'nhat'} opacity={0.3} />
         {truot && (
           <Segment from={[goc[0] - 10 * u[0], goc[1] - 10 * u[1]]} to={[goc[0] + 10 * u[0], goc[1] + 10 * u[1]]} tone="nhat" dashed />
         )}
         <Arrow to={u} tone="chinh" />
         <Arrow to={v} tone="phu" />
-        <Label x={u[0]} y={u[1]} text=" u (cột 1)" tone="chinh" />
-        <Label x={v[0]} y={v[1]} text=" v (cột 2)" tone="phu" />
+        <Label x={u[0] + 0.3} y={u[1] - 0.35} text="u (cột 1)" tone="chinh" />
+        <Label x={v[0] + 0.3} y={v[1] + 0.25} text="v (cột 2)" tone="phu" />
         <DraggablePoint
           x={u[0]}
           y={u[1]}
