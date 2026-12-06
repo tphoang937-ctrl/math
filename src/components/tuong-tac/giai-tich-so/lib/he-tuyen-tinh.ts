@@ -53,7 +53,7 @@ export function khuGauss(A: Mat, b: Vec, opts: { tru?: ChonTru; t?: number } = {
   const thuTuAn = Array.from({ length: n }, (_, j) => j);
   const tyLe = A.map((h) => Math.max(...h.map(Math.abs)));
   const buoc: BuocKhu[] = [];
-  const TOL = 1e-14 * Math.max(1, ...A.flat().map(Math.abs));
+  const TOL = Number.EPSILON ** 2 * Math.max(1, ...A.flat().map(Math.abs)); // chỉ coi trụ "bằng 0" thật sự là suy biến
   for (let k = 0; k < n; k++) {
     let p = k;
     let q = k;
