@@ -31,7 +31,11 @@ export default function MienOnDinh({ lambda = -6, h = 0.25 }: { lambda?: number;
   const dRK4 = useMemo(() => rk4(f, 0, 1, buoc, soBuoc), [f, buoc, soBuoc]);
   const dAn = useMemo(() => eulerAnTuyenTinh(lam, 0, 1, buoc, soBuoc), [lam, buoc, soBuoc]);
 
-  const onEu = onDinhTuyenTinh('euler-hien', z);
+  const onEuTho = onDinhTuyenTinh('euler-hien', z);
+  // Biên |1 + z| = 1 (trên trục thực: z = −2): yₙ = (−1)ⁿ, dao động giữ nguyên biên độ, không tắt.
+  const bienEu = Math.abs(Math.abs(nhanOnDinhEulerHien(z)) - 1) < 1e-9;
+  // Biên thuộc miền S = {|R(z)| ≤ 1}; dung sai để 10·0,2 lệch 1 ulp vẫn tính là biên.
+  const onEu = onEuTho || bienEu;
   const onRK4 = onDinhTuyenTinh('rk4', z);
   const onAn = onDinhTuyenTinh('euler-an', z);
 
@@ -56,7 +60,11 @@ export default function MienOnDinh({ lambda = -6, h = 0.25 }: { lambda?: number;
             <li>
               Euler hiện (|1 + z| = {fmt(Math.abs(nhanOnDinhEulerHien(z)), 3)}):{' '}
               <strong data-ket-qua="trang-thai-euler" class={onEu ? 'tt-ok' : 'tt-bad'}>
-                {onEu ? 'ổn định (tắt dần)' : 'mất ổn định (dao động bùng nổ)'}
+                {bienEu
+                  ? 'ở biên miền ổn định (dao động không tắt, không bùng nổ)'
+                  : onEu
+                    ? 'ổn định (tắt dần)'
+                    : 'mất ổn định (dao động bùng nổ)'}
               </strong>
             </li>
             <li>
