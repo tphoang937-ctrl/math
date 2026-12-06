@@ -1,0 +1,54 @@
+---
+bai: [thong-ke/kiem-dinh/kiem-dinh-trung-binh, thong-ke/kiem-dinh/kiem-dinh-gia-thuyet]
+muc: van-dung
+bo_de: bo-003
+thu_tu: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-on-tap-de-02
+---
+
+Tại một siêu thị, người ta thống kê về thời gian chờ tại một quầy tính tiền (đơn vị: giây) của một số lượt khách hàng vào hai ngày cuối tuần. Dưới đây là các bảng kết quả nhận được khi phân tích số liệu bằng công cụ One-Sample T Test trên SPSS:
+
+**Bảng 1. One-Sample Statistics**
+
+| | N | Mean | Std. Deviation | Std. Error Mean |
+|---|---:|---:|---:|---:|
+| Thời gian chờ | 100 | 44.2 | 22.749 | 2.275 |
+
+**Bảng 2. One-Sample Test** (Test Value = 40)
+
+| | t | df | Sig. (2-tailed) | Mean Difference | 95% CI of the Difference – Lower | Upper |
+|---|---:|---:|---:|---:|---:|---:|
+| Thời gian chờ | 1.846 | 99 | .068 | 4.2000 | −.31 | 8.71 |
+
+a. Hãy giải thích thông tin thu được từ hai bảng kết quả trên.
+
+b. Hãy chỉ ra nguồn gốc của các số liệu trong hai bảng kết quả trên (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+c. Một báo cáo cho rằng thời gian chờ trung bình của một lượt khách hàng là 40 giây. Với mức ý nghĩa 5%, số liệu trong báo cáo này có đáng tin cậy hay không?
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Bảng 1: mẫu $N = 100$ lượt khách; thời gian chờ trung bình mẫu $\bar x = 44{,}2$ giây; độ lệch chuẩn mẫu $S = 22{,}749$ giây; sai số chuẩn của trung bình $2{,}275$ giây.
+- Bảng 2: kiểm định với $\mu_0 = 40$ giây; $t = 1{,}846$, df $= 99$, p-value hai phía $0{,}068$; trung bình mẫu cao hơn 40 giây là $4{,}2$ giây; khoảng tin cậy 95% cho $\mu - 40$ là $(-0{,}31;\ 8{,}71)$, tức $\mu \in (39{,}69;\ 48{,}71)$ giây.
+
+**b. Nguồn gốc số liệu.**
+
+- $\mathrm{SE} = 22{,}749/\sqrt{100} = 2{,}2749 \approx 2{,}275$.
+- $\mathrm{df} = 100 - 1 = 99$; $\text{Mean Difference} = 44{,}2 - 40 = 4{,}2$.
+- $t = 4{,}2/2{,}2749 \approx 1{,}846$.
+- Khoảng tin cậy: $4{,}2 \pm 1{,}984\cdot 2{,}2749 = 4{,}2 \pm 4{,}51 = (-0{,}31;\ 8{,}71)$.
+
+**c. Kiểm định.** Gọi $\mu$ là thời gian chờ trung bình của một lượt khách.
+
+**Bước 1 – giả thuyết.** $H_0: \mu = 40$ (báo cáo đúng); $H_1: \mu \ne 40$.
+
+**Bước 2 – điều kiện.** $N = 100$ lớn, dùng kiểm định $t$ được.
+
+**Bước 3 – so sánh.** Sig. (2-tailed) $= 0{,}068 > 0{,}05$; khoảng tin cậy của hiệu chứa 0 (cũng $|t| = 1{,}846 < t_{0{,}025;\,99} = 1{,}984$).
+
+**Bước 4 – kết luận.** Chưa đủ cơ sở bác bỏ $H_0$. Ở mức ý nghĩa 5%, dữ liệu **không mâu thuẫn** với báo cáo 40 giây, nên có thể coi số liệu báo cáo là đáng tin cậy. Cần hiểu đúng: ta không chứng minh được $\mu = 40$; trung bình mẫu vẫn cao hơn 4,2 giây nhưng chênh lệch này chưa đủ lớn so với sai số lấy mẫu.
+
+</LoiGiai>

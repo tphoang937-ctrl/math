@@ -1,0 +1,82 @@
+---
+bai: [thong-ke/dinh-tinh-phi-tham-so/kiem-dinh-chi-binh-phuong]
+muc: van-dung-cao
+bo_de: bo-002
+thu_tu: 4
+diem: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-on-tap-de-01
+---
+
+Tại một địa phương, cơ sở y tế tiến hành thống kê về mức hút thuốc lá và huyết áp của một số người. Dưới đây là một phần kết quả nhận được khi phân tích số liệu bằng công cụ Crosstabs/Chi-square trên SPSS:
+
+**Bảng 1. Case Processing Summary**
+
+| | Valid N | Valid Percent | Missing N | Missing Percent | Total N | Total Percent |
+|---|---:|---:|---:|---:|---:|---:|
+| Hút thuốc lá * Huyết áp | 200 | 100.0% | 0 | 0.0% | 200 | 100.0% |
+
+**Bảng 2. Hút thuốc lá * Huyết áp Crosstabulation**
+
+| Hút thuốc lá | | Huyết áp thấp | Huyết áp bình thường | Cao huyết áp | Total |
+|---|---|---:|---:|---:|---:|
+| Không hút thuốc | Count | 15 | 80 | 20 | 115 |
+| | Expected Count | 15.5 | 62.1 | 37.4 | 115.0 |
+| Hút ít | Count | 8 | 20 | 16 | 44 |
+| | Expected Count | 5.9 | 23.8 | 14.3 | 44.0 |
+| Hút thường xuyên | Count | 4 | 8 | 29 | 41 |
+| | Expected Count | 5.5 | 22.1 | 13.3 | 41.0 |
+| Total | Count | 27 | 108 | 65 | 200 |
+| | Expected Count | 27.0 | 108.0 | 65.0 | 200.0 |
+
+**Bảng 3. Chi-Square Tests**
+
+| | Value | df | Asymptotic Significance (2-sided) |
+|---|---:|---:|---:|
+| Pearson Chi-Square | 42.662ᵃ | 4 | .000 |
+| Likelihood Ratio | 42.168 | 4 | .000 |
+| Linear-by-Linear Association | 21.171 | 1 | .000 |
+| N of Valid Cases | 200 | | |
+
+*a. 0 cells (0.0%) have expected count less than 5. The minimum expected count is 5.54.*
+
+a. Hãy giải thích thông tin của ba bảng kết quả trên.
+
+b. Hãy chỉ ra nguồn gốc của các số liệu trong ba bảng kết quả trên (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+c. Với mức ý nghĩa 5%, hãy đánh giá xem việc hút thuốc lá có ảnh hưởng đến huyết áp hay không. Trong trường hợp hút thuốc lá có ảnh hưởng đến huyết áp, hãy sử dụng bảng 2 để đánh giá chi tiết hơn về xu hướng ảnh hưởng.
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Bảng 1: có 200 người được thống kê, cả 200 đều có đủ thông tin hai biến (Valid 100%), không có trường hợp thiếu dữ liệu.
+- Bảng 2: bảng chéo $3\times3$ giữa hai biến định tính có thứ bậc: mức hút thuốc (không hút 115 người, hút ít 44, hút thường xuyên 41) và huyết áp (thấp 27, bình thường 108, cao 65). Mỗi ô có *Count* $O_{ij}$ (số người quan sát được) và *Expected Count* $E_{ij}$ (số người kỳ vọng nếu hai biến độc lập).
+- Bảng 3: thống kê Pearson $\chi^2 = 42{,}662$ với $\mathrm{df} = 4$, p-value $< 0{,}0005$; Likelihood Ratio $G^2 = 42{,}168$ là một kiểm định độc lập khác cho cùng kết luận; Linear-by-Linear Association $= 21{,}171$ (df 1) kiểm định xu hướng tuyến tính giữa hai biến thứ bậc; chú thích a: không ô nào có tần số kỳ vọng dưới 5, nhỏ nhất là 5,54.
+
+**b. Nguồn gốc số liệu.**
+
+- Bảng 1: $200 + 0 = 200$; $200/200 = 100\%$.
+- Bảng 2: tổng hàng, tổng cột bằng cộng các Count (ví dụ $15 + 80 + 20 = 115$, $80 + 20 + 8 = 108$). Tần số kỳ vọng $E_{ij} = \dfrac{(\text{tổng hàng } i)(\text{tổng cột } j)}{N}$, chẳng hạn $E_{11} = \frac{115\cdot 27}{200} = 15{,}525 \approx 15{,}5$; $E_{12} = \frac{115\cdot 108}{200} = 62{,}1$; $E_{13} = \frac{115\cdot 65}{200} = 37{,}375$; $E_{31} = \frac{41\cdot 27}{200} = 5{,}535$ (nhỏ nhất, khớp chú thích $5{,}54$).
+- Bảng 3: $\mathrm{df} = (3-1)(3-1) = 4$; $\chi^2 = \sum \frac{(O - E)^2}{E} = 0{,}018 + 5{,}160 + 8{,}077 + 0{,}714 + 0{,}595 + 0{,}202 + 0{,}426 + 9{,}031 + 18{,}439 \approx 42{,}662$; $G^2 = 2\sum O\ln(O/E) \approx 42{,}168$; N of Valid Cases $= 200$. Linear-by-Linear $= (N-1)r^2$ với $r$ là hệ số tương quan giữa hai biến mã hoá 1, 2, 3 (cần dữ liệu từng người, không làm tay trong đề).
+
+**c. Kiểm định.**
+
+**Bước 1 – giả thuyết.** $H_0$: mức hút thuốc và huyết áp độc lập (hút thuốc không ảnh hưởng tới huyết áp); $H_1$: hai biến có liên hệ.
+
+**Bước 2 – điều kiện.** 0% số ô có $E < 5$ (yêu cầu không quá 20%) và $E_{\min} = 5{,}54 \ge 1$: dùng được Pearson $\chi^2$.
+
+**Bước 3 – so sánh.** $\chi^2 = 42{,}662$, df $= 4$, Sig. $< 0{,}001 < 0{,}05$ (cũng $42{,}662 > \chi^2_{0{,}05;\,4} = 9{,}488$).
+
+**Bước 4 – kết luận.** Bác bỏ $H_0$: ở mức ý nghĩa 5%, hút thuốc lá có ảnh hưởng đến huyết áp.
+
+**Xu hướng (so Count với Expected Count):**
+
+- Không hút thuốc: huyết áp bình thường nhiều hơn kỳ vọng ($80 > 62{,}1$), cao huyết áp ít hơn hẳn ($20 < 37{,}4$).
+- Hút ít: chênh lệch nhỏ; cao huyết áp hơi nhiều hơn kỳ vọng ($16 > 14{,}3$), bình thường hơi ít hơn ($20 < 23{,}8$).
+- Hút thường xuyên: cao huyết áp gấp khoảng 2,2 lần kỳ vọng ($29 > 13{,}3$), bình thường ít hơn rất nhiều ($8 < 22{,}1$). Hai ô này đóng góp nhiều nhất vào $\chi^2$ ($18{,}4$ và $9{,}0$).
+- Theo tỉ lệ hàng: cao huyết áp chiếm $17{,}4\%$ ở nhóm không hút, $36{,}4\%$ ở nhóm hút ít, $70{,}7\%$ ở nhóm hút thường xuyên. Kết hợp Linear-by-Linear (Sig. $< 0{,}001$): hút thuốc càng nhiều thì càng có xu hướng cao huyết áp.
+
+*Lưu ý:* đây là dữ liệu quan sát; kiểm định cho thấy có liên hệ, còn kết luận "gây ra" cần thêm hiểu biết chuyên môn.
+
+</LoiGiai>

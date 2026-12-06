@@ -1,0 +1,337 @@
+---
+mo_ta: Kiểm định giả thuyết về tỉ lệ tổng thể – kiểm định z xấp xỉ chuẩn và p-value chính xác theo phân phối nhị thức; đọc bảng Binomial Test của SPSS (Group 1, Test Prop., Exact Sig. một phía, chú thích chiều đối thuyết, Cut point).
+thoi_luong: 70
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương IV, §3 Kiểm định giả thuyết về xác suất, tr. 103–108"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 10 Kiểm định tỉ lệ Binomial Test; Bài thực hành / Bài 10, Bài 11; Chỉ số / 14 Binomial - Observed và Test Prop"
+  - tai_lieu: thong-ke-spss-tap-2
+    vi_tri: "Phần kiểm định phi tham số – kiểm định nhị thức (Binomial)"
+cap_nhat: 2026-12-06
+---
+
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+import NhiThucDuoi from '../../../../components/tuong-tac/thong-ke/NhiThucDuoi.tsx';
+
+## Trực giác
+
+Có ý kiến cho rằng 25% khách hàng phải chờ từ một phút trở lên. Trong 100 lượt khách quan sát được, 30 lượt chờ lâu như vậy. Tỉ lệ mẫu 30% cao hơn 25%, nhưng nếu tỉ lệ thật đúng là 25% thì có hay gặp 30 trên 100 không?
+
+Khi $H_0: p = p_0$ đúng, số quan sát có tính chất trong $n$ lần là $X \sim B(n; p_0)$. Vậy p-value chỉ là một **tổng xác suất nhị thức**, ví dụ $P(X \ge 30)$ với $X \sim B(100; 0{,}25)$. SPSS tính đúng tổng này (Exact Sig.).
+
+Khi $n$ lớn, $B(n; p_0)$ gần phân phối chuẩn, nên ta cũng có thể dùng thống kê
+
+$$
+z = \frac{\hat p - p_0}{\sqrt{p_0(1 - p_0)/n}},
+$$
+
+tức là đo khoảng cách từ $\hat p$ tới $p_0$ bằng số lần sai số chuẩn tính **theo $p_0$**.
+
+## Minh hoạ tương tác
+
+Các cột là phân phối của $X$ khi $H_0$ đúng; cột đỏ là phần đuôi cộng vào p-value. Mặc định là bài toán "chờ từ một phút trở lên": $n = 100$, $k = 30$, $p_0 = 0{,}25$, đối thuyết $p > p_0$. So p-value chính xác với xấp xỉ chuẩn; sau đó giảm $n$ xuống khoảng 12 và đưa $p_0$ về gần 0 để thấy xấp xỉ chuẩn sai lệch thế nào.
+
+<NhiThucDuoi client:visible n={100} p0={0.25} k={30} phia="phai" />
+
+**Bảng Binomial Test.** Khảo sát 490 sinh viên có 180 nam; kiểm định tỉ lệ nam bằng 30%. Bấm vào Test Prop., Exact Sig. và dòng chú thích để xem SPSS đang kiểm định đối thuyết nào.
+
+<BangSPSS client:visible mau="binomial" so_lieu={{ ten: 'Giới tính', nhom1: 'Nam', nhom2: 'Nữ', k: 180, n: 490, p0: 0.3 }} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kiểm định z cho tỉ lệ (n lớn)">
+
+Gọi $p$ là tỉ lệ phần tử có tính chất $A$ trong tổng thể, $\hat p = k/n$ là tỉ lệ mẫu. Nếu $np_0 \ge 5$ và $n(1 - p_0) \ge 5$ thì khi $H_0: p = p_0$ đúng,
+
+$$
+Z = \frac{\hat p - p_0}{\sqrt{p_0(1 - p_0)/n}} \approx N(0; 1).
+$$
+
+Miền bác bỏ mức $\alpha$: $\lvert z\rvert > z_{\alpha/2}$ (hai phía), $z < -z_\alpha$ ($p < p_0$), $z > z_\alpha$ ($p > p_0$).
+
+</DinhLy>
+
+<DinhLy tieu_de="p-value chính xác (kiểm định nhị thức)">
+
+Khi $H_0$ đúng, $X \sim B(n; p_0)$, $P(X = x) = C_n^x p_0^x (1 - p_0)^{n - x}$. Với $k$ quan sát có tính chất:
+
+- $H_1: p < p_0$: p-value $= P(X \le k)$;
+- $H_1: p > p_0$: p-value $= P(X \ge k)$;
+- $H_1: p \ne p_0$: p-value $\approx 2\min\{P(X \le k),\ P(X \ge k)\}$.
+
+Không cần điều kiện $n$ lớn. Đây là cột **Exact Sig.** của SPSS.
+
+</DinhLy>
+
+<TinhChat tieu_de="đọc bảng Binomial Test của SPSS">
+
+- **Group 1** là nhóm được kiểm định: giá trị xuất hiện ở dòng đầu tiên của biến (Get from data), hoặc nhóm $\le$ Cut point.
+- **Test Prop.** là $p_0$ áp cho **Group 1**. Muốn kiểm định tỉ lệ của nhóm kia thì đổi $p_0$ thành $1 - p_0$.
+- **Observed Prop.** là $\hat p$ của từng nhóm.
+- Khi $p_0 \ne 0{,}5$, SPSS in **Exact Sig. (1-tailed)**, chiều của đối thuyết ghi ở chú thích: "proportion of cases in the first group < $p_0$" khi $\hat p < p_0$, "> $p_0$" khi $\hat p > p_0$. Khi $p_0 = 0{,}5$, SPSS in Exact Sig. (2-tailed).
+
+</TinhChat>
+
+<LuuY tieu_de="sai số chuẩn dùng p₀, không dùng p̂">
+
+Trong kiểm định, mẫu số là $\sqrt{p_0(1 - p_0)/n}$ vì ta tính **khi $H_0$ đúng**. Còn khoảng tin cậy cho $p$ dùng $\sqrt{\hat p(1 - \hat p)/n}$. Vì vậy kiểm định tỉ lệ và khoảng tin cậy tỉ lệ có thể lệch nhau chút ít ở sát biên.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Kiểm định z tính tay">
+
+Nhà cung cấp cam kết tỉ lệ phế phẩm không quá 5%. Kiểm tra 200 sản phẩm thấy 14 phế phẩm. Ở mức 5%, có bằng chứng tỉ lệ phế phẩm vượt cam kết không?
+
+**Bước 1.** $p$ là tỉ lệ phế phẩm. $H_0: p = 0{,}05$; $H_1: p > 0{,}05$.
+
+**Bước 2.** $np_0 = 10 \ge 5$, $n(1 - p_0) = 190 \ge 5$: dùng xấp xỉ chuẩn.
+
+**Bước 3.** $\hat p = 14/200 = 0{,}07$; $\sqrt{0{,}05\cdot 0{,}95/200} = 0{,}01541$;
+
+$$
+z = \frac{0{,}07 - 0{,}05}{0{,}01541} = 1{,}298 .
+$$
+
+$z_{0{,}05} = 1{,}645 > 1{,}298$; p-value $= P(Z \ge 1{,}298) \approx 0{,}097$ (chính xác theo nhị thức: $P(X \ge 14) = 0{,}130$).
+
+**Bước 4.** Chưa đủ cơ sở bác bỏ $H_0$: ở mức 5%, dữ liệu chưa cho thấy tỉ lệ phế phẩm vượt 5%. Tỉ lệ mẫu 7% cao hơn nhưng có thể do ngẫu nhiên với 200 sản phẩm.
+
+</ViDu>
+
+<ViDu tieu_de="2. Đọc bảng Binomial Test (tỉ lệ sinh viên nam)">
+
+Bảng ở minh hoạ: Group 1 = Nam, N = 180, Observed Prop. $= .37$; Group 2 = Nữ, 310, $.63$; Total 490; Test Prop. $= .3$; Exact Sig. (1-tailed) $= .001$ với chú thích "first group > .3". Kiểm định ý kiến "sinh viên nam chiếm 30%" ở mức 5%.
+
+**Nguồn gốc.** $\hat p = 180/490 = 0{,}367 \approx .37$; $310/490 = 0{,}633$; Exact Sig. $= P(X \ge 180)$, $X \sim B(490; 0{,}3)$, $= 0{,}0008$. Chú thích ghi ">" vì $\hat p = 0{,}367 > 0{,}3$.
+
+**Bước 1.** $H_0: p = 0{,}3$; $H_1: p \ne 0{,}3$ (ý kiến "chiếm 30%" là khẳng định bằng nhau, kiểm định hai phía).
+
+**Bước 2.** Bảng chỉ cho p-value một phía; p-value hai phía $\approx 2 \cdot 0{,}0008 = 0{,}0016$. Tính tay: $z = \dfrac{0{,}3673 - 0{,}3}{\sqrt{0{,}3\cdot 0{,}7/490}} = \dfrac{0{,}0673}{0{,}0207} = 3{,}25$, $\lvert z\rvert > 1{,}96$.
+
+**Bước 3.** $0{,}0016 < 0{,}05$: bác bỏ $H_0$. Ở mức 5%, tỉ lệ sinh viên nam khác 30%; tỉ lệ mẫu 36,7% cho thấy cao hơn.
+
+</ViDu>
+
+<ViDu tieu_de="3. Cut point và nhóm thứ nhất">
+
+Thời gian chờ được làm tròn tới 10 giây. Câu hỏi: tỉ lệ khách chờ **từ 60 giây trở lên** có trên 25% không? Chạy Binomial với Cut point $= 59$, Test Prop. $= .75$, được: Group 1 "$\le 59$": 70 ($.70$); Group 2 "$> 59$": 30 ($.30$); Exact Sig. (1-tailed) $= .150$, chú thích "first group < .75".
+
+**Bước 1.** Vì sao Cut point 59 và Test Prop. 0,75? SPSS xếp Group 1 là nhóm $\le$ Cut point. Nhập 60 thì người chờ đúng 60 giây rơi vào Group 1, sai với "từ 60 giây trở lên". Group 1 là nhóm chờ dưới 60 giây, nên $p_0$ của nó là $1 - 0{,}25 = 0{,}75$.
+
+**Bước 2.** Đối thuyết của bảng "tỉ lệ nhóm $\le 59$ nhỏ hơn 0,75" tương đương "tỉ lệ chờ $\ge 60$ giây lớn hơn 0,25", đúng câu hỏi. $H_0: p = 0{,}25$; $H_1: p > 0{,}25$ với $p$ là tỉ lệ chờ từ 60 giây.
+
+**Bước 3.** Exact Sig. $= P(X \le 70 \mid B(100; 0{,}75)) = P(Y \ge 30 \mid B(100; 0{,}25)) = 0{,}150 > 0{,}05$.
+
+**Bước 4.** Chưa đủ cơ sở bác bỏ $H_0$: chưa thể kết luận tỉ lệ khách chờ đáng kể vượt 25%. Minh hoạ ở trên dựng đúng bài toán này theo nhóm $\ge 60$ giây.
+
+</ViDu>
+
+<ViDu tieu_de="4. Mẫu nhỏ: xấp xỉ chuẩn và chính xác cho kết luận khác nhau">
+
+Một người nói mình đoán được mặt đồng xu tốt hơn may rủi. Thử 12 lần, đoán đúng 9 lần. Ở mức 5%?
+
+**Bước 1.** $H_0: p = 0{,}5$; $H_1: p > 0{,}5$.
+
+**Bước 2 – xấp xỉ chuẩn.** $np_0 = 6 \ge 5$ (vừa đủ). $z = \frac{0{,}75 - 0{,}5}{\sqrt{0{,}25/12}} = 1{,}732 > 1{,}645$, p $\approx 0{,}042$: "bác bỏ".
+
+**Bước 3 – chính xác.** $P(X \ge 9) = \frac{C_{12}^9 + C_{12}^{10} + C_{12}^{11} + C_{12}^{12}}{2^{12}} = \frac{220 + 66 + 12 + 1}{4096} = \frac{299}{4096} = 0{,}073 > 0{,}05$: không bác bỏ.
+
+**Bước 4.** Với $n$ nhỏ, xấp xỉ chuẩn bỏ qua tính rời rạc và đánh giá thấp p-value. Tin kết quả chính xác: chưa đủ bằng chứng người đó đoán giỏi hơn may rủi. (Hiệu chỉnh liên tục, dùng $8{,}5$ thay cho 9, cho $z = 1{,}443$, p $\approx 0{,}075$, gần với giá trị chính xác hơn.)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khảo sát 400 sinh viên, 260 người có laptop. Tính tỉ lệ mẫu $\hat p$.
+
+<DapSo gia_tri="0,65" />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p = k/n$ với $k$ là số người có tính chất.
+
+**Bước 2.** $\hat p = 260/400 = 0{,}65$. Trong bảng Binomial, đây là Observed Prop. của nhóm "có laptop".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trường hợp nào **không** nên dùng xấp xỉ chuẩn cho kiểm định $H_0: p = p_0$?
+
+<TracNghiem lua_chon={["n = 400, p₀ = 0,7", "n = 40, p₀ = 0,1", "n = 100, p₀ = 0,25", "n = 200, p₀ = 0,05"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện: $np_0 \ge 5$ và $n(1 - p_0) \ge 5$.
+
+**Bước 2.** Lần lượt: $400\cdot 0{,}7 = 280$, $400\cdot 0{,}3 = 120$ (được); $40\cdot 0{,}1 = 4 < 5$ (không được); $100\cdot 0{,}25 = 25$ (được); $200\cdot 0{,}05 = 10$ (được).
+
+**Kết luận.** $n = 40$, $p_0 = 0{,}1$: dùng p-value chính xác theo nhị thức.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trong 400 người được hỏi, 224 người ủng hộ một đề xuất. Tính thống kê $z$ cho $H_0: p = 0{,}5$.
+
+<DapSo gia_tri="2,4" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p = 224/400 = 0{,}56$.
+
+**Bước 2.** Sai số chuẩn theo $p_0$: $\sqrt{0{,}5\cdot 0{,}5/400} = 0{,}025$.
+
+**Bước 3.** $z = (0{,}56 - 0{,}5)/0{,}025 = 2{,}4$. Hai phía: $2{,}4 > 1{,}96$, p-value $\approx 0{,}016$, bác bỏ $H_0$ ở mức 5%.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Bảng Binomial Test có Group 1 là "Không hài lòng" (điểm $\le 3$), Test Prop. $= .60$, chú thích "first group < .60". Đối thuyết này tương đương với khẳng định nào về tỉ lệ $p$ sinh viên **hài lòng**?
+
+<TracNghiem lua_chon={["p < 0,40", "p > 0,40", "p < 0,60", "p ≠ 0,40"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Tỉ lệ không hài lòng là $1 - p$. Test Prop. $0{,}60$ cho Group 1 tức $H_0: 1 - p = 0{,}6$, hay $p = 0{,}4$.
+
+**Bước 2.** Đối thuyết "$1 - p < 0{,}6$" tương đương $p > 0{,}4$.
+
+**Kết luận.** $H_1: p > 0{,}40$: tỉ lệ hài lòng lớn hơn 40%.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một quảng cáo nói 80% người dùng hài lòng với sản phẩm. Khảo sát 150 người dùng, 111 người hài lòng. Ở mức 5%, có bằng chứng tỉ lệ hài lòng **thấp hơn** quảng cáo không? Tính $z$ (3 chữ số thập phân).
+
+<DapSo gia_tri="-1,837" sai_so={0.003} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: p = 0{,}8$; $H_1: p < 0{,}8$. Điều kiện: $150\cdot 0{,}8 = 120$, $150\cdot 0{,}2 = 30$, đều $\ge 5$.
+
+**Bước 2.** $\hat p = 111/150 = 0{,}74$; $\sqrt{0{,}8\cdot 0{,}2/150} = 0{,}03266$.
+
+**Bước 3.** $z = (0{,}74 - 0{,}8)/0{,}03266 = -1{,}837$. Miền bác bỏ $z < -1{,}645$; $-1{,}837 < -1{,}645$. p-value $= \Phi(-1{,}837) \approx 0{,}033$.
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, tỉ lệ hài lòng thấp hơn 80%, quảng cáo phóng đại.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Với bảng Binomial ở ví dụ 2 (180 nam trên 490, Test Prop. $= .3$, Exact Sig. (1-tailed) $= .001$, chính xác $0{,}00081$), một người khác hỏi: tỉ lệ nam có **trên 30%** không? Cho p-value và kết luận ở mức 1%.
+
+<DapSo gia_tri="0,0008" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: p = 0{,}3$; $H_1: p > 0{,}3$.
+
+**Bước 2.** Chú thích của bảng ghi "first group > .3", Group 1 là Nam: đối thuyết của bảng trùng câu hỏi. Vậy p-value $=$ Exact Sig. (1-tailed) $\approx 0{,}0008$ (không nhân đôi).
+
+**Bước 3.** $0{,}0008 < 0{,}01$: bác bỏ $H_0$ kể cả ở mức 1%.
+
+**Bước 4.** Kết luận: tỉ lệ sinh viên nam trên 30%. Kiểm tra bằng $z = 3{,}25 > z_{0{,}01} = 2{,}326$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Một loại thuốc cũ chữa khỏi 30% ca bệnh. Thử thuốc mới trên 10 bệnh nhân, khỏi 6 người. Tính p-value **chính xác** cho $H_1$: thuốc mới tốt hơn (4 chữ số thập phân) và kết luận ở mức 5%. Vì sao không dùng xấp xỉ chuẩn?
+
+<DapSo gia_tri="0,0473" sai_so={0.0003} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: p = 0{,}3$; $H_1: p > 0{,}3$. $np_0 = 3 < 5$: không dùng được xấp xỉ chuẩn, tính chính xác với $X \sim B(10; 0{,}3)$.
+
+**Bước 2.** $P(X = x) = C_{10}^x\, 0{,}3^x\, 0{,}7^{10 - x}$:
+$P(6) = 210\cdot 0{,}000729\cdot 0{,}2401 = 0{,}036757$;
+$P(7) = 120\cdot 0{,}0002187\cdot 0{,}343 = 0{,}009002$;
+$P(8) = 45\cdot 0{,}00006561\cdot 0{,}49 = 0{,}001447$;
+$P(9) = 10\cdot 0{,}000019683\cdot 0{,}7 = 0{,}000138$;
+$P(10) = 0{,}0000059$.
+
+**Bước 3.** p-value $= P(X \ge 6) = 0{,}04735 \approx 0{,}0473 < 0{,}05$.
+
+**Bước 4.** Bác bỏ $H_0$ ở mức 5%: thuốc mới có tỉ lệ khỏi cao hơn 30%. Kết luận sát ngưỡng và dựa trên 10 bệnh nhân, nên cần thử nghiệm lớn hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Kiểm định $H_0: p = 0{,}5$, $H_1: p > 0{,}5$ ở mức 5% với $n = 400$. Nếu tỉ lệ thật là $0{,}56$, tính lực kiểm định theo xấp xỉ chuẩn (3 chữ số thập phân).
+
+<DapSo gia_tri="0,777" sai_so={0.003} />
+
+<LoiGiai>
+
+**Bước 1.** Bác bỏ $H_0$ khi $z > 1{,}645$, tức $\hat p > 0{,}5 + 1{,}645\sqrt{0{,}25/400} = 0{,}5 + 1{,}645\cdot 0{,}025 = 0{,}54113$.
+
+**Bước 2.** Khi $p = 0{,}56$: $\hat p \approx N\!\left(0{,}56;\ \frac{0{,}56\cdot 0{,}44}{400}\right)$, độ lệch chuẩn $\sqrt{0{,}000616} = 0{,}02482$ (dùng $p$ thật, không dùng $p_0$).
+
+**Bước 3.** Lực $= P(\hat p > 0{,}54113) = P\!\left(Z > \frac{0{,}54113 - 0{,}56}{0{,}02482}\right) = P(Z > -0{,}760) = 0{,}777$.
+
+**Bước 4.** $\beta \approx 0{,}223$: khoảng 22% khả năng bỏ sót một tỉ lệ thật 56%.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng p̂ trong sai số chuẩn của kiểm định">
+
+Thống kê $z$ của kiểm định dùng $\sqrt{p_0(1 - p_0)/n}$; dùng $\hat p$ là trộn với công thức khoảng tin cậy.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên Test Prop. áp cho Group 1">
+
+SPSS so Test Prop. với nhóm thứ nhất. Muốn kiểm định tỉ lệ nhóm thứ hai bằng $p_0$ thì nhập $1 - p_0$ (ví dụ 3, bài tập 4).
+
+</SaiLam>
+
+<SaiLam tieu_de="Cut point bằng đúng ngưỡng “từ … trở lên”">
+
+Group 1 là nhóm $\le$ Cut point. Với "từ 60 giây trở lên", Cut point phải nhỏ hơn 60 (59 hoặc 50 khi dữ liệu là bội của 10), không phải 60.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân đôi Exact Sig. khi câu hỏi là một phía, hoặc quên nhân khi câu hỏi hai phía">
+
+Khi $p_0 \ne 0{,}5$, cột là **1-tailed** theo chiều ở chú thích. Câu hỏi một phía cùng chiều: dùng nguyên giá trị. Câu hỏi hai phía: nhân đôi (xấp xỉ). Câu hỏi một phía ngược chiều chú thích: p-value $\ge 0{,}5$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng xấp xỉ chuẩn khi np₀ nhỏ hơn 5">
+
+Khi $np_0 < 5$ hoặc $n(1 - p_0) < 5$, dùng p-value chính xác theo nhị thức (bài tập 7).
+
+</SaiLam>

@@ -1,0 +1,60 @@
+---
+bai: [thong-ke/so-sanh-trung-binh/so-sanh-hai-mau]
+muc: van-dung-cao
+bo_de: bo-003
+thu_tu: 1
+diem: 5
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-on-tap-de-02
+---
+
+Để so sánh năng suất của hai giống lúa A và B, người ta tiến hành khảo sát năng suất trên một số mẫu của mỗi giống lúa và phân tích số liệu bằng công cụ Independent-Samples T Test trên SPSS. Dưới đây là các bảng kết quả nhận được:
+
+**Bảng 1. Group Statistics**
+
+| Năng suất – Giống lúa | N | Mean | Std. Deviation | Std. Error Mean |
+|---|---:|---:|---:|---:|
+| Giống lúa A | 18 | 57.1111 | 4.84936 | 1.14301 |
+| Giống lúa B | 20 | 62.1000 | 3.53777 | .79107 |
+
+**Bảng 2. Independent Samples Test** (Năng suất)
+
+| | Levene F | Levene Sig. | t | df | Sig. (2-tailed) | Mean Difference | Std. Error Difference | 95% CI – Lower | Upper |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Equal variances assumed | 1.667 | .205 | −3.649 | 36 | .001 | −4.98889 | 1.36728 | −7.726 | −2.216 |
+| Equal variances not assumed | | | −3.589 | 30.853 | .001 | −4.98889 | 1.39005 | −7.824 | −2.153 |
+
+a. Hãy giải thích thông tin thu được từ hai bảng kết quả trên.
+
+b. Hãy chỉ ra nguồn gốc của các số liệu trong hai bảng kết quả trên (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+c. Với mức ý nghĩa 5%, hãy đánh giá năng suất trung bình của nhóm lúa nào cao hơn.
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Bảng 1: giống A khảo sát 18 mẫu, năng suất trung bình $57{,}1111$, độ lệch chuẩn $4{,}84936$, sai số chuẩn $1{,}14301$; giống B khảo sát 20 mẫu, trung bình $62{,}1000$, độ lệch chuẩn $3{,}53777$ (năng suất đồng đều hơn A), sai số chuẩn $0{,}79107$.
+- Bảng 2, phần Levene: kiểm định $H_0: \sigma_A^2 = \sigma_B^2$, $F = 1{,}667$, Sig. $= 0{,}205$; dùng để chọn hàng đọc kết quả.
+- Hàng *Equal variances assumed* (giả định hai phương sai bằng nhau, dùng phương sai gộp): $t = -3{,}649$, df $= 36$, Sig. hai phía $= 0{,}001$, chênh lệch trung bình $\bar x_A - \bar x_B = -4{,}98889$, sai số chuẩn của chênh lệch $1{,}36728$, khoảng tin cậy 95% của $\mu_A - \mu_B$ in là $(-7{,}726;\ -2{,}216)$.
+- Hàng *Equal variances not assumed* (Welch, không giả định phương sai bằng nhau): $t = -3{,}589$, df $= 30{,}853$ (không nguyên vì tính theo công thức Welch–Satterthwaite), Sig. $= 0{,}001$, sai số chuẩn $1{,}39005$, khoảng $(-7{,}824;\ -2{,}153)$.
+
+**b. Nguồn gốc số liệu.**
+
+- $\mathrm{SE}_A = \frac{4{,}84936}{\sqrt{18}} = 1{,}14301$; $\mathrm{SE}_B = \frac{3{,}53777}{\sqrt{20}} = 0{,}79107$.
+- $\text{Mean Difference} = 57{,}1111 - 62{,}1000 = -4{,}9889$.
+- Hàng phương sai bằng nhau: $\mathrm{df} = 18 + 20 - 2 = 36$; phương sai gộp $S_p^2 = \frac{17\cdot 4{,}84936^2 + 19\cdot 3{,}53777^2}{36} \approx 17{,}7105$; $\mathrm{SE}_{\text{diff}} = \sqrt{S_p^2\left(\frac1{18} + \frac1{20}\right)} \approx 1{,}36727$; $t = -4{,}98889/1{,}36728 \approx -3{,}649$; khoảng tin cậy $-4{,}98889 \pm t_{0{,}025;\,36}\cdot 1{,}36728 = -4{,}98889 \pm 2{,}028\cdot 1{,}36728 = (-7{,}762;\ -2{,}216)$. Cận dưới tính được là $-7{,}762$, bảng in $-7{,}726$ (nhiều khả năng là lỗi đảo chữ số khi gõ đề; cận trên khớp).
+- Hàng Welch: $\mathrm{SE}_{\text{diff}} = \sqrt{\frac{4{,}84936^2}{18} + \frac{3{,}53777^2}{20}} = \sqrt{1{,}30647 + 0{,}62579} \approx 1{,}39005$; $t = -4{,}98889/1{,}39005 \approx -3{,}589$; $\mathrm{df} = \frac{(1{,}30647 + 0{,}62579)^2}{1{,}30647^2/17 + 0{,}62579^2/19} \approx 30{,}853$; khoảng $-4{,}98889 \pm 2{,}040\cdot 1{,}39005 = (-7{,}824;\ -2{,}153)$.
+- $F$, Sig. của Levene và các Sig. của $t$ cần dữ liệu gốc hoặc phần mềm.
+
+**c. Kiểm định.** Gọi $\mu_A$, $\mu_B$ là năng suất trung bình của hai giống.
+
+**Bước 1 – giả thuyết.** $H_0: \mu_A = \mu_B$; $H_1: \mu_A \ne \mu_B$.
+
+**Bước 2 – chọn hàng nhờ Levene.** Sig. Levene $= 0{,}205 > 0{,}05$: chưa bác bỏ giả thuyết phương sai bằng nhau, đọc hàng **Equal variances assumed**.
+
+**Bước 3 – so sánh.** $t = -3{,}649$, df $= 36$, Sig. (2-tailed) $= 0{,}001 < 0{,}05$; khoảng tin cậy của $\mu_A - \mu_B$ nằm hẳn dưới 0.
+
+**Bước 4 – kết luận.** Bác bỏ $H_0$: năng suất trung bình hai giống khác nhau có ý nghĩa thống kê. Mean Difference $= \bar x_A - \bar x_B < 0$ nên **giống lúa B có năng suất trung bình cao hơn** giống A, cao hơn khoảng 5 đơn vị (khoảng tin cậy 95%: từ 2,2 tới 7,8 đơn vị).
+
+</LoiGiai>

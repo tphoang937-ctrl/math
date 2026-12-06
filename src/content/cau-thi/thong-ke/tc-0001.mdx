@@ -1,0 +1,49 @@
+---
+bai: [thong-ke/kiem-dinh/kiem-dinh-ti-le]
+muc: thong-hieu
+bo_de: bo-002
+thu_tu: 1
+diem: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-on-tap-de-01
+---
+
+Số liệu công bố của một doanh nghiệp kinh doanh sản phẩm công nghệ và thiết bị giải trí cho rằng tỉ lệ sinh viên năm thứ nhất có Laptop là 70%. Người ta khảo sát ngẫu nhiên đối với một số sinh viên thuộc đối tượng này và phân tích số liệu bằng công cụ Binomial Test trên SPSS. Dưới đây là kết quả nhận được:
+
+**Bảng 1. Binomial Test**
+
+| Sinh viên năm thứ nhất | Category | N | Observed Prop. | Test Prop. | Exact Sig. (1-tailed) |
+|---|---|---:|---:|---:|---:|
+| Group 1 | Có Laptop | 260 | .65 | .7 | .018ᵃ |
+| Group 2 | Chưa có Laptop | 140 | .35 | | |
+| Total | | 400 | 1.0 | | |
+
+*a. Alternative hypothesis states that the proportion of cases in the first group < .7.*
+
+a. Hãy giải thích thông tin thu được từ bảng kết quả trên.
+
+b. Với mức ý nghĩa 5%, hãy đánh giá về nhận định: tỉ lệ sinh viên năm thứ nhất có Laptop nhỏ hơn 70%.
+
+<LoiGiai>
+
+**a. Giải thích bảng.**
+
+- Mẫu gồm $N = 400$ sinh viên năm thứ nhất, chia hai nhóm: 260 bạn có Laptop (Group 1) và 140 bạn chưa có (Group 2).
+- *Observed Prop.* là tỉ lệ quan sát trong mẫu: $\hat p = 260/400 = 0{,}65$ có Laptop và $140/400 = 0{,}35$ chưa có (tổng bằng 1).
+- *Test Prop.* $= 0{,}7$ là tỉ lệ cần kiểm định $p_0$ (số liệu doanh nghiệp công bố), áp cho nhóm thứ nhất.
+- *Exact Sig. (1-tailed)* $= 0{,}018$ là p-value **một phía, chính xác** (tính theo phân phối nhị thức, không xấp xỉ): nếu tỉ lệ thật là 70% thì xác suất khảo sát 400 bạn mà chỉ có từ 260 bạn có Laptop trở xuống là $P(X \le 260) \approx 0{,}018$ với $X \sim B(400;\ 0{,}7)$.
+- Chú thích a: đối thuyết là tỉ lệ của nhóm thứ nhất **nhỏ hơn** $0{,}7$, tức kiểm định một phía trái.
+
+**b. Kiểm định.** Gọi $p$ là tỉ lệ sinh viên năm thứ nhất có Laptop.
+
+**Bước 1 – giả thuyết.** $H_0: p = 0{,}7$ (số liệu công bố đúng); $H_1: p < 0{,}7$ (tỉ lệ có Laptop nhỏ hơn 70%), khớp chú thích a.
+
+**Bước 2 – điều kiện.** Mẫu ngẫu nhiên; SPSS dùng xác suất nhị thức chính xác nên không cần điều kiện xấp xỉ chuẩn (dù $np_0 = 280$, $n(1-p_0) = 120$ cũng đủ lớn).
+
+**Bước 3 – so sánh.** $\text{Sig.} = 0{,}018 < \alpha = 0{,}05$. Kiểm tra chiều: $\hat p = 0{,}65 < 0{,}7$, đúng chiều $H_1$.
+
+**Bước 4 – kết luận.** Bác bỏ $H_0$. Ở mức ý nghĩa 5%, nhận định "tỉ lệ sinh viên năm thứ nhất có Laptop nhỏ hơn 70%" là có cơ sở; số liệu 70% doanh nghiệp công bố là cao hơn thực tế.
+
+*Kiểm tra bằng xấp xỉ chuẩn:* $z = \frac{0{,}65 - 0{,}7}{\sqrt{0{,}7\cdot 0{,}3/400}} = \frac{-0{,}05}{0{,}02291} \approx -2{,}18$, p-value một phía $\approx 0{,}015$, cùng kết luận.
+
+</LoiGiai>

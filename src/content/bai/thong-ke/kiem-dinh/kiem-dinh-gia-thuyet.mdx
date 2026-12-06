@@ -1,0 +1,378 @@
+---
+mo_ta: Bài toán kiểm định giả thuyết thống kê – giả thuyết H₀ và đối thuyết H₁, thống kê kiểm định, miền bác bỏ, mức ý nghĩa, p-value, sai lầm loại I và loại II, lực kiểm định; đổi Sig. hai phía của SPSS sang một phía.
+thoi_luong: 80
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương IV, §1 Nguyên lí chung của kiểm định giả thuyết thống kê, tr. 90–94; §4 p-giá trị, tr. 108–113"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Chỉ số / 09 Sig - P-value; Bài thực hành / Bài 03 Kiểm định một phía vòng đệm"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Chương về kiểm định giả thuyết (khái niệm, mức ý nghĩa, Sig.)"
+cap_nhat: 2026-12-06
+---
+
+import VungBacBo from '../../../../components/tuong-tac/thong-ke/VungBacBo.tsx';
+
+## Trực giác
+
+Một báo cáo nói "thời gian chờ trung bình ở quầy tính tiền là 40 giây". Ta đo 100 lượt khách và được trung bình 44,2 giây. Chênh 4,2 giây là do báo cáo sai, hay chỉ do may rủi của việc lấy mẫu?
+
+Kiểm định giả thuyết trả lời giống một phiên toà:
+
+- **Giả định vô tội** là giả thuyết $H_0$ ("báo cáo đúng, $\mu = 40$"). Ta chỉ bác bỏ nó khi có **bằng chứng đủ mạnh**.
+- **Bằng chứng** là thống kê kiểm định: chênh lệch quan sát được, đo bằng số lần sai số chuẩn.
+- **Đủ mạnh** nghĩa là: nếu $H_0$ đúng thì một chênh lệch lớn như vậy (hoặc lớn hơn) rất hiếm, hiếm hơn ngưỡng $\alpha$ (thường 5%) mà ta chấp nhận được. Xác suất "hiếm" đó chính là **p-value**.
+
+Toà có thể xử sai theo hai kiểu: kết tội người vô tội (**sai lầm loại I**, xác suất $\alpha$) và tha người có tội (**sai lầm loại II**, xác suất $\beta$). Không bác bỏ $H_0$ không có nghĩa $H_0$ đúng, chỉ là chưa đủ bằng chứng.
+
+## Minh hoạ tương tác
+
+**Miền bác bỏ và p-value.** Đồ thị là phân phối của thống kê $t$ khi $H_0$ đúng, với $t = 1{,}846$ và df $= 99$ như bảng SPSS của thời gian chờ. Đổi "Đối thuyết H₁" giữa hai phía và một phía phải: p-value giảm một nửa và quyết định đổi. Kéo giá trị quan sát qua mép vùng đỏ để thấy "rơi vào miền bác bỏ" đúng lúc "p-value < α".
+
+<VungBacBo client:visible phan_phoi="t" df={99} phia="hai" alpha={0.05} gia_tri={1.846} />
+
+**Sai lầm loại II và lực.** Bật đường cong khi $H_1$ đúng (dịch đi $d$ sai số chuẩn). Vùng tím dưới đường nét đứt là $\beta$. Tăng $d$ (hiệu thật lớn hơn hoặc mẫu lớn hơn) thì $\beta$ giảm; giảm $\alpha$ thì vùng đỏ hẹp lại và $\beta$ tăng: hai loại sai lầm "giành nhau".
+
+<VungBacBo client:visible phan_phoi="z" phia="hai" alpha={0.05} gia_tri={1} hien_h1 hieu={2.198} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="giả thuyết và đối thuyết">
+
+**Giả thuyết thống kê** là một nhận định về tham số (hoặc phân phối) của tổng thể. Bài toán kiểm định gồm:
+
+- **Giả thuyết** $H_0$: luôn chứa dấu bằng, ví dụ $\mu = \mu_0$, $p = p_0$.
+- **Đối thuyết** $H_1$: điều ta muốn tìm bằng chứng ủng hộ; một trong ba dạng $\mu \ne \mu_0$ (**hai phía**), $\mu < \mu_0$ (**phía trái**), $\mu > \mu_0$ (**phía phải**).
+
+Đối thuyết lấy từ câu hỏi: "khác", "thay đổi", "có đúng là bằng" → hai phía; "nhỏ hơn", "giảm", "ít hơn" → phía trái; "lớn hơn", "tăng", "trên" → phía phải.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="thống kê kiểm định, miền bác bỏ, mức ý nghĩa">
+
+- **Thống kê kiểm định** $T$ là hàm của mẫu mà phân phối khi $H_0$ đúng đã biết (chuẩn tắc, Student, khi bình phương…).
+- **Miền bác bỏ** $W_\alpha$ là tập giá trị của $T$ dẫn tới bác bỏ $H_0$, chọn sao cho $P(T \in W_\alpha \mid H_0) = \alpha$.
+- $\alpha$ là **mức ý nghĩa**: xác suất tối đa chấp nhận được của sai lầm loại I. Thường $\alpha = 0{,}05$.
+
+Với thống kê có phân phối đối xứng (chuẩn tắc $Z$ hoặc Student $T$) và giá trị tới hạn $c$:
+
+| Đối thuyết | Miền bác bỏ |
+|---|---|
+| hai phía | $\lvert t \rvert > c_{\alpha/2}$ |
+| phía trái | $t < -c_{\alpha}$ |
+| phía phải | $t > c_{\alpha}$ |
+
+</DinhNghia>
+
+<DinhNghia tieu_de="sai lầm loại I, loại II, lực kiểm định">
+
+| | $H_0$ đúng | $H_0$ sai |
+|---|---|---|
+| Bác bỏ $H_0$ | sai lầm loại I, xác suất $\alpha$ | đúng; xác suất $1 - \beta$ là **lực** |
+| Không bác bỏ $H_0$ | đúng | sai lầm loại II, xác suất $\beta$ |
+
+$\beta$ phụ thuộc giá trị thật của tham số: hiệu thật càng lớn, cỡ mẫu càng lớn thì $\beta$ càng nhỏ. Cố định $n$, giảm $\alpha$ thì $\beta$ tăng.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="p-value (Sig. trong SPSS)">
+
+**p-value** là xác suất, tính khi $H_0$ đúng, để thống kê kiểm định nhận giá trị **ít nhất là xa như giá trị quan sát** $t$ theo chiều của $H_1$:
+
+$$
+p = P(\lvert T\rvert \ge \lvert t\rvert) \ \text{(hai phía)}, \qquad p = P(T \le t) \ \text{(trái)}, \qquad p = P(T \ge t) \ \text{(phải)}.
+$$
+
+**Quy tắc:** $p < \alpha$ thì bác bỏ $H_0$; $p \ge \alpha$ thì chưa đủ cơ sở bác bỏ $H_0$. Quy tắc này tương đương "$t$ rơi vào miền bác bỏ".
+
+</DinhNghia>
+
+<TinhChat tieu_de="đổi Sig. (2-tailed) sang p-value một phía">
+
+Với thống kê đối xứng, gọi $p_2$ là Sig. (2-tailed):
+
+- Nếu dấu của $t$ **đúng chiều** $H_1$ ($t < 0$ với $H_1$ phía trái, $t > 0$ với $H_1$ phía phải): $p_1 = p_2/2$.
+- Nếu **ngược chiều**: $p_1 = 1 - p_2/2 \ge 0{,}5$, chắc chắn không bác bỏ $H_0$.
+
+</TinhChat>
+
+<TinhChat tieu_de="liên hệ với khoảng tin cậy">
+
+Kiểm định hai phía $H_0: \mu = \mu_0$ ở mức $\alpha$ bác bỏ $H_0$ khi và chỉ khi $\mu_0$ nằm **ngoài** khoảng tin cậy $1 - \alpha$ của $\mu$ (dựng bằng cùng thống kê). Trong SPSS: khoảng tin cậy của Mean Difference không chứa 0.
+
+</TinhChat>
+
+<LuuY tieu_de="bốn bước trình bày một bài kiểm định">
+
+1. Đặt $H_0$, $H_1$ theo câu hỏi, nói rõ tham số là gì.
+2. Kiểm tra điều kiện và chọn thống kê kiểm định.
+3. Tính giá trị thống kê và p-value (hoặc so với giá trị tới hạn).
+4. Kết luận **bằng lời theo ngữ cảnh**, ở mức ý nghĩa đã cho.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Đặt giả thuyết từ câu hỏi">
+
+Gọi $\mu$ là đường kính trong trung bình (mm) của vòng đệm do một máy sản xuất, thiết kế là 20 mm.
+
+- "Bộ phận lắp ráp nghi ngờ đường kính trung bình **nhỏ hơn** 20 mm": $H_0: \mu = 20$, $H_1: \mu < 20$.
+- "Bộ phận gia công nghi ngờ đường kính trung bình **lớn hơn** 20 mm": $H_0: \mu = 20$, $H_1: \mu > 20$.
+- "Máy có sản xuất **đúng** thiết kế không": $H_0: \mu = 20$, $H_1: \mu \ne 20$.
+
+Điều cần tìm bằng chứng nằm ở $H_1$; dấu bằng luôn nằm ở $H_0$.
+
+</ViDu>
+
+<ViDu tieu_de="2. Miền bác bỏ và p-value khi đã biết σ">
+
+Một máy đóng gói được chỉnh để mỗi gói nặng trung bình 500 g, độ lệch chuẩn $\sigma = 6$ g. Cân 36 gói thấy $\bar x = 497{,}9$ g. Ở mức 5%, máy có bị lệch không?
+
+**Bước 1.** $H_0: \mu = 500$, $H_1: \mu \ne 500$ ("bị lệch" theo chiều nào cũng được).
+
+**Bước 2.** Biết $\sigma$, $n = 36$ lớn: dùng $Z = \dfrac{\bar X - \mu_0}{\sigma/\sqrt n} \sim N(0; 1)$ khi $H_0$ đúng.
+
+**Bước 3.** $z = \dfrac{497{,}9 - 500}{6/6} = -2{,}1$. Miền bác bỏ: $\lvert z\rvert > z_{0{,}025} = 1{,}96$; $\lvert -2{,}1\rvert > 1{,}96$. p-value $= 2P(Z \ge 2{,}1) = 2(1 - 0{,}9821) = 0{,}0357 < 0{,}05$.
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, khối lượng trung bình của gói khác 500 g (máy đóng thiếu, cần chỉnh lại). Ở mức 1% thì $0{,}0357 > 0{,}01$: chưa đủ cơ sở bác bỏ. Kết luận phụ thuộc $\alpha$, nên luôn ghi mức ý nghĩa.
+
+</ViDu>
+
+<ViDu tieu_de="3. Một phía từ bảng SPSS (vòng đệm)">
+
+Đo 144 vòng đệm, One-Sample T Test với Test Value $= 20$ cho: Mean $= 20{,}0193$, Std. Deviation $= 0{,}12153$, $t = 1{,}908$, df $= 143$, Sig. (2-tailed) $= 0{,}058$.
+
+**Kiểm tra số liệu.** $\mathrm{SE} = 0{,}12153/\sqrt{144} = 0{,}010128$; $t = \text{Mean Difference}/\mathrm{SE} = 0{,}01933/0{,}010128 \approx 1{,}908$; df $= 144 - 1 = 143$.
+
+**(a) $H_1: \mu < 20$.** $t > 0$ ngược chiều $H_1$: $p_1 = 1 - 0{,}058/2 = 0{,}971 > 0{,}05$. Không bác bỏ $H_0$: dữ liệu không ủng hộ nghi ngờ "nhỏ hơn 20 mm".
+
+**(b) $H_1: \mu > 20$.** $t > 0$ đúng chiều: $p_1 = 0{,}058/2 = 0{,}029 < 0{,}05$. Bác bỏ $H_0$: ở mức 5%, đường kính trung bình lớn hơn 20 mm.
+
+**(c) $H_1: \mu \ne 20$.** $p_2 = 0{,}058 > 0{,}05$: chưa đủ cơ sở nói máy lệch thiết kế.
+
+Cùng một bảng, ba câu hỏi, ba kết luận: phải đặt giả thuyết **trước** khi nhìn Sig. Chọn phía sau khi thấy dữ liệu để "được bác bỏ" là sai phương pháp.
+
+</ViDu>
+
+<ViDu tieu_de="4. Lực kiểm định và sai lầm loại II">
+
+Tiếp ví dụ 2 ($\sigma = 6$, $n = 36$, hai phía, $\alpha = 0{,}05$). Giả sử thật ra $\mu = 497{,}8$ g. Tính xác suất kiểm định phát hiện được sự lệch.
+
+**Bước 1.** Sai số chuẩn $\mathrm{SE} = 6/6 = 1$. Không bác bỏ $H_0$ khi $\lvert \bar x - 500\rvert \le 1{,}96$, tức $498{,}04 \le \bar x \le 501{,}96$.
+
+**Bước 2.** Khi $\mu = 497{,}8$, $\bar X \sim N(497{,}8;\ 1^2)$, hiệu chuẩn hoá $d = (497{,}8 - 500)/1 = -2{,}2$:
+
+$$
+\beta = P(498{,}04 \le \bar X \le 501{,}96) = \Phi(4{,}16) - \Phi(0{,}24) \approx 1 - 0{,}5948 = 0{,}405.
+$$
+
+**Bước 3.** Lực $1 - \beta \approx 0{,}595$: chỉ khoảng 60% khả năng phát hiện độ lệch 2,2 g. Minh hoạ thứ hai ở trên dùng $d = 2{,}198$ cho kết quả $0{,}594$ (đối xứng nên dấu của $d$ không đổi lực). Muốn lực cao hơn: tăng $n$ (giảm SE) hoặc chấp nhận $\alpha$ lớn hơn.
+
+</ViDu>
+
+<ViDu tieu_de="5. Kiểm định bằng khoảng tin cậy">
+
+Bảng SPSS của thời gian chờ (Test Value $= 40$) cho khoảng tin cậy 95% của Mean Difference là $(-0{,}31;\ 8{,}71)$.
+
+**Bước 1.** Khoảng chứa 0, tương đương khoảng tin cậy 95% của $\mu$ là $(39{,}69;\ 48{,}71)$ chứa 40.
+
+**Bước 2.** Vậy kiểm định hai phía $H_0: \mu = 40$ ở mức 5% không bác bỏ $H_0$, khớp với Sig. $= 0{,}068 > 0{,}05$.
+
+**Bước 3.** Với giá trị kiểm định 30 thì 30 nằm ngoài $(39{,}69;\ 48{,}71)$: bác bỏ $H_0: \mu = 30$ ngay, chưa cần tính $t$ (thật ra $t = 14{,}2/2{,}275 = 6{,}24$, Sig. $< 0{,}001$).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Sai lầm loại I là:
+
+<TracNghiem lua_chon={["Không bác bỏ H₀ khi H₀ sai", "Bác bỏ H₀ khi H₀ đúng", "Bác bỏ H₀ khi H₀ sai", "Chọn sai phân phối của thống kê kiểm định"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Có hai cách quyết định sai: bác bỏ một $H_0$ đúng, hoặc giữ một $H_0$ sai.
+
+**Bước 2.** Theo định nghĩa, bác bỏ $H_0$ khi $H_0$ đúng là sai lầm loại I (xác suất tối đa là $\alpha$); giữ $H_0$ khi $H_0$ sai là sai lầm loại II.
+
+**Kết luận.** Đáp án "Bác bỏ H₀ khi H₀ đúng".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Siêu thị muốn biết tỉ lệ khách phải chờ từ một phút trở lên có **trên 25%** hay không. Cặp giả thuyết đúng là:
+
+<TracNghiem lua_chon={["H₀: p = 0,25; H₁: p ≠ 0,25", "H₀: p > 0,25; H₁: p = 0,25", "H₀: p = 0,25; H₁: p > 0,25", "H₀: p = 0,25; H₁: p < 0,25"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Tham số: $p$ là tỉ lệ khách chờ từ một phút trở lên.
+
+**Bước 2.** Điều cần tìm bằng chứng ("trên 25%") đặt vào $H_1$ với dấu $>$; dấu bằng đặt vào $H_0$.
+
+**Kết luận.** $H_0: p = 0{,}25$; $H_1: p > 0{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Một kiểm định cho p-value $= 0{,}032$. Phát biểu nào đúng?
+
+<TracNghiem lua_chon={["Bác bỏ H₀ ở cả mức 5% và 1%", "Bác bỏ H₀ ở mức 5%, không bác bỏ ở mức 1%", "Không bác bỏ H₀ ở mức 5%, bác bỏ ở mức 1%", "Xác suất H₀ đúng là 3,2%"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Mức 5%: $0{,}032 < 0{,}05$ nên bác bỏ $H_0$.
+
+**Bước 2.** Mức 1%: $0{,}032 > 0{,}01$ nên chưa đủ cơ sở bác bỏ $H_0$. Mức càng khắt khe (α nhỏ) thì càng khó bác bỏ.
+
+**Bước 3.** p-value **không** phải xác suất $H_0$ đúng; nó là xác suất của dữ liệu "xa như vậy" khi giả sử $H_0$ đúng.
+
+**Kết luận.** Đáp án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Kiểm định hai phía $H_0: \mu = \mu_0$ khi đã biết $\sigma$ cho $z = 2{,}1$. Tính p-value (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0,0357" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Hai phía: $p = P(\lvert Z\rvert \ge 2{,}1) = 2\,[1 - \Phi(2{,}1)]$.
+
+**Bước 2.** Tra bảng $\Phi(2{,}1) = 0{,}9821$, nên $p = 2 \cdot 0{,}0179 = 0{,}0358$; tính chính xác bằng máy được $0{,}0357$.
+
+**Bước 3.** Kiểm tra lại bằng giá trị tới hạn: $2{,}1 > 1{,}96$ nên bác bỏ ở mức 5%, khớp với $p < 0{,}05$.
+
+**Kết luận.** $p \approx 0{,}0357$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Bảng One-Sample Test cho $t = -1{,}75$, df $= 24$, Sig. (2-tailed) $= 0{,}093$. Câu hỏi là "trung bình có **nhỏ hơn** giá trị kiểm định không" ở mức 5%. Tính p-value một phía và kết luận.
+
+<DapSo gia_tri="0,0465" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: \mu = \mu_0$; $H_1: \mu \lt  \mu_0$ (phía trái).
+
+**Bước 2.** $t = -1{,}75 \lt  0$ đúng chiều $H_1$, nên $p_1 = 0{,}093/2 = 0{,}0465$.
+
+**Bước 3.** Kiểm tra bằng giá trị tới hạn: $t_{0{,}05;\,24} = 1{,}711$; miền bác bỏ $t \lt  -1{,}711$; $-1{,}75 \lt  -1{,}711$, khớp với $p_1 \lt  0{,}05$.
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, trung bình tổng thể nhỏ hơn giá trị kiểm định. Lưu ý kiểm định hai phía ($0{,}093 \gt  0{,}05$) thì không bác bỏ; kết luận phụ thuộc câu hỏi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Thời gian ngủ (phút) của 120 sinh viên: One-Sample T Test với Test Value $= 400$ cho $t = 2{,}358$, df $= 119$, Sig. (2-tailed) $= 0{,}020$. Một ý kiến cho rằng sinh viên ngủ trung bình **ít hơn** 400 phút. Tính p-value cho câu hỏi này và kết luận ở mức 5%.
+
+<DapSo gia_tri="0,99" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: \mu = 400$; $H_1: \mu < 400$.
+
+**Bước 2.** $t = 2{,}358 > 0$ **ngược chiều** $H_1$ (trung bình mẫu lớn hơn 400), nên $p_1 = 1 - 0{,}020/2 = 0{,}99$.
+
+**Bước 3.** $0{,}99 > 0{,}05$: không bác bỏ $H_0$.
+
+**Bước 4.** Dữ liệu hoàn toàn không ủng hộ ý kiến "ít hơn 400 phút"; ngược lại, với đối thuyết "nhiều hơn 400 phút" thì $p_1 = 0{,}010 < 0{,}05$, bác bỏ $H_0$. Sai lầm hay gặp là chia đôi Sig. mà không xem dấu của $t$, ra $0{,}010$ và kết luận ngược.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Điểm một bài kiểm tra chuẩn hoá có $\sigma = 15$. Kiểm định $H_0: \mu = 100$, $H_1: \mu > 100$ ở mức 5% với $n = 36$ người. Nếu thật ra $\mu = 106$, tính lực kiểm định (3 chữ số thập phân).
+
+<DapSo gia_tri="0,775" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = 15/\sqrt{36} = 2{,}5$. Miền bác bỏ: $z > 1{,}645$, tức $\bar x > 100 + 1{,}645 \cdot 2{,}5 = 104{,}11$.
+
+**Bước 2.** Khi $\mu = 106$: $\bar X \sim N(106;\ 2{,}5^2)$.
+
+**Bước 3.** Lực $= P(\bar X > 104{,}11) = P\left(Z > \frac{104{,}11 - 106}{2{,}5}\right) = P(Z > -0{,}755) = \Phi(0{,}755) \approx 0{,}775$.
+
+**Bước 4.** Cách thứ hai: $1 - \beta = \Phi\!\left(\frac{\mu - \mu_0}{\mathrm{SE}} - z_{\alpha}\right) = \Phi(2{,}4 - 1{,}645) = \Phi(0{,}755) \approx 0{,}775$. Vậy $\beta \approx 0{,}225$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Tiếp bài 7: cần ít nhất bao nhiêu người để lực kiểm định đạt 0,9 khi $\mu = 106$?
+
+<DapSo gia_tri="54" />
+
+<LoiGiai>
+
+**Bước 1.** Lực $= \Phi\!\left(\frac{6\sqrt n}{15} - 1{,}645\right) \ge 0{,}9$ khi $\frac{6\sqrt n}{15} - 1{,}645 \ge z_{0{,}1} = 1{,}2816$.
+
+**Bước 2.** $\sqrt n \ge \frac{15\,(1{,}645 + 1{,}2816)}{6} = 7{,}316$, nên $n \ge 53{,}52$.
+
+**Bước 3.** Làm tròn **lên**: $n = 54$. Kiểm tra: $n = 54$ cho $6\sqrt{54}/15 - 1{,}645 = 1{,}294 > 1{,}2816$, lực $\approx 0{,}902$; $n = 53$ cho $1{,}267$, lực $\approx 0{,}897 < 0{,}9$.
+
+**Kết luận.** Cần ít nhất 54 người.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nói “chấp nhận H₀” như đã chứng minh H₀">
+
+p-value lớn chỉ nói dữ liệu **không mâu thuẫn** với $H_0$. Viết "chưa đủ cơ sở bác bỏ $H_0$"; với cỡ mẫu nhỏ, lực thấp, rất nhiều $H_0$ sai vẫn không bị bác bỏ.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu p-value là xác suất H₀ đúng">
+
+p-value $= P(\text{dữ liệu xa như vậy} \mid H_0)$, không phải $P(H_0 \mid \text{dữ liệu})$. Sig. $= 0{,}03$ không có nghĩa "97% chắc chắn $H_1$ đúng".
+
+</SaiLam>
+
+<SaiLam tieu_de="chia đôi Sig. mà không xem dấu của t">
+
+Chỉ chia đôi khi $t$ đúng chiều $H_1$; ngược chiều thì $p_1 = 1 - p_2/2$ (bài tập 6).
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc .000 là p bằng 0">
+
+SPSS làm tròn 3 chữ số: ".000" nghĩa là $p < 0{,}0005$. Viết "p-value $< 0{,}001$".
+
+</SaiLam>
+
+<SaiLam tieu_de="đặt dấu bằng vào đối thuyết hoặc chọn phía sau khi xem số liệu">
+
+$H_0$ luôn chứa dấu bằng. Phía của $H_1$ lấy từ câu hỏi, quyết định trước khi xem bảng kết quả.
+
+</SaiLam>
