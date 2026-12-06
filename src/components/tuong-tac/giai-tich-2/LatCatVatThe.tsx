@@ -106,7 +106,11 @@ export default function LatCatVatThe({
         <>
           {cach === 'lat-z' ? (
             <p>
-              Lát z = {fmt(z)}: {b > 0 ? `hình tròn bán kính ${fmt(b)}, tích phân của ρ trên lát ≈ ${fmt(latZ)}` : 'lát rỗng'}. Khối lượng phần z ≤ {fmt(z)} ≈ {fmt(daCong)}, bằng {tiLe}% toàn bộ M ≈ {fmt(M)}.
+              Lát z = {fmt(z)}: {b > 1e-4 * V.R
+                ? `hình tròn bán kính ${fmt(b)}, tích phân của ρ trên lát ≈ ${fmt(latZ)}`
+                : b >= 0
+                  ? 'lát chỉ là một điểm trên trục Oz (diện tích 0)'
+                  : 'lát rỗng'}. Khối lượng phần z ≤ {fmt(z)} ≈ {fmt(daCong)}, bằng {tiLe}% toàn bộ M ≈ {fmt(M)}.
             </p>
           ) : (
             <p>
