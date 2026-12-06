@@ -1,0 +1,23 @@
+---
+de_thi: giai-tich-1/gk-2024-2025-hk1-01
+so_cau: 2
+y: b
+bai: [giai-tich-1/dao-ham/quy-tac-tinh-dao-ham]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho $y = x \arctan x$. Tìm vi phân cấp $2$ của $y$.
+
+<LoiGiai>
+
+**Bước 1 (đạo hàm cấp 1).** $y' = \arctan x + \dfrac{x}{1 + x^2}$.
+
+**Bước 2 (đạo hàm cấp 2).** $\left(\arctan x\right)' = \dfrac1{1+x^2}$ và $\left(\dfrac{x}{1 + x^2}\right)' = \dfrac{(1 + x^2) - x\cdot 2x}{(1+x^2)^2} = \dfrac{1 - x^2}{(1+x^2)^2}$. Cộng lại:
+$$y'' = \frac{1 + x^2}{(1+x^2)^2} + \frac{1 - x^2}{(1+x^2)^2} = \frac{2}{(1 + x^2)^2}.$$
+
+**Bước 3.** Với $x$ là biến độc lập, $d^2y = y''\,dx^2$.
+
+**Kết luận.** $d^2y = \dfrac{2}{(1 + x^2)^2}\,dx^2$.
+
+</LoiGiai>

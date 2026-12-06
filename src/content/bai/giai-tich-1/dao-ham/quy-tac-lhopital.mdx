@@ -1,0 +1,331 @@
+---
+mo_ta: Quy tắc L'Hôpital cho dạng 0/0 và ∞/∞, điều kiện áp dụng, đưa các dạng 0·∞, ∞ − ∞, 1^∞, 0⁰, ∞⁰ về thương; khi nào quy tắc không kết luận được.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương IV, §2 mục 2.7 Quy tắc L'Hospital (tr. 177–186)"
+cap_nhat: 2026-12-06
+---
+
+import LopitalTiSo from '../../../../components/tuong-tac/giai-tich-1/LopitalTiSo.astro';
+
+## Trực giác
+
+Gần điểm $a$ mà $f(a) = g(a) = 0$, cả tử và mẫu đều "trông như" tiếp tuyến của chúng:
+$f(x) \approx f'(a)(x - a)$ và $g(x) \approx g'(a)(x - a)$. Thừa số $x - a$ triệt tiêu, nên
+$$\frac{f(x)}{g(x)} \approx \frac{f'(a)}{g'(a)} .$$
+Quy tắc L'Hôpital nói rằng ý này đúng ở dạng mạnh hơn: để tìm giới hạn của $\frac fg$, có thể tìm giới hạn của $\frac{f'}{g'}$, miễn
+là giới hạn sau tồn tại. Đây là một công cụ thứ hai bên cạnh vô cùng bé tương đương (bài 3.2), đặc biệt khi gặp **hiệu** mà
+không thay tương đương được, hoặc khi $x \to \infty$.
+
+## Minh hoạ tương tác
+
+Chọn một giới hạn rồi thu nhỏ cửa sổ quanh $a$. Đồ thị liền là $f/g$, nét đứt là $f'/g'$; bảng cho giá trị tại vài điểm. Với
+các ví dụ thường gặp, hai đường cong cùng tiến về một độ cao. Chọn mục cuối cùng (phản ví dụ): $f/g$ vẫn tiến về $0$ còn
+$f'/g'$ dao động mãi. Khi đó quy tắc **không** áp dụng được, nhưng điều đó không có nghĩa là $f/g$ không có giới hạn.
+
+<LopitalTiSo preset="ck24" />
+
+## Định nghĩa
+
+<DinhLy tieu_de="quy tắc L'Hôpital">
+
+Giả sử $f$, $g$ khả vi trên một lân cận thủng của $a$ ($a$ hữu hạn, hoặc $\pm\infty$, hoặc một phía), $g'(x) \ne 0$ ở đó, và một trong hai điều kiện sau đúng:
+
+- (dạng $\frac00$) $\lim f(x) = \lim g(x) = 0$;
+- (dạng $\frac\infty\infty$) $\lim |g(x)| = +\infty$.
+
+Nếu $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ ($L$ hữu hạn hoặc $\pm\infty$) thì $\displaystyle\lim_{x\to a}\frac{f(x)}{g(x)} = L$.
+
+</DinhLy>
+
+Ý chứng minh cho dạng $\frac00$ với $a$ hữu hạn: đặt $f(a) = g(a) = 0$ để hai hàm liên tục tại $a$. Với $x$ gần $a$, định lý Cauchy (bài 4.3) cho $c$ nằm giữa $a$ và $x$ với $\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c)}{g'(c)}$. Khi $x \to a$ thì $c \to a$, nên tỉ số tiến về $L$.
+
+<LuuY tieu_de="bốn điều cần kiểm tra">
+
+1. Phải đúng là dạng $\frac00$ hoặc $\frac\infty\infty$; nếu không, quy tắc cho kết quả sai.
+2. Lấy đạo hàm **riêng** tử và mẫu, không phải đạo hàm của thương.
+3. Có thể áp dụng nhiều lần, mỗi lần kiểm tra lại dạng vô định.
+4. Quy tắc chỉ là điều kiện **đủ**: nếu $\frac{f'}{g'}$ không có giới hạn thì chưa kết luận được gì.
+
+</LuuY>
+
+<TinhChat tieu_de="đưa các dạng khác về thương">
+
+| Dạng | Cách biến đổi |
+|---|---|
+| $0\cdot\infty$ | $fg = \dfrac{f}{1/g}$ (dạng $\frac00$) hoặc $\dfrac{g}{1/f}$ (dạng $\frac\infty\infty$) |
+| $\infty - \infty$ | quy đồng, hoặc đặt thừa số chung để thành một thương |
+| $1^\infty$, $0^0$, $\infty^0$ | $f^g = e^{g\ln f}$; tính giới hạn của $g\ln f$ (dạng $0\cdot\infty$) rồi lấy mũ |
+
+</TinhChat>
+
+<HeQua tieu_de="so sánh tốc độ tăng">
+
+Với mọi $\alpha > 0$ và $a > 1$: $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^\alpha} = 0$ và $\displaystyle\lim_{x\to+\infty}\frac{x^\alpha}{a^x} = 0$. Logarit tăng chậm hơn mọi luỹ thừa, luỹ thừa chậm hơn mọi hàm mũ (đã gặp với dãy số ở bài 2.2).
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="áp dụng hai lần">
+
+$\displaystyle\lim_{x\to0}\frac{1 - \cos x}{x^2}$: dạng $\frac00$. Lần 1: $\dfrac{\sin x}{2x}$, vẫn $\frac00$. Lần 2: $\dfrac{\cos x}{2} \to \dfrac12$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng vô cực trên vô cực">
+
+$\displaystyle\lim_{x\to+\infty}\frac{x^3}{e^x}$: áp dụng ba lần, $\dfrac{3x^2}{e^x}$, $\dfrac{6x}{e^x}$, $\dfrac{6}{e^x} \to 0$.
+
+</ViDu>
+
+<ViDu tieu_de="đề cuối kỳ 2024–2025">
+
+$\displaystyle\lim_{x\to0}\frac{\arctan x - x}{x^3}$: dạng $\frac00$, tử là **hiệu** nên không thay $\arctan x \sim x$ được. L'Hôpital: $\dfrac{\frac{1}{1+x^2} - 1}{3x^2} = \dfrac{-x^2}{3x^2(1 + x^2)} = -\dfrac{1}{3(1 + x^2)} \to -\dfrac13$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng vô cực mũ không">
+
+$\displaystyle\lim_{x\to+\infty}(1 + x)^{1/x}$ (câu 1d đề giữa kỳ 2026–2027): $\ln y = \dfrac{\ln(1 + x)}{x}$, dạng $\frac\infty\infty$; L'Hôpital cho $\dfrac{1/(1+x)}{1} \to 0$. Vậy $y \to e^0 = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="khi quy tắc không giúp được">
+
+$\displaystyle\lim_{x\to+\infty}\frac{x + \sin x}{x}$: dạng $\frac\infty\infty$, nhưng $\dfrac{(x + \sin x)'}{x'} = 1 + \cos x$ không có giới hạn. Tuy vậy, chia trực tiếp: $1 + \dfrac{\sin x}{x} \to 1 + 0 = 1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{x\to0}\frac{e^x - 1}{\sin x}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Tại $x = 0$: tử $= 0$, mẫu $= 0$, dạng $\frac00$; tử và mẫu khả vi, $(\sin x)' = \cos x \ne 0$ gần $0$.
+
+**Bước 2.** $\dfrac{(e^x - 1)'}{(\sin x)'} = \dfrac{e^x}{\cos x} \to \dfrac11 = 1$.
+
+**Kết luận.** Giới hạn bằng $1$ (khớp với $e^x - 1 \sim x \sim \sin x$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với giới hạn nào sau đây, **không** được áp dụng quy tắc L'Hôpital?
+
+<TracNghiem lua_chon={["lim (x→0) sin x / x", "lim (x→0) (x + 1)/(x + 2)", "lim (x→+∞) ln x / x", "lim (x→0) (1 − cos x)/x²"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Các giới hạn thứ nhất và thứ tư là dạng $\frac00$, giới hạn thứ ba là dạng $\frac\infty\infty$: áp dụng được.
+
+**Bước 2.** $\dfrac{x + 1}{x + 2}$ tại $0$ cho $\dfrac12$, không phải dạng vô định. Nếu cứ đạo hàm sẽ được $\dfrac11 = 1$, **sai**.
+
+**Kết luận.** Chọn giới hạn thứ hai; giá trị đúng là $\frac12$ (thay trực tiếp).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x}$.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\frac\infty\infty$.
+
+**Bước 2.** $\dfrac{(\ln x)'}{x'} = \dfrac{1/x}{1} = \dfrac1x \to 0$.
+
+**Kết luận.** Giới hạn bằng $0$: logarit tăng chậm hơn hàm bậc nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to+\infty}\frac{x^2}{e^x}$.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\frac\infty\infty$. Lần 1: $\dfrac{2x}{e^x}$, vẫn $\frac\infty\infty$.
+
+**Bước 2.** Lần 2: $\dfrac{2}{e^x} \to 0$.
+
+**Kết luận.** Giới hạn bằng $0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{x\to0}\frac{x - \sin x}{x^3}$.
+
+<DapSo gia_tri="1/6" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\frac00$. Lần 1: $\dfrac{1 - \cos x}{3x^2}$, vẫn $\frac00$.
+
+**Bước 2.** Có thể dừng ở đây bằng tương đương $1 - \cos x \sim \frac{x^2}{2}$: tỉ số $\to \dfrac{1/2}{3} = \dfrac16$. Hoặc L'Hôpital thêm hai lần: $\dfrac{\sin x}{6x} \to \dfrac16$.
+
+**Kết luận.** Giới hạn bằng $\dfrac16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0^+} x\ln x$.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $0\cdot(-\infty)$. Viết thành thương: $x\ln x = \dfrac{\ln x}{1/x}$, dạng $\frac{-\infty}{+\infty}$.
+
+**Bước 2.** $\dfrac{(\ln x)'}{(1/x)'} = \dfrac{1/x}{-1/x^2} = -x \to 0$.
+
+**Kết luận.** Giới hạn bằng $0$. (Viết $\frac{x}{1/\ln x}$ cũng là dạng $\frac00$ nhưng đạo hàm phức tạp hơn: nên chọn cách để $\ln$ ở tử.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0}\left(\frac1x - \frac{1}{e^x - 1}\right)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 (quy đồng).** Dạng $\infty - \infty$. $\dfrac1x - \dfrac1{e^x - 1} = \dfrac{e^x - 1 - x}{x(e^x - 1)}$, dạng $\frac00$.
+
+**Bước 2.** Mẫu $x(e^x - 1) \sim x^2$ (tương đương trong tích), nên giới hạn bằng $\lim\dfrac{e^x - 1 - x}{x^2}$.
+
+**Bước 3 (L'Hôpital hai lần).** $\dfrac{e^x - 1}{2x} \to \dfrac12$ (lần 2: $\frac{e^x}{2}$).
+
+**Kết luận.** Giới hạn bằng $\dfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0^+} x^x$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $0^0$. $x^x = e^{x\ln x}$.
+
+**Bước 2.** Theo bài tập 6, $x\ln x \to 0$ khi $x \to 0^+$.
+
+**Kết luận.** Hàm mũ liên tục nên $x^x \to e^0 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0}(1 + \sin x)^{1/x}$.
+
+<DapSo gia_tri="e" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $1^\infty$. $\ln y = \dfrac{\ln(1 + \sin x)}{x}$, dạng $\frac00$.
+
+**Bước 2 (L'Hôpital).** $\dfrac{\frac{\cos x}{1 + \sin x}}{1} \to \dfrac{1}{1} = 1$.
+
+**Kết luận.** $y \to e^1 = e$. (Cách của bài 3.2: số mũ $\frac1x\cdot\sin x \to 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tính $\displaystyle\lim_{x\to0}\frac{\tan x - x}{x - \sin x}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\frac00$. Lần 1: $\dfrac{\frac1{\cos^2x} - 1}{1 - \cos x} = \dfrac{\tan^2 x}{1 - \cos x}$.
+
+**Bước 2.** Tử và mẫu giờ là tích/thương các VCB: $\tan^2 x \sim x^2$, $1 - \cos x \sim \dfrac{x^2}{2}$. Tỉ số $\to \dfrac{1}{1/2} = 2$.
+
+**Kết luận.** Giới hạn bằng $2$. Kết hợp L'Hôpital (để thoát khỏi hiệu) với tương đương (để kết thúc nhanh) là cách làm hiệu quả.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Giới hạn $\displaystyle\lim_{x\to0}\frac{x^2\sin\frac1x}{\sin x}$ có tồn tại không? Có tính được bằng L'Hôpital không?
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1 (thử L'Hôpital).** Dạng $\frac00$. $\dfrac{f'}{g'} = \dfrac{2x\sin\frac1x - \cos\frac1x}{\cos x}$. Khi $x \to 0$, tử có $2x\sin\frac1x \to 0$ nhưng $\cos\frac1x$ dao động, nên $\frac{f'}{g'}$ không có giới hạn. Quy tắc **không kết luận được**.
+
+**Bước 2 (tính trực tiếp).** $\dfrac{x^2\sin\frac1x}{\sin x} = \dfrac{x}{\sin x}\cdot x\sin\frac1x$. Thừa số đầu $\to 1$, thừa số sau $\to 0$ (kẹp bởi $|x|$).
+
+**Kết luận.** Giới hạn tồn tại và bằng $0$, dù L'Hôpital thất bại. Đây là phản ví dụ cuối cùng trong minh hoạ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="áp dụng khi không phải dạng vô định">
+
+$\displaystyle\lim_{x\to0}\frac{x + 1}{x + 2} = \frac12$, nhưng "đạo hàm tử và mẫu" cho $1$. Luôn kiểm tra dạng trước mỗi lần áp dụng, kể cả lần thứ hai, thứ ba.
+
+</SaiLam>
+
+<SaiLam tieu_de="đạo hàm cả thương">
+
+Quy tắc dùng $\dfrac{f'}{g'}$, không phải $\left(\dfrac fg\right)'$. Đạo hàm của thương theo quy tắc thương là một biểu thức khác hẳn.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận không có giới hạn vì f′/g′ không có giới hạn">
+
+Như bài tập 11: $\frac{f'}{g'}$ dao động nhưng $\frac fg \to 0$. Quy tắc chỉ cho chiều "nếu $\frac{f'}{g'}$ có giới hạn thì $\frac fg$ cũng có".
+
+</SaiLam>
+
+<SaiLam tieu_de="lập luận vòng với giới hạn cơ bản">
+
+Dùng L'Hôpital để chứng minh $\frac{\sin x}{x} \to 1$ là vòng quanh: công thức $(\sin x)' = \cos x$ được chứng minh nhờ chính giới hạn đó. Trong bài thi, dùng L'Hôpital để **tính** thì được; khi được yêu cầu **chứng minh** giới hạn cơ bản thì phải dùng kẹp.
+
+</SaiLam>

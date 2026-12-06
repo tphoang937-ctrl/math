@@ -1,0 +1,342 @@
+---
+mo_ta: Khảo sát hàm số bằng đạo hàm – tính đơn điệu, cực trị (điều kiện đủ cấp một và cấp hai), giá trị lớn nhất và nhỏ nhất trên đoạn, lồi lõm và điểm uốn, tiệm cận, sơ đồ khảo sát và bài toán tối ưu.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương IV, §2 mục 2.1 Cực trị và đơn điệu; mục Khảo sát hàm số (tr. 168–169, 186–189)"
+cap_nhat: 2026-12-06
+---
+
+import BangBienThien from '../../../../components/tuong-tac/giai-tich-1/BangBienThien.astro';
+
+## Trực giác
+
+Đạo hàm cho biết đồ thị **đi lên hay đi xuống**: $f' > 0$ thì hàm tăng, $f' < 0$ thì giảm. Chỗ $f'$ đổi dấu là đỉnh hoặc đáy
+(cực trị). Đạo hàm cấp hai cho biết đồ thị **cong lên hay cong xuống**: $f''$ là tốc độ thay đổi của hệ số góc. Thêm hành vi ở
+xa (tiệm cận), ta vẽ được đồ thị mà không cần chấm hàng trăm điểm.
+
+Với người làm khoa học dữ liệu, đây chính là bài toán **tối ưu**: tìm điểm làm hàm mất mát nhỏ nhất. Điểm tới hạn là nơi
+gradient bằng $0$; dấu của đạo hàm cấp hai cho biết đó là đáy hay đỉnh.
+
+## Minh hoạ tương tác
+
+Đồ thị $f(x) = x^3 - 3x$ (nét đậm) cùng $f'$ (cam) và $f''$ (xanh, bật bằng nút "Hiện f″"). Quan sát: chỗ $f'$ cắt trục hoành
+từ dương sang âm là cực đại, từ âm sang dương là cực tiểu; chỗ $f''$ đổi dấu là điểm uốn, nơi đồ thị đổi chiều cong. Bảng
+bên dưới liệt kê các điểm đặc biệt tìm được bằng số.
+
+<BangBienThien f="x^3 - 3*x" a={-3} b={3} />
+
+## Định nghĩa
+
+### Đơn điệu và cực trị
+
+<DinhLy tieu_de="tính đơn điệu">
+
+Cho $f$ khả vi trên khoảng $I$. Nếu $f'(x) \ge 0$ trên $I$ và $f'(x) = 0$ chỉ tại hữu hạn điểm, thì $f$ tăng ngặt trên $I$. Tương tự với giảm. (Hệ quả của định lý Lagrange, bài 4.3.)
+
+</DinhLy>
+
+<DinhNghia tieu_de="điểm tới hạn">
+
+$x_0$ thuộc miền xác định là **điểm tới hạn** của $f$ nếu $f'(x_0) = 0$ hoặc $f'(x_0)$ không tồn tại. Theo Fermat, cực trị (tại điểm trong) chỉ có thể xảy ra ở điểm tới hạn.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ của cực trị">
+
+- **Cấp một.** $f$ liên tục tại điểm tới hạn $x_0$ và khả vi hai bên. Nếu $f'$ đổi dấu từ $+$ sang $-$ khi đi qua $x_0$ thì $x_0$ là điểm cực đại; từ $-$ sang $+$ thì là cực tiểu; không đổi dấu thì không phải cực trị.
+- **Cấp hai.** Nếu $f'(x_0) = 0$ và $f''(x_0) < 0$ thì $x_0$ là cực đại; $f''(x_0) > 0$ thì là cực tiểu. Khi $f''(x_0) = 0$ thì quy tắc này không kết luận được.
+
+</DinhLy>
+
+<TinhChat tieu_de="giá trị lớn nhất, nhỏ nhất trên đoạn">
+
+$f$ liên tục trên $[a; b]$ đạt giá trị lớn nhất và nhỏ nhất (Weierstrass). Chúng nằm trong danh sách: giá trị tại các điểm tới hạn trong $(a; b)$ và tại hai đầu mút $a$, $b$. Chỉ cần tính và so sánh các giá trị đó.
+
+</TinhChat>
+
+### Lồi, lõm, điểm uốn
+
+<DinhNghia tieu_de="lồi, lõm, điểm uốn (theo giáo trình)">
+
+Cho $f$ khả vi trên $(a; b)$, đồ thị $(C)$.
+
+- $(C)$ **lồi** trên $(a; b)$ nếu tiếp tuyến tại mọi điểm nằm **trên** đồ thị (đồ thị cong xuống, như cái nắp).
+- $(C)$ **lõm** trên $(a; b)$ nếu tiếp tuyến tại mọi điểm nằm **dưới** đồ thị (đồ thị cong lên, như cái bát).
+- Điểm $M(x_0, f(x_0))$ mà tại đó đồ thị chuyển từ lồi sang lõm hoặc ngược lại là **điểm uốn**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="dấu của đạo hàm cấp hai">
+
+Nếu $f''(x) > 0$ trên $(a; b)$ thì đồ thị lõm; nếu $f''(x) < 0$ thì đồ thị lồi. Nếu $f''$ đổi dấu khi đi qua $x_0$ thì $(x_0, f(x_0))$ là điểm uốn.
+
+</DinhLy>
+
+<LuuY tieu_de="khác biệt thuật ngữ">
+
+Trong tài liệu tiếng Anh và trong tối ưu hoá (học máy), hàm có $f'' \ge 0$ gọi là **convex**, thường dịch là "hàm lồi", ngược với cách gọi đồ thị "lõm" ở giáo trình này. Khi đọc tài liệu khác, hãy xem định nghĩa bằng dấu của $f''$ hoặc vị trí tiếp tuyến thay vì dựa vào tên gọi.
+
+</LuuY>
+
+### Tiệm cận và sơ đồ khảo sát
+
+<DinhNghia tieu_de="tiệm cận">
+
+- $x = a$ là **tiệm cận đứng** nếu $\lim_{x\to a^+} f(x)$ hoặc $\lim_{x\to a^-} f(x)$ bằng $\pm\infty$.
+- $y = c$ là **tiệm cận ngang** nếu $\lim_{x\to+\infty} f(x) = c$ hoặc $\lim_{x\to-\infty} f(x) = c$.
+- $y = ax + b$ ($a \ne 0$) là **tiệm cận xiên** khi $x \to +\infty$ nếu $\lim_{x\to+\infty}\big(f(x) - ax - b\big) = 0$; khi đó $a = \lim\dfrac{f(x)}{x}$ và $b = \lim\big(f(x) - ax\big)$. Tương tự khi $x \to -\infty$.
+
+</DinhNghia>
+
+**Sơ đồ khảo sát.** (1) Miền xác định, tính chẵn lẻ, tuần hoàn. (2) Giới hạn tại biên và tiệm cận. (3) $f'$, điểm tới hạn, bảng biến thiên, cực trị. (4) $f''$, lồi lõm, điểm uốn. (5) Vài điểm đặc biệt (giao với trục) rồi vẽ.
+
+## Ví dụ
+
+<ViDu tieu_de="khảo sát một đa thức bậc ba">
+
+$f(x) = x^3 - 3x$ trên $\mathbb R$. $f$ lẻ; $f'(x) = 3(x^2 - 1)$ bằng $0$ tại $x = \pm1$. Bảng dấu: $f' > 0$ khi $|x| > 1$, $f' < 0$ khi $|x| < 1$. Vậy $f$ tăng trên $(-\infty; -1)$ và $(1; +\infty)$, giảm trên $(-1; 1)$; cực đại $f(-1) = 2$, cực tiểu $f(1) = -2$. $f''(x) = 6x$ đổi dấu tại $0$: đồ thị lồi trên $(-\infty; 0)$, lõm trên $(0; +\infty)$, điểm uốn $(0; 0)$. Khớp với minh hoạ.
+
+</ViDu>
+
+<ViDu tieu_de="giá trị lớn nhất, nhỏ nhất trên đoạn">
+
+$f(x) = x^3 - 3x$ trên $[0; 2]$. Điểm tới hạn trong $(0; 2)$: $x = 1$ với $f(1) = -2$. Đầu mút: $f(0) = 0$, $f(2) = 2$. So sánh: $\max_{[0;2]} f = 2$ tại $x = 2$ (đầu mút, không phải cực trị!), $\min_{[0;2]} f = -2$ tại $x = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm có tiệm cận đứng và ngang">
+
+$f(x) = \dfrac{\ln x}{x}$, $x > 0$. $f'(x) = \dfrac{1 - \ln x}{x^2}$ đổi dấu từ $+$ sang $-$ tại $x = e$: cực đại $f(e) = \frac1e$. $f''(x) = \dfrac{2\ln x - 3}{x^3}$ đổi dấu tại $x = e^{3/2}$: đồ thị lồi trên $(0; e^{3/2})$, lõm trên $(e^{3/2}; +\infty)$. Khi $x \to 0^+$, $f \to -\infty$: tiệm cận đứng $x = 0$. Khi $x \to +\infty$, $f \to 0$ (logarit tăng chậm hơn $x$): tiệm cận ngang $y = 0$. Từ đó suy ra một sự kiện thú vị: $\frac{\ln x}{x} \le \frac1e$, tức $x^{1/x} \le e^{1/e}$ với mọi $x > 0$.
+
+</ViDu>
+
+<ViDu tieu_de="tiệm cận đứng và xiên">
+
+$f(x) = \dfrac{x^2 + 1}{x - 1}$. Tại $x = 1$ mẫu bằng $0$, tử bằng $2$: $x = 1$ là tiệm cận đứng. Khi $x \to \pm\infty$: $a = \lim\dfrac{x^2 + 1}{x(x-1)} = 1$ và $b = \lim\left(\dfrac{x^2+1}{x-1} - x\right) = \lim\dfrac{x + 1}{x - 1} = 1$. Tiệm cận xiên $y = x + 1$.
+
+</ViDu>
+
+<ViDu tieu_de="cực trị tại điểm không có đạo hàm">
+
+$f(x) = |x|$ không có đạo hàm tại $0$, nhưng $f' = -1$ bên trái và $+1$ bên phải: đổi dấu từ $-$ sang $+$, nên $0$ là điểm cực tiểu. Vì vậy điểm tới hạn phải gồm cả những chỗ đạo hàm không tồn tại.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm $f(x) = x^2 - 4x + 3$ đồng biến (tăng) trên khoảng nào?
+
+<TracNghiem lua_chon={["(−∞; 2)", "(2; +∞)", "(1; 3)", "(−∞; +∞)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 2x - 4$.
+
+**Bước 2.** $f'(x) > 0 \iff x > 2$; $f'(x) < 0 \iff x < 2$.
+
+**Kết luận.** $f$ tăng trên $(2; +\infty)$, giảm trên $(-\infty; 2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm $f(x) = x^4 - 2x^2$ có bao nhiêu điểm cực trị?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 4x^3 - 4x = 4x(x - 1)(x + 1)$, bằng $0$ tại $x = -1, 0, 1$.
+
+**Bước 2 (xét dấu).** $f' < 0$ trên $(-\infty; -1)$, $> 0$ trên $(-1; 0)$, $< 0$ trên $(0; 1)$, $> 0$ trên $(1; +\infty)$. $f'$ đổi dấu tại cả ba điểm.
+
+**Kết luận.** $3$ điểm cực trị: cực tiểu tại $\pm1$ ($f = -1$), cực đại tại $0$ ($f = 0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm giá trị lớn nhất của $f(x) = x^3 - 3x^2 + 2$ trên $[-1; 3]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 3x^2 - 6x = 3x(x - 2)$; điểm tới hạn trong $(-1; 3)$: $x = 0$, $x = 2$.
+
+**Bước 2.** $f(-1) = -2$, $f(0) = 2$, $f(2) = -2$, $f(3) = 2$.
+
+**Kết luận.** $\max_{[-1;3]} f = 2$ (đạt tại $x = 0$ và $x = 3$); $\min = -2$ (đạt tại $x = -1$ và $x = 2$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm hoành độ điểm uốn của đồ thị $y = x^3 - 6x^2 + 1$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $y' = 3x^2 - 12x$, $y'' = 6x - 12$.
+
+**Bước 2.** $y'' = 0 \iff x = 2$, và $y''$ đổi dấu (âm khi $x < 2$, dương khi $x > 2$).
+
+**Kết luận.** Điểm uốn $(2; -15)$: đồ thị lồi trên $(-\infty; 2)$, lõm trên $(2; +\infty)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Các tiệm cận của đồ thị $y = \dfrac{2x + 1}{x - 3}$ là:
+
+<TracNghiem lua_chon={["x = 3 và y = 2", "x = −3 và y = 2", "x = 3 và y = 1/3", "chỉ có x = 3"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1 (đứng).** Tại $x = 3$, tử bằng $7 \ne 0$, mẫu $\to 0$: $y \to \pm\infty$. Vậy $x = 3$ là tiệm cận đứng.
+
+**Bước 2 (ngang).** $\dfrac{2x + 1}{x - 3} = \dfrac{2 + 1/x}{1 - 3/x} \to 2$ khi $x \to \pm\infty$. Vậy $y = 2$ là tiệm cận ngang.
+
+**Kết luận.** Đáp án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm tiệm cận xiên $y = ax + b$ của đồ thị $y = \dfrac{x^2 - 3x + 1}{x - 2}$. Cho biết $b$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** $a = \lim_{x\to\pm\infty}\dfrac{x^2 - 3x + 1}{x(x - 2)} = 1$.
+
+**Bước 2.** $b = \lim\left(\dfrac{x^2 - 3x + 1}{x - 2} - x\right) = \lim\dfrac{x^2 - 3x + 1 - x^2 + 2x}{x - 2} = \lim\dfrac{-x + 1}{x - 2} = -1$.
+
+**Kết luận.** Tiệm cận xiên $y = x - 1$ (cả khi $x \to +\infty$ và $x \to -\infty$). Kiểm tra bằng chia đa thức: $\dfrac{x^2 - 3x + 1}{x - 2} = x - 1 - \dfrac{1}{x - 2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm giá trị cực đại và điểm uốn của $f(x) = xe^{-x}$.
+
+<DapSo gia_tri="1/e" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = e^{-x} - xe^{-x} = (1 - x)e^{-x}$; đổi dấu từ $+$ sang $-$ tại $x = 1$. Cực đại $f(1) = \dfrac1e$.
+
+**Bước 2.** $f''(x) = -e^{-x} - (1 - x)e^{-x} = (x - 2)e^{-x}$; đổi dấu tại $x = 2$. Điểm uốn $\left(2; \dfrac{2}{e^2}\right)$.
+
+**Kết luận.** Giá trị cực đại $\dfrac1e \approx 0{,}368$; đồ thị lồi khi $x < 2$, lõm khi $x > 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Từ một tấm bìa hình vuông cạnh $12$ cm, cắt bỏ bốn hình vuông bằng nhau ở bốn góc rồi gấp thành một hộp không nắp. Thể tích lớn nhất của hộp là bao nhiêu cm³?
+
+<DapSo gia_tri="128" />
+
+<LoiGiai>
+
+**Bước 1 (lập hàm).** Gọi $x$ là cạnh hình vuông cắt bỏ, $0 < x < 6$. Hộp có đáy cạnh $12 - 2x$, chiều cao $x$: $V(x) = x(12 - 2x)^2$.
+
+**Bước 2.** $V'(x) = (12 - 2x)^2 - 4x(12 - 2x) = (12 - 2x)(12 - 6x)$. Trong $(0; 6)$, $V' = 0$ tại $x = 2$.
+
+**Bước 3.** $V' > 0$ trên $(0; 2)$ và $V' < 0$ trên $(2; 6)$: $x = 2$ là cực đại, cũng là giá trị lớn nhất trên $(0; 6)$ (vì $V \to 0$ ở hai đầu).
+
+**Kết luận.** $V_{\max} = V(2) = 2\cdot 8^2 = 128$ cm³.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tìm các điểm cực trị và giá trị cực tiểu của $f(x) = \sqrt[3]{x^2}\,(x - 5)$.
+
+<DapSo gia_tri="-3*4^(1/3)" />
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = x^{5/3} - 5x^{2/3}$, xác định trên $\mathbb R$. Với $x \ne 0$: $f'(x) = \dfrac53x^{2/3} - \dfrac{10}{3}x^{-1/3} = \dfrac{5(x - 2)}{3\sqrt[3]{x}}$.
+
+**Bước 2 (điểm tới hạn).** $f'(2) = 0$; tại $x = 0$, $f'$ không tồn tại (mẫu bằng $0$) nhưng $f$ liên tục.
+
+**Bước 3 (xét dấu).** $x < 0$: tử âm, mẫu âm, $f' > 0$. $0 < x < 2$: tử âm, mẫu dương, $f' < 0$. $x > 2$: $f' > 0$.
+
+**Kết luận.** Cực đại tại $x = 0$ với $f(0) = 0$ (đỉnh nhọn); cực tiểu tại $x = 2$ với $f(2) = \sqrt[3]{4}\cdot(-3) = -3\sqrt[3]4 \approx -4{,}762$. Nếu chỉ giải $f' = 0$ sẽ bỏ sót cực đại tại $0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh $\sin x > x - \dfrac{x^3}{6}$ với mọi $x > 0$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $g(x) = \sin x - x + \dfrac{x^3}{6}$, $g(0) = 0$. Cần chứng minh $g(x) > 0$ khi $x > 0$.
+
+**Bước 2.** $g'(x) = \cos x - 1 + \dfrac{x^2}{2}$, $g'(0) = 0$; $g''(x) = -\sin x + x > 0$ khi $x > 0$ (vì $\sin x < x$).
+
+**Bước 3.** $g''> 0$ trên $(0; +\infty)$ nên $g'$ tăng ngặt trên $[0; +\infty)$, do đó $g'(x) > g'(0) = 0$ khi $x > 0$.
+
+**Bước 4.** Vậy $g$ tăng ngặt trên $[0; +\infty)$, nên $g(x) > g(0) = 0$ khi $x > 0$.
+
+**Kết luận.** $\sin x > x - \dfrac{x^3}{6}$ với $x > 0$. Vế phải chính là đa thức Taylor bậc ba của $\sin x$ (bài 4.6).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="f′(x₀) = 0 nên x₀ là cực trị">
+
+$x^3$ có $f'(0) = 0$ nhưng $f'$ không đổi dấu: không phải cực trị. Luôn xét dấu $f'$ hai bên hoặc dùng $f''$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên đầu mút hoặc điểm không có đạo hàm">
+
+Giá trị lớn nhất trên đoạn có thể đạt ở đầu mút (ví dụ 2), và cực trị có thể nằm ở điểm $f'$ không tồn tại (bài tập 9). Danh sách ứng viên phải gồm cả hai loại.
+
+</SaiLam>
+
+<SaiLam tieu_de="f″(x₀) = 0 nên có điểm uốn">
+
+$x^4$ có $f''(0) = 0$ nhưng $f'' = 12x^2 \ge 0$ không đổi dấu: đồ thị lõm ở cả hai phía, không có điểm uốn. Điểm uốn cần $f''$ **đổi dấu**.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm lồi và lõm">
+
+Giáo trình này gọi đồ thị **lõm** khi $f'' > 0$ (tiếp tuyến nằm dưới). Tài liệu tối ưu gọi hàm như vậy là convex ("lồi"). Khi làm bài theo giáo trình, ghi rõ dấu của $f''$ để người chấm không hiểu nhầm.
+
+</SaiLam>

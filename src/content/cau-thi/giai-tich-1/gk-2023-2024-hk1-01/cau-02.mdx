@@ -1,0 +1,25 @@
+---
+de_thi: giai-tich-1/gk-2023-2024-hk1-01
+so_cau: 2
+bai: [giai-tich-1/dao-ham/khai-niem-dao-ham]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho hàm số
+
+$$f(x) = \begin{cases} (x - 2)^2, & x \ge 2, \\ 2m, & x < 2. \end{cases}$$
+
+Tìm $m$ sao cho $f$ có đạo hàm tại $x_0 = 2$.
+
+<LoiGiai>
+
+**Bước 1 (điều kiện cần: liên tục).** Có đạo hàm tại $2$ thì liên tục tại $2$. Ta có $f(2) = 0$, $\lim_{x\to2^+}(x-2)^2 = 0$ và $\lim_{x\to2^-} f(x) = 2m$. Liên tục khi $2m = 0$, tức $m = 0$. Với $m \ne 0$, $f$ gián đoạn tại $2$ nên không có đạo hàm.
+
+**Bước 2 (đạo hàm phải).** Với $x > 2$: $\dfrac{f(x) - f(2)}{x - 2} = \dfrac{(x-2)^2}{x-2} = x - 2 \to 0$. Vậy $f'_+(2) = 0$.
+
+**Bước 3 (đạo hàm trái, $m = 0$).** Với $x < 2$: $f(x) = 0 = f(2)$, nên $\dfrac{f(x) - f(2)}{x-2} = 0$ và $f'_-(2) = 0$.
+
+**Kết luận.** $f$ có đạo hàm tại $x_0 = 2$ khi và chỉ khi $m = 0$; khi đó $f'(2) = 0$.
+
+</LoiGiai>

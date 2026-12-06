@@ -1,11 +1,13 @@
 ---
-mo_ta: Đạo hàm là giới hạn của hệ số góc cát tuyến khi h → 0 – hệ số góc tiếp tuyến, vận tốc tức thời, khả vi và liên tục.
-thoi_luong: 50
+mo_ta: Đạo hàm là giới hạn của hệ số góc cát tuyến khi h → 0 – hệ số góc tiếp tuyến, vận tốc tức thời, xấp xỉ tuyến tính, đạo hàm một phía, khả vi và liên tục, đạo hàm của hàm ghép tại điểm nối.
+thoi_luong: 75
 nguon:
-  - tai_lieu: giu-cho-giai-tich-1
-    vi_tri: "Chương Đạo hàm và vi phân – mục Khái niệm đạo hàm (chờ đối chiếu danh mục Drive)"
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương IV, §1 Đạo hàm và vi phân (tr. 151–167)"
 cap_nhat: 2026-12-06
 ---
+
+import HamGhepThamSo from '../../../../components/tuong-tac/giai-tich-1/HamGhepThamSo.astro';
 
 ## Trực giác
 
@@ -18,6 +20,10 @@ Thu nhỏ $h$ dần về $0$: cát tuyến xoay quanh điểm $(x_0, f(x_0))$ v�
 Kéo điểm $x_0 + h$ trên đồ thị lại gần $x_0$, hoặc bấm “Cho h → 0”. Bảng cho thấy hệ số góc cát tuyến dần bằng $f'(x_0)$. Bật "h âm" để tiến từ bên trái. Với $f(x) = |x|$ tại $x_0 = 0$, hai phía cho hai giá trị khác nhau.
 
 <CatTuyenTiepTuyen preset="x2" />
+
+Minh hoạ thứ hai dành cho dạng bài hay gặp trong đề thi: hàm ghép từ hai biểu thức tại một điểm nối. Bật "Xét đạo hàm một phía": hai đoạn màu là hai tiếp tuyến một phía. Kéo $m$ tới khi hai đoạn thẳng hàng (hoặc bấm "Đặt m làm f khả vi"), lúc đó đồ thị hết "gãy góc". Chọn các hàm của đề thi để thấy chúng chỉ khả vi khi đã liên tục.
+
+<HamGhepThamSo preset="goc" />
 
 ## Định nghĩa
 
@@ -60,6 +66,23 @@ Chiều ngược lại **sai**: $|x|$ liên tục tại $0$ nhưng không khả 
 
 </DinhLy>
 
+<TinhChat tieu_de="khả vi tương đương có xấp xỉ tuyến tính">
+
+$f$ khả vi tại $x_0$ khi và chỉ khi có hằng số $A$ sao cho
+$$f(x_0 + h) = f(x_0) + A\,h + o(h) \quad (h 	o 0),$$
+trong đó $o(h)$ là vô cùng bé bậc cao hơn $h$. Khi đó $A = f'(x_0)$. Phần $A\,h$ là **vi phân** của $f$ tại $x_0$, học ở bài sau.
+
+</TinhChat>
+
+<DinhNghia tieu_de="hàm đạo hàm, đạo hàm vô cực">
+
+- Nếu $f$ khả vi tại mọi điểm của khoảng $I$ thì $x \mapsto f'(x)$ là một hàm mới trên $I$, gọi là **đạo hàm** của $f$, còn ký hiệu $\dfrac{df}{dx}$ hay $y'$.
+- Nếu tỉ số $rac{f(x_0+h) - f(x_0)}{h} 	o +\infty$ (hoặc $-\infty$), ta nói $f$ có đạo hàm vô cực tại $x_0$: đồ thị có **tiếp tuyến thẳng đứng**, nhưng $f$ **không** khả vi tại đó.
+
+</DinhNghia>
+
+**Ý nghĩa vật lý.** Nếu $s(t)$ là quãng đường đi được sau thời gian $t$, thì $s'(t)$ là vận tốc tức thời; đạo hàm của vận tốc là gia tốc. Tổng quát, $f'(x_0)$ là **tốc độ biến thiên tức thời** của $f$ theo $x$ tại $x_0$.
+
 ## Ví dụ
 
 <ViDu tieu_de="đạo hàm của x² theo định nghĩa">
@@ -84,6 +107,20 @@ Tại $x_0 = 0$: $\dfrac{\sqrt h - 0}{h} = \dfrac1{\sqrt h} \to +\infty$ khi $h\
 <ViDu tieu_de="|x| không khả vi tại 0">
 
 $\dfrac{|0+h| - |0|}{h} = \dfrac{|h|}{h}$ bằng $1$ khi $h>0$ và $-1$ khi $h<0$. Vậy $f'_+(0) = 1 \ne -1 = f'_-(0)$: không khả vi tại $0$. Đồ thị có "góc nhọn" tại gốc toạ độ.
+
+</ViDu>
+
+<ViDu tieu_de="tiếp tuyến thẳng đứng">
+
+$f(x) = \sqrt[3]{x}$ tại $0$: $\dfrac{f(h) - f(0)}{h} = \dfrac{h^{1/3}}{h} = h^{-2/3} \to +\infty$ khi $h \to 0$ (cả hai phía). Đồ thị có tiếp tuyến thẳng đứng $x = 0$; hàm liên tục nhưng không khả vi tại $0$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm ghép có tham số, dạng đề thi">
+
+Tìm $m$ để $f(x) = (x - 2)^2$ khi $x \ge 2$, $f(x) = 2m$ khi $x < 2$ có đạo hàm tại $2$ (câu 2 đề giữa kỳ 2023–2024).
+
+Khả vi thì liên tục: $f(2) = 0$ và $\lim_{x\to2^-} f(x) = 2m$, nên bắt buộc $m = 0$. Với $m = 0$: $f'_+(2) = \lim_{x\to2^+}\frac{(x-2)^2}{x-2} = 0$ và $f'_-(2) = \lim_{x\to2^-}\frac{0 - 0}{x - 2} = 0$. Vậy $m = 0$ và $f'(2) = 0$. Nếu bỏ qua bước liên tục mà chỉ so "đạo hàm của từng nhánh" ($2(x-2) \to 0$ và $0$) thì sẽ kết luận sai rằng mọi $m$ đều được.
 
 </ViDu>
 
@@ -143,6 +180,24 @@ Dùng định nghĩa, tính $f'(2)$ với $f(x) = \dfrac1x$.
 
 </BaiTap>
 
+<BaiTap id="bt-7" muc="thong-hieu">
+
+Viết phương trình tiếp tuyến của đồ thị $y = \sqrt{x}$ tại điểm có hoành độ $x_0 = 4$. Tiếp tuyến cắt trục tung tại tung độ nào?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (đạo hàm theo định nghĩa).** $\dfrac{\sqrt{4+h} - 2}{h} = \dfrac{(4 + h) - 4}{h(\sqrt{4+h} + 2)} = \dfrac{1}{\sqrt{4+h}+2} \to \dfrac14$. Vậy $f'(4) = \dfrac14$.
+
+**Bước 2 (tiếp tuyến).** $y = f(4) + f'(4)(x - 4) = 2 + \dfrac{x - 4}{4} = \dfrac x4 + 1$.
+
+**Kết luận.** Cho $x = 0$: tiếp tuyến cắt trục tung tại tung độ $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
 <BaiTap id="bt-4" muc="van-dung">
 
 Tiếp tuyến của đồ thị $y = x^3$ tại điểm có hoành độ $x_0 = 1$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
@@ -181,6 +236,40 @@ Cho $f(x) = \begin{cases} x^2 & x \le 1\\ 2x - 1 & x > 1.\end{cases}$ Hàm có k
 
 </BaiTap>
 
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm $a$, $b$ để hàm $f(x) = x^2$ khi $x \le 1$, $f(x) = ax + b$ khi $x > 1$ khả vi tại $x_0 = 1$.
+
+<LoiGiai>
+
+**Bước 1 (liên tục).** $f(1) = 1$ và $\lim_{x\to1^+}(ax + b) = a + b$. Khả vi thì liên tục, nên $a + b = 1$.
+
+**Bước 2 (đạo hàm trái).** $f'_-(1) = \lim_{h\to0^-}\dfrac{(1+h)^2 - 1}{h} = \lim(2 + h) = 2$.
+
+**Bước 3 (đạo hàm phải, khi $a + b = 1$).** $f'_+(1) = \lim_{h\to0^+}\dfrac{a(1+h) + b - 1}{h} = \lim_{h\to0^+}\dfrac{ah}{h} = a$.
+
+**Kết luận.** Cần $a = 2$ và $a + b = 1$, tức $a = 2$, $b = -1$. Khi đó nhánh phải $2x - 1$ chính là tiếp tuyến của parabol tại $(1; 1)$ (so sánh bài tập 5).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Cho $f$ khả vi tại $x_0$. Tính $\displaystyle\lim_{h\to0}\frac{f(x_0 + 2h) - f(x_0 - h)}{h}$ theo $f'(x_0)$.
+
+<LoiGiai>
+
+**Bước 1 (tách qua $f(x_0)$).** $\dfrac{f(x_0+2h) - f(x_0-h)}{h} = 2\cdot\dfrac{f(x_0 + 2h) - f(x_0)}{2h} + \dfrac{f(x_0 - h) - f(x_0)}{-h}$.
+
+**Bước 2.** Khi $h \to 0$ thì $2h \to 0$ và $-h \to 0$, nên mỗi tỉ số tiến về $f'(x_0)$ theo định nghĩa đạo hàm.
+
+**Kết luận.** Giới hạn bằng $2f'(x_0) + f'(x_0) = 3f'(x_0)$. Kiểm tra với $f(x) = x^2$, $x_0 = 1$: $\frac{(1+2h)^2 - (1-h)^2}{h} = \frac{6h + 3h^2}{h} \to 6 = 3\cdot 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
 <BaiTap id="bt-6" muc="van-dung-cao">
 
 Cho $f(x) = x\sin\dfrac1x$ với $x \ne 0$ và $f(0) = 0$. Chứng minh $f$ liên tục tại $0$ nhưng không khả vi tại $0$.
@@ -194,6 +283,24 @@ Cho $f(x) = x\sin\dfrac1x$ với $x \ne 0$ và $f(0) = 0$. Chứng minh $f$ liê
 **Bước 3.** $\lim_{h\to0}\sin\frac1h$ không tồn tại (dùng hai dãy $h_n = \frac1{n\pi}$ cho giá trị $0$ và $k_n = \frac{1}{\pi/2 + 2n\pi}$ cho giá trị $1$, như trong bài Giới hạn hàm số).
 
 **Kết luận.** $f$ liên tục nhưng không khả vi tại $0$: một ví dụ nữa cho thấy liên tục không kéo theo khả vi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $g(x) = x^2\sin\dfrac1x$ với $x \ne 0$ và $g(0) = 0$. Chứng minh $g$ khả vi tại mọi điểm, nhưng hàm đạo hàm $g'$ không liên tục tại $0$.
+
+<LoiGiai>
+
+**Bước 1 (tại $0$).** $\left|\dfrac{g(h) - g(0)}{h}\right| = \left|h\sin\dfrac1h\right| \le |h| \to 0$, nên $g'(0) = 0$.
+
+**Bước 2 (tại $x \ne 0$).** Dùng quy tắc tích và hàm hợp (bài sau): $g'(x) = 2x\sin\dfrac1x - \cos\dfrac1x$.
+
+**Bước 3.** Khi $x \to 0$, $2x\sin\frac1x \to 0$ nhưng $\cos\frac1x$ không có giới hạn (dãy $x_n = \frac{1}{2n\pi}$ cho $1$, dãy $y_n = \frac{1}{(2n+1)\pi}$ cho $-1$). Do đó $\lim_{x\to0} g'(x)$ không tồn tại.
+
+**Kết luận.** $g$ khả vi trên $\mathbb R$ nhưng $g'$ gián đoạn (loại hai) tại $0$. Vì vậy, ở điểm nối của hàm ghép phải tính đạo hàm **bằng định nghĩa**, không thể lấy giới hạn của $g'(x)$ rồi kết luận.
 
 </LoiGiai>
 
