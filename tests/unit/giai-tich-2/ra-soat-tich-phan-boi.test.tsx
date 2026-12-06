@@ -2,6 +2,7 @@
 /** Rà soát chương Tích phân bội: các trường hợp biên của minh hoạ (viết trước khi sửa mã). */
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
+import TongRiemann2D from '../../../src/components/tuong-tac/giai-tich-2/TongRiemann2D';
 import BienDangLuoi from '../../../src/components/tuong-tac/giai-tich-2/BienDangLuoi';
 import LatCatVatThe from '../../../src/components/tuong-tac/giai-tich-2/LatCatVatThe';
 
@@ -32,5 +33,18 @@ describe('BienDangLuoi: ô chạm r = 0 trong toạ độ cực', () => {
     const t = readout(container);
     expect(t).not.toMatch(/ép bẹp" ô/);
     expect(t).toMatch(/cạnh r = 0/);
+  });
+});
+
+describe('TongRiemann2D: sai số bằng 0 hiện là 0, không phải nhiễu dấu phẩy động', () => {
+  it('f = xy + 1 trên [0; 2] × [0; 1], điểm mẫu tâm ô: tổng đúng bằng tích phân, sai số hiện ≈ 0', () => {
+    const { container } = render(<TongRiemann2D mien="chu-nhat" bieu_thuc="x*y + 1" />);
+    const t = readout(container);
+    expect(t).not.toMatch(/e[−-]\d/);
+    expect(t).toMatch(/\|S − I\| ≈ 0\b/);
+  });
+  it('chế độ khối lượng: sai số của tổng cũng không hiện dạng mũ', () => {
+    const { container } = render(<TongRiemann2D mien="chu-nhat" bieu_thuc="x + y" che_do="khoi-luong" />);
+    expect(readout(container)).not.toMatch(/e[−-]\d/);
   });
 });

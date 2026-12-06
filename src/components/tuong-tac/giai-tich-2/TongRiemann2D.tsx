@@ -158,6 +158,8 @@ export default function TongRiemann2D({
   const yv: Diem2 = [m.y[0] - pad, m.y[1] + pad];
   const h = Math.round((w * (yv[1] - yv[0])) / (xv[1] - xv[0]));
   const khoi = che_do === 'khoi-luong';
+  // sai số chỉ còn nhiễu dấu phẩy động thì hiện 0 (không hiện dạng 8,88e−16)
+  const saiSo = (S: number, dung: number) => fmt(Math.abs(S - dung) < 1e-9 * (1 + Math.abs(dung)) ? 0 : Math.abs(S - dung), 3);
 
   return (
     <Demo
@@ -184,11 +186,11 @@ export default function TongRiemann2D({
           </p>
           {khoi && tt ? (
             <p>
-              Tích phân: khối lượng m ≈ {fmt(tt.m, 3)}, trọng tâm ({fmt(tt.x, 3)}; {fmt(tt.y, 3)}) (chấm tròn trên bản đồ). Sai số của tổng: ≈ {fmt(Math.abs(r.tong - tt.m), 3)}.
+              Tích phân: khối lượng m ≈ {fmt(tt.m, 3)}, trọng tâm ({fmt(tt.x, 3)}; {fmt(tt.y, 3)}) (chấm tròn trên bản đồ). Sai số của tổng: ≈ {saiSo(r.tong, tt.m)}.
             </p>
           ) : (
             <p>
-              Giá trị đúng của tích phân ≈ {fmt(I, 3)}; sai số |S − I| ≈ {fmt(Math.abs(r.tong - I), 3)}.
+              Giá trị đúng của tích phân ≈ {fmt(I, 3)}; sai số |S − I| ≈ {saiSo(r.tong, I)}.
             </p>
           )}
         </>
