@@ -18,10 +18,10 @@
 .bool-bia th { padding: 4px 8px; color: var(--chu-nhat); font-weight: 600; }
 .bool-bia th.goc { font-size: var(--co-chu-nho, 13px); white-space: nowrap; }
 .bool-bia td { position: relative; border: 1px solid var(--vien-dieu-khien, var(--vien)); padding: 0; }
-.bool-bia .o-bia { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 52px; height: 48px; cursor: pointer; font-size: 1.05rem; color: var(--chu-nhat); }
+.bool-bia .o-bia { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 56px; height: 50px; cursor: pointer; font-size: 1.05rem; color: var(--chu-nhat); }
 .bool-bia .o-bia.mot { color: var(--chu); font-weight: 700; }
 .bool-bia .o-bia.tuy { color: var(--phu); font-style: italic; }
 .bool-bia .o-bia.trong-nhom { background: color-mix(in srgb, var(--chinh) 26%, transparent); }
 .bool-bia .o-bia:focus-visible { outline: 3px solid var(--vong-focus, var(--chinh)); outline-offset: -3px; }
-.bool-bia .chi-so { position: absolute; right: 3px; bottom: 1px; font-size: 10px; color: var(--chu-nhat); pointer-events: none; }
+.bool-bia .chi-so { position: absolute; right: 3px; bottom: 0; font-size: var(--co-chu-nho, 13px); color: var(--chu-nhat); pointer-events: none; }
 .bool-nhom button[aria-pressed='true'] { border-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 16%, var(--nen-hop, var(--nen))); }
