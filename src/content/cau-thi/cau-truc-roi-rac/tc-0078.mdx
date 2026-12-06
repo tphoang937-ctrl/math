@@ -1,0 +1,72 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/mach-logic, cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-007
+thu_tu: 12
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2024-2025-hk2-d2
+---
+
+Cho mạch logic như hình vẽ dưới đây:
+
+(i) Tìm một biểu thức Boole mô tả mạch này và cho biết giá trị của mạch với tất cả các trạng thái đầu vào.
+
+(ii) Hãy tối thiểu hóa biểu thức Boole vừa tìm được và thiết kế lại mạch logic.
+
+<figure class="hinh-de">
+<svg viewBox="0 0 400 200" width="100%" style={{ maxWidth: "400px" }} role="img" aria-label="Mạch logic: đầu vào X và Y. Cổng AND phía trên nhận Y và đầu ra của cổng NOT có đầu vào X; cổng AND phía dưới nhận X và Y; hai đầu ra vào một cổng OR cho đầu ra của mạch">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M200 40.0H220A20.0 20.0 0 0 1 220 80.0H200Z" />
+<path d="M130 58L158 70L130 82Z" />
+<path d="M200 145.0H220A20.0 20.0 0 0 1 220 185.0H200Z" />
+<path d="M300 92.0Q326 92.0 340 112Q326 132.0 300 132.0Q310 112 300 92.0Z" />
+<polyline points="30,150 200,150" />
+<polyline points="60,150 60,70 130,70" />
+<polyline points="166,70 200,70" />
+<polyline points="30,180 200,180" />
+<polyline points="90,180 90,50 200,50" />
+<polyline points="240.0,60 262,60 262,102 305,102" />
+<polyline points="240.0,165 262,165 262,122 305,122" />
+<polyline points="340,112 370,112" />
+<circle cx="162" cy="70" r="4" />
+</g>
+<circle cx="30" cy="150" r="3.5" fill="currentColor" />
+<circle cx="30" cy="180" r="3.5" fill="currentColor" />
+<circle cx="60" cy="150" r="3.5" fill="currentColor" />
+<circle cx="90" cy="180" r="3.5" fill="currentColor" />
+<circle cx="370" cy="112" r="3.5" fill="currentColor" />
+<text x="12" y="155" fill="currentColor">X</text>
+<text x="12" y="185" fill="currentColor">Y</text>
+</svg>
+</figure>
+
+<LoiGiai>
+
+**(i)**
+
+**Bước 1 (ghi biểu thức lên từng dây).**
+
+- Cổng NOT nhận $X$: ra $\overline{X}$.
+- Cổng AND phía trên nhận $Y$ và $\overline{X}$: ra $\overline{X}Y$.
+- Cổng AND phía dưới nhận $X$ và $Y$: ra $XY$.
+- Cổng OR ở đầu ra: $F = \overline{X}Y + XY$.
+
+**Bước 2 (giá trị ở mọi trạng thái).**
+
+| $X$ | $Y$ | $\overline{X}Y$ | $XY$ | $F$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 1 |
+
+**(ii)**
+
+**Bước 1.** $F = \overline{X}Y + XY = (\overline{X} + X)Y = 1 \cdot Y = Y$.
+
+**Bước 2.** Bảng ở (i) xác nhận: cột $F$ trùng cột $Y$.
+
+**Bước 3 (mạch mới).** Đầu ra nối thẳng với đầu vào $Y$, không cần cổng nào; đầu vào $X$ không ảnh hưởng tới đầu ra. Mạch ban đầu có $4$ cổng (một NOT, hai AND, một OR), mạch tối tiểu có $0$ cổng.
+
+</LoiGiai>

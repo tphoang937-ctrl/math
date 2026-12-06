@@ -1,0 +1,8 @@
+---
+import C, { type HamBoolBangProps } from './HamBoolBang';
+import './ctrr.css';
+import './bool.css';
+type Props = HamBoolBangProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="HamBoolBang"><C client:visible {...props} /></div>

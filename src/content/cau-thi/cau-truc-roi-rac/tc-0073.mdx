@@ -1,0 +1,62 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-004
+thu_tu: 23
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+---
+
+Sử dụng phương pháp biểu đồ Karnaugh để tìm hàm Bool tối tiểu của hàm Bool bốn biến
+
+$$
+f = \overline{z}(x\overline{y} \lor yt) \lor y(x\overline{z} \lor \overline{x}z).
+$$
+
+<LoiGiai>
+
+**Bước 1 (khai triển thành tổng các tích).** Dùng luật phân phối ($\lor$ là phép cộng):
+
+$$
+f = x\overline{y}\,\overline{z} + y\overline{z}t + xy\overline{z} + \overline{x}yz.
+$$
+
+**Bước 2 (tô bìa).** Mỗi đơn thức ba chữ phủ $2$ ô:
+
+- $x\overline{y}\,\overline{z}$: $1000, 1001$, tức $m_8, m_9$;
+- $y\overline{z}t$: $0101, 1101$, tức $m_5, m_{13}$;
+- $xy\overline{z}$: $1100, 1101$, tức $m_{12}, m_{13}$;
+- $\overline{x}yz$: $0110, 0111$, tức $m_6, m_7$.
+
+Vậy $f = \sum m(5, 6, 7, 8, 9, 12, 13)$.
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 0 | 1 | 1 | 1 |
+| 11 | 1 | 1 | 0 | 0 |
+| 10 | 1 | 1 | 0 | 0 |
+
+**Bước 3 (nguyên tố cốt).**
+
+- $\{8, 9, 12, 13\}$: hai hàng $11, 10$, hai cột $00, 01$; $x = 1$, $z = 0$: $x\overline{z}$;
+- $\{6, 7\}$: $\overline{x}yz$;
+- $\{5, 7\}$: $\overline{x}yt$;
+- $\{5, 13\}$: $y\overline{z}t$.
+
+**Bước 4 (cốt yếu).** $m_8$ (cũng $m_9$, $m_{12}$) chỉ có $x\overline{z}$ phủ; $m_6$ chỉ có $\overline{x}yz$ phủ. Hai nhóm này bắt buộc, phủ được $6$ trên $7$ ô ($8, 9, 12, 13, 6, 7$), còn thiếu $m_5$.
+
+**Bước 5 (phủ ô còn lại).** $m_5$ được $\overline{x}yt$ hoặc $y\overline{z}t$ phủ, hai nhóm cùng cỡ ($2$ ô, $3$ chữ). Do đó hàm có hai dạng tối tiểu, cùng $3$ đơn thức và $8$ chữ:
+
+$$
+f = x\overline{z} + \overline{x}yz + \overline{x}yt,
+$$
+
+$$
+f = x\overline{z} + \overline{x}yz + y\overline{z}t.
+$$
+
+**Kiểm tra.** Tại $m_{15} = 1111$: mọi số hạng của cả hai dạng bằng $0$ (đúng, $f(1,1,1,1) = 0$: trong đề, $\overline{z} = 0$ và $x\overline{z} \lor \overline{x}z = 0$). Tại $m_5 = 0101$: $\overline{x}yt = 1$ và $y\overline{z}t = 1$, còn trong đề $\overline{z} \cdot yt = 1$.
+
+</LoiGiai>

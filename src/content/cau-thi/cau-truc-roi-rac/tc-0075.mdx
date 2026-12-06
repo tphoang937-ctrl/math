@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 23
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Sử dụng phương pháp biến đổi hoặc biểu đồ Karnaugh để tìm hàm Boole tối tiểu của hàm Boole ba biến sau:
+
+$$
+f = (y + \overline{z})(\overline{y} + z) + \overline{x} + y + \overline{z}.
+$$
+
+<LoiGiai>
+
+**Bước 1.** Khai triển tích: $(y + \overline{z})(\overline{y} + z) = y\overline{y} + yz + \overline{z}\,\overline{y} + \overline{z}z = yz + \overline{y}\,\overline{z}$.
+
+**Bước 2.** $f = yz + \overline{y}\,\overline{z} + \overline{x} + y + \overline{z}$. Theo luật hấp thụ, $y + yz = y$ và $\overline{z} + \overline{y}\,\overline{z} = \overline{z}$, nên
+
+$$
+f = \overline{x} + y + \overline{z}.
+$$
+
+**Bước 3 (tối tiểu).** $f = 0$ chỉ tại một bộ: $x = 1$, $y = 0$, $z = 1$ (ô $m_5$). Trên bìa ba biến, bảy ô $1$ được phủ bởi ba nhóm $4$ ô: hàng $x = 0$ ($\overline{x}$), hai cột $y = 1$ ($y$), hai cột $z = 0$ ($\overline{z}$). Cả ba đều cốt yếu ($m_1$ chỉ có $\overline{x}$ phủ, $m_7$ chỉ có $y$ phủ, $m_4$ chỉ có $\overline{z}$ phủ). Vậy dạng tối tiểu là
+
+$$
+f = \overline{x} + y + \overline{z}.
+$$
+
+**Kiểm tra.** Tại $(1, 0, 1)$: $(0 + 0)(1 + 1) + 0 + 0 + 0 = 0$, khớp. Viết gọn hơn theo De Morgan, $f = \overline{x\overline{y}z}$.
+
+</LoiGiai>
