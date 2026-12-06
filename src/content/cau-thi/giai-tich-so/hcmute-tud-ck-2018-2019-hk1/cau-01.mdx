@@ -1,0 +1,47 @@
+---
+de_thi: giai-tich-so/hcmute-tud-ck-2018-2019-hk1
+so_cau: 1
+diem: 1
+trang: "tr. 1"
+bai: [giai-tich-so/sai-so/lan-truyen-sai-so]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Một mảnh đất hình chữ nhật, khuyết một góc như hình vẽ. Để tính diện tích của mảnh đất, người ta tiến
+hành đo đạc và thu được các kết quả: $a = 10 \pm 0{,}05$, $b = 15 \pm 0{,}07$, $c = 8 \pm 0{,}04$,
+$d = 12 \pm 0{,}05$ mét. Tính gần đúng diện tích mảnh đất, ta được $S \approx$ (1) với sai số tuyệt đối
+$\Delta S \le$ (2).
+
+*(Mô tả hình vẽ trong đề: hình chữ nhật cạnh trái $a$, cạnh đáy $b$; góc trên bên phải bị cắt bởi một
+đoạn thẳng xiên, nên cạnh trên còn lại dài $d$ và cạnh phải còn lại dài $c$.)*
+
+*Lưu ý của đề: các kết quả được làm tròn đến 4 chữ số thập phân sau dấu phẩy.*
+
+<LoiGiai>
+
+**Bước 1. Công thức.** Phần bị khuyết là tam giác vuông có hai cạnh góc vuông $b - d$ (trên cạnh trên)
+và $a - c$ (trên cạnh phải). Do đó
+$$
+S = ab - \frac12 (b - d)(a - c) = 10 \cdot 15 - \frac12 \cdot 3 \cdot 2 = 147\ \mathrm{m}^2 .
+$$
+
+**Bước 2. Đạo hàm riêng** tại giá trị đo:
+$$
+S'_a = b - \tfrac12(b - d) = 15 - 1{,}5 = 13{,}5;\quad
+S'_b = a - \tfrac12(a - c) = 10 - 1 = 9;\quad
+S'_c = \tfrac12(b - d) = 1{,}5;\quad
+S'_d = \tfrac12(a - c) = 1 .
+$$
+
+**Bước 3. Sai số.**
+$$
+\Delta S = 13{,}5 \cdot 0{,}05 + 9 \cdot 0{,}07 + 1{,}5 \cdot 0{,}04 + 1 \cdot 0{,}05
+= 0{,}675 + 0{,}63 + 0{,}06 + 0{,}05 = 1{,}415 .
+$$
+Vì $S$ là đa thức bậc hai theo các biến, công thức tuyến tính ở đây là xấp xỉ bậc nhất; phần bậc hai bỏ
+qua cỡ $\Delta a \cdot \Delta b \approx 0{,}0035$, rất nhỏ so với $1{,}415$.
+
+Đáp số: (1) $S \approx 147$; (2) $\Delta S \le 1{,}415$.
+
+</LoiGiai>

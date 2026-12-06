@@ -1,0 +1,132 @@
+# Danh mục nguồn của môn Giải tích số (id có tiền tố "giai-tich-so-"; khung gộp file này với
+# các danh mục khác, xem src/lib/nguon.ts). Không chứa file, chỉ tên và vị trí.
+#
+# - Tài liệu thuộc thư viện do người khác chia sẻ (so_huu: chia-se): chỉ ghi tên file và môn.
+# - Sách in: ghi tên sách, tác giả, nhà xuất bản; vị trí trong sách chưa đối chiếu nên để chua-xac-minh.
+# - Giáo trình chính của chủ dự án cho môn này chưa có trong danh mục Drive: mục giữ chỗ bên dưới.
+
+# ---------- Giáo trình, bài giảng ----------
+- id: giai-tich-so-giu-cho-giao-trinh
+  ten: "(giữ chỗ) Giáo trình Giải tích số của học phần 848010 (chờ chủ dự án bổ sung)"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: giu-cho
+  ghi_chu: Chưa có giáo trình chính trong Drive. Khi có, đối chiếu lại vi_tri của mọi bài.
+- id: giai-tich-so-de-cuong-ctu-sp082
+  ten: "Đề cương chi tiết học phần Giải tích số SP082, Trường ĐH Cần Thơ (2024) – ctu-sp082-de-cuong-giai-tich-so.pdf"
+  loai: khac
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: Tài liệu công khai do trường công bố; dùng để đối chiếu cấu trúc chương và danh mục giáo trình tham khảo.
+- id: giai-tich-so-hust-mi2110
+  ten: "Bài giảng Phương pháp tính và Matlab MI2110, ĐH Bách khoa Hà Nội (2024) – hust-mi2110-ppt-va-matlab-2024.pdf"
+  loai: bai-giang
+  so_huu: chu-du-an
+  trang_thai: chua-xac-minh
+- id: giai-tich-so-pham-ky-anh
+  ten: "Phạm Kỳ Anh, Giải tích số, NXB Đại học Quốc gia Hà Nội, 2000 (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Giáo trình tham khảo số [1] trong đề cương SP082; vị trí chương theo đề cương đó.
+- id: giai-tich-so-ta-van-dinh
+  ten: "Tạ Văn Đĩnh, Phương pháp tính, NXB Giáo dục (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: giai-tich-so-burden-faires
+  ten: "R. L. Burden, J. D. Faires, A. M. Burden, Numerical Analysis, 10th ed., Cengage, 2016 (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+
+# ---------- Đề thi (thư viện chia sẻ, thư mục "GIẢI TÍCH SỐ") ----------
+- id: giai-tich-so-sgu-ck-2020-2021-hk1-de1
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK1 2020–2021, đề số 1 – 135881688_2610797192550380_4241041854878352749_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Ảnh chụp đề in, có chữ viết tay đáp số của người chụp; không dùng phần viết tay.
+- id: giai-tich-so-sgu-gk-anh-bang
+  ten: "Ảnh chụp bảng đề kiểm tra Giải tích số – IMG_5479.JPG"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Chữ viết tay trên bảng, đọc được một phần; không rõ năm học, học kỳ.
+- id: giai-tich-so-trang-de-cau-8-13
+  ten: "Ảnh một trang đề Giải tích số (câu 8b–13, mỗi câu 0,4 điểm) – 271639095_3106934309529809_8534006961771897412_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Chỉ có một trang, không có đầu đề, không rõ trường, năm học và loại kỳ thi.
+
+# ---------- Tài liệu mở (công khai trên mạng; chủ dự án đã tải về thư mục nguồn cá nhân) ----------
+# so_huu: chu-du-an vì bản tải nằm trong thư mục của chủ dự án; liên kết công khai ghi ở ghi_chu.
+- id: giai-tich-so-vimaru-bai-giang
+  ten: "Bài giảng Phương pháp tính, mã học phần 18146, Bộ môn Toán, ĐH Hàng hải Việt Nam (2023) – vimaru-bai-giang-phuong-phap-tinh-2023.pdf"
+  loai: bai-giang
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Tài liệu công khai, giấy phép chưa rõ: chỉ tham khảo thuật ngữ và cấu trúc, không chép. Bản lưu: web.archive.org (cscb.vimaru.edu.vn, tệp [181]-Tai lieu hoc tap Phuong phap tinh_1.pdf)."
+- id: giai-tich-so-utc-so-gan-dung
+  ten: "Bài giảng Số gần đúng và sai số, ĐH Giao thông Vận tải (2025) – utc-nguyenthevinh-so-gan-dung-va-sai-so.pdf"
+  loai: bai-giang
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Slide giảng viên tự đăng công khai, giấy phép chưa rõ: chỉ tham khảo. https://thevinhbn.github.io/student/Bai-giang-So-gan-dung-va-sai-so.pdf"
+- id: giai-tich-so-brin
+  ten: "L. Q. Brin, Tea Time Numerical Analysis, ấn bản 3, Southern Connecticut State University – brin-tea-time-numerical-analysis.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Giáo trình mở, giấy phép CC BY-SA 4.0. https://lqbrin.github.io/tea-time-numerical/"
+- id: giai-tich-so-chasnov
+  ten: "J. R. Chasnov, Numerical Methods for Engineers, HKUST – chasnov-numerical-methods-for-engineers.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Giáo trình mở, giấy phép CC BY 3.0 HK. https://www.math.hkust.edu.hk/~machas/numerical-methods-for-engineers.pdf"
+- id: giai-tich-so-sullivan
+  ten: "E. Sullivan, Numerical Methods: An Inquiry-Based Approach with Python, Carroll College – sullivan-numerical-methods-inquiry-python.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Giáo trình mở, giấy phép CC BY-NC-SA 4.0. https://numericalmethodssullivan.github.io/"
+- id: giai-tich-so-solomon
+  ten: "J. Solomon, Numerical Algorithms, MIT – solomon-numerical-algorithms.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Bản tác giả tự đăng, giấy phép chưa rõ: chỉ tham khảo. https://people.csail.mit.edu/jsolomon/share/book/numerical_book.pdf"
+- id: giai-tich-so-levy
+  ten: "D. Levy, Introduction to Numerical Analysis, University of Maryland (bản nháp 2012) – levy-introduction-to-numerical-analysis.pdf"
+  loai: giao-trinh
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Tác giả tự đăng, giấy phép chưa rõ: chỉ tham khảo. https://math.umd.edu/~dlevy/classes/amsc466/notes.pdf"
+
+# ---------- Đề thi công khai ----------
+- id: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+  ten: "Đề thi cuối kỳ HK1 2016–2017 môn Phương pháp tính (MATH121101), Khoa Khoa học Ứng dụng, ĐH Sư phạm Kỹ thuật TP.HCM, thi 09/01/2017, 75 phút – hcmute-ppt-cuoi-ky-hk1-2016-2017-de.pdf (kèm bảng đáp số)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai của khoa (thư mục Dethi_dapan trên fas.hcmute.edu.vn, nay lấy qua bản lưu web.archive.org). Giấy phép chưa rõ; đề gõ lại để luyện tập, lời giải tự soạn."
+- id: giai-tich-so-hcmute-tud-ck-2018-2019-hk1
+  ten: "Đề thi cuối kỳ HK1 2018–2019 môn Toán ứng dụng trong kỹ thuật (MATH131501), mã đề 131501-2018-01-001, ĐH Sư phạm Kỹ thuật TP.HCM, thi 19/12/2018, 90 phút – hcmute-toan-ung-dung-cuoi-ky-hk1-2018-2019-de.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai của khoa (bản lưu web.archive.org). Chỉ dùng các câu thuộc phạm vi Giải tích số; lời giải tự soạn."
+- id: giai-tich-so-hcmute-tud-ck-2019-2020-hk1
+  ten: "Đề thi cuối kỳ HK1 2019–2020 môn Toán ứng dụng (CKM) (MATH131501), mã đề 1912.2019.0010, ĐH Sư phạm Kỹ thuật TP.HCM, thi 19/12/2019, 90 phút – hcmute-toan-ung-dung-cuoi-ky-hk1-2019-2020-de.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai của khoa (bản lưu web.archive.org). Chỉ dùng các câu thuộc phạm vi Giải tích số; lời giải tự soạn."
+- id: giai-tich-so-umd-amsc460-gk1-2019
+  ten: "AMSC/CMSC 460 Computational Methods, Midterm 1 (14/3/2019, 75 phút), University of Maryland – umd-amsc460-2019-midterm1.pdf (bản dịch tiếng Việt)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."

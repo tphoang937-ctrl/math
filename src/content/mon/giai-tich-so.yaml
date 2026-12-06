@@ -1,39 +1,65 @@
+# Lộ trình môn Giải tích số (file thuộc nhánh nội dung Giải tích số; khung không sửa file này).
+# Thứ tự trong file là thứ tự học: chương và bài trong chương đi từ dễ tới khó (do_kho không giảm).
+# Đề cương chi tiết (khái niệm, phụ thuộc, minh hoạ, câu thi): docs/mon/giai-tich-so/de-cuong.md
+# Các id của bản lộ trình ban đầu do khung đặt được giữ lại (sai-so/sai-so, giai-phuong-trinh/chia-doi,
+# he-phuong-trinh/phuong-phap-truc-tiep, he-phuong-trinh/phuong-phap-lap, noi-suy/noi-suy-da-thuc,
+# noi-suy/binh-phuong-toi-thieu, tich-phan-so/hinh-thang-simpson). Hai id cũ không môn nào tham chiếu
+# được tách thành bài nhỏ: lap-don-newton → lap-don + newton; euler-runge-kutta → euler + runge-kutta.
 ten: Giải tích số
 ten_ngan: Giải tích số
-mo_ta: Sai số, giải gần đúng phương trình và hệ phương trình, nội suy, tích phân số và phương trình vi phân.
+mo_ta: Sai số và số học máy, giải gần đúng phương trình và hệ phương trình, nội suy và bình phương tối thiểu, đạo hàm và tích phân số, phương trình vi phân thường, phương pháp luỹ thừa.
 thu_tu: 7
 nhom: ung-dung
 chuong:
   - id: sai-so
-    ten: Sai số
+    ten: Số gần đúng và sai số
     do_kho: 1
     bai:
-      - { id: sai-so, ten: Sai số và biểu diễn số trên máy tính, do_kho: 1, tien_quyet: [giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: sai-so, ten: Số gần đúng, sai số tuyệt đối và sai số tương đối, do_kho: 1, tien_quyet: [] }
+      - { id: lan-truyen-sai-so, ten: Sai số của phép tính và bài toán ngược của sai số, do_kho: 1, tien_quyet: [giai-tich-so/sai-so/sai-so, giai-tich-1/dao-ham/quy-tac-tinh-dao-ham, giai-tich-2/dao-ham-rieng/dao-ham-rieng] }
+      - { id: dau-phay-dong, ten: Số dấu phẩy động và hiện tượng mất chữ số có nghĩa, do_kho: 2, tien_quyet: [giai-tich-so/sai-so/lan-truyen-sai-so, giai-tich-1/dao-ham/khai-trien-taylor] }
   - id: giai-phuong-trinh
-    ten: Giải gần đúng phương trình
+    ten: Giải gần đúng phương trình phi tuyến
     do_kho: 1
     bai:
-      - { id: chia-doi, ten: Phương pháp chia đôi, do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/lien-tuc-tren-doan, giai-tich-so/sai-so/sai-so] }
-      - { id: lap-don-newton, ten: Phương pháp lặp đơn và phương pháp Newton, do_kho: 2, tien_quyet: [giai-tich-so/giai-phuong-trinh/chia-doi, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: chia-doi, ten: Khoảng cách ly nghiệm và phương pháp chia đôi, do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/lien-tuc-tren-doan, giai-tich-so/sai-so/sai-so] }
+      - { id: lap-don, ten: Phương pháp lặp đơn, do_kho: 2, tien_quyet: [giai-tich-so/giai-phuong-trinh/chia-doi, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: newton, ten: Phương pháp Newton (tiếp tuyến), do_kho: 2, tien_quyet: [giai-tich-so/giai-phuong-trinh/lap-don, giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: day-cung, ten: Phương pháp dây cung, phương pháp cát tuyến và tốc độ hội tụ, do_kho: 3, tien_quyet: [giai-tich-so/giai-phuong-trinh/newton] }
   - id: he-phuong-trinh
-    ten: Giải hệ phương trình tuyến tính
+    ten: Giải hệ phương trình đại số tuyến tính
     do_kho: 2
     bai:
-      - { id: phuong-phap-truc-tiep, ten: Phương pháp Gauss và phân tích LU, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh, giai-tich-so/sai-so/sai-so] }
-      - { id: phuong-phap-lap, ten: Phương pháp lặp Jacobi và Gauss–Seidel, do_kho: 2, tien_quyet: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep] }
+      - { id: phuong-phap-truc-tiep, ten: Phương pháp khử Gauss và chọn phần tử trụ, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh, giai-tich-so/sai-so/dau-phay-dong] }
+      - { id: phan-tich-lu, ten: Phân tích LU và phân tích Cholesky, do_kho: 2, tien_quyet: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
+      - { id: so-dieu-kien, ten: Chuẩn vectơ, chuẩn ma trận và số điều kiện, do_kho: 3, tien_quyet: [giai-tich-so/he-phuong-trinh/phan-tich-lu, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao, dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong] }
+      - { id: phuong-phap-lap, ten: Phương pháp lặp Jacobi và Gauss–Seidel, do_kho: 3, tien_quyet: [giai-tich-so/he-phuong-trinh/so-dieu-kien, giai-tich-so/giai-phuong-trinh/lap-don] }
   - id: noi-suy
-    ten: Nội suy và xấp xỉ
+    ten: Nội suy và xấp xỉ hàm
     do_kho: 2
     bai:
-      - { id: noi-suy-da-thuc, ten: Đa thức nội suy Lagrange và Newton, do_kho: 2, tien_quyet: [giai-tich-1/dao-ham/khai-trien-taylor] }
-      - { id: binh-phuong-toi-thieu, ten: Phương pháp bình phương tối thiểu, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa] }
+      - { id: noi-suy-da-thuc, ten: Bài toán nội suy và đa thức nội suy Lagrange, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
+      - { id: noi-suy-newton, ten: Tỷ sai phân, sai phân và đa thức nội suy Newton, do_kho: 2, tien_quyet: [giai-tich-so/noi-suy/noi-suy-da-thuc] }
+      - { id: sai-so-noi-suy, ten: Sai số nội suy, hiện tượng Runge và mốc Chebyshev, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/noi-suy-newton, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
+      - { id: spline, ten: Nội suy spline bậc ba, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/sai-so-noi-suy, giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep] }
+      - { id: binh-phuong-toi-thieu, ten: Phương pháp bình phương tối thiểu và công thức thực nghiệm, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/noi-suy-da-thuc, giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa] }
   - id: tich-phan-so
-    ten: Đạo hàm và tích phân số
+    ten: Đạo hàm số và tích phân số
     do_kho: 2
     bai:
-      - { id: hinh-thang-simpson, ten: Công thức hình thang và công thức Simpson, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-so/noi-suy/noi-suy-da-thuc] }
+      - { id: dao-ham-so, ten: Tính gần đúng đạo hàm, do_kho: 2, tien_quyet: [giai-tich-so/noi-suy/noi-suy-newton, giai-tich-so/sai-so/dau-phay-dong, giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: hinh-thang-simpson, ten: Công thức hình thang và công thức Simpson, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/tich-phan-xac-dinh, giai-tich-so/noi-suy/sai-so-noi-suy] }
+      - { id: romberg, ten: Ngoại suy Richardson và phương pháp Romberg, do_kho: 3, tien_quyet: [giai-tich-so/tich-phan-so/hinh-thang-simpson] }
+      - { id: cau-phuong-gauss, ten: Công thức cầu phương Gauss, do_kho: 3, tien_quyet: [giai-tich-so/tich-phan-so/hinh-thang-simpson, giai-tich-so/noi-suy/noi-suy-da-thuc] }
   - id: phuong-trinh-vi-phan
-    ten: Giải gần đúng phương trình vi phân
+    ten: Giải gần đúng phương trình vi phân thường
     do_kho: 3
     bai:
-      - { id: euler-runge-kutta, ten: Phương pháp Euler và Runge–Kutta, do_kho: 3, tien_quyet: [giai-tich-so/tich-phan-so/hinh-thang-simpson] }
+      - { id: euler, ten: Bài toán Cauchy, phương pháp Euler và Euler cải tiến, do_kho: 2, tien_quyet: [giai-tich-so/tich-phan-so/hinh-thang-simpson, giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: runge-kutta, ten: Phương pháp Runge–Kutta, do_kho: 3, tien_quyet: [giai-tich-so/phuong-trinh-vi-phan/euler] }
+      - { id: on-dinh, ten: Ổn định, bài toán cứng và hệ phương trình vi phân, do_kho: 3, tien_quyet: [giai-tich-so/phuong-trinh-vi-phan/runge-kutta, dai-so-tuyen-tinh/tri-rieng/tri-rieng-vecto-rieng] }
+  - id: tri-rieng
+    ten: Tìm trị riêng
+    do_kho: 3
+    bai:
+      - { id: phuong-phap-luy-thua, ten: Phương pháp luỹ thừa tìm trị riêng trội, do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/tri-rieng/cheo-hoa, giai-tich-so/he-phuong-trinh/so-dieu-kien] }

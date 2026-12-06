@@ -1,0 +1,500 @@
+---
+mo_ta: Số đúng và số gần đúng; sai số tuyệt đối, sai số tương đối; làm tròn và sai số làm tròn; chữ số có nghĩa, chữ số chắc và cách viết số gần đúng; các nguồn gốc của sai số.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 1, mục 1.1–1.2 và 1.4 (tr. 1–4, 7–8)"
+  - tai_lieu: giai-tich-so-utc-so-gan-dung
+    vi_tri: "Phần sai số tuyệt đối, tương đối, làm tròn, chữ số chắc"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 1, mục 1.1 Accuracy (tr. 1–9)"
+  - tai_lieu: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+    vi_tri: "Câu IV (dùng trong mục Thực chiến)"
+cap_nhat: 2026-12-06
+---
+
+import ChuSoChac from '../../../../components/tuong-tac/giai-tich-so/ChuSoChac.tsx';
+
+Quy ước dùng trong cả môn: số thập phân viết bằng dấu phẩy ($3{,}14$). Khi đề bài hay máy tính in
+dấu chấm (3.14) thì hiểu là cùng một số.
+
+## Trực giác
+
+Gần như mọi con số ta dùng trong tính toán đều **không đúng tuyệt đối**. Thước chỉ chia tới milimét,
+cảm biến nhiệt độ chỉ chính xác tới $0{,}1\,^\circ\mathrm{C}$, $\pi$ được thay bằng $3{,}14$, và
+máy tính chỉ giữ được khoảng 16 chữ số. Vậy câu hỏi đúng không phải là "số này có đúng không" (gần
+như chắc chắn là không), mà là **"số này sai nhiều nhất bao nhiêu"**.
+
+Hãy hình dung số đúng $A$ là một điểm ta không nhìn thấy trên trục số. Thứ ta có là số gần đúng $a$
+và một bán kính $\Delta_a$ sao cho chắc chắn $A$ nằm trong đoạn $[a - \Delta_a;\, a + \Delta_a]$.
+Bán kính đó là **sai số tuyệt đối**. Nhưng "sai $1\,\mathrm{cm}$" là nhiều hay ít còn tuỳ ta đo cái
+gì: sai $1\,\mathrm{cm}$ khi đo cây bút là tệ, sai $1\,\mathrm{cm}$ khi đo một cây cầu là xuất sắc.
+Vì vậy ta cần thêm **sai số tương đối** $\Delta_a / |a|$, tức sai số tính theo phần trăm độ lớn.
+
+Câu hỏi thứ hai là: trong các chữ số của $a$, **những chữ số nào đáng tin**? Nếu $a = 3{,}1416$ mà
+$A$ có thể lệch tới $0{,}0005$ thì chữ số $6$ cuối cùng gần như vô nghĩa, còn $3{,}141$ thì tin được.
+Những chữ số đáng tin gọi là **chữ số chắc**. Cả môn Giải tích số xoay quanh việc giữ cho các chữ số
+chắc không bị "ăn mòn" qua hàng nghìn phép tính.
+
+Trong khoa học dữ liệu, đây là chuyện hằng ngày: báo cáo độ chính xác mô hình "$0{,}9132$" khi tập
+kiểm tra chỉ có vài trăm mẫu là báo cáo thừa chữ số không chắc.
+
+## Minh hoạ tương tác
+
+Nhập một số gần đúng $a$ và kéo giới hạn sai số $\Delta_a$. Dải xanh là khoảng chắc chắn chứa số
+đúng. Mỗi chữ số được gạch dưới liền (chắc) hoặc gạch đứt (không chắc).
+
+- Với $a = 3{,}1416$, tăng $\Delta_a$ từ $0{,}00005$ lên $0{,}0005$ rồi $0{,}005$: các chữ số chắc
+  "rơi rụng" dần từ phải sang trái, không bao giờ có chữ số chắc nằm bên phải chữ số không chắc.
+- Bật "nghĩa rộng" ($\omega = 1$) và quan sát: cùng $\Delta_a$ có thể có thêm một chữ số chắc.
+- Nhập $0{,}0523$: các số $0$ đứng đầu không được tính là chữ số có nghĩa.
+
+<ChuSoChac client:visible a="3.1416" delta={0.0005} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="số gần đúng, sai số tuyệt đối, sai số tương đối">
+
+Cho $A$ là giá trị đúng (thường không biết) của một đại lượng và $a$ là một giá trị dùng thay cho $A$;
+ta gọi $a$ là **số gần đúng** của $A$.
+
+1. $|A - a|$ gọi là **sai số thực sự** của $a$. Nói chung ta không biết nó (vì không biết $A$).
+2. Một số $\Delta_a > 0$ thoả mãn
+   $$
+   |A - a| \le \Delta_a, \quad\Longleftrightarrow\quad a - \Delta_a \le A \le a + \Delta_a,
+   $$
+   gọi là một **sai số tuyệt đối (giới hạn)** của $a$. Ta viết $A = a \pm \Delta_a$.
+3. Với $a \ne 0$, số $\delta_a = \dfrac{\Delta_a}{|a|}$ gọi là **sai số tương đối (giới hạn)** của
+   $a$; thường viết dưới dạng phần trăm. Khi đó $A = a(1 \pm \delta_a)$.
+
+</DinhNghia>
+
+Nếu $\Delta_a$ là một sai số tuyệt đối thì mọi số lớn hơn cũng là sai số tuyệt đối; vì vậy trong
+thực hành ta chọn $\Delta_a$ **nhỏ nhất có thể** và làm tròn **lên** (không bao giờ làm tròn sai số
+xuống, vì như thế có thể không còn đúng bất đẳng thức $|A - a| \le \Delta_a$). $\Delta_a$ có cùng
+đơn vị với $a$; $\delta_a$ không có đơn vị, nên dùng $\delta_a$ để so sánh độ chính xác của các phép
+đo khác nhau.
+
+Một số tài liệu định nghĩa sai số tương đối bằng $\Delta_a / |A|$. Vì $A$ không biết và khi sai số
+nhỏ thì $|A| \approx |a|$, giáo trình Việt Nam (và môn này) dùng $\Delta_a / |a|$.
+
+<DinhNghia tieu_de="làm tròn và sai số làm tròn">
+
+Viết $a = \pm(\beta_p 10^p + \beta_{p-1}10^{p-1} + \dots + \beta_{p-s}10^{p-s})$ với các chữ số
+$\beta_i \in \{0, 1, \dots, 9\}$. **Làm tròn $a$ tới hàng $10^j$** là bỏ các chữ số ở hàng thấp
+hơn $10^j$ và sửa chữ số $\beta_j$ để được số $\bar a$ gần $a$ nhất có dạng đó:
+
+- phần bị bỏ **lớn hơn** nửa đơn vị hàng $10^j$ (tức $> 0{,}5 \cdot 10^j$): tăng $\beta_j$ thêm 1;
+- phần bị bỏ **nhỏ hơn** $0{,}5 \cdot 10^j$: giữ nguyên $\beta_j$;
+- phần bị bỏ **đúng bằng** $0{,}5 \cdot 10^j$: theo quy tắc phổ biến trong giáo trình Việt Nam, làm
+  tròn sao cho $\beta_j$ thành **chữ số chẵn** (nhiều máy tính bỏ túi thì luôn làm tròn lên; hai
+  quy tắc chỉ khác nhau ở trường hợp này).
+
+Số $\theta_a = |a - \bar a|$ (hoặc một chặn trên của nó) gọi là **sai số làm tròn**; luôn có
+$\theta_a \le 0{,}5 \cdot 10^j$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="sai số sau khi làm tròn">
+
+Nếu $A = a \pm \Delta_a$ và $\bar a$ là số làm tròn của $a$ với sai số làm tròn $\theta_a$ thì
+
+$$
+|A - \bar a| \le |A - a| + |a - \bar a| \le \Delta_a + \theta_a .
+$$
+
+Vậy có thể lấy $\Delta_{\bar a} = \Delta_a + \theta_a$: **làm tròn luôn làm sai số tăng lên**.
+
+</TinhChat>
+
+<DinhNghia tieu_de="chữ số có nghĩa, chữ số chắc">
+
+1. **Chữ số có nghĩa** của một số thập phân là mọi chữ số kể từ chữ số khác $0$ đầu tiên (tính từ
+   trái sang). Các số $0$ đứng trước chữ số khác $0$ đầu tiên chỉ để định vị dấu phẩy, không có
+   nghĩa; các số $0$ ở cuối phần thập phân **có nghĩa** (chúng cho biết hàng được giữ lại).
+2. Cho $a$ là số gần đúng với sai số tuyệt đối $\Delta_a$ và $\omega$ là một tham số. Chữ số có
+   nghĩa $\beta_i$ của $a$ (ở hàng $10^i$) gọi là **chữ số chắc** nếu
+   $$
+   \Delta_a \le \omega \cdot 10^i ,
+   $$
+   ngược lại gọi là **chữ số không chắc**. Với $\omega = \tfrac12$ ta nói chắc **theo nghĩa hẹp**,
+   với $\omega = 1$ ta nói chắc **theo nghĩa rộng**. Khi không nói gì thêm, môn này dùng nghĩa hẹp.
+
+</DinhNghia>
+
+<TinhChat tieu_de="cấu trúc của các chữ số chắc">
+
+Nếu $\beta_i$ là chữ số chắc thì mọi chữ số có nghĩa bên trái nó (ở hàng $10^k$, $k > i$) cũng chắc,
+vì $\Delta_a \le \omega 10^i < \omega 10^k$. Do đó sai số tuyệt đối chia các chữ số có nghĩa của $a$
+thành hai phần: bên trái là các chữ số chắc, bên phải là các chữ số không chắc.
+
+</TinhChat>
+
+<DinhLy tieu_de="số chữ số chắc và sai số tương đối">
+
+Giả sử $a \ne 0$ có chữ số có nghĩa đầu tiên là $\alpha_1$ (một chữ số từ 1 đến 9).
+
+1. Nếu $a$ có $n$ chữ số chắc theo nghĩa hẹp thì $\delta_a \le \dfrac{1}{2\alpha_1 \cdot 10^{\,n-1}}$.
+2. Ngược lại, nếu $\delta_a \le \dfrac{1}{2(\alpha_1 + 1)\cdot 10^{\,n-1}}$ thì $a$ có ít nhất $n$
+   chữ số chắc theo nghĩa hẹp.
+
+</DinhLy>
+
+Ý nghĩa: **số chữ số chắc đo độ chính xác tương đối**, không phụ thuộc vị trí dấu phẩy. Số $0{,}00314$
+và số $314$ cùng có 3 chữ số chắc thì có độ chính xác tương đối như nhau. (Chứng minh ở bài tập 9.)
+
+### Cách viết số gần đúng
+
+Có hai cách:
+
+1. Viết kèm sai số: $A = a \pm \Delta_a$ hoặc $A = a(1 \pm \delta_a)$.
+2. Viết theo quy ước **mọi chữ số có nghĩa đều chắc**. Khi đó $9$ và $9{,}00$ là hai thông tin rất
+   khác nhau: $9$ nghĩa là sai số tới $0{,}5$, còn $9{,}00$ nghĩa là sai số không quá $0{,}005$.
+
+Trong các bước tính trung gian, nên giữ thêm **một hoặc hai chữ số không chắc**: nếu cắt ngay ở chữ
+số chắc cuối cùng thì sai số làm tròn cộng thêm có thể làm chữ số đó mất tính chắc (xem ví dụ 2).
+
+### Các nguồn gốc của sai số
+
+- **Sai số giả thiết (mô hình):** khi mô tả hiện tượng thực bằng mô hình toán đã phải đơn giản hoá
+  (bỏ qua ma sát, giả sử dữ liệu độc lập…).
+- **Sai số số liệu:** dữ liệu đầu vào đo đạc hoặc thu thập có sai số.
+- **Sai số phương pháp:** thay bài toán khó bằng bài toán dễ tính, ví dụ thay tổng vô hạn
+  $e = \sum_{k \ge 0} 1/k!$ bằng tổng hữu hạn, thay tích phân bằng tổng diện tích hình thang. Phần
+  lớn môn học là đánh giá loại sai số này.
+- **Sai số tính toán (làm tròn):** mỗi phép tính trên máy hay trên giấy đều làm tròn kết quả.
+
+## Ví dụ
+
+<ViDu tieu_de="sai số của 3,14 khi thay cho π">
+
+Lấy $a = 3{,}14$ thay cho $A = \pi = 3{,}14159265\ldots$ Tìm một sai số tuyệt đối và sai số tương đối
+của $a$; $a$ có bao nhiêu chữ số chắc?
+
+**Lời giải.** Vì $3{,}14 < \pi < 3{,}1416$ nên $|\pi - 3{,}14| < 0{,}0016$. Có thể lấy
+$\Delta_a = 0{,}0016$. (Lấy $\Delta_a = 0{,}01$ cũng đúng, vì $\pi < 3{,}15$, nhưng thô hơn nhiều.)
+
+Sai số tương đối: $\delta_a = \dfrac{0{,}0016}{3{,}14} \approx 0{,}00051 = 0{,}051\%$ (làm tròn lên).
+
+Chữ số chắc (nghĩa hẹp):
+
+| chữ số | hàng | $\tfrac12 \cdot 10^i$ | so với $\Delta_a = 0{,}0016$ | |
+|---|---|---|---|---|
+| 3 | $10^0$ | $0{,}5$ | $0{,}0016 \le 0{,}5$ | chắc |
+| 1 | $10^{-1}$ | $0{,}05$ | $0{,}0016 \le 0{,}05$ | chắc |
+| 4 | $10^{-2}$ | $0{,}005$ | $0{,}0016 \le 0{,}005$ | chắc |
+
+Vậy cả 3 chữ số của $3{,}14$ đều chắc. Kiểm tra lại bằng định lý: $\alpha_1 = 3$, $n = 3$ cho
+$\delta_a \le \frac{1}{2\cdot 3 \cdot 100} \approx 0{,}17\%$, phù hợp với $0{,}051\%$.
+
+</ViDu>
+
+<ViDu tieu_de="làm tròn có thể làm mất chữ số chắc">
+
+Cho $a = 2{,}71828$ là số gần đúng của $e$ với $\Delta_a = 0{,}00042$.
+
+a) Xác định các chữ số chắc của $a$.
+
+b) Làm tròn $a$ tới chữ số chắc cuối cùng. Chữ số đó còn chắc không? Nếu không, nên viết $a$ thế nào?
+
+**Lời giải.**
+
+a) So $\Delta_a = 0{,}00042$ với $\tfrac12 10^i$: hàng $10^{-3}$ có $0{,}0005 \ge 0{,}00042$ nên chữ
+số $8$ (thứ tư) chắc; hàng $10^{-4}$ có $0{,}00005 < 0{,}00042$ nên chữ số $2$ (thứ năm) không chắc.
+Vậy $2, 7, 1, 8$ là chắc; $2, 8$ cuối là không chắc.
+
+b) Làm tròn tới hàng $10^{-3}$: $\bar a = 2{,}718$, sai số làm tròn $\theta = 0{,}00028$. Sai số mới
+$\Delta_{\bar a} = 0{,}00042 + 0{,}00028 = 0{,}0007 > 0{,}0005$, nên chữ số $8$ của $2{,}718$
+**không còn chắc**: $2{,}718$ chỉ có 3 chữ số chắc.
+
+Nếu làm tròn tới hàng $10^{-4}$: $\bar a = 2{,}7183$, $\theta = 0{,}00002$,
+$\Delta = 0{,}00044 \le 0{,}0005$: vẫn có 4 chữ số chắc $2, 7, 1, 8$ và một chữ số không chắc $3$.
+Đó là lý do nên giữ lại một chữ số không chắc khi ghi kết quả trung gian.
+
+</ViDu>
+
+<ViDu tieu_de="từ sai số tương đối tới số chữ số chắc">
+
+Một đại lượng được tính ra $a = 48{,}372$ với sai số tương đối $\delta_a = 0{,}05\%$. Tìm $\Delta_a$,
+các chữ số chắc, và cách viết gọn $a$ mà không làm mất chữ số chắc.
+
+**Lời giải.** $\Delta_a = |a|\,\delta_a = 48{,}372 \cdot 0{,}0005 = 0{,}024186 \le 0{,}0242$.
+
+- Hàng $10^{-1}$: $0{,}05 \ge 0{,}0242$, chữ số $3$ chắc.
+- Hàng $10^{-2}$: $0{,}005 < 0{,}0242$, chữ số $7$ không chắc.
+
+Vậy $a$ có 3 chữ số chắc $4, 8, 3$.
+
+Viết gọn thành $48{,}4$? Sai số làm tròn $0{,}028$, sai số mới $0{,}0242 + 0{,}028 = 0{,}0522 > 0{,}05$:
+chữ số $4$ ở hàng $10^{-1}$ mất tính chắc. Viết $48{,}37$: sai số làm tròn $0{,}002$, sai số mới
+$0{,}0262 \le 0{,}05$, các chữ số $4, 8, 3$ vẫn chắc. Vậy viết $A \approx 48{,}37$ (chữ số $7$ không
+chắc), hoặc đầy đủ $A = 48{,}37 \pm 0{,}03$.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh độ chính xác của hai phép đo">
+
+Đo chiều dài một sân bóng được $L = 105{,}0 \pm 0{,}1\,\mathrm{m}$, đo đường kính một sợi dây được
+$d = 2{,}4 \pm 0{,}1\,\mathrm{mm}$. Phép đo nào chính xác hơn?
+
+**Lời giải.** Không thể so $0{,}1\,\mathrm{m}$ với $0{,}1\,\mathrm{mm}$ để kết luận, phải so sai số
+tương đối: $\delta_L = 0{,}1/105 \approx 0{,}095\%$, còn $\delta_d = 0{,}1/2{,}4 \approx 4{,}2\%$.
+Phép đo sân bóng chính xác hơn khoảng 44 lần, dù sai số tuyệt đối của nó lớn gấp 1000 lần.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Số $0{,}0030140$ có bao nhiêu chữ số có nghĩa?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Ba số $0$ đứng trước chữ số $3$ (gồm $0$ trước dấu phẩy và hai số $0$ sau dấu phẩy) chỉ
+dùng để định vị dấu phẩy nên không có nghĩa.
+
+**Bước 2.** Kể từ chữ số $3$ trở đi: $3, 0, 1, 4, 0$. Số $0$ nằm giữa $3$ và $1$ có nghĩa; số $0$
+cuối cùng của phần thập phân cũng có nghĩa (cho biết số được ghi tới hàng $10^{-7}$).
+
+Vậy có **5** chữ số có nghĩa.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Làm tròn $a = 3{,}14159$ tới 3 chữ số sau dấu phẩy, ghi kết quả $\bar a$ và một sai số làm tròn
+$\theta_a$.
+
+<DapSo gia_tri="3,142" />
+
+<LoiGiai>
+
+**Bước 1.** Giữ tới hàng $10^{-3}$ (chữ số $1$). Phần bị bỏ là $0{,}00059$, lớn hơn
+$0{,}5\cdot 10^{-3} = 0{,}0005$, nên tăng chữ số hàng $10^{-3}$ thêm 1.
+
+**Bước 2.** $\bar a = 3{,}142$, và $\theta_a = |3{,}14159 - 3{,}142| = 0{,}00041$ (đúng là
+$\le 0{,}0005$ như lý thuyết).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $a = 12{,}537$ với $\Delta_a = 0{,}004$. Số $a$ có bao nhiêu chữ số chắc theo nghĩa hẹp?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Lập bảng so sánh $\Delta_a = 0{,}004$ với $\tfrac12 \cdot 10^i$:
+
+| chữ số | 1 | 2 | 5 | 3 | 7 |
+|---|---|---|---|---|---|
+| hàng $10^i$ | $10^1$ | $10^0$ | $10^{-1}$ | $10^{-2}$ | $10^{-3}$ |
+| $\tfrac12 10^i$ | $5$ | $0{,}5$ | $0{,}05$ | $0{,}005$ | $0{,}0005$ |
+| chắc? | có | có | có | có ($0{,}004 \le 0{,}005$) | không |
+
+**Bước 2.** Vậy $a$ có **4** chữ số chắc: $1, 2, 5, 3$. (Theo nghĩa rộng cũng là 4, vì
+$0{,}004 > 1 \cdot 10^{-3}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Đo chiều dài một cây cầu được $1200 \pm 0{,}5\,\mathrm{m}$; đo bề dày một tấm kính được
+$4 \pm 0{,}1\,\mathrm{mm}$. Khẳng định nào đúng?
+
+<TracNghiem
+  lua_chon={[
+    'Phép đo bề dày kính chính xác hơn vì sai số tuyệt đối nhỏ hơn.',
+    'Phép đo cây cầu chính xác hơn vì sai số tương đối nhỏ hơn.',
+    'Hai phép đo chính xác như nhau vì đều chỉ sai một đơn vị nhỏ nhất của dụng cụ.',
+    'Không so sánh được vì hai đại lượng khác đơn vị.',
+  ]}
+  dung={1}
+/>
+
+<LoiGiai>
+
+**Bước 1.** Sai số tuyệt đối có đơn vị nên không dùng để so sánh hai phép đo khác loại. Tính sai số
+tương đối: cây cầu $\delta = 0{,}5/1200 \approx 0{,}042\%$; tấm kính $\delta = 0{,}1/4 = 2{,}5\%$.
+
+**Bước 2.** $0{,}042\% < 2{,}5\%$ nên phép đo cây cầu chính xác hơn (khoảng 60 lần). Phương án D sai
+vì sai số tương đối không có đơn vị nên luôn so sánh được. Chọn **B**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Số $a = 0{,}0523$ được viết theo quy ước mọi chữ số có nghĩa đều chắc (nghĩa hẹp). Tìm sai số tuyệt
+đối giới hạn $\Delta_a$ lớn nhất tương ứng và sai số tương đối $\delta_a$ (ghi dạng số thập phân).
+
+<DapSo gia_tri="0,000956" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1.** Chữ số chắc cuối cùng là $3$ ở hàng $10^{-4}$. Quy ước "mọi chữ số có nghĩa đều chắc"
+nghĩa là $\Delta_a \le \tfrac12 \cdot 10^{-4} = 0{,}00005$.
+
+**Bước 2.** $\delta_a = \dfrac{0{,}00005}{0{,}0523} \approx 0{,}000956 \approx 0{,}096\%$.
+
+**Kiểm tra bằng định lý:** $\alpha_1 = 5$, $n = 3$ cho $\delta_a \le \frac{1}{2 \cdot 5 \cdot 100} = 0{,}1\%$, phù hợp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Đo một đại lượng nhiều lần, người ta chỉ biết chắc giá trị đúng $A$ nằm trong đoạn
+$[3{,}2415;\ 3{,}2465]$. Hãy chọn số gần đúng $a$ sao cho sai số tuyệt đối nhỏ nhất, cho biết
+$\Delta_a$ và số chữ số chắc của $a$.
+
+<DapSo gia_tri="0,0025" />
+
+<LoiGiai>
+
+**Bước 1.** Với $a$ bất kỳ, sai số tuyệt đối nhỏ nhất bảo đảm được là khoảng cách từ $a$ tới đầu mút
+xa hơn của đoạn. Khoảng cách này nhỏ nhất khi $a$ là trung điểm:
+$a = \dfrac{3{,}2415 + 3{,}2465}{2} = 3{,}244$, và $\Delta_a = \dfrac{3{,}2465 - 3{,}2415}{2} = 0{,}0025$.
+
+**Bước 2.** Chữ số chắc: hàng $10^{-2}$ có $0{,}005 \ge 0{,}0025$ nên chữ số $4$ (thứ ba) chắc; hàng
+$10^{-3}$ có $0{,}0005 < 0{,}0025$ nên chữ số $4$ cuối không chắc. Vậy $a = 3{,}244$ có **3** chữ số
+chắc ($3, 2, 4$) và $\Delta_a = 0{,}0025$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Biết $e = 2{,}7182818\ldots$ Lấy $a = 2{,}7183$.
+
+a) Chứng tỏ mọi chữ số của $a$ đều chắc.
+
+b) Nếu làm tròn tiếp $a$ thành $\bar a = 2{,}718$ (và chỉ biết $\Delta_a = 0{,}00002$, không dùng giá
+trị thật của $e$), $\bar a$ có bao nhiêu chữ số chắc?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 (câu a).** $|e - 2{,}7183| = 0{,}0000182\ldots \le 0{,}00002$. Chữ số cuối ở hàng $10^{-4}$
+và $0{,}00002 \le \tfrac12 10^{-4} = 0{,}00005$, nên chữ số cuối chắc, kéo theo mọi chữ số bên trái
+cũng chắc: cả 5 chữ số chắc.
+
+**Bước 2 (câu b).** Sai số làm tròn $\theta = |2{,}7183 - 2{,}718| = 0{,}0003$. Sai số mới
+$\Delta_{\bar a} = 0{,}00002 + 0{,}0003 = 0{,}00032 \le 0{,}0005 = \tfrac12 10^{-3}$.
+
+**Bước 3.** Vậy chữ số cuối $8$ (hàng $10^{-3}$) vẫn chắc: $\bar a$ có **4** chữ số chắc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một số gần đúng có chữ số có nghĩa đầu tiên là $7$. Theo phần 1 của định lý về số chữ số chắc, cần ít
+nhất bao nhiêu chữ số chắc (nghĩa hẹp) để bảo đảm sai số tương đối không vượt quá $0{,}01\%$?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Với $n$ chữ số chắc, định lý cho $\delta_a \le \dfrac{1}{2 \cdot 7 \cdot 10^{n-1}}$. Ta
+cần vế phải $\le 10^{-4}$.
+
+**Bước 2.** $\dfrac{1}{14 \cdot 10^{n-1}} \le 10^{-4} \iff 10^{n-1} \ge \dfrac{10^4}{14} \approx 714{,}3
+\iff n - 1 \ge \log_{10} 714{,}3 \approx 2{,}85$.
+
+**Bước 3.** $n$ nguyên nên $n \ge 4$. Kiểm tra: $n = 3$ cho chặn $\frac{1}{1400} \approx 0{,}071\%$
+(chưa đủ), $n = 4$ cho $\frac{1}{14000} \approx 0{,}0071\% \le 0{,}01\%$. Cần **4** chữ số chắc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh định lý về số chữ số chắc và sai số tương đối (cả hai phần).
+
+<LoiGiai>
+
+**Thiết lập.** Viết $|a| = \alpha_1 10^m + \alpha_2 10^{m-1} + \dots$ với $\alpha_1 \in \{1,\dots,9\}$
+là chữ số có nghĩa đầu tiên (ở hàng $10^m$). Khi đó
+$$
+\alpha_1 10^m \le |a| < (\alpha_1 + 1)10^m .
+$$
+Chữ số có nghĩa thứ $n$ nằm ở hàng $10^{m-n+1}$.
+
+**Phần 1.** $a$ có $n$ chữ số chắc nghĩa hẹp nghĩa là chữ số thứ $n$ chắc:
+$\Delta_a \le \tfrac12 10^{m-n+1}$. Chia cho $|a| \ge \alpha_1 10^m$:
+$$
+\delta_a = \frac{\Delta_a}{|a|} \le \frac{\tfrac12 10^{m-n+1}}{\alpha_1 10^m} = \frac{1}{2\alpha_1 10^{n-1}} .
+$$
+
+**Phần 2.** Giả sử $\delta_a \le \dfrac{1}{2(\alpha_1+1)10^{n-1}}$. Dùng $|a| < (\alpha_1+1)10^m$:
+$$
+\Delta_a = |a|\,\delta_a < (\alpha_1 + 1)10^m \cdot \frac{1}{2(\alpha_1+1)10^{n-1}} = \tfrac12 10^{m-n+1} .
+$$
+Vậy chữ số thứ $n$ (hàng $10^{m-n+1}$) là chữ số chắc, kéo theo $n$ chữ số đầu đều chắc.
+
+**Nhận xét.** Hai chặn chỉ khác nhau ở $\alpha_1$ và $\alpha_1+1$: số chữ số chắc và $\log_{10}$ của
+sai số tương đối gần như tương đương. Đó là lý do người ta nói "sai số tương đối $10^{-k}$" và "khoảng
+$k$ chữ số đúng" như hai cách nói cùng một ý.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đếm số 0 đứng đầu là chữ số có nghĩa">
+
+$0{,}0052$ chỉ có 2 chữ số có nghĩa ($5$ và $2$), không phải 5. Ngược lại, số $0$ ở cuối phần thập
+phân như trong $2{,}50$ **có** nghĩa: $2{,}50$ có 3 chữ số có nghĩa và nói rằng sai số không quá
+$0{,}005$, khác hẳn $2{,}5$.
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn rồi quên cộng sai số làm tròn">
+
+Sau khi làm tròn $a$ thành $\bar a$, sai số là $\Delta_a + \theta_a$ chứ không còn là $\Delta_a$.
+Bỏ qua $\theta_a$ dẫn tới khai báo thừa chữ số chắc (ví dụ 2 và 3 ở trên).
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn sai số xuống">
+
+$\Delta_a$ là **chặn trên** nên chỉ được làm tròn lên: $\Delta_a = 0{,}02418$ thì ghi $0{,}0242$ hoặc
+$0{,}025$, không ghi $0{,}024$.
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn nhiều lần liên tiếp">
+
+Làm tròn $2{,}3448$ tới 2 chữ số thập phân cho $2{,}34$. Nhưng nếu làm tròn từng bậc
+$2{,}3448 \to 2{,}345 \to 2{,}35$ thì được kết quả sai. Luôn làm tròn **một lần** từ số gốc.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm số chữ số thập phân với số chữ số chắc">
+
+"Lấy kết quả với 4 chữ số thập phân" (yêu cầu thường gặp trong đề) không có nghĩa kết quả có 4 chữ số
+thập phân chắc. Số chữ số chắc do sai số quyết định, phải tính riêng.
+
+</SaiLam>

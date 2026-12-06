@@ -1,0 +1,490 @@
+---
+mo_ta: Hệ số dấu phẩy động, chuẩn IEEE 754, epsilon máy và sai số làm tròn đơn vị; phép toán trên máy; hiện tượng mất chữ số có nghĩa và các cách viết lại công thức; số điều kiện của bài toán và tính ổn định của thuật toán.
+thoi_luong: 80
+nguon:
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 1, mục 1.1 Accuracy (phần số máy và làm tròn), tr. 1–9"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 1 (Essential Python và số dấu phẩy động), phần biểu diễn nhị phân và epsilon máy"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 2 Numerics and Error Analysis"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần IEEE double precision ở đầu sách"
+  - tai_lieu: giai-tich-so-umd-amsc460-gk1-2019
+    vi_tri: "Câu 2 (Thực chiến, bản dịch)"
+cap_nhat: 2026-12-06
+---
+
+import MatChuSo from '../../../../components/tuong-tac/giai-tich-so/MatChuSo.tsx';
+
+## Trực giác
+
+Gõ `0.1 + 0.2` vào Python và bạn nhận được `0.30000000000000004`. Máy tính không "tính sai": nó
+không thể lưu chính xác số $0{,}1$, vì $0{,}1$ trong hệ nhị phân là một phân số vô hạn tuần hoàn
+$0{,}0001100110011\ldots_2$, giống như $1/3 = 0{,}333\ldots$ trong hệ thập phân. Máy chỉ giữ một số hữu
+hạn chữ số (với kiểu `double` là 53 chữ số nhị phân, khoảng 16 chữ số thập phân), phần còn lại bị làm
+tròn.
+
+Hình dung các số máy như các vạch trên một cây thước **co giãn**: quanh số $1$ các vạch cách nhau
+khoảng $2 \cdot 10^{-16}$, quanh số $10^{6}$ cách nhau khoảng $10^{-10}$. Khoảng cách tuyệt đối thay
+đổi, nhưng khoảng cách **tương đối** gần như không đổi. Vì vậy mọi phép toán trên máy có sai số
+tương đối rất nhỏ, cỡ $10^{-16}$.
+
+Tai hoạ chỉ xảy ra khi ta **trừ hai số gần bằng nhau**: các chữ số giống nhau ở đầu triệt tiêu, chỉ
+còn lại phần đuôi, đúng phần đã bị làm tròn. Đó là **mất chữ số có nghĩa**. Bài trước đã thấy điều
+này trên giấy; bài này xem nó trên máy và học cách viết lại công thức để tránh.
+
+Với người làm dữ liệu, chuyện này rất thực tế: tính phương sai bằng công thức
+$\overline{x^2} - \bar x^2$ với dữ liệu có trung bình lớn, hàm `softmax` tràn số với đầu vào lớn, hay
+`log(1 + p)` khi $p$ cực nhỏ đều là những chỗ hay hỏng vì dấu phẩy động.
+
+## Minh hoạ tương tác
+
+Mỗi phép toán ở đây được làm tròn về $t$ chữ số có nghĩa (một "máy tính thập phân $t$ chữ số").
+Đồ thị vẽ sai số tương đối của hai công thức **tương đương về mặt toán học** theo $x$, cả hai trục
+thang log.
+
+- Với $\dfrac{1 - \cos x}{x^2}$, $t = 4$: kéo $x$ nhỏ dần. Công thức trực tiếp (đỏ) cho kết quả $0$ khi
+  $x \le 0{,}01$ (sai $100\%$) và sai lớn trên cả khoảng $x < 0{,}1$, trong khi công thức $2\sin^2(x/2)/x^2$ (xanh) vẫn chính xác.
+- Tăng $t$ lên $8$, $12$, $15$: vùng hỏng của công thức trực tiếp lùi về phía $x$ nhỏ hơn nhưng không
+  biến mất. Máy tính `double` tương ứng $t \approx 16$.
+- Chọn ví dụ $\sqrt{x+1} - \sqrt x$: lần này hỏng khi $x$ **lớn**.
+
+<MatChuSo client:visible vi_du="1-cos" t={4} x={0.01} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hệ số dấu phẩy động">
+
+Cho cơ số $\beta \ge 2$, số chữ số $t \ge 1$ và khoảng số mũ $[L; U]$. **Số dấu phẩy động (chuẩn hoá)**
+là số dạng
+$$
+x = \pm\, (0{,}d_1 d_2 \ldots d_t)_\beta \cdot \beta^{e}
+= \pm \Big(\frac{d_1}{\beta} + \frac{d_2}{\beta^2} + \dots + \frac{d_t}{\beta^t}\Big)\beta^{e},
+$$
+với các chữ số $d_i \in \{0, 1, \dots, \beta - 1\}$, $d_1 \ne 0$ và $L \le e \le U$ (cùng với số $0$).
+Phần $0{,}d_1\ldots d_t$ gọi là **phần định trị**, $e$ là **số mũ**.
+
+Với số thực $x$ nằm trong miền biểu diễn, $\mathrm{fl}(x)$ là số dấu phẩy động **gần $x$ nhất** (làm tròn
+gần nhất). Số $|x|$ lớn hơn số máy lớn nhất gây **tràn trên** (overflow); $|x|$ nhỏ hơn số dương nhỏ
+nhất gây **tràn dưới** (underflow).
+
+</DinhNghia>
+
+<DinhLy tieu_de="sai số làm tròn tương đối bị chặn">
+
+Nếu $x \ne 0$ nằm trong miền biểu diễn thì
+$$
+\mathrm{fl}(x) = x(1 + \varepsilon), \qquad |\varepsilon| \le u = \tfrac12 \beta^{1-t}.
+$$
+Số $u$ gọi là **sai số làm tròn đơn vị**. Số $\varepsilon_M = \beta^{1-t} = 2u$ gọi là **epsilon máy**:
+khoảng cách từ $1$ tới số máy kế tiếp lớn hơn $1$.
+
+</DinhLy>
+
+Định lý nói: **mọi số máy có sai số tương đối không quá $u$**, bất kể lớn hay nhỏ. Đó chính là "số chữ
+số chắc cố định" của bài 1.1: hệ thập phân $t$ chữ số cho khoảng $t$ chữ số chắc. (Chứng minh: bài tập 10.)
+
+<DinhNghia tieu_de="chuẩn IEEE 754 độ chính xác kép (double)">
+
+Kiểu `double` (Python `float`, NumPy `float64`) dùng 64 bit: 1 bit dấu $s$, 11 bit số mũ (lưu dạng
+**lệch** $E = e + 1023$), 52 bit phần lẻ $f$. Số chuẩn hoá có giá trị
+$$
+x = (-1)^s \cdot (1{,}f)_2 \cdot 2^{E - 1023}.
+$$
+Chữ số $1$ đứng trước dấu phẩy không lưu (bit ẩn), nên có $t = 53$ chữ số nhị phân. Khi đó
+$\varepsilon_M = 2^{-52} \approx 2{,}22 \cdot 10^{-16}$, $u = 2^{-53} \approx 1{,}11 \cdot 10^{-16}$; số lớn
+nhất khoảng $1{,}8 \cdot 10^{308}$, số chuẩn hoá dương nhỏ nhất $2^{-1022} \approx 2{,}2 \cdot 10^{-308}$.
+Kiểu `float32` (độ chính xác đơn, hay dùng trong học sâu) có 1 + 8 + 23 bit, $\varepsilon_M = 2^{-23}
+\approx 1{,}19 \cdot 10^{-7}$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="phép toán trên máy">
+
+Chuẩn IEEE 754 bảo đảm: với $\circ \in \{+, -, \times, /\}$ và hai số máy $x, y$,
+$$
+\mathrm{fl}(x \circ y) = (x \circ y)(1 + \varepsilon), \qquad |\varepsilon| \le u ,
+$$
+tức là mỗi phép toán cho kết quả đúng rồi làm tròn **một lần**. Nhưng các luật quen thuộc có thể sai:
+phép cộng trên máy **không kết hợp** ($(a + b) + c \ne a + (b + c)$ nói chung), và $x + y = x$ có thể
+xảy ra với $y \ne 0$ khi $|y| < u|x|$ (số nhỏ bị "nuốt").
+
+</TinhChat>
+
+<DinhLy tieu_de="mất chữ số có nghĩa">
+
+Giả sử $\tilde x = x(1 + \varepsilon_1)$, $\tilde y = y(1 + \varepsilon_2)$ với $|\varepsilon_i| \le u$ và
+$x \ne y$. Khi đó phép trừ (dù thực hiện chính xác) cho
+$$
+\frac{|(\tilde x - \tilde y) - (x - y)|}{|x - y|} \le u \cdot \frac{|x| + |y|}{|x - y|} .
+$$
+
+</DinhLy>
+
+Thừa số $\dfrac{|x| + |y|}{|x - y|}$ là hệ số khuếch đại: khi $x \approx y$ nó rất lớn. Nếu $x$ và $y$
+trùng nhau $k$ chữ số đầu thì $|x - y| \approx 10^{-k}|x|$ và kết quả mất khoảng $k$ chữ số chắc.
+Chứng minh: tử số bằng $|x\varepsilon_1 - y\varepsilon_2| \le u(|x| + |y|)$.
+
+### Các cách tránh mất chữ số
+
+| Biểu thức nguy hiểm | Khi nào | Viết lại |
+|---|---|---|
+| $\sqrt{x+1} - \sqrt{x}$ | $x$ lớn | $\dfrac{1}{\sqrt{x+1} + \sqrt{x}}$ (nhân liên hợp) |
+| $1 - \cos x$ | $x$ nhỏ | $2\sin^2\dfrac{x}{2}$ (công thức lượng giác) |
+| $e^x - 1$ | $x$ nhỏ | $x + \dfrac{x^2}{2} + \dfrac{x^3}{6} + \dots$ (Taylor), hay hàm `expm1` |
+| $\ln(1 + x)$ | $x$ nhỏ | $x - \dfrac{x^2}{2} + \dots$, hay hàm `log1p` |
+| nghiệm $\dfrac{-b + \sqrt{b^2 - 4ac}}{2a}$ | $b > 0$, $b^2 \gg 4ac$ | $x_1 = \dfrac{-b - \sqrt{b^2-4ac}}{2a}$, rồi $x_2 = \dfrac{c}{a x_1}$ (Viète) |
+| $\overline{x^2} - \bar x^2$ (phương sai) | trung bình lớn so với độ lệch | $\dfrac1n\sum (x_i - \bar x)^2$ |
+
+<DinhNghia tieu_de="số điều kiện của bài toán, ổn định của thuật toán">
+
+1. Với bài toán tính $y = f(x)$, **số điều kiện (tương đối)** tại $x$ là
+   $$
+   \kappa_f(x) = \left|\frac{x f'(x)}{f(x)}\right| ,
+   $$
+   xấp xỉ tỉ số "sai số tương đối của đầu ra / sai số tương đối của đầu vào". Bài toán có $\kappa$ lớn
+   gọi là **điều kiện xấu** (ill-conditioned): mọi thuật toán đều khó cho kết quả chính xác.
+2. Một **thuật toán** gọi là **ổn định** nếu sai số làm tròn sinh ra trong quá trình tính không bị
+   khuếch đại quá mức so với sai số không thể tránh do điều kiện của bài toán; ngược lại là **không
+   ổn định**.
+
+</DinhNghia>
+
+Phân biệt hai thứ này rất quan trọng. $\sqrt{x+1} - \sqrt x$ với $x$ lớn là bài toán **điều kiện tốt**
+($\kappa \approx \tfrac12$) nhưng công thức trực tiếp là thuật toán **không ổn định**; viết lại công thức là
+chữa được. Còn $f(x) = x - 1$ tại $x \approx 1$ có $\kappa = |x/(x-1)|$ rất lớn: bản thân bài toán nhạy,
+không công thức nào cứu được nếu $x$ đã có sai số.
+
+## Ví dụ
+
+<ViDu tieu_de="vì sao 0,1 + 0,2 khác 0,3 trên máy">
+
+Đổi $0{,}1$ sang nhị phân bằng cách nhân 2 liên tiếp và lấy phần nguyên:
+$0{,}1 \to 0{,}2 \to 0{,}4 \to 0{,}8 \to 1{,}6 \to 1{,}2 \to 0{,}4 \to \dots$, cho các chữ số
+$0, 0, 0, 1, 1, 0, 0, 1, 1, \ldots$ Vậy $0{,}1 = 0{,}000110011001100\ldots_2$ tuần hoàn vô hạn. Máy cắt
+ở 53 chữ số có nghĩa nên lưu một số hơi khác $0{,}1$ (sai tương đối $\le u \approx 1{,}1 \cdot 10^{-16}$). Tương
+tự cho $0{,}2$ và $0{,}3$. Tổng của hai số đã làm tròn, lại làm tròn thêm một lần, rơi vào số máy kế bên
+số máy gần $0{,}3$ nhất: $0{,}30000000000000004$.
+
+Bài học: **không so sánh bằng `==` hai số thực tính ra**; dùng `abs(a - b) <= tol * max(abs(a), abs(b))`
+(hàm `math.isclose`, `numpy.isclose`).
+
+</ViDu>
+
+<ViDu tieu_de="(1 − cos x)/x² trên máy 4 chữ số">
+
+Tính $f(x) = \dfrac{1 - \cos x}{x^2}$ tại $x = 0{,}01$ trên máy thập phân $t = 4$ chữ số. Giá trị đúng
+$\approx 0{,}4999958$.
+
+**Công thức trực tiếp.** $\cos(0{,}01) = 0{,}99995000\ldots$; làm tròn 4 chữ số: $1{,}000$. Vậy
+$1 - \cos x \to 1{,}000 - 1{,}000 = 0$, và $f \approx 0$: sai $100\%$. Mọi chữ số chắc của $\cos x$ đã
+triệt tiêu trong phép trừ.
+
+**Công thức biến đổi.** $1 - \cos x = 2\sin^2\frac x2$: $\sin(0{,}005) \approx 0{,}004999979 \to 0{,}005000$;
+bình phương $0{,}00002500$, nhân 2: $0{,}00005000$; chia cho $x^2 = 0{,}0001$: $0{,}5000$. Sai số tương
+đối khoảng $0{,}0008\%$. Không có phép trừ hai số gần nhau nào.
+
+</ViDu>
+
+<ViDu tieu_de="nghiệm nhỏ của phương trình bậc hai">
+
+Giải $x^2 - 56x + 1 = 0$ trên máy 4 chữ số. Nghiệm đúng $x = 28 \pm \sqrt{783}$, tức
+$x_1 \approx 55{,}98214$, $x_2 \approx 0{,}0178628$.
+
+**Công thức thông thường.** $\sqrt{783} = 27{,}98213\ldots \to 27{,}98$. Nghiệm lớn
+$x_1 = 28 + 27{,}98 = 55{,}98$ (tốt). Nghiệm nhỏ $x_2 = 28 - 27{,}98 = 0{,}02$: sai khoảng $12\%$, chỉ còn
+1 chữ số có nghĩa và chữ số đó cũng sai.
+
+**Dùng định lý Viète.** $x_1 x_2 = c/a = 1$ nên $x_2 = 1 / x_1 = 1/55{,}98 \approx 0{,}01786$: sai tương
+đối khoảng $0{,}02\%$, đủ 4 chữ số chắc.
+
+Quy tắc: với $b^2 \gg 4ac$, tính nghiệm có trị tuyệt đối lớn bằng công thức không có phép trừ (cộng hai
+số cùng dấu), rồi suy nghiệm kia từ tích hai nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="epsilon máy bằng thực nghiệm">
+
+Thuật toán: bắt đầu với $e = 1$, chừng nào $1 + e/2 > 1$ (tính trên máy) thì chia đôi $e$. Kết thúc
+thu được $e = 2^{-52} \approx 2{,}22 \cdot 10^{-16}$ với `double`, đúng bằng $\varepsilon_M$. Trong
+Python: `numpy.finfo(float).eps`. Thư viện minh hoạ của trang này có cài thuật toán đó kèm test đối chiếu
+với $2^{-52}$.
+
+Hệ quả thực tế: với `double`, $1 + 10^{-17} = 1$ trên máy. Cộng hàng triệu số nhỏ vào một số lớn từng
+số một có thể không làm thay đổi gì: nên cộng các số nhỏ với nhau trước.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Một máy tính thập phân ($\beta = 10$) lưu $t = 4$ chữ số có nghĩa và làm tròn gần nhất. Sai số làm tròn
+đơn vị $u$ bằng bao nhiêu?
+
+<DapSo gia_tri="0,0005" />
+
+<LoiGiai>
+
+**Bước 1.** Công thức $u = \tfrac12 \beta^{1 - t}$.
+
+**Bước 2.** $u = \tfrac12 \cdot 10^{1 - 4} = \tfrac12 \cdot 10^{-3} = 0{,}0005$. Nghĩa là mọi số lưu trên
+máy này có sai số tương đối không quá $0{,}05\%$. (Epsilon máy $\varepsilon_M = 10^{-3}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Viết $13{,}25$ dưới dạng nhị phân chuẩn hoá $(1{,}f)_2 \cdot 2^e$. Số mũ $e$ bằng bao nhiêu?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Phần nguyên $13 = 8 + 4 + 1 = 1101_2$. Phần lẻ $0{,}25 = \tfrac14 = 0{,}01_2$. Vậy
+$13{,}25 = 1101{,}01_2$.
+
+**Bước 2.** Dời dấu phẩy sang trái 3 vị trí: $1101{,}01_2 = 1{,}10101_2 \cdot 2^3$. Số mũ $e = 3$; phần
+lẻ $f = 10101$ (biểu diễn chính xác, không có sai số làm tròn vì $13{,}25$ là phân số có mẫu là luỹ thừa
+của 2).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trên máy thập phân 4 chữ số (làm tròn gần nhất), tính $5678 + 0{,}1234$. Kết quả máy là bao nhiêu?
+
+<DapSo gia_tri="5678" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng đúng $5678{,}1234$ có 8 chữ số có nghĩa.
+
+**Bước 2.** Làm tròn về 4 chữ số có nghĩa (tới hàng đơn vị): phần bị bỏ $0{,}1234 < 0{,}5$, nên kết quả
+máy là $5678$.
+
+Số $0{,}1234$ bị "nuốt" hoàn toàn vì $0{,}1234 < u \cdot 5678 \approx 2{,}8$. Đây là lý do khi cộng nhiều số
+có độ lớn khác nhau, nên cộng các số nhỏ trước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với $x$ rất lớn (ví dụ $x = 10^8$), nên tính $f(x) = \sqrt{x^2 + 1} - x$ bằng biểu thức nào?
+
+<TracNghiem
+  lua_chon={[
+    'Giữ nguyên √(x² + 1) − x vì máy tính double đủ chính xác.',
+    '1 / (√(x² + 1) + x)',
+    'x · (√(1 + 1/x²) − 1)',
+    '√(x² + 1 − x²)',
+  ]}
+  dung={1}
+/>
+
+<LoiGiai>
+
+**Bước 1.** Với $x = 10^8$: $x^2 + 1 = 10^{16} + 1$, mà $1 < u \cdot 10^{16} \approx 1{,}1$, nên trên máy
+$x^2 + 1 = x^2$ và công thức gốc cho $0$ (sai $100\%$; giá trị đúng $\approx \frac{1}{2x} = 5 \cdot 10^{-9}$).
+
+**Bước 2.** Nhân liên hợp: $\sqrt{x^2+1} - x = \dfrac{(x^2 + 1) - x^2}{\sqrt{x^2+1} + x} = \dfrac{1}{\sqrt{x^2+1} + x}$.
+Mẫu số là tổng hai số dương, không mất chữ số.
+
+**Bước 3.** Phương án C vẫn chứa hiệu $\sqrt{1 + 1/x^2} - 1$ của hai số gần nhau; phương án D sai về toán
+học. Chọn **B**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên máy `double`, tính $e^x - 1$ với $x = 10^{-12}$ bằng `exp(x) - 1` thì được khoảng mấy chữ số chắc?
+
+<TracNghiem lua_chon={['Khoảng 16', 'Khoảng 12', 'Khoảng 4', 'Không chữ số nào']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $e^x = 1 + 10^{-12} + \ldots$; máy lưu $e^x$ với sai số tuyệt đối cỡ $u \cdot 1 \approx 10^{-16}$.
+
+**Bước 2.** Sau phép trừ, kết quả $\approx 10^{-12}$ nhưng sai số tuyệt đối vẫn cỡ $10^{-16}$, nên sai số
+tương đối cỡ $10^{-16}/10^{-12} = 10^{-4}$: còn khoảng 4 chữ số chắc. (Hệ số khuếch đại
+$\frac{|e^x| + 1}{|e^x - 1|} \approx 2 \cdot 10^{12}$ nuốt khoảng 12 trong 16 chữ số.)
+
+**Bước 3.** Dùng `math.expm1(x)` hoặc $x + x^2/2$ cho đủ 16 chữ số. Chọn **C**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Giải $x^2 - 98x + 1 = 0$ trên máy thập phân 4 chữ số. Tính nghiệm nhỏ bằng cách tránh mất chữ số
+(ghi 4 chữ số có nghĩa).
+
+<DapSo gia_tri="0,01021" sai_so={0.000006} />
+
+<LoiGiai>
+
+**Bước 1.** $\Delta' = 49^2 - 1 = 2400$, $\sqrt{2400} = 48{,}9898\ldots \to 48{,}99$. (Hoặc với công thức
+đầy đủ: $\sqrt{98^2 - 4} = \sqrt{9600} \to 97{,}98$, chia 2 cũng được $48{,}99$.)
+
+**Bước 2.** Cách "ngây thơ": $x_2 = 49 - 48{,}99 = 0{,}01$, chỉ 1 chữ số có nghĩa, sai khoảng $2\%$.
+
+**Bước 3.** Nghiệm lớn không có phép trừ: $x_1 = 49 + 48{,}99 = 97{,}99$. Theo Viète $x_1x_2 = 1$ nên
+$x_2 = 1/97{,}99 = 0{,}010205\ldots \to 0{,}01021$.
+
+**Bước 4. Kiểm tra.** Nghiệm đúng $x_2 = 49 - \sqrt{2400} \approx 0{,}0102051$; kết quả $0{,}01021$ có 4
+chữ số đúng (sai tương đối $\approx 0{,}05\%$, cỡ $u$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính số điều kiện $\kappa_f(x) = \left|\dfrac{x f'(x)}{f(x)}\right|$ của bài toán $f(x) = x - 1$ tại
+$x = 1{,}001$. Nếu $x$ có sai số tương đối $10^{-6}$ thì kết quả có sai số tương đối khoảng bao nhiêu?
+
+<DapSo gia_tri="1001" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 1$, nên $\kappa_f(x) = \left|\dfrac{x}{x - 1}\right| = \dfrac{1{,}001}{0{,}001} = 1001$.
+
+**Bước 2.** Sai số tương đối đầu ra $\approx \kappa \cdot$ sai số tương đối đầu vào
+$\approx 1001 \cdot 10^{-6} \approx 10^{-3}$: mất khoảng 3 chữ số chắc.
+
+**Bước 3.** Lưu ý: ở đây **bài toán** điều kiện xấu, không phải lỗi thuật toán; nếu $x$ đã mang sai số
+thì không công thức nào lấy lại được các chữ số đã mất. Chỉ có cách đo hoặc lưu trực tiếp $x - 1$ chính
+xác hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cần tính $S = \sum_{k=1}^{N} \dfrac{1}{k^2}$ với $N = 10^7$ bằng `float32`. Nên cộng theo thứ tự
+$k = 1, 2, \ldots, N$ hay $k = N, N-1, \ldots, 1$? Giải thích.
+
+<LoiGiai>
+
+**Bước 1.** Theo thứ tự xuôi, tổng tạm thời nhanh chóng đạt khoảng $1{,}6$. Khi $k$ lớn, số hạng $1/k^2$
+nhỏ hơn $u \cdot 1{,}6$ (với `float32`, $u \approx 6 \cdot 10^{-8}$; chạy thử thì tổng ngừng thay đổi từ $k \approx 4100$) nên bị
+"nuốt": cộng vào không làm tổng thay đổi. Hàng triệu số hạng cuối bị bỏ hết, tổng sai cỡ
+$\sum_{k > 4000} 1/k^2 \approx 2{,}5 \cdot 10^{-4}$ (chạy thử: sai $2{,}1 \cdot 10^{-4}$, còn cộng ngược chỉ sai $3 \cdot 10^{-8}$).
+
+**Bước 2.** Theo thứ tự ngược, ta cộng các số nhỏ với nhau trước; tổng tạm thời luôn cùng cỡ với số hạng
+đang cộng, nên mỗi phép cộng chỉ sai tương đối cỡ $u$. Kết quả chính xác gần tới $u$.
+
+**Kết luận.** Cộng theo thứ tự **từ số nhỏ tới số lớn** ($k = N, \ldots, 1$). Tổng quát: khi cộng nhiều
+số dương, sắp xếp tăng dần (hoặc dùng tổng Kahan, `math.fsum`).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Đặt $I_n = \displaystyle\int_0^1 x^n e^{x-1}\,dx$, $n \ge 0$.
+
+a) Chứng minh $I_0 = 1 - e^{-1}$ và $I_n = 1 - nI_{n-1}$ với $n \ge 1$, và $0 < I_n < \dfrac{1}{n+1}$.
+
+b) Tính $I_{20}$ bằng công thức truy hồi xuôi từ $I_0$ trên máy `double` cho kết quả khoảng $-30$. Giải
+thích vì sao, và đề xuất cách tính ổn định.
+
+<LoiGiai>
+
+**a)** $I_0 = \int_0^1 e^{x-1}dx = 1 - e^{-1}$. Tích phân từng phần với $u = x^n$, $dv = e^{x-1}dx$:
+$I_n = \big[x^n e^{x-1}\big]_0^1 - n\int_0^1 x^{n-1}e^{x-1}dx = 1 - nI_{n-1}$. Vì
+$0 < e^{x-1} \le 1$ trên $[0;1]$ (và $< 1$ khi $x < 1$) nên $0 < I_n < \int_0^1 x^n dx = \frac{1}{n+1}$.
+
+**b) Phân tích sai số.** Máy lưu $\tilde I_0 = I_0 + \varepsilon$ với $|\varepsilon| \approx 10^{-17}$. Gọi
+$e_n = \tilde I_n - I_n$; trừ hai công thức truy hồi được $e_n = -n\,e_{n-1}$, nên
+$|e_n| = n!\,|\varepsilon|$. Với $n = 20$: $20! \approx 2{,}4 \cdot 10^{18}$, sai số cỡ $10$–$100$, lấn át hẳn
+giá trị thật ($I_{20} < 1/21$). Thuật toán **không ổn định**: sai số bị nhân với $n$ ở mỗi bước.
+
+**Cách ổn định: truy hồi ngược.** Viết $I_{n-1} = \dfrac{1 - I_n}{n}$. Bây giờ sai số bị **chia** cho $n$ ở
+mỗi bước. Bắt đầu từ $n = 40$ với giá trị thô $\tilde I_{40} = 0$ (sai không quá $1/41$), sau 20 bước sai
+số giảm đi $\dfrac{40!}{20!}$ lần, xuống dưới $10^{-29}$. Kết quả $I_{20} \approx 0{,}0455449$, nằm đúng trong
+$(0; 1/21)$.
+
+**Bài học.** Cùng một bài toán, cùng một công thức toán học, nhưng thứ tự tính quyết định thuật toán ổn
+định hay không.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh định lý sai số làm tròn: nếu $x \ne 0$ nằm trong miền biểu diễn và $\mathrm{fl}(x)$ là số dấu
+phẩy động ($\beta$, $t$ chữ số) gần $x$ nhất thì $\dfrac{|\mathrm{fl}(x) - x|}{|x|} \le \tfrac12\beta^{1-t}$.
+
+<LoiGiai>
+
+**Bước 1. Vị trí của $x$.** Có số mũ $e$ để $\beta^{e-1} \le |x| < \beta^{e}$ (tức $|x| = (0{,}d_1d_2\ldots)_\beta
+\cdot \beta^e$ với $d_1 \ne 0$).
+
+**Bước 2. Khoảng cách giữa các số máy.** Trên đoạn $[\beta^{e-1}; \beta^e]$, các số dấu phẩy động có dạng
+$(0{,}d_1\ldots d_t)_\beta\cdot\beta^e$, cách đều nhau một khoảng bằng đơn vị ở chữ số thứ $t$, tức
+$\beta^{-t}\cdot\beta^{e} = \beta^{e-t}$ (cả hai đầu mút đều là số máy).
+
+**Bước 3. Sai số tuyệt đối.** $x$ nằm giữa hai số máy liên tiếp cách nhau $\beta^{e-t}$; số gần nhất cách
+$x$ không quá nửa khoảng: $|\mathrm{fl}(x) - x| \le \tfrac12\beta^{e-t}$.
+
+**Bước 4. Sai số tương đối.** Chia cho $|x| \ge \beta^{e-1}$:
+$$
+\frac{|\mathrm{fl}(x) - x|}{|x|} \le \frac{\tfrac12\beta^{e-t}}{\beta^{e-1}} = \tfrac12\beta^{1-t} = u .
+$$
+
+**Nhận xét.** Chặn này không phụ thuộc $e$: sai số tuyệt đối lớn lên cùng $|x|$ nhưng sai số tương đối
+thì đều nhau, đúng như hình ảnh "cây thước co giãn".
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="so sánh số thực bằng dấu bằng">
+
+`if x == 0.3:` sau một chuỗi phép tính gần như luôn sai. Dùng ngưỡng tương đối
+(`math.isclose(x, 0.3)`), hoặc với điều kiện dừng của thuật toán lặp, dùng $|x_{n+1} - x_n| < \varepsilon$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng nhiều chữ số hơn thì luôn an toàn">
+
+Tăng từ `float32` lên `float64` chỉ đẩy lùi vùng hỏng của công thức không ổn định (minh hoạ tương tác).
+Với thuật toán khuếch đại sai số theo $n!$ (bài tập 9) thì thêm vài chữ số cũng vô ích. Phải sửa thuật toán.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm bài toán điều kiện xấu với thuật toán không ổn định">
+
+Viết lại công thức chữa được thuật toán không ổn định ($\sqrt{x+1} - \sqrt x$), nhưng không chữa được bài
+toán điều kiện xấu ($x - 1$ với $x$ đã có sai số, nghiệm hệ phương trình với ma trận gần suy biến ở
+chương 3). Gặp kết quả tệ, hãy tính số điều kiện trước khi đổ lỗi cho thuật toán.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm epsilon máy với số dương nhỏ nhất">
+
+$\varepsilon_M = 2^{-52} \approx 2{,}2 \cdot 10^{-16}$ là khoảng cách tương đối giữa các số máy quanh $1$;
+còn số `double` dương nhỏ nhất là khoảng $10^{-308}$ (thậm chí $5 \cdot 10^{-324}$ với số không chuẩn hoá).
+Máy lưu được $10^{-300}$ nhưng không phân biệt được $1$ với $1 + 10^{-17}$.
+
+</SaiLam>
