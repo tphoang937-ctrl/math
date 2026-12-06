@@ -1,0 +1,7 @@
+---
+import C, { type KhongGianSinh3DProps } from './minh-hoa/KhongGianSinh3D';
+import './dstt.css';
+type Props = KhongGianSinh3DProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="KhongGianSinh3D"><C client:visible {...props} /></div>

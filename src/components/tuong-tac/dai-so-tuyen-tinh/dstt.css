@@ -26,3 +26,13 @@
 .dstt-so-hang button { font: inherit; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.15em 0.4em; cursor: pointer; color: inherit; }
 .dstt-so-hang button[aria-pressed='true'] { border-color: var(--nhan); background: color-mix(in srgb, var(--nhan) 12%, transparent); }
 .dstt-phan-bu { border-left: 3px solid var(--nhan); padding-left: 0.8em; margin-top: 0.5em; }
+
+/* Chương 3 trở đi: khung 3D, ô nhập toạ độ */
+.dstt-3d { max-width: 460px; margin: 0 auto; }
+.dstt-3d .dstt-hop line { stroke: var(--vien); stroke-width: 1; }
+.dstt-3d:focus-visible { outline: 2px solid var(--chinh); outline-offset: 2px; }
+.dstt-toa-do { display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.dstt-toa-do fieldset { display: flex; gap: 6px; border: 1px solid var(--vien); border-left: 4px solid var(--c); border-radius: 6px; padding: 4px 8px 8px; margin: 0; }
+.dstt-toa-do legend { font-weight: 700; color: var(--c); padding: 0 4px; }
+.dstt-toa-do .tt-number span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.dstt-toa-do .tt-number input { width: 3.6em; }

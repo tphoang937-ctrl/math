@@ -95,3 +95,12 @@ describe('cơ sở và số chiều', () => {
     ]);
   });
 });
+
+describe('viết tổ hợp tuyến tính dạng LaTeX', () => {
+  it('bỏ hệ số 0, hệ số 1 và −1 không ghi số, số âm dùng dấu trừ', async () => {
+    const { toHopTex } = await import('../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/khong-gian');
+    expect(toHopTex([ps(-1), ps(-1), ps(1)], ['v_1', 'v_2', 'v_3'])).toBe('-v_1 - v_2 + v_3');
+    expect(toHopTex([ps(2), ps(0), ps(-3, 2)], ['a', 'b', 'c'])).toBe('2a - \\frac{3}{2}c');
+    expect(toHopTex([ps(0), ps(0)], ['a', 'b'])).toBe('0');
+  });
+});

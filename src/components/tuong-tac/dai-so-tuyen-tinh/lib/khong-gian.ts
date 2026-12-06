@@ -2,7 +2,7 @@
  * Không gian vectơ Kⁿ: tổ hợp tuyến tính, độc lập tuyến tính, cơ sở, toạ độ, không gian nghiệm.
  * Vectơ là mảng phân số; một hệ vectơ là mảng các vectơ (mỗi vectơ một hàng).
  */
-import { cong, nhan, KHONG, type PhanSo } from './phan-so';
+import { am, cong, laKhong, laMot, nhan, toTex, KHONG, type PhanSo } from './phan-so';
 import { chuyenVi, type MaTran } from './ma-tran';
 import { khuGauss, phanLoaiNghiem } from './khu-gauss';
 
@@ -57,4 +57,17 @@ export function toaDoTheoCoSo(coSo: VecTo[], x: VecTo): PhanSo[] {
 export function coSoKhongGianNghiem(A: MaTran): VecTo[] {
   const k = phanLoaiNghiem(A.map((h) => [...h, KHONG]));
   return k.loai === 'vo-so' ? k.coSo : [];
+}
+
+/** c₁·ten₁ + c₂·ten₂ + … dạng LaTeX: bỏ hệ số 0, không ghi hệ số ±1. */
+export function toHopTex(heSo: PhanSo[], ten: string[]): string {
+  let s = '';
+  heSo.forEach((c, i) => {
+    if (laKhong(c)) return;
+    const duong = c.t > 0n;
+    const tri = duong ? c : am(c);
+    const hs = laMot(tri) ? '' : toTex(tri);
+    s += s === '' ? `${duong ? '' : '-'}${hs}${ten[i]}` : ` ${duong ? '+' : '-'} ${hs}${ten[i]}`;
+  });
+  return s || '0';
 }
