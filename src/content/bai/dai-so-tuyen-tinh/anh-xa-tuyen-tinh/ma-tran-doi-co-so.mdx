@@ -1,0 +1,387 @@
+---
+mo_ta: Ma trận của ánh xạ tuyến tính theo một cặp cơ sở, công thức toạ độ [f(v)]_C = [f]_{B,C}[v]_B, công thức đổi cơ sở [f]_{B'} = P⁻¹[f]_B P, ma trận đồng dạng và các bất biến (định thức, vết, hạng).
+thoi_luong: 70
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 4, mục 4.3 Ma trận của ánh xạ tuyến tính; mục 4.4 Ma trận đồng dạng"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 8, §8.2 The matrix of a linear transformation; §8.3 The search for a good basis"
+cap_nhat: 2026-12-06
+---
+
+import MaTranTheoCoSo from '../../../../components/tuong-tac/dai-so-tuyen-tinh/MaTranTheoCoSo.astro';
+
+## Trực giác
+
+Một ánh xạ tuyến tính là một đối tượng hình học: phép đối xứng qua một đường thẳng, phép chiếu lên một mặt phẳng, phép lấy đạo hàm. Ma trận chỉ là **cách ghi lại** ánh xạ đó sau khi đã chọn một hệ toạ độ (một cơ sở). Đổi cơ sở thì ma trận đổi, ánh xạ thì không.
+
+Quy tắc ghi rất đơn giản: **cột thứ $j$ là toạ độ của ảnh của vectơ cơ sở thứ $j$**. Vì ánh xạ tuyến tính được xác định hoàn toàn bởi ảnh của một cơ sở, các cột ấy chứa đủ mọi thông tin.
+
+Câu hỏi lớn của bài này và chương sau: **chọn cơ sở nào để ma trận đơn giản nhất?** Với phép đối xứng qua đường $y = x/2$, ma trận theo cơ sở chính tắc là $\begin{pmatrix} 3/5 & 4/5 \\ 4/5 & -3/5 \end{pmatrix}$, khó đọc. Nhưng nếu lấy $b_1$ nằm trên trục đối xứng, $b_2$ vuông góc với trục, ma trận chỉ còn $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$: giữ nguyên một phương, lật phương kia. Trong học máy, PCA làm đúng việc này với ma trận hiệp phương sai: đổi sang cơ sở mà ở đó ma trận chéo.
+
+## Minh hoạ tương tác
+
+Kéo hai vectơ $b_1$, $b_2$ để đổi cơ sở $B$; lưới mảnh là lưới toạ độ theo $B$. Đọc toạ độ của $f(b_1)$, $f(b_2)$ trên lưới đó: đó chính là hai cột của $[f]_B$. Bấm "Chọn cơ sở thích hợp" để thấy ma trận trở thành ma trận chéo, rồi đổi sang phép chiếu và phép co giãn.
+
+<MaTranTheoCoSo anh_xa="doi-xung" />
+
+## Định nghĩa
+
+Cho $V$, $W$ hữu hạn chiều với cơ sở $B = (v_1, \ldots, v_n)$ của $V$ và $C = (w_1, \ldots, w_m)$ của $W$. Kí hiệu $[x]_B$ là cột toạ độ của $x$ theo $B$.
+
+<DinhNghia tieu_de="ma trận của ánh xạ tuyến tính theo cặp cơ sở">
+
+Ma trận của ánh xạ tuyến tính $f : V \to W$ theo cặp cơ sở $(B, C)$ là ma trận cỡ $m \times n$
+
+$$
+[f]_{B,C} = \Big(\, [f(v_1)]_C \ \ [f(v_2)]_C \ \ \cdots \ \ [f(v_n)]_C \,\Big),
+$$
+
+tức cột $j$ là toạ độ của $f(v_j)$ theo $C$: nếu $f(v_j) = \sum_{i} a_{ij}w_i$ thì $[f]_{B,C} = (a_{ij})$. Khi $V = W$ và $B = C$, viết gọn $[f]_B$ và gọi là ma trận của $f$ theo cơ sở $B$.
+
+</DinhNghia>
+
+<LuuY>
+
+Hệ số của $f(v_j)$ được xếp vào **cột** $j$, không phải hàng $j$. Với $f(x) = Ax$ trên $\mathbb{R}^n$ và cơ sở chính tắc $E$, $[f]_E = A$: đây là ma trận chính tắc ở <LienKetBai id="dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh" />.
+
+</LuuY>
+
+<DinhLy tieu_de="công thức toạ độ">
+
+Với mọi $x \in V$:
+
+$$
+[f(x)]_C = [f]_{B,C}\,[x]_B.
+$$
+
+Phép tương ứng $f \mapsto [f]_{B,C}$ là một song ánh tuyến tính từ $\operatorname{Hom}(V, W)$ lên $M_{m \times n}$, và $[g \circ f]_{B,D} = [g]_{C,D}\,[f]_{B,C}$.
+
+</DinhLy>
+
+*Chứng minh công thức toạ độ.* Nếu $[x]_B = (x_1, \ldots, x_n)^T$ thì $f(x) = \sum_j x_jf(v_j) = \sum_j x_j\sum_i a_{ij}w_i = \sum_i \big(\sum_j a_{ij}x_j\big)w_i$. Toạ độ thứ $i$ của $f(x)$ là $\sum_j a_{ij}x_j$, đúng là phần tử thứ $i$ của $[f]_{B,C}[x]_B$. Công thức hợp thành suy ra bằng cách áp dụng hai lần: $[g(f(x))]_D = [g]_{C,D}[f]_{B,C}[x]_B$ với mọi $x$. $\square$
+
+Hệ quả: $r(f) = r([f]_{B,C})$ với mọi cặp cơ sở, vì phép lấy toạ độ là đẳng cấu biến $\operatorname{Im} f$ thành không gian cột của ma trận.
+
+<DinhLy tieu_de="đổi cơ sở">
+
+Cho $f : V \to V$, hai cơ sở $B$, $B'$ của $V$ và $P$ là ma trận chuyển từ $B$ sang $B'$ (cột $j$ của $P$ là $[b'_j]_B$, như ở <LienKetBai id="dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu" />). Khi đó
+
+$$
+[f]_{B'} = P^{-1}\,[f]_B\,P.
+$$
+
+Tổng quát, với $f : V \to W$, $P$ chuyển cơ sở của $V$ từ $B$ sang $B'$, $Q$ chuyển cơ sở của $W$ từ $C$ sang $C'$: $[f]_{B',C'} = Q^{-1}[f]_{B,C}P$.
+
+</DinhLy>
+
+*Chứng minh.* Toạ độ đổi theo $[x]_B = P[x]_{B'}$. Do đó $[f(x)]_{B'} = P^{-1}[f(x)]_B = P^{-1}[f]_B[x]_B = P^{-1}[f]_BP\,[x]_{B'}$ với mọi $x$. Hai ma trận $M$, $N$ thoả $M[x]_{B'} = N[x]_{B'}$ với mọi cột toạ độ thì bằng nhau (thử với các cột chính tắc), nên $[f]_{B'} = P^{-1}[f]_BP$. $\square$
+
+Đọc công thức từ phải sang trái: $P$ đổi toạ độ theo $B'$ sang toạ độ theo $B$, $[f]_B$ thực hiện $f$, $P^{-1}$ đổi kết quả về toạ độ theo $B'$.
+
+<DinhNghia tieu_de="ma trận đồng dạng">
+
+Hai ma trận vuông $A$, $A'$ cấp $n$ gọi là **đồng dạng**, viết $A \sim A'$, nếu tồn tại ma trận khả nghịch $P$ sao cho $A' = P^{-1}AP$.
+
+</DinhNghia>
+
+Theo định lý đổi cơ sở, hai ma trận đồng dạng khi và chỉ khi chúng là ma trận của **cùng một** phép biến đổi tuyến tính theo hai cơ sở nào đó. Quan hệ $\sim$ là quan hệ tương đương (phản xạ với $P = I$, đối xứng với $P^{-1}$, bắc cầu với tích hai ma trận chuyển).
+
+<TinhChat tieu_de="bất biến đồng dạng">
+
+Nếu $A' = P^{-1}AP$ thì:
+
+1. $\det A' = \det A$;
+2. $\operatorname{tr} A' = \operatorname{tr} A$ (vết = tổng các phần tử trên đường chéo chính);
+3. $r(A') = r(A)$;
+4. $A'^k = P^{-1}A^kP$ với mọi $k \ge 1$; $A'$ khả nghịch $\iff A$ khả nghịch.
+
+</TinhChat>
+
+*Chứng minh.* (1) $\det A' = \det P^{-1}\det A\det P = \det A$. (2) Với mọi $X$, $Y$ vuông cùng cấp, $\operatorname{tr}(XY) = \sum_{i,k}x_{ik}y_{ki} = \operatorname{tr}(YX)$; lấy $X = P^{-1}A$, $Y = P$: $\operatorname{tr}(P^{-1}AP) = \operatorname{tr}(PP^{-1}A) = \operatorname{tr}A$. (3) Nhân với ma trận khả nghịch không đổi hạng. (4) Các nhân tử $PP^{-1}$ ở giữa triệt tiêu. $\square$
+
+Vì vậy có thể nói về $\det f$, $\operatorname{tr} f$ của một phép biến đổi $f : V \to V$ mà không cần chỉ rõ cơ sở. Các bất biến chỉ giúp **chứng minh hai ma trận không đồng dạng**; trùng bất biến chưa đủ để kết luận đồng dạng (xem ví dụ 5).
+
+## Ví dụ
+
+<ViDu tieu_de="tìm cơ sở làm ma trận chéo">
+
+Cho $f(x, y) = (4x - 2y,\ x + y)$ và $B = (b_1, b_2)$ với $b_1 = (1, 1)$, $b_2 = (2, 1)$. Tìm $[f]_B$.
+
+**Cách 1 (theo định nghĩa).** $f(b_1) = (2, 2) = 2b_1 + 0b_2$; $f(b_2) = (6, 3) = 0b_1 + 3b_2$. Vậy $[f]_B = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$.
+
+**Cách 2 (đổi cơ sở).** $[f]_E = A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$, $P = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}$ (các cột là $b_1$, $b_2$), $P^{-1} = \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix}$.
+
+$$
+P^{-1}AP = \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix}\begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} -2 & 4 \\ 3 & -3 \end{pmatrix}\begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix} = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}.
+$$
+
+Theo $B$, $f$ chỉ giãn hệ số 2 dọc $b_1$, hệ số 3 dọc $b_2$. Kiểm tra bất biến: $\operatorname{tr} A = 5 = 2 + 3$, $\det A = 6 = 2 \cdot 3$.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm theo hai cơ sở của ℝ₂[x]">
+
+Cho $D(p) = p'$ trên $\mathbb{R}_2[x]$. Tìm ma trận của $D$ theo $E = (1, x, x^2)$ và theo $B = (1,\ 1 + x,\ 1 + x + x^2)$.
+
+**Bước 1 (theo E).** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, nên $[D]_E = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$.
+
+**Bước 2 (theo B, trực tiếp).** $D(1) = 0$; $D(1 + x) = 1 = 1 \cdot b_1$; $D(1 + x + x^2) = 1 + 2x = -1 \cdot b_1 + 2 \cdot b_2$ (vì $-1 + 2(1 + x) = 1 + 2x$). Vậy
+
+$$
+[D]_B = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Bước 3 (kiểm tra bằng công thức).** $P = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$, $P^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix}$. Tính $[D]_EP = \begin{pmatrix} 0 & 1 & 1 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$, rồi $P^{-1}([D]_EP) = \begin{pmatrix} 0 & 1 & -1 \\ 0 & 0 & 2 \\ 0 & 0 & 0 \end{pmatrix}$: khớp.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận theo cặp cơ sở của ánh xạ ℝ³ → ℝ²">
+
+Cho $f(x, y, z) = (x + y,\ y - z)$, $B = \big((1, 1, 0), (0, 1, 1), (1, 0, 1)\big)$ của $\mathbb{R}^3$ và $C = \big((1, 1), (1, 2)\big)$ của $\mathbb{R}^2$. Tìm $[f]_{B,C}$.
+
+**Bước 1 (ảnh của cơ sở B).** $f(1, 1, 0) = (2, 1)$, $f(0, 1, 1) = (1, 0)$, $f(1, 0, 1) = (1, -1)$.
+
+**Bước 2 (toạ độ theo C).** $(p, q) = a(1, 1) + b(1, 2)$ cho $b = q - p$, $a = 2p - q$:
+
+- $(2, 1)$: $a = 3$, $b = -1$;
+- $(1, 0)$: $a = 2$, $b = -1$;
+- $(1, -1)$: $a = 3$, $b = -2$.
+
+**Kết luận.** $[f]_{B,C} = \begin{pmatrix} 3 & 2 & 3 \\ -1 & -1 & -2 \end{pmatrix}$. Kiểm tra cột 1: $3(1, 1) - (1, 2) = (2, 1)$.
+
+</ViDu>
+
+<ViDu tieu_de="tính ảnh bằng công thức toạ độ">
+
+Với dữ liệu ví dụ 3, tính $f(1, 2, 3)$ qua $[f]_{B,C}$.
+
+**Bước 1.** $[x]_B$: giải $a(1, 1, 0) + b(0, 1, 1) + c(1, 0, 1) = (1, 2, 3)$, tức $a + c = 1$, $a + b = 2$, $b + c = 3$. Cộng ba phương trình: $a + b + c = 3$, nên $b = 2$, $c = 1$, $a = 0$.
+
+**Bước 2.** $[f(x)]_C = \begin{pmatrix} 3 & 2 & 3 \\ -1 & -1 & -2 \end{pmatrix}\begin{pmatrix} 0 \\ 2 \\ 1 \end{pmatrix} = \begin{pmatrix} 7 \\ -4 \end{pmatrix}$.
+
+**Bước 3.** $f(x) = 7(1, 1) - 4(1, 2) = (3, -1)$. Kiểm tra trực tiếp: $f(1, 2, 3) = (1 + 2,\ 2 - 3) = (3, -1)$.
+
+</ViDu>
+
+<ViDu tieu_de="đồng dạng hay không">
+
+**a)** $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ và $D = \begin{pmatrix} 1 & 0 \\ 0 & 3 \end{pmatrix}$: lấy $P = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ (cột là $(1, 0)$ với $A(1, 0)^T = (1, 0)^T$ và $(1, 1)$ với $A(1, 1)^T = (3, 3)^T$). Khi đó $AP = \begin{pmatrix} 1 & 3 \\ 0 & 3 \end{pmatrix} = PD$, nên $P^{-1}AP = D$: đồng dạng.
+
+**b)** $A = \begin{pmatrix} 1 & 2 \\ 0 & 3 \end{pmatrix}$ và $C = \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix}$: $\det A = 3 \ne 4 = \det C$, không đồng dạng.
+
+**c)** $J = \begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ và $2I$: cùng định thức $4$, cùng vết $4$, cùng hạng $2$, nhưng **không** đồng dạng: với mọi $P$ khả nghịch, $P^{-1}(2I)P = 2I \ne J$. Bất biến trùng nhau chưa đủ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ma trận của $f(x, y) = (2x + y,\ x - 3y)$ theo cơ sở chính tắc của $\mathbb{R}^2$ là:
+
+<TracNghiem lua_chon={["(2 1; 1 −3) (hàng 1 là 2, 1; hàng 2 là 1, −3)", "(2 1; 1 3)", "(1 2; −3 1)", "(2 0; 0 −3)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f(e_1) = f(1, 0) = (2, 1)$, $f(e_2) = f(0, 1) = (1, -3)$.
+
+**Bước 2.** Hai ảnh là hai **cột**: $[f]_E = \begin{pmatrix} 2 & 1 \\ 1 & -3 \end{pmatrix}$. Hàng $i$ chính là hệ số của toạ độ thứ $i$ trong công thức của $f$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f : V \to V$ và cơ sở $B = (b_1, b_2)$ với $f(b_1) = 3b_1 - b_2$, $f(b_2) = 2b_2$. Ma trận $[f]_B$ là:
+
+<TracNghiem lua_chon={["(3 −1; 0 2) (hàng 1 là 3, −1; hàng 2 là 0, 2)", "(3 0; −1 2) (hàng 1 là 3, 0; hàng 2 là −1, 2)", "(3 0; 0 2)", "(−1 3; 2 0)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Cột 1 là $[f(b_1)]_B = (3, -1)^T$, cột 2 là $[f(b_2)]_B = (0, 2)^T$.
+
+**Bước 2.** $[f]_B = \begin{pmatrix} 3 & 0 \\ -1 & 2 \end{pmatrix}$. Phương án 1 là chuyển vị, lỗi xếp hệ số theo hàng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Viết ma trận của phép đạo hàm $D : \mathbb{R}_3[x] \to \mathbb{R}_3[x]$ theo cơ sở $(1, x, x^2, x^3)$ và tính $D(2 - x + 4x^3)$ bằng ma trận đó.
+
+<LoiGiai>
+
+**Bước 1.** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$:
+
+$$
+[D] = \begin{pmatrix} 0 & 1 & 0 & 0 \\ 0 & 0 & 2 & 0 \\ 0 & 0 & 0 & 3 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Bước 2.** Toạ độ của $p = 2 - x + 4x^3$ là $(2, -1, 0, 4)^T$; $[D](2, -1, 0, 4)^T = (-1, 0, 12, 0)^T$.
+
+**Bước 3.** $D(p) = -1 + 12x^2$. Kiểm tra trực tiếp: $(2 - x + 4x^3)' = -1 + 12x^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $f(x, y) = (x + 2y,\ 3x + 2y)$ và $B = \big((2, 3), (1, -1)\big)$. Tìm $[f]_B$.
+
+<LoiGiai>
+
+**Bước 1.** $f(2, 3) = (8, 12) = 4(2, 3)$; $f(1, -1) = (-1, 1) = -1 \cdot (1, -1)$.
+
+**Bước 2.** $[f]_B = \begin{pmatrix} 4 & 0 \\ 0 & -1 \end{pmatrix}$.
+
+**Kiểm tra bằng bất biến.** $[f]_E = \begin{pmatrix} 1 & 2 \\ 3 & 2 \end{pmatrix}$ có vết $3 = 4 + (-1)$ và định thức $-4 = 4 \cdot (-1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $A = \begin{pmatrix} 2 & 1 & 0 \\ 0 & 3 & 4 \\ 0 & 0 & -1 \end{pmatrix}$ và $B = P^{-1}AP$ với $P$ khả nghịch nào đó. Tính $\operatorname{tr} B$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Vết là bất biến đồng dạng: $\operatorname{tr} B = \operatorname{tr} A$.
+
+**Bước 2.** $\operatorname{tr} A = 2 + 3 + (-1) = 4$. (Tương tự $\det B = \det A = 2 \cdot 3 \cdot (-1) = -6$, $r(B) = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x, y, z) = (x + 2y - z,\ y + z)$, $B = \big((1, 1, 0), (0, 1, 1), (1, 0, 1)\big)$ và $C = \big((1, 1), (1, 2)\big)$. Tìm $[f]_{B,C}$.
+
+<LoiGiai>
+
+**Bước 1.** $f(1, 1, 0) = (3, 1)$, $f(0, 1, 1) = (1, 2)$, $f(1, 0, 1) = (0, 1)$.
+
+**Bước 2.** Toạ độ theo $C$: $(p, q) = (2p - q)(1, 1) + (q - p)(1, 2)$.
+
+- $(3, 1)$: $(5, -2)$;
+- $(1, 2)$: $(0, 1)$;
+- $(0, 1)$: $(-1, 1)$.
+
+**Kết luận.** $[f]_{B,C} = \begin{pmatrix} 5 & 0 & -1 \\ -2 & 1 & 1 \end{pmatrix}$. Kiểm tra cột 3: $-(1, 1) + (1, 2) = (0, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phép biến đổi $f$ của $\mathbb{R}^2$ có $[f]_B = \begin{pmatrix} 2 & 0 \\ 0 & -1 \end{pmatrix}$ với $B = \big((1, 2), (1, 3)\big)$. Tìm công thức $f(x, y)$.
+
+<LoiGiai>
+
+**Bước 1.** $[f]_E = P[f]_BP^{-1}$ với $P = \begin{pmatrix} 1 & 1 \\ 2 & 3 \end{pmatrix}$, $\det P = 1$, $P^{-1} = \begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix}$.
+
+**Bước 2.** $P[f]_B = \begin{pmatrix} 2 & -1 \\ 4 & -3 \end{pmatrix}$, rồi
+
+$$
+[f]_E = \begin{pmatrix} 2 & -1 \\ 4 & -3 \end{pmatrix}\begin{pmatrix} 3 & -1 \\ -2 & 1 \end{pmatrix} = \begin{pmatrix} 8 & -3 \\ 18 & -7 \end{pmatrix}.
+$$
+
+**Bước 3.** $f(x, y) = (8x - 3y,\ 18x - 7y)$. Kiểm tra: $f(1, 2) = (2, 4) = 2(1, 2)$; $f(1, 3) = (-1, -3) = -(1, 3)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $T : M_2(\mathbb{R}) \to M_2(\mathbb{R})$, $T(X) = X^T$. Viết ma trận $M$ của $T$ theo cơ sở $(E_{11}, E_{12}, E_{21}, E_{22})$ (ma trận đơn vị ở vị trí $(i, j)$) và tính $\det M$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** $T(E_{11}) = E_{11}$, $T(E_{12}) = E_{21}$, $T(E_{21}) = E_{12}$, $T(E_{22}) = E_{22}$.
+
+**Bước 2.** Các cột là toạ độ của các ảnh:
+
+$$
+M = \begin{pmatrix} 1 & 0 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix}.
+$$
+
+**Bước 3.** $M$ là $I_4$ đổi chỗ cột 2 và cột 3, nên $\det M = -1$. Ý nghĩa: $\det T = -1$ không phụ thuộc cơ sở; theo cơ sở gồm 3 ma trận đối xứng và 1 ma trận phản đối xứng, ma trận của $T$ là $\operatorname{diag}(1, 1, 1, -1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh $J = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$ không đồng dạng với bất kỳ ma trận chéo nào.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $P^{-1}JP = D = \operatorname{diag}(d_1, d_2)$. Bất biến: $d_1 + d_2 = \operatorname{tr}J = 2$, $d_1d_2 = \det J = 1$, nên $d_1, d_2$ là nghiệm của $t^2 - 2t + 1 = 0$: $d_1 = d_2 = 1$, tức $D = I$.
+
+**Bước 2.** Khi đó $J = PIP^{-1} = I$, mâu thuẫn vì $J \ne I$.
+
+**Kết luận.** Không tồn tại cơ sở nào làm ma trận của phép trượt $(x, y) \mapsto (x + y, y)$ thành ma trận chéo. Chương sau giải thích bằng vectơ riêng: phép trượt chỉ giữ một phương.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A$ vuông cấp $n \ge 2$ thoả $P^{-1}AP = A$ với **mọi** $P$ khả nghịch (ma trận của $f$ giống nhau theo mọi cơ sở). Chứng minh $A = \lambda I$ với $\lambda$ nào đó.
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện tương đương $AP = PA$ với mọi $P$ khả nghịch. Với $i \ne j$, lấy $P = I + E_{ij}$ ($E_{ij}$ có số $1$ ở vị trí $(i, j)$, còn lại $0$); $P$ tam giác với đường chéo toàn $1$ nên khả nghịch. Từ $A(I + E_{ij}) = (I + E_{ij})A$ suy ra $AE_{ij} = E_{ij}A$.
+
+**Bước 2.** $AE_{ij}$ có cột $j$ bằng cột $i$ của $A$, các cột khác bằng $0$. $E_{ij}A$ có hàng $i$ bằng hàng $j$ của $A$, các hàng khác bằng $0$.
+
+**Bước 3.** So phần tử $(k, j)$ với $k \ne i$: bên trái là $a_{ki}$, bên phải là $0$ (hàng $k \ne i$). Vậy $a_{ki} = 0$ với mọi $k \ne i$: mọi phần tử ngoài đường chéo bằng $0$.
+
+**Bước 4.** So phần tử $(i, j)$: bên trái là $a_{ii}$, bên phải là $a_{jj}$. Vậy mọi phần tử chéo bằng nhau, $A = a_{11}I$. Ngược lại hiển nhiên $P^{-1}(\lambda I)P = \lambda I$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xếp toạ độ của f(b_j) theo hàng">
+
+Cột $j$ (không phải hàng $j$) của $[f]_B$ là $[f(b_j)]_B$. Xếp nhầm theo hàng được ma trận chuyển vị, và mọi phép tính sau đó đều sai (trừ khi ma trận tình cờ đối xứng).
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy ảnh f(b_j) làm cột thay vì toạ độ của nó">
+
+Khi cơ sở đích không phải chính tắc, cột $j$ là **toạ độ** của $f(b_j)$ theo cơ sở đích, không phải chính vectơ $f(b_j)$. Trong ví dụ 3, $f(1, 1, 0) = (2, 1)$ nhưng cột 1 là $(3, -1)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm thứ tự P⁻¹AP và PAP⁻¹">
+
+Với $P$ có các cột là vectơ của cơ sở mới (viết theo cơ sở cũ): $[f]_{\text{mới}} = P^{-1}[f]_{\text{cũ}}P$, còn $[f]_{\text{cũ}} = P[f]_{\text{mới}}P^{-1}$. Kiểm tra nhanh bằng một cột: $[f]_{\text{mới}}$ nhân với $(1, 0, \ldots)^T$ phải ra toạ độ của $f(b_1)$ theo cơ sở mới.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận đồng dạng vì cùng định thức và vết">
+
+Định thức, vết, hạng trùng nhau chỉ là điều kiện cần. $\begin{pmatrix} 2 & 1 \\ 0 & 2 \end{pmatrix}$ và $2I$ có cùng ba bất biến nhưng không đồng dạng (ví dụ 5c).
+
+</SaiLam>

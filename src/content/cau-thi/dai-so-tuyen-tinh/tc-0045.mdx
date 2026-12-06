@@ -1,0 +1,28 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 8
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2024-2025
+---
+
+Cho ánh xạ tuyến tính $f : \mathbb{R}^3 \to \mathbb{R}^2$ xác định bởi
+
+$$
+f(x_1, x_2, x_3) = (x_1 + 3x_3,\ x_1 + x_2 + 2x_3)
+$$
+
+với mọi $(x_1, x_2, x_3) \in \mathbb{R}^3$. Tìm một cơ sở và tính số chiều của $\operatorname{Ker} f$.
+
+<LoiGiai>
+
+**Bước 1 (lập hệ).** $(x_1, x_2, x_3) \in \operatorname{Ker} f \iff \begin{cases} x_1 + 3x_3 = 0 \\ x_1 + x_2 + 2x_3 = 0 \end{cases}$
+
+**Bước 2 (giải).** Từ phương trình đầu, $x_1 = -3x_3$. Thay vào phương trình thứ hai: $-3x_3 + x_2 + 2x_3 = 0$, nên $x_2 = x_3$. Đặt $x_3 = t$: nghiệm là $(-3t, t, t) = t(-3, 1, 1)$, $t \in \mathbb{R}$.
+
+**Bước 3 (kết luận).** $\operatorname{Ker} f = \operatorname{span}\{(-3, 1, 1)\}$, một cơ sở là $\{(-3, 1, 1)\}$ và $\dim \operatorname{Ker} f = 1$.
+
+**Kiểm tra.** $f(-3, 1, 1) = (-3 + 3,\ -3 + 1 + 2) = (0, 0)$. Theo định lý số chiều, $\dim \operatorname{Im} f = 3 - 1 = 2$, nên $f$ là toàn cấu.
+
+</LoiGiai>

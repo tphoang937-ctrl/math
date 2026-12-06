@@ -1,0 +1,25 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 1
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho $f : V \to W$ là một ánh xạ $\mathbb{K}$-tuyến tính, $U$ là một không gian con của $V$. Chứng minh rằng $f(U)$ là một không gian con của $W$.
+
+<LoiGiai>
+
+Nhắc lại $f(U) = \{f(u) : u \in U\} \subseteq W$. Dùng tiêu chuẩn không gian con: tập con khác rỗng, đóng với phép cộng và phép nhân vô hướng.
+
+**Bước 1 (khác rỗng).** $U$ là không gian con nên $0_V \in U$. Ánh xạ tuyến tính thoả $f(0_V) = f(0 \cdot 0_V) = 0 \cdot f(0_V) = 0_W$, nên $0_W \in f(U)$.
+
+**Bước 2 (đóng với phép cộng).** Lấy $y_1, y_2 \in f(U)$: có $u_1, u_2 \in U$ với $y_1 = f(u_1)$, $y_2 = f(u_2)$. Khi đó $y_1 + y_2 = f(u_1) + f(u_2) = f(u_1 + u_2)$, và $u_1 + u_2 \in U$ vì $U$ là không gian con. Vậy $y_1 + y_2 \in f(U)$.
+
+**Bước 3 (đóng với phép nhân vô hướng).** Lấy $y = f(u) \in f(U)$ và $k \in \mathbb{K}$: $ky = kf(u) = f(ku)$ với $ku \in U$. Vậy $ky \in f(U)$.
+
+**Kết luận.** $f(U)$ là không gian con của $W$. Trường hợp riêng $U = V$ cho $\operatorname{Im} f = f(V)$ là không gian con của $W$.
+
+</LoiGiai>

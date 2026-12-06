@@ -1,0 +1,39 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 7
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2024-2025
+---
+
+Cho ánh xạ $f : \mathbb{R}^3 \to \mathbb{R}^2$ xác định bởi
+
+$$
+f(x_1, x_2, x_3) = (x_1 + 3x_3,\ x_1 + x_2 + 2x_3)
+$$
+
+với mọi $(x_1, x_2, x_3) \in \mathbb{R}^3$. Chứng minh rằng $f$ là ánh xạ tuyến tính.
+
+<LoiGiai>
+
+Lấy $x = (x_1, x_2, x_3)$, $y = (y_1, y_2, y_3)$ trong $\mathbb{R}^3$ và $k \in \mathbb{R}$.
+
+**Bước 1 (cộng tính).**
+
+$$
+\begin{aligned}
+f(x + y) &= \big((x_1 + y_1) + 3(x_3 + y_3),\ (x_1 + y_1) + (x_2 + y_2) + 2(x_3 + y_3)\big) \\
+&= (x_1 + 3x_3,\ x_1 + x_2 + 2x_3) + (y_1 + 3y_3,\ y_1 + y_2 + 2y_3) = f(x) + f(y).
+\end{aligned}
+$$
+
+**Bước 2 (thuần nhất).**
+
+$$
+f(kx) = (kx_1 + 3kx_3,\ kx_1 + kx_2 + 2kx_3) = k(x_1 + 3x_3,\ x_1 + x_2 + 2x_3) = k\,f(x).
+$$
+
+**Kết luận.** $f$ là ánh xạ tuyến tính; ma trận chính tắc của nó là $\begin{pmatrix} 1 & 0 & 3 \\ 1 & 1 & 2 \end{pmatrix}$, tức $f(x) = Ax$.
+
+</LoiGiai>

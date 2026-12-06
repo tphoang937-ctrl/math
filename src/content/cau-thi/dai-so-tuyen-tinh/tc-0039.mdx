@@ -1,0 +1,40 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 6
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho ánh xạ $f : \mathbb{R}_3[x] \to \mathbb{R}_3[x]$ xác định bởi
+
+$$
+f(a + bx + cx^2 + dx^3) = (a - 2c) + bx + (2a - 4c)x^2 + (b + 2d)x^3.
+$$
+
+Chứng minh rằng $f$ là ánh xạ tuyến tính.
+
+<LoiGiai>
+
+Lấy $p = a + bx + cx^2 + dx^3$, $q = a' + b'x + c'x^2 + d'x^3$ trong $\mathbb{R}_3[x]$ và $k \in \mathbb{R}$.
+
+**Bước 1 (cộng tính).** $p + q = (a + a') + (b + b')x + (c + c')x^2 + (d + d')x^3$, nên
+
+$$
+\begin{aligned}
+f(p + q) &= \big((a + a') - 2(c + c')\big) + (b + b')x + \big(2(a + a') - 4(c + c')\big)x^2 + \big((b + b') + 2(d + d')\big)x^3 \\
+&= \big[(a - 2c) + bx + (2a - 4c)x^2 + (b + 2d)x^3\big] + \big[(a' - 2c') + b'x + (2a' - 4c')x^2 + (b' + 2d')x^3\big] \\
+&= f(p) + f(q).
+\end{aligned}
+$$
+
+**Bước 2 (thuần nhất).** $kp = ka + kbx + kcx^2 + kdx^3$, nên
+
+$$
+f(kp) = (ka - 2kc) + kbx + (2ka - 4kc)x^2 + (kb + 2kd)x^3 = k\,f(p).
+$$
+
+**Kết luận.** $f$ là ánh xạ tuyến tính. (Cách khác: mỗi hệ số của $f(p)$ là một tổ hợp tuyến tính của $a, b, c, d$, không có hằng số tự do, nên $f$ tuyến tính.)
+
+</LoiGiai>

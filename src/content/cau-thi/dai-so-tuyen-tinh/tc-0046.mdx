@@ -1,0 +1,26 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2022-2023
+---
+
+Cho ánh xạ tuyến tính $f : \mathbb{R}_3[x] \to \mathbb{R}_3[x]$ xác định bởi
+
+$$
+f(a + bx + cx^2 + dx^3) = (a - 2c) + bx + (2a - 4c)x^2 + (b + 2d)x^3.
+$$
+
+Tìm $r(f)$. Đồng cấu $f$ có phải là đẳng cấu không?
+
+<LoiGiai>
+
+**Bước 1 (ảnh của cơ sở chính tắc).** $f(1) = 1 + 2x^2$, $f(x) = x + x^3$, $f(x^2) = -2 - 4x^2$, $f(x^3) = 2x^3$.
+
+**Bước 2 (hạng).** $\operatorname{Im} f = \operatorname{span}\{1 + 2x^2,\ x + x^3,\ -2 - 4x^2,\ 2x^3\}$. Ta có $-2 - 4x^2 = -2(1 + 2x^2)$, nên $\operatorname{Im} f = \operatorname{span}\{1 + 2x^2,\ x + x^3,\ x^3\}$. Ba đa thức này độc lập tuyến tính: nếu $\alpha(1 + 2x^2) + \beta(x + x^3) + \gamma x^3 = 0$ thì hệ số tự do cho $\alpha = 0$, hệ số của $x$ cho $\beta = 0$, rồi hệ số của $x^3$ cho $\gamma = 0$. Vậy $r(f) = \dim \operatorname{Im} f = 3$.
+
+(Cách khác: ma trận của $f$ theo $(1, x, x^2, x^3)$ là $\begin{pmatrix} 1 & 0 & -2 & 0 \\ 0 & 1 & 0 & 0 \\ 2 & 0 & -4 & 0 \\ 0 & 1 & 0 & 2 \end{pmatrix}$; hàng 3 bằng 2 lần hàng 1, ba hàng còn lại độc lập, hạng $3$.)
+
+**Bước 3 (đẳng cấu?).** $\dim \mathbb{R}_3[x] = 4$ nhưng $r(f) = 3 < 4$, nên $f$ không toàn cấu, do đó **không** là đẳng cấu. Cụ thể, $\dim \operatorname{Ker} f = 4 - 3 = 1$: chẳng hạn $f(2 + x^2) = (2 - 2) + 0x + (4 - 4)x^2 + 0x^3 = 0$ nên $\operatorname{Ker} f = \operatorname{span}\{2 + x^2\} \ne \{0\}$.
+
+</LoiGiai>

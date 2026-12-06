@@ -1,0 +1,47 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/ma-tran-doi-co-so]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 7
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2019-2020
+---
+
+Cho ánh xạ tuyến tính $f : M(2 \times 2, \mathbb{R}) \to M(2 \times 2, \mathbb{R})$ xác định bởi
+
+$$
+f\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} a + 2b & b - c \\ a - b + c & c + d \end{pmatrix}.
+$$
+
+Tìm ma trận của $f$ đối với cơ sở
+
+$$
+\left\{\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}, \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}, \begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix}\right\}.
+$$
+
+<LoiGiai>
+
+Gọi bốn ma trận cơ sở lần lượt là $F_1, F_2, F_3, F_4$. Cột $j$ của ma trận cần tìm là toạ độ của $f(F_j)$.
+
+**Bước 1 (công thức toạ độ).** Nếu $\begin{pmatrix} p & q \\ r & s \end{pmatrix} = c_1F_1 + c_2F_2 + c_3F_3 + c_4F_4$ thì $p = c_1 + c_2 + c_3 + c_4$, $q = c_2 + c_3 + c_4$, $r = c_3 + c_4$, $s = c_4$, nên
+
+$$
+c_1 = p - q,\quad c_2 = q - r,\quad c_3 = r - s,\quad c_4 = s.
+$$
+
+**Bước 2 (ảnh của cơ sở).**
+
+- $f(F_1) = \begin{pmatrix} 1 & 0 \\ 1 & 0 \end{pmatrix}$, toạ độ $(1, -1, 1, 0)$.
+- $f(F_2) = \begin{pmatrix} 3 & 1 \\ 0 & 0 \end{pmatrix}$, toạ độ $(2, 1, 0, 0)$.
+- $f(F_3) = \begin{pmatrix} 3 & 0 \\ 1 & 1 \end{pmatrix}$, toạ độ $(3, -1, 0, 1)$.
+- $f(F_4) = \begin{pmatrix} 3 & 0 \\ 1 & 2 \end{pmatrix}$, toạ độ $(3, -1, -1, 2)$.
+
+**Bước 3 (kết luận).**
+
+$$
+A = \begin{pmatrix} 1 & 2 & 3 & 3 \\ -1 & 1 & -1 & -1 \\ 1 & 0 & 0 & -1 \\ 0 & 0 & 1 & 2 \end{pmatrix}.
+$$
+
+**Kiểm tra cột 4.** $3F_1 - F_2 - F_3 + 2F_4 = \begin{pmatrix} 3 - 1 - 1 + 2 & -1 - 1 + 2 \\ -1 + 2 & 2 \end{pmatrix} = \begin{pmatrix} 3 & 0 \\ 1 & 2 \end{pmatrix} = f(F_4)$.
+
+</LoiGiai>

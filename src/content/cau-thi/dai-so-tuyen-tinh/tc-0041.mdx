@@ -1,0 +1,38 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/anh-xa-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 6
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2019-2020
+---
+
+Cho ánh xạ $f : M(2 \times 2, \mathbb{R}) \to M(2 \times 2, \mathbb{R})$ xác định bởi
+
+$$
+f\begin{pmatrix} a & b \\ c & d \end{pmatrix} = \begin{pmatrix} a + 2b & b - c \\ a - b + c & c + d \end{pmatrix}.
+$$
+
+Chứng minh rằng $f$ là ánh xạ tuyến tính.
+
+<LoiGiai>
+
+Lấy $X = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, $X' = \begin{pmatrix} a' & b' \\ c' & d' \end{pmatrix}$ và $k \in \mathbb{R}$.
+
+**Bước 1 (cộng tính).** $X + X' = \begin{pmatrix} a + a' & b + b' \\ c + c' & d + d' \end{pmatrix}$, nên
+
+$$
+f(X + X') = \begin{pmatrix} (a + a') + 2(b + b') & (b + b') - (c + c') \\ (a + a') - (b + b') + (c + c') & (c + c') + (d + d') \end{pmatrix}.
+$$
+
+Tách từng phần tử thành phần chứa $a, b, c, d$ và phần chứa $a', b', c', d'$: $f(X + X') = f(X) + f(X')$.
+
+**Bước 2 (thuần nhất).**
+
+$$
+f(kX) = \begin{pmatrix} ka + 2kb & kb - kc \\ ka - kb + kc & kc + kd \end{pmatrix} = k\begin{pmatrix} a + 2b & b - c \\ a - b + c & c + d \end{pmatrix} = k\,f(X).
+$$
+
+**Kết luận.** $f$ là ánh xạ tuyến tính.
+
+</LoiGiai>
