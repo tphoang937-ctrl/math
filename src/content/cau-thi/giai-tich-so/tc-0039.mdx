@@ -1,0 +1,77 @@
+---
+bai: [giai-tich-so/he-phuong-trinh/phuong-phap-lap, giai-tich-so/he-phuong-trinh/so-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2.5
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+---
+
+Xét hệ phương trình sau
+
+$$
+\begin{cases}
+10x + 0{,}4y - 0{,}8t = 0{,}4 \\
+1{,}2y - 20z + 1{,}1t = 0{,}8 \\
+1{,}1x + 0{,}9z + 25t = 0{,}9 \\
+0{,}4x - 8y - 0{,}6z = 0{,}6
+\end{cases}
+\qquad \text{với } X = \begin{pmatrix} x \\ y \\ z \\ t \end{pmatrix}.
+$$
+
+a) Bằng cách chia cho trụ lớn nhất, người ta đưa hệ trên về dạng $X = TX + C$, trong đó $T$ là ma trận vuông cấp 4 và $C$ là
+ma trận cột. Khi đó ta có $\|T\|_\infty = \ldots$
+
+b) Áp dụng phương pháp lặp đơn, với $X^{(0)} = C$, ta được nghiệm gần đúng $X^{(1)} = \ldots$ và nghiệm gần đúng $X^{(2)} = \ldots$
+
+c) Áp dụng phương pháp lặp Seidel, với $X^{(0)} = C$, ta được nghiệm gần đúng $X^{(1)} = \ldots$ và sai số đạt được là
+$\Delta_{X^{(1)}} \le \ldots$
+
+<LoiGiai>
+
+**a)** Mỗi phương trình có một hệ số trội: phương trình 1 ở $x$ (10), phương trình 4 ở $y$ ($-8$), phương trình 2 ở $z$
+($-20$), phương trình 3 ở $t$ (25). Chia mỗi phương trình cho hệ số đó và giải ra ẩn tương ứng:
+
+$$
+\begin{cases}
+x = 0{,}04 - 0{,}04y + 0{,}08t \\
+y = -0{,}075 + 0{,}05x - 0{,}075z \\
+z = -0{,}04 + 0{,}06y + 0{,}055t \\
+t = 0{,}036 - 0{,}044x - 0{,}036z
+\end{cases}
+$$
+
+Tổng trị tuyệt đối theo hàng của $T$: $0{,}12$; $0{,}125$; $0{,}115$; $0{,}08$. Vậy $\|T\|_\infty = 0{,}125$, và $C = (0{,}04;\ -0{,}075;\ -0{,}04;\ 0{,}036)^T$.
+
+**b)** Lặp đơn $X^{(k+1)} = TX^{(k)} + C$ từ $X^{(0)} = C$:
+
+- $x^{(1)} = 0{,}04 - 0{,}04(-0{,}075) + 0{,}08 \cdot 0{,}036 = 0{,}04588$;
+- $y^{(1)} = -0{,}075 + 0{,}05 \cdot 0{,}04 - 0{,}075(-0{,}04) = -0{,}07$;
+- $z^{(1)} = -0{,}04 + 0{,}06(-0{,}075) + 0{,}055 \cdot 0{,}036 = -0{,}04252$;
+- $t^{(1)} = 0{,}036 - 0{,}044 \cdot 0{,}04 - 0{,}036(-0{,}04) = 0{,}03568$.
+
+$X^{(1)} \approx (0{,}0459;\ -0{,}0700;\ -0{,}0425;\ 0{,}0357)$. Lặp tiếp: $X^{(2)} \approx (0{,}0457;\ -0{,}0695;\ -0{,}0422;\ 0{,}0355)$
+(chính xác hơn: $0{,}045654;\ -0{,}069517;\ -0{,}042238;\ 0{,}035512$).
+
+**c)** Seidel dùng ngay giá trị vừa tính, theo thứ tự $x, y, z, t$:
+
+- $x^{(1)} = 0{,}04588$ (như trên, vì chưa có giá trị mới nào);
+- $y^{(1)} = -0{,}075 + 0{,}05 \cdot 0{,}04588 - 0{,}075(-0{,}04) = -0{,}069706$;
+- $z^{(1)} = -0{,}04 + 0{,}06(-0{,}069706) + 0{,}055 \cdot 0{,}036 = -0{,}042202$;
+- $t^{(1)} = 0{,}036 - 0{,}044 \cdot 0{,}04588 - 0{,}036(-0{,}042202) = 0{,}035501$.
+
+$X^{(1)} \approx (0{,}0459;\ -0{,}0697;\ -0{,}0422;\ 0{,}0355)$. Đánh giá sai số (với $\|T\|_\infty = q$ vẫn dùng được cho Seidel):
+
+$$
+\Delta_{X^{(1)}} \le \frac{q}{1 - q}\|X^{(1)} - X^{(0)}\|_\infty = \frac{0{,}125}{0{,}875} \cdot 0{,}00588 \approx 8{,}4 \cdot 10^{-4},
+$$
+
+vì $\|X^{(1)} - X^{(0)}\|_\infty = \max(0{,}00588;\ 0{,}005294;\ 0{,}002202;\ 0{,}000499) = 0{,}00588$.
+
+**Nhận xét.** Thứ tự phương trình trong đề không khớp thứ tự ẩn: giữ nguyên thì các hệ số đường chéo là $10;\ 1{,}2;\ 0{,}9;\ 0$,
+không dùng được. Bước quan trọng nhất là chọn đúng phương trình cho từng ẩn (phương trình 4 cho $y$, phương trình 2 cho $z$).
+Nghiệm đúng $\approx (0{,}045623;\ -0{,}069552;\ -0{,}042220;\ 0{,}035513)$:
+Seidel một bước đã gần bằng lặp đơn hai bước.
+
+</LoiGiai>

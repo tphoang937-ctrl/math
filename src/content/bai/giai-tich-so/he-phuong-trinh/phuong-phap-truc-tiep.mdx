@@ -1,0 +1,483 @@
+---
+mo_ta: Khử xuôi và thế ngược; điều kiện khử được không đổi hàng; đếm số phép tính 2n³/3; trụ nhỏ khuếch đại sai số làm tròn; chọn trụ theo cột, trụ toàn phần (phần tử trụ tối đại) và trụ có tỷ lệ.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Lecture 24 Gaussian elimination without pivoting; Lecture 25 Gaussian elimination with partial pivoting; Lecture 28 Operation counts"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 3 Linear Systems and the LU Decomposition"
+  - tai_lieu: giai-tich-so-burden-faires
+    vi_tri: "Chương 6 Direct Methods for Solving Linear Systems, mục 6.1–6.2"
+cap_nhat: 2026-12-06
+---
+
+import KhuGaussTru from '../../../../components/tuong-tac/giai-tich-so/KhuGaussTru.tsx';
+import KhuGaussTungBuoc from '../../../../components/tuong-tac/giai-tich-so/KhuGaussTungBuoc.tsx';
+
+## Trực giác
+
+Ở môn Đại số tuyến tính, ta giải hệ $Ax = b$ bằng biến đổi sơ cấp trên hàng, tính bằng phân số đúng
+(xem <LienKetBai id="dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh" />). Giải tích số hỏi tiếp hai câu
+mà phân số đúng che mất:
+
+1. **Tốn bao nhiêu phép tính?** Hệ $n$ ẩn khử Gauss tốn khoảng $\frac{2}{3}n^3$ phép tính. Hệ một nghìn ẩn: chưa tới
+   một tỷ phép tính, máy tính làm trong chưa đầy một giây. Còn quy tắc Cramer tính bằng khai triển định thức thì
+   cần cỡ $n!$ phép tính: với $n = 25$ đã vượt tuổi của vũ trụ.
+2. **Sai số làm tròn đi đâu?** Máy chỉ giữ hữu hạn chữ số. Mỗi bước khử nhân hàng trụ với hệ số $m = a_{ik}/a_{kk}$.
+   Nếu phần tử trụ $a_{kk}$ rất nhỏ thì $m$ rất lớn, hàng trụ bị phóng đại và **nuốt mất** các chữ số của hàng bị
+   khử, giống phép trừ hai số gần nhau ở chương 1. Cách chữa rẻ tiền: **đổi hàng** để trụ là số lớn nhất có thể,
+   khi đó $|m| \le 1$.
+
+Hàm `numpy.linalg.solve`, lệnh `A\b` của Matlab và các thư viện học máy giải hệ tuyến tính (chẳng hạn hệ phương trình
+chuẩn của hồi quy tuyến tính) đều dùng đúng thuật toán của bài này: khử Gauss với chọn trụ theo cột, viết dưới
+dạng phân tích $PA = LU$ ở bài sau.
+
+## Minh hoạ tương tác
+
+Trong minh hoạ thứ nhất, đặt $\varepsilon = 10^{-4}$ và $t = 3$ chữ số: chấm đỏ (không chọn trụ) rơi xa nghiệm đúng,
+chấm xanh (đổi hàng) trùng nghiệm. Tăng $t$ để thấy máy càng nhiều chữ số thì càng chịu được trụ nhỏ hơn, nhưng
+giảm $\varepsilon$ xuống $10^{-12}$ thì ngay cả $t = 16$ (số thực máy) cũng sai.
+
+<KhuGaussTru client:visible mu={4} t={3} />
+
+Minh hoạ thứ hai chạy khử Gauss trên ma trận bổ sung. Chọn cách chọn trụ rồi bấm "Bước tiếp": ô viền đậm là trụ
+của bước sắp làm, dòng mô tả cho biết đổi hàng nào và các hệ số nhân. So "Không chọn trụ" với "Trụ theo cột" trên hệ
+thập phân: các hệ số nhân ở cách thứ hai luôn có trị tuyệt đối không quá 1.
+
+<KhuGaussTungBuoc client:visible preset="vi-du" tru="cot" buoc={0} />
+
+## Định nghĩa
+
+### Khử xuôi và thế ngược
+
+<DinhNghia tieu_de="thuật toán khử Gauss">
+
+Cho hệ $Ax = b$, $A = (a_{ij})$ cấp $n$. Đặt $A^{(1)} = A$, $b^{(1)} = b$. Với $k = 1, 2, \ldots, n-1$, nếu **phần tử
+trụ** $a_{kk}^{(k)} \ne 0$ thì với mọi $i = k+1, \ldots, n$:
+
+$$
+m_{ik} = \frac{a_{ik}^{(k)}}{a_{kk}^{(k)}}, \qquad
+a_{ij}^{(k+1)} = a_{ij}^{(k)} - m_{ik}\,a_{kj}^{(k)} \ (j = k+1, \ldots, n), \qquad
+b_i^{(k+1)} = b_i^{(k)} - m_{ik}\,b_k^{(k)} .
+$$
+
+Sau $n - 1$ bước được hệ tam giác trên $Ux = c$ với $u_{ij} = a_{ij}^{(i)}$, $c_i = b_i^{(i)}$. **Thế ngược**:
+
+$$
+x_n = \frac{c_n}{u_{nn}}, \qquad x_i = \frac{1}{u_{ii}}\Big(c_i - \sum_{j=i+1}^{n} u_{ij}x_j\Big), \quad i = n-1, \ldots, 1 .
+$$
+
+Số $m_{ik}$ gọi là **hệ số nhân**. Khi tính tay người ta lập **bảng Gauss**: mỗi bước ghi ma trận bổ sung $[A \mid b]$
+và cột hệ số nhân.
+
+</DinhNghia>
+
+<DinhLy tieu_de="khi nào khử được mà không cần đổi hàng">
+
+Gọi $D_k$ là định thức con chính cấp $k$ của $A$ (định thức của khối $k \times k$ góc trên bên trái), $D_0 = 1$.
+Thuật toán khử Gauss không đổi hàng chạy được tới hết (mọi trụ $a_{kk}^{(k)} \ne 0$, $k = 1, \ldots, n$) khi và chỉ
+khi $D_1, D_2, \ldots, D_n$ đều khác 0, và khi đó
+
+$$
+a_{kk}^{(k)} = \frac{D_k}{D_{k-1}}, \qquad \det A = a_{11}^{(1)}a_{22}^{(2)}\cdots a_{nn}^{(n)} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Phép "lấy hàng $i$ trừ $m$ lần hàng $k$ với $k < i$" không đổi định thức của bất kỳ khối góc trên
+bên trái nào chứa cả hai hàng đó, và không đụng tới khối không chứa hàng $i$. Vậy sau $k - 1$ bước, khối $k \times k$
+góc trên của $A^{(k)}$ vẫn có định thức $D_k$. Khối đó là tam giác trên với đường chéo $a_{11}^{(1)}, \ldots, a_{kk}^{(k)}$,
+nên $D_k = a_{11}^{(1)} \cdots a_{kk}^{(k)}$. Quy nạp theo $k$: nếu $D_1, \ldots, D_{k-1} \ne 0$ thì các trụ trước đều
+khác 0, bước $k$ thực hiện được, và $a_{kk}^{(k)} = D_k/D_{k-1}$ khác 0 khi và chỉ khi $D_k \ne 0$. $\blacksquare$
+
+Ma trận khả nghịch vẫn có thể có $D_1 = 0$, ví dụ $\begin{pmatrix} 0 & 1 \\ 1 & 1 \end{pmatrix}$: hệ có nghiệm duy nhất
+nhưng phải đổi hàng mới khử được.
+
+### Số phép tính
+
+<TinhChat tieu_de="chi phí của khử Gauss">
+
+Ở bước $k$ có $n - k$ hàng cần khử, mỗi hàng tốn một phép chia (tính $m_{ik}$) và $n - k + 1$ cặp nhân–trừ (kể cả
+vế phải). Tổng số phép nhân, chia của khử xuôi là
+
+$$
+\sum_{k=1}^{n-1} (n-k)(n-k+2) = \frac{n^3}{3} + \frac{n^2}{2} - \frac{5n}{6} \approx \frac{n^3}{3},
+$$
+
+cộng chừng ấy phép trừ, tức khoảng $\frac{2}{3}n^3$ phép tính dấu phẩy động. Thế ngược chỉ tốn khoảng $n^2$.
+Tăng $n$ gấp đôi thì thời gian khử tăng khoảng **8 lần**.
+
+</TinhChat>
+
+### Chọn phần tử trụ
+
+<DinhNghia tieu_de="ba cách chọn trụ">
+
+Ở bước $k$, trước khi khử:
+
+- **Chọn trụ theo cột (một phần):** tìm $p \ge k$ có $|a_{pk}^{(k)}| = \max_{i \ge k} |a_{ik}^{(k)}|$, đổi hàng $p$ với
+  hàng $k$ (đổi cả vế phải). Khi đó mọi hệ số nhân thoả $|m_{ik}| \le 1$.
+- **Chọn trụ toàn phần** (giáo trình Việt Nam gọi là **phương pháp phần tử trụ tối đại**, hay phần tử trội): tìm
+  $|a_{pq}^{(k)}| = \max_{i, j \ge k} |a_{ij}^{(k)}|$ trong cả khối còn lại, đổi hàng $p \leftrightarrow k$ **và** cột
+  $q \leftrightarrow k$. Đổi cột là đổi thứ tự ẩn, phải ghi lại để trả ẩn về đúng chỗ khi đọc nghiệm.
+- **Chọn trụ theo cột có tỷ lệ:** trước khi khử, tính $s_i = \max_j |a_{ij}|$ cho mỗi hàng; ở bước $k$ chọn $p$ làm
+  lớn nhất tỷ số $|a_{pk}^{(k)}|/s_p$. Cách này không bị đánh lừa khi một phương trình được nhân với số rất lớn.
+
+</DinhNghia>
+
+<LuuY tieu_de="cách trình bày phần tử trụ tối đại khi tính tay">
+
+Nhiều giáo trình trình bày phần tử trụ tối đại như sau: chọn $a_{pq}$ có trị tuyệt đối lớn nhất, gọi hàng $p$ là
+hàng trụ; với mỗi hàng $i \ne p$ còn lại, tính $m_i = a_{iq}/a_{pq}$ rồi lấy hàng $i$ trừ $m_i$ lần hàng $p$ để khử
+$x_q$; bỏ hàng $p$ và cột $q$, lặp lại trên ma trận nhỏ hơn. Cuối cùng giải ngược từ hàng trụ cuối cùng (một ẩn)
+lên hàng trụ đầu tiên. Đây đúng là khử Gauss chọn trụ toàn phần, chỉ khác là không chép lại để đổi chỗ hàng, cột.
+
+</LuuY>
+
+<TinhChat tieu_de="vì sao chọn trụ giúp ổn định">
+
+Với chọn trụ theo cột, $|m_{ik}| \le 1$ nên ở mỗi bước $\max|a_{ij}^{(k+1)}| \le 2\max|a_{ij}^{(k)}|$: các phần tử lớn lên
+nhiều nhất $2^{n-1}$ lần. Sai số làm tròn của cả thuật toán tương đương với việc giải **đúng** một hệ hơi lệch
+$(A + E)\hat x = b$, với $\|E\|$ cỡ $u \cdot \rho_n \cdot \|A\|$ ($u$ là đơn vị làm tròn, $\rho_n$ là hệ số tăng
+trưởng của các phần tử). Trong thực tế $\rho_n$ gần như luôn nhỏ, nên khử Gauss chọn trụ theo cột được coi là
+**ổn định ngược**. Không chọn trụ thì $\rho_n$ có thể lớn tuỳ ý (trụ $\varepsilon$ cho $\rho \approx 1/\varepsilon$).
+
+</TinhChat>
+
+Ổn định của thuật toán chỉ bảo đảm $A + E$ gần $A$. Nghiệm có gần nghiệm đúng hay không còn tuỳ **độ nhạy của bài
+toán**, đo bằng số điều kiện ở bài <LienKetBai id="giai-tich-so/he-phuong-trinh/so-dieu-kien" />.
+
+## Ví dụ
+
+<ViDu tieu_de="bảng Gauss không chọn trụ">
+
+Giải $2x_1 + x_2 - x_3 = 8$, $-3x_1 - x_2 + 2x_3 = -11$, $-2x_1 + x_2 + 2x_3 = -3$.
+
+**Bước 1** (trụ $a_{11} = 2$): $m_{21} = -3/2 = -1{,}5$, $m_{31} = -2/2 = -1$.
+
+| | $x_1$ | $x_2$ | $x_3$ | $b$ | $m$ |
+|---|---|---|---|---|---|
+| hàng 1 | 2 | 1 | $-1$ | 8 | |
+| hàng 2 | $-3$ | $-1$ | 2 | $-11$ | $-1{,}5$ |
+| hàng 3 | $-2$ | 1 | 2 | $-3$ | $-1$ |
+| hàng 2 mới | 0 | $0{,}5$ | $0{,}5$ | 1 | |
+| hàng 3 mới | 0 | 2 | 1 | 5 | $4$ |
+| hàng 3 cuối | 0 | 0 | $-1$ | 1 | |
+
+Hàng 2 mới $= (-3, -1, 2, -11) - (-1{,}5)(2, 1, -1, 8)$; hàng 3 mới $= (-2, 1, 2, -3) - (-1)(2, 1, -1, 8)$.
+
+**Bước 2** (trụ $0{,}5$): $m_{32} = 2/0{,}5 = 4$, hàng 3 cuối $= (0, 2, 1, 5) - 4(0; 0{,}5; 0{,}5; 1) = (0, 0, -1, 1)$.
+
+**Thế ngược:** $x_3 = 1/(-1) = -1$; $x_2 = (1 - 0{,}5 \cdot (-1))/0{,}5 = 3$; $x_1 = (8 - 3 - (-1)\cdot(-1)\cdot(-1))/2$, cụ thể
+$x_1 = (8 - x_2 + x_3)/2 = (8 - 3 - 1)/2 = 2$. Nghiệm $(2; 3; -1)$, thử lại đúng cả ba phương trình.
+Kiểm tra định lý: $\det A = 2 \cdot 0{,}5 \cdot (-1) = -1$.
+
+</ViDu>
+
+<ViDu tieu_de="trụ nhỏ trên máy 3 chữ số">
+
+Hệ $10^{-4}x + y = 1$, $x + y = 2$ có nghiệm đúng $x = 1/0{,}9999 \approx 1{,}0001$, $y \approx 0{,}9999$. Tính với 3 chữ số
+có nghĩa (mỗi kết quả trung gian làm tròn tới 3 chữ số).
+
+**Không chọn trụ.** $m = 1/10^{-4} = 10^4$. Hàng 2: hệ số của $y$ là $1 - 10^4 = -9999 \to -1{,}00 \cdot 10^4$; vế phải
+$2 - 10^4 = -9998 \to -1{,}00 \cdot 10^4$. Suy ra $y = 1$, rồi $x = (1 - y)/10^{-4} = 0$. Sai **100%** ở $x$: các chữ số
+"1" và "2" của hàng 2 đã bị $10^4$ nuốt mất.
+
+**Đổi hàng** (trụ là 1): $m = 10^{-4}$; hệ số của $y$: $1 - 10^{-4} = 0{,}9999 \to 1{,}00$; vế phải $1 - 2 \cdot 10^{-4} \to 1{,}00$.
+Suy ra $y = 1$, $x = 2 - 1 = 1$: đúng tới 3 chữ số.
+
+Hệ này **không** khó: số điều kiện của nó chỉ khoảng 4. Lỗi hoàn toàn do thuật toán, không do bài toán.
+
+</ViDu>
+
+<ViDu tieu_de="chọn trụ theo cột">
+
+Giải $x_1 + 2x_2 - x_3 = 2$, $3x_1 - x_2 + 4x_3 = 13$, $2x_1 + 5x_2 + x_3 = 15$.
+
+**Bước 1.** Cột 1 có $|3|$ lớn nhất ở hàng 2: đổi hàng 1 ↔ 2. Trụ 3, $m_2 = 1/3$, $m_3 = 2/3$:
+
+| | $x_1$ | $x_2$ | $x_3$ | $b$ |
+|---|---|---|---|---|
+| hàng trụ | 3 | $-1$ | 4 | 13 |
+| $(1, 2, -1, 2) - \frac13(\ldots)$ | 0 | $7/3$ | $-7/3$ | $-7/3$ |
+| $(2, 5, 1, 15) - \frac23(\ldots)$ | 0 | $17/3$ | $-5/3$ | $19/3$ |
+
+**Bước 2.** Cột 2 (hàng 2, 3): $17/3 > 7/3$, đổi hai hàng. $m = \frac{7/3}{17/3} = \frac{7}{17}$:
+hệ số $x_3$: $-\frac73 - \frac{7}{17}\cdot\left(-\frac53\right) = -\frac{28}{17}$; vế phải: $-\frac73 - \frac{7}{17}\cdot\frac{19}{3} = -\frac{84}{17}$.
+
+**Thế ngược.** $x_3 = 3$; $x_2 = \left(\frac{19}{3} + \frac53 \cdot 3\right)\big/\frac{17}{3} = 2$; $x_1 = (13 + 2 - 4\cdot 3)/3 = 1$.
+Nghiệm $(1; 2; 3)$. Các hệ số nhân $\frac13, \frac23, \frac{7}{17}$ đều nhỏ hơn 1.
+
+</ViDu>
+
+<ViDu tieu_de="phần tử trụ tối đại">
+
+Giải lại hệ của ví dụ trước bằng phần tử trụ tối đại.
+
+**Bước 1.** Phần tử lớn nhất của cả ma trận là $5$ (hàng 3, cột $x_2$). Hàng 3 là hàng trụ, khử $x_2$ khỏi hai hàng còn
+lại: $m_1 = 2/5 = 0{,}4$, $m_2 = -1/5 = -0{,}2$.
+
+- Hàng 1: $(1, 2, -1 \mid 2) - 0{,}4\,(2, 5, 1 \mid 15) = (0{,}2;\ 0;\ -1{,}4 \mid -4)$.
+- Hàng 2: $(3, -1, 4 \mid 13) + 0{,}2\,(2, 5, 1 \mid 15) = (3{,}4;\ 0;\ 4{,}2 \mid 16)$.
+
+**Bước 2.** Bỏ hàng 3 và cột $x_2$, còn khối $\begin{pmatrix} 0{,}2 & -1{,}4 \\ 3{,}4 & 4{,}2 \end{pmatrix}$. Phần tử lớn nhất là $4{,}2$
+(hàng 2, cột $x_3$). $m = -1{,}4/4{,}2 = -1/3$: hàng 1 thành $0{,}2 + \frac{3{,}4}{3} = \frac43$ (hệ số $x_1$), vế phải
+$-4 + \frac{16}{3} = \frac43$.
+
+**Giải ngược theo thứ tự hàng trụ.** $\frac43 x_1 = \frac43 \Rightarrow x_1 = 1$; từ hàng 2: $x_3 = (16 - 3{,}4 \cdot 1)/4{,}2 = 3$;
+từ hàng 3: $x_2 = (15 - 2 \cdot 1 - 1 \cdot 3)/5 = 2$. Cùng nghiệm $(1; 2; 3)$, các trụ $5;\ 4{,}2;\ \frac43$.
+
+</ViDu>
+
+<ViDu tieu_de="ước lượng thời gian">
+
+Một máy tính xách tay làm khoảng $10^{10}$ phép tính dấu phẩy động mỗi giây. Hệ $n = 10\,000$ ẩn (ma trận dày):
+$\frac23 n^3 \approx 6{,}7 \cdot 10^{11}$ phép tính, khoảng một phút. Ma trận đó chiếm $10^8$ số thực, 800 MB bộ nhớ.
+Với $n = 10^5$ thì thời gian tăng $1000$ lần và bộ nhớ $100$ lần: khi đó người ta dùng cấu trúc thưa của ma trận và
+các **phương pháp lặp** (<LienKetBai id="giai-tich-so/he-phuong-trinh/phuong-phap-lap" />).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khử Gauss cho hệ $2x_1 + x_2 = 5$, $4x_1 + 3x_2 = 11$. Hệ số nhân là bao nhiêu, và $x_1$ bằng bao nhiêu? Nhập $x_1$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Trụ $a_{11} = 2$, hệ số nhân $m_{21} = 4/2 = 2$.
+
+**Bước 2.** Hàng 2 mới: $(4, 3 \mid 11) - 2(2, 1 \mid 5) = (0, 1 \mid 1)$, nên $x_2 = 1$.
+
+**Bước 3.** Thế ngược: $x_1 = (5 - 1)/2 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Khử Gauss chọn trụ theo cột cho ma trận $\begin{pmatrix} 1 & 4 & 2 \\ -5 & 0 & 1 \\ 3 & 1 & -2 \end{pmatrix}$. Ở bước 1, hàng nào được
+đưa lên làm hàng trụ?
+
+<TracNghiem lua_chon={['Hàng 1 (trụ 1)', 'Hàng 2 (trụ −5)', 'Hàng 3 (trụ 3)', 'Hàng 1 vì 4 là số lớn nhất của ma trận']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Chọn trụ theo cột chỉ so các phần tử của **cột 1**: $|1|, |-5|, |3|$.
+
+**Bước 2.** Lớn nhất là $|-5| = 5$ ở hàng 2: đổi hàng 1 ↔ 2. So bằng **trị tuyệt đối**, nên $-5$ thắng $3$. Số 4 nằm
+ở cột 2, chỉ được xét nếu dùng trụ toàn phần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Giải một hệ 500 ẩn bằng khử Gauss mất 0,1 giây. Hỏi hệ 1000 ẩn (cùng máy, ma trận dày) mất khoảng bao nhiêu giây?
+
+<DapSo gia_tri="0,8" sai_so={0.05} />
+
+<LoiGiai>
+
+**Bước 1.** Số phép tính khoảng $\frac23 n^3$, tỷ lệ với $n^3$.
+
+**Bước 2.** $n$ tăng gấp đôi thì số phép tính tăng $2^3 = 8$ lần: $0{,}1 \cdot 8 = 0{,}8$ giây.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải bằng khử Gauss chọn trụ theo cột: $x_1 + x_2 + x_3 = 2$, $2x_1 + x_2 + 3x_3 = 7$, $3x_1 + x_2 + 6x_3 = 14$. Nhập $x_3$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Cột 1: lớn nhất là $3$ (hàng 3), đổi hàng 1 ↔ 3. $m_2 = 2/3$, $m_3 = 1/3$:
+
+- $(2, 1, 3 \mid 7) - \frac23(3, 1, 6 \mid 14) = \left(0, \frac13, -1 \mid -\frac73\right)$;
+- $(1, 1, 1 \mid 2) - \frac13(3, 1, 6 \mid 14) = \left(0, \frac23, -1 \mid -\frac83\right)$.
+
+**Bước 2.** Cột 2: $\frac23 > \frac13$, đưa hàng $\left(0, \frac23, -1 \mid -\frac83\right)$ lên. $m = \frac{1/3}{2/3} = \frac12$:
+$\left(0, \frac13, -1 \mid -\frac73\right) - \frac12\left(0, \frac23, -1 \mid -\frac83\right) = \left(0, 0, -\frac12 \mid -1\right)$.
+
+**Bước 3.** Thế ngược: $x_3 = 2$; $x_2 = \left(-\frac83 + 2\right)\big/\frac23 = -1$; $x_1 = (14 - (-1) - 6 \cdot 2)/3 = 1$.
+
+**Kiểm tra.** $(1; -1; 2)$: $1 - 1 + 2 = 2$, $2 - 1 + 6 = 7$, $3 - 1 + 12 = 14$. Đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & a & 1 \\ 1 & 1 & 1 \end{pmatrix}$. Với giá trị nào của $a$ thì khử Gauss **không đổi hàng**
+bị dừng ở bước 2 (trụ bằng 0)? Khi đó hệ $Ax = b$ có còn nghiệm duy nhất không?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý, trụ thứ hai là $a_{22}^{(2)} = D_2/D_1$, với $D_1 = 1$, $D_2 = \begin{vmatrix} 1 & 2 \\ 2 & a \end{vmatrix} = a - 4$.
+Kiểm trực tiếp: $m_{21} = 2$, $a_{22}^{(2)} = a - 2 \cdot 2 = a - 4$.
+
+**Bước 2.** Trụ bằng 0 khi $a = 4$.
+
+**Bước 3.** Với $a = 4$: $\det A = 1(4 - 1) - 2(2 - 1) + 3(2 - 4) = 3 - 2 - 6 = -5 \ne 0$. Hệ vẫn có nghiệm duy nhất; chỉ
+cần đổi hàng 2 với hàng 3 (lúc đó $a_{32}^{(2)} = 1 - 2 = -1 \ne 0$) là khử tiếp được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Hệ $0{,}003000\,x + 59{,}14\,y = 59{,}17$, $5{,}291\,x - 6{,}130\,y = 46{,}78$ có nghiệm đúng $x = 10$, $y = 1$. Giải bằng khử Gauss
+**không chọn trụ**, làm tròn mọi kết quả trung gian tới 4 chữ số có nghĩa. Nhập giá trị $x$ thu được.
+
+<DapSo gia_tri="-10" />
+
+<LoiGiai>
+
+**Bước 1.** $m = 5{,}291/0{,}003000 = 1763{,}67 \to 1764$.
+
+**Bước 2.** Hệ số $y$ ở hàng 2: $m \cdot 59{,}14 = 104\,322{,}96 \to 104\,300$; $-6{,}130 - 104\,300 = -104\,306 \to -104\,300$.
+Vế phải: $m \cdot 59{,}17 = 104\,375{,}88 \to 104\,400$; $46{,}78 - 104\,400 \to -104\,400$.
+
+**Bước 3.** $y = \dfrac{-104\,400}{-104\,300} = 1{,}000959 \to 1{,}001$.
+
+**Bước 4.** $59{,}14 \cdot 1{,}001 = 59{,}199 \to 59{,}20$; $x = \dfrac{59{,}17 - 59{,}20}{0{,}003000} = \dfrac{-0{,}03}{0{,}003} = -10{,}00$.
+
+**Nhận xét.** $y$ chỉ lệch $0{,}001$ nhưng phép chia cho trụ $0{,}003$ khuếch đại sai lệch đó lên $59{,}14/0{,}003 \approx 2 \cdot 10^4$
+lần. Đổi hàng (trụ $5{,}291$, $m = 0{,}000567$) cho đúng $x = 10{,}00$, $y = 1{,}000$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Giải bằng phương pháp phần tử trụ tối đại: $2x_1 - x_2 + x_3 = -1$, $x_1 + 3x_2 - 2x_3 = 9$, $4x_1 + x_2 + 6x_3 = 0$.
+Nhập $x_2$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Phần tử lớn nhất là $6$ (hàng 3, cột $x_3$). Khử $x_3$: $m_1 = 1/6$, $m_2 = -2/6 = -\frac13$.
+
+- Hàng 1: $(2, -1, 1 \mid -1) - \frac16(4, 1, 6 \mid 0) = \left(\frac43, -\frac76, 0 \mid -1\right)$.
+- Hàng 2: $(1, 3, -2 \mid 9) + \frac13(4, 1, 6 \mid 0) = \left(\frac73, \frac{10}{3}, 0 \mid 9\right)$.
+
+**Bước 2.** Khối còn lại $\begin{pmatrix} 4/3 & -7/6 \\ 7/3 & 10/3 \end{pmatrix}$, lớn nhất $\frac{10}{3}$ (hàng 2, cột $x_2$).
+$m = \dfrac{-7/6}{10/3} = -0{,}35$. Hàng 1: hệ số $x_1$: $\frac43 + 0{,}35 \cdot \frac73 = 2{,}15$; vế phải $-1 + 0{,}35 \cdot 9 = 2{,}15$.
+
+**Bước 3.** Giải ngược: $x_1 = 1$; hàng 2: $x_2 = \left(9 - \frac73\right)\big/\frac{10}{3} = 2$; hàng 3: $x_3 = (0 - 4 - 2)/6 = -1$.
+
+**Kiểm tra.** $2 - 2 - 1 = -1$; $1 + 6 + 2 = 9$; $4 + 2 - 6 = 0$. Nghiệm $(1; 2; -1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng nếu $A$ chéo trội nghiêm ngặt theo cột ($|a_{jj}| > \sum_{i \ne j} |a_{ij}|$ với mọi $j$) thì sau một bước khử
+Gauss (không đổi hàng), khối $(n-1) \times (n-1)$ còn lại vẫn chéo trội nghiêm ngặt theo cột. Suy ra khử Gauss chọn trụ
+theo cột trên ma trận như vậy không bao giờ phải đổi hàng.
+
+<LoiGiai>
+
+**Bước 1.** Sau bước 1, $a_{ij}^{(2)} = a_{ij} - \dfrac{a_{i1}}{a_{11}}a_{1j}$ với $i, j \ge 2$. Xét cột $j \ge 2$:
+
+$$
+\sum_{i \ge 2, i \ne j} |a_{ij}^{(2)}| \le \sum_{i \ge 2, i \ne j} |a_{ij}| + \frac{|a_{1j}|}{|a_{11}|}\sum_{i \ge 2, i \ne j}|a_{i1}| .
+$$
+
+**Bước 2.** Dùng chéo trội của cột 1: $\sum_{i \ge 2, i \ne j}|a_{i1}| < |a_{11}| - |a_{j1}|$. Dùng chéo trội của cột $j$:
+$\sum_{i \ge 2, i \ne j} |a_{ij}| < |a_{jj}| - |a_{1j}|$. Do đó vế phải nhỏ hơn
+
+$$
+|a_{jj}| - |a_{1j}| + |a_{1j}| - \frac{|a_{1j}||a_{j1}|}{|a_{11}|} = |a_{jj}| - \frac{|a_{1j}a_{j1}|}{|a_{11}|} \le \left|a_{jj} - \frac{a_{j1}a_{1j}}{a_{11}}\right| = |a_{jj}^{(2)}| .
+$$
+
+**Bước 3.** Vậy khối còn lại chéo trội nghiêm ngặt theo cột. Quy nạp: ở mỗi bước, phần tử đường chéo có trị tuyệt đối
+lớn hơn tổng các phần tử khác trong cột, càng lớn hơn từng phần tử dưới nó, nên chọn trụ theo cột chọn đúng hàng hiện
+tại: không đổi hàng, và mọi trụ khác 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho ma trận cấp 4 có $1$ trên đường chéo và ở cột cuối, $-1$ ở mọi vị trí dưới đường chéo, 0 ở các chỗ còn lại:
+$A = \begin{pmatrix} 1 & 0 & 0 & 1 \\ -1 & 1 & 0 & 1 \\ -1 & -1 & 1 & 1 \\ -1 & -1 & -1 & 1 \end{pmatrix}$. Chạy khử Gauss chọn trụ theo cột
+(khi bằng nhau giữ hàng hiện tại). Phần tử $u_{44}$ của ma trận tam giác cuối cùng bằng bao nhiêu? Với ma trận cùng
+dạng cấp $n$, $u_{nn}$ bằng bao nhiêu?
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** Cột 1 có $|1| = |-1|$: giữ hàng 1. $m_{i1} = -1$, cộng hàng 1 vào các hàng dưới: cột cuối của hàng 2, 3, 4 thành
+$1 + 1 = 2$; phần dưới đường chéo của cột 2, 3 không đổi.
+
+**Bước 2.** Tương tự với trụ $1$ ở hàng 2: cột cuối của hàng 3, 4 thành $2 + 2 = 4$.
+
+**Bước 3.** Trụ ở hàng 3: cột cuối hàng 4 thành $4 + 4 = 8$. Vậy $u_{44} = 8 = 2^3$.
+
+**Tổng quát.** Mỗi bước cột cuối của các hàng dưới gấp đôi: $u_{nn} = 2^{n-1}$. Đây là ví dụ cho thấy cận tăng trưởng
+$2^{n-1}$ của chọn trụ theo cột đạt được; với $n = 60$, $2^{59} \approx 5{,}8 \cdot 10^{17}$ đủ xoá sạch các chữ số của số thực
+máy. May mắn là các ma trận như vậy hầu như không gặp trong ứng dụng.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đổi hàng mà quên đổi vế phải">
+
+Đổi hàng là đổi **cả phương trình**: hàng của ma trận bổ sung $[A \mid b]$, kể cả cột $b$. Làm trên ma trận $A$ riêng rồi
+mới nhớ tới $b$ là nguồn sai phổ biến nhất trong bảng Gauss.
+
+</SaiLam>
+
+<SaiLam tieu_de="so trụ theo giá trị có dấu">
+
+Trụ là phần tử có **trị tuyệt đối** lớn nhất: giữa $3$ và $-5$ phải chọn $-5$. Mục đích là để $|m_{ik}| \le 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="trụ toàn phần mà đọc nghiệm theo thứ tự cột mới">
+
+Đổi cột là đổi tên ẩn. Khi dùng phần tử trụ tối đại, ghi rõ mỗi hàng trụ dùng để tính ẩn nào, và giải ngược theo thứ tự
+hàng trụ, không theo thứ tự $x_1, x_2, \ldots$
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn quá sớm">
+
+Đề yêu cầu "lấy 5 chữ số thập phân" là cho kết quả cuối và các số ghi vào bảng; khi bấm máy nên giữ nguyên các giá trị
+trung gian trong bộ nhớ máy tính. Làm tròn thô ở bước giữa có thể làm lệch chữ số cuối của nghiệm.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin rằng chọn trụ chữa được mọi hệ">
+
+Chọn trụ chữa lỗi do **thuật toán** (trụ nhỏ). Nếu chính hệ gần suy biến (hai phương trình gần như tỷ lệ) thì mọi thuật
+toán đều cho nghiệm kém chính xác: đó là bài toán có số điều kiện lớn, xem bài số điều kiện.
+
+</SaiLam>

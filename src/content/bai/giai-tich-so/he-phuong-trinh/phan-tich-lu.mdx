@@ -1,0 +1,421 @@
+---
+mo_ta: Khử Gauss viết lại thành A = LU; công thức Doolittle, điều kiện tồn tại và PA = LU; giải nhiều vế phải và tìm ma trận nghịch đảo; ma trận đối xứng xác định dương và phân tích Cholesky; thuật toán Thomas cho hệ ba đường chéo.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Lecture 26 LU decomposition with partial pivoting; Lecture 28 Operation counts"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 3, mục LU factorization; Chương 4, mục Cholesky factorization"
+  - tai_lieu: giai-tich-so-burden-faires
+    vi_tri: "Chương 6, mục 6.5 Matrix factorization và 6.6 Special types of matrices"
+cap_nhat: 2026-12-06
+---
+
+import PhanTichLU from '../../../../components/tuong-tac/giai-tich-so/PhanTichLU.tsx';
+
+## Trực giác
+
+Khử Gauss biến $A$ thành ma trận tam giác trên $U$ bằng cách lấy hàng dưới trừ $m_{ik}$ lần hàng trên. Nếu **ghi lại** các
+hệ số nhân $m_{ik}$ vào một ma trận tam giác dưới $L$ (đường chéo bằng 1), thì
+
+$$
+A = LU .
+$$
+
+Vì sao điều này đáng làm? Vì phần đắt của khử Gauss ($\frac23 n^3$ phép tính) chỉ phụ thuộc $A$, còn vế phải $b$ chỉ
+tham gia vào phần rẻ. Khi đã có $L$ và $U$, giải $Ax = b$ chỉ còn hai lần thế (xuôi rồi ngược), khoảng $2n^2$ phép
+tính. Trong thực tế ta thường phải giải **nhiều hệ cùng ma trận**: tìm ma trận nghịch đảo ($n$ vế phải), các bước
+thời gian của một mô phỏng, phương pháp Newton cho hệ phi tuyến, hay lặp tinh chỉnh nghiệm.
+
+Hai trường hợp đặc biệt rất hay gặp:
+
+- **Ma trận đối xứng xác định dương** (ma trận hiệp phương sai, ma trận $X^TX$ của hồi quy, ma trận Gram của hàm nhân):
+  có phân tích **Cholesky** $A = LL^T$, rẻ bằng một nửa và không cần chọn trụ. Thư viện học máy dùng Cholesky để giải
+  hồi quy ridge, để tính hợp lý của quá trình Gauss, và để sinh mẫu từ phân phối chuẩn nhiều chiều $x = \mu + Lz$.
+- **Ma trận ba đường chéo** (gặp ở spline bậc ba, sai phân hữu hạn): khử Gauss chỉ còn $O(n)$ phép tính, gọi là
+  thuật toán Thomas (phương pháp truy đuổi).
+
+## Minh hoạ tương tác
+
+Bấm "Bước tiếp" để điền từng ô của $L$ và $U$ theo thứ tự hàng 1 của $U$, cột 1 của $L$, hàng 2 của $U$, … Dòng
+công thức cho biết ô vừa điền được tính từ những ô nào. Chọn ma trận thứ ba để thấy Doolittle bị chặn khi một định
+thức con chính bằng 0, dù ma trận vẫn khả nghịch.
+
+<PhanTichLU client:visible preset="de-thi" buoc={0} />
+
+## Định nghĩa
+
+### Phân tích LU
+
+<DinhNghia tieu_de="phân tích LU (Doolittle)">
+
+Phân tích $A = LU$ với $L$ tam giác dưới có đường chéo bằng 1 và $U$ tam giác trên gọi là phân tích **Doolittle**. So
+sánh phần tử $(i, j)$ của hai vế, với $k = 1, 2, \ldots, n$ lần lượt tính hàng $k$ của $U$ rồi cột $k$ của $L$:
+
+$$
+u_{kj} = a_{kj} - \sum_{s=1}^{k-1} l_{ks}u_{sj} \quad (j = k, \ldots, n), \qquad
+l_{ik} = \frac{1}{u_{kk}}\Big(a_{ik} - \sum_{s=1}^{k-1} l_{is}u_{sk}\Big) \quad (i = k+1, \ldots, n).
+$$
+
+Các số $l_{ik}$ đúng bằng hệ số nhân $m_{ik}$ của khử Gauss, $U$ đúng bằng ma trận tam giác sau khi khử. (Nếu đòi đường
+chéo của $U$ bằng 1 thay vì của $L$ thì được phân tích **Crout**.)
+
+</DinhNghia>
+
+<DinhLy tieu_de="tồn tại và duy nhất">
+
+Nếu các định thức con chính $D_1, \ldots, D_{n-1}$ của ma trận khả nghịch $A$ đều khác 0 thì tồn tại **duy nhất** phân tích
+Doolittle $A = LU$, và $u_{kk} = D_k/D_{k-1}$. Với mọi ma trận khả nghịch $A$ luôn có ma trận hoán vị $P$ để $PA = LU$
+(chính là khử Gauss chọn trụ theo cột).
+
+</DinhLy>
+
+**Chứng minh tính duy nhất.** Giả sử $L_1U_1 = L_2U_2$ với $A$ khả nghịch thì mọi ma trận đều khả nghịch và
+$L_2^{-1}L_1 = U_2U_1^{-1}$. Vế trái là tam giác dưới có đường chéo 1, vế phải là tam giác trên; ma trận vừa tam giác dưới
+vừa tam giác trên là ma trận đường chéo, và đường chéo bằng 1, nên cả hai bằng $I$: $L_1 = L_2$, $U_1 = U_2$. Phần tồn tại
+là định lý khử Gauss không đổi hàng ở bài trước. $\blacksquare$
+
+<TinhChat tieu_de="dùng phân tích LU">
+
+- Giải $Ax = b$: giải $Ly = b$ (thế xuôi), rồi $Ux = y$ (thế ngược). Với $PA = LU$: giải $Ly = Pb$ (hoán vị $b$ trước).
+- Chi phí: phân tích $\approx \frac23 n^3$ một lần; mỗi vế phải $\approx 2n^2$.
+- $\det A = u_{11}u_{22}\cdots u_{nn}$ (nhân thêm $(-1)^{\text{số lần đổi hàng}}$ nếu có $P$).
+- $A^{-1}$: cột $j$ là nghiệm của $Ax = e_j$. Muốn tính $A^{-1}b$ thì nên **giải hệ** chứ không nghịch đảo rồi nhân:
+  rẻ hơn và chính xác hơn.
+
+</TinhChat>
+
+### Phân tích Cholesky
+
+<DinhNghia tieu_de="ma trận đối xứng xác định dương">
+
+Ma trận đối xứng $A$ gọi là **xác định dương** nếu $x^TAx > 0$ với mọi $x \ne 0$. Tiêu chuẩn Sylvester: $A$ đối xứng xác
+định dương khi và chỉ khi mọi định thức con chính $D_1, \ldots, D_n$ đều dương.
+
+</DinhNghia>
+
+<DinhLy tieu_de="phân tích Cholesky">
+
+Ma trận đối xứng $A$ xác định dương khi và chỉ khi tồn tại ma trận tam giác dưới $L$ có đường chéo dương sao cho
+$A = LL^T$; khi đó $L$ duy nhất và được tính theo cột $j = 1, \ldots, n$:
+
+$$
+l_{jj} = \sqrt{a_{jj} - \sum_{k=1}^{j-1} l_{jk}^2}, \qquad
+l_{ij} = \frac{1}{l_{jj}}\Big(a_{ij} - \sum_{k=1}^{j-1} l_{ik}l_{jk}\Big) \quad (i > j).
+$$
+
+</DinhLy>
+
+**Chứng minh (ý chính).** Nếu $A = LL^T$ với $L$ khả nghịch thì $x^TAx = \|L^Tx\|^2 > 0$ khi $x \ne 0$. Ngược lại, nếu $A$
+xác định dương thì $D_k > 0$, nên có $A = LU$ với $u_{kk} = D_k/D_{k-1} > 0$. Đặt $D = \operatorname{diag}(u_{kk})$, viết
+$U = DM$ với $M$ tam giác trên đường chéo 1. Từ $A = A^T$ và tính duy nhất của Doolittle suy ra $M = L^T$, tức
+$A = LDL^T = (LD^{1/2})(LD^{1/2})^T$. $\blacksquare$
+
+Cholesky tốn khoảng $\frac13 n^3$ phép tính (một nửa LU), chỉ lưu một ma trận, và **ổn định mà không cần chọn trụ**
+(mọi $l_{ij}^2 \le a_{ii}$ nên các số không thể phình to). Trong thực hành, chạy Cholesky còn là cách rẻ nhất để
+**kiểm tra** một ma trận có xác định dương không: gặp số âm dưới dấu căn thì không.
+
+### Hệ ba đường chéo
+
+<TinhChat tieu_de="thuật toán Thomas (truy đuổi)">
+
+Hệ $a_ix_{i-1} + b_ix_i + c_ix_{i+1} = d_i$ ($i = 1, \ldots, n$, $a_1 = c_n = 0$). Khử xuôi:
+
+$$
+c_1' = \frac{c_1}{b_1},\quad d_1' = \frac{d_1}{b_1}, \qquad
+c_i' = \frac{c_i}{b_i - a_ic_{i-1}'},\quad d_i' = \frac{d_i - a_id_{i-1}'}{b_i - a_ic_{i-1}'} \quad (i = 2, \ldots, n);
+$$
+
+thế ngược: $x_n = d_n'$, $x_i = d_i' - c_i'x_{i+1}$. Tổng cộng khoảng $8n$ phép tính. Nếu $|b_i| > |a_i| + |c_i|$ (chéo trội) thì
+mọi mẫu số khác 0 và thuật toán ổn định.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="Doolittle và hai lần thế">
+
+$A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}$, $b = (4, 10, 24)^T$.
+
+**Phân tích.** Hàng 1 của $U$: $(2, 1, 1)$. Cột 1 của $L$: $l_{21} = 4/2 = 2$, $l_{31} = 8/2 = 4$. Hàng 2 của $U$:
+$u_{22} = 3 - 2 \cdot 1 = 1$, $u_{23} = 3 - 2 \cdot 1 = 1$. Cột 2 của $L$: $l_{32} = (7 - 4 \cdot 1)/1 = 3$. Cuối: $u_{33} = 9 - 4 \cdot 1 - 3 \cdot 1 = 2$.
+
+$$
+L = \begin{pmatrix} 1 & 0 & 0 \\ 2 & 1 & 0 \\ 4 & 3 & 1 \end{pmatrix}, \qquad U = \begin{pmatrix} 2 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 2 \end{pmatrix}, \qquad \det A = 2 \cdot 1 \cdot 2 = 4 .
+$$
+
+**Thế xuôi** $Ly = b$: $y_1 = 4$, $y_2 = 10 - 2 \cdot 4 = 2$, $y_3 = 24 - 4 \cdot 4 - 3 \cdot 2 = 2$.
+
+**Thế ngược** $Ux = y$: $x_3 = 2/2 = 1$, $x_2 = 2 - 1 = 1$, $x_1 = (4 - 1 - 1)/2 = 1$. Nghiệm $(1; 1; 1)$.
+
+</ViDu>
+
+<ViDu tieu_de="vế phải mới không phải phân tích lại">
+
+Cùng $A$ ở ví dụ trước, giải $Ax = (1, 0, 0)^T$ (cột đầu của $A^{-1}$). Dùng lại $L, U$:
+
+- $Ly = e_1$: $y_1 = 1$, $y_2 = 0 - 2 = -2$, $y_3 = 0 - 4 - 3(-2) = 2$.
+- $Ux = y$: $x_3 = 1$, $x_2 = -2 - 1 = -3$, $x_1 = (1 + 3 - 1)/2 = \frac32$.
+
+Thử lại: $2 \cdot \frac32 - 3 + 1 = 1$, $4 \cdot \frac32 - 9 + 3 = 0$, $8 \cdot \frac32 - 21 + 9 = 0$. Chỉ tốn hai lần thế ($\approx 2n^2 = 18$
+phép tính) thay vì khử lại cả ma trận.
+
+</ViDu>
+
+<ViDu tieu_de="Cholesky">
+
+$A = \begin{pmatrix} 4 & 2 & -2 \\ 2 & 10 & 2 \\ -2 & 2 & 6 \end{pmatrix}$, $b = (4, 14, 6)^T$.
+
+**Kiểm tra xác định dương (Sylvester).** $D_1 = 4 > 0$, $D_2 = 40 - 4 = 36 > 0$, $D_3 = \det A = 144 > 0$.
+
+**Phân tích theo cột.** $l_{11} = \sqrt4 = 2$, $l_{21} = 2/2 = 1$, $l_{31} = -2/2 = -1$; $l_{22} = \sqrt{10 - 1} = 3$,
+$l_{32} = (2 - (-1)(1))/3 = 1$; $l_{33} = \sqrt{6 - 1 - 1} = 2$. (Kiểm tra: $D_3 = (2 \cdot 3 \cdot 2)^2 = 144$.)
+
+**Giải.** $Ly = b$: $y_1 = 2$, $y_2 = (14 - 2)/3 = 4$, $y_3 = (6 + 2 - 4)/2 = 2$. $L^Tx = y$: $x_3 = 1$,
+$x_2 = (4 - 1)/3 = 1$, $x_1 = (2 - 1 + 1)/2 = 1$. Nghiệm $(1; 1; 1)$.
+
+</ViDu>
+
+<ViDu tieu_de="thuật toán Thomas">
+
+Hệ $2x_1 - x_2 = 0$, $-x_{i-1} + 2x_i - x_{i+1} = 0$ ($i = 2, 3$), $-x_3 + 2x_4 = 5$ (sai phân của $x'' = 0$, gặp lại ở bài toán
+biên). Ở đây $a_i = -1$, $b_i = 2$, $c_i = -1$.
+
+| $i$ | mẫu $b_i - a_ic_{i-1}'$ | $c_i'$ | $d_i'$ |
+|---|---|---|---|
+| 1 | 2 | $-\frac12$ | 0 |
+| 2 | $2 - \frac12 = \frac32$ | $-\frac23$ | 0 |
+| 3 | $2 - \frac23 = \frac43$ | $-\frac34$ | 0 |
+| 4 | $2 - \frac34 = \frac54$ | | $\frac{5}{5/4} = 4$ |
+
+Thế ngược: $x_4 = 4$, $x_3 = 0 + \frac34 \cdot 4 = 3$, $x_2 = \frac23 \cdot 3 = 2$, $x_1 = \frac12 \cdot 2 = 1$. Nghiệm $(1, 2, 3, 4)$:
+đúng là một đường thẳng, như nghiệm của $x'' = 0$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $L = \begin{pmatrix} 1 & 0 \\ 3 & 1 \end{pmatrix}$, $U = \begin{pmatrix} 2 & 1 \\ 0 & 4 \end{pmatrix}$. Tính phần tử $a_{22}$ của $A = LU$.
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** $a_{22}$ = hàng 2 của $L$ nhân cột 2 của $U$: $(3, 1) \cdot (1, 4)^T$.
+
+**Bước 2.** $3 \cdot 1 + 1 \cdot 4 = 7$. (Toàn bộ $A = \begin{pmatrix} 2 & 1 \\ 6 & 7 \end{pmatrix}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Phân tích Doolittle $A = \begin{pmatrix} 2 & 3 \\ 4 & 7 \end{pmatrix}$. Nhập $u_{22}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $u_{11} = 2$, $u_{12} = 3$; $l_{21} = 4/2 = 2$.
+
+**Bước 2.** $u_{22} = a_{22} - l_{21}u_{12} = 7 - 6 = 1$. Vậy $L = \begin{pmatrix} 1 & 0 \\ 2 & 1 \end{pmatrix}$, $U = \begin{pmatrix} 2 & 3 \\ 0 & 1 \end{pmatrix}$, $\det A = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dùng $L, U$ của ví dụ 1 ($A = \begin{pmatrix} 2 & 1 & 1 \\ 4 & 3 & 3 \\ 8 & 7 & 9 \end{pmatrix}$) giải $Ax = (2, 5, 13)^T$. Nhập $x_1$.
+
+<DapSo gia_tri="0,5" />
+
+<LoiGiai>
+
+**Bước 1.** $Ly = b$: $y_1 = 2$; $y_2 = 5 - 2 \cdot 2 = 1$; $y_3 = 13 - 4 \cdot 2 - 3 \cdot 1 = 2$.
+
+**Bước 2.** $Ux = y$: $x_3 = 2/2 = 1$; $x_2 = 1 - x_3 = 0$; $x_1 = (2 - x_2 - x_3)/2 = \frac12$.
+
+**Kiểm tra.** $2 \cdot 0{,}5 + 0 + 1 = 2$; $4 \cdot 0{,}5 + 0 + 3 = 5$; $8 \cdot 0{,}5 + 0 + 9 = 13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm phân tích Cholesky của $A = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$. Nhập $l_{22}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $l_{11} = \sqrt4 = 2$, $l_{21} = 2/2 = 1$.
+
+**Bước 2.** $l_{22} = \sqrt{5 - 1^2} = 2$. Vậy $L = \begin{pmatrix} 2 & 0 \\ 1 & 2 \end{pmatrix}$; thử lại $LL^T = \begin{pmatrix} 4 & 2 \\ 2 & 5 \end{pmatrix}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với giá trị nào của $a$ thì $A = \begin{pmatrix} 1 & a \\ a & 4 \end{pmatrix}$ có phân tích Cholesky?
+
+<TracNghiem lua_chon={['Mọi a', '|a| < 2', '|a| ≤ 2', 'a < 4']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Cholesky tồn tại khi và chỉ khi $A$ đối xứng xác định dương. Theo Sylvester: $D_1 = 1 > 0$ và $D_2 = 4 - a^2 > 0$.
+
+**Bước 2.** $4 - a^2 > 0 \iff |a| < 2$. Kiểm bằng công thức: $l_{11} = 1$, $l_{21} = a$, $l_{22} = \sqrt{4 - a^2}$ cần số dưới căn
+dương. Với $|a| = 2$ thì $l_{22} = 0$, $A$ suy biến, không còn xác định dương.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Phân tích Doolittle $A = \begin{pmatrix} 1 & 2 & 1 \\ 2 & 5 & 3 \\ 1 & 3 & 4 \end{pmatrix}$, tính $\det A$ từ $U$, rồi giải $Ax = (1, 3, 6)^T$. Nhập $x_3$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Hàng 1 của $U$: $(1, 2, 1)$; $l_{21} = 2$, $l_{31} = 1$.
+
+**Bước 2.** $u_{22} = 5 - 2 \cdot 2 = 1$, $u_{23} = 3 - 2 \cdot 1 = 1$; $l_{32} = (3 - 1 \cdot 2)/1 = 1$.
+
+**Bước 3.** $u_{33} = 4 - 1 \cdot 1 - 1 \cdot 1 = 2$. $\det A = 1 \cdot 1 \cdot 2 = 2$.
+
+**Bước 4.** $Ly = b$: $y = (1;\ 3 - 2 = 1;\ 6 - 1 - 1 = 4)$. $Ux = y$: $x_3 = 4/2 = 2$, $x_2 = 1 - 2 = -1$, $x_1 = 1 - 2(-1) - 2 = 1$.
+
+**Kiểm tra.** $(1, -1, 2)$: $1 - 2 + 2 = 1$; $2 - 5 + 6 = 3$; $1 - 3 + 8 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phân tích Cholesky $A = \begin{pmatrix} 4 & -2 & 2 \\ -2 & 10 & -7 \\ 2 & -7 & 30 \end{pmatrix}$ rồi giải $Ax = (4, 1, 25)^T$. Nhập $l_{33}$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $l_{11} = 2$, $l_{21} = -2/2 = -1$, $l_{31} = 2/2 = 1$.
+
+**Bước 2.** $l_{22} = \sqrt{10 - 1} = 3$, $l_{32} = \dfrac{-7 - (1)(-1)}{3} = -2$.
+
+**Bước 3.** $l_{33} = \sqrt{30 - 1^2 - (-2)^2} = \sqrt{25} = 5$.
+
+**Bước 4.** $Ly = b$: $y_1 = 2$; $-y_1 + 3y_2 = 1 \Rightarrow y_2 = 1$; $y_1 - 2y_2 + 5y_3 = 25 \Rightarrow y_3 = 5$.
+$L^Tx = y$: $5x_3 = 5 \Rightarrow x_3 = 1$; $3x_2 - 2x_3 = 1 \Rightarrow x_2 = 1$; $2x_1 - x_2 + x_3 = 2 \Rightarrow x_1 = 1$.
+
+**Kết luận.** $L = \begin{pmatrix} 2 & 0 & 0 \\ -1 & 3 & 0 \\ 1 & -2 & 5 \end{pmatrix}$, $x = (1; 1; 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Giải bằng thuật toán Thomas: $2x_1 + x_2 = 3$, $x_1 + 2x_2 + x_3 = 4$, $x_2 + 2x_3 = 3$. Nhập $x_2$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $a = (0, 1, 1)$, $b = (2, 2, 2)$, $c = (1, 1, 0)$, $d = (3, 4, 3)$. $c_1' = \frac12$, $d_1' = \frac32$.
+
+**Bước 2.** $i = 2$: mẫu $2 - 1 \cdot \frac12 = \frac32$; $c_2' = \frac{1}{3/2} = \frac23$; $d_2' = \dfrac{4 - \frac32}{3/2} = \frac53$.
+
+**Bước 3.** $i = 3$: mẫu $2 - 1 \cdot \frac23 = \frac43$; $d_3' = \dfrac{3 - \frac53}{4/3} = 1$.
+
+**Bước 4.** Thế ngược: $x_3 = 1$, $x_2 = \frac53 - \frac23 \cdot 1 = 1$, $x_1 = \frac32 - \frac12 \cdot 1 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Với giá trị nào của $t$ thì $A = \begin{pmatrix} 1 & 1 & 1 \\ 1 & 2 & 2 \\ 1 & 2 & t \end{pmatrix}$ xác định dương? Dùng thuật toán Cholesky để trả lời.
+
+<TracNghiem lua_chon={['t > 0', 't > 1', 't > 2', 't ≥ 2']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $l_{11} = 1$, $l_{21} = 1$, $l_{31} = 1$.
+
+**Bước 2.** $l_{22} = \sqrt{2 - 1} = 1$, $l_{32} = (2 - 1 \cdot 1)/1 = 1$.
+
+**Bước 3.** $l_{33} = \sqrt{t - 1 - 1} = \sqrt{t - 2}$. Cholesky chạy được (số dưới căn dương) khi và chỉ khi $t > 2$; đó cũng là
+điều kiện xác định dương. Với $t = 2$: $l_{33} = 0$, $\det A = 0$.
+
+**Đối chiếu Sylvester.** $D_1 = 1$, $D_2 = 1$, $D_3 = (l_{11}l_{22}l_{33})^2 = t - 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Đếm số phép nhân, chia của thế xuôi $Ly = b$ ($L$ tam giác dưới **đường chéo 1**) và thế ngược $Ux = y$, rồi giải thích vì
+sao: để tính $A^{-1}b$ với nhiều vế phải $b$, cách "tính $A^{-1}$ một lần rồi nhân" không rẻ hơn cách "phân tích LU một lần
+rồi thế", và cách thứ hai chính xác hơn.
+
+<LoiGiai>
+
+**Bước 1.** Thế xuôi: hàng $i$ cần $i - 1$ phép nhân (không cần chia vì $l_{ii} = 1$): tổng $\frac{n(n-1)}{2}$. Thế ngược: hàng $i$
+cần $n - i$ phép nhân và 1 phép chia: tổng $\frac{n(n+1)}{2}$. Cộng lại $n^2$ phép nhân, chia (và cỡ $n^2$ phép cộng, trừ).
+
+**Bước 2.** Có $A^{-1}$ rồi, mỗi tích $A^{-1}b$ cũng tốn $n^2$ phép nhân và $n^2$ phép cộng: **bằng** chi phí hai lần thế. Nhưng tính
+$A^{-1}$ tốn thêm: phân tích LU ($\approx \frac23 n^3$) cộng $n$ lần thế (với $e_j$, khoảng $\frac43 n^3$ nếu tận dụng số 0), tổng
+$\approx 2n^3$, gấp ba lần chỉ phân tích LU.
+
+**Bước 3.** Về độ chính xác: nghiệm tính qua LU có phần dư $\|b - A\hat x\|$ cỡ $u\|A\|\|\hat x\|$ (ổn định ngược), còn
+$\hat x = \widehat{A^{-1}}b$ có phần dư cỡ $u\,\kappa(A)\|A\|\|\hat x\|$, tệ hơn $\kappa(A)$ lần khi ma trận có số điều kiện lớn. Kết
+luận: trong mã tính toán, gần như không bao giờ cần lập $A^{-1}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm Doolittle với Crout">
+
+Doolittle cho $L$ có đường chéo 1; Crout cho $U$ có đường chéo 1. Hai cách đều đúng nhưng các số khác nhau. Đề ghi "phân rã
+LU" mà không nói rõ thì nên ghi rõ mình dùng dạng nào.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hoán vị vế phải khi có PA = LU">
+
+Nếu phân tích có đổi hàng thì phải giải $Ly = Pb$, không phải $Ly = b$. Lấy $b$ chưa hoán vị là cho ra nghiệm của một hệ khác.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Cholesky cho ma trận không đối xứng hoặc không xác định dương">
+
+Cholesky chỉ dùng $a_{ij}$ với $i \ge j$, nên chạy trên ma trận không đối xứng vẫn ra "kết quả", nhưng $LL^T \ne A$. Gặp số
+âm dưới căn nghĩa là $A$ không xác định dương: dừng, đừng lấy trị tuyệt đối để chạy tiếp.
+
+</SaiLam>
+
+<SaiLam tieu_de="điền ô sai thứ tự">
+
+Ô $u_{kj}$ cần cả hàng $k$ của $L$ (các cột trước $k$) và cột $j$ của $U$ (các hàng trước $k$). Điền theo đúng thứ tự hàng của
+$U$ rồi cột của $L$ thì mọi ô cần dùng đều đã có.
+
+</SaiLam>
