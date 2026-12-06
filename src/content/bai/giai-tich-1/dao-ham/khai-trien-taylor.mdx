@@ -22,7 +22,7 @@ dễ. Đây là cách máy tính bỏ túi tính $\sin$, và cũng là công c�
 
 Chọn một hàm rồi tăng "Bậc n". Đường nét đứt là đa thức Taylor $P_n$; chấm đặc trên đồ thị đánh dấu tâm khai triển $x_0$. Quan sát vùng mà nét
 đứt ôm sát đồ thị rộng dần khi $n$ tăng. Kéo "Điểm x" để đọc sai số $|f(x) - P_n(x)|$. Với $\ln(1 + x)$, thử $x > 1$: tăng bậc lại
-làm sai số **lớn hơn**. Các mục có nhãn (Thực chiến) cho đúng đáp án của câu Taylor lấy từ đề thi.
+làm sai số **lớn hơn**. Các mục có nhãn (Thực chiến) cho đúng đáp án của các câu Thực chiến về khai triển Taylor.
 
 <DaThucTaylor preset="sin" />
 
@@ -50,6 +50,11 @@ $$f(x) = P_n(x) + \frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1} .$$
 
 </DinhLy>
 
+*Ý chứng minh.*
+
+- **Peano.** Đặt $R(x) = f(x) - P_n(x)$. Vì $P_n^{(k)}(x_0) = f^{(k)}(x_0)$ nên $R(x_0) = R'(x_0) = \dots = R^{(n)}(x_0) = 0$. Áp dụng L'Hôpital $n - 1$ lần cho $\dfrac{R(x)}{(x - x_0)^n}$ (mỗi lần đều là dạng $\frac00$), được $\dfrac{R^{(n-1)}(x)}{n!\,(x - x_0)}$. Theo định nghĩa đạo hàm, biểu thức này tiến về $\dfrac{R^{(n)}(x_0)}{n!} = 0$. Bước cuối không dùng L'Hôpital, vì $R^{(n)}$ chỉ được giả thiết tồn tại tại $x_0$.
+- **Lagrange.** Cố định $x \ne x_0$, chọn hằng số $K$ sao cho $\varphi(t) = f(x) - \sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x - t)^k - K(x - t)^{n+1}$ có $\varphi(x_0) = 0$. Hiển nhiên $\varphi(x) = 0$. Rolle cho $c$ nằm giữa $x_0$ và $x$ với $\varphi'(c) = 0$. Tính đạo hàm, các số hạng triệt tiêu từng cặp, còn $\varphi'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n + K(n+1)(x - t)^n$. Từ $\varphi'(c) = 0$ suy ra $K = \frac{f^{(n+1)}(c)}{(n+1)!}$.
+
 Phần dư Peano chỉ nói sai số **nhỏ hơn** $(x - x_0)^n$ khi $x \to x_0$: dùng để tính giới hạn. Phần dư Lagrange cho **công thức** của sai số: dùng để đánh giá sai số tại một $x$ cụ thể. Với $n = 0$, công thức Lagrange chính là định lý giá trị trung bình.
 
 ### Khai triển Maclaurin cần nhớ
@@ -63,7 +68,7 @@ e^x &= 1 + x + \frac{x^2}{2!} + \dots + \frac{x^n}{n!} + o(x^n),\\
 \cos x &= 1 - \frac{x^2}{2!} + \frac{x^4}{4!} - \dots + (-1)^k\frac{x^{2k}}{(2k)!} + o(x^{2k+1}),\\
 \ln(1 + x) &= x - \frac{x^2}{2} + \frac{x^3}{3} - \dots + (-1)^{n-1}\frac{x^n}{n} + o(x^n),\\
 (1 + x)^\mu &= 1 + \mu x + \frac{\mu(\mu - 1)}{2!}x^2 + \dots + \frac{\mu(\mu-1)\cdots(\mu - n + 1)}{n!}x^n + o(x^n),\\
-\arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \dots + o(x^{2k+2}).
+\arctan x &= x - \frac{x^3}{3} + \frac{x^5}{5} - \dots + (-1)^k\frac{x^{2k+1}}{2k+1} + o(x^{2k+2}).
 \end{aligned}
 $$
 
@@ -72,6 +77,8 @@ $$
 <LuuY tieu_de="khai triển hàm hợp và tích">
 
 Thay $x$ bằng một VCB $u(x)$ trong các khai triển trên (ví dụ $e^{2x}$, $\ln(1 - x^2)$), rồi nhân, cộng các khai triển và **bỏ mọi số hạng bậc cao hơn cấp cần tìm**. Không phải tính đạo hàm cấp cao trực tiếp.
+
+Cách làm này đúng nhờ **tính duy nhất**: nếu $a_0 + a_1x + \dots + a_nx^n + o(x^n) = b_0 + b_1x + \dots + b_nx^n + o(x^n)$ khi $x \to 0$ thì $a_k = b_k$ với mọi $k$. Chứng minh: cho $x \to 0$ được $a_0 = b_0$; bỏ hai số hạng đó, chia cho $x$ rồi lặp lại. Vì vậy mọi khai triển dạng đa thức cộng $o(x^n)$ tìm được bằng bất kỳ cách nào cũng chính là khai triển Taylor.
 
 </LuuY>
 
@@ -122,7 +129,7 @@ Khai triển Maclaurin của $\cos x$ tới cấp $4$ là:
 
 **Bước 2.** Hệ số: $1,\ 0,\ -\frac{1}{2!},\ 0,\ \frac{1}{4!} = \frac1{24}$.
 
-**Kết luận.** $\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} + o(x^4)$: đáp án thứ nhất.
+**Kết luận.** $\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} + o(x^4)$: chọn A.
 
 </LoiGiai>
 
@@ -268,7 +275,7 @@ Tìm khai triển Maclaurin của $\tan x$ tới cấp $3$. Cho biết hệ số
 
 **Bước 3 (so sánh hệ số).** Bậc 1: $a = 1$. Bậc 3: $b - \dfrac a2 = -\dfrac16$, nên $b = \dfrac12 - \dfrac16 = \dfrac13$.
 
-**Kết luận.** $\tan x = x + \dfrac{x^3}{3} + o(x^3)$. Hệ quả: $\tan x - \sin x = \dfrac{x^3}{2} + o(x^3)$, khớp với bài 3.2.
+**Kết luận.** $\tan x = x + \dfrac{x^3}{3} + o(x^3)$. Hệ quả: $\tan x - \sin x = \dfrac{x^3}{2} + o(x^3)$, khớp với kết quả bằng vô cùng bé tương đương ở bài *Các giới hạn cơ bản và vô cùng bé tương đương*.
 
 </LoiGiai>
 
@@ -304,7 +311,7 @@ Tìm $a$, $b$ để $\displaystyle\lim_{x\to0}\frac{x - (a + b\cos x)\sin x}{x^5
 
 <SaiLam tieu_de="bỏ phần dư">
 
-Viết $\sin x = x - \frac{x^3}{6}$ là **sai**; phải có $+\,o(x^3)$ (hoặc $o(x^4)$). Trong đề thi, thiếu phần dư thường bị trừ điểm.
+Viết $\sin x = x - \frac{x^3}{6}$ là **sai**; phải có $+\,o(x^3)$ (hoặc $o(x^4)$). Trong bài làm, thiếu phần dư thường bị trừ điểm.
 
 </SaiLam>
 

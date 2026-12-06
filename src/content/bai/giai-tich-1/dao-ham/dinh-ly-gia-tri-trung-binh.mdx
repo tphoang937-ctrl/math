@@ -49,7 +49,7 @@ Nếu $f$ liên tục trên $[a; b]$, khả vi trên $(a; b)$ và $f(a) = f(b)$ 
 
 </DinhLy>
 
-Ý chứng minh: theo Weierstrass (bài 3.4), $f$ đạt giá trị lớn nhất $M$ và nhỏ nhất $m$ trên $[a; b]$. Nếu $M = m$ thì $f$ hằng, mọi $c$ đều được. Nếu không, một trong hai giá trị đạt tại điểm trong $c$ (vì $f(a) = f(b)$), và Fermat cho $f'(c) = 0$.
+Ý chứng minh: theo định lý Weierstrass (bài *Tính chất của hàm liên tục trên đoạn*), $f$ đạt giá trị lớn nhất $M$ và nhỏ nhất $m$ trên $[a; b]$. Nếu $M = m$ thì $f$ hằng, mọi $c$ đều được. Nếu không, một trong hai giá trị đạt tại điểm trong $c$ (vì $f(a) = f(b)$), và Fermat cho $f'(c) = 0$.
 
 <DinhLy tieu_de="Lagrange (giá trị trung bình)">
 
@@ -65,7 +65,10 @@ $$\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)} .$$
 
 </DinhLy>
 
-Lagrange là trường hợp $g(x) = x$. Cả hai được chứng minh bằng cách áp dụng Rolle cho một hàm phụ, chẳng hạn $h(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$ cho Lagrange: $h(a) = h(b) = f(a)$.
+Lagrange là trường hợp $g(x) = x$. Cả hai được chứng minh bằng cách áp dụng Rolle cho một hàm phụ.
+
+- Lagrange: $h(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$ có $h(a) = h(b) = f(a)$. Rolle cho $c$ với $h'(c) = f'(c) - \frac{f(b) - f(a)}{b - a} = 0$.
+- Cauchy: trước hết $g(b) \ne g(a)$, vì nếu bằng nhau thì Rolle cho $g'(c) = 0$, trái giả thiết. Đặt $k = \frac{f(b) - f(a)}{g(b) - g(a)}$ và $h(x) = f(x) - k\,(g(x) - g(a))$. Ta có $h(a) = f(a)$ và $h(b) = f(b) - (f(b) - f(a)) = f(a)$. Rolle cho $c$ với $f'(c) = k\,g'(c)$, chia cho $g'(c) \ne 0$.
 
 <HeQua tieu_de="hàm hằng và tính đơn điệu">
 
@@ -118,7 +121,7 @@ Chứng minh $\arctan x + \arctan\dfrac1x = \dfrac\pi2$ với mọi $x > 0$.
 
 <ViDu tieu_de="có đúng một nghiệm">
 
-$f(x) = x^3 + x - 1$ có nghiệm trong $(0; 1)$ (bài 3.4). Nếu có hai nghiệm $x_1 < x_2$ thì theo Rolle có $c$ với $f'(c) = 3c^2 + 1 = 0$, vô lý. Vậy phương trình có **đúng một** nghiệm thực.
+$f(x) = x^3 + x - 1$ có nghiệm trong $(0; 1)$ theo định lý giá trị trung gian, vì $f(0) = -1 < 0 < 1 = f(1)$. Nếu có hai nghiệm $x_1 < x_2$ thì theo Rolle có $c$ với $f'(c) = 3c^2 + 1 = 0$, vô lý. Vậy phương trình có **đúng một** nghiệm thực.
 
 </ViDu>
 
