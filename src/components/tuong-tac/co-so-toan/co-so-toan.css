@@ -1,0 +1,18 @@
+/* Kiểu riêng cho minh hoạ môn Cơ sở toán (tiền tố cst-), dùng biến màu của khung. */
+.cst-tex .katex { font-size: 1.05em; }
+.cst-hang { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cst-nhap { display: flex; flex-direction: column; gap: 2px; flex: 1 1 220px; }
+.cst-nhap input { font: inherit; font-family: ui-monospace, monospace; padding: 4px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: inherit; }
+.cst-goi-y { display: flex; flex-wrap: wrap; gap: 6px; }
+.cst-goi-y button, .cst-nut { font: inherit; font-size: 0.85rem; font-family: ui-monospace, monospace; padding: 2px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: inherit; cursor: pointer; }
+.cst-goi-y button:hover, .cst-nut:hover { border-color: var(--chinh); }
+.cst-nut[aria-pressed='true'] { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-loi { color: var(--xau); font-weight: 600; }
+.cst-tot { color: var(--tot); font-weight: 600; }
+.cst-cuon { overflow-x: auto; max-width: 100%; }
+.cst-bang { border-collapse: collapse; margin: 6px auto; font-size: 0.92rem; }
+.cst-bang th, .cst-bang td { border: 1px solid var(--vien); padding: 3px 10px; text-align: center; }
+.cst-bang th.cst-kq, .cst-bang td.cst-kq { background: color-mix(in srgb, var(--chinh) 12%, transparent); font-weight: 700; }
+.cst-bang tr.cst-sai td.cst-kq { color: var(--xau); }
+.cst-bang tr.cst-khac td { background: color-mix(in srgb, var(--xau) 16%, transparent); }
+.cst-bang td.cst-0 { color: var(--chu-nhat); }
