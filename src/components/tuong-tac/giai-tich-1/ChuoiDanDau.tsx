@@ -41,7 +41,7 @@ export default function ChuoiDanDau({ preset = 'ln2', presets }: { preset?: stri
         ) : (
           <>
             <p>S_N ≈ {fmt(SN, 4)}</p>
-            <p>|S − S_N| ≤ b_{'{N+1}'} = {fmt(bKe, 4)}</p>
+            <p>|S − S_N| ≤ b(N + 1) = {fmt(bKe, 4)}</p>
             <p>
               Tổng S = {M.nhanTong} ≈ {fmt(M.tong, 4)}
             </p>
@@ -52,7 +52,7 @@ export default function ChuoiDanDau({ preset = 'ln2', presets }: { preset?: stri
       note={
         dangDoi
           ? 'Quy tắc: tổng hiện tại chưa vượt T thì lấy số hạng dương kế tiếp, vượt rồi thì lấy số hạng âm kế tiếp. Vì Σ số hạng dương và Σ số hạng âm đều vô hạn còn số hạng → 0, tổng riêng tiến về T.'
-          : 'Dải tô là khoảng [S − b_{N+1}; S + b_{N+1}]: tổng riêng thứ N luôn nằm trong đó, và hai tổng riêng liên tiếp nằm hai phía của S.'
+          : 'Dải tô là khoảng [S − b(N + 1); S + b(N + 1)]: tổng riêng thứ N luôn nằm trong đó, và hai tổng riêng liên tiếp nằm hai phía của S.'
       }
     >
       <Plot x={[0, N + 1]} y={[lo - pad, hi + pad]} height={260} xLabel="N" label="Tổng riêng theo N cùng tổng của chuỗi">

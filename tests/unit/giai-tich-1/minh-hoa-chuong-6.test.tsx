@@ -35,8 +35,8 @@ describe('TieuChuanTichPhan', () => {
     setSlider(/^Số mũ p/, 2);
     setSlider(/^Số số hạng N/, 10);
     expect(screen.getByText(/S_N ≈ 1,5498/)).toBeTruthy();
-    expect(screen.getByText(/∫₁\^\{N\+1\} ≈ 0,9091/)).toBeTruthy();
-    expect(screen.getByText(/1 \+ ∫₁\^N ≈ 1,9(?!\d)/)).toBeTruthy();
+    expect(screen.getByText(/∫ từ 1 tới N \+ 1 ≈ 0,9091/)).toBeTruthy();
+    expect(screen.getByText(/1 \+ ∫ từ 1 tới N ≈ 1,9(?!\d)/)).toBeTruthy();
     expect(screen.getByText(/p > 1: chuỗi hội tụ/)).toBeTruthy();
   });
   it('p = 1: phân kỳ', () => {
@@ -64,7 +64,7 @@ describe('ChuoiDanDau', () => {
     render(<ChuoiDanDau preset="ln2" />);
     setSlider(/^Số số hạng N/, 4);
     expect(screen.getByText(/S_N ≈ 0,5833/)).toBeTruthy();
-    expect(screen.getByText(/\|S − S_N\| ≤ b_\{N\+1\} = 0,2(?!\d)/)).toBeTruthy();
+    expect(screen.getByText(/\|S − S_N\| ≤ b\(N \+ 1\) = 0,2(?!\d)/)).toBeTruthy();
     expect(screen.getByText(/bán hội tụ/)).toBeTruthy();
   });
   it('đổi thứ tự (Riemann) với đích T = 1,5: sau 400 số hạng tổng riêng gần 1,5', () => {

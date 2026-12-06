@@ -32,16 +32,16 @@ export default function TieuChuanTichPhan({ p: p0 = 2 }: { p?: number }) {
       }
       readout={
         <>
-          <p>∫₁^{'{N+1}'} ≈ {fmt(r.duoi, 4)}</p>
+          <p>∫ từ 1 tới N + 1 ≈ {fmt(r.duoi, 4)}</p>
           <p>S_N ≈ {fmt(r.tong, 4)}</p>
-          <p>1 + ∫₁^N ≈ {fmt(r.tren, 4)}</p>
-          <p>{p > 1 ? `p > 1: chuỗi hội tụ, tổng không vượt 1 + 1/(p − 1) = ${fmt(1 + 1 / (p - 1), 4)}` : 'p ≤ 1: chuỗi phân kỳ (∫₁^{N+1} tăng không bị chặn)'}</p>
+          <p>1 + ∫ từ 1 tới N ≈ {fmt(r.tren, 4)}</p>
+          <p>{p > 1 ? `p > 1: chuỗi hội tụ, tổng không vượt 1 + 1/(p − 1) = ${fmt(1 + 1 / (p - 1), 4)}` : 'p ≤ 1: chuỗi phân kỳ (tích phân từ 1 tới N + 1 tăng không bị chặn)'}</p>
         </>
       }
       note={
         trai
-          ? 'Mỗi hình chữ nhật [n − 1; n] cao 1/nᵖ nằm dưới đồ thị, nên a₂ + … + a_N ≤ ∫₁^N: tích phân hữu hạn thì tổng riêng bị chặn.'
-          : 'Mỗi hình chữ nhật [n; n + 1] cao 1/nᵖ phủ lên đồ thị, nên S_N ≥ ∫₁^{N+1}: tích phân tiến ra vô cùng thì chuỗi cũng vậy.'
+          ? 'Mỗi hình chữ nhật [n − 1; n] cao 1/nᵖ nằm dưới đồ thị, nên a₂ + … + a_N ≤ ∫ từ 1 tới N: tích phân hữu hạn thì tổng riêng bị chặn.'
+          : 'Mỗi hình chữ nhật [n; n + 1] cao 1/nᵖ phủ lên đồ thị, nên S_N ≥ ∫ từ 1 tới N + 1: tích phân tiến ra vô cùng thì chuỗi cũng vậy.'
       }
     >
       <Plot x={[0, xMax]} y={[0, 1.15]} height={260} xLabel="x" label="Đồ thị 1/xᵖ và các hình chữ nhật có diện tích bằng số hạng của chuỗi">
