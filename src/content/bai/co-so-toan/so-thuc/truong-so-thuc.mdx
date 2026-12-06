@@ -1,0 +1,465 @@
+---
+mo_ta: R là trường sắp thứ tự đầy đủ. Tiên đề trường và tiên đề thứ tự; √2 vô tỉ và lỗ hổng của Q; chặn trên, cận trên đúng và tiên đề cận trên đúng; hệ quả – tính chất Archimedes, phần nguyên, Q và tập số vô tỉ trù mật trong R, sự tồn tại của √2.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương I, §2 Số nguyên tương đối và số hữu tỷ, §3 Trường số thực, §4 Chặn trên, chặn dưới"
+cap_nhat: 2026-12-06
+---
+
+import SoThucHuuTi from '../../../../components/tuong-tac/co-so-toan/SoThucHuuTi.tsx';
+
+Quy ước của môn: $\mathbb N = \{0, 1, 2, \ldots\}$, $\mathbb N^* = \{1, 2, 3, \ldots\}$. Bài này dựng nền cho
+<LienKetBai id="giai-tich-1/so-thuc/can-tren-can-duoi" /> của Giải tích 1: ở đây trả lời câu hỏi *vì sao* cận trên đúng tồn tại và nó kéo theo những gì; cách tìm $\sup$, $\inf$ của từng tập cụ thể được luyện kĩ ở bài Giải tích 1.
+
+## Trực giác
+
+Trên trục số, các số hữu tỉ dày đặc tới mức giữa hai số hữu tỉ bất kì lại có vô số số hữu tỉ khác. Vậy mà chúng vẫn **có lỗ**: đường chéo hình vuông cạnh $1$ dài $\sqrt 2$, và $\sqrt 2$ không phải số hữu tỉ. Nếu chỉ có $\mathbb Q$, ta không đo được đường chéo ấy, đồ thị $y = x^2 - 2$ cắt trục hoành ở một điểm "không tồn tại", và dãy $1;\ 1{,}4;\ 1{,}41;\ 1{,}414;\ \ldots$ tiến sát một chỗ trống.
+
+Thay vì dựng $\mathbb R$ từ $\mathbb Q$ (việc đó làm được nhưng dài), giáo trình chọn cách **tiên đề hoá**: liệt kê một số ít tính chất mà $\mathbb R$ thoả, rồi suy mọi thứ khác ra từ chúng. Có ba nhóm:
+
+1. **Tiên đề trường**: cộng, trừ, nhân, chia như thường lệ.
+2. **Tiên đề thứ tự**: so sánh được hai số, và phép so sánh hợp với cộng, nhân.
+3. **Tiên đề cận trên đúng** (tính đầy đủ): trục số không có lỗ.
+
+$\mathbb Q$ thoả hai nhóm đầu nhưng không thoả nhóm thứ ba. Chính nhóm thứ ba sinh ra mọi định lí "tồn tại" của giải tích: có $\sqrt 2$, dãy đơn điệu bị chặn thì hội tụ, hàm liên tục đổi dấu thì có nghiệm. Ngay cả những điều tưởng hiển nhiên như "số tự nhiên lớn tuỳ ý" (tính Archimedes) cũng phải chứng minh từ nó.
+
+## Minh hoạ tương tác
+
+**Lỗ hổng của $\mathbb Q$.** Xét $S = \{x \in \mathbb Q : x > 0,\ x^2 < 2\}$. Kéo thanh $k$ để thấy các xấp xỉ thập phân thiếu $a_k$ (thuộc $S$) và thừa $b_k$ (chặn trên hữu tỉ của $S$) kẹp sát nhau. Sau đó nhập một số hữu tỉ $r$ (thử $3/2$, rồi thử $1$) và bấm **Bước tiếp** nhiều lần: nếu $r$ là chặn trên thì luôn ra một chặn trên hữu tỉ **nhỏ hơn**, nếu $r \in S$ thì luôn ra một phần tử **lớn hơn**. Không bao giờ dừng: trong $\mathbb Q$, tập $S$ không có cận trên đúng.
+
+<SoThucHuuTi client:visible che_do="lo-hong" r="3/2" />
+
+**$\mathbb Q$ trù mật trong $\mathbb R$.** Chọn khoảng $(a, b)$ rồi thu hẹp độ dài $b - a$. Các vạch là lưới các phân số $k/n$ với bước $1/n$ nhỏ hơn $b - a$; quan sát vì sao luôn có một vạch rơi vào khoảng, và $n$ phải lớn cỡ nào.
+
+<SoThucHuuTi client:visible che_do="tru-mat" a={0.3} b={0.35} />
+
+## Định nghĩa
+
+### Trường sắp thứ tự
+
+<DinhNghia tieu_de="trường">
+
+Một **trường** là tập $F$ với hai phép toán cộng $(x, y) \mapsto x + y$ và nhân $(x, y) \mapsto xy$ thoả, với mọi $x, y, z \in F$:
+
+| | Phép cộng | Phép nhân |
+|:--|:--|:--|
+| Kết hợp | $(x + y) + z = x + (y + z)$ | $(xy)z = x(yz)$ |
+| Giao hoán | $x + y = y + x$ | $xy = yx$ |
+| Phần tử trung hoà | có $0$: $x + 0 = x$ | có $1 \ne 0$: $x \cdot 1 = x$ |
+| Phần tử đối, nghịch đảo | có $-x$: $x + (-x) = 0$ | nếu $x \ne 0$, có $x^{-1}$: $x x^{-1} = 1$ |
+| Phân phối | $x(y + z) = xy + xz$ | |
+
+</DinhNghia>
+
+Từ các tiên đề này suy ra mọi quy tắc tính toán quen thuộc: $x \cdot 0 = 0$, $(-1)x = -x$, $(-x)(-y) = xy$, $xy = 0 \Rightarrow x = 0$ hoặc $y = 0$, quy tắc chuyển vế, quy đồng phân số…
+
+<DinhNghia tieu_de="trường sắp thứ tự">
+
+Trường $F$ cùng một quan hệ thứ tự toàn phần $\le$ trên $F$ (phản xạ, phản xứng, bắc cầu, hai phần tử bất kì so sánh được; xem <LienKetBai id="co-so-toan/quan-he/quan-he-thu-tu" />) gọi là **trường sắp thứ tự** nếu với mọi $x, y, z \in F$:
+
+- **(O1)** $x \le y \Rightarrow x + z \le y + z$;
+- **(O2)** $0 \le x$ và $0 \le y \Rightarrow 0 \le xy$.
+
+Viết $x < y$ khi $x \le y$ và $x \ne y$. Số $x$ **dương** nếu $x > 0$, **âm** nếu $x < 0$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="hệ quả của tiên đề thứ tự">
+
+Trong mọi trường sắp thứ tự, với mọi $x, y, z$:
+
+1. $x \le y \iff 0 \le y - x$; và $x \le y \iff -y \le -x$.
+2. $x^2 \ge 0$; đặc biệt $1 = 1^2 > 0$.
+3. Nếu $x \le y$ và $z \ge 0$ thì $xz \le yz$; nếu $x \le y$ và $z \le 0$ thì $xz \ge yz$ (nhân với số âm thì đổi chiều).
+4. Nếu $0 < x < y$ thì $0 < \dfrac1y < \dfrac1x$.
+5. Bất đẳng thức tam giác: $|x + y| \le |x| + |y|$, với $|x| = x$ nếu $x \ge 0$, $|x| = -x$ nếu $x < 0$.
+
+</TinhChat>
+
+$\mathbb Q$ và $\mathbb R$ đều là trường sắp thứ tự. Vì vậy **mọi** điều suy được chỉ từ hai nhóm tiên đề trên cũng đúng trong $\mathbb Q$, và không thể dùng chúng để chứng minh có số $x$ với $x^2 = 2$: định lí sau cho thấy trong $\mathbb Q$ không có số như vậy.
+
+### Lỗ hổng của $\mathbb Q$
+
+<DinhLy tieu_de="√2 không là số hữu tỉ">
+
+Không có số hữu tỉ $r$ nào thoả $r^2 = 2$.
+
+</DinhLy>
+
+*Chứng minh* (phản chứng, xem <LienKetBai id="co-so-toan/logic/phuong-phap-chung-minh" />). Giả sử $r = \dfrac pq$ với $p \in \mathbb Z$, $q \in \mathbb N^*$, phân số **tối giản**, và $r^2 = 2$. Khi đó $p^2 = 2q^2$ nên $p^2$ chẵn. Nếu $p$ lẻ, $p = 2t + 1$, thì $p^2 = 4t^2 + 4t + 1$ lẻ: mâu thuẫn; vậy $p$ chẵn, $p = 2t$. Thay vào: $4t^2 = 2q^2$, tức $q^2 = 2t^2$, nên tương tự $q$ chẵn. Cả $p$ và $q$ chia hết cho $2$, trái với giả thiết tối giản. $\blacksquare$
+
+Hệ quả là tập $\{x \in \mathbb Q : x > 0,\ x^2 < 2\}$ bị chặn trên trong $\mathbb Q$ (chẳng hạn bởi $2$) nhưng không có chặn trên hữu tỉ **nhỏ nhất** (Ví dụ 1). Tiên đề thứ ba sinh ra để vá đúng chỗ này.
+
+### Cận trên đúng và tiên đề đầy đủ
+
+<DinhNghia tieu_de="chặn trên, cận trên đúng">
+
+Cho $A \subset \mathbb R$, $A \ne \varnothing$.
+
+- $M$ là một **chặn trên** của $A$ nếu $x \le M$ với mọi $x \in A$; $A$ **bị chặn trên** nếu có ít nhất một chặn trên. Tương tự với **chặn dưới**, **bị chặn dưới**; **bị chặn** là vừa bị chặn trên vừa bị chặn dưới.
+- Số $s$ là **cận trên đúng** của $A$, viết $s = \sup A$, nếu $s$ là một chặn trên của $A$ và $s \le M$ với mọi chặn trên $M$ của $A$ (chặn trên nhỏ nhất).
+- Số $t$ là **cận dưới đúng** của $A$, viết $t = \inf A$, nếu $t$ là chặn dưới lớn nhất của $A$.
+
+Nếu có thì $\sup A$, $\inf A$ là duy nhất (hai chặn trên nhỏ nhất $s, s'$ thoả $s \le s'$ và $s' \le s$). $\sup A$ có thể không thuộc $A$; khi $\sup A \in A$ thì nó là phần tử lớn nhất $\max A$.
+
+</DinhNghia>
+
+Đây đúng là cận trên đúng trong tập sắp thứ tự $(\mathbb R, \le)$ của bài quan hệ thứ tự; khái niệm đó áp dụng được cho cả $(\mathbb Q, \le)$, khi đó các chặn trên chỉ được lấy trong $\mathbb Q$.
+
+<DinhLy tieu_de="tiên đề cận trên đúng (tính đầy đủ của ℝ)">
+
+$\mathbb R$ là một trường sắp thứ tự trong đó **mọi tập con khác rỗng, bị chặn trên đều có cận trên đúng** thuộc $\mathbb R$.
+
+</DinhLy>
+
+Người ta chứng minh được rằng trường sắp thứ tự đầy đủ là duy nhất (sai khác một song ánh bảo toàn phép toán và thứ tự), nên ba nhóm tiên đề xác định $\mathbb R$ trọn vẹn. Phần chứng minh đó nằm ngoài chương trình.
+
+<HeQua tieu_de="cận dưới đúng">
+
+Mọi tập con khác rỗng, bị chặn dưới $A$ của $\mathbb R$ đều có cận dưới đúng, và $\inf A = -\sup(-A)$, trong đó $-A = \{-x \mid x \in A\}$.
+
+</HeQua>
+
+*Chứng minh.* Nếu $m$ là chặn dưới của $A$ thì $x \ge m \Rightarrow -x \le -m$ với mọi $x \in A$, nên $-A$ khác rỗng, bị chặn trên; đặt $s = \sup(-A)$. Với $x \in A$: $-x \le s$ nên $x \ge -s$, tức $-s$ là chặn dưới của $A$. Nếu $m'$ là chặn dưới bất kì của $A$ thì $-m'$ là chặn trên của $-A$, nên $s \le -m'$, tức $m' \le -s$. Vậy $-s$ là chặn dưới lớn nhất. $\blacksquare$
+
+<DinhLy tieu_de="đặc trưng ε của cận trên đúng">
+
+Cho $A \subset \mathbb R$ khác rỗng. Số $s$ là $\sup A$ khi và chỉ khi
+
+1. $x \le s$ với mọi $x \in A$, và
+2. với mọi $\varepsilon > 0$ có $x \in A$ sao cho $x > s - \varepsilon$.
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) (1) là định nghĩa chặn trên. Với $\varepsilon > 0$, $s - \varepsilon < s$ nên $s - \varepsilon$ không là chặn trên (vì $s$ nhỏ nhất); phủ định của "$\forall x \in A,\ x \le s - \varepsilon$" là "$\exists x \in A,\ x > s - \varepsilon$". ($\Leftarrow$) Theo (1), $s$ là chặn trên. Nếu có chặn trên $M < s$, lấy $\varepsilon = s - M > 0$, theo (2) có $x \in A$ với $x > s - \varepsilon = M$, trái với $M$ là chặn trên. $\blacksquare$
+
+Bài <LienKetBai id="giai-tich-1/so-thuc/can-tren-can-duoi" /> dùng đặc trưng này để tìm $\sup$, $\inf$ của tập giá trị các dãy số.
+
+### Hệ quả của tính đầy đủ
+
+<DinhLy tieu_de="tính chất Archimedes">
+
+Với mọi $x \in \mathbb R$ có $n \in \mathbb N^*$ sao cho $n > x$. Tương đương: với mọi $\varepsilon > 0$ có $n \in \mathbb N^*$ sao cho $\dfrac1n < \varepsilon$.
+
+</DinhLy>
+
+*Chứng minh.* Giả sử ngược lại: có $x$ với $n \le x$ với mọi $n \in \mathbb N^*$. Khi đó $\mathbb N^*$ khác rỗng, bị chặn trên, nên có $s = \sup \mathbb N^*$. Vì $s - 1 < s$, $s - 1$ không là chặn trên: có $n \in \mathbb N^*$ với $n > s - 1$. Nhưng khi đó $n + 1 \in \mathbb N^*$ và $n + 1 > s$, trái với $s$ là chặn trên. Dạng thứ hai: áp dụng dạng thứ nhất cho $x = \dfrac1\varepsilon$ được $n > \dfrac1\varepsilon$, tức $\dfrac1n < \varepsilon$ (Tính chất 4). $\blacksquare$
+
+<LuuY tieu_de="Archimedes không hiển nhiên">
+
+Chứng minh trên dùng tiên đề cận trên đúng. Chỉ với tiên đề trường và thứ tự thì không suy ra được: có những trường sắp thứ tự (chẳng hạn trường các phân thức hữu tỉ $p(t)/q(t)$, sắp theo dấu hệ số cao nhất) chứa phần tử $t$ lớn hơn mọi số tự nhiên.
+
+</LuuY>
+
+<HeQua tieu_de="phần nguyên">
+
+Với mọi $x \in \mathbb R$ có duy nhất số nguyên $k$ sao cho $k \le x < k + 1$. Số đó gọi là **phần nguyên** của $x$, kí hiệu $\lfloor x \rfloor$ (giáo trình phổ thông viết $[x]$).
+
+</HeQua>
+
+*Chứng minh.* *Tồn tại.* Theo Archimedes có $N \in \mathbb N^*$ với $N > |x|$, nên $-N < x < N$. Tập $K = \{k \in \mathbb Z : k \le x\}$ chứa $-N$ và mọi phần tử của nó nhỏ hơn $N$. Tập $\{N - k : k \in K\}$ là tập con khác rỗng của $\mathbb N^*$, theo nguyên lí sắp thứ tự tốt (xem <LienKetBai id="co-so-toan/logic/quy-nap" />) có phần tử nhỏ nhất $N - k_0$; khi đó $k_0 = \max K$. Vì $k_0 + 1 \notin K$ nên $k_0 \le x < k_0 + 1$. *Duy nhất.* Nếu $k \le x < k + 1$ và $k' \le x < k' + 1$ thì $k < k' + 1$ và $k' < k + 1$, tức $|k - k'| < 1$, mà $k - k' \in \mathbb Z$ nên $k = k'$. $\blacksquare$
+
+<DinhLy tieu_de="ℚ trù mật trong ℝ">
+
+Giữa hai số thực bất kì có một số hữu tỉ: với mọi $a, b \in \mathbb R$, $a < b$, có $r \in \mathbb Q$ sao cho $a < r < b$.
+
+</DinhLy>
+
+*Chứng minh.* Theo Archimedes có $n \in \mathbb N^*$ với $n > \dfrac{1}{b - a}$, tức $nb - na > 1$. Đặt $m = \lfloor na \rfloor + 1 \in \mathbb Z$. Theo định nghĩa phần nguyên, $m - 1 \le na < m$, nên
+
+$$
+na < m \le na + 1 < na + (nb - na) = nb.
+$$
+
+Chia cho $n > 0$: $a < \dfrac mn < b$, và $r = \dfrac mn \in \mathbb Q$. $\blacksquare$
+
+Ý hình học (minh hoạ thứ hai): lưới các điểm $\dfrac kn$, $k \in \mathbb Z$, có bước $\dfrac1n$ ngắn hơn độ dài khoảng, nên không thể "bước qua" khoảng mà không đặt chân vào trong.
+
+<HeQua tieu_de="vô số số hữu tỉ, và số vô tỉ cũng trù mật">
+
+1. Mỗi khoảng $(a, b)$, $a < b$, chứa vô số số hữu tỉ: lấy $r_1 \in (a, b)$, rồi $r_2 \in (a, r_1)$, $r_3 \in (a, r_2)$, … được các số hữu tỉ đôi một khác nhau.
+2. Giữa hai số thực bất kì có một số vô tỉ (Bài tập 7).
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="ℚ không thoả tiên đề cận trên đúng">
+
+Cho $S = \{x \in \mathbb Q : x > 0,\ x^2 < 2\}$. Chứng minh $S$ khác rỗng, bị chặn trên trong $\mathbb Q$, nhưng không có cận trên đúng trong $\mathbb Q$.
+
+**Lời giải.** $1 \in S$. Với $x \in S$: nếu $x \ge 2$ thì $x^2 \ge 4 > 2$, vô lí; nên $x < 2$, tức $2$ là một chặn trên hữu tỉ.
+
+*Công cụ.* Với $r \in \mathbb Q$, $r > 0$, đặt $s = \dfrac{2r + 2}{r + 2} \in \mathbb Q$, $s > 0$. Tính trực tiếp:
+
+$$
+s - r = \frac{2r + 2 - r^2 - 2r}{r + 2} = \frac{2 - r^2}{r + 2}, \qquad s^2 - 2 = \frac{(2r + 2)^2 - 2(r + 2)^2}{(r + 2)^2} = \frac{2(r^2 - 2)}{(r + 2)^2}.
+$$
+
+Vậy: nếu $r^2 < 2$ thì $s > r$ và $s^2 < 2$; nếu $r^2 > 2$ thì $s < r$ và $s^2 > 2$.
+
+*Phản chứng.* Giả sử $u \in \mathbb Q$ là chặn trên nhỏ nhất của $S$ trong $\mathbb Q$. Vì $1 \in S$ nên $u \ge 1 > 0$; theo định lí $\sqrt 2 \notin \mathbb Q$, $u^2 \ne 2$.
+
+- Nếu $u^2 < 2$: $u \in S$ và $s = \dfrac{2u + 2}{u + 2}$ thoả $s \in S$, $s > u$, trái với $u$ là chặn trên.
+- Nếu $u^2 > 2$: $s = \dfrac{2u + 2}{u + 2}$ là số hữu tỉ dương với $s < u$ và $s^2 > 2$. Với mọi $x \in S$: $x^2 < 2 < s^2$ và $x, s > 0$ nên $x < s$. Vậy $s$ là chặn trên hữu tỉ nhỏ hơn $u$, trái với $u$ nhỏ nhất.
+
+Cả hai trường hợp đều vô lí, nên $S$ không có cận trên đúng trong $\mathbb Q$. Thử với $u = \tfrac32$ trong minh hoạ: dãy $\tfrac32, \tfrac{10}{7}, \tfrac{17}{12}, \tfrac{58}{41}, \ldots$ toàn là chặn trên, mỗi số nhỏ hơn số trước.
+
+</ViDu>
+
+<ViDu tieu_de="tính đầy đủ cho ra √2">
+
+Chứng minh có số thực $s > 0$ với $s^2 = 2$.
+
+**Lời giải.** Xét $T = \{x \in \mathbb R : x > 0,\ x^2 < 2\}$. Như ví dụ trước, $1 \in T$ và $2$ là chặn trên, nên theo tiên đề cận trên đúng có $s = \sup T$, và $s \ge 1$. Ta loại hai khả năng $s^2 < 2$ và $s^2 > 2$.
+
+*Nếu $s^2 < 2$.* Đặt $h = \min\left(1,\ \dfrac{2 - s^2}{2(2s + 1)}\right) > 0$. Vì $0 < h \le 1$ nên $h^2 \le h$ và
+
+$$
+(s + h)^2 = s^2 + 2sh + h^2 \le s^2 + h(2s + 1) \le s^2 + \frac{2 - s^2}{2} < 2.
+$$
+
+Vậy $s + h \in T$ mà $s + h > s$: trái với $s$ là chặn trên.
+
+*Nếu $s^2 > 2$.* Đặt $h = \dfrac{s^2 - 2}{2s} > 0$; $h < s$ vì $s^2 - 2 < 2s^2$. Khi đó $s - h > 0$ và
+
+$$
+(s - h)^2 = s^2 - 2sh + h^2 > s^2 - 2sh = s^2 - (s^2 - 2) = 2.
+$$
+
+Với mọi $x \in T$: $x^2 < 2 < (s - h)^2$ với $x, s - h > 0$, nên $x < s - h$. Vậy $s - h$ là chặn trên nhỏ hơn $s$: trái với $s$ nhỏ nhất.
+
+Do thứ tự toàn phần, chỉ còn $s^2 = 2$. Số này kí hiệu là $\sqrt 2$. Cùng lập luận (với $T = \{x > 0 : x^n < a\}$) chứng minh mọi số $a > 0$ có căn bậc $n$ dương.
+
+So với Ví dụ 1: lập luận gần như y hệt, chỉ khác là trong $\mathbb R$ cận trên đúng **tồn tại** (tiên đề), còn trong $\mathbb Q$ thì không; và chính sự tồn tại ấy ép $s^2 = 2$.
+
+</ViDu>
+
+<ViDu tieu_de="giao của các khoảng co dần">
+
+Chứng minh $\displaystyle\bigcap_{n \in \mathbb N^*} \left(0, \frac1n\right) = \varnothing$ và $\displaystyle\bigcap_{n \in \mathbb N^*} \left[0, \frac1n\right] = \{0\}$.
+
+**Lời giải.** *Đẳng thức thứ nhất.* Giả sử có $x$ thuộc giao. Khi đó $0 < x < \dfrac1n$ với mọi $n \in \mathbb N^*$. Vì $x > 0$, theo Archimedes (dạng $\varepsilon = x$) có $n$ với $\dfrac1n < x$: mâu thuẫn. Vậy giao rỗng.
+
+*Đẳng thức thứ hai.* ($\supset$) $0 \in \left[0, \tfrac1n\right]$ với mọi $n$. ($\subset$) Nếu $x$ thuộc giao thì $0 \le x \le \tfrac1n$ với mọi $n$. Nếu $x > 0$, Archimedes cho $n$ với $\tfrac1n < x$, mâu thuẫn; vậy $x = 0$.
+
+Nhận xét: trong ví dụ này chỉ cần Archimedes. Đổi $\mathbb R$ thành một trường sắp thứ tự không Archimedes thì $(0, \tfrac1n)$ có thể có giao khác rỗng (chứa $\tfrac1t$ trong trường phân thức ở Lưu ý trên).
+
+</ViDu>
+
+<ViDu tieu_de="tìm số hữu tỉ và số vô tỉ giữa √2 và √3">
+
+Theo cách dựng trong chứng minh định lí trù mật, tìm một số hữu tỉ trong $(\sqrt 2, \sqrt 3)$. Tìm thêm một số vô tỉ trong khoảng đó.
+
+**Lời giải.** $a = \sqrt 2 \approx 1{,}4142$, $b = \sqrt 3 \approx 1{,}7321$, $b - a \approx 0{,}3178$, nên $\dfrac{1}{b - a} \approx 3{,}15$.
+
+1. Số tự nhiên nhỏ nhất $n > 3{,}15$ là $n = 4$.
+2. $na = 4\sqrt 2 = \sqrt{32} \approx 5{,}657$, nên $\lfloor na \rfloor = 5$ (vì $25 \le 32 < 36$) và $m = 6$.
+3. $r = \dfrac64 = \dfrac32$. Kiểm tra không cần máy tính: $\left(\tfrac32\right)^2 = \tfrac94$ và $2 < \tfrac94 < 3$, các số đều dương nên $\sqrt 2 < \tfrac32 < \sqrt 3$.
+
+*Số vô tỉ.* Thử $x = \dfrac{\sqrt 2 + \sqrt 3}{2}$: nằm giữa hai đầu mút (trung điểm). Nếu $x = q \in \mathbb Q$ thì $\sqrt 2 + \sqrt 3 = 2q$, bình phương: $5 + 2\sqrt 6 = 4q^2$, suy ra $\sqrt 6 = \dfrac{4q^2 - 5}{2} \in \mathbb Q$. Nhưng $\sqrt 6 \notin \mathbb Q$ (lập luận như $\sqrt 2$: $p^2 = 6q^2$ thì $p$ chẵn, $p = 2t$, $2t^2 = 3q^2$ nên $q$ chẵn). Vậy $x$ vô tỉ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính chất nào sau đây **đúng trong $\mathbb R$ nhưng sai trong $\mathbb Q$**?
+
+<TracNghiem
+  lua_chon={[
+    'Mọi phần tử khác 0 đều có nghịch đảo.',
+    'Hai phần tử bất kì đều so sánh được.',
+    'Mọi tập con khác rỗng, bị chặn trên đều có cận trên đúng (trong chính tập số đó).',
+    'Nếu 0 ≤ x và 0 ≤ y thì 0 ≤ xy.',
+  ]}
+  dung={2}
+/>
+
+<LoiGiai>
+
+- Phương án 1, 2, 4 là tiên đề trường và tiên đề thứ tự; $\mathbb Q$ là trường sắp thứ tự nên thoả cả ba. Chẳng hạn nghịch đảo của $\tfrac pq \ne 0$ là $\tfrac qp \in \mathbb Q$.
+- Phương án 3 là tiên đề cận trên đúng. Nó đúng trong $\mathbb R$ (tiên đề) nhưng sai trong $\mathbb Q$: tập $\{x \in \mathbb Q : x > 0,\ x^2 < 2\}$ bị chặn trên mà không có cận trên đúng hữu tỉ (Ví dụ 1).
+
+Đáp án: phương án 3.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $\varepsilon = 0{,}003$. Tìm số $n \in \mathbb N^*$ **nhỏ nhất** sao cho $\dfrac1n < \varepsilon$.
+
+<DapSo gia_tri="334" />
+
+<LoiGiai>
+
+**Bước 1.** Với $n > 0$: $\dfrac1n < 0{,}003 \iff n > \dfrac{1}{0{,}003} = \dfrac{1000}{3} = 333{,}33\ldots$
+
+**Bước 2.** Số tự nhiên nhỏ nhất lớn hơn $333{,}33\ldots$ là $334$.
+
+**Kiểm tra.** $\tfrac{1}{334} \approx 0{,}002994 < 0{,}003$, còn $\tfrac{1}{333} \approx 0{,}003003 > 0{,}003$.
+
+Đáp số: $n = 334$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chứng minh $\sqrt 3$ không là số hữu tỉ.
+
+<LoiGiai>
+
+**Bước 1 (bổ đề).** Nếu $p \in \mathbb Z$ và $3 \mid p^2$ thì $3 \mid p$. Thật vậy, chia $p$ cho $3$: $p = 3t$, $3t + 1$ hoặc $3t + 2$. Hai trường hợp sau cho $p^2 = 9t^2 + 6t + 1 = 3(3t^2 + 2t) + 1$ và $p^2 = 9t^2 + 12t + 4 = 3(3t^2 + 4t + 1) + 1$, đều chia $3$ dư $1$. Vậy $3 \mid p^2$ buộc $p = 3t$.
+
+**Bước 2 (phản chứng).** Giả sử $\sqrt 3 = \dfrac pq$, $p \in \mathbb Z$, $q \in \mathbb N^*$, phân số tối giản. Khi đó $p^2 = 3q^2$, nên $3 \mid p^2$, theo bổ đề $3 \mid p$, $p = 3t$.
+
+**Bước 3.** Thay vào: $9t^2 = 3q^2$, tức $q^2 = 3t^2$, nên $3 \mid q^2$ và $3 \mid q$.
+
+**Bước 4.** $3$ là ước chung của $p$ và $q$, trái với giả thiết tối giản. Vậy $\sqrt 3 \notin \mathbb Q$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $x \in \mathbb R$ thoả $0 \le x \le \dfrac1n$ với mọi $n \in \mathbb N^*$. Chứng minh $x = 0$. Suy ra: nếu $a, b \in \mathbb R$ và $|a - b| \le \dfrac1n$ với mọi $n \in \mathbb N^*$ thì $a = b$.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $x \ne 0$. Vì $x \ge 0$ nên $x > 0$.
+
+**Bước 2.** Theo tính chất Archimedes (dạng $\varepsilon = x > 0$) có $n \in \mathbb N^*$ với $\dfrac1n < x$, trái với giả thiết $x \le \dfrac1n$ với mọi $n$. Vậy $x = 0$.
+
+**Bước 3.** Áp dụng cho $x = |a - b|$: ta có $x \ge 0$ và $x \le \dfrac1n$ với mọi $n$, nên $|a - b| = 0$, tức $a = b$.
+
+Đây là cách chuẩn để chứng minh hai số thực bằng nhau trong giải tích: chỉ ra chúng gần nhau hơn mọi $\tfrac1n$ (hoặc mọi $\varepsilon > 0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Theo đúng cách dựng trong chứng minh "$\mathbb Q$ trù mật trong $\mathbb R$" (lấy $n$ là số tự nhiên nhỏ nhất với $n > \frac{1}{b-a}$, rồi $m = \lfloor na \rfloor + 1$), tìm phân số $\dfrac mn$ (chưa rút gọn) nằm trong khoảng $(\sqrt 3,\ 1{,}74)$. Nhập $\dfrac mn$.
+
+<DapSo gia_tri="219/126" />
+
+<LoiGiai>
+
+**Bước 1.** $a = \sqrt 3 \approx 1{,}7320508$, $b = 1{,}74$, nên $b - a \approx 0{,}0079492$ và $\dfrac{1}{b - a} \approx 125{,}80$. Số tự nhiên nhỏ nhất lớn hơn là $n = 126$.
+
+**Bước 2.** $na = 126\sqrt 3 \approx 218{,}238$. Kiểm tra chính xác: $218^2 = 47524$, $126^2 \cdot 3 = 47628$, $219^2 = 47961$, nên $218 < 126\sqrt 3 < 219$ và $\lfloor na \rfloor = 218$, $m = 219$.
+
+**Bước 3.** $\dfrac mn = \dfrac{219}{126} = \dfrac{73}{42} \approx 1{,}7381$.
+
+**Kiểm tra.** $\left(\tfrac{73}{42}\right)^2 = \tfrac{5329}{1764}$ và $3 \cdot 1764 = 5292 < 5329$, nên $\tfrac{73}{42} > \sqrt 3$; và $73 < 1{,}74 \cdot 42 = 73{,}08$, nên $\tfrac{73}{42} < 1{,}74$.
+
+Đáp số: $\dfrac{219}{126}$ (tức $\dfrac{73}{42}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $A \subset \mathbb R$ khác rỗng, bị chặn trên, và $c > 0$. Đặt $cA = \{ca \mid a \in A\}$. Chứng minh $cA$ bị chặn trên và $\sup(cA) = c \sup A$. Điều gì xảy ra khi $c < 0$?
+
+<LoiGiai>
+
+Đặt $s = \sup A$.
+
+**Bước 1 ($cs$ là chặn trên).** Với mọi $a \in A$: $a \le s$ và $c > 0$ nên $ca \le cs$ (Tính chất 3). Vậy $cA$ bị chặn trên bởi $cs$, và theo tiên đề cận trên đúng có $\sup(cA)$.
+
+**Bước 2 ($cs$ nhỏ nhất).** Cho $u$ là một chặn trên bất kì của $cA$. Với mọi $a \in A$: $ca \le u$, nhân với $\tfrac1c > 0$ được $a \le \tfrac uc$. Vậy $\tfrac uc$ là chặn trên của $A$, nên $s \le \tfrac uc$, tức $cs \le u$.
+
+**Bước 3.** Từ hai bước, $cs$ là chặn trên nhỏ nhất của $cA$: $\sup(cA) = c\sup A$.
+
+**Khi $c < 0$.** Nhân với số âm đổi chiều bất đẳng thức, nên chặn trên biến thành chặn dưới: $cA$ bị chặn dưới và $\inf(cA) = c \sup A$ (với $c = -1$ đây là Hệ quả về cận dưới đúng). Chẳng hạn $A = (0, 1)$, $c = -2$: $cA = (-2, 0)$, $\inf(cA) = -2 = -2 \cdot \sup A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh giữa hai số thực bất kì có một số vô tỉ: với mọi $a < b$ có $x \in \mathbb R \setminus \mathbb Q$ sao cho $a < x < b$.
+
+<LoiGiai>
+
+**Bước 1.** Vì $a < b$ nên $a - \sqrt 2 < b - \sqrt 2$. Theo định lí trù mật có $r \in \mathbb Q$ với $a - \sqrt 2 < r < b - \sqrt 2$.
+
+**Bước 2.** Cộng $\sqrt 2$ vào ba vế (tiên đề O1): $a < r + \sqrt 2 < b$. Đặt $x = r + \sqrt 2$.
+
+**Bước 3 ($x$ vô tỉ).** Nếu $x \in \mathbb Q$ thì $\sqrt 2 = x - r$ là hiệu hai số hữu tỉ, nên hữu tỉ, trái với định lí $\sqrt 2 \notin \mathbb Q$. Vậy $x \notin \mathbb Q$.
+
+Nhận xét: tổng của một số hữu tỉ và một số vô tỉ luôn vô tỉ; nhưng tổng hai số vô tỉ có thể hữu tỉ, ví dụ $\sqrt 2 + (-\sqrt 2) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $A = \{x \in \mathbb Q : x^2 < 3\}$.
+
+1. Chứng minh $\sup A = \sqrt 3$ (cận trên đúng trong $\mathbb R$).
+2. Dùng tính trù mật của $\mathbb Q$ (không dùng công thức lặp như Ví dụ 1), chứng minh $A$ bị chặn trên trong $\mathbb Q$ nhưng không có cận trên đúng trong $\mathbb Q$.
+
+<LoiGiai>
+
+**Bước 1 ($\sqrt 3$ là chặn trên).** Nếu $x \in A$ và $x \ge \sqrt 3$ thì $x > 0$ và $x^2 \ge 3$, vô lí. Vậy $x < \sqrt 3$ với mọi $x \in A$.
+
+**Bước 2 ($\sqrt 3$ nhỏ nhất).** Cho $u < \sqrt 3$. Đặt $u' = \max(u, 0)$, vẫn có $u' < \sqrt 3$. Theo định lí trù mật có $q \in \mathbb Q$ với $u' < q < \sqrt 3$. Khi đó $0 < q < \sqrt 3$ nên $q^2 < 3$, tức $q \in A$, và $q > u$. Vậy $u$ không là chặn trên. Do đó $\sup A = \sqrt 3$.
+
+**Bước 3 (bị chặn trên trong $\mathbb Q$).** $2 \in \mathbb Q$ và $2 > \sqrt 3$ (vì $4 > 3$), nên theo Bước 1, $2$ là một chặn trên hữu tỉ.
+
+**Bước 4 (không có cận trên đúng hữu tỉ).** Giả sử $u \in \mathbb Q$ là chặn trên nhỏ nhất của $A$ trong $\mathbb Q$. Vì $u$ cũng là một chặn trên của $A$ trong $\mathbb R$, theo Bước 2 có $u \ge \sqrt 3$. Do $\sqrt 3 \notin \mathbb Q$ (Bài tập 3) nên $u > \sqrt 3$. Theo định lí trù mật có $v \in \mathbb Q$ với $\sqrt 3 < v < u$. Theo Bước 1 mọi $x \in A$ thoả $x < \sqrt 3 < v$, nên $v$ là chặn trên hữu tỉ nhỏ hơn $u$: mâu thuẫn.
+
+**Kết luận.** $A$ bị chặn trên trong $\mathbb Q$ nhưng không có cận trên đúng trong $\mathbb Q$; trong $\mathbb R$ thì $\sup A = \sqrt 3$. Cách này cho thấy: một số vô tỉ $\alpha$ bất kì đều là "lỗ" của $\mathbb Q$ theo nghĩa tập $\{x \in \mathbb Q : x < \alpha\}$ không có cận trên đúng hữu tỉ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nghĩ rằng Q đã đủ cho giải tích">
+
+"$\mathbb Q$ có đủ phép toán, có thứ tự, lại dày đặc trên trục số, nên thiếu vài số như $\sqrt 2$ cũng không sao." Sai: chỉ với $\mathbb Q$ thì dãy $1;\ 1{,}4;\ 1{,}41;\ \ldots$ tăng, bị chặn mà không có giới hạn, hàm $x^2 - 2$ liên tục, đổi dấu trên $[1, 2]$ mà không có nghiệm. Mọi định lí tồn tại của giải tích đều cần tính đầy đủ.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng 'p² chẵn nên p chẵn' mà không chứng minh, hoặc quên tối giản">
+
+Trong chứng minh $\sqrt 2 \notin \mathbb Q$, bước "$p^2$ chẵn $\Rightarrow p$ chẵn" cần một lí do (xét $p$ lẻ thì $p^2$ lẻ). Với $\sqrt 3$, $\sqrt 6$ phải chứng minh bổ đề tương ứng (xét số dư khi chia cho $3$). Và mâu thuẫn chỉ xuất hiện khi đã giả sử $\tfrac pq$ **tối giản**; quên giả thiết này thì lập luận không kết thúc.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi Archimedes là hiển nhiên">
+
+"Hiển nhiên có số tự nhiên lớn hơn $x$, cứ lấy $n = x + 1$." Nhưng $x + 1$ thường không phải số tự nhiên, và việc "làm tròn lên" chính là dùng phần nguyên, mà phần nguyên lại được chứng minh nhờ Archimedes. Tính chất này là hệ quả của tiên đề cận trên đúng; có trường sắp thứ tự không thoả nó.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu sai 'trù mật'">
+
+"Q trù mật trong R nên số thực nào cũng là số hữu tỉ" hay "mỗi số hữu tỉ có một số hữu tỉ liền sau": đều sai. Trù mật chỉ nói **mỗi khoảng** $(a, b)$ chứa số hữu tỉ; vẫn có vô số số vô tỉ (Bài tập 7), và giữa hai số hữu tỉ bất kì lại có số hữu tỉ khác ($\tfrac{r + r'}{2}$), nên không có "số liền sau".
+
+</SaiLam>
+
+<SaiLam tieu_de="sup A phải thuộc A">
+
+Từ tiên đề, $\sup A$ chỉ được bảo đảm thuộc $\mathbb R$, không nhất thiết thuộc $A$: $\sup\,(0, 1) = 1 \notin (0, 1)$. Khi đề hỏi phần tử lớn nhất, phải kiểm tra riêng $\sup A \in A$.
+
+</SaiLam>
