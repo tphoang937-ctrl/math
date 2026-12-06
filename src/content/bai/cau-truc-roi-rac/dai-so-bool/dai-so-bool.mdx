@@ -1,0 +1,512 @@
+---
+mo_ta: Một bộ tiên đề chung cho tập con, mệnh đề và dãy bit; các luật suy ra từ tiên đề, nguyên lý đối ngẫu; hàm Boole, bảng giá trị và hai dạng chính tắc (tuyển, hội).
+thoi_luong: 80
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c4
+    vi_tri: "Chương 4, mục 4.1 Đại số Boole, mục 4.2 Hàm Boole"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đại số Boole, mục Hàm Boole và Biểu diễn hàm Boole"
+cap_nhat: 2026-12-06
+---
+
+import HamBoolBang from '../../../../components/tuong-tac/cau-truc-roi-rac/HamBoolBang.astro';
+import BangChanTri from '../../../../components/tuong-tac/cau-truc-roi-rac/BangChanTri.astro';
+
+## Trực giác
+
+Ba thứ trông rất khác nhau lại tuân theo cùng một bộ luật:
+
+- các **tập con** của một tập $X$ với phép hợp $\cup$, giao $\cap$, phần bù $\overline{A}$;
+- các **mệnh đề** với phép tuyển $\lor$, hội $\land$, phủ định $\neg$;
+- các **bit** $0, 1$ (hay dãy bit cùng độ dài) với phép OR, AND, NOT.
+
+Trong cả ba, "cộng" và "nhân" giao hoán, kết hợp, phân phối lẫn nhau, có phần tử trung hoà, và mỗi phần tử có một phần bù. Đại số Boole gom các luật chung đó thành tiên đề: chứng minh một đẳng thức một lần từ tiên đề là dùng được cho cả tập hợp, logic lẫn mạch điện.
+
+Phần thứ hai của bài là **hàm Boole**: hàm nhận vào $n$ bit, trả ra một bit. Hàm như vậy chỉ có hữu hạn đầu vào ($2^n$ bộ), nên cho hàm bằng **bảng giá trị** là đủ. Câu hỏi then chốt: từ bảng, có luôn viết được một công thức không? Có, và cách viết rất máy móc: mỗi dòng có giá trị 1 góp một tích (gọi là từ tối tiểu), cộng các tích lại. Đó là dạng tuyển chính tắc, nền móng cho thiết kế mạch ở <LienKetBai id="cau-truc-roi-rac/dai-so-bool/mach-logic" /> và rút gọn ở <LienKetBai id="cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa" />.
+
+Trong khoa học dữ liệu, hàm Boole xuất hiện ở mọi bộ lọc: điều kiện `WHERE` của một truy vấn, mặt nạ bit chọn hàng trong một bảng dữ liệu, một luật quyết định "nếu tuổi ≥ 18 và chưa có tài khoản thì…" đều là hàm Boole của vài biến nhị phân.
+
+## Minh hoạ tương tác
+
+Bấm các ô ở cột $f$ để tự định nghĩa một hàm Boole ba biến, rồi quan sát dạng tuyển chính tắc thêm một từ tối tiểu mỗi khi bạn bật một dòng lên 1, còn dạng hội chính tắc bớt đi một thừa số. Gõ một biểu thức (ví dụ `xy + z'`) để điền bảng tự động; kéo thanh số biến để thử hàm hai hoặc bốn biến.
+
+<HamBoolBang />
+
+Bảng thứ hai kiểm tra hai biểu thức có cùng một hàm Boole hay không: hai hàm bằng nhau khi hai cột cuối trùng nhau ở mọi dòng. Thử đổi về `x + yz` và `(x + y)(x + z)`.
+
+<BangChanTri kieu="boole" bieu_thuc="x(y + z)" so_sanh="xy + xz" tieu_de="Hai biểu thức có cùng một hàm Boole không?" />
+
+## Định nghĩa
+
+Trong bài này phép nhân viết $a \cdot b$ hoặc $ab$, phần bù của $a$ viết $\overline{a}$ hoặc $a'$ (hai cách viết như nhau, minh hoạ dùng $a'$ cho dễ gõ). Quy ước thứ tự: phép bù trước, rồi nhân, rồi cộng; $xy + \overline{z}$ nghĩa là $(x \cdot y) + (\overline{z})$.
+
+### Đại số Boole
+
+<DinhNghia tieu_de="đại số Boole">
+
+Cho tập $S$ khác rỗng có hai phép toán hai ngôi $+$, $\cdot$, một phép toán một ngôi $a \mapsto \overline{a}$ và hai phần tử $0 \ne 1$ thuộc $S$. Ta nói $(S, +, \cdot, \overline{\phantom{a}}, 0, 1)$ là một **đại số Boole** nếu với mọi $a, b, c \in S$:
+
+1. **Giao hoán:** $a + b = b + a$, $\quad ab = ba$.
+2. **Kết hợp:** $a + (b + c) = (a + b) + c$, $\quad a(bc) = (ab)c$.
+3. **Phân phối** (cả hai chiều): $a(b + c) = ab + ac$, $\quad a + bc = (a + b)(a + c)$.
+4. **Phần tử trung hoà:** $a + 0 = a$, $\quad a \cdot 1 = a$.
+5. **Phần bù:** $a + \overline{a} = 1$, $\quad a \cdot \overline{a} = 0$.
+
+</DinhNghia>
+
+Ba mô hình chuẩn:
+
+| Mô hình | $S$ | $+$ | $\cdot$ | $\overline{a}$ | $0$ | $1$ |
+|---|---|---|---|---|---|---|
+| Bit | $\{0, 1\}$ | OR | AND | NOT | $0$ | $1$ |
+| Tập con | $\mathcal{P}(X)$ | $\cup$ | $\cap$ | $X \setminus A$ | $\varnothing$ | $X$ |
+| Mệnh đề (xét theo tương đương) | mệnh đề | $\lor$ | $\land$ | $\neg$ | mệnh đề luôn sai | mệnh đề luôn đúng |
+
+Mô hình $\{0, 1\}$ ký hiệu là $\mathbb{B}$. Chú ý luật phân phối thứ hai $a + bc = (a + b)(a + c)$ **sai** với số thực nhưng đúng trong mọi đại số Boole; và $1 + 1 = 1$ trong $\mathbb{B}$ (không phải $2$, cũng không phải $0$).
+
+### Nguyên lý đối ngẫu
+
+Mỗi tiên đề đi thành cặp: đổi $+ \leftrightarrow \cdot$ và $0 \leftrightarrow 1$ trong tiên đề này thì được tiên đề kia.
+
+<DinhLy tieu_de="nguyên lý đối ngẫu">
+
+Nếu một đẳng thức đúng trong mọi đại số Boole thì **đẳng thức đối ngẫu** (đổi mọi $+$ thành $\cdot$, mọi $\cdot$ thành $+$, mọi $0$ thành $1$, mọi $1$ thành $0$, giữ nguyên phép bù) cũng đúng trong mọi đại số Boole.
+
+</DinhLy>
+
+**Lý do.** Một chứng minh từ tiên đề là một dãy bước, mỗi bước dùng một tiên đề. Thay mỗi bước bằng tiên đề đối ngẫu của nó (cũng là một tiên đề) thì được một chứng minh của đẳng thức đối ngẫu.
+
+Nhờ nguyên lý này, mỗi tính chất dưới đây chỉ cần chứng minh một nửa.
+
+### Các luật suy ra từ tiên đề
+
+<DinhLy tieu_de="các luật cơ bản">
+
+Trong mọi đại số Boole, với mọi $a, b$:
+
+1. **Luỹ đẳng:** $a + a = a$, $\quad aa = a$.
+2. **Thống trị:** $a + 1 = 1$, $\quad a \cdot 0 = 0$.
+3. **Hấp thụ:** $a + ab = a$, $\quad a(a + b) = a$.
+4. **Phần bù là duy nhất:** nếu $a + b = 1$ và $ab = 0$ thì $b = \overline{a}$.
+5. **Bù kép:** $\overline{\overline{a}} = a$; và $\overline{0} = 1$, $\overline{1} = 0$.
+6. **De Morgan:** $\overline{a + b} = \overline{a}\,\overline{b}$, $\quad \overline{ab} = \overline{a} + \overline{b}$.
+
+</DinhLy>
+
+**Chứng minh** (mỗi cặp chứng minh vế cộng; vế nhân suy ra bằng đối ngẫu).
+
+1. $a + a = (a + a) \cdot 1 = (a + a)(a + \overline{a}) = a + a\overline{a} = a + 0 = a$ (trung hoà, phần bù, phân phối thứ hai, phần bù, trung hoà).
+2. $a + 1 = (a + 1) \cdot 1 = (a + 1)(a + \overline{a}) = a + 1 \cdot \overline{a} = a + \overline{a} = 1$.
+3. $a + ab = a \cdot 1 + ab = a(1 + b) = a \cdot 1 = a$ (dùng luật thống trị $1 + b = 1$).
+4. Giả sử $a + b = 1$, $ab = 0$. Khi đó $b = b \cdot 1 = b(a + \overline{a}) = ba + b\overline{a} = 0 + b\overline{a}$. Tương tự, $\overline{a} = \overline{a} \cdot 1 = \overline{a}(a + b) = \overline{a}a + \overline{a}b = 0 + \overline{a}b$. Hai vế phải bằng nhau (giao hoán), nên $b = \overline{a}$.
+5. $\overline{a}$ có $\overline{a} + a = 1$ và $\overline{a} a = 0$, tức $a$ thoả điều kiện "phần bù của $\overline{a}$"; theo 4, $a = \overline{\overline{a}}$. Còn $0 + 1 = 1$, $0 \cdot 1 = 0$ nên $1 = \overline{0}$.
+6. Theo 4, chỉ cần kiểm tra $\overline{a}\,\overline{b}$ là "phần bù" của $a + b$:
+   $(a + b) + \overline{a}\,\overline{b} = (a + b + \overline{a})(a + b + \overline{b}) = (1 + b)(1 + a) = 1$ và
+   $(a + b)\overline{a}\,\overline{b} = a\overline{a}\,\overline{b} + b\overline{b}\,\overline{a} = 0 + 0 = 0$.
+
+Trong mô hình tập con, 6 chính là luật De Morgan của tập hợp; trong mô hình mệnh đề, là luật De Morgan của logic. Một chứng minh, ba hệ quả.
+
+### Hàm Boole
+
+<DinhNghia tieu_de="biến, biểu thức và hàm Boole">
+
+- **Biến Boole** là biến chỉ nhận giá trị trong $\mathbb{B} = \{0, 1\}$.
+- **Biểu thức Boole** theo các biến $x_1, \dots, x_n$ được dựng dần: $0$, $1$ và mỗi biến $x_i$ là biểu thức; nếu $E, F$ là biểu thức thì $\overline{E}$, $E + F$, $E \cdot F$ cũng là biểu thức.
+- **Hàm Boole $n$ biến** là một ánh xạ $f : \mathbb{B}^n \to \mathbb{B}$. Mỗi biểu thức Boole xác định một hàm Boole bằng cách thay giá trị vào và tính trong $\mathbb{B}$.
+- Hai hàm $f, g$ **bằng nhau** nếu $f(a) = g(a)$ với **mọi** $a \in \mathbb{B}^n$. Hai biểu thức khác nhau có thể cho cùng một hàm (như $x(y + z)$ và $xy + xz$).
+
+</DinhNghia>
+
+Cho hàm Boole bằng **bảng giá trị**: $2^n$ dòng, mỗi dòng một bộ giá trị của biến. Ta đánh số dòng bằng số nhị phân đọc từ các biến theo thứ tự, **biến đầu là bit cao nhất**: với ba biến $x, y, z$, dòng $(x, y, z) = (1, 0, 1)$ là dòng số $101_2 = 5$.
+
+Mỗi hàm $n$ biến là một cách điền $0$ hoặc $1$ vào $2^n$ dòng, nên số hàm Boole $n$ biến là
+
+$$
+\left|\{ f : \mathbb{B}^n \to \mathbb{B} \}\right| = 2^{2^n}.
+$$
+
+Với $n = 2$ có $16$ hàm, $n = 3$ có $256$ hàm, $n = 4$ có $65\,536$ hàm.
+
+Ngoài $+$ (OR), $\cdot$ (AND), $\overline{\phantom{a}}$ (NOT), phép **XOR** $x \oplus y$ cho $1$ khi đúng một trong hai biến bằng $1$: $x \oplus y = \overline{x}y + x\overline{y}$.
+
+| $x$ | $y$ | $x + y$ | $xy$ | $x \oplus y$ |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 1 | 0 |
+
+### Dạng tuyển chính tắc và dạng hội chính tắc
+
+<DinhNghia tieu_de="từ đơn, từ tối tiểu, từ tối đại">
+
+Xét $n$ biến $x_1, \dots, x_n$.
+
+- **Từ đơn** (literal): một biến $x_i$ hoặc phần bù $\overline{x_i}$ của nó.
+- **Từ tối tiểu** (minterm): tích của $n$ từ đơn, **mỗi biến xuất hiện đúng một lần**. Với bộ $a = (a_1, \dots, a_n)$, từ tối tiểu $m_a$ lấy $x_i$ nếu $a_i = 1$ và $\overline{x_i}$ nếu $a_i = 0$. Ví dụ ba biến: $m_5 = m_{101} = x\overline{y}z$.
+- **Từ tối đại** (maxterm): tổng của $n$ từ đơn, mỗi biến đúng một lần. Từ tối đại $M_a$ lấy $x_i$ nếu $a_i = 0$ và $\overline{x_i}$ nếu $a_i = 1$. Ví dụ $M_{101} = \overline{x} + y + \overline{z}$.
+
+</DinhNghia>
+
+Từ tối tiểu $m_a$ bằng $1$ **tại đúng một** bộ là $a$ (mọi thừa số phải bằng 1). Đối ngẫu, từ tối đại $M_a$ bằng $0$ tại đúng một bộ là $a$.
+
+<DinhLy tieu_de="dạng tuyển chính tắc, dạng hội chính tắc">
+
+Mọi hàm Boole $f$ khác hằng $0$ viết được duy nhất (không kể thứ tự) thành tổng các từ tối tiểu ứng với các dòng $f = 1$:
+
+$$
+f = \sum_{f(a) = 1} m_a,
+$$
+
+gọi là **dạng tuyển chính tắc** (dạng nối rời chính tắc). Đối ngẫu, mọi hàm Boole $f$ khác hằng $1$ viết được duy nhất thành tích các từ tối đại ứng với các dòng $f = 0$:
+
+$$
+f = \prod_{f(a) = 0} M_a,
+$$
+
+gọi là **dạng hội chính tắc** (dạng nối liền chính tắc).
+
+</DinhLy>
+
+**Chứng minh.** Đặt $g = \sum_{f(a)=1} m_a$. Tại một bộ $b$: nếu $f(b) = 1$ thì $m_b$ là một số hạng của $g$ và $m_b(b) = 1$, nên $g(b) = 1$. Nếu $f(b) = 0$ thì mọi số hạng $m_a$ của $g$ có $a \ne b$, nên $m_a(b) = 0$ và $g(b) = 0$. Vậy $g = f$. Duy nhất: một tổng các từ tối tiểu khác nhau bằng $1$ đúng tại các bộ ứng với các từ đó, nên tập từ tối tiểu được xác định bởi tập các dòng $f = 1$. Dạng hội chứng minh đối ngẫu.
+
+Ký hiệu gọn: $f = \sum m(0, 2, 7)$ nghĩa là $f = m_0 + m_2 + m_7$.
+
+<HeQua tieu_de="mọi hàm Boole đều có công thức">
+
+Mọi hàm Boole viết được bằng biểu thức chỉ dùng $+$, $\cdot$ và phép bù. Nói theo ngôn ngữ mạch: ba cổng OR, AND, NOT đủ để dựng mọi mạch tổ hợp.
+
+</HeQua>
+
+<LuuY tieu_de="tìm dạng tuyển chính tắc bằng biến đổi">
+
+Không cần lập bảng: khai triển biểu thức thành tổng các tích (dùng De Morgan đẩy phép bù vào tới từng biến, rồi phân phối), sau đó nhân mỗi tích thiếu biến $x$ với $(x + \overline{x}) = 1$ và khai triển, cuối cùng bỏ các số hạng lặp ($a + a = a$).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="ước của 30 là một đại số Boole">
+
+Trên $S = \{1, 2, 3, 5, 6, 10, 15, 30\}$ (các ước dương của $30$) đặt $a + b = \operatorname{BCNN}(a, b)$, $a \cdot b = \operatorname{UCLN}(a, b)$, $\overline{a} = 30 / a$, phần tử "0" là $1$, phần tử "1" là $30$. Kiểm tra tiên đề trung hoà và phần bù.
+
+**Lời giải.** Trung hoà: $\operatorname{BCNN}(a, 1) = a$ và $\operatorname{UCLN}(a, 30) = a$ vì $a \mid 30$.
+
+Phần bù: vì $30 = 2 \cdot 3 \cdot 5$ không có thừa số nguyên tố lặp, $a$ và $30/a$ không có ước nguyên tố chung. Do đó $\operatorname{UCLN}(a, 30/a) = 1$ (phần tử "0") và $\operatorname{BCNN}(a, 30/a) = a \cdot 30/a = 30$ (phần tử "1"). Ví dụ $a = 6$: $\overline{6} = 5$, $\operatorname{BCNN}(6, 5) = 30$, $\operatorname{UCLN}(6, 5) = 1$.
+
+Các tiên đề còn lại đúng vì BCNN, UCLN giao hoán, kết hợp và phân phối lẫn nhau. Thực chất, mỗi ước của $30$ ứng với tập các thừa số nguyên tố của nó (một tập con của $\{2, 3, 5\}$), BCNN ứng với hợp, UCLN ứng với giao: đây là mô hình tập con mặc áo khác. Bài tập 6 cho thấy điều này **không** đúng với $12$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh đẳng thức bằng tiên đề">
+
+Chứng minh rằng trong mọi đại số Boole $x + \overline{x}y = x + y$.
+
+**Lời giải.**
+
+$$
+x + \overline{x}y \overset{\text{(3)}}{=} (x + \overline{x})(x + y) \overset{\text{(5)}}{=} 1 \cdot (x + y) \overset{\text{(4)}}{=} x + y,
+$$
+
+trong đó (3) là luật phân phối thứ hai, (5) là phần bù, (4) là trung hoà (kèm giao hoán).
+
+Đối ngẫu cho ngay đẳng thức thứ hai mà không phải chứng minh lại: $x(\overline{x} + y) = xy$.
+
+Kiểm tra bằng bảng trong $\mathbb{B}$: hai vế cùng bằng $0$ chỉ tại $(x, y) = (0, 0)$.
+
+</ViDu>
+
+<ViDu tieu_de="từ bảng giá trị đến dạng tuyển chính tắc">
+
+Lập bảng giá trị và tìm dạng tuyển chính tắc, dạng hội chính tắc của $F(x, y, z) = xy + \overline{z}$.
+
+**Lời giải.** $F = 1$ khi $xy = 1$ (dòng $110$, $111$) hoặc $z = 0$ (dòng $000$, $010$, $100$, $110$).
+
+| dòng | $x$ | $y$ | $z$ | $xy$ | $\overline{z}$ | $F$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 0 | 0 |
+| 2 | 0 | 1 | 0 | 0 | 1 | 1 |
+| 3 | 0 | 1 | 1 | 0 | 0 | 0 |
+| 4 | 1 | 0 | 0 | 0 | 1 | 1 |
+| 5 | 1 | 0 | 1 | 0 | 0 | 0 |
+| 6 | 1 | 1 | 0 | 1 | 1 | 1 |
+| 7 | 1 | 1 | 1 | 1 | 0 | 1 |
+
+Dạng tuyển chính tắc (dòng $0, 2, 4, 6, 7$):
+
+$$
+F = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}y\overline{z} + x\overline{y}\,\overline{z} + xy\overline{z} + xyz = \sum m(0, 2, 4, 6, 7).
+$$
+
+Dạng hội chính tắc (dòng $1, 3, 5$ có $F = 0$):
+
+$$
+F = (x + y + \overline{z})(x + \overline{y} + \overline{z})(\overline{x} + y + \overline{z}).
+$$
+
+Kiểm tra: dạng tuyển có $5$ số hạng, dạng hội có $3$ thừa số, $5 + 3 = 8 = 2^3$ dòng.
+
+</ViDu>
+
+<ViDu tieu_de="dạng tuyển chính tắc bằng biến đổi">
+
+Tìm dạng tuyển chính tắc của $f(x, y, z) = x + \overline{y}z$ mà không lập bảng.
+
+**Lời giải.** Bổ sung biến còn thiếu vào từng số hạng bằng cách nhân với $1 = v + \overline{v}$:
+
+$$
+x = x(y + \overline{y})(z + \overline{z}) = xyz + xy\overline{z} + x\overline{y}z + x\overline{y}\,\overline{z},
+$$
+
+$$
+\overline{y}z = (x + \overline{x})\overline{y}z = x\overline{y}z + \overline{x}\,\overline{y}z.
+$$
+
+Cộng lại, số hạng $x\overline{y}z$ xuất hiện hai lần, gộp bằng luật luỹ đẳng:
+
+$$
+f = \overline{x}\,\overline{y}z + x\overline{y}\,\overline{z} + x\overline{y}z + xy\overline{z} + xyz = \sum m(1, 4, 5, 6, 7).
+$$
+
+Kiểm tra: $f = 0$ đúng khi $x = 0$ và $\overline{y}z = 0$, tức các dòng $000, 010, 011$ (số $0, 2, 3$); phần còn lại là $1, 4, 5, 6, 7$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm cho bằng lời">
+
+Ba giám khảo chấm một tiết mục, mỗi người bấm $1$ (đạt) hoặc $0$. Tiết mục được chọn khi ít nhất hai giám khảo bấm đạt. Viết hàm $f(x, y, z)$ dưới dạng tuyển chính tắc rồi rút gọn.
+
+**Lời giải.** $f = 1$ tại các dòng có ít nhất hai số $1$: $011, 101, 110, 111$.
+
+$$
+f = \overline{x}yz + x\overline{y}z + xy\overline{z} + xyz.
+$$
+
+Rút gọn: nhân bản $xyz$ thành ba bản ($xyz = xyz + xyz + xyz$, luật luỹ đẳng) rồi ghép từng cặp:
+
+$$
+f = (\overline{x}yz + xyz) + (x\overline{y}z + xyz) + (xy\overline{z} + xyz) = yz + xz + xy,
+$$
+
+vì $\overline{x}yz + xyz = (\overline{x} + x)yz = yz$, tương tự cho hai cặp kia. Hàm này gọi là **hàm đa số**; trong học máy, một bộ phân loại "bỏ phiếu đa số" của ba mô hình nhị phân chính là hàm này.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f(x, y, z) = x\overline{y} + \overline{y + z}$. Lập bảng giá trị của $f$. Hàm $f$ nhận giá trị $1$ tại bao nhiêu bộ $(x, y, z)$?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $x\overline{y} = 1$ khi $x = 1, y = 0$: dòng $100$, $101$.
+
+**Bước 2.** $\overline{y + z} = 1$ khi $y + z = 0$, tức $y = z = 0$: dòng $000$, $100$.
+
+**Bước 3.** $f = 1$ khi ít nhất một trong hai số hạng bằng $1$: các dòng $000$, $100$, $101$ (dòng $100$ được tính một lần).
+
+| $x$ | $y$ | $z$ | $x\overline{y}$ | $\overline{y+z}$ | $f$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 1 | 1 | 0 | 0 | 0 |
+
+Vậy $f$ bằng $1$ tại $3$ bộ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Có bao nhiêu hàm Boole ba biến $f(x, y, z)$ thoả $f(0, 0, 0) = 0$?
+
+<DapSo gia_tri="128" />
+
+<LoiGiai>
+
+**Bước 1.** Một hàm Boole ba biến là một cách điền $0$ hoặc $1$ vào $2^3 = 8$ dòng của bảng giá trị.
+
+**Bước 2.** Dòng $(0, 0, 0)$ đã cố định giá trị $0$; mỗi dòng trong $7$ dòng còn lại có $2$ cách điền, độc lập nhau.
+
+**Bước 3.** Theo quy tắc nhân có $2^7 = 128$ hàm.
+
+**Kiểm tra.** Tổng số hàm ba biến là $2^8 = 256$; đúng một nửa có $f(0,0,0) = 0$, một nửa có $f(0,0,0) = 1$: $256 / 2 = 128$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chỉ dùng tiên đề và các luật đã chứng minh, chứng minh rằng trong mọi đại số Boole
+
+$$
+(x + y)(x + \overline{y}) = x.
+$$
+
+Viết đẳng thức đối ngẫu của nó.
+
+<LoiGiai>
+
+**Bước 1.** Theo luật phân phối thứ hai (đọc từ phải sang trái), $(x + y)(x + \overline{y}) = x + y\overline{y}$.
+
+**Bước 2.** Theo tiên đề phần bù, $y\overline{y} = 0$, nên biểu thức bằng $x + 0$.
+
+**Bước 3.** Theo tiên đề trung hoà, $x + 0 = x$. Vậy $(x + y)(x + \overline{y}) = x$.
+
+**Đối ngẫu.** Đổi $+ \leftrightarrow \cdot$: $xy + x\overline{y} = x$. Đây chính là **phép dán** dùng để rút gọn hàm Boole ở bài <LienKetBai id="cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa" />.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dạng tuyển chính tắc của $G(x, y, z) = \overline{x}(y + \overline{z})$ là biểu thức nào?
+
+<TracNghiem lua_chon={["x'y'z' + x'yz' + x'yz", "x'y + x'z'", "x'y'z + x'yz", "x'y'z' + x'yz' + x'yz + xyz"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $G = 1$ khi $x = 0$ **và** $(y = 1$ hoặc $z = 0)$.
+
+**Bước 2.** Với $x = 0$, xét bốn dòng $000, 001, 010, 011$: $y + \overline{z}$ bằng $1$ tại $000$ ($z = 0$), $010$, $011$ ($y = 1$), bằng $0$ tại $001$.
+
+**Bước 3.** Các dòng $G = 1$ là $000, 010, 011$, nên
+
+$$
+G = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}y\overline{z} + \overline{x}yz = \sum m(0, 2, 3).
+$$
+
+Phương án $x'y + x'z'$ cũng biểu diễn $G$ nhưng **không chính tắc** (mỗi số hạng thiếu biến). Phương án cuối thừa $xyz$ (dòng có $x = 1$).
+
+**Kiểm tra bằng biến đổi.** $\overline{x}y = \overline{x}y(z + \overline{z}) = \overline{x}yz + \overline{x}y\overline{z}$; $\overline{x}\,\overline{z} = \overline{x}(y + \overline{y})\overline{z} = \overline{x}y\overline{z} + \overline{x}\,\overline{y}\,\overline{z}$. Gộp số hạng trùng được đúng ba từ tối tiểu trên.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tìm dạng hội chính tắc của hàm đa số $f(x, y, z) = xy + yz + xz$.
+
+<LoiGiai>
+
+**Bước 1.** $f = 0$ khi có nhiều nhất một biến bằng $1$: các dòng $000$, $001$, $010$, $100$.
+
+**Bước 2.** Mỗi dòng $f = 0$ cho một từ tối đại: biến bằng $0$ thì giữ nguyên, biến bằng $1$ thì lấy bù.
+
+- $000 \to x + y + z$;
+- $001 \to x + y + \overline{z}$;
+- $010 \to x + \overline{y} + z$;
+- $100 \to \overline{x} + y + z$.
+
+**Bước 3.**
+
+$$
+f = (x + y + z)(x + y + \overline{z})(x + \overline{y} + z)(\overline{x} + y + z).
+$$
+
+**Kiểm tra.** Tại $011$: bốn thừa số lần lượt bằng $1, 1, 1, 1$ (thừa số cuối $\overline{0} + 1 + 1 = 1$), nên tích bằng $1 = f(0, 1, 1)$. Tại $001$: thừa số thứ hai $0 + 0 + 0 = 0$, tích bằng $0 = f(0,0,1)$. Dạng hội có $4$ thừa số, dạng tuyển chính tắc (Ví dụ 5) có $4$ số hạng, tổng $8$ dòng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trên tập các ước dương của $12$, $S = \{1, 2, 3, 4, 6, 12\}$, đặt $a + b = \operatorname{BCNN}(a, b)$, $a \cdot b = \operatorname{UCLN}(a, b)$, $\overline{a} = 12/a$, phần tử "0" là $1$, phần tử "1" là $12$. Chứng tỏ đây **không** là đại số Boole. Có cách chọn phép bù nào khác làm nó thành đại số Boole không?
+
+<LoiGiai>
+
+**Bước 1.** Tiên đề phần bù đòi $a + \overline{a} = 12$ và $a \cdot \overline{a} = 1$. Với $a = 2$: $\overline{2} = 6$, nhưng $\operatorname{UCLN}(2, 6) = 2 \ne 1$ và $\operatorname{BCNN}(2, 6) = 6 \ne 12$. Tiên đề phần bù sai, nên đây không là đại số Boole.
+
+**Bước 2.** Thử mọi phép bù khác cho $a = 2$: cần $b \mid 12$ với $\operatorname{UCLN}(2, b) = 1$ (nên $b$ lẻ: $b \in \{1, 3\}$) và $\operatorname{BCNN}(2, b) = 12$. Nhưng $\operatorname{BCNN}(2, 1) = 2$, $\operatorname{BCNN}(2, 3) = 6$. Không có $b$ nào, nên **phần tử $2$ không có phần bù** dù chọn phép bù thế nào.
+
+**Kết luận.** $(S, \operatorname{BCNN}, \operatorname{UCLN})$ thoả bốn nhóm tiên đề đầu nhưng không thể là đại số Boole. Nguyên nhân: $12 = 2^2 \cdot 3$ có thừa số nguyên tố lặp. Tổng quát, tập ước của $N$ là đại số Boole khi và chỉ khi $N$ không chia hết cho bình phương của số nguyên tố nào (như $30$ ở Ví dụ 1).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Hàm $f(x, y, z)$ bằng $1$ khi và chỉ khi $x \ne y$ hoặc $z = 1$. Tìm dạng tuyển chính tắc của $f$, rồi viết $f$ gọn bằng phép $\oplus$.
+
+<LoiGiai>
+
+**Bước 1.** $x \ne y$ tại các dòng $01z$ và $10z$: $010, 011, 100, 101$. $z = 1$ tại $001, 011, 101, 111$.
+
+**Bước 2.** Hợp lại: $001, 010, 011, 100, 101, 111$, tức các dòng $1, 2, 3, 4, 5, 7$; chỉ còn $000$ và $110$ có $f = 0$.
+
+**Bước 3.** Dạng tuyển chính tắc:
+
+$$
+f = \overline{x}\,\overline{y}z + \overline{x}y\overline{z} + \overline{x}yz + x\overline{y}\,\overline{z} + x\overline{y}z + xyz = \sum m(1, 2, 3, 4, 5, 7).
+$$
+
+**Bước 4.** Theo đề, trực tiếp $f = (x \oplus y) + z$. Kiểm tra: $f = 0$ khi $x \oplus y = 0$ và $z = 0$, tức $x = y$, $z = 0$: các dòng $000$, $110$, khớp Bước 2. Dạng hội chính tắc chỉ có hai thừa số: $f = (x + y + z)(\overline{x} + \overline{y} + z)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Hàm Boole $f$ gọi là **tự đối ngẫu** nếu $f(\overline{x_1}, \dots, \overline{x_n}) = \overline{f(x_1, \dots, x_n)}$ với mọi bộ. Chẳng hạn hàm đa số $xy + yz + xz$ tự đối ngẫu. Có bao nhiêu hàm Boole ba biến tự đối ngẫu?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** Ghép mỗi bộ $a \in \mathbb{B}^3$ với bộ bù $\overline{a}$ (lật mọi bit). Vì $a \ne \overline{a}$, tám bộ chia thành $4$ cặp rời nhau: $\{000, 111\}$, $\{001, 110\}$, $\{010, 101\}$, $\{011, 100\}$.
+
+**Bước 2.** Điều kiện tự đối ngẫu chỉ ràng buộc hai giá trị trong cùng một cặp: $f(\overline{a}) = \overline{f(a)}$. Trong mỗi cặp, chọn tự do $f(a) \in \{0, 1\}$ thì $f(\overline{a})$ bị xác định; và mọi cách chọn như vậy đều thoả điều kiện (cả hai chiều của cặp).
+
+**Bước 3.** Có $4$ cặp, mỗi cặp $2$ cách, độc lập: $2^4 = 16$ hàm.
+
+**Kiểm tra với hàm đa số.** $f(000) = 0$, $f(111) = 1$; $f(001) = 0$, $f(110) = 1$; $f(010) = 0$, $f(101) = 1$; $f(011) = 1$, $f(100) = 0$: mỗi cặp nhận hai giá trị bù nhau. Tổng quát, số hàm $n$ biến tự đối ngẫu là $2^{2^{n-1}}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="phân phối phép bù như phép nhân">
+
+$\overline{x + y} = \overline{x} + \overline{y}$ là **sai**: tại $x = 1, y = 0$ vế trái bằng $0$, vế phải bằng $1$. Luật đúng là De Morgan: phép bù đi qua thì **đổi** cộng thành nhân và ngược lại, $\overline{x + y} = \overline{x}\,\overline{y}$, $\overline{xy} = \overline{x} + \overline{y}$. Cũng chú ý $\overline{xy}$ (bù của cả tích) khác $\overline{x}\,\overline{y}$ (tích các phần bù).
+
+</SaiLam>
+
+<SaiLam tieu_de="tính 1 + 1 như số học">
+
+Trong $\mathbb{B}$, $1 + 1 = 1$ (OR), không phải $2$, cũng không phải $0$. Phép cho $1 \oplus 1 = 0$ là XOR, một phép khác. Hệ quả: không có phép trừ, không "chuyển vế" được: từ $x + y = x + z$ **không** suy ra $y = z$ (lấy $x = 1$).
+
+</SaiLam>
+
+<SaiLam tieu_de="từ tối tiểu thiếu biến">
+
+Trong dạng tuyển chính tắc, **mỗi** số hạng phải chứa đủ mọi biến (dạng thường hoặc bù). $\overline{x}y + xz$ là một dạng tuyển nhưng không chính tắc. Muốn chính tắc thì nhân mỗi số hạng với $(v + \overline{v})$ cho từng biến $v$ còn thiếu, khai triển và bỏ số hạng trùng.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy nhầm dấu bù cho từ tối đại">
+
+Từ tối tiểu của dòng $101$ là $x\overline{y}z$ (bit $1$ giữ nguyên), còn từ tối đại của dòng đó là $\overline{x} + y + \overline{z}$ (bit $1$ thì **lấy bù**). Lý do: từ tối đại phải bằng $0$ tại đúng dòng đó, nên mỗi từ đơn trong tổng phải bằng $0$ tại dòng ấy.
+
+</SaiLam>
