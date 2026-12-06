@@ -1,0 +1,40 @@
+---
+bai: [xac-suat/dinh-ly-gioi-han/ham-dac-trung]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 9
+nguon_noi_bo: xac-suat-de-ck-2023-2024
+---
+
+Giả sử $X_1$, $X_2$ là hai biến ngẫu nhiên độc lập và có phân phối Poisson: $X_1 \sim \mathrm P(\lambda_1)$ và $X_2 \sim \mathrm P(\lambda_2)$. Bằng phương pháp sử dụng hàm đặc trưng, hãy chứng minh rằng $X_1 + X_2 \sim \mathrm P(\lambda_1 + \lambda_2)$.
+
+<LoiGiai>
+
+**Bước 1 – hàm đặc trưng của phân phối Poisson.** Nếu $X \sim \mathrm P(\lambda)$ thì $P(X = k) = e^{-\lambda}\dfrac{\lambda^k}{k!}$, $k = 0, 1, 2, \dots$ Dùng khai triển $e^z = \sum_{k \ge 0} \frac{z^k}{k!}$ (đúng với mọi số phức $z$):
+
+$$
+\varphi_X(t) = E\, e^{itX} = \sum_{k=0}^{\infty} e^{itk}\, e^{-\lambda}\frac{\lambda^k}{k!} = e^{-\lambda}\sum_{k=0}^{\infty}\frac{(\lambda e^{it})^k}{k!} = e^{-\lambda}e^{\lambda e^{it}} = e^{\lambda(e^{it} - 1)} .
+$$
+
+Vậy $\varphi_{X_1}(t) = e^{\lambda_1(e^{it} - 1)}$ và $\varphi_{X_2}(t) = e^{\lambda_2(e^{it} - 1)}$.
+
+**Bước 2 – tổng hai biến độc lập.** Vì $X_1$, $X_2$ độc lập nên $e^{itX_1}$ và $e^{itX_2}$ độc lập, do đó
+
+$$
+\varphi_{X_1 + X_2}(t) = E\big(e^{itX_1}e^{itX_2}\big) = E\, e^{itX_1}\cdot E\, e^{itX_2} = e^{\lambda_1(e^{it} - 1)}\, e^{\lambda_2(e^{it} - 1)} = e^{(\lambda_1 + \lambda_2)(e^{it} - 1)} .
+$$
+
+**Bước 3 – nhận dạng.** Theo Bước 1 (với $\lambda = \lambda_1 + \lambda_2$), vế phải chính là hàm đặc trưng của phân phối $\mathrm P(\lambda_1 + \lambda_2)$.
+
+**Bước 4 – kết luận.** Hàm đặc trưng xác định duy nhất phân phối (định lý duy nhất), nên $X_1 + X_2 \sim \mathrm P(\lambda_1 + \lambda_2)$.
+
+**Kiểm tra bằng tích chập** (không bắt buộc): với $n \ge 0$,
+
+$$
+P(X_1 + X_2 = n) = \sum_{k=0}^{n} e^{-\lambda_1}\frac{\lambda_1^k}{k!}\, e^{-\lambda_2}\frac{\lambda_2^{n-k}}{(n-k)!} = \frac{e^{-(\lambda_1 + \lambda_2)}}{n!}\sum_{k=0}^{n} C_n^k \lambda_1^k\lambda_2^{n-k} = e^{-(\lambda_1 + \lambda_2)}\frac{(\lambda_1 + \lambda_2)^n}{n!},
+$$
+
+theo nhị thức Newton. Hai cách cho cùng kết quả; cách dùng hàm đặc trưng tránh được tổng tích chập và mở rộng ngay cho $n$ biến: $X_1 + \dots + X_n \sim \mathrm P(\lambda_1 + \dots + \lambda_n)$.
+
+</LoiGiai>
