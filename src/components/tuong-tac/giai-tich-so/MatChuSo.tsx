@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Plot, FunctionGraph, Point, Slider, Select, Demo } from '../core';
+import { Plot, Point, Slider, Select, Demo } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { tinhVoiTChuSo, type PhepToanT } from './lib/sai-so';
 
@@ -63,6 +63,13 @@ export default function MatChuSo({ vi_du = '1-cos', t = 4, x }: { vi_du?: string
   const dung = V.dung(xHien);
   const fTruc = useMemo(() => (lx: number) => logSaiSo(tinhVoiTChuSo(tt, (op) => V.truc(op, 10 ** lx)), V.dung(10 ** lx)), [V, tt]);
   const fBien = useMemo(() => (lx: number) => logSaiSo(tinhVoiTChuSo(tt, (op) => V.bien(op, 10 ** lx)), V.dung(10 ** lx)), [V, tt]);
+  const mau = useMemo(() => {
+    const n = 160;
+    return Array.from({ length: n + 1 }, (_, i) => {
+      const lx = V.logX[0] + ((V.logX[1] - V.logX[0]) * i) / n;
+      return { lx, truc: fTruc(lx), bien: fBien(lx) };
+    });
+  }, [V, fTruc, fBien]);
   const pct = (v: number) => `${fmt((100 * Math.abs(v - dung)) / Math.abs(dung), 3)}%`;
 
   return (
@@ -93,11 +100,19 @@ export default function MatChuSo({ vi_du = '1-cos', t = 4, x }: { vi_du?: string
           </p>
         </>
       }
-      note="Đồ thị: trục hoành là log₁₀ x, trục tung là log₁₀ của sai số tương đối (−3 nghĩa là đúng khoảng 3 chữ số). Đường đỏ: công thức trực tiếp; đường xanh: công thức đã biến đổi. Mỗi phép toán được làm tròn về t chữ số có nghĩa."
+      note="Đồ thị: trục hoành là log₁₀ x, trục tung là log₁₀ của sai số tương đối (−3 nghĩa là đúng khoảng 3 chữ số). Chấm đỏ: công thức trực tiếp; chấm xanh: công thức đã biến đổi (mỗi chấm là một giá trị x được tính thử; sai số bằng 0 được vẽ ở đáy). Mỗi phép toán được làm tròn về t chữ số có nghĩa."
     >
-      <Plot x={V.logX} y={[-16, 1]} label="Sai số tương đối của hai công thức theo x, thang log" xLabel="log₁₀ x" yLabel="log₁₀ sai số">
-        <FunctionGraph f={fTruc} tone="xau" samples={240} />
-        <FunctionGraph f={fBien} tone="tot" samples={240} />
+      <Plot x={V.logX} y={[-16, 0.5]} label="Sai số tương đối của hai công thức theo x, thang log" xLabel="log₁₀ x" yLabel="log₁₀ sai số">
+        {mau.map((m) => (
+          <g key={`t${m.lx}`} data-mau="truc-tiep">
+            <Point x={m.lx} y={m.truc} r={2.2} tone="xau" />
+          </g>
+        ))}
+        {mau.map((m) => (
+          <g key={`b${m.lx}`} data-mau="bien-doi">
+            <Point x={m.lx} y={m.bien} r={2.2} tone="tot" />
+          </g>
+        ))}
         <Point x={Math.log10(xHien)} y={fTruc(Math.log10(xHien))} tone="xau" />
         <Point x={Math.log10(xHien)} y={fBien(Math.log10(xHien))} tone="tot" />
       </Plot>

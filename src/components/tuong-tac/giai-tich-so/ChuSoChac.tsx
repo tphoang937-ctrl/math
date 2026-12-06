@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Plot, Segment, Point, Slider, Toggle, Demo, HBand } from '../core';
+import { Plot, Segment, Point, Label, Slider, Toggle, Demo } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { chuSoChac } from './lib/sai-so';
 
@@ -69,10 +69,15 @@ export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string
       note={`Chữ số ở hàng 10^k là chắc khi Δa ≤ ω·10^k. Gạch liền: chắc; gạch đứt: không chắc. Đang xét số ${chuoiHienThi}.`}
     >
       {kq ? (
-        <Plot x={vx} y={[-1, 1]} height={140} grid={false} label={`Khoảng chứa số đúng quanh a = ${chuoiHienThi}`} yLabel="">
-          <HBand y0={-0.25} y1={0.25} tone="nhat" />
+        <Plot x={vx} y={[-1, 1]} height={140} grid={false} axes={false} label={`Khoảng chứa số đúng quanh a = ${chuoiHienThi}`}>
+          <Segment from={[vx[0], 0]} to={[vx[1], 0]} tone="nhat" />
           <Segment from={[giaTri - d, 0]} to={[giaTri + d, 0]} tone="tot" width={8} />
-          <Point x={giaTri} y={0} tone="chinh" label={`a = ${chuoiHienThi}`} />
+          <Segment from={[giaTri - d, -0.25]} to={[giaTri - d, 0.25]} tone="tot" />
+          <Segment from={[giaTri + d, -0.25]} to={[giaTri + d, 0.25]} tone="tot" />
+          <Label x={giaTri - d} y={-0.75} text={fmt(giaTri - d, 10)} tone="tot" anchor="middle" />
+          <Label x={giaTri + d} y={-0.75} text={fmt(giaTri + d, 10)} tone="tot" anchor="middle" />
+          <Point x={giaTri} y={0} tone="chinh" />
+          <Label x={giaTri} y={0.55} text={`a = ${chuoiHienThi}`} anchor="middle" />
         </Plot>
       ) : (
         <svg role="img" aria-label="Chưa có số hợp lệ" viewBox="0 0 640 40" />
