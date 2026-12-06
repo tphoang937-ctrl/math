@@ -31,11 +31,20 @@ describe('GiaTriTrungBinh', () => {
     setSlider(/^b/, 2);
     expect(screen.getByText(/c ≈ 1,1547/)).toBeTruthy();
   });
+  it('hàm bậc nhất: f′ ≡ hệ số góc cát tuyến nên mọi c đều thoả (không báo "chưa tìm thấy")', () => {
+    render(<GiaTriTrungBinh f="2*x + 1" a={0} b={3} />);
+    expect(screen.getByText(/mọi c ∈ \(a; b\)/)).toBeTruthy();
+    expect(screen.queryByText(/Chưa tìm thấy c/)).toBeNull();
+  });
+  it('|x| trên [−1; 2]: không có c, nhắc giả thiết khả vi', () => {
+    render(<GiaTriTrungBinh f="abs(x)" a={-1} b={2} />);
+    expect(screen.getByText(/Không có c nào.*giả thiết.*khả vi/)).toBeTruthy();
+  });
 });
 
 describe('LopitalTiSo', () => {
-  it('đề cuối kỳ 2024–2025: giới hạn −1/3', () => {
-    render(<LopitalTiSo preset="ck24" />);
+  it('mặc định là mẫu Thực chiến (arctan x − x)/x³: giới hạn −1/3', () => {
+    render(<LopitalTiSo />);
     expect(screen.getByText(/lim f\/g = −0,3333/)).toBeTruthy();
   });
   it('phản ví dụ: f′/g′ không có giới hạn', () => {
@@ -58,19 +67,26 @@ describe('BangBienThien', () => {
   });
 });
 
+describe('BangBienThien (tiệm cận)', () => {
+  it('1/x² không báo cực đại tại tiệm cận x = 0', () => {
+    render(<BangBienThien f="1/x^2" a={-3} b={3} y={[-1, 10]} />);
+    expect(screen.getByText(/Không có cực trị/)).toBeTruthy();
+  });
+});
+
 describe('DaThucTaylor', () => {
-  it('đề giữa kỳ 2026–2027: P₂(x) = 1 − 0,5x − 0,125x²', () => {
-    render(<DaThucTaylor preset="gk26" />);
+  it('√(1 − x): P₂(x) = 1 − 0,5x − 0,125x²', () => {
+    render(<DaThucTaylor preset="can-1-tru-x" />);
     setSlider(/^Bậc n/, 2);
     expect(screen.getByText('P₂(x) = 1 − 0,5x − 0,125x²')).toBeTruthy();
   });
-  it('đề giữa kỳ 2023–2024: P₃(x) = x + 2x² + 2x³', () => {
-    render(<DaThucTaylor preset="gk23" />);
+  it('x·e²ˣ: P₃(x) = x + 2x² + 2x³', () => {
+    render(<DaThucTaylor preset="x-e2x" />);
     setSlider(/^Bậc n/, 3);
     expect(screen.getByText('P₃(x) = x + 2x² + 2x³')).toBeTruthy();
   });
   it('khai triển tại x₀ = 1 viết theo (x − 1)', () => {
-    render(<DaThucTaylor preset="gk24" />);
+    render(<DaThucTaylor preset="e2x-tai-1" />);
     setSlider(/^Bậc n/, 1);
     expect(screen.getByText(/P₁\(x\) = 7,389 \+ 14,778\(x − 1\)/)).toBeTruthy();
   });

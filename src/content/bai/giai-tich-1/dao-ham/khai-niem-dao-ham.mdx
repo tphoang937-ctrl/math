@@ -21,7 +21,7 @@ Kéo điểm $x_0 + h$ trên đồ thị lại gần $x_0$, hoặc bấm “Cho 
 
 <CatTuyenTiepTuyen preset="x2" />
 
-Minh hoạ thứ hai dành cho dạng bài hay gặp trong đề thi: hàm ghép từ hai biểu thức tại một điểm nối. Bật "Xét đạo hàm một phía": hai đoạn màu là hai tiếp tuyến một phía. Kéo $m$ tới khi hai đoạn thẳng hàng (hoặc bấm "Đặt m làm f khả vi"), lúc đó đồ thị hết "gãy góc". Chọn các hàm của đề thi để thấy chúng chỉ khả vi khi đã liên tục.
+Minh hoạ thứ hai dành cho dạng bài hay gặp trong các câu Thực chiến: hàm ghép từ hai biểu thức tại một điểm nối. Bật "Xét đạo hàm một phía": hai đoạn màu là hai tiếp tuyến một phía. Kéo $m$ tới khi hai đoạn thẳng hàng (hoặc bấm "Đặt m làm f khả vi"), lúc đó đồ thị hết "gãy góc". Chọn các hàm Thực chiến để thấy chúng chỉ khả vi khi đã liên tục.
 
 <HamGhepThamSo preset="goc" />
 
@@ -72,6 +72,8 @@ $f$ khả vi tại $x_0$ khi và chỉ khi có hằng số $A$ sao cho
 $$f(x_0 + h) = f(x_0) + A\,h + o(h) \quad (h \to 0),$$
 trong đó $o(h)$ là vô cùng bé bậc cao hơn $h$. Khi đó $A = f'(x_0)$. Phần $A\,h$ là **vi phân** của $f$ tại $x_0$, học ở bài sau.
 
+*Chứng minh.* Nếu $f$ khả vi, đặt $\alpha(h) = f(x_0+h) - f(x_0) - f'(x_0)h$. Khi đó $\dfrac{\alpha(h)}{h} = \dfrac{f(x_0+h)-f(x_0)}{h} - f'(x_0) \to 0$, tức $\alpha(h) = o(h)$, với $A = f'(x_0)$. Ngược lại, chia đẳng thức cho $h \ne 0$: $\dfrac{f(x_0+h)-f(x_0)}{h} = A + \dfrac{o(h)}{h} \to A$, nên $f$ khả vi và $f'(x_0) = A$.
+
 </TinhChat>
 
 <DinhNghia tieu_de="hàm đạo hàm, đạo hàm vô cực">
@@ -116,7 +118,7 @@ $f(x) = \sqrt[3]{x}$ tại $0$: $\dfrac{f(h) - f(0)}{h} = \dfrac{h^{1/3}}{h} = h
 
 </ViDu>
 
-<ViDu tieu_de="hàm ghép có tham số, dạng đề thi">
+<ViDu tieu_de="hàm ghép có tham số">
 
 Tìm $m$ để $f(x) = (x - 2)^2$ khi $x \ge 2$, $f(x) = 2m$ khi $x < 2$ có đạo hàm tại $2$ (câu Thực chiến).
 
@@ -248,7 +250,7 @@ Tìm $a$, $b$ để hàm $f(x) = x^2$ khi $x \le 1$, $f(x) = ax + b$ khi $x > 1$
 
 **Bước 3 (đạo hàm phải, khi $a + b = 1$).** $f'_+(1) = \lim_{h\to0^+}\dfrac{a(1+h) + b - 1}{h} = \lim_{h\to0^+}\dfrac{ah}{h} = a$.
 
-**Kết luận.** Cần $a = 2$ và $a + b = 1$, tức $a = 2$, $b = -1$. Khi đó nhánh phải $2x - 1$ chính là tiếp tuyến của parabol tại $(1; 1)$ (so sánh bài tập 5).
+**Kết luận.** Cần $a = 2$ và $a + b = 1$, tức $a = 2$, $b = -1$. Khi đó nhánh phải $2x - 1$ chính là tiếp tuyến của parabol tại $(1; 1)$ (so sánh bài tập về hàm ghép $x^2$ và $2x - 1$ ở trên).
 
 </LoiGiai>
 

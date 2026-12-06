@@ -2,7 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { Plot, FunctionGraph, Point, Segment, Line, Slider, Demo } from '../core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
-import { daoHamSo, diemGiaTriTrungBinh } from './lib/dao-ham';
+import { daoHamSo, daoHamHang, diemGiaTriTrungBinh } from './lib/dao-ham';
 
 /** Định lý Lagrange: tìm các c ∈ (a; b) có tiếp tuyến song song với cát tuyến. */
 export default function GiaTriTrungBinh({
@@ -23,6 +23,7 @@ export default function GiaTriTrungBinh({
   const hi = Math.max(a, b);
   const k = hi > lo ? (f(hi) - f(lo)) / (hi - lo) : NaN;
   const cs = useMemo(() => (hi > lo ? diemGiaTriTrungBinh(f, lo, hi, 800) : []), [f, lo, hi]);
+  const moiC = useMemo(() => hi > lo && cs.length === 0 && daoHamHang(f, lo, hi, k), [f, lo, hi, k, cs]);
   const span = Math.max(bBan - aBan, 1);
   const V = view ?? {
     x: [Math.min(aBan, bBan) - span * 0.4, Math.max(aBan, bBan) + span * 0.4] as [number, number],
@@ -46,8 +47,12 @@ export default function GiaTriTrungBinh({
       readout={
         <>
           <p>Hệ số góc cát tuyến = {fmt(k, 4)}</p>
-          {cs.length === 0 ? (
-            <p>Chưa tìm thấy c (chọn a ≠ b).</p>
+          {hi <= lo ? (
+            <p>Chọn a ≠ b.</p>
+          ) : moiC ? (
+            <p>f′(x) = {fmt(k, 4)} với mọi x, nên mọi c ∈ (a; b) đều thoả.</p>
+          ) : cs.length === 0 ? (
+            <p>Không có c nào trong (a; b): f không thoả giả thiết của định lý (liên tục trên [a; b], khả vi trên (a; b)).</p>
           ) : (
             cs.map((c) => (
               <p key={c}>

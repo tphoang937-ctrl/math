@@ -153,7 +153,7 @@ $$
 
 Phần (3) chứng minh bằng cách nhốt mỗi điểm gián đoạn trong một đoạn con rất ngắn (đóng góp nhỏ vào $U - L$ vì $f$ bị chặn) và dùng (1) trên phần còn lại. $\square$
 
-Hàm đơn điệu có thể có vô hạn điểm gián đoạn (nhảy) mà vẫn khả tích. Ngược lại, hàm bị chặn nhưng gián đoạn **tại mọi điểm** như hàm Dirichlet thì không khả tích (ví dụ 4).
+Hàm đơn điệu có thể có vô hạn điểm gián đoạn (nhảy) mà vẫn khả tích. Ngược lại, hàm bị chặn nhưng gián đoạn **tại mọi điểm** như hàm Dirichlet thì không khả tích (xem ví dụ về hàm Dirichlet).
 
 ### Tính chất của tích phân
 
@@ -169,7 +169,13 @@ Cho $f, g$ khả tích trên $[a; b]$, $k \in \mathbb{R}$.
 
 </TinhChat>
 
-Tính chất 3 suy từ $L(f, P) \le L(g, P)$ với mọi $P$. Tính chất 4 suy từ 3 áp dụng cho $-|f| \le f \le |f|$. Tính chất 5 là 3 áp dụng cho hàm hằng.
+*Ý chứng minh.*
+
+- **Tính chất 1.** Trên mỗi đoạn con, $\sup(f + g) \le \sup f + \sup g$ và $\inf(f + g) \ge \inf f + \inf g$. Do đó $L(f, P) + L(g, P) \le L(f + g, P) \le U(f + g, P) \le U(f, P) + U(g, P)$. Chọn $P$ chung làm $U - L$ của cả $f$ và $g$ nhỏ hơn $\frac\varepsilon2$; tiêu chuẩn khả tích cho $f + g$ khả tích, và tích phân của nó bị kẹp giữa hai vế nên bằng $\int f + \int g$. Với $kf$: khi $k \ge 0$, các tổng Darboux nhân $k$; khi $k < 0$, nhân $k$ và đổi vai trò tổng dưới với tổng trên.
+- **Tính chất 2.** Thêm $c$ vào phân hoạch không làm tăng $U - L$, nên chỉ cần xét các phân hoạch có $c$ là điểm chia. Khi đó mỗi tổng Darboux trên $[a; b]$ là tổng của hai tổng Darboux trên $[a; c]$ và $[c; b]$. $U - L$ trên $[a; b]$ nhỏ kéo theo $U - L$ trên từng nửa nhỏ, và cho qua sup, inf được đẳng thức.
+- **Tính chất 3** suy từ $L(f, P) \le L(g, P)$ với mọi $P$.
+- **Tính chất 4.** Với mọi $x, y$ trong một đoạn con, $\big||f(x)| - |f(y)|\big| \le |f(x) - f(y)| \le M_i - m_i$. Do đó hiệu sup và inf của $|f|$ trên đoạn con không vượt quá $M_i - m_i$, nên $U(|f|, P) - L(|f|, P) \le U(f, P) - L(f, P)$, và $|f|$ khả tích. Bất đẳng thức suy từ 3 áp dụng cho $-|f| \le f \le |f|$.
+- **Tính chất 5** là 3 áp dụng cho hàm hằng.
 
 <DinhLy tieu_de="giá trị trung bình của tích phân">
 
@@ -399,7 +405,7 @@ Tìm giá trị trung bình $\mu$ của $f(x) = \sqrt{1 - x^2}$ trên $[-1; 1]$ 
 
 <LoiGiai>
 
-**Bước 1.** Theo bài tập 4, $\int_{-1}^1\sqrt{1 - x^2}\,dx = \frac\pi2$, nên $\mu = \dfrac{\pi/2}{1 - (-1)} = \dfrac\pi4 \approx 0{,}785$.
+**Bước 1.** Theo bài tập dùng ý nghĩa hình học ở trên, $\int_{-1}^1\sqrt{1 - x^2}\,dx = \frac\pi2$, nên $\mu = \dfrac{\pi/2}{1 - (-1)} = \dfrac\pi4 \approx 0{,}785$.
 
 **Bước 2.** Giải $\sqrt{1 - c^2} = \frac\pi4$: $1 - c^2 = \frac{\pi^2}{16}$, $c = \sqrt{1 - \frac{\pi^2}{16}}$ (lấy $c \ge 0$).
 
@@ -511,7 +517,7 @@ Tích phân là diện tích **có dấu**: $\int_{-1}^2(x^3 - 2x)\,dx = \frac34
 
 <SaiLam tieu_de="lấy sup, inf ở đầu mút cho mọi hàm">
 
-$M_i = f(x_i)$, $m_i = f(x_{i-1})$ chỉ đúng khi $f$ tăng trên đoạn con. Với $\sin x$ trên $\left[\frac\pi3; \frac{2\pi}{3}\right]$, sup bằng $1$ đạt ở bên trong (ví dụ 3).
+$M_i = f(x_i)$, $m_i = f(x_{i-1})$ chỉ đúng khi $f$ tăng trên đoạn con. Với $\sin x$ trên $\left[\frac\pi3; \frac{2\pi}{3}\right]$, sup bằng $1$ đạt ở bên trong (ví dụ tổng Darboux của $\sin x$).
 
 </SaiLam>
 
@@ -523,6 +529,6 @@ Với phân hoạch không đều, cần $\lambda(P) \to 0$ (đoạn dài nhất
 
 <SaiLam tieu_de="khả tích nghĩa là liên tục">
 
-Liên tục là điều kiện đủ, không cần: hàm bậc thang, hàm đơn điệu có bước nhảy đều khả tích. Ngược lại, khả tích không kéo theo có nguyên hàm: hàm dấu khả tích trên $[-1; 1]$ nhưng không có nguyên hàm (bài Nguyên hàm, bài tập 11).
+Liên tục là điều kiện đủ, không cần: hàm bậc thang, hàm đơn điệu có bước nhảy đều khả tích. Ngược lại, khả tích không kéo theo có nguyên hàm: hàm dấu khả tích trên $[-1; 1]$ nhưng không có nguyên hàm (bài *Nguyên hàm và tích phân bất định*, bài tập về hàm dấu).
 
 </SaiLam>

@@ -15,7 +15,7 @@ Gần điểm $a$ mà $f(a) = g(a) = 0$, cả tử và mẫu đều "trông như
 $f(x) \approx f'(a)(x - a)$ và $g(x) \approx g'(a)(x - a)$. Thừa số $x - a$ triệt tiêu, nên
 $$\frac{f(x)}{g(x)} \approx \frac{f'(a)}{g'(a)} .$$
 Quy tắc L'Hôpital nói rằng ý này đúng ở dạng mạnh hơn: để tìm giới hạn của $\frac fg$, có thể tìm giới hạn của $\frac{f'}{g'}$, miễn
-là giới hạn sau tồn tại. Đây là một công cụ thứ hai bên cạnh vô cùng bé tương đương (bài 3.2), đặc biệt khi gặp **hiệu** mà
+là giới hạn sau tồn tại. Đây là một công cụ thứ hai bên cạnh vô cùng bé tương đương (bài *Các giới hạn cơ bản và vô cùng bé tương đương*), đặc biệt khi gặp **hiệu** mà
 không thay tương đương được, hoặc khi $x \to \infty$.
 
 ## Minh hoạ tương tác
@@ -24,7 +24,7 @@ Chọn một giới hạn rồi thu nhỏ cửa sổ quanh $a$. Đồ thị li�
 các ví dụ thường gặp, hai đường cong cùng tiến về một độ cao. Chọn mục cuối cùng (phản ví dụ): $f/g$ vẫn tiến về $0$ còn
 $f'/g'$ dao động mãi. Khi đó quy tắc **không** áp dụng được, nhưng điều đó không có nghĩa là $f/g$ không có giới hạn.
 
-<LopitalTiSo preset="ck24" />
+<LopitalTiSo preset="arctan-x3" />
 
 ## Định nghĩa
 
@@ -39,7 +39,15 @@ Nếu $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ ($L$ hữu hạn hoặ
 
 </DinhLy>
 
-Ý chứng minh cho dạng $\frac00$ với $a$ hữu hạn: đặt $f(a) = g(a) = 0$ để hai hàm liên tục tại $a$. Với $x$ gần $a$, định lý Cauchy (bài 4.3) cho $c$ nằm giữa $a$ và $x$ với $\dfrac{f(x)}{g(x)} = \dfrac{f(x) - f(a)}{g(x) - g(a)} = \dfrac{f'(c)}{g'(c)}$. Khi $x \to a$ thì $c \to a$, nên tỉ số tiến về $L$.
+Ý chứng minh cho dạng $\frac00$ với $a$ hữu hạn:
+
+- Đặt $f(a) = g(a) = 0$ để hai hàm liên tục tại $a$.
+- Với $x$ gần $a$, $g(x) \ne 0$: nếu $g(x) = 0 = g(a)$ thì Rolle cho một điểm có $g' = 0$, trái giả thiết.
+- Định lý Cauchy (bài *Định lý Fermat, Rolle, Lagrange và Cauchy*) cho $c$ nằm giữa $a$ và $x$ với
+  $$\frac{f(x)}{g(x)} = \frac{f(x) - f(a)}{g(x) - g(a)} = \frac{f'(c)}{g'(c)}.$$
+- Khi $x \to a$ thì $c \to a$, nên tỉ số tiến về $L$.
+
+Trường hợp $a = \pm\infty$ đưa về trường hợp trên bằng cách đặt $x = \frac1t$. Dạng $\frac\infty\infty$ cũng dùng định lý Cauchy nhưng lập luận dài hơn, bài này không trình bày.
 
 <LuuY tieu_de="bốn điều cần kiểm tra">
 
@@ -62,7 +70,7 @@ Nếu $\displaystyle\lim_{x\to a}\frac{f'(x)}{g'(x)} = L$ ($L$ hữu hạn hoặ
 
 <HeQua tieu_de="so sánh tốc độ tăng">
 
-Với mọi $\alpha > 0$ và $a > 1$: $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^\alpha} = 0$ và $\displaystyle\lim_{x\to+\infty}\frac{x^\alpha}{a^x} = 0$. Logarit tăng chậm hơn mọi luỹ thừa, luỹ thừa chậm hơn mọi hàm mũ (đã gặp với dãy số ở bài 2.2).
+Với mọi $\alpha > 0$ và $a > 1$: $\displaystyle\lim_{x\to+\infty}\frac{\ln x}{x^\alpha} = 0$ và $\displaystyle\lim_{x\to+\infty}\frac{x^\alpha}{a^x} = 0$. Logarit tăng chậm hơn mọi luỹ thừa, luỹ thừa chậm hơn mọi hàm mũ (đã gặp với dãy số ở bài *Giới hạn của dãy số*).
 
 </HeQua>
 
@@ -130,7 +138,7 @@ Với giới hạn nào sau đây, **không** được áp dụng quy tắc L'H�
 
 **Bước 2.** $\dfrac{x + 1}{x + 2}$ tại $0$ cho $\dfrac12$, không phải dạng vô định. Nếu cứ đạo hàm sẽ được $\dfrac11 = 1$, **sai**.
 
-**Kết luận.** Chọn giới hạn thứ hai; giá trị đúng là $\frac12$ (thay trực tiếp).
+**Kết luận.** Chọn B; giá trị đúng là $\frac12$ (thay trực tiếp).
 
 </LoiGiai>
 
@@ -238,7 +246,7 @@ Tính $\displaystyle\lim_{x\to0^+} x^x$.
 
 **Bước 1.** Dạng $0^0$. $x^x = e^{x\ln x}$.
 
-**Bước 2.** Theo bài tập 6, $x\ln x \to 0$ khi $x \to 0^+$.
+**Bước 2.** Theo bài tập tính $\lim_{x\to0^+} x\ln x$ ở trên, $x\ln x \to 0$ khi $x \to 0^+$.
 
 **Kết luận.** Hàm mũ liên tục nên $x^x \to e^0 = 1$.
 
@@ -258,7 +266,7 @@ Tính $\displaystyle\lim_{x\to0}(1 + \sin x)^{1/x}$.
 
 **Bước 2 (L'Hôpital).** $\dfrac{\frac{\cos x}{1 + \sin x}}{1} \to \dfrac{1}{1} = 1$.
 
-**Kết luận.** $y \to e^1 = e$. (Cách của bài 3.2: số mũ $\frac1x\cdot\sin x \to 1$.)
+**Kết luận.** $y \to e^1 = e$. (Cách dùng giới hạn cơ bản $(1 + u)^{1/u} \to e$: số mũ $\frac1x\cdot\sin x \to 1$.)
 
 </LoiGiai>
 
@@ -320,7 +328,7 @@ Quy tắc dùng $\dfrac{f'}{g'}$, không phải $\left(\dfrac fg\right)'$. Đạ
 
 <SaiLam tieu_de="kết luận không có giới hạn vì f′/g′ không có giới hạn">
 
-Như bài tập 11: $\frac{f'}{g'}$ dao động nhưng $\frac fg \to 0$. Quy tắc chỉ cho chiều "nếu $\frac{f'}{g'}$ có giới hạn thì $\frac fg$ cũng có".
+Như bài tập cuối ($x^2\sin\frac1x$ chia $\sin x$): $\frac{f'}{g'}$ dao động nhưng $\frac fg \to 0$. Quy tắc chỉ cho chiều "nếu $\frac{f'}{g'}$ có giới hạn thì $\frac fg$ cũng có".
 
 </SaiLam>
 

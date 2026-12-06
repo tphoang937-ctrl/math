@@ -39,6 +39,10 @@ $$(u \pm v)' = u' \pm v', \qquad (uv)' = u'v + uv', \qquad \left(\frac uv\right)
 
 </DinhLy>
 
+*Ý chứng minh (quy tắc tích).* Thêm bớt $u(x+h)v(x)$:
+$$\frac{u(x+h)v(x+h) - u(x)v(x)}{h} = u(x+h)\,\frac{v(x+h) - v(x)}{h} + v(x)\,\frac{u(x+h) - u(x)}{h} \to u(x)v'(x) + v(x)u'(x),$$
+vì $u$ khả vi nên liên tục, tức $u(x+h) \to u(x)$. Quy tắc thương: $v$ liên tục và $v(x) \ne 0$ nên $v(x+h) \ne 0$ khi $h$ nhỏ. Từ $\dfrac{1}{v(x+h)} - \dfrac{1}{v(x)} = -\dfrac{v(x+h) - v(x)}{v(x+h)v(x)}$ suy ra $\left(\dfrac1v\right)' = -\dfrac{v'}{v^2}$. Sau đó áp dụng quy tắc tích cho $u \cdot \dfrac1v$.
+
 <DinhLy tieu_de="hàm hợp (quy tắc dây chuyền)">
 
 Nếu $u = g(x)$ khả vi tại $x$ và $y = f(u)$ khả vi tại $u = g(x)$ thì $y = f(g(x))$ khả vi tại $x$ và
@@ -47,12 +51,20 @@ viết gọn là $\dfrac{dy}{dx} = \dfrac{dy}{du}\cdot\dfrac{du}{dx}$.
 
 </DinhLy>
 
+*Ý chứng minh.* Không thể chỉ viết $\frac{\Delta y}{\Delta x} = \frac{\Delta y}{\Delta u}\cdot\frac{\Delta u}{\Delta x}$, vì $\Delta u$ có thể bằng $0$ khi $\Delta x \ne 0$. Dùng xấp xỉ tuyến tính (bài *Khái niệm đạo hàm*) thay cho phép chia. Đặt $u_0 = g(x)$ và
+$$\varepsilon(k) = \frac{f(u_0 + k) - f(u_0)}{k} - f'(u_0) \ (k \ne 0), \qquad \varepsilon(0) = 0.$$
+Khi đó $\varepsilon$ liên tục tại $0$ và $f(u_0 + k) - f(u_0) = \big(f'(u_0) + \varepsilon(k)\big)k$ với mọi $k$, kể cả $k = 0$. Lấy $k = g(x+h) - g(x)$, ta có $k \to 0$ khi $h \to 0$, nên
+$$\frac{f(g(x+h)) - f(g(x))}{h} = \big(f'(u_0) + \varepsilon(k)\big)\frac{g(x+h) - g(x)}{h} \to f'(u_0)\,g'(x).$$
+
 <DinhLy tieu_de="hàm ngược">
 
 Nếu $y = f(x)$ liên tục, đơn điệu ngặt quanh $x_0$, khả vi tại $x_0$ và $f'(x_0) \ne 0$, thì hàm ngược $x = f^{-1}(y)$ khả vi tại $y_0 = f(x_0)$ và
 $$\left(f^{-1}\right)'(y_0) = \frac{1}{f'(x_0)} .$$
 
 </DinhLy>
+
+*Ý chứng minh.* Đặt $x = f^{-1}(y)$. Vì $f$ liên tục và đơn điệu ngặt nên $f^{-1}$ liên tục (bài *Tính chất của hàm liên tục trên đoạn*). Do đó $x \to x_0$ khi $y \to y_0$, và $x \ne x_0$ khi $y \ne y_0$. Ta có
+$$\frac{f^{-1}(y) - f^{-1}(y_0)}{y - y_0} = \frac{x - x_0}{f(x) - f(x_0)} \to \frac{1}{f'(x_0)}.$$
 
 Ví dụ: $y = \arcsin x$ là hàm ngược của $x = \sin y$, $y \in \left(-\frac\pi2; \frac\pi2\right)$. Do đó $y' = \dfrac{1}{\cos y} = \dfrac{1}{\sqrt{1 - \sin^2 y}} = \dfrac{1}{\sqrt{1 - x^2}}$ (lấy căn dương vì $\cos y > 0$).
 
@@ -176,7 +188,7 @@ Cho $y = 3x^4 - \dfrac2x + \sqrt x$. Tính $y'(1)$.
 
 **Bước 2.** $(\tan x)' = \dfrac{\cos x\cdot\cos x - \sin x\cdot(-\sin x)}{\cos^2 x} = \dfrac{\cos^2 x + \sin^2 x}{\cos^2 x} = \dfrac{1}{\cos^2 x}$.
 
-**Kết luận.** Chọn đáp án thứ hai. Cũng viết được $1 + \tan^2 x$.
+**Kết luận.** Chọn B. Cũng viết được $1 + \tan^2 x$.
 
 </LoiGiai>
 

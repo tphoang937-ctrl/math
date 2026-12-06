@@ -5,7 +5,7 @@ import { fmt } from '../../../lib/math/format';
 import { LOPITAL_MAU, daoHamSo } from './lib/dao-ham';
 
 /** Quy tắc L'Hôpital: so sánh đồ thị f/g và f′/g′ gần a. */
-export default function LopitalTiSo({ preset = 'ck24', presets }: { preset?: string; presets?: string[] }) {
+export default function LopitalTiSo({ preset = 'arctan-x3', presets }: { preset?: string; presets?: string[] }) {
   const list = LOPITAL_MAU.filter((p) => !presets || presets.includes(p.id));
   const [id, setId] = useState(preset);
   const M = list.find((p) => p.id === id) ?? list[0]!;
