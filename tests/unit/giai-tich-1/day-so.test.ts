@@ -17,6 +17,12 @@ import {
 } from '../../../src/components/tuong-tac/giai-tich-1/lib/day-so';
 import { HAM_NGUOC_MAU } from '../../../src/components/tuong-tac/giai-tich-1/lib/ham-nguoc';
 
+describe('id mẫu không mã hoá thông tin đề thi', () => {
+  it('không có id dạng gk26 (loại kỳ thi + năm)', () => {
+    for (const m of [...DAY_MAU, ...DAY_TRUY_HOI_MAU]) expect(m.id).not.toMatch(/^(gk|ck)\d/);
+  });
+});
+
 describe('chặn trên, chặn dưới, phần tử vượt', () => {
   const v = [0.5, 0.8, 0.9, 0.95];
   it('kiểm tra chặn trên / chặn dưới', () => {

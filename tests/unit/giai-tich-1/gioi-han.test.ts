@@ -6,7 +6,16 @@ import {
   HAM_GHEP_MAU,
   danhGiaHamGhep,
   chiaDoi,
+  CHIA_DOI_MAU,
 } from '../../../src/components/tuong-tac/giai-tich-1/lib/gioi-han';
+
+describe('id mẫu không mã hoá thông tin đề thi', () => {
+  it('không có id dạng gk23, ck24… (loại kỳ thi + năm)', () => {
+    for (const m of [...CAP_VCB, ...HAM_GHEP_MAU, ...CHIA_DOI_MAU]) {
+      expect(m.id).not.toMatch(/^(gk|ck)\d/);
+    }
+  });
+});
 
 describe('cặp vô cùng bé mẫu', () => {
   for (const c of CAP_VCB) {
@@ -42,8 +51,8 @@ describe('hàm ghép có tham số m', () => {
       }
     });
   }
-  it('đánh giá hàm ghép đề cuối kỳ 2023–2024 với m = 0 (không liên tục)', () => {
-    const H = HAM_GHEP_MAU.find((h) => h.id === 'ck23')!;
+  it('đánh giá hàm ghép (x − 3)² / 2m + 1 với m = 0 (không liên tục)', () => {
+    const H = HAM_GHEP_MAU.find((h) => h.id === 'binh-phuong-3')!;
     const r = danhGiaHamGhep(H, 0);
     expect(r.gioiHanTrai).toBeCloseTo(1, 6);
     expect(r.gioiHanPhai).toBeCloseTo(0, 6);
@@ -76,6 +85,14 @@ describe('chia đôi', () => {
   it('dừng khi trúng nghiệm đúng', () => {
     const b = chiaDoi((x) => x - 1.5, 1, 2, 10);
     expect(b.at(-1)).toEqual({ a: 1.5, b: 1.5 });
+  });
+  it('nghiệm nằm ở đầu mút trái: không bỏ mất nghiệm', () => {
+    const b = chiaDoi((x) => x, 0, 1, 5);
+    expect(b.at(-1)).toEqual({ a: 0, b: 0 });
+  });
+  it('nghiệm nằm ở đầu mút phải: không bỏ mất nghiệm', () => {
+    const b = chiaDoi((x) => x - 1, 0, 1, 5);
+    expect(b.at(-1)).toEqual({ a: 1, b: 1 });
   });
   it('báo lỗi khi f(a), f(b) cùng dấu', () => {
     expect(() => chiaDoi((x) => x * x + 1, -1, 1, 5)).toThrow(/cùng dấu/);

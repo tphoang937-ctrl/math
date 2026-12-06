@@ -37,8 +37,8 @@ describe('VoCungBeTuongDuong', () => {
 });
 
 describe('HamGhepThamSo', () => {
-  it('đề cuối kỳ 2023–2024: m = 1 không liên tục, m = −0,5 liên tục và khả vi', () => {
-    render(<HamGhepThamSo preset="ck23" />);
+  it('(x − 3)² / 2m + 1 (Thực chiến): m = 1 không liên tục, m = −0,5 liên tục và khả vi', () => {
+    render(<HamGhepThamSo preset="binh-phuong-3" />);
     setSlider(/^m/, 1);
     expect(screen.getByText(/f không liên tục tại x = 3/)).toBeTruthy();
     setSlider(/^m/, -0.5);
