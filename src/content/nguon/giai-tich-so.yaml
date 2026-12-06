@@ -136,3 +136,32 @@
   so_huu: chu-du-an
   trang_thai: da-xac-minh
   ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."
+
+# ---------- Đề thi bổ sung cho chương Hệ phương trình (thư viện chia sẻ, thư mục "GIẢI TÍCH SỐ") ----------
+- id: giai-tich-so-sgu-ck-2022-2023-hk1-de02
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK1 2022–2023, đề số 02 – 322390921_1815940405446908_8200692084811393702_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: giai-tich-so-sgu-ck-2022-2023-hk2-de1
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK2 2022–2023, đề số 1 – 352539387_219452617604655_7397804336153024252_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Ảnh có chữ viết tay đáp số của người chụp; không dùng phần viết tay.
+- id: giai-tich-so-sgu-ck-2023-2024-hk2-de1
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK2 2023–2024, đề số 1 – 447631068_2027029574420938_4584390817487890433_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: giai-tich-so-sgu-ck-2023-2024-hk1-de1
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK1 2023–2024, đề số 1 – GTS.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+- id: giai-tich-so-sgu-tieu-luan-25-cau
+  ten: "Ảnh bộ 25 câu bài tập tiểu luận kết thúc môn Giải tích số (chủ đề 2) – 272013116_…, 272127749_…, 271639095_…, 272035398_…, 271874216_… (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Năm ảnh là một bộ; không rõ năm học, học kỳ, thời gian. Câu 24 có vẻ in sai hệ số (gần trùng một câu đề thi khác) nên chưa dùng.

@@ -1,0 +1,50 @@
+---
+bai: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 0.4
+bo_de: bo-007
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-sgu-tieu-luan-25-cau
+---
+
+Dùng phương pháp phần tử trụ tối đại để giải hệ phương trình sau:
+
+$$
+\begin{cases}
+2x_1 + 6x_2 + 2x_3 + 8x_4 = 16 \\
+x_1 + 4x_2 + 2x_3 + 2x_4 = 5 \\
+x_1 + x_2 + 2x_3 + 4x_4 = 9 \\
+x_1 + x_2 + x_3 + x_4 = 2.
+\end{cases}
+$$
+
+<LoiGiai>
+
+**Bước 1.** Phần tử lớn nhất là $8$ (hàng 1, cột $x_4$). Hàng 1 là hàng trụ; khử $x_4$ khỏi các hàng khác với
+$m_2 = 2/8 = 0{,}25$, $m_3 = 4/8 = 0{,}5$, $m_4 = 1/8 = 0{,}125$ (ghi theo thứ tự $x_1, x_2, x_3 \mid b$):
+
+- Hàng 2: $(1, 4, 2 \mid 5) - 0{,}25(2, 6, 2 \mid 16) = (0{,}5;\ 2{,}5;\ 1{,}5 \mid 1)$.
+- Hàng 3: $(1, 1, 2 \mid 9) - 0{,}5(2, 6, 2 \mid 16) = (0;\ -2;\ 1 \mid 1)$.
+- Hàng 4: $(1, 1, 1 \mid 2) - 0{,}125(2, 6, 2 \mid 16) = (0{,}75;\ 0{,}25;\ 0{,}75 \mid 0)$.
+
+**Bước 2.** Trong ba hàng còn lại, lớn nhất là $2{,}5$ (hàng 2, cột $x_2$). $m_3 = -2/2{,}5 = -0{,}8$, $m_4 = 0{,}25/2{,}5 = 0{,}1$
+(theo thứ tự $x_1, x_3 \mid b$):
+
+- Hàng 3: $(0, 1 \mid 1) + 0{,}8(0{,}5;\ 1{,}5 \mid 1) = (0{,}4;\ 2{,}2 \mid 1{,}8)$.
+- Hàng 4: $(0{,}75;\ 0{,}75 \mid 0) - 0{,}1(0{,}5;\ 1{,}5 \mid 1) = (0{,}7;\ 0{,}6 \mid -0{,}1)$.
+
+**Bước 3.** Lớn nhất là $2{,}2$ (hàng 3, cột $x_3$). $m_4 = 0{,}6/2{,}2 = \frac{3}{11}$:
+hàng 4: $\left(0{,}7 - \frac{3}{11}\cdot 0{,}4\right)x_1 = -0{,}1 - \frac{3}{11} \cdot 1{,}8$, tức $\frac{13}{22}x_1 = -\frac{13}{22}$.
+
+**Bước 4: giải ngược.**
+
+- $x_1 = -1$.
+- Hàng trụ 3: $0{,}4x_1 + 2{,}2x_3 = 1{,}8 \Rightarrow x_3 = \dfrac{1{,}8 + 0{,}4}{2{,}2} = 1$.
+- Hàng trụ 2: $0{,}5x_1 + 2{,}5x_2 + 1{,}5x_3 = 1 \Rightarrow x_2 = \dfrac{1 + 0{,}5 - 1{,}5}{2{,}5} = 0$.
+- Hàng trụ 1: $2x_1 + 6x_2 + 2x_3 + 8x_4 = 16 \Rightarrow x_4 = \dfrac{16 + 2 - 0 - 2}{8} = 2$.
+
+**Kết luận.** $(x_1, x_2, x_3, x_4) = (-1;\ 0;\ 1;\ 2)$. Thử lại phương trình 4: $-1 + 0 + 1 + 2 = 2$; phương trình 3:
+$-1 + 0 + 2 + 8 = 9$.
+
+</LoiGiai>

@@ -1,0 +1,62 @@
+---
+bai: [giai-tich-so/he-phuong-trinh/phuong-phap-lap]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2.5
+bo_de: bo-009
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-sgu-ck-2022-2023-hk2-de1
+---
+
+Cho hệ phương trình tuyến tính sau:
+
+$$
+\begin{cases}
+-8x_1 + x_2 + x_3 = 1 \\
+x_1 - 5x_2 + x_3 = 16 \\
+x_1 + x_2 - 4x_3 = 7
+\end{cases}
+$$
+
+Hãy dùng phương pháp lặp đơn, tính lặp ba lần, lấy xấp xỉ đầu $x^{(0)} = (-0{,}125;\ -3{,}2;\ -1{,}75)^T$, để giải gần đúng
+nghiệm của hệ phương trình trên và đánh giá sai số ở bước lặp thứ ba.
+
+<LoiGiai>
+
+**Bước 1: đưa về dạng $x = Bx + g$.** Ma trận chéo trội theo hàng ($8 > 2$, $5 > 2$, $4 > 2$). Chia mỗi phương trình cho
+hệ số đường chéo:
+
+$$
+\begin{cases}
+x_1 = -0{,}125 + 0{,}125x_2 + 0{,}125x_3 \\
+x_2 = -3{,}2 + 0{,}2x_1 + 0{,}2x_3 \\
+x_3 = -1{,}75 + 0{,}25x_1 + 0{,}25x_2
+\end{cases}
+\qquad
+q = \|B\|_\infty = \max(0{,}25;\ 0{,}4;\ 0{,}5) = 0{,}5 < 1 .
+$$
+
+Vậy phép lặp hội tụ với mọi $x^{(0)}$. (Xấp xỉ đầu của đề chính là $g$.)
+
+**Bước 2: ba bước lặp** $x^{(k+1)} = Bx^{(k)} + g$:
+
+| $k$ | $x_1^{(k)}$ | $x_2^{(k)}$ | $x_3^{(k)}$ | $\|x^{(k)} - x^{(k-1)}\|_\infty$ |
+|---|---|---|---|---|
+| 0 | $-0{,}12500$ | $-3{,}20000$ | $-1{,}75000$ | |
+| 1 | $-0{,}74375$ | $-3{,}57500$ | $-2{,}58125$ | $0{,}83125$ |
+| 2 | $-0{,}89453$ | $-3{,}86500$ | $-2{,}82969$ | $0{,}29000$ |
+| 3 | $-0{,}96184$ | $-3{,}94484$ | $-2{,}93988$ | $0{,}11019$ |
+
+Ví dụ hàng $k = 1$: $x_1 = -0{,}125 + 0{,}125(-3{,}2 - 1{,}75) = -0{,}74375$; $x_2 = -3{,}2 + 0{,}2(-0{,}125 - 1{,}75) = -3{,}575$;
+$x_3 = -1{,}75 + 0{,}25(-0{,}125 - 3{,}2) = -2{,}58125$.
+
+**Bước 3: đánh giá sai số (hậu nghiệm).**
+
+$$
+\|x^{(3)} - x^*\|_\infty \le \frac{q}{1 - q}\,\|x^{(3)} - x^{(2)}\|_\infty = \frac{0{,}5}{0{,}5} \cdot 0{,}11019 = 0{,}11019 .
+$$
+
+**Kết luận.** $x^* \approx (-0{,}96184;\ -3{,}94484;\ -2{,}93988)$ với sai số không quá $0{,}11020$ (làm tròn lên cho an toàn).
+Kiểm tra: nghiệm đúng là $(-1; -4; -3)$, sai số thật $0{,}06012$, nằm trong cận đánh giá.
+
+</LoiGiai>
