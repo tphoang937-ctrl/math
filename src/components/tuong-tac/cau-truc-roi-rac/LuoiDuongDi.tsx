@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Demo, Slider, Toggle } from '../core';
-import { bangDuongDi, toHop } from './lib/dem';
+import { bangDuongDi, duongNgauNhien, toHop } from './lib/dem';
 
 export interface LuoiDuongDiProps {
   /** số bước sang phải m */
@@ -47,27 +47,8 @@ export default function LuoiDuongDi({ rong = 3, cao = 2, tieu_de }: LuoiDuongDiP
       setQua(qua && bang(qua, p) ? null : p);
     }
   };
-  /** Đường hợp lệ ngẫu nhiên (đều trên mọi đường thoả điều kiện): thử xáo trộn xâu bước. */
-  const ngauNhien = () => {
-    const goc = [...'→'.repeat(m), ...'↑'.repeat(n)];
-    for (let lan = 0; lan < 2000; lan++) {
-      const x = [...goc];
-      for (let i = x.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [x[i], x[j]] = [x[j]!, x[i]!];
-      }
-      let p: Diem = [0, 0];
-      let ok = true;
-      let quaDiem = !qua || bang(qua, p);
-      for (const s of x) {
-        p = s === '→' ? [p[0] + 1, p[1]] : [p[0], p[1] + 1];
-        if (cam.some((c) => bang(c, p))) ok = false;
-        if (qua && bang(qua, p)) quaDiem = true;
-      }
-      if (ok && quaDiem) return setDuong(x.join(''));
-    }
-    setDuong('');
-  };
+  /** Đường hợp lệ ngẫu nhiên, đều trên mọi đường thoả điều kiện (lấy mẫu theo bảng đếm, không thử–loại). */
+  const ngauNhien = () => setDuong(duongNgauNhien(m, n, cam, qua));
 
   const o = 46;
   const le = 26;

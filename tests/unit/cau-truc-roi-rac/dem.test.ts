@@ -12,6 +12,7 @@ import {
   dirichlet,
   cayLuaChon,
   bangDuongDi,
+  duongNgauNhien,
   maHoaSaoVach,
   giaiMaSaoVach,
   boiSoDem,
@@ -155,6 +156,40 @@ describe('đường đi trên lưới', () => {
     const b = bangDuongDi(2, 2, [[1, 1]]);
     expect(b[2]![2]).toBe(2);
     expect(b[1]![1]).toBe(0);
+  });
+  /** đi theo xâu bước, trả về các điểm đã qua (kể cả gốc) */
+  const diQua = (s: string) => {
+    const pts: [number, number][] = [[0, 0]];
+    for (const c of s) {
+      const [x, y] = pts[pts.length - 1]!;
+      pts.push(c === '→' ? [x + 1, y] : [x, y + 1]);
+    }
+    return pts;
+  };
+  it('đường ngẫu nhiên: chỉ có một đường hợp lệ thì luôn ra đúng đường đó (không báo nhầm là không có)', () => {
+    const cam: [number, number][] = [[0, 1], [2, 1]];
+    for (const r of [0, 0.3, 0.7, 0.999]) expect(duongNgauNhien(2, 2, cam, null, () => r)).toBe('→↑↑→');
+  });
+  it('đường ngẫu nhiên: không có đường nào thì trả về xâu rỗng', () => {
+    expect(duongNgauNhien(2, 2, [[1, 0], [0, 1]], null, Math.random)).toBe('');
+    expect(duongNgauNhien(2, 2, [[1, 1]], [1, 1], Math.random)).toBe('');
+  });
+  it('đường ngẫu nhiên: luôn tránh điểm cấm, đi qua điểm bắt buộc, đủ bước; lấy được mọi đường', () => {
+    const cam: [number, number][] = [[2, 1]];
+    const thay = new Set<string>();
+    let seed = 1;
+    const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (let k = 0; k < 400; k++) {
+      const s = duongNgauNhien(4, 3, cam, [1, 2], rand);
+      const pts = diQua(s);
+      expect(s.length).toBe(7);
+      expect(pts[pts.length - 1]).toEqual([4, 3]);
+      expect(pts.some(([x, y]) => x === 1 && y === 2)).toBe(true);
+      expect(pts.some(([x, y]) => x === 2 && y === 1)).toBe(false);
+      thay.add(s);
+    }
+    // số đường qua (1, 2) tránh (2, 1): C(3,1) · C(4,1) = 12 (đoạn đầu không chạm (2, 1))
+    expect(thay.size).toBe(12);
   });
 });
 
