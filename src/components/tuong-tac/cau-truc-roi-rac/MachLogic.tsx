@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, Toggle } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Toggle, useHopLeGanNhat } from '../core';
 import { ParseError, parse, variables, type Env } from './lib/logic';
 import { dungMach, tinhMach, type Mach } from './lib/bool';
 
@@ -55,10 +55,9 @@ export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_
   const o = useRef<HTMLInputElement>(null);
   const kq = useMemo(() => dungTu(bt), [bt]);
   // biểu thức đang gõ dở (lỗi cú pháp) thì giữ mạch hợp lệ gần nhất
-  const cu = useRef<{ mach: Mach; bien: string[] }>(dungTu('x') as { mach: Mach; bien: string[] });
-  const hopLe = 'mach' in kq;
-  if (hopLe) cu.current = kq;
-  const { mach, bien } = cu.current;
+  const giu = useHopLeGanNhat('mach' in kq ? kq : null);
+  const { mach, bien } = giu.giaTri ?? (dungTu('x') as { mach: Mach; bien: string[] });
+  const loi = 'loi' in kq ? kq.loi : null;
   const gt = tinhMach(mach, env);
 
   // bố cục: lá (đầu vào) bên trái theo thứ tự duyệt, cổng theo độ sâu, đầu ra bên phải
@@ -112,11 +111,6 @@ export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_
             <input ref={o} type="text" value={bt} onInput={(e) => setBt((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
           </label>
           <BanPhimKyHieu ky_hieu={BO_KY_HIEU.boole} o_nhap={o} nhac_go_tat />
-          {!hopLe && (
-            <p role="alert" class="tt-bad">
-              {kq.loi}
-            </p>
-          )}
           <div class="tt-buttons">
             {goi_y.map(([nhan, b]) => (
               <button key={nhan} type="button" onClick={() => setBt(b)}>
@@ -132,7 +126,7 @@ export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_
         </>
       }
       readout={
-        <>
+        <KetQuaCho dang_cho={giu.dangCho} loi={loi} co_hinh_cu={giu.giaTri !== null}>
           <p data-testid="dau-ra">
             Với {bien.map((b) => `${b} = ${env[b] ? 1 : 0}`).join(', ')}: đầu ra f = {gt[mach.ra] ? 1 : 0}
           </p>
@@ -141,37 +135,39 @@ export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_
             Giá trị f lần lượt tại ({bien.join(', ')}) = {Array.from({ length: 2 ** bien.length }, (_, i) => i.toString(2).padStart(bien.length, '0')).join(', ')}:{' '}
             <strong>{tatCa.join(' ')}</strong>
           </p>
-        </>
+        </KetQuaCho>
       }
       note="Dây sáng màu mang tín hiệu 1, dây nhạt mang tín hiệu 0. Phép toán cùng loại lồng nhau (như xyz) được vẽ thành một cổng nhiều đầu vào."
     >
-      <svg class="ctrr-svg bool-mach" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: `${Math.min(560, W * 1.2)}px`, margin: '0 auto' }}>
-        {day}
-        {cong.map((n) => {
-          const p = pos.get(n.id)!;
-          return (
-            <g key={n.id} data-cong={n.loai} class={gt[n.id] ? 'mot' : 'khong'}>
-              <HinhCong loai={n.loai} x={p.x} y={p.y} h={p.h} />
-            </g>
-          );
-        })}
-        {la.map((n) => {
-          const p = pos.get(n.id)!;
-          const v = gt[n.id];
-          return (
-            <g key={n.id} class={`dau-vao ${v ? 'mot' : 'khong'}`}>
-              <text x={p.x - 6} y={p.y + 5} text-anchor="end">
-                {n.loai === 'vao' ? `${n.ten}=${v ? 1 : 0}` : n.ten}
-              </text>
-              <circle cx={p.x + 4} cy={p.y} r="4" />
-            </g>
-          );
-        })}
-        <line x1={goc.ra} y1={goc.y} x2={W - 26} y2={goc.y} class={`day ${gt[mach.ra] ? 'mot' : 'khong'}`} />
-        <text x={W - 22} y={goc.y + 5} class={`dau-ra ${gt[mach.ra] ? 'mot' : 'khong'}`}>
-          f={gt[mach.ra] ? 1 : 0}
-        </text>
-      </svg>
+      <KhungCho dang_cho={giu.dangCho}>
+        <svg class="ctrr-svg bool-mach" viewBox={`0 0 ${W} ${H}`} style={{ maxWidth: `${Math.min(560, W * 1.2)}px`, margin: '0 auto' }}>
+          {day}
+          {cong.map((n) => {
+            const p = pos.get(n.id)!;
+            return (
+              <g key={n.id} data-cong={n.loai} class={gt[n.id] ? 'mot' : 'khong'}>
+                <HinhCong loai={n.loai} x={p.x} y={p.y} h={p.h} />
+              </g>
+            );
+          })}
+          {la.map((n) => {
+            const p = pos.get(n.id)!;
+            const v = gt[n.id];
+            return (
+              <g key={n.id} class={`dau-vao ${v ? 'mot' : 'khong'}`}>
+                <text x={p.x - 6} y={p.y + 5} text-anchor="end">
+                  {n.loai === 'vao' ? `${n.ten}=${v ? 1 : 0}` : n.ten}
+                </text>
+                <circle cx={p.x + 4} cy={p.y} r="4" />
+              </g>
+            );
+          })}
+          <line x1={goc.ra} y1={goc.y} x2={W - 26} y2={goc.y} class={`day ${gt[mach.ra] ? 'mot' : 'khong'}`} />
+          <text x={W - 22} y={goc.y + 5} class={`dau-ra ${gt[mach.ra] ? 'mot' : 'khong'}`}>
+            f={gt[mach.ra] ? 1 : 0}
+          </text>
+        </svg>
+      </KhungCho>
     </Demo>
   );
 }

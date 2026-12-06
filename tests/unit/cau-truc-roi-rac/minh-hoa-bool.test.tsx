@@ -27,7 +27,8 @@ describe('HamBoolBang', () => {
     fireEvent.input(screen.getByLabelText(/điền từ biểu thức/i), { target: { value: "x'" } });
     expect(vb('dnf')).toContain("x'y'z' + x'y'z + x'yz' + x'yz");
     fireEvent.input(screen.getByLabelText(/điền từ biểu thức/i), { target: { value: 'x +' } });
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(document.querySelector('.tt-loi-diu')?.textContent).toMatch(/Đang chờ biểu thức hợp lệ/);
   });
 });
 
@@ -48,7 +49,7 @@ describe('MachLogic', () => {
     fireEvent.input(screen.getByLabelText(/biểu thức/i), { target: { value: 'y' } });
     expect(txt('so-cong')).toMatch(/0 cổng/);
     fireEvent.input(screen.getByLabelText(/biểu thức/i), { target: { value: 'x ->' } });
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(screen.queryByRole('alert')).toBeNull();
   });
 });
 
@@ -122,5 +123,40 @@ describe('hàng nút ký hiệu ở ô nhập biểu thức Boole', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Chèn phép cộng Boole' })[0]!);
     expect(o.value).toBe('x+ y');
     expect(txt('minterm')).toContain('m(2, 3, 4, 5, 6, 7)');
+  });
+});
+
+describe('gõ dở không làm mất hình', () => {
+  const khungCho = (c: Element) => [...c.querySelectorAll('.tt-khung-cho[data-dang-cho]')];
+  const loiDiu = (c: Element) => c.querySelector('.tt-loi-diu')?.textContent ?? '';
+
+  it('MachLogic: mạch của biểu thức hợp lệ gần nhất vẫn vẽ, có trạng thái chờ; hợp lệ lại thì vẽ mạch mới', () => {
+    const { container } = render(<MachLogic bieu_thuc="x'y + xy" />);
+    const o = screen.getByLabelText(/biểu thức/i);
+    expect(container.querySelector('svg.bool-mach')).not.toBeNull();
+    expect(khungCho(container)).toHaveLength(0);
+    fireEvent.input(o, { target: { value: "x'y + xy +" } });
+    const sau = container.querySelector('svg.bool-mach');
+    expect(sau).not.toBeNull();
+    expect(sau!.closest('.tt-khung-cho')!.hasAttribute('data-dang-cho')).toBe(true);
+    expect(container.querySelectorAll('[data-cong]').length).toBe(4);
+    expect(loiDiu(container)).toMatch(/Đang chờ biểu thức hợp lệ/);
+    expect(container.querySelector('[role="alert"]')).toBeNull();
+    fireEvent.input(o, { target: { value: 'x + y' } });
+    expect(khungCho(container)).toHaveLength(0);
+    expect(container.querySelectorAll('[data-cong]').length).toBe(1);
+  });
+
+  it('HamBoolBang: biểu thức sai giữ bảng của hàm hiện tại, báo dịu kèm lý do', () => {
+    const { container } = render(<HamBoolBang />);
+    const o = screen.getByLabelText(/điền từ biểu thức/i);
+    fireEvent.input(o, { target: { value: "x'" } });
+    fireEvent.input(o, { target: { value: "x' + w" } });
+    const bang = container.querySelector('table.ctrr-bang');
+    expect(bang).not.toBeNull();
+    expect(bang!.closest('.tt-khung-cho')!.hasAttribute('data-dang-cho')).toBe(true);
+    expect(loiDiu(container)).toMatch(/w/);
+    expect(txt('minterm')).toContain('m(0, 1, 2, 3)');
+    expect(container.querySelector('[role="alert"]')).toBeNull();
   });
 });

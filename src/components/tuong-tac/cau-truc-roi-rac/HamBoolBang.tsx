@@ -1,5 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, Slider, Tex } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Slider, Tex } from '../core';
 import { ParseError, parse, variables } from './lib/logic';
 import { bangGiaTri, vietHangTu } from './lib/bool';
 
@@ -69,11 +69,6 @@ export default function HamBoolBang({ bien = ['x', 'y', 'z'], minterms = [], tie
             <input ref={o} type="text" value={bt} onInput={(e) => dien((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
           </label>
           <BanPhimKyHieu ky_hieu={BO_KY_HIEU.boole} o_nhap={o} nhac_go_tat />
-          {loi && (
-            <p role="alert" class="tt-bad">
-              {loi}
-            </p>
-          )}
           <div class="tt-buttons">
             <button type="button" onClick={() => (setF(new Set()), setBt(''))}>
               f ≡ 0
@@ -85,7 +80,7 @@ export default function HamBoolBang({ bien = ['x', 'y', 'z'], minterms = [], tie
         </>
       }
       readout={
-        <>
+        <KetQuaCho dang_cho={!!loi} loi={loi} co_hinh_cu>
           <p data-testid="minterm">
             f = 1 tại {mot.length} trong {2 ** n} dòng
             {mot.length ? `: f = Σ m(${mot.join(', ')})` : ''}.
@@ -98,45 +93,47 @@ export default function HamBoolBang({ bien = ['x', 'y', 'z'], minterms = [], tie
           <div class="ctrr-cong-thuc" data-testid="cnf" data-van-ban={`f = ${cnf('boole')}`}>
             <Tex tex={`f = ${cnf('latex')}`} />
           </div>
-        </>
+        </KetQuaCho>
       }
       note="Bấm ô ở cột f để đổi 0 ↔ 1. Mỗi dòng có f = 1 góp một từ tối tiểu vào dạng tuyển; mỗi dòng có f = 0 góp một từ tối đại vào dạng hội."
     >
-      <div class="ctrr-scroll">
-        <table class="ctrr-bang">
-          <thead>
-            <tr>
-              <th>m</th>
-              {B.map((b) => (
-                <th key={b}>{b}</th>
-              ))}
-              <th>f</th>
-              <th>từ tối tiểu</th>
-            </tr>
-          </thead>
-          <tbody>
-            {ds.map((i) => {
-              const gt = B.map((_, k) => bit(i, k));
-              return (
-                <tr key={i} class={f.has(i) ? 'chon' : ''}>
-                  <td class="bien">{i}</td>
-                  {gt.map((v, k) => (
-                    <td key={k}>{v}</td>
-                  ))}
-                  <td class={`ket-qua ${f.has(i) ? 'bat' : ''}`}>
-                    <button type="button" class="o" aria-label={`f(${gt.join(', ')})`} aria-pressed={f.has(i)} onClick={() => lat(i)}>
-                      {f.has(i) ? 1 : 0}
-                    </button>
-                  </td>
-                  <td class={f.has(i) ? '' : 'bien'}>
-                    <Tex tex={tuToiTieu(i, 'latex')} />
-                  </td>
-                </tr>
-              );
-            })}
-          </tbody>
-        </table>
-      </div>
+      <KhungCho dang_cho={!!loi}>
+        <div class="ctrr-scroll">
+          <table class="ctrr-bang">
+            <thead>
+              <tr>
+                <th>m</th>
+                {B.map((b) => (
+                  <th key={b}>{b}</th>
+                ))}
+                <th>f</th>
+                <th>từ tối tiểu</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ds.map((i) => {
+                const gt = B.map((_, k) => bit(i, k));
+                return (
+                  <tr key={i} class={f.has(i) ? 'chon' : ''}>
+                    <td class="bien">{i}</td>
+                    {gt.map((v, k) => (
+                      <td key={k}>{v}</td>
+                    ))}
+                    <td class={`ket-qua ${f.has(i) ? 'bat' : ''}`}>
+                      <button type="button" class="o" aria-label={`f(${gt.join(', ')})`} aria-pressed={f.has(i)} onClick={() => lat(i)}>
+                        {f.has(i) ? 1 : 0}
+                      </button>
+                    </td>
+                    <td class={f.has(i) ? '' : 'bien'}>
+                      <Tex tex={tuToiTieu(i, 'latex')} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </KhungCho>
     </Demo>
   );
 }
