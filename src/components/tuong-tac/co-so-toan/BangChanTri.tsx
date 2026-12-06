@@ -1,0 +1,198 @@
+import { useId, useMemo, useState } from 'preact/hooks';
+import { Demo, Toggle } from '../core';
+import Tex from './Tex';
+import { parseFormula, truthTable, classify, compare, toTex, LogicError, type Formula, type Env } from './lib/logic';
+import './co-so-toan.css';
+
+/**
+ * Bảng chân lí tự sinh.
+ *  - Chỉ có cong_thuc: lập bảng với các cột trung gian (công thức con từ trong ra ngoài) và phân loại
+ *    hằng đúng / hằng sai / thoả được.
+ *  - Có thêm so_sanh: đặt hai công thức A, B cạnh nhau trên cùng các biến, tô các dòng hai cột khác nhau.
+ */
+export default function BangChanTri({
+  cong_thuc = 'p → q',
+  so_sanh,
+  goi_y = [],
+}: {
+  cong_thuc?: string;
+  so_sanh?: string;
+  goi_y?: string[];
+}) {
+  const [a, setA] = useState(cong_thuc);
+  const [b, setB] = useState(so_sanh ?? '');
+  const [trungGian, setTrungGian] = useState(true);
+  const compareMode = so_sanh !== undefined;
+
+  const pa = useParsed(a);
+  const pb = useParsed(b);
+
+  const header = compareMode ? 'So sánh hai công thức bằng bảng chân lí' : 'Bảng chân lí tự sinh';
+  const controls = (
+    <>
+      <div class="cst-hang">
+        <FormulaInput label={compareMode ? 'Công thức A' : 'Công thức'} value={a} onInput={setA} />
+        {compareMode && <FormulaInput label="Công thức B" value={b} onInput={setB} />}
+      </div>
+      {goi_y.length > 0 && (
+        <div class="cst-goi-y" aria-label="Công thức gợi ý">
+          {goi_y.map((g) => (
+            <button type="button" key={g} onClick={() => setA(g)}>
+              {g}
+            </button>
+          ))}
+        </div>
+      )}
+      {!compareMode && <Toggle label="Hiện các cột trung gian" checked={trungGian} onChange={setTrungGian} />}
+      <p class="tt-note">
+        Gõ: ¬ (hoặc ~), ∧ (hoặc &amp;, hoặc viết liền pq), ∨ (hoặc |), → (hoặc -&gt;), ↔ (hoặc &lt;-&gt;), hằng 0 và 1.
+      </p>
+    </>
+  );
+
+  if (compareMode) {
+    const err = pa.error ?? pb.error;
+    let body = null;
+    let readout = null;
+    if (!err && pa.f && pb.f) {
+      const c = compare(pa.f, pb.f);
+      const diff = c.rows.filter((r) => r.a !== r.b).length;
+      body = (
+        <Table
+          vars={c.vars}
+          heads={[toTex(pa.f), toTex(pb.f)]}
+          rows={c.rows.map((r) => ({ env: r.env, cells: [r.a, r.b], cls: r.a !== r.b ? 'cst-khac' : '' }))}
+          kq={[0, 1]}
+        />
+      );
+      readout = c.equivalent ? (
+        <p>
+          <span class="cst-tot">A ≡ B</span>: hai công thức tương đương (cùng giá trị trên cả {c.rows.length} dòng).
+        </p>
+      ) : (
+        <p>
+          <span class="cst-loi">A ≢ B</span>: khác nhau ở {diff} dòng (tô đỏ). Mỗi dòng đó là một phản ví dụ.
+        </p>
+      );
+    }
+    return (
+      <Demo title={header} controls={controls} readout={err ? <p class="cst-loi">{err}</p> : readout}>
+        {err ? null : body}
+      </Demo>
+    );
+  }
+
+  let body = null;
+  let readout = null;
+  if (pa.f) {
+    const t = truthTable(pa.f);
+    const k = classify(pa.f);
+    const nTrue = t.rows.filter((r) => r.value).length;
+    const shown = trungGian ? t.columns.map((_, i) => i) : [t.columns.length - 1];
+    const finalIsVar = t.columns.length === 0;
+    body = (
+      <Table
+        vars={t.vars}
+        heads={finalIsVar ? [toTex(pa.f)] : shown.map((i) => t.columns[i].tex)}
+        rows={t.rows.map((r) => ({
+          env: r.env,
+          cells: finalIsVar ? [r.value] : shown.map((i) => r.values[i]),
+          cls: r.value ? '' : 'cst-sai',
+        }))}
+        kq={[finalIsVar ? 0 : shown.length - 1]}
+      />
+    );
+    const ten = { 'hang-dung': 'hằng đúng', 'hang-sai': 'hằng sai', 'thoa-duoc': 'thoả được' }[k];
+    readout = (
+      <p>
+        Công thức <Tex tex={toTex(pa.f)} /> là <strong>{ten}</strong>: đúng ở {nTrue}/{t.rows.length} dòng.
+        {k === 'hang-dung' && ' Đây là một luật lôgic.'}
+        {k === 'thoa-duoc' && ' Các dòng có kết quả 0 được tô đỏ ở cột cuối.'}
+      </p>
+    );
+  }
+  return (
+    <Demo title={header} controls={controls} readout={pa.error ? <p class="cst-loi">{pa.error}</p> : readout}>
+      {pa.error ? null : body}
+    </Demo>
+  );
+}
+
+function useParsed(src: string): { f?: Formula; error?: string } {
+  return useMemo(() => {
+    if (!src.trim()) return { error: 'Hãy gõ một công thức.' };
+    try {
+      return { f: parseFormula(src) };
+    } catch (e) {
+      if (e instanceof LogicError) return { error: e.message.charAt(0).toUpperCase() + e.message.slice(1) };
+      throw e;
+    }
+  }, [src]);
+}
+
+function FormulaInput({ label, value, onInput }: { label: string; value: string; onInput: (v: string) => void }) {
+  const id = useId();
+  return (
+    <div class="cst-nhap">
+      <label for={id}>{label}</label>
+      <input
+        id={id}
+        type="text"
+        spellcheck={false}
+        autocomplete="off"
+        value={value}
+        onInput={(e) => onInput((e.target as HTMLInputElement).value)}
+      />
+    </div>
+  );
+}
+
+function Table({
+  vars,
+  heads,
+  rows,
+  kq,
+}: {
+  vars: string[];
+  heads: string[];
+  rows: { env: Env; cells: boolean[]; cls: string }[];
+  kq: number[];
+}) {
+  const v = (x: boolean) => (x ? '1' : '0');
+  return (
+    <div class="cst-cuon">
+      <table class="cst-bang">
+        <thead>
+          <tr>
+            {vars.map((x) => (
+              <th key={x}>
+                <Tex tex={x} />
+              </th>
+            ))}
+            {heads.map((h, i) => (
+              <th key={i} class={kq.includes(i) ? 'cst-kq' : ''}>
+                <Tex tex={h} />
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, j) => (
+            <tr key={j} class={r.cls}>
+              {vars.map((x) => (
+                <td key={x} class={r.env[x] ? '' : 'cst-0'}>
+                  {v(r.env[x])}
+                </td>
+              ))}
+              {r.cells.map((c, i) => (
+                <td key={i} class={(kq.includes(i) ? 'cst-kq ' : '') + (c ? '' : 'cst-0')}>
+                  {v(c)}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}

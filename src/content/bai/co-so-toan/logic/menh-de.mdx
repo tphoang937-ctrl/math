@@ -1,0 +1,342 @@
+---
+mo_ta: Mệnh đề và giá trị chân lí; năm phép toán phủ định, hội, tuyển, kéo theo, tương đương; bảng chân lí; mệnh đề đảo, phản, phản đảo.
+thoi_luong: 45
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 2, Bài 1: mệnh đề và các phép toán lôgic, tr. 36–42"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "6_Lôgic mệnh đề / Lý thuyết.md, mục 1.1–1.2 và bảng giá trị chân lí"
+cap_nhat: 2026-12-06
+---
+
+import BangChanTri from '../../../../components/tuong-tac/co-so-toan/BangChanTri.tsx';
+
+## Trực giác
+
+Toán học được viết bằng những câu khẳng định: "$7$ là số nguyên tố", "phương trình $x^2 + 1 = 0$ có nghiệm thực", "nếu $n$ chia hết cho $4$ thì $n$ chẵn". Mỗi câu như vậy hoặc **đúng** hoặc **sai**, không có trạng thái thứ ba. Lôgic mệnh đề không quan tâm câu nói về cái gì; nó chỉ theo dõi **đúng/sai** và hỏi: ghép các câu lại bằng "không", "và", "hoặc", "nếu… thì", "khi và chỉ khi" thì câu mới đúng hay sai?
+
+Hãy nghĩ đến một lời hứa: "Nếu trời mưa thì tôi mang ô". Lời hứa này chỉ bị **phá** trong đúng một tình huống: trời mưa mà tôi không mang ô. Trời không mưa thì tôi mang hay không mang ô cũng không ai trách tôi thất hứa. Đó chính là bảng chân lí của phép kéo theo, chỗ người mới học hay vấp nhất.
+
+Vì mỗi mệnh đề chỉ có hai giá trị, một công thức gồm $n$ mệnh đề có đúng $2^n$ trường hợp. Liệt kê hết các trường hợp đó là **bảng chân lí**: một công cụ máy móc nhưng chắc chắn, dùng để kiểm tra mọi khẳng định về lôgic mệnh đề.
+
+## Minh hoạ tương tác
+
+Gõ một công thức vào ô (có thể viết $pq$ cho hội như giáo trình), bảng chân lí tự sinh với các cột trung gian từ trong ra ngoài. Thử các công thức gợi ý: so sánh cột của $p \Rightarrow q$ và $q \Rightarrow p$; xem vì sao $(p \Rightarrow q) \wedge p \Rightarrow q$ đúng ở mọi dòng. Tắt "Hiện các cột trung gian" để chỉ còn cột kết quả.
+
+<BangChanTri
+  client:visible
+  cong_thuc="p → q"
+  goi_y={['p → q', 'q → p', '¬q → ¬p', '¬p ∨ q', '(p → q) ∧ p → q', 'p ∧ ¬p', '(p ↔ q) ↔ (p → q)(q → p)']}
+/>
+
+## Định nghĩa
+
+<DinhNghia tieu_de="mệnh đề và giá trị chân lí">
+
+**Mệnh đề** là một câu khẳng định có giá trị chân lí xác định: hoặc đúng, hoặc sai, và không thể vừa đúng vừa sai.
+
+Ta ký hiệu mệnh đề bằng chữ cái $p, q, r, \ldots$ và viết **giá trị chân lí** $G(p) = 1$ nếu $p$ đúng, $G(p) = 0$ nếu $p$ sai.
+
+</DinhNghia>
+
+Các câu hỏi, câu cảm thán, câu mệnh lệnh không là mệnh đề. Câu "$x > 3$" cũng **chưa** là mệnh đề vì đúng sai còn tuỳ $x$; nó là một *hàm mệnh đề*, sẽ học ở bài lượng từ.
+
+<DinhNghia tieu_de="năm phép toán lôgic">
+
+Cho hai mệnh đề $p$, $q$.
+
+1. **Phủ định** của $p$, ký hiệu $\overline{p}$ (hay $\neg p$), đọc "không $p$", đúng khi $p$ sai và sai khi $p$ đúng.
+2. **Hội** của $p$ và $q$, ký hiệu $p \wedge q$ (giáo trình viết gọn $pq$), đọc "$p$ và $q$", chỉ đúng khi **cả hai** cùng đúng.
+3. **Tuyển** của $p$ và $q$, ký hiệu $p \vee q$, đọc "$p$ hoặc $q$", chỉ sai khi **cả hai** cùng sai.
+4. **Kéo theo** $p \Rightarrow q$, đọc "nếu $p$ thì $q$", chỉ sai khi $p$ đúng mà $q$ sai. $p$ gọi là giả thiết, $q$ là kết luận.
+5. **Tương đương** $p \Leftrightarrow q$, đọc "$p$ khi và chỉ khi $q$", đúng khi $p$ và $q$ có cùng giá trị chân lí.
+
+</DinhNghia>
+
+Bảng chân lí của năm phép toán (dòng xếp theo thứ tự của giáo trình: $1$ trước $0$):
+
+| $p$ | $q$ | $\overline{p}$ | $p \wedge q$ | $p \vee q$ | $p \Rightarrow q$ | $p \Leftrightarrow q$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 1 | 1 |
+
+<TinhChat tieu_de="cách đọc phép kéo theo">
+
+$p \Rightarrow q$ còn được đọc là: "$p$ suy ra $q$", "$q$ nếu $p$", "$p$ là **điều kiện đủ** để có $q$", "$q$ là **điều kiện cần** để có $p$". Mệnh đề $p \Leftrightarrow q$ đọc là "$p$ là điều kiện cần và đủ để có $q$".
+
+</TinhChat>
+
+<DinhNghia tieu_de="mệnh đề đảo, phản, phản đảo">
+
+Với mệnh đề $p \Rightarrow q$:
+
+- mệnh đề **đảo** là $q \Rightarrow p$;
+- mệnh đề **phản** là $\overline{p} \Rightarrow \overline{q}$;
+- mệnh đề **phản đảo** là $\overline{q} \Rightarrow \overline{p}$.
+
+</DinhNghia>
+
+<LuuY tieu_de="thứ tự ưu tiên và ký hiệu">
+
+Khi không có ngoặc, phép toán được thực hiện theo thứ tự $\overline{\phantom{p}}$, $\wedge$, $\vee$, $\Rightarrow$, $\Leftrightarrow$. Chẳng hạn $p \vee q \wedge r$ nghĩa là $p \vee (q \wedge r)$, còn $\overline{p}q \Rightarrow r$ nghĩa là $\big(\overline{p} \wedge q\big) \Rightarrow r$. Gạch trên phủ cả cụm: $\overline{pq}$ là phủ định của $p \wedge q$, khác $\overline{p}\,\overline{q}$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="nhận biết mệnh đề">
+
+Câu nào là mệnh đề? Nếu là mệnh đề, cho biết giá trị chân lí.
+
+(a) "$2^{10} > 1000$". (b) "Hôm nay là thứ mấy?". (c) "$x^2 - 4 = 0$". (d) "Mọi số nguyên tố đều lẻ". (e) "Hãy giải bài tập này".
+
+**Lời giải.**
+
+(a) Là mệnh đề, đúng vì $2^{10} = 1024 > 1000$.
+
+(b) Câu hỏi, không là mệnh đề.
+
+(c) Chưa là mệnh đề: đúng khi $x = \pm 2$, sai với các $x$ khác. Đây là một hàm mệnh đề theo $x$.
+
+(d) Là mệnh đề, sai vì $2$ là số nguyên tố chẵn.
+
+(e) Câu mệnh lệnh, không là mệnh đề.
+
+</ViDu>
+
+<ViDu tieu_de="tính giá trị chân lí của mệnh đề ghép">
+
+Cho $p$: "$2$ là số nguyên tố", $q$: "$\sqrt 2$ là số hữu tỉ", $r$: "$5 > 3$". Tính giá trị chân lí của
+$$A = p\,\overline{q} \Rightarrow r, \qquad B = (p \Rightarrow q) \vee \overline{r}, \qquad C = p \Leftrightarrow (q \vee r).$$
+
+**Lời giải.** Ta có $G(p) = 1$, $G(q) = 0$ (vì $\sqrt 2$ vô tỉ), $G(r) = 1$.
+
+- $A$: $G(\overline{q}) = 1$ nên $G(p\,\overline{q}) = 1$; kết luận $r$ đúng nên $G(A) = G(1 \Rightarrow 1) = 1$.
+- $B$: $G(p \Rightarrow q) = G(1 \Rightarrow 0) = 0$, $G(\overline{r}) = 0$, nên $G(B) = G(0 \vee 0) = 0$.
+- $C$: $G(q \vee r) = G(0 \vee 1) = 1$, nên $G(C) = G(1 \Leftrightarrow 1) = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="lập bảng chân lí của một công thức">
+
+Lập bảng chân lí của $F = (p \Rightarrow q) \wedge (q \Rightarrow p)$ và so sánh với $p \Leftrightarrow q$.
+
+**Lời giải.** Tính lần lượt từng cột trung gian:
+
+| $p$ | $q$ | $p \Rightarrow q$ | $q \Rightarrow p$ | $F$ | $p \Leftrightarrow q$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+
+Cột $F$ trùng cột $p \Leftrightarrow q$ ở cả bốn dòng. Đây là lý do "khi và chỉ khi" được chứng minh bằng hai chiều: chứng minh $p \Rightarrow q$ **và** chứng minh $q \Rightarrow p$.
+
+</ViDu>
+
+<ViDu tieu_de="đảo, phản, phản đảo">
+
+Xét mệnh đề $P$: "Nếu số nguyên $n$ chia hết cho $4$ thì $n$ chẵn". Phát biểu mệnh đề đảo, phản, phản đảo và xét tính đúng sai.
+
+**Lời giải.** Gọi $p$: "$n$ chia hết cho $4$", $q$: "$n$ chẵn". $P$ là $p \Rightarrow q$, đúng (vì $n = 4k = 2 \cdot 2k$).
+
+- Đảo $q \Rightarrow p$: "Nếu $n$ chẵn thì $n$ chia hết cho $4$". **Sai**: $n = 2$ chẵn nhưng không chia hết cho $4$.
+- Phản $\overline{p} \Rightarrow \overline{q}$: "Nếu $n$ không chia hết cho $4$ thì $n$ lẻ". **Sai**: cũng với $n = 2$.
+- Phản đảo $\overline{q} \Rightarrow \overline{p}$: "Nếu $n$ lẻ thì $n$ không chia hết cho $4$". **Đúng**: nếu $n$ chia hết cho $4$ thì $n$ chẵn.
+
+Nhận xét: mệnh đề và phản đảo của nó cùng đúng; đảo và phản cùng sai. Bài sau sẽ chứng minh $p \Rightarrow q \equiv \overline{q} \Rightarrow \overline{p}$ và $q \Rightarrow p \equiv \overline{p} \Rightarrow \overline{q}$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Câu nào sau đây **là** mệnh đề?
+
+<TracNghiem lua_chon={["x + 1 > 2", "Bạn đã ăn sáng chưa?", "Mọi hình vuông đều là hình chữ nhật", "Hãy đóng cửa lại"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Một mệnh đề phải là câu khẳng định có giá trị đúng/sai xác định.
+
+**Bước 2.** "$x + 1 > 2$" chứa biến $x$ chưa được xác định: đúng với $x = 5$, sai với $x = 0$, nên chưa là mệnh đề. "Bạn đã ăn sáng chưa?" là câu hỏi; "Hãy đóng cửa lại" là câu mệnh lệnh.
+
+**Bước 3.** "Mọi hình vuông đều là hình chữ nhật" là câu khẳng định và đúng (hình vuông có bốn góc vuông). Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $G(p) = 1$ và $G(q) = 0$. Tính $G\big(\overline{p} \vee q\big)$ (nhập $0$ hoặc $1$).
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $G(\overline{p}) = 1 - G(p) = 0$.
+
+**Bước 2.** Tuyển chỉ sai khi cả hai vế sai: $G(\overline{p} \vee q) = G(0 \vee 0) = 0$.
+
+Nhận xét: $\overline{p} \vee q$ có cùng bảng chân lí với $p \Rightarrow q$, và đúng là $G(p \Rightarrow q) = G(1 \Rightarrow 0) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Biết mệnh đề $p \Rightarrow q$ sai. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["G(p) = 0, G(q) = 1", "G(p) = 1, G(q) = 0", "G(p) = G(q) = 0", "Chưa đủ thông tin để xác định G(p), G(q)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Theo định nghĩa, $p \Rightarrow q$ chỉ sai ở **một** dòng của bảng chân lí: giả thiết đúng, kết luận sai.
+
+**Bước 2.** Vậy $G(p) = 1$, $G(q) = 0$. Ba phương án còn lại đều làm $p \Rightarrow q$ đúng (giả thiết sai, hoặc kết luận đúng). Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một công thức chứa bốn biến mệnh đề $p, q, r, s$. Bảng chân lí của nó có bao nhiêu dòng?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi dòng là một cách gán giá trị $0$ hoặc $1$ cho bốn biến.
+
+**Bước 2.** Mỗi biến có $2$ lựa chọn, độc lập với nhau, nên theo quy tắc nhân có $2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16$ dòng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Lập bảng chân lí của $F = p \wedge \big(q \vee \overline{r}\big)$. Có bao nhiêu dòng mà $F$ đúng?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Bảng có $2^3 = 8$ dòng. Vì $F$ là một hội, $F$ chỉ có thể đúng khi $p = 1$; bốn dòng $p = 0$ đều cho $F = 0$.
+
+**Bước 2.** Với $p = 1$, $F = q \vee \overline{r}$:
+
+| $q$ | $r$ | $\overline{r}$ | $q \vee \overline{r}$ |
+|:---:|:---:|:---:|:---:|
+| 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1 |
+| 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 |
+
+**Bước 3.** Có $3$ dòng cho $F = 1$: $(p, q, r) = (1, 1, 1), (1, 1, 0), (1, 0, 0)$. Có thể kiểm lại bằng minh hoạ ở trên với công thức `p(q ∨ ¬r)`.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho mệnh đề "Nếu một tứ giác là hình vuông thì nó có bốn góc vuông". Phát biểu mệnh đề đảo, phản, phản đảo và cho biết mỗi mệnh đề đúng hay sai, có giải thích.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $p$: "tứ giác là hình vuông", $q$: "tứ giác có bốn góc vuông". Mệnh đề đã cho là $p \Rightarrow q$, đúng theo định nghĩa hình vuông.
+
+**Bước 2.** Đảo $q \Rightarrow p$: "Nếu một tứ giác có bốn góc vuông thì nó là hình vuông". Sai: hình chữ nhật có cạnh $1$ và $2$ có bốn góc vuông nhưng không là hình vuông.
+
+**Bước 3.** Phản $\overline{p} \Rightarrow \overline{q}$: "Nếu một tứ giác không là hình vuông thì nó không có bốn góc vuông". Sai: cũng phản ví dụ hình chữ nhật $1 \times 2$.
+
+**Bước 4.** Phản đảo $\overline{q} \Rightarrow \overline{p}$: "Nếu một tứ giác không có bốn góc vuông thì nó không là hình vuông". Đúng: nếu nó là hình vuông thì nó có bốn góc vuông, mâu thuẫn.
+
+Kết luận: mệnh đề gốc và phản đảo đúng; đảo và phản sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Biết $p \Rightarrow q$ sai. Tính giá trị chân lí của $(p \vee r) \Rightarrow (q \wedge s)$, với $r$, $s$ là các mệnh đề bất kỳ (nhập $0$ hoặc $1$).
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $p \Rightarrow q$ sai nên $G(p) = 1$, $G(q) = 0$.
+
+**Bước 2.** $G(p \vee r) = 1$ dù $r$ thế nào, vì $p$ đúng.
+
+**Bước 3.** $G(q \wedge s) = 0$ dù $s$ thế nào, vì $q$ sai.
+
+**Bước 4.** Giả thiết đúng, kết luận sai nên $G\big((p \vee r) \Rightarrow (q \wedge s)\big) = 0$, không phụ thuộc $r$, $s$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Trên một hòn đảo, mỗi người hoặc luôn nói thật, hoặc luôn nói dối. Ba người $A$, $B$, $C$ phát biểu:
+
+- $A$: "$B$ là người nói dối."
+- $B$: "$A$ và $C$ cùng loại (cùng nói thật hoặc cùng nói dối)."
+
+Có thể kết luận gì về $C$?
+
+<TracNghiem lua_chon={["C luôn nói thật", "C luôn nói dối", "Không xác định được C"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1. Mã hoá.** Gọi $a$, $b$, $c$ lần lượt là mệnh đề "$A$ nói thật", "$B$ nói thật", "$C$ nói thật". Người nói thật thì câu nói đúng, người nói dối thì câu nói sai, nên một người nói câu $S$ cho ta $a \Leftrightarrow S$ (với người $A$). Hai lời nói trở thành
+$$a \Leftrightarrow \overline{b}, \qquad b \Leftrightarrow (a \Leftrightarrow c).$$
+
+**Bước 2. Trường hợp $a = 1$.** Từ $a \Leftrightarrow \overline{b}$ suy ra $\overline{b} = 1$, tức $b = 0$. Khi đó $a \Leftrightarrow c$ phải sai, mà $a = 1$ nên $c = 0$.
+
+**Bước 3. Trường hợp $a = 0$.** Suy ra $\overline{b} = 0$, tức $b = 1$. Khi đó $a \Leftrightarrow c$ phải đúng, mà $a = 0$ nên $c = 0$.
+
+**Bước 4. Kết luận.** Trong mọi trường hợp $c = 0$: $C$ luôn nói dối (còn $A$, $B$ thì không xác định được, chỉ biết đúng một trong hai nói thật). Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cho rằng p ⇒ q sai khi giả thiết p sai">
+
+Nhiều người coi "Nếu $1 = 2$ thì Trái Đất vuông" là sai. Theo định nghĩa, $p \Rightarrow q$ chỉ sai khi $p$ đúng và $q$ sai; giả thiết sai thì phép kéo theo **luôn đúng**. Nhớ lời hứa "nếu trời mưa thì mang ô": trời không mưa thì không thể thất hứa.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu “hoặc” là loại trừ">
+
+Trong toán học, $p \vee q$ vẫn đúng khi **cả hai** cùng đúng ("$2$ chẵn hoặc $2$ nguyên tố" là mệnh đề đúng). Muốn nói "đúng một trong hai" phải viết rõ, chẳng hạn $(p \vee q) \wedge \overline{pq}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm mệnh đề đảo với mệnh đề phản đảo">
+
+Từ "$n$ chia hết cho $4$ thì $n$ chẵn" không suy ra được "$n$ chẵn thì $n$ chia hết cho $4$" (mệnh đề đảo). Mệnh đề luôn cùng giá trị với **phản đảo** $\overline{q} \Rightarrow \overline{p}$, không phải với đảo $q \Rightarrow p$.
+
+</SaiLam>
+
+<SaiLam tieu_de="phủ định từng mệnh đề con của một hội">
+
+Phủ định của "$p$ và $q$" **không** phải "không $p$ và không $q$". Chẳng hạn phủ định của "$6$ chia hết cho $2$ và cho $4$" là "$6$ không chia hết cho $2$ **hoặc** không chia hết cho $4$" (đúng, vì $6$ không chia hết cho $4$). Đây là luật De Morgan ở bài sau: $\overline{pq} \equiv \overline{p} \vee \overline{q}$.
+
+</SaiLam>

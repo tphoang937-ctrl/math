@@ -1,0 +1,328 @@
+---
+mo_ta: Hàm mệnh đề và miền đúng; phép toán trên hàm mệnh đề ứng với phép toán trên miền đúng; lượng từ với mọi, tồn tại; phủ định mệnh đề có lượng từ; lượng từ lồng nhau và thứ tự lượng từ.
+thoi_luong: 60
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 2, Bài 3: hàm mệnh đề và lượng từ, tr. 51–57"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "7_Hàm mệnh đề và lượng từ / Lý thuyết.md"
+cap_nhat: 2026-12-06
+---
+
+import MienDung from '../../../../components/tuong-tac/co-so-toan/MienDung.tsx';
+
+## Trực giác
+
+Câu "$x > 3$" chưa đúng cũng chưa sai: nó có một **chỗ trống** $x$. Điền $x = 5$ được mệnh đề đúng, điền $x = 1$ được mệnh đề sai. Một câu có chỗ trống như vậy gọi là **hàm mệnh đề**; tập những giá trị điền vào làm câu đúng gọi là **miền đúng**.
+
+Có hai cách lấp chỗ trống mà không chọn một giá trị cụ thể:
+
+- "**Với mọi** $x$, …": khẳng định câu đúng với tất cả các giá trị (miền đúng là cả miền xác định).
+- "**Tồn tại** $x$, …": khẳng định câu đúng với ít nhất một giá trị (miền đúng khác rỗng).
+
+Phủ định của chúng rất tự nhiên trong đời thường: phủ định "mọi sinh viên đều đỗ" là "**có** sinh viên trượt", chứ không phải "mọi sinh viên đều trượt". Phủ định "có người biết lời giải" là "**không ai** biết lời giải".
+
+Định nghĩa giới hạn, liên tục, hội tụ ở các môn sau đều là những câu nhiều lượng từ lồng nhau ($\forall \varepsilon\ \exists \delta\ \forall x \ldots$). Đọc đúng, viết đúng phủ định và hiểu rằng **đổi thứ tự lượng từ làm đổi nghĩa** là kỹ năng cần luyện ngay từ bây giờ.
+
+## Minh hoạ tương tác
+
+**Một biến.** Mỗi chấm là một số nguyên trong miền; chấm tô xanh thuộc miền đúng. Chọn hàm mệnh đề và lượng từ để xem giá trị chân lí, kèm phản ví dụ (với $\forall$) hoặc nhân chứng (với $\exists$) được viền cam. Bật "Lấy phủ định": lượng từ đổi chiều, các chấm đổi màu, giá trị chân lí đảo. Chọn "Tự nhập…" để gõ hàm mệnh đề của riêng bạn.
+
+<MienDung client:visible menh_de="binh-phuong-nho" tu={-5} den={5} luong_tu="forall" />
+
+**Hai biến.** Ô $(x, y)$ tô xanh khi $P(x, y)$ đúng. Với $x + y = 0$: "$\forall x\, \exists y$" đúng vì **mỗi cột** có một ô xanh; bật "Đổi thứ tự" để được "$\exists y\, \forall x$": cần **một hàng** xanh toàn bộ, không có. Thử thêm $x < y$ và $x \le y$ trên các miền khác nhau.
+
+<MienDung client:visible che_do="hai-bien" menh_de="tong-bang-0" tu={-3} den={3} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hàm mệnh đề và miền đúng">
+
+Cho tập $X \ne \varnothing$. Một **hàm mệnh đề** (vị từ) $P(x)$ xác định trên $X$ là một câu chứa biến $x$ sao cho với mỗi $a \in X$, $P(a)$ là một mệnh đề.
+
+**Miền đúng** (miền chân lí) của $P(x)$ là tập
+$$E_{P(x)} = \{x \in X \mid P(x) \text{ đúng}\} \subset X.$$
+
+</DinhNghia>
+
+<TinhChat tieu_de="phép toán trên hàm mệnh đề và miền đúng">
+
+Các phép toán lôgic thực hiện trên hàm mệnh đề "từng điểm một": $\big(P \wedge Q\big)(x)$ là mệnh đề $P(x) \wedge Q(x)$, v.v. Với $P(x)$, $Q(x)$ cùng xác định trên $X$:
+$$E_{\overline{P}} = X \setminus E_P, \qquad E_{P \wedge Q} = E_P \cap E_Q, \qquad E_{P \vee Q} = E_P \cup E_Q, \qquad E_{P \Rightarrow Q} = (X \setminus E_P) \cup E_Q.$$
+
+Chẳng hạn $x \in E_{P \wedge Q}$ khi và chỉ khi $P(x)$ đúng và $Q(x)$ đúng, tức $x \in E_P$ và $x \in E_Q$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="lượng từ với mọi và tồn tại">
+
+Cho hàm mệnh đề $P(x)$ trên $X$.
+
+- Mệnh đề "$\forall x \in X,\ P(x)$" (đọc: với mọi $x$ thuộc $X$, $P(x)$) **đúng** khi $P(a)$ đúng với mọi $a \in X$, tức $E_{P(x)} = X$; sai trong trường hợp ngược lại.
+- Mệnh đề "$\exists x \in X,\ P(x)$" (đọc: tồn tại $x$ thuộc $X$ sao cho $P(x)$) **đúng** khi có ít nhất một $a \in X$ để $P(a)$ đúng, tức $E_{P(x)} \ne \varnothing$.
+- "$\exists!\, x \in X,\ P(x)$" (tồn tại duy nhất) đúng khi $E_{P(x)}$ có đúng một phần tử.
+
+Giáo trình và đề thi thường viết "$\forall x \in X \,/\, P(x)$" hay "$\forall x \in X : P(x)$"; các cách viết này cùng nghĩa.
+
+</DinhNghia>
+
+Một phần tử $a$ làm $P(a)$ sai là một **phản ví dụ** cho "$\forall x,\ P(x)$"; một phần tử $a$ làm $P(a)$ đúng là một **nhân chứng** cho "$\exists x,\ P(x)$". Biến $x$ đã bị lượng từ "buộc" nên mệnh đề không còn phụ thuộc $x$: "$\forall x \in \mathbb R,\ x^2 \ge 0$" và "$\forall t \in \mathbb R,\ t^2 \ge 0$" là cùng một mệnh đề.
+
+<DinhLy tieu_de="phủ định mệnh đề có lượng từ (De Morgan cho lượng từ)">
+
+$$\overline{\forall x \in X,\ P(x)} \equiv \exists x \in X,\ \overline{P(x)}, \qquad \overline{\exists x \in X,\ P(x)} \equiv \forall x \in X,\ \overline{P(x)}.$$
+
+**Chứng minh.** "$\forall x,\ P(x)$" sai $\iff E_P \ne X \iff$ có $a \in X$ với $a \notin E_P \iff$ có $a$ với $\overline{P(a)}$ đúng $\iff$ "$\exists x,\ \overline{P(x)}$" đúng. Đẳng thức thứ hai suy từ đẳng thức thứ nhất áp dụng cho $\overline{P}$ rồi lấy phủ định hai vế.
+
+</DinhLy>
+
+Với nhiều lượng từ, áp dụng định lý lần lượt từ trái sang phải: **mỗi lượng từ đổi chiều, còn phần cuối bị phủ định**. Ví dụ $\overline{\forall x\ \exists y\ P(x, y)} \equiv \exists x\ \forall y\ \overline{P(x, y)}$.
+
+<TinhChat tieu_de="thứ tự lượng từ">
+
+Với hàm mệnh đề hai biến $P(x, y)$ trên $X \times Y$:
+
+1. $\forall x\ \forall y\ P(x, y) \equiv \forall y\ \forall x\ P(x, y)$ và $\exists x\ \exists y\ P(x, y) \equiv \exists y\ \exists x\ P(x, y)$: hai lượng từ **cùng loại** đổi chỗ được.
+2. $\exists x\ \forall y\ P(x, y) \Rightarrow \forall y\ \exists x\ P(x, y)$ luôn đúng, nhưng chiều ngược lại nói chung **sai**: hai lượng từ khác loại không đổi chỗ được.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="tìm miền đúng">
+
+Tìm miền đúng của các hàm mệnh đề: (a) $P(x)$: "$x^2 - 3x + 2 \le 0$" trên $\mathbb R$ và trên $\mathbb Z$; (b) $Q(n)$: "$n$ là ước của $12$" trên $\mathbb N^*$.
+
+**Lời giải.**
+
+(a) $x^2 - 3x + 2 = (x - 1)(x - 2) \le 0 \iff 1 \le x \le 2$. Trên $\mathbb R$: $E_P = [1; 2]$. Trên $\mathbb Z$: $E_P = \{1, 2\}$. Cùng một câu, miền xác định khác nhau thì miền đúng khác nhau.
+
+(b) $E_Q = \{1, 2, 3, 4, 6, 12\}$.
+
+</ViDu>
+
+<ViDu tieu_de="giá trị chân lí của mệnh đề có lượng từ">
+
+Xét tính đúng sai: (a) $\forall x \in \mathbb R,\ x^2 \ge 0$; (b) $\exists x \in \mathbb Q,\ x^2 = 2$; (c) $\forall n \in \mathbb N,\ \exists m \in \mathbb N,\ m > n$; (d) $\exists m \in \mathbb N,\ \forall n \in \mathbb N,\ m > n$.
+
+**Lời giải.**
+
+(a) Đúng: bình phương một số thực không âm.
+
+(b) Sai: phương trình $x^2 = 2$ chỉ có nghiệm $\pm\sqrt 2$, đều vô tỉ (chứng minh ở bài các phương pháp chứng minh).
+
+(c) Đúng: với mỗi $n$ chọn $m = n + 1$. Nhân chứng $m$ **được phép phụ thuộc** $n$.
+
+(d) Sai: nếu có $m$ như vậy thì lấy $n = m$ được $m > m$, vô lý. Ở đây $m$ phải chọn **trước**, chung cho mọi $n$. (c) và (d) chỉ khác thứ tự lượng từ mà giá trị chân lí ngược nhau.
+
+</ViDu>
+
+<ViDu tieu_de="phủ định định nghĩa giới hạn">
+
+Hàm $f$ có giới hạn $0$ khi $x \to 0$ nếu
+$$\forall \varepsilon > 0,\ \exists \delta > 0,\ \forall x:\ \big(0 < |x| < \delta \Rightarrow |f(x)| < \varepsilon\big).$$
+Viết phủ định ("$f$ không có giới hạn $0$ khi $x \to 0$").
+
+**Lời giải.** Đổi chiều từng lượng từ, rồi phủ định phần cuối theo $\overline{p \Rightarrow q} \equiv p\,\overline{q}$:
+$$\exists \varepsilon > 0,\ \forall \delta > 0,\ \exists x:\ \big(0 < |x| < \delta \ \wedge\ |f(x)| \ge \varepsilon\big).$$
+Đọc thành lời: có một ngưỡng $\varepsilon$ sao cho dù $\delta$ nhỏ đến đâu vẫn có $x$ gần $0$ hơn $\delta$ mà $|f(x)|$ không nhỏ hơn $\varepsilon$. Lưu ý điều kiện "$\varepsilon > 0$", "$\delta > 0$" là miền của lượng từ nên **không** bị phủ định.
+
+</ViDu>
+
+<ViDu tieu_de="dùng miền đúng để xét lượng từ">
+
+Trên $X = \{1, 2, \ldots, 10\}$ cho $P(x)$: "$x$ chẵn" và $Q(x)$: "$x$ chia hết cho $3$". Xét tính đúng sai của "$\exists x \in X,\ P(x) \wedge Q(x)$" và "$\forall x \in X,\ P(x) \vee Q(x)$".
+
+**Lời giải.** $E_P = \{2, 4, 6, 8, 10\}$, $E_Q = \{3, 6, 9\}$.
+
+- $E_{P \wedge Q} = E_P \cap E_Q = \{6\} \ne \varnothing$ nên mệnh đề thứ nhất đúng (nhân chứng $x = 6$).
+- $E_{P \vee Q} = E_P \cup E_Q = \{2, 3, 4, 6, 8, 9, 10\} \ne X$ nên mệnh đề thứ hai sai (phản ví dụ $x = 1$).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Miền đúng của hàm mệnh đề $P(x)$: "$x^2 < 4$" trên $\mathbb Z$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $x^2 < 4 \iff -2 < x < 2$.
+
+**Bước 2.** Các số nguyên thoả mãn: $-1, 0, 1$. Vậy $E_P = \{-1, 0, 1\}$ có $3$ phần tử ($\pm 2$ không thuộc vì $4 < 4$ sai).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Phủ định của mệnh đề "$\forall x \in \mathbb R,\ x^2 + 1 > 0$" là
+
+<TracNghiem lua_chon={["∀x ∈ ℝ, x² + 1 ≤ 0", "∃x ∈ ℝ, x² + 1 ≤ 0", "∃x ∈ ℝ, x² + 1 > 0", "∃x ∈ ℝ, x² + 1 < 0"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Đổi $\forall$ thành $\exists$, giữ nguyên miền $\mathbb R$.
+
+**Bước 2.** Phủ định phần cuối: $\overline{x^2 + 1 > 0}$ là $x^2 + 1 \le 0$ (không phải $< 0$: phủ định của $>$ là $\le$).
+
+Vậy phủ định là "$\exists x \in \mathbb R,\ x^2 + 1 \le 0$", mệnh đề này sai (vì mệnh đề gốc đúng).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Mệnh đề nào **đúng**?
+
+<TracNghiem lua_chon={["∀x ∈ ℝ, x² > x", "∃x ∈ ℤ, 2x = 1", "∀x ∈ ℕ, ∃y ∈ ℕ, y = x + 1", "∃x ∈ ℕ, ∀y ∈ ℕ, y < x"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** "$\forall x \in \mathbb R,\ x^2 > x$" sai: phản ví dụ $x = 0$ ($0 > 0$ sai), hoặc $x = \tfrac12$.
+
+**Bước 2.** "$\exists x \in \mathbb Z,\ 2x = 1$" sai: nghiệm duy nhất $x = \tfrac12 \notin \mathbb Z$.
+
+**Bước 3.** "$\forall x \in \mathbb N,\ \exists y \in \mathbb N,\ y = x + 1$" đúng: với mỗi $x$, chọn $y = x + 1 \in \mathbb N$.
+
+**Bước 4.** "$\exists x \in \mathbb N,\ \forall y \in \mathbb N,\ y < x$" sai: với bất kỳ $x$, lấy $y = x$ thì $y < x$ sai.
+
+Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $X = \{0, 1, 2, \ldots, 8\}$ cho $P(x)$: "$x^2 - 5x + 6 = 0$" và $Q(x)$: "$x > 5$". Miền đúng của $P(x) \vee Q(x)$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \iff x \in \{2, 3\}$, nên $E_P = \{2, 3\}$.
+
+**Bước 2.** $E_Q = \{6, 7, 8\}$.
+
+**Bước 3.** $E_{P \vee Q} = E_P \cup E_Q = \{2, 3, 6, 7, 8\}$, có $5$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Viết phủ định của mệnh đề "$\exists x \in \mathbb R,\ x^2 - x + 1 = 0$" và cho biết mệnh đề phủ định đúng hay sai.
+
+<LoiGiai>
+
+**Bước 1 (phủ định).** $\overline{\exists x \in \mathbb R,\ x^2 - x + 1 = 0} \equiv \forall x \in \mathbb R,\ x^2 - x + 1 \ne 0$.
+
+**Bước 2 (xét đúng sai).** Tam thức $x^2 - x + 1$ có biệt thức $\Delta = 1 - 4 = -3 < 0$, nên không có nghiệm thực. Cụ thể $x^2 - x + 1 = \left(x - \tfrac12\right)^2 + \tfrac34 \ge \tfrac34 > 0$ với mọi $x \in \mathbb R$.
+
+**Kết luận.** Mệnh đề phủ định "$\forall x \in \mathbb R,\ x^2 - x + 1 \ne 0$" **đúng** (và mệnh đề gốc sai).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Dãy số $(a_n)$ hội tụ về $L$ nếu
+$$\forall \varepsilon > 0,\ \exists N \in \mathbb N,\ \forall n \ge N:\ |a_n - L| < \varepsilon.$$
+Viết phủ định của mệnh đề trên và diễn đạt bằng lời. Áp dụng: chứng tỏ dãy $a_n = (-1)^n$ không hội tụ về $1$.
+
+<LoiGiai>
+
+**Bước 1 (phủ định).** Đổi chiều cả ba lượng từ, phủ định phần cuối ($\overline{<}$ là $\ge$), giữ nguyên các miền "$\varepsilon > 0$", "$N \in \mathbb N$", "$n \ge N$":
+$$\exists \varepsilon > 0,\ \forall N \in \mathbb N,\ \exists n \ge N:\ |a_n - L| \ge \varepsilon.$$
+
+**Bước 2 (bằng lời).** Có một khoảng cách $\varepsilon$ sao cho dù đi xa tới đâu (mọi $N$), vẫn còn một số hạng $a_n$ phía sau ($n \ge N$) cách $L$ ít nhất $\varepsilon$.
+
+**Bước 3 (áp dụng).** Chọn $\varepsilon = 1$. Với mọi $N$, lấy $n = 2N + 1 \ge N$ (số lẻ) thì $a_n = -1$ và $|a_n - 1| = 2 \ge 1$. Mệnh đề phủ định đúng, nên $(-1)^n$ không hội tụ về $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $X = \{1, 2, 3, 4\}$ cho $P(x, y)$: "$x + y = 5$". Trong bốn mệnh đề sau có bao nhiêu mệnh đề đúng?
+$$\forall x\ \exists y\ P(x, y), \qquad \exists y\ \forall x\ P(x, y), \qquad \forall x\ \forall y\ P(x, y), \qquad \exists x\ \exists y\ P(x, y)$$
+(mọi biến chạy trên $X$).
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\forall x\ \exists y$: với mỗi $x \in X$ chọn $y = 5 - x$; khi $x = 1, 2, 3, 4$ thì $y = 4, 3, 2, 1 \in X$. **Đúng.**
+
+**Bước 2.** $\exists y\ \forall x$: cần một $y$ cố định với $x + y = 5$ cho mọi $x$; nhưng $x = 1$ buộc $y = 4$, còn $x = 2$ buộc $y = 3$. **Sai.**
+
+**Bước 3.** $\forall x\ \forall y$: phản ví dụ $x = y = 1$. **Sai.**
+
+**Bước 4.** $\exists x\ \exists y$: nhân chứng $x = 1, y = 4$. **Đúng.**
+
+Có $2$ mệnh đề đúng. (Kiểm bằng minh hoạ hai biến với $x + y = 0$ là tình huống tương tự.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $P(x, y)$ là hàm mệnh đề trên $X \times Y$. Chứng minh rằng mệnh đề $\exists x\ \forall y\ P(x, y) \Rightarrow \forall y\ \exists x\ P(x, y)$ luôn đúng, và chỉ ra một ví dụ cụ thể cho thấy chiều ngược lại có thể sai.
+
+<LoiGiai>
+
+**Bước 1 (chiều thuận).** Giả sử $\exists x\ \forall y\ P(x, y)$ đúng: có $x_0 \in X$ sao cho $P(x_0, y)$ đúng với mọi $y \in Y$.
+
+**Bước 2.** Lấy $y \in Y$ tuỳ ý. Theo bước 1, $P(x_0, y)$ đúng, nên $x = x_0$ là một nhân chứng cho $\exists x\ P(x, y)$. Vì $y$ tuỳ ý, $\forall y\ \exists x\ P(x, y)$ đúng.
+
+Như vậy khi giả thiết đúng thì kết luận đúng; khi giả thiết sai thì phép kéo theo tự động đúng. Mệnh đề luôn đúng.
+
+**Bước 3 (chiều ngược lại có thể sai).** Lấy $X = Y = \mathbb Z$, $P(x, y)$: "$x + y = 0$".
+- $\forall y\ \exists x\ P(x, y)$ đúng: với mỗi $y$, chọn $x = -y$.
+- $\exists x\ \forall y\ P(x, y)$ sai: nếu có $x_0$ với $x_0 + y = 0$ cho mọi $y$ thì $y = 0$ cho $x_0 = 0$ và $y = 1$ cho $x_0 = -1$, mâu thuẫn.
+
+Vậy $\forall y\ \exists x\ P(x, y) \Rightarrow \exists x\ \forall y\ P(x, y)$ sai với ví dụ này (giả thiết đúng, kết luận sai).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="phủ định mà không đổi lượng từ">
+
+Phủ định của "$\forall x,\ P(x)$" là "$\exists x,\ \overline{P(x)}$", **không** phải "$\forall x,\ \overline{P(x)}$". "Không phải ai cũng đỗ" khác hẳn "ai cũng trượt".
+
+</SaiLam>
+
+<SaiLam tieu_de="phủ định cả điều kiện của lượng từ">
+
+Trong "$\forall \varepsilon > 0, \ldots$", phần "$\varepsilon > 0$" cho biết $\varepsilon$ chạy trên tập nào. Phủ định là "$\exists \varepsilon > 0, \ldots$", không phải "$\exists \varepsilon \le 0, \ldots$".
+
+</SaiLam>
+
+<SaiLam tieu_de="tự ý đổi thứ tự hai lượng từ khác loại">
+
+"$\forall n\ \exists m:\ m > n$" (mỗi số có số lớn hơn) đúng; "$\exists m\ \forall n:\ m > n$" (có số lớn hơn mọi số) sai. Với $\forall\ \exists$, nhân chứng được phép phụ thuộc biến đứng trước; với $\exists\ \forall$ thì không.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên miền xác định">
+
+"$\exists x,\ 2x = 1$" đúng trên $\mathbb Q$ nhưng sai trên $\mathbb Z$. Luôn ghi rõ $x$ chạy trên tập nào; đổi miền có thể đổi giá trị chân lí.
+
+</SaiLam>
