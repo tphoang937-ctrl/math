@@ -1,0 +1,480 @@
+---
+mo_ta: Công thức hình thang và Simpson (đơn và tổng hợp) dựng từ đa thức nội suy; chứng minh sai số O(h²) và O(h⁴); chọn số đoạn chia theo sai số cho trước; công thức Simpson 3/8; ước lượng sai số kiểu Runge từ hai lưới.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 5, mục Numerical integration: trapezoid rule, Simpson's rule, composite rules"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 6 Numerical Integration, mục 6.2–6.5"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Integration, bài Elementary formulas và Composite rules"
+cap_nhat: 2026-12-07
+---
+
+import HinhThangSimpson from '../../../../components/tuong-tac/giai-tich-so/HinhThangSimpson.tsx';
+
+## Trực giác
+
+Phần lớn tích phân gặp trong thực tế không có nguyên hàm sơ cấp ($e^{-x^2}$, $\sqrt{1 + \cos^2 x}$), hoặc
+hàm chỉ được biết qua **bảng số đo** (vận tốc đo mỗi 2 giây, lưu lượng đo mỗi giờ). Ý tưởng chung: thay
+$f$ bằng một hàm dễ tích phân, cụ thể là **đa thức nội suy** qua vài mốc, rồi tích phân đa thức đó.
+
+- Nối hai mốc liền nhau bằng đoạn thẳng: miền dưới đồ thị thành các **hình thang**. Đó là công thức
+  hình thang.
+- Qua ba mốc liền nhau dựng một **cung parabol**: parabol ôm đường cong tốt hơn nhiều so với đoạn thẳng.
+  Đó là công thức Simpson.
+
+Chia đoạn $[a; b]$ thành $n$ phần bằng nhau, bước $h = (b - a)/n$. Điều quan trọng nhất cần nhớ là sai số
+**giảm theo luỹ thừa của $h$**: chia đôi $h$ thì sai số hình thang giảm khoảng 4 lần, sai số Simpson giảm
+khoảng 16 lần. Gần như không tốn thêm phép tính mà Simpson chính xác hơn hẳn.
+
+Trong khoa học dữ liệu, tích phân số có mặt ở nhiều chỗ: diện tích dưới đường ROC (AUC) tính bằng
+công thức hình thang trên các điểm (FPR, TPR); `numpy.trapezoid` và `scipy.integrate.simpson` tính
+kỳ vọng, hằng số chuẩn hoá của một mật độ, hay tích luỹ một đại lượng đo theo thời gian.
+
+## Minh hoạ tương tác
+
+Chọn ví dụ, chọn công thức và kéo thanh $n$. Vùng tô là diện tích xấp xỉ: hình thang (đoạn thẳng) hoặc
+cung parabol qua từng ba mốc. Có thể tự gõ hàm $f(x)$.
+
+- Với $\sin x$ trên $[0; \pi]$: tăng $n$ từ 4 lên 8, sai số hình thang giảm khoảng mấy lần? Simpson thì sao?
+- Đồ thị dưới: các chấm hình thang nằm trên đường dốc 2, các chấm Simpson trên đường dốc 4, cho đến khi
+  chạm mức làm tròn $10^{-15}$ của máy.
+- Chọn $x^3 - x$: Simpson cho đúng giá trị với mọi $n$. Chọn $\sqrt x$: bậc hội tụ tụt xuống vì $f''$
+  không bị chặn gần $0$.
+
+<HinhThangSimpson client:visible preset="sin" n={4} quy_tac="hinh-thang" />
+
+## Định nghĩa
+
+Ký hiệu $x_i = a + ih$, $y_i = f(x_i)$ với $i = 0, 1, \dots, n$ và $h = (b - a)/n$.
+
+### Công thức hình thang
+
+<DinhNghia tieu_de="công thức hình thang">
+
+Trên một đoạn $[x_0; x_1]$, thay $f$ bởi đa thức nội suy bậc nhất qua hai mốc:
+
+$$
+\int_{x_0}^{x_1} f(x)\,dx \approx \frac{h}{2}\,(y_0 + y_1) .
+$$
+
+Cộng trên $n$ đoạn con được **công thức hình thang tổng hợp**
+
+$$
+T_n = h\left(\frac{y_0 + y_n}{2} + y_1 + y_2 + \dots + y_{n-1}\right) .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="sai số công thức hình thang">
+
+Nếu $f \in C^2[a; b]$ thì tồn tại $\xi \in (a; b)$ sao cho
+
+$$
+\int_a^b f(x)\,dx - T_n = -\frac{(b - a)\,h^2}{12}\, f''(\xi) .
+$$
+
+Do đó với $M_2 = \max_{[a;b]} |f''|$ ta có $\left|\int_a^b f\,dx - T_n\right| \le \frac{M_2 (b - a)}{12}\, h^2$.
+
+</DinhLy>
+
+**Chứng minh.** Xét một đoạn $[x_0; x_1]$. Theo công thức sai số nội suy, với mỗi $x$ có $\eta_x$ sao cho
+$f(x) - P_1(x) = \frac{f''(\eta_x)}{2}(x - x_0)(x - x_1)$. Tích phân hai vế: vế trái là sai số của một
+hình thang. Hàm $(x - x_0)(x - x_1)$ **không đổi dấu** trên $[x_0; x_1]$ (luôn $\le 0$), và $x \mapsto f''(\eta_x)$
+liên tục (vì nó bằng $2(f - P_1)/((x - x_0)(x - x_1))$ ở trong đoạn), nên theo định lý giá trị trung bình
+cho tích phân có $\eta \in (x_0; x_1)$ với
+
+$$
+\int_{x_0}^{x_1} (f - P_1)\,dx = \frac{f''(\eta)}{2}\int_{x_0}^{x_1}(x - x_0)(x - x_1)\,dx = \frac{f''(\eta)}{2}\cdot\left(-\frac{h^3}{6}\right) = -\frac{h^3}{12} f''(\eta) .
+$$
+
+Cộng $n$ đoạn: sai số bằng $-\frac{h^3}{12}\sum_{i} f''(\eta_i) = -\frac{h^3 n}{12}\cdot\frac{1}{n}\sum_i f''(\eta_i)$.
+Trung bình cộng $\frac1n \sum f''(\eta_i)$ nằm giữa min và max của $f''$, nên theo định lý giá trị trung
+gian nó bằng $f''(\xi)$ với $\xi \in (a; b)$. Thay $nh = b - a$ được điều phải chứng minh. $\blacksquare$
+
+### Công thức Simpson
+
+<DinhNghia tieu_de="công thức Simpson">
+
+Trên $[x_0; x_2]$ (hai đoạn con), thay $f$ bởi parabol nội suy qua ba mốc:
+
+$$
+\int_{x_0}^{x_2} f(x)\,dx \approx \frac{h}{3}\,(y_0 + 4y_1 + y_2) .
+$$
+
+Với $n$ **chẵn**, ghép $n/2$ cặp đoạn được **công thức Simpson tổng hợp**
+
+$$
+S_n = \frac{h}{3}\Big[y_0 + y_n + 4(y_1 + y_3 + \dots + y_{n-1}) + 2(y_2 + y_4 + \dots + y_{n-2})\Big] .
+$$
+
+</DinhNghia>
+
+**Vì sao hệ số là 1, 4, 1.** Đổi biến $x = x_1 + th$, $t \in [-1; 1]$. Parabol qua ba mốc là
+$P_2 = y_0 \ell_0 + y_1 \ell_1 + y_2 \ell_2$ với $\ell_0 = t(t-1)/2$, $\ell_1 = 1 - t^2$, $\ell_2 = t(t+1)/2$.
+Tích phân trên $[-1; 1]$ lần lượt bằng $\frac13$, $\frac43$, $\frac13$; nhân với $h$ (do $dx = h\,dt$) được
+$\frac h3(y_0 + 4y_1 + y_2)$.
+
+<DinhLy tieu_de="sai số công thức Simpson">
+
+Simpson đúng cho mọi đa thức bậc $\le 3$ (dù chỉ dựng từ parabol). Nếu $f \in C^4[a; b]$ và $n$ chẵn thì có
+$\xi \in (a; b)$ sao cho
+
+$$
+\int_a^b f(x)\,dx - S_n = -\frac{(b - a)\,h^4}{180}\, f^{(4)}(\xi) ,
+$$
+
+nên $\left|\int_a^b f\,dx - S_n\right| \le \frac{M_4 (b - a)}{180}\, h^4$ với $M_4 = \max_{[a;b]} |f^{(4)}|$.
+
+</DinhLy>
+
+**Chứng minh.** *Đúng cho bậc 3:* trên $[-1; 1]$ (sau đổi biến), $t^3$ là hàm lẻ nên $\int_{-1}^1 t^3\,dt = 0$,
+còn công thức cho $\frac13[(-1)^3 + 4\cdot 0 + 1^3] = 0$. Công thức tuyến tính và đúng cho $1, t, t^2$
+(do dựng từ nội suy bậc 2), nên đúng cho mọi đa thức bậc $\le 3$.
+
+*Sai số:* trên $[x_0; x_2]$ lấy $H_3$ là đa thức bậc 3 nội suy $f$ tại $x_0, x_2$ và nội suy cả $f, f'$
+tại $x_1$ (nội suy Hermite). Simpson cho $H_3$ đúng tuyệt đối và $H_3$ trùng $f$ tại ba mốc, nên sai số
+Simpson của $f$ bằng $\int (f - H_3)\,dx$. Công thức sai số Hermite cho
+$f(x) - H_3(x) = \frac{f^{(4)}(\eta_x)}{24}(x - x_0)(x - x_1)^2(x - x_2)$. Hàm $(x - x_0)(x - x_1)^2(x - x_2)$
+không đổi dấu trên $[x_0; x_2]$, nên như trên có
+
+$$
+\int_{x_0}^{x_2}(f - H_3)\,dx = \frac{f^{(4)}(\eta)}{24}\int_{-h}^{h} (s + h)\,s^2\,(s - h)\,ds = \frac{f^{(4)}(\eta)}{24}\cdot\left(-\frac{4h^5}{15}\right) = -\frac{h^5}{90} f^{(4)}(\eta) .
+$$
+
+Cộng $n/2$ cặp đoạn và dùng định lý giá trị trung gian như với hình thang:
+$-\frac{h^5}{90}\cdot\frac n2 f^{(4)}(\xi) = -\frac{(b - a)h^4}{180} f^{(4)}(\xi)$. $\blacksquare$
+
+### Simpson 3/8 và quy tắc Runge
+
+<CongThuc tieu_de="các công thức cần nhớ">
+
+- Hình thang tổng hợp: sai số $-\dfrac{(b - a)h^2}{12} f''(\xi)$
+- Simpson tổng hợp ($n$ chẵn): sai số $-\dfrac{(b - a)h^4}{180} f^{(4)}(\xi)$
+- Simpson 3/8 trên ba đoạn con: $\displaystyle\int_{x_0}^{x_3} f\,dx \approx \dfrac{3h}{8}(y_0 + 3y_1 + 3y_2 + y_3)$
+- Simpson 3/8 tổng hợp ($n$ chia hết cho 3): sai số $-\dfrac{(b - a)h^4}{80} f^{(4)}(\xi)$
+- Quy tắc Runge cho hình thang: $I - T_{2n} \approx \dfrac{T_{2n} - T_n}{3}$
+- Quy tắc Runge cho Simpson: $I - S_{2n} \approx \dfrac{S_{2n} - S_n}{15}$
+
+</CongThuc>
+
+Simpson 3/8 dùng parabol bậc ba qua bốn mốc, cùng bậc chính xác (đúng cho bậc $\le 3$) nhưng hằng số sai số
+lớn hơn $\frac{1}{180}$. Nó hữu ích khi số đoạn chia **lẻ**: ghép Simpson trên phần chẵn và 3/8 trên ba
+đoạn cuối.
+
+<TinhChat tieu_de="quy tắc Runge">
+
+Vì $I - T_n \approx C h^2$ và $I - T_{2n} \approx C h^2/4$, trừ hai đẳng thức được
+$T_{2n} - T_n \approx \frac34 C h^2$, tức $I - T_{2n} \approx \frac{T_{2n} - T_n}{3}$. Lập luận tương tự
+với bậc 4 cho mẫu số $2^4 - 1 = 15$. Đây là cách ước lượng sai số **không cần biết $f''$, $f^{(4)}$**,
+dùng được cả khi $f$ chỉ cho bằng bảng. Cộng phần hiệu chỉnh vào là ý tưởng của bài
+<LienKetBai id="giai-tich-so/tich-phan-so/romberg" />.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="tính ln 2 bằng tích phân">
+
+Tính $\int_1^2 \frac{dx}{x} = \ln 2$ bằng hình thang và Simpson với $n = 4$, đánh giá sai số.
+
+**Lời giải.** $h = 0{,}25$, bảng giá trị $y = 1/x$:
+
+| $x$ | $1$ | $1{,}25$ | $1{,}5$ | $1{,}75$ | $2$ |
+|---|---|---|---|---|---|
+| $y$ | $1$ | $0{,}8$ | $0{,}666667$ | $0{,}571429$ | $0{,}5$ |
+
+$$
+T_4 = 0{,}25\left(\frac{1 + 0{,}5}{2} + 0{,}8 + 0{,}666667 + 0{,}571429\right) = 0{,}697024 .
+$$
+
+$$
+S_4 = \frac{0{,}25}{3}\big[1 + 0{,}5 + 4(0{,}8 + 0{,}571429) + 2\cdot 0{,}666667\big] = 0{,}693254 .
+$$
+
+Đánh giá: $f'' = 2/x^3$, $M_2 = 2$; $f^{(4)} = 24/x^5$, $M_4 = 24$ (đạt tại $x = 1$).
+
+- Hình thang: $\frac{2 \cdot 1}{12}\cdot 0{,}25^2 = 0{,}0104$; sai số thật $0{,}697024 - 0{,}693147 = 0{,}0039$.
+- Simpson: $\frac{24 \cdot 1}{180}\cdot 0{,}25^4 = 0{,}00052$; sai số thật $0{,}000107$.
+
+Cùng năm giá trị hàm, Simpson chính xác hơn khoảng 36 lần. Cả hai cận đều đúng nhưng hơi bi quan, vì
+$|f''|$, $|f^{(4)}|$ chỉ lớn gần $x = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="quãng đường từ bảng vận tốc">
+
+Vận tốc một xe (m/s) đo mỗi 2 giây:
+
+| $t$ (s) | $0$ | $2$ | $4$ | $6$ | $8$ | $10$ | $12$ |
+|---|---|---|---|---|---|---|---|
+| $v$ (m/s) | $0$ | $4{,}2$ | $7{,}9$ | $10{,}6$ | $12{,}4$ | $13{,}5$ | $14{,}0$ |
+
+Ước lượng quãng đường $s = \int_0^{12} v\,dt$.
+
+**Lời giải.** $h = 2$, $n = 6$ (chẵn, dùng được Simpson).
+
+$$
+T_6 = 2\left(\frac{0 + 14}{2} + 4{,}2 + 7{,}9 + 10{,}6 + 12{,}4 + 13{,}5\right) = 2\,(7 + 48{,}6) = 111{,}2 \text{ m} .
+$$
+
+$$
+S_6 = \frac23\big[0 + 14 + 4(4{,}2 + 10{,}6 + 13{,}5) + 2(7{,}9 + 12{,}4)\big] = \frac23 \cdot 167{,}8 = 111{,}87 \text{ m} .
+$$
+
+Không có công thức của $v$ nên không dùng được cận theo $M_2$. Đồ thị $v$ lõm nên hình thang nằm dưới
+đồ thị (dây cung nằm dưới cung lõm), $T_6$ là ước lượng thiếu, phù hợp với $T_6 < S_6$.
+
+</ViDu>
+
+<ViDu tieu_de="chọn số đoạn chia theo sai số">
+
+Cần bao nhiêu đoạn chia để tính $I = \int_0^1 e^{-x^2}dx$ với sai số không quá $10^{-4}$?
+
+**Lời giải.** Tính đạo hàm: $f'' = (4x^2 - 2)e^{-x^2}$, trên $[0; 1]$ có $|f''| \le 2$ (tại $x = 0$).
+$f^{(4)} = (16x^4 - 48x^2 + 12)e^{-x^2}$, có $|f^{(4)}| \le 12$ (tại $x = 0$; tại $x = 1$ chỉ là $20/e \approx 7{,}4$).
+
+- Hình thang: $\frac{2}{12}h^2 \le 10^{-4} \iff h \le 0{,}02449 \iff n \ge 40{,}8$. Chọn $n = 41$.
+- Simpson: $\frac{12}{180}h^4 \le 10^{-4} \iff h \le 0{,}1968 \iff n \ge 5{,}08$, $n$ chẵn nên chọn $n = 6$.
+
+Kiểm tra bằng máy với $I = 0{,}7468241$: $T_{41} = 0{,}7467877$ (sai số $3{,}6 \cdot 10^{-5}$),
+$S_6 = 0{,}7468304$ (sai số $6{,}3 \cdot 10^{-6}$). Simpson chỉ cần 7 giá trị hàm thay vì 42.
+
+</ViDu>
+
+<ViDu tieu_de="ước lượng sai số bằng hai lưới">
+
+Với $I = \int_0^1 e^{-x^2}dx$, máy cho $T_4 = 0{,}7429841$ và $T_8 = 0{,}7458656$. Ước lượng sai số của
+$T_8$ mà không dùng đạo hàm.
+
+**Lời giải.** Theo quy tắc Runge,
+$$
+I - T_8 \approx \frac{T_8 - T_4}{3} = \frac{0{,}0028815}{3} = 0{,}00096051 .
+$$
+
+Sai số thật là $0{,}7468241 - 0{,}7458656 = 0{,}00095852$: ước lượng gần như trùng. Cộng phần hiệu chỉnh
+được $T_8 + 0{,}00096051 = 0{,}7468261$, sai số chỉ còn $2 \cdot 10^{-6}$; số này đúng bằng $S_8$
+(xem bài tập 8).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính gần đúng $\int_0^1 \frac{dx}{1 + x^2}$ bằng công thức hình thang với $n = 4$ (làm tròn 6 chữ số
+thập phân).
+
+<DapSo gia_tri="0,782794" sai_so="0.000002" />
+
+<LoiGiai>
+
+**Bước 1.** $h = 0{,}25$; bảng $y = 1/(1 + x^2)$ tại $x = 0;\ 0{,}25;\ 0{,}5;\ 0{,}75;\ 1$:
+$1;\ 0{,}941176;\ 0{,}8;\ 0{,}64;\ 0{,}5$.
+
+**Bước 2.** $T_4 = 0{,}25\left(\frac{1 + 0{,}5}{2} + 0{,}941176 + 0{,}8 + 0{,}64\right) = 0{,}25 \cdot 3{,}131176 = 0{,}782794$.
+
+Giá trị đúng là $\pi/4 = 0{,}785398$; sai số khoảng $0{,}0026$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với cùng bảng số như bài 1, tính tích phân bằng công thức Simpson ($n = 4$), rồi suy ra giá trị gần đúng
+của $\pi$.
+
+<DapSo gia_tri="3,141569" sai_so="0.00001" />
+
+<LoiGiai>
+
+**Bước 1.** $S_4 = \frac{0{,}25}{3}\big[1 + 0{,}5 + 4(0{,}941176 + 0{,}64) + 2 \cdot 0{,}8\big] = \frac{0{,}25}{3}\cdot 9{,}424706 = 0{,}785392$.
+
+**Bước 2.** Vì $\int_0^1 \frac{dx}{1 + x^2} = \arctan 1 = \pi/4$, nên $\pi \approx 4 \cdot 0{,}785392 = 3{,}141569$
+(đúng 5 chữ số, so với $3{,}141593$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\int_0^2 (x^3 - x)\,dx$ bằng công thức Simpson với $n = 2$ và so với giá trị đúng. Giải thích kết quả.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $h = 1$, $f(0) = 0$, $f(1) = 0$, $f(2) = 6$. $S_2 = \frac13(0 + 4\cdot 0 + 6) = 2$.
+
+**Bước 2.** Giá trị đúng: $\left[\frac{x^4}{4} - \frac{x^2}{2}\right]_0^2 = 4 - 2 = 2$.
+
+**Bước 3.** Trùng nhau vì Simpson đúng cho mọi đa thức bậc $\le 3$: trong công thức sai số có
+$f^{(4)} \equiv 0$. Để so sánh, hình thang với $n = 2$ cho $T_2 = 1\cdot\left(\frac{0 + 6}{2} + 0\right) = 3$, sai $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho bảng giá trị của $f(x) = e^x$ (làm tròn 4 chữ số):
+
+| $x$ | $0$ | $0{,}5$ | $1$ | $1{,}5$ | $2$ |
+|---|---|---|---|---|---|
+| $y$ | $1$ | $1{,}6487$ | $2{,}7183$ | $4{,}4817$ | $7{,}3891$ |
+
+Tính $\int_0^2 e^x dx$ bằng hình thang và Simpson. Nhập kết quả Simpson (4 chữ số thập phân). Công thức
+nào cho kết quả gần giá trị đúng $e^2 - 1$ hơn?
+
+<DapSo gia_tri="6,3912" sai_so="0.0001" />
+
+<LoiGiai>
+
+**Bước 1.** $h = 0{,}5$. $T_4 = 0{,}5\left(\frac{1 + 7{,}3891}{2} + 1{,}6487 + 2{,}7183 + 4{,}4817\right) = 6{,}5216$.
+
+**Bước 2.** $S_4 = \frac{0{,}5}{3}\big[1 + 7{,}3891 + 4(1{,}6487 + 4{,}4817) + 2 \cdot 2{,}7183\big] = \frac{0{,}5}{3}\cdot 38{,}3473 = 6{,}3912$.
+
+**Bước 3.** $e^2 - 1 = 6{,}3891$. Sai số hình thang $0{,}13$, Simpson $0{,}002$: Simpson gần hơn nhiều.
+Hình thang cho ước lượng thừa vì $e^x$ lồi (dây cung nằm trên đồ thị), khớp với dấu của
+$-\frac{(b-a)h^2}{12}f''(\xi) < 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Cần chia $[0; 1]$ thành ít nhất bao nhiêu đoạn để công thức hình thang tính $\int_0^1 e^x dx$ với sai số
+không quá $10^{-4}$ (theo cận sai số)?
+
+<DapSo gia_tri="48" />
+
+<LoiGiai>
+
+**Bước 1.** $f'' = e^x$, $M_2 = \max_{[0;1]} e^x = e$.
+
+**Bước 2.** Đòi hỏi $\frac{e \cdot 1}{12}h^2 \le 10^{-4} \iff h \le \sqrt{12 \cdot 10^{-4}/e} = 0{,}02101$.
+
+**Bước 3.** $n = 1/h \ge 47{,}59$, nên $n = 48$.
+
+Kiểm tra: $\frac{e}{12 \cdot 48^2} = 9{,}83 \cdot 10^{-5} \le 10^{-4}$; sai số thật của $T_{48}$ là $6{,}2 \cdot 10^{-5}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm số đoạn chia $n$ nhỏ nhất để công thức Simpson tính $\ln 2 = \int_1^2 \frac{dx}{x}$ với sai số không
+quá $10^{-6}$ (theo cận sai số).
+
+<DapSo gia_tri="20" />
+
+<LoiGiai>
+
+**Bước 1.** $f^{(4)}(x) = 24/x^5$, $M_4 = 24$ (tại $x = 1$).
+
+**Bước 2.** $\frac{24 \cdot 1}{180}h^4 \le 10^{-6} \iff h^4 \le 7{,}5 \cdot 10^{-6} \iff h \le 0{,}05233$.
+
+**Bước 3.** $n \ge 1/0{,}05233 = 19{,}11$; $n$ phải chẵn nên $n = 20$.
+
+Kiểm tra: cận với $n = 20$ là $\frac{24}{180 \cdot 20^4} = 8{,}3 \cdot 10^{-7}$; sai số thật $1{,}9 \cdot 10^{-7}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một mô hình phân loại cho các điểm trên đường ROC (FPR, TPR):
+$(0; 0)$, $(0{,}25; 0{,}6)$, $(0{,}5; 0{,}8)$, $(0{,}75; 0{,}9)$, $(1; 1)$. Tính diện tích dưới đường cong (AUC)
+bằng hình thang và bằng Simpson. Nhập kết quả hình thang.
+
+<DapSo gia_tri="0,7" sai_so="0.0001" />
+
+<LoiGiai>
+
+**Bước 1.** Các hoành độ cách đều, $h = 0{,}25$, $n = 4$.
+
+**Bước 2.** Hình thang: $T_4 = 0{,}25\left(\frac{0 + 1}{2} + 0{,}6 + 0{,}8 + 0{,}9\right) = 0{,}25 \cdot 2{,}8 = 0{,}7$.
+
+**Bước 3.** Simpson: $S_4 = \frac{0{,}25}{3}\big[0 + 1 + 4(0{,}6 + 0{,}9) + 2 \cdot 0{,}8\big] = \frac{0{,}25}{3}\cdot 8{,}6 = 0{,}716667$.
+
+**Bước 4.** Đường ROC theo định nghĩa là đường gấp khúc nối các điểm, nên hình thang cho **đúng** diện tích
+dưới nó: AUC $= 0{,}7$ (đây là cách `sklearn.metrics.auc` tính). Simpson giả thiết đường cong trơn qua các
+điểm, cho số khác ($0{,}7167$); không dùng Simpson khi hàm thật sự tuyến tính từng khúc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng với mọi $n$, $\frac{4T_{2n} - T_n}{3} = S_{2n}$ (tổ hợp hai giá trị hình thang theo quy
+tắc Runge cho đúng công thức Simpson). Kiểm tra trên $\int_1^2 \frac{dx}{x}$ với $T_2 = 0{,}708333$ và
+$T_4 = 0{,}697024$; nhập giá trị $\frac{4T_4 - T_2}{3}$.
+
+<DapSo gia_tri="0,693254" sai_so="0.000002" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $h = (b - a)/(2n)$ là bước của lưới mịn, mốc $x_0, \dots, x_{2n}$. Lưới thô (bước $2h$)
+chỉ dùng các mốc chẵn:
+$T_n = 2h\left(\frac{y_0 + y_{2n}}{2} + y_2 + y_4 + \dots + y_{2n-2}\right)$.
+
+**Bước 2.** Lưới mịn: $T_{2n} = h\left(\frac{y_0 + y_{2n}}{2} + \sum_{\text{lẻ}} y_i + \sum_{\text{chẵn trong}} y_i\right)$.
+
+**Bước 3.** Tính $4T_{2n} - T_n$, nhóm theo loại mốc:
+- mốc đầu cuối: $4h\cdot\frac12 - 2h\cdot\frac12 = h$;
+- mốc lẻ: $4h$;
+- mốc chẵn bên trong: $4h - 2h = 2h$.
+
+Chia 3: $\frac{h}{3}\big[y_0 + y_{2n} + 4\sum_{\text{lẻ}} y_i + 2\sum_{\text{chẵn trong}} y_i\big] = S_{2n}$. $\blacksquare$
+
+**Bước 4.** Kiểm tra: $\frac{4 \cdot 0{,}697024 - 0{,}708333}{3} = \frac{2{,}079763}{3} = 0{,}693254$, trùng $S_4$ ở ví dụ 1.
+
+Ý nghĩa: khử số hạng $Ch^2$ trong khai triển sai số của hình thang làm bậc tăng từ 2 lên 4. Lặp lại ý
+này được phương pháp Romberg.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng Simpson với số đoạn lẻ">
+
+Simpson ghép từng **cặp** đoạn, nên $n$ phải chẵn (số mốc lẻ). Với bảng 6 mốc (5 đoạn) không áp dụng thẳng Simpson được;
+cách đúng là Simpson cho 2 đoạn đầu và Simpson 3/8 cho 3 đoạn cuối, hoặc dùng hình thang.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hệ số 4 và 2">
+
+Hệ số 4 thuộc mốc **chỉ số lẻ** (giữa mỗi cặp), hệ số 2 thuộc mốc **chẵn bên trong** (chung của hai cặp
+kề nhau). Kiểm tra nhanh: tổng các hệ số nhân $h/3$ phải bằng $b - a$, ví dụ $n = 4$: $1 + 4 + 2 + 4 + 1 = 12$
+và $\frac h3 \cdot 12 = 4h = b - a$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy max đạo hàm ở sai chỗ">
+
+$M_2$, $M_4$ là cực đại của $|f''|$, $|f^{(4)}|$ trên **cả đoạn**, không phải giá trị tại một đầu mút
+tuỳ ý. Với $e^{-x^2}$, $|f^{(4)}|$ lớn nhất tại $x = 0$ (bằng 12), không phải tại $x = 1$. Lấy nhầm giá trị
+nhỏ hơn làm $n$ quá ít và không bảo đảm sai số.
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn bảng số quá sớm">
+
+Cận sai số $O(h^4)$ của Simpson chỉ có nghĩa khi giá trị $y_i$ chính xác hơn mức đó. Bảng làm tròn 4 chữ số
+có sai số làm tròn tới $5\cdot 10^{-5}(b - a)$, không thể cho kết quả chính xác $10^{-6}$ dù chia mịn cỡ nào.
+
+</SaiLam>
