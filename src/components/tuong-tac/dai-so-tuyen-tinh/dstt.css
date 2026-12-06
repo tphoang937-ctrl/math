@@ -17,3 +17,12 @@
 .dstt-tu-lam { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
 .dstt-tu-lam label { display: flex; flex-direction: column; font-size: 0.9rem; }
 .dstt-tex-khoi { display: block; overflow-x: auto; }
+
+/* Chương 2: định thức */
+.dstt-mt td[data-to='dong'] { background: color-mix(in srgb, var(--chinh) 18%, transparent); }
+.dstt-mt td[data-to='xoa'] { color: var(--nhat); text-decoration: line-through; background: color-mix(in srgb, var(--xau) 10%, transparent); }
+.dstt-so-hang { padding-left: 1.4em; }
+.dstt-so-hang li { margin: 0.25em 0; }
+.dstt-so-hang button { font: inherit; text-align: left; background: none; border: 1px solid transparent; border-radius: 6px; padding: 0.15em 0.4em; cursor: pointer; color: inherit; }
+.dstt-so-hang button[aria-pressed='true'] { border-color: var(--nhan); background: color-mix(in srgb, var(--nhan) 12%, transparent); }
+.dstt-phan-bu { border-left: 3px solid var(--nhan); padding-left: 0.8em; margin-top: 0.5em; }
