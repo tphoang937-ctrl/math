@@ -1,6 +1,6 @@
 /** Bộ gộp danh mục nguồn: mỗi môn một file src/content/nguon/<mon>.yaml (+ tai-lieu.yaml dùng chung). */
 import { describe, expect, it } from 'vitest';
-import { mergeSources } from '../../src/lib/nguon.ts';
+import { mergeSources, nguonHienThi } from '../../src/lib/nguon.ts';
 
 const entry = (id: string, extra = '') => `- id: ${id}
   ten: "Tên ${id}.pdf"
@@ -49,5 +49,16 @@ describe('mergeSources', () => {
   });
   it('file rỗng hợp lệ', () => {
     expect(mergeSources({ 'giai-tich-1.yaml': '' })).toEqual({ entries: [], errors: [] });
+  });
+});
+
+describe('nguonHienThi', () => {
+  it('ẩn tài liệu loại đề thi khỏi mục Nguồn tham khảo (tên/ghi chú chứa thông tin đề), giữ thứ tự phần còn lại', () => {
+    const items = [
+      { tai_lieu: 'a', doc: { data: { loai: 'giao-trinh' } } },
+      { tai_lieu: 'b', doc: { data: { loai: 'de-thi' } } },
+      { tai_lieu: 'c', doc: { data: { loai: 'bai-tap' } } },
+    ];
+    expect(nguonHienThi(items).map((i) => i.tai_lieu)).toEqual(['a', 'c']);
   });
 });
