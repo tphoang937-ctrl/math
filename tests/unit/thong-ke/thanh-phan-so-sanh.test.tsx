@@ -9,7 +9,7 @@ import CapTruocSau from '../../../src/components/tuong-tac/thong-ke/CapTruocSau'
 import HaiNhom from '../../../src/components/tuong-tac/thong-ke/HaiNhom';
 import PhanTachPhuongSai from '../../../src/components/tuong-tac/thong-ke/PhanTachPhuongSai';
 
-const readout = (c: HTMLElement) => c.querySelector('.tt-readout')?.textContent ?? '';
+const readout = (c: Element) => c.querySelector('.tt-readout')?.textContent ?? '';
 
 describe('BangSPSS – các mẫu bảng so sánh trung bình', () => {
   it('paired-t, independent-t, anova', () => {
