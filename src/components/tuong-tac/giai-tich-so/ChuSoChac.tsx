@@ -1,0 +1,82 @@
+import { useState } from 'preact/hooks';
+import { Plot, Segment, Point, Slider, Toggle, Demo, HBand } from '../core';
+import { fmt } from '../../../lib/math/format';
+import { chuSoChac } from './lib/sai-so';
+
+const LA_SO = /^[+-]?\d+([.,]\d+)?$/;
+
+/**
+ * Chữ số chắc: nhập số gần đúng a và giới hạn sai số Δa; mỗi chữ số được tô
+ * "chắc" (Δa ≤ ω·10^k) hoặc "không chắc"; hình vẽ khoảng [a − Δa, a + Δa] chứa số đúng.
+ */
+export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string; delta?: number }) {
+  const [chuoi, setChuoi] = useState(a);
+  const [d, setD] = useState(delta);
+  const [rong, setRong] = useState(false);
+  const hopLe = LA_SO.test(chuoi.trim());
+  const giaTri = hopLe ? Number(chuoi.trim().replace(',', '.')) : NaN;
+  const kq = hopLe ? chuSoChac(chuoi, d, rong ? 1 : 0.5) : null;
+  const chuoiHienThi = chuoi.trim().replace('.', ',');
+  // khung nhìn: rộng gấp 4 khoảng sai số, có ít nhất hai vạch
+  const r = Math.max(d, 1e-12) * 4;
+  const vx: [number, number] = [giaTri - r, giaTri + r];
+
+  return (
+    <Demo
+      title="Chữ số chắc của một số gần đúng"
+      controls={
+        <>
+          <label class="tt-number">
+            <span>Số gần đúng a</span>
+            <input type="text" inputMode="decimal" value={chuoi} onInput={(e) => setChuoi((e.target as HTMLInputElement).value)} />
+          </label>
+          <Slider label="Giới hạn sai số Δa" value={d} min={1e-6} max={10} log onChange={setD} format={(v) => fmt(v, 6)} />
+          <Toggle label="Nghĩa rộng (ω = 1 thay cho ω = 1/2)" checked={rong} onChange={setRong} />
+        </>
+      }
+      readout={
+        kq ? (
+          <>
+            <p class="gts-chu-so" aria-label="Các chữ số có nghĩa">
+              {kq.chuSo.map((c, i) => (
+                <span
+                  key={i}
+                  data-chu-so={c.d}
+                  data-chac={c.chac ? '1' : '0'}
+                  title={`hàng 10^${c.hang}: ${c.chac ? 'chắc' : 'không chắc'} (so Δa với ${fmt((rong ? 1 : 0.5) * 10 ** c.hang, 8)})`}
+                  style={{
+                    fontFamily: 'var(--font-mono, monospace)',
+                    fontSize: '1.4em',
+                    padding: '0 0.12em',
+                    borderBottom: c.chac ? '3px solid var(--tt-tot, #15803d)' : '3px dashed var(--tt-xau, #b91c1c)',
+                    color: c.chac ? 'inherit' : 'var(--tt-xau, #b91c1c)',
+                  }}
+                >
+                  {c.d}
+                </span>
+              ))}
+            </p>
+            <p>
+              Số đúng nằm trong [{fmt(giaTri - d, 8)}; {fmt(giaTri + d, 8)}]. Số chữ số có nghĩa: {kq.chuSo.length}; số chữ số chắc:{' '}
+              <strong data-ket-qua="so-chu-so-chac">{kq.soChuSoChac}</strong>. Sai số tương đối giới hạn δa = Δa/|a| ≈{' '}
+              {giaTri !== 0 ? `${fmt((100 * d) / Math.abs(giaTri), 4)}%` : 'không xác định'}.
+            </p>
+          </>
+        ) : (
+          <p>Nhập một số thập phân (ví dụ 3,1416 hoặc 0.0523).</p>
+        )
+      }
+      note={`Chữ số ở hàng 10^k là chắc khi Δa ≤ ω·10^k. Gạch liền: chắc; gạch đứt: không chắc. Đang xét số ${chuoiHienThi}.`}
+    >
+      {kq ? (
+        <Plot x={vx} y={[-1, 1]} height={140} grid={false} label={`Khoảng chứa số đúng quanh a = ${chuoiHienThi}`} yLabel="">
+          <HBand y0={-0.25} y1={0.25} tone="nhat" />
+          <Segment from={[giaTri - d, 0]} to={[giaTri + d, 0]} tone="tot" width={8} />
+          <Point x={giaTri} y={0} tone="chinh" label={`a = ${chuoiHienThi}`} />
+        </Plot>
+      ) : (
+        <svg role="img" aria-label="Chưa có số hợp lệ" viewBox="0 0 640 40" />
+      )}
+    </Demo>
+  );
+}
