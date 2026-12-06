@@ -7,6 +7,9 @@ import { getCollection } from 'astro:content';
 import { MUC_DO } from '../../lib/levels';
 import { soCuaId } from '../../lib/thuc-chien';
 import CauThi from './CauThi.astro';
+import { anchorCauThi } from '../../lib/on-tap';
+import { TOI_THIEU } from '../../lib/rehype-chia-tab';
+import { TEN_MUC_DO } from '../../lib/levels';
 interface Props {
   /** id bài; mặc định lấy từ URL trang bài học */
   bai?: string;
@@ -19,7 +22,22 @@ const list = (await getCollection('cauThi', (c) => c.data.bai.includes(lesson)))
 <div class="thuc-chien">
   {list.length === 0 ? (
     <p class="trong">Chưa có câu Thực chiến nào gắn với bài này.</p>
-  ) : (
+  ) : list.length < TOI_THIEU ? (
     list.map((c, i) => <CauThi cau={c} stt={i + 1} />)
+  ) : (
+    // chia tab theo từng câu, cùng khuôn với src/lib/rehype-chia-tab.ts (bộ điều khiển: src/lib/tab.ts)
+    <div class="chia-tab" data-chia-tab="thuc-chien">
+      <div class="thanh-tab" data-thanh-tab hidden>
+        <div class="ds-tab" data-ds-tab data-nhan="Các câu Thực chiến">
+          {list.map((c, i) => (
+            <button type="button" data-tab={anchorCauThi(c.id)} aria-controls={`tab-thuc-chien-${anchorCauThi(c.id)}`} title={TEN_MUC_DO[c.data.muc]}>Câu {i + 1}</button>
+          ))}
+        </div>
+        <button type="button" class="hien-tat-ca" data-hien-tat-ca>Hiện tất cả</button>
+      </div>
+      {list.map((c, i) => (
+        <div class="o-tab" id={`tab-thuc-chien-${anchorCauThi(c.id)}`} data-o-tab={anchorCauThi(c.id)}><CauThi cau={c} stt={i + 1} /></div>
+      ))}
+    </div>
   )}
 </div>

@@ -9,6 +9,7 @@ import NguonThamKhao from '../../components/bai-hoc/NguonThamKhao.astro';
 import LessonStatus from '../../components/bai-hoc/LessonStatus';
 import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
 import MucLuc from '../../components/bai-hoc/MucLuc.astro';
+import ChiaTab from '../../components/bai-hoc/ChiaTab.astro';
 import { getCollection } from 'astro:content';
 import { ID_NGUON, type MucLuc as MucLucMuc } from '../../lib/muc-luc';
 
@@ -97,5 +98,6 @@ const after = dependents(lessons, lesson.id);
     </footer>
   </article>
   </div>
+  {entry && <ChiaTab bai={lesson.id} />}
   <TienDoClient />
 </Base>

@@ -286,3 +286,19 @@ Một cơ chế: `:root { color-scheme: light dark }` theo hệ thống; ngườ
 - **Lời giải** `<LoiGiai>`: nút "Hiện/Ẩn lời giải" cao 44px, có `aria-expanded`, mở mượt (tắt khi giảm chuyển động), chạy cả khi không có JavaScript.
 - **Minh hoạ** dựng bằng `Demo` của lõi: khung bề mặt nâng, nhãn nhỏ "Tương tác" trên tiêu đề.
 - **Cuối bài** (tự sinh): nút Đánh dấu đã học, "Bài này mở đường cho", thẻ Bài trước / Bài sau.
+
+### Tab trong mục dài (tự sinh)
+
+Để người học không bị ngợp, các mục dài được chia thành tab lúc build (`src/lib/rehype-chia-tab.ts`), bài viết không phải sửa:
+
+| Mục | Chia theo | Điều kiện |
+|---|---|---|
+| `## Bài tập` | mức độ (`muc` của `<BaiTap>`), nhãn kèm số bài | mục chỉ gồm các `<BaiTap>`, ≥ 3 bài, ≥ 2 mức |
+| `## Ví dụ` | từng `<ViDu>` ("Ví dụ 1, 2…") | ≥ 3 ví dụ |
+| `## Định nghĩa` | mục con `###` (nhãn là chữ của đầu mục) | ≥ 3 mục con |
+| `## Thực chiến` | từng câu ("Câu 1, 2…", `ThucChien.astro`) | ≥ 3 câu |
+
+- Đoạn đứng trước phần tử đầu tiên của mục (mở đầu, hộp định nghĩa chung) luôn hiện ở trên thanh tab. Muốn một mục **không** bị chia: chèn một đoạn văn hoặc `###` xen giữa các `<BaiTap>` (mục Bài tập), hoặc viết ít hơn 3 phần tử.
+- Không có JavaScript hoặc khi in: mọi phần tử hiện đầy đủ. Có nút "Hiện tất cả" để đọc một mạch, nút "Tiếp: …" cuối mỗi ô.
+- Id neo không đổi; liên kết sâu (`#bt-3`, `#ten-muc-con`) và thanh mục lục tự mở đúng tab. Tab đang chọn được nhớ theo bài (`localStorage` khoá `math-tab`).
+- Bộ điều khiển phía trình duyệt: `src/lib/tab.ts` (WAI-ARIA tablist, mũi tên trái/phải, Home/End). Ô ẩn bằng `hidden`: trạng thái bên trong (lời giải đang mở, đáp số đã nhập, minh hoạ) không mất khi chuyển tab.
