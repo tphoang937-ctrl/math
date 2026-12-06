@@ -1,0 +1,464 @@
+---
+mo_ta: Toán tử tuyến tính liên tục khi và chỉ khi bị chặn; chuẩn toán tử là hệ số khuếch đại lớn nhất. Ma trận như toán tử (chuẩn 1, 2, ∞ và giá trị kỳ dị), số điều kiện và độ nhạy của hệ Ax = b; toán tử nhân, toán tử tích phân, phiếm hàm giá trị tại điểm trên C[a, b]; đạo hàm không bị chặn; chuỗi Neumann.
+thoi_luong: 95
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 2, mục 2.6–2.10 (toán tử tuyến tính, toán tử bị chặn và liên tục, phiếm hàm, không gian các toán tử); Chương 7, mục 7.3 (chuỗi Neumann)"
+cap_nhat: 2026-12-06
+---
+
+import AnhHinhCauMaTran from '../../../../components/tuong-tac/giai-tich-ham/AnhHinhCauMaTran.astro';
+
+## Trực giác
+
+Một ma trận $A$ cỡ $2 \times 2$ biến hình tròn đơn vị thành một elip. Có vectơ bị kéo dài nhiều, có vectơ bị co lại. **Hệ số khuếch đại lớn nhất** $\max_{x \ne 0} \frac{\|Ax\|}{\|x\|}$ là bán trục lớn của elip; đó là **chuẩn toán tử** $\|A\|$. Nó trả lời câu hỏi thực tế: nếu đầu vào sai lệch một lượng $\delta$ thì đầu ra sai lệch tối đa bao nhiêu? Đáp số: $\|A\|\,\delta$, vì $\|Ax - Ax'\| = \|A(x - x')\| \le \|A\|\,\|x - x'\|$.
+
+Trong học máy, câu hỏi này xuất hiện ở nhiều nơi. Một lớp tuyến tính $x \mapsto Wx$ của mạng nơ-ron có hằng số Lipschitz đúng bằng $\|W\|_2$ (giá trị kỳ dị lớn nhất); kỹ thuật **chuẩn hoá phổ** chia $W$ cho $\|W\|_2$ để mạng không khuếch đại nhiễu. Khi giải $Ax = b$ (hồi quy, bình phương tối thiểu), độ nhạy của nghiệm theo sai số dữ liệu đo bằng **số điều kiện** $\kappa(A) = \|A\|\,\|A^{-1}\|$.
+
+Trong không gian hữu hạn chiều, mọi ánh xạ tuyến tính đều có hệ số khuếch đại hữu hạn. Trong không gian hàm thì không: phép lấy đạo hàm biến hàm $\sin(nt)$ (độ lớn 1) thành $n\cos(nt)$ (độ lớn $n$), khuếch đại vô hạn. Vì vậy trong giải tích hàm, "tuyến tính" chưa đủ; cần thêm "**bị chặn**".
+
+### Nhắc lại cần dùng
+
+Ánh xạ tuyến tính, hạt nhân, ảnh (<LienKetBai id="dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh" />); giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \cdots$ của ma trận và $\|Ax\|_2 \le \sigma_1\|x\|_2$ (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />); không gian định chuẩn, chuẩn tương đương, không gian Banach, chuỗi hội tụ tuyệt đối trong không gian Banach (<LienKetBai id="giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach" />).
+
+## Minh hoạ tương tác
+
+Chọn chuẩn $p = 1, 2, \infty$ và chỉnh các phần tử của $A$. Vùng tô là ảnh của hình cầu đơn vị; đường đứt đỏ là hình cầu (cùng chuẩn) bán kính $\|A\|_p$, luôn ôm sát ảnh. Xoay góc của $x$ để tìm hướng bị khuếch đại nhiều nhất. Đặt $a_{22} = 3$ rồi kéo $a_{11}$ dần tới $2$: định thức $a_{11}a_{22} - 6$ tiến về 0, ảnh dẹt dần thành đoạn thẳng, số điều kiện tăng vọt.
+
+<AnhHinhCauMaTran matran={[[1, 2], [3, 4]]} />
+
+## Định nghĩa
+
+Trong cả bài, $X, Y$ là các không gian định chuẩn trên cùng trường $\mathbb{K}$; ta thường viết $\|\cdot\|$ cho chuẩn của cả $X$ và $Y$ khi không gây nhầm lẫn. Ánh xạ tuyến tính giữa các không gian định chuẩn thường gọi là **toán tử**; toán tử vào $\mathbb{K}$ gọi là **phiếm hàm**.
+
+### Liên tục và bị chặn
+
+<DinhNghia tieu_de="toán tử tuyến tính bị chặn">
+
+Toán tử tuyến tính $A : X \to Y$ là **bị chặn** nếu có hằng số $C \ge 0$ sao cho
+
+$$
+\|Ax\| \le C\,\|x\| \qquad \text{với mọi } x \in X .
+$$
+
+</DinhNghia>
+
+"Bị chặn" ở đây nghĩa là biến tập bị chặn thành tập bị chặn, **không** phải ảnh của cả $X$ bị chặn (ảnh của $X$ là một không gian con, chỉ bị chặn khi bằng $\{0\}$).
+
+<DinhLy tieu_de="liên tục, liên tục tại 0 và bị chặn là một">
+
+Với $A : X \to Y$ tuyến tính, ba điều sau tương đương:
+
+1. $A$ liên tục trên $X$;
+2. $A$ liên tục tại $0$;
+3. $A$ bị chặn.
+
+Khi đó $A$ còn liên tục đều (Lipschitz với hằng số $C$).
+
+</DinhLy>
+
+**Chứng minh.** (1) ⇒ (2) hiển nhiên.
+
+(2) ⇒ (3). Với $\varepsilon = 1$, có $\delta > 0$ sao cho $\|x\| \le \delta \Rightarrow \|Ax\| = \|Ax - A0\| \le 1$. Với $x \ne 0$ bất kỳ, vectơ $z = \frac{\delta}{\|x\|}x$ có $\|z\| = \delta$, nên $\|Az\| \le 1$. Do tuyến tính, $\|Ax\| = \frac{\|x\|}{\delta}\|Az\| \le \frac1\delta\|x\|$. Vậy $C = \frac1\delta$.
+
+(3) ⇒ (1). $\|Ax - Ax'\| = \|A(x - x')\| \le C\|x - x'\|$: Lipschitz, nên liên tục (đều). $\blacksquare$
+
+Chỉ cần **cộng tính** $A(x + y) = Ax + Ay$ là đủ để "liên tục tại 0 kéo theo liên tục khắp nơi" (một câu Thực chiến của bài): $Ax_n - Ax = A(x_n - x)$ và $x_n - x \to 0$.
+
+<DinhLy tieu_de="không gian hữu hạn chiều">
+
+Nếu $\dim X < \infty$ thì mọi toán tử tuyến tính $A : X \to Y$ đều bị chặn.
+
+</DinhLy>
+
+**Chứng minh.** Chọn cơ sở $e_1, \ldots, e_n$ của $X$, $x = \sum \xi_i e_i$. Theo bài Không gian định chuẩn, chuẩn của $X$ tương đương với $\|x\|_* = \sum|\xi_i|$: có $c > 0$ để $\|x\|_* \le \frac1c\|x\|$. Khi đó $\|Ax\| = \big\|\sum \xi_i Ae_i\big\| \le \max_i\|Ae_i\| \cdot \|x\|_* \le \frac{\max_i\|Ae_i\|}{c}\|x\|$. $\blacksquare$
+
+### Chuẩn toán tử
+
+<DinhNghia tieu_de="chuẩn toán tử">
+
+Với $A : X \to Y$ tuyến tính bị chặn (và $X \ne \{0\}$),
+
+$$
+\|A\| = \sup_{x \ne 0}\frac{\|Ax\|}{\|x\|} = \sup_{\|x\| \le 1}\|Ax\| = \sup_{\|x\| = 1}\|Ax\| .
+$$
+
+Đây là hằng số $C$ **nhỏ nhất** thoả $\|Ax\| \le C\|x\|$ với mọi $x$. Tập $L(X, Y)$ các toán tử tuyến tính bị chặn từ $X$ vào $Y$ là một không gian vectơ, và $\|\cdot\|$ là một chuẩn trên nó.
+
+</DinhNghia>
+
+**Vì sao ba biểu thức bằng nhau.** Với $x \ne 0$, $\frac{\|Ax\|}{\|x\|} = \big\|A\frac{x}{\|x\|}\big\|$ và $\frac{x}{\|x\|}$ có chuẩn 1, nên sup thứ nhất bằng sup thứ ba. Sup thứ ba $\le$ sup thứ hai (tập lớn hơn), và với $0 < \|x\| \le 1$: $\|Ax\| \le \frac{\|Ax\|}{\|x\|}$, nên sup thứ hai $\le$ sup thứ nhất. **Là chuẩn:** $\|A\| = 0$ thì $Ax = 0$ với mọi $x$; $\|\lambda A\| = |\lambda|\|A\|$ hiển nhiên; $\|(A + B)x\| \le \|Ax\| + \|Bx\| \le (\|A\| + \|B\|)\|x\|$.
+
+<TinhChat tieu_de="của chuẩn toán tử">
+
+1. $\|Ax\| \le \|A\|\,\|x\|$ với mọi $x$.
+2. Nếu $B \in L(X, Y)$, $A \in L(Y, Z)$ thì $AB \in L(X, Z)$ và $\|AB\| \le \|A\|\,\|B\|$; đặc biệt $\|A^n\| \le \|A\|^n$.
+3. Nếu $Y$ là Banach thì $L(X, Y)$ là Banach. Đặc biệt $X^* = L(X, \mathbb{K})$ (**không gian đối ngẫu**, các phiếm hàm tuyến tính liên tục) luôn là Banach.
+
+</TinhChat>
+
+**Chứng minh.** (1) Theo định nghĩa sup. (2) $\|ABx\| \le \|A\|\,\|Bx\| \le \|A\|\,\|B\|\,\|x\|$.
+
+(3) Lấy $(A_n)$ Cauchy trong $L(X, Y)$. Với mỗi $x$, $\|A_nx - A_mx\| \le \|A_n - A_m\|\,\|x\|$, nên $(A_nx)$ Cauchy trong $Y$, hội tụ về một phần tử gọi là $Ax$. $A$ tuyến tính vì giới hạn bảo toàn phép cộng và nhân số. Cho $\varepsilon > 0$, chọn $N$ để $\|A_n - A_m\| < \varepsilon$ khi $m, n \ge N$; cố định $n \ge N$, $x$, cho $m \to \infty$: $\|A_nx - Ax\| \le \varepsilon\|x\|$. Suy ra $A_n - A$ bị chặn, nên $A = A_n - (A_n - A) \in L(X, Y)$, và $\|A_n - A\| \le \varepsilon$ khi $n \ge N$. $\blacksquare$
+
+### Ma trận như toán tử
+
+Ma trận $A \in \mathbb{R}^{m \times n}$ là toán tử $\mathbb{R}^n \to \mathbb{R}^m$. Chuẩn toán tử phụ thuộc vào chuẩn chọn ở hai đầu; với cùng chuẩn $p$ ở hai đầu, ký hiệu $\|A\|_p$.
+
+<DinhLy tieu_de="chuẩn 1, ∞ và 2 của ma trận">
+
+1. $\|A\|_1 = \max_j \sum_i |a_{ij}|$ (tổng **cột** lớn nhất).
+2. $\|A\|_\infty = \max_i \sum_j |a_{ij}|$ (tổng **hàng** lớn nhất).
+3. $\|A\|_2 = \sigma_1$, giá trị kỳ dị lớn nhất, bằng căn của trị riêng lớn nhất của $A^TA$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Gọi $a_j$ là cột $j$ và $M = \max_j\|a_j\|_1$. Với mọi $x$: $\|Ax\|_1 = \big\|\sum_j x_ja_j\big\|_1 \le \sum_j|x_j|\,\|a_j\|_1 \le M\|x\|_1$. Dấu bằng: chọn $j_0$ đạt max và $x = e_{j_0}$ thì $\|Ax\|_1 = \|a_{j_0}\|_1 = M$, $\|x\|_1 = 1$.
+
+(2) Bài tập 8.
+
+(3) $\|Ax\|_2^2 = x^TA^TAx$. Ma trận $A^TA$ đối xứng, nửa xác định dương, có cơ sở trực chuẩn vectơ riêng $v_1, \ldots, v_n$ với trị riêng $\sigma_1^2 \ge \cdots \ge \sigma_n^2 \ge 0$. Viết $x = \sum c_iv_i$: $\|Ax\|_2^2 = \sum\sigma_i^2c_i^2 \le \sigma_1^2\sum c_i^2 = \sigma_1^2\|x\|_2^2$, dấu bằng tại $x = v_1$. $\blacksquare$
+
+Trên minh hoạ: với $p = 2$ ảnh của hình tròn là elip, $\|A\|_2$ là bán trục lớn; với $p = 1$ và $p = \infty$ ảnh là hình bình hành, hình cầu bán kính $\|A\|_p$ chạm ảnh tại ảnh của một **đỉnh** (với $p = 1$, đỉnh là $\pm e_j$, đúng như chứng minh).
+
+### Số điều kiện
+
+<DinhNghia tieu_de="số điều kiện">
+
+Với $A$ vuông khả nghịch, $\kappa(A) = \|A\|\,\|A^{-1}\|$ (theo một chuẩn toán tử đã chọn). Luôn có $\kappa(A) \ge \|AA^{-1}\| = \|I\| = 1$. Với chuẩn 2: $\kappa_2(A) = \sigma_1 / \sigma_n$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="độ nhạy của nghiệm">
+
+Cho $Ax = b$ với $b \ne 0$ và $A(x + \delta x) = b + \delta b$. Khi đó
+
+$$
+\frac{\|\delta x\|}{\|x\|} \le \kappa(A)\,\frac{\|\delta b\|}{\|b\|} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Trừ hai phương trình: $A\,\delta x = \delta b$, nên $\|\delta x\| = \|A^{-1}\delta b\| \le \|A^{-1}\|\,\|\delta b\|$. Từ $b = Ax$: $\|b\| \le \|A\|\,\|x\|$, tức $\frac{1}{\|x\|} \le \frac{\|A\|}{\|b\|}$. Nhân hai bất đẳng thức. $\blacksquare$
+
+<LuuY tieu_de="số điều kiện trong học máy">
+
+Bình phương tối thiểu giải phương trình chuẩn $X^TX\,w = X^Ty$, và $\kappa_2(X^TX) = \kappa_2(X)^2$: hai đặc trưng gần cộng tuyến làm $\sigma_n$ rất nhỏ, nghiệm $w$ nhảy loạn theo nhiễu. Hồi quy ridge giải $(X^TX + \lambda I)w = X^Ty$, với $\kappa_2 = \frac{\sigma_1^2 + \lambda}{\sigma_n^2 + \lambda}$: thêm $\lambda$ là "nắn" số điều kiện. Gradient descent trên hàm bậc hai $\frac12\|Xw - y\|^2$ hội tụ chậm cỡ $\kappa_2(X^TX)$ bước; chuẩn hoá đặc trưng (đưa các cột về cùng thang đo) cũng là để giảm số điều kiện.
+
+</LuuY>
+
+### Toán tử trên không gian hàm
+
+Trong mục này $C[a, b]$ luôn mang chuẩn sup $\|x\| = \max|x(t)|$.
+
+<DinhLy tieu_de="toán tử nhân">
+
+Cho $\varphi \in C[a, b]$. Toán tử $(Mx)(t) = \varphi(t)x(t)$ thuộc $L(C[a, b])$ và $\|M\| = \|\varphi\| = \max_{[a,b]}|\varphi(t)|$.
+
+</DinhLy>
+
+**Chứng minh.** $Mx$ liên tục (tích hai hàm liên tục), $M$ tuyến tính. $|\varphi(t)x(t)| \le \|\varphi\|\,\|x\|$ với mọi $t$, nên $\|Mx\| \le \|\varphi\|\,\|x\|$ và $\|M\| \le \|\varphi\|$. Với $x \equiv 1$ ($\|x\| = 1$): $\|Mx\| = \|\varphi\|$, nên $\|M\| \ge \|\varphi\|$. $\blacksquare$
+
+<DinhLy tieu_de="toán tử tích phân">
+
+Cho $k$ liên tục trên $[a, b] \times [a, b]$. Toán tử $(Kx)(t) = \int_a^b k(t, s)x(s)\,ds$ thuộc $L(C[a, b])$ và
+
+$$
+\|K\| \le \max_{t \in [a,b]}\int_a^b |k(t, s)|\,ds .
+$$
+
+</DinhLy>
+
+**Chứng minh.** *$Kx$ liên tục.* $k$ liên tục trên tập compact nên liên tục đều: cho $\varepsilon > 0$ có $\delta$ để $|k(t, s) - k(t', s)| < \varepsilon$ khi $|t - t'| < \delta$, với mọi $s$. Khi đó $|Kx(t) - Kx(t')| \le \varepsilon(b - a)\|x\|$. *Chặn.* $|Kx(t)| \le \int_a^b |k(t, s)|\,|x(s)|\,ds \le \|x\|\int_a^b|k(t, s)|\,ds$; lấy max theo $t$. $\blacksquare$
+
+(Thực ra có dấu bằng; khi $k \ge 0$ chỉ cần thử $x \equiv 1$. Trường hợp tổng quát cần xấp xỉ $\operatorname{sign} k(t_0, s)$ bằng hàm liên tục.)
+
+<LuuY tieu_de="phiếm hàm giá trị tại điểm">
+
+$\delta_{t_0}(x) = x(t_0)$ là phiếm hàm tuyến tính trên $C[a, b]$ với $|x(t_0)| \le \|x\|$ và dấu bằng tại $x \equiv 1$: $\|\delta_{t_0}\| = 1$. Trên $(C[a, b], \|\cdot\|_1)$ (chuẩn tích phân) thì $\delta_{t_0}$ **không** bị chặn: hàm nhọn cao 1, đáy rất hẹp quanh $t_0$ có chuẩn tích phân nhỏ tuỳ ý. Tính liên tục phụ thuộc vào chuẩn. Không gian hàm mà mọi $\delta_{t}$ liên tục là khởi điểm của lý thuyết **không gian Hilbert với hạt nhân tái sinh** (RKHS) dùng trong phương pháp kernel (chương 3).
+
+</LuuY>
+
+<DinhLy tieu_de="đạo hàm không bị chặn">
+
+Toán tử $D x = x'$ từ $C^1[0, 1]$ vào $C[0, 1]$, cả hai mang chuẩn sup, tuyến tính nhưng không bị chặn.
+
+</DinhLy>
+
+**Chứng minh.** $x_n(t) = t^n$ có $\|x_n\| = 1$, $\|Dx_n\| = \max nt^{n-1} = n$. Không có $C$ nào để $n \le C$ với mọi $n$. $\blacksquare$
+
+Nếu đặt trên $C^1[0, 1]$ chuẩn $\|x\|_{C^1} = \max|x| + \max|x'|$ thì $\|Dx\| \le \|x\|_{C^1}$: lại bị chặn. Đổi chuẩn ở miền xác định đổi luôn câu trả lời.
+
+### Chuỗi Neumann
+
+<DinhLy tieu_de="chuỗi Neumann">
+
+Cho $X$ Banach, $A \in L(X)$ với $\|A\| < 1$. Khi đó $I - A$ khả nghịch, nghịch đảo bị chặn, và
+
+$$
+(I - A)^{-1} = \sum_{k=0}^\infty A^k, \qquad \|(I - A)^{-1}\| \le \frac{1}{1 - \|A\|}.
+$$
+
+</DinhLy>
+
+**Chứng minh.** $\|A^k\| \le \|A\|^k$, chuỗi hình học $\sum\|A\|^k$ hội tụ, nên $\sum A^k$ hội tụ tuyệt đối trong không gian Banach $L(X)$, tới một $S$ với $\|S\| \le \frac{1}{1 - \|A\|}$. Với $S_n = \sum_{k=0}^n A^k$: $(I - A)S_n = S_n(I - A) = I - A^{n+1}$, và $\|A^{n+1}\| \to 0$. Cho $n \to \infty$ (phép nhân toán tử liên tục): $(I - A)S = S(I - A) = I$. $\blacksquare$
+
+Đây là bản vô hạn chiều của $\frac{1}{1 - q} = 1 + q + q^2 + \cdots$. Ứng dụng: phương trình tích phân $x - Kx = y$ có nghiệm duy nhất $x = \sum K^ky$ khi $\|K\| < 1$, tính được bằng lặp $x_{n+1} = y + Kx_n$.
+
+## Ví dụ
+
+<ViDu tieu_de="ba chuẩn của một ma trận">
+
+Tính $\|A\|_1$, $\|A\|_\infty$, $\|A\|_2$ với $A = \begin{pmatrix} 1 & 2 \\ 3 & 4\end{pmatrix}$.
+
+**Bước 1.** Tổng cột: $1 + 3 = 4$, $2 + 4 = 6$, nên $\|A\|_1 = 6$ (đạt tại $x = e_2$). Tổng hàng: $3$, $7$, nên $\|A\|_\infty = 7$ (đạt tại $x = (1, 1)$, vì $Ax = (3, 7)$).
+
+**Bước 2.** $A^TA = \begin{pmatrix} 10 & 14 \\ 14 & 20\end{pmatrix}$, đa thức đặc trưng $\lambda^2 - 30\lambda + 4 = 0$ (vết 30, định thức $200 - 196 = 4$), $\lambda = 15 \pm \sqrt{221}$. Vậy $\|A\|_2 = \sqrt{15 + \sqrt{221}} \approx 5{,}465$.
+
+**Kiểm tra.** $\|A\|_2^2 \le \|A\|_1\|A\|_\infty$ là một bất đẳng thức đúng tổng quát: $29{,}87 \le 42$. Và $\sigma_1\sigma_2 = |\det A| = 2$, nên $\sigma_2 = 2/5{,}465 \approx 0{,}366$ và $\kappa_2(A) \approx 14{,}9$.
+
+</ViDu>
+
+<ViDu tieu_de="một hệ phương trình nhạy cảm">
+
+$A = \begin{pmatrix} 1 & 1 \\ 1 & 1{,}01\end{pmatrix}$, $b = (2;\ 2{,}01)$. So sánh nghiệm khi $b$ đổi thành $b' = (2;\ 2{,}02)$.
+
+**Bước 1.** $\det A = 0{,}01$, $A^{-1} = \begin{pmatrix} 101 & -100 \\ -100 & 100\end{pmatrix}$. Nghiệm $x = A^{-1}b = (202 - 201;\ -200 + 201) = (1;\ 1)$.
+
+**Bước 2.** $x' = A^{-1}b' = (202 - 202;\ -200 + 202) = (0;\ 2)$.
+
+**Bước 3 (đo bằng chuẩn ∞).** $\frac{\|b' - b\|_\infty}{\|b\|_\infty} = \frac{0{,}01}{2{,}01} \approx 0{,}5\%$, còn $\frac{\|x' - x\|_\infty}{\|x\|_\infty} = \frac{1}{1} = 100\%$: khuếch đại khoảng 201 lần.
+
+**Bước 4.** $\kappa_\infty(A) = \|A\|_\infty\|A^{-1}\|_\infty = 2{,}01 \cdot 201 = 404{,}01 \ge 201$: đúng như định lý, và cho thấy cận có thể khá sát.
+
+</ViDu>
+
+<ViDu tieu_de="toán tử nhân trên C[0, 1]">
+
+Tính chuẩn của $(Mx)(t) = (1 - 3t)\,x(t)$ trên $C[0, 1]$.
+
+**Bước 1.** Theo định lý toán tử nhân, $\|M\| = \max_{t \in [0,1]}|1 - 3t|$.
+
+**Bước 2.** $1 - 3t$ tuyến tính, giảm từ $1$ (tại $t = 0$) xuống $-2$ (tại $t = 1$), nên $\max|1 - 3t| = 2$ đạt tại $t = 1$.
+
+**Kiểm tra.** Với $x \equiv 1$: $\|Mx\| = 2 = 2\|x\|$; mọi $x$: $|(1 - 3t)x(t)| \le 2\|x\|$. Chú ý không phải $\max(1 - 3t) = 1$: quên trị tuyệt đối là sai lầm thường gặp.
+
+</ViDu>
+
+<ViDu tieu_de="toán tử Volterra và phương trình tích phân">
+
+$(Vx)(t) = \int_0^t x(s)\,ds$ trên $C[0, 1]$. Tính $\|V\|$, đánh giá $\|V^n\|$ và suy ra phương trình $x(t) - \lambda\int_0^t x(s)\,ds = y(t)$ có nghiệm duy nhất với **mọi** $\lambda$.
+
+**Bước 1.** $|Vx(t)| \le \int_0^t|x| \le t\|x\| \le \|x\|$; với $x \equiv 1$, $Vx(t) = t$ có chuẩn 1. Vậy $\|V\| = 1$.
+
+**Bước 2.** Quy nạp: $|V^nx(t)| \le \frac{t^n}{n!}\|x\|$. Thật vậy, nếu đúng với $n$ thì $|V^{n+1}x(t)| \le \int_0^t\frac{s^n}{n!}\|x\|\,ds = \frac{t^{n+1}}{(n+1)!}\|x\|$. Vậy $\|V^n\| \le \frac1{n!}$ (dấu bằng tại $x \equiv 1$).
+
+**Bước 3.** $\sum\|(\lambda V)^n\| \le \sum\frac{|\lambda|^n}{n!} = e^{|\lambda|} < \infty$. Chuỗi Neumann $\sum\lambda^nV^n$ hội tụ tuyệt đối trong $L(C[0, 1])$, và lập luận như trong định lý chuỗi Neumann cho $(I - \lambda V)^{-1} = \sum \lambda^nV^n$, dù $\|\lambda V\| = |\lambda|$ có thể lớn hơn 1.
+
+**Kiểm tra với $y \equiv 1$.** $V^n1 = \frac{t^n}{n!}$, nên $x = \sum\frac{(\lambda t)^n}{n!} = e^{\lambda t}$; thử lại $e^{\lambda t} - \lambda\int_0^te^{\lambda s}ds = e^{\lambda t} - (e^{\lambda t} - 1) = 1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\|A\|_1$ (chuẩn toán tử sinh bởi chuẩn 1) của $A = \begin{pmatrix} 2 & -1 \\ 0 & 3\end{pmatrix}$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $\|A\|_1$ là tổng trị tuyệt đối theo **cột** lớn nhất.
+
+**Bước 2.** Cột 1: $|2| + |0| = 2$; cột 2: $|-1| + |3| = 4$. Vậy $\|A\|_1 = 4$, đạt tại $x = e_2$: $Ae_2 = (-1, 3)$, $\|Ae_2\|_1 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\|A\|_2$ với $A = \begin{pmatrix} 3 & 0 \\ 0 & -5\end{pmatrix}$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \operatorname{diag}(9, 25)$, trị riêng lớn nhất 25.
+
+**Bước 2.** $\|A\|_2 = \sqrt{25} = 5$, đạt tại $x = e_2$. Với ma trận đường chéo, chuẩn 2 là trị tuyệt đối lớn nhất trên đường chéo (dấu không quan trọng).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính chuẩn của phiếm hàm $f(x) = \int_0^1 t\,x(t)\,dt$ trên $C[0, 1]$ (chuẩn sup).
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 (chặn trên).** $|f(x)| \le \int_0^1 t\,|x(t)|\,dt \le \|x\|\int_0^1 t\,dt = \frac12\|x\|$.
+
+**Bước 2 (đạt).** Với $x \equiv 1$: $f(x) = \frac12$, $\|x\| = 1$.
+
+**Kết luận.** $\|f\| = \frac12$. (Tổng quát, $f(x) = \int g\,x$ với $g \ge 0$ có $\|f\| = \int g$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính số điều kiện $\kappa_2(A)$ của $A = \begin{pmatrix} 1 & 1 \\ 0 & 1\end{pmatrix}$.
+
+<DapSo gia_tri="(3+sqrt(5))/2" />
+
+<LoiGiai>
+
+**Bước 1.** $A^TA = \begin{pmatrix} 1 & 1 \\ 1 & 2\end{pmatrix}$: vết 3, định thức 1, trị riêng $\frac{3 \pm \sqrt5}{2}$.
+
+**Bước 2.** $\sigma_1 = \sqrt{\frac{3 + \sqrt5}{2}}$, $\sigma_2 = \sqrt{\frac{3 - \sqrt5}{2}}$, và $\sigma_1\sigma_2 = |\det A| = 1$.
+
+**Bước 3.** $\kappa_2 = \frac{\sigma_1}{\sigma_2} = \frac{\sigma_1^2}{\sigma_1\sigma_2} = \frac{3 + \sqrt5}{2} \approx 2{,}618$.
+
+**Kiểm tra bằng chuẩn ∞.** $A^{-1} = \begin{pmatrix} 1 & -1 \\ 0 & 1\end{pmatrix}$, $\kappa_\infty = 2 \cdot 2 = 4$: số điều kiện phụ thuộc chuẩn nhưng cùng cỡ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính chuẩn của toán tử $(Tx)(t) = \int_0^t s\,x(s)\,ds$ trên $C[0, 1]$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $Tx$ liên tục (tích phân cận trên biến thiên của hàm liên tục), $T$ tuyến tính.
+
+**Bước 2 (chặn trên).** $|Tx(t)| \le \|x\|\int_0^t s\,ds = \frac{t^2}{2}\|x\| \le \frac12\|x\|$.
+
+**Bước 3 (đạt).** $x \equiv 1$: $Tx(t) = \frac{t^2}{2}$, chuẩn $\frac12$.
+
+**Kết luận.** $\|T\| = \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính chuẩn của phiếm hàm $f(x) = \int_0^1 x(t)\,dt - x\big(\tfrac12\big)$ trên $C[0, 1]$ (chuẩn sup). Sup có đạt được không?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (chặn trên).** $|f(x)| \le \int_0^1|x| + |x(\frac12)| \le 2\|x\|$.
+
+**Bước 2 (dãy tiến tới 2).** Với $n \ge 3$ lấy $x_n$ bằng $1$ ngoài $(\frac12 - \frac1n, \frac12 + \frac1n)$, tuyến tính từng khúc xuống $-1$ tại $\frac12$. $\|x_n\| = 1$; $x_n$ chỉ khác $1$ trên đoạn dài $\frac2n$ và khác không quá $2$, nên $\int_0^1 x_n \ge 1 - \frac4n$. Vậy $f(x_n) \ge 1 - \frac4n + 1 = 2 - \frac4n \to 2$, nên $\|f\| = 2$.
+
+**Bước 3 (không đạt).** Giả sử $\|x\| \le 1$ và $f(x) = 2$ (hoặc $-2$, đổi dấu $x$). Phải có $x(\frac12) = -1$ và $\int_0^1 x = 1$; mà $x \le 1$ nên $\int_0^1(1 - x) = 0$ với $1 - x \ge 0$ liên tục, suy ra $x \equiv 1$, mâu thuẫn với $x(\frac12) = -1$.
+
+**Bài học.** Trong không gian vô hạn chiều, sup trong định nghĩa chuẩn toán tử có thể không đạt.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Giải phương trình $x(t) - \frac12\int_0^1 x(s)\,ds = t$ trong $C[0, 1]$ và cho biết $x(0)$. Vì sao biết trước nghiệm tồn tại duy nhất?
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 (tồn tại duy nhất).** $Kx = \frac12\int_0^1 x(s)\,ds$ (hàm hằng) có $\|K\| = \frac12 < 1$ (chặn bởi $\frac12\|x\|$, đạt tại $x \equiv 1$). $C[0, 1]$ Banach nên theo chuỗi Neumann, $I - K$ khả nghịch: nghiệm tồn tại duy nhất.
+
+**Bước 2 (tìm nghiệm).** Đặt $c = \int_0^1 x$. Phương trình cho $x(t) = t + \frac c2$. Tích phân hai vế trên $[0, 1]$: $c = \frac12 + \frac c2$, nên $c = 1$ và $x(t) = t + \frac12$.
+
+**Thử lại.** $\int_0^1(t + \frac12)\,dt = 1$, và $t + \frac12 - \frac12 \cdot 1 = t$. Vậy $x(0) = \frac12$.
+
+**Đối chiếu với lặp Neumann.** $x_0 = t$, $x_{n+1} = t + Kx_n$: $x_1 = t + \frac14$, $x_2 = t + \frac38$, $x_3 = t + \frac7{16}$… tiến về $t + \frac12$, sai số giảm một nửa mỗi bước (vì $\|K\| = \frac12$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh với $A \in \mathbb{R}^{m \times n}$: $\|A\|_\infty = \max_i\sum_j|a_{ij}|$.
+
+<LoiGiai>
+
+**Bước 1 (chặn trên).** Gọi $R = \max_i\sum_j|a_{ij}|$. Với mọi $x$ và mọi $i$: $|(Ax)_i| = \big|\sum_j a_{ij}x_j\big| \le \sum_j|a_{ij}|\,\|x\|_\infty \le R\|x\|_\infty$. Lấy max theo $i$: $\|Ax\|_\infty \le R\|x\|_\infty$.
+
+**Bước 2 (đạt).** Chọn hàng $i_0$ có tổng $R$; đặt $x_j = \operatorname{sign}(a_{i_0j})$ (bằng 1 nếu $a_{i_0j} = 0$). Khi đó $\|x\|_\infty = 1$ (nếu $A \ne 0$) và $(Ax)_{i_0} = \sum_j|a_{i_0j}| = R$, nên $\|Ax\|_\infty \ge R$.
+
+**Kết luận.** $\|A\|_\infty = R$. So với chuẩn 1: ở đó vectơ đạt là một vectơ cơ sở (đỉnh hình thoi), ở đây là một vectơ dấu (đỉnh hình vuông).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $X$ Banach, $A \in L(X)$ khả nghịch với $A^{-1} \in L(X)$, và $B \in L(X)$ thoả $\|B\| < \frac{1}{\|A^{-1}\|}$. Chứng minh $A + B$ khả nghịch và
+
+$$
+\|(A + B)^{-1}\| \le \frac{\|A^{-1}\|}{1 - \|A^{-1}\|\,\|B\|} .
+$$
+
+<LoiGiai>
+
+**Bước 1 (tách thừa số).** $A + B = A(I + A^{-1}B)$.
+
+**Bước 2 (chuỗi Neumann).** $\|-A^{-1}B\| \le \|A^{-1}\|\,\|B\| = q < 1$. Theo định lý chuỗi Neumann (với toán tử $-A^{-1}B$), $I + A^{-1}B$ khả nghịch và $\|(I + A^{-1}B)^{-1}\| \le \frac1{1 - q}$.
+
+**Bước 3.** Tích hai toán tử khả nghịch là khả nghịch: $(A + B)^{-1} = (I + A^{-1}B)^{-1}A^{-1}$, và
+
+$$
+\|(A + B)^{-1}\| \le \frac{1}{1 - q}\,\|A^{-1}\| = \frac{\|A^{-1}\|}{1 - \|A^{-1}\|\,\|B\|}. \qquad \blacksquare
+$$
+
+**Ý nghĩa.** Tập các toán tử khả nghịch là **tập mở** trong $L(X)$: nhiễu nhỏ hơn $1 / \|A^{-1}\|$ không làm mất tính khả nghịch. Với ma trận và chuẩn 2, $1/\|A^{-1}\|_2 = \sigma_n$: khoảng cách từ $A$ tới ma trận suy biến gần nhất đúng bằng giá trị kỳ dị nhỏ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chỉ chứng minh chặn trên rồi kết luận chuẩn">
+
+$\|Ax\| \le C\|x\|$ chỉ cho $\|A\| \le C$. Muốn $\|A\| = C$ phải chỉ ra một $x$ (hoặc một dãy $x_n$) với $\frac{\|Ax_n\|}{\|x_n\|} \to C$. Với toán tử nhân, $x \equiv 1$ thường đủ; với phiếm hàm có dấu thay đổi (Bài tập 6) cần dãy.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên trị tuyệt đối trong toán tử nhân">
+
+$\|M\| = \max|\varphi(t)|$, không phải $\max\varphi(t)$. Với $\varphi(t) = 2 - 5t$ trên $[0, 1]$: $\max\varphi = 2$ nhưng $\max|\varphi| = 3$ (tại $t = 1$).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tổng hàng với tổng cột">
+
+$\|A\|_1$ là tổng **cột** lớn nhất, $\|A\|_\infty$ là tổng **hàng** lớn nhất. Mẹo nhớ: $\|A\|_1$ đạt tại vectơ cơ sở $e_j$, mà $Ae_j$ là cột $j$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ mọi toán tử tuyến tính đều liên tục">
+
+Đúng trong hữu hạn chiều, sai trong vô hạn chiều: phép lấy đạo hàm trên $C^1[0, 1]$ với chuẩn sup, phiếm hàm giá trị tại điểm trên $C[0, 1]$ với chuẩn tích phân. Câu trả lời phụ thuộc vào chuẩn ở cả hai đầu.
+
+</SaiLam>

@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: thong-hieu
+diem: 3
+nguon_noi_bo: giai-tich-ham-de-ck-3
+---
+
+Cho $X = C[1, 2]$ là không gian các ánh xạ liên tục $f : [1, 2] \to \mathbb{R}$. Với mỗi $f \in X$, ta đặt $\|f\| = \max_{t \in [1,2]}|f(t)|$. Xét toán tử $T : X \to \mathbb{R}$ xác định bởi $T(f) = f\big(\tfrac32\big) - 2f(2)$.
+
+a) Chứng minh $\|\cdot\|$ là một chuẩn trên $X$.
+
+b) Chứng minh $T$ tuyến tính và liên tục.
+
+c) Tìm $\|T\|_{L(X, \mathbb{R})}$, trong đó $L(X, \mathbb{R})$ là không gian các ánh xạ tuyến tính liên tục từ $X$ vào $\mathbb{R}$.
+
+<LoiGiai>
+
+**a)** $|f|$ liên tục trên đoạn đóng nên max tồn tại, $\|f\| \ge 0$. Nếu $\|f\| = 0$ thì $|f(t)| \le 0$ với mọi $t$, nên $f = 0$. $\|\lambda f\| = \max|\lambda|\,|f(t)| = |\lambda|\,\|f\|$. Với mọi $t$: $|f(t) + g(t)| \le |f(t)| + |g(t)| \le \|f\| + \|g\|$; lấy max theo $t$ được $\|f + g\| \le \|f\| + \|g\|$.
+
+**b) Tuyến tính.** $T(\alpha f + \beta g) = \alpha f(\frac32) + \beta g(\frac32) - 2\alpha f(2) - 2\beta g(2) = \alpha T(f) + \beta T(g)$.
+
+**Bị chặn.** $|T(f)| \le |f(\frac32)| + 2|f(2)| \le \|f\| + 2\|f\| = 3\|f\|$. Toán tử tuyến tính bị chặn thì liên tục.
+
+**c) Bước 1.** Từ b), $\|T\| \le 3$.
+
+**Bước 2 (đạt).** Lấy $f_0$ bằng $1$ trên $[1, \frac32]$ và tuyến tính từ $1$ (tại $\frac32$) xuống $-1$ (tại $2$): $f_0(t) = 1 - 4(t - \frac32)$ trên $[\frac32, 2]$. $f_0$ liên tục, $\|f_0\| = 1$, và $T(f_0) = 1 - 2 \cdot (-1) = 3$.
+
+**Kết luận.** $\|T\| = 3$. Ý tưởng chọn $f_0$: muốn $f(\frac32)$ lớn nhất ($= 1$) và $f(2)$ nhỏ nhất ($= -1$) cùng lúc, với $|f| \le 1$; điều này làm được vì hai điểm khác nhau và $f$ chỉ cần liên tục.
+
+</LoiGiai>
