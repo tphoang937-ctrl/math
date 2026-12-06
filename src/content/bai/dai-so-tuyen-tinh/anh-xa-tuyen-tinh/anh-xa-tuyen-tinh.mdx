@@ -1,0 +1,412 @@
+---
+mo_ta: Ánh xạ tuyến tính giữa hai không gian vectơ bất kỳ; cách kiểm tra, các ví dụ (ma trận, đạo hàm, chuyển vị, vết), ảnh và nghịch ảnh của không gian con, ánh xạ xác định bởi ảnh của một cơ sở, ma trận chính tắc và phép hợp thành.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 4, mục 4.1 Khái niệm ánh xạ tuyến tính"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 8, §8.1 The idea of a linear transformation"
+cap_nhat: 2026-12-06
+---
+
+import KiemTraTuyenTinh from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KiemTraTuyenTinh.astro';
+
+## Trực giác
+
+Ở bài <LienKetBai id="dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d" /> ta đã thấy một ma trận $2 \times 2$ biến dạng mặt phẳng: gốc đứng yên, đường thẳng vẫn là đường thẳng, lưới vẫn đều. Tính chất cốt lõi đằng sau là: **ảnh của một tổ hợp tuyến tính bằng tổ hợp tuyến tính của các ảnh**,
+
+$$
+f(c_1v_1 + c_2v_2) = c_1f(v_1) + c_2f(v_2).
+$$
+
+Tính chất này không cần đến mũi tên hay mặt phẳng. Phép lấy đạo hàm có nó: $(2p + 3q)' = 2p' + 3q'$. Phép chuyển vị ma trận, phép lấy tích phân, phép lấy vết cũng vậy. Mọi ánh xạ như thế gọi là **ánh xạ tuyến tính**, và chúng là đối tượng trung tâm của đại số tuyến tính: không gian vectơ là "sân khấu", ánh xạ tuyến tính là "diễn viên".
+
+Hệ quả quan trọng nhất: biết ảnh của **các vectơ cơ sở** là biết ảnh của **mọi** vectơ. Vì thế mỗi ánh xạ tuyến tính giữa hai không gian hữu hạn chiều được mã hoá trọn vẹn bằng một bảng số: một ma trận. Trong học máy, một lớp "tuyến tính" của mạng nơ-ron là $x \mapsto Wx$; khi cộng thêm hệ số chặn, $x \mapsto Wx + b$ chỉ còn là ánh xạ **affine** (không giữ gốc), như phép tịnh tiến trong minh hoạ dưới đây.
+
+## Minh hoạ tương tác
+
+Chọn một ánh xạ $T$ của mặt phẳng, kéo $u$, $v$ và đổi $k$. Ánh xạ tuyến tính thì $T(u + v)$ luôn trùng đỉnh thứ tư của hình bình hành dựng trên $T(u)$, $T(v)$, và $T(ku)$ luôn trùng $k\,T(u)$. Với ba ánh xạ không tuyến tính, hãy tìm $u$, $v$, $k$ làm lệch rõ nhất. Riêng $T(x, y) = (|x|, y)$: thử $u$, $v$ có hoành độ cùng dấu rồi khác dấu.
+
+<KiemTraTuyenTinh anh_xa="tinh-tien" />
+
+## Định nghĩa
+
+Trong bài, $V$ và $W$ là hai không gian vectơ trên cùng trường $\mathbb{K}$.
+
+<DinhNghia tieu_de="ánh xạ tuyến tính">
+
+Ánh xạ $f : V \to W$ gọi là **ánh xạ tuyến tính** (hay **đồng cấu**) nếu với mọi $u, v \in V$ và mọi $k \in \mathbb{K}$:
+
+1. $f(u + v) = f(u) + f(v)$ (cộng tính);
+2. $f(ku) = k f(u)$ (thuần nhất).
+
+Hai điều kiện tương đương với một điều kiện: $f(ku + lv) = kf(u) + lf(v)$ với mọi $u, v \in V$, $k, l \in \mathbb{K}$. Khi $W = V$, $f$ gọi là **phép biến đổi tuyến tính** (tự đồng cấu) của $V$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="hệ quả trực tiếp">
+
+Nếu $f : V \to W$ tuyến tính thì
+
+1. $f(0_V) = 0_W$ và $f(-u) = -f(u)$;
+2. $f(c_1v_1 + \cdots + c_kv_k) = c_1f(v_1) + \cdots + c_kf(v_k)$;
+3. nếu $\{v_1, \ldots, v_k\}$ phụ thuộc tuyến tính thì $\{f(v_1), \ldots, f(v_k)\}$ cũng phụ thuộc tuyến tính.
+
+</TinhChat>
+
+*Chứng minh.* (1) $f(0) = f(0 \cdot 0) = 0 \cdot f(0) = 0$; $f(-u) = f((-1)u) = -f(u)$. (2) quy nạp theo $k$ từ điều kiện gộp. (3) áp $f$ vào một quan hệ $\sum c_iv_i = 0$ không tầm thường được $\sum c_if(v_i) = f(0) = 0$ với cùng các hệ số. $\square$
+
+Điều kiện (1) cho một cách **bác bỏ nhanh**: nếu $f(0) \ne 0$ thì $f$ không tuyến tính. Nhưng $f(0) = 0$ chưa đủ để kết luận tuyến tính.
+
+### Các ví dụ cơ bản
+
+1. **Nhân ma trận.** Với $A \in M_{m \times n}(\mathbb{K})$, $f_A : \mathbb{K}^n \to \mathbb{K}^m$, $f_A(x) = Ax$ tuyến tính vì $A(kx + ly) = kAx + lAy$.
+2. **Đạo hàm.** $D : \mathbb{R}_n[x] \to \mathbb{R}_{n-1}[x]$, $D(p) = p'$.
+3. **Tích phân.** $I : \mathbb{R}_n[x] \to \mathbb{R}$, $I(p) = \int_0^1 p(x)\,dx$.
+4. **Chuyển vị và vết.** $X \mapsto X^T$ từ $M_{m \times n}$ vào $M_{n \times m}$; $\operatorname{tr} : M_n \to \mathbb{K}$, $\operatorname{tr} X = \sum x_{ii}$.
+5. **Ánh xạ không** $0(v) = 0$ và **ánh xạ đồng nhất** $\mathrm{id}_V(v) = v$.
+
+Các ánh xạ **không** tuyến tính hay gặp: tịnh tiến $v \mapsto v + b$ ($b \ne 0$), $\det : M_n \to \mathbb{K}$ với $n \ge 2$, $X \mapsto X^2$, $x \mapsto |x|$, chuẩn $\|x\|$.
+
+<DinhLy tieu_de="ảnh và nghịch ảnh của không gian con">
+
+Cho $f : V \to W$ tuyến tính.
+
+1. Nếu $U$ là không gian con của $V$ thì $f(U) = \{f(u) : u \in U\}$ là không gian con của $W$.
+2. Nếu $U'$ là không gian con của $W$ thì $f^{-1}(U') = \{v \in V : f(v) \in U'\}$ là không gian con của $V$.
+
+</DinhLy>
+
+*Chứng minh.* (1) $0_W = f(0_V) \in f(U)$. Lấy $w_1 = f(u_1)$, $w_2 = f(u_2)$ với $u_1, u_2 \in U$ và $k, l \in \mathbb{K}$. Vì $U$ là không gian con, $ku_1 + lu_2 \in U$, nên $kw_1 + lw_2 = f(ku_1 + lu_2) \in f(U)$.
+(2) $f(0) = 0 \in U'$ nên $0 \in f^{-1}(U')$. Nếu $f(v_1), f(v_2) \in U'$ thì $f(kv_1 + lv_2) = kf(v_1) + lf(v_2) \in U'$. $\square$
+
+<DinhLy tieu_de="ánh xạ tuyến tính xác định bởi ảnh của một cơ sở">
+
+Cho $(v_1, \ldots, v_n)$ là một cơ sở của $V$ và $w_1, \ldots, w_n$ là $n$ vectơ **tuỳ ý** của $W$. Có **duy nhất** một ánh xạ tuyến tính $f : V \to W$ thoả $f(v_i) = w_i$ với $i = 1, \ldots, n$, cụ thể
+
+$$
+f(c_1v_1 + \cdots + c_nv_n) = c_1w_1 + \cdots + c_nw_n.
+$$
+
+</DinhLy>
+
+*Chứng minh.* *Tồn tại:* mỗi $v \in V$ viết duy nhất $v = \sum c_iv_i$, nên công thức trên xác định một ánh xạ. Nó tuyến tính: nếu $v = \sum c_iv_i$, $v' = \sum c'_iv_i$ thì $kv + lv' = \sum (kc_i + lc'_i)v_i$, nên $f(kv + lv') = \sum (kc_i + lc'_i)w_i = kf(v) + lf(v')$. Rõ ràng $f(v_i) = w_i$.
+*Duy nhất:* nếu $g$ tuyến tính và $g(v_i) = w_i$ thì $g(\sum c_iv_i) = \sum c_ig(v_i) = \sum c_iw_i = f(\sum c_iv_i)$. $\square$
+
+<HeQua tieu_de="ma trận chính tắc">
+
+Mọi ánh xạ tuyến tính $f : \mathbb{K}^n \to \mathbb{K}^m$ có dạng $f(x) = Ax$ với ma trận duy nhất
+
+$$
+A = \big( f(e_1) \ \ f(e_2) \ \cdots \ f(e_n) \big) \in M_{m \times n}(\mathbb{K}),
+$$
+
+có **cột thứ $j$ là ảnh của vectơ chính tắc $e_j$**, gọi là ma trận chính tắc của $f$.
+
+</HeQua>
+
+<TinhChat tieu_de="phép toán trên ánh xạ tuyến tính">
+
+1. Nếu $f, g : V \to W$ tuyến tính thì $f + g$ và $kf$ (định nghĩa theo điểm) tuyến tính; tập các ánh xạ tuyến tính $V \to W$ là một không gian vectơ, ký hiệu $\operatorname{Hom}(V, W)$ hay $L(V, W)$.
+2. Nếu $f : V \to W$, $g : W \to U$ tuyến tính thì $g \circ f$ tuyến tính. Với ma trận chính tắc: $g \circ f$ ứng với **tích** $BA$ ($f \leftrightarrow A$, $g \leftrightarrow B$; làm $f$ trước thì $A$ đứng bên phải).
+3. Nếu $f$ tuyến tính và song ánh thì $f^{-1}$ cũng tuyến tính.
+
+</TinhChat>
+
+*Chứng minh (2) và (3).* $(g \circ f)(ku + lv) = g(kf(u) + lf(v)) = kg(f(u)) + lg(f(v))$. Với (3): lấy $w_1 = f(v_1)$, $w_2 = f(v_2)$; khi đó $f(kv_1 + lv_2) = kw_1 + lw_2$, tức $f^{-1}(kw_1 + lw_2) = kv_1 + lv_2 = kf^{-1}(w_1) + lf^{-1}(w_2)$. $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh một ánh xạ ℝ³ → ℝ² là tuyến tính">
+
+Cho $f(x_1, x_2, x_3) = (x_1 - x_2,\ 2x_2 + x_3)$. Chứng minh $f$ tuyến tính và tìm ma trận chính tắc.
+
+**Bước 1.** Lấy $u = (x_1, x_2, x_3)$, $v = (y_1, y_2, y_3)$ và $k, l \in \mathbb{R}$. Toạ độ của $ku + lv$ là $kx_i + ly_i$, nên
+
+$$
+f(ku + lv) = \big((kx_1 + ly_1) - (kx_2 + ly_2),\ 2(kx_2 + ly_2) + (kx_3 + ly_3)\big).
+$$
+
+**Bước 2.** Gom theo $k$ và $l$:
+
+$$
+= k(x_1 - x_2,\ 2x_2 + x_3) + l(y_1 - y_2,\ 2y_2 + y_3) = kf(u) + lf(v).
+$$
+
+Vậy $f$ tuyến tính.
+
+**Bước 3.** $f(e_1) = (1, 0)$, $f(e_2) = (-1, 2)$, $f(e_3) = (0, 1)$, nên $A = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 2 & 1 \end{pmatrix}$ và $f(x) = Ax$. (Mẹo: hàng $i$ của $A$ là các hệ số trong toạ độ thứ $i$ của $f$.)
+
+</ViDu>
+
+<ViDu tieu_de="ba ánh xạ không tuyến tính">
+
+**a)** $f(x, y) = (x + 1, y)$: $f(0, 0) = (1, 0) \ne (0, 0)$.
+
+**b)** $g(x, y) = (xy, x)$: $g(0, 0) = (0, 0)$ nhưng $g(2 \cdot (1, 1)) = g(2, 2) = (4, 2)$ còn $2g(1, 1) = (2, 2)$: không thuần nhất.
+
+**c)** $\det : M_2(\mathbb{R}) \to \mathbb{R}$: $\det(I + I) = 4$ còn $\det I + \det I = 2$: không cộng tính.
+
+Trong cả ba trường hợp, **một** phản ví dụ cụ thể là đủ.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm là ánh xạ tuyến tính">
+
+Cho $D : \mathbb{R}_3[x] \to \mathbb{R}_3[x]$, $D(p) = p'$. Chứng minh $D$ tuyến tính và tính ảnh của các vectơ cơ sở chính tắc.
+
+**Bước 1.** Theo quy tắc đạo hàm, $(kp + lq)' = kp' + lq'$, tức $D(kp + lq) = kD(p) + lD(q)$. Đạo hàm của đa thức bậc $\le 3$ có bậc $\le 2 \le 3$ nên $D$ đúng là ánh xạ vào $\mathbb{R}_3[x]$.
+
+**Bước 2.** $D(1) = 0$, $D(x) = 1$, $D(x^2) = 2x$, $D(x^3) = 3x^2$. Với $p = a_0 + a_1x + a_2x^2 + a_3x^3$: $D(p) = a_1 + 2a_2x + 3a_3x^2$, đúng là $a_0D(1) + a_1D(x) + a_2D(x^2) + a_3D(x^3)$.
+
+**Nhận xét.** $D$ không đơn ánh (mọi hằng số đều có đạo hàm $0$) và không toàn ánh (không đa thức nào có đạo hàm là $x^3$). Bài sau sẽ đo hai hiện tượng này bằng hạt nhân và ảnh.
+
+</ViDu>
+
+<ViDu tieu_de="dựng ánh xạ từ ảnh của một cơ sở">
+
+Tìm ánh xạ tuyến tính $f : \mathbb{R}^2 \to \mathbb{R}^3$ thoả $f(1, 1) = (1, 0, 2)$ và $f(1, -1) = (3, 2, 0)$.
+
+**Bước 1.** $((1, 1), (1, -1))$ là cơ sở của $\mathbb{R}^2$ (định thức $-2 \ne 0$), nên $f$ tồn tại và duy nhất.
+
+**Bước 2.** Viết $(x, y) = a(1, 1) + b(1, -1)$: $a + b = x$, $a - b = y$, nên $a = \tfrac{x + y}{2}$, $b = \tfrac{x - y}{2}$.
+
+**Bước 3.**
+
+$$
+f(x, y) = a(1, 0, 2) + b(3, 2, 0) = \Big(\tfrac{x + y}{2} + \tfrac{3(x - y)}{2},\ x - y,\ x + y\Big) = (2x - y,\ x - y,\ x + y).
+$$
+
+**Kiểm tra.** $f(1, 1) = (1, 0, 2)$, $f(1, -1) = (3, 2, 0)$. Ma trận chính tắc $\begin{pmatrix} 2 & -1 \\ 1 & -1 \\ 1 & 1 \end{pmatrix}$.
+
+</ViDu>
+
+<ViDu tieu_de="hợp thành và tích ma trận">
+
+Cho $f(x, y) = (x + y, 2y)$ và $g(x, y) = (y, x)$ (đổi chỗ hai toạ độ). Tìm $g \circ f$ theo hai cách.
+
+**Cách 1 (thay trực tiếp).** $(g \circ f)(x, y) = g(x + y, 2y) = (2y,\ x + y)$.
+
+**Cách 2 (nhân ma trận).** $A = \begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, và $g \circ f$ ứng với
+
+$$
+BA = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix} = \begin{pmatrix} 0 & 2 \\ 1 & 1 \end{pmatrix},
+$$
+
+khớp với $(2y, x + y)$. Còn $AB = \begin{pmatrix} 1 & 1 \\ 2 & 0 \end{pmatrix}$ ứng với $f \circ g$: $(x, y) \mapsto (x + y, 2x)$, khác $g \circ f$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ánh xạ nào sau đây $\mathbb{R}^2 \to \mathbb{R}^2$ là tuyến tính?
+
+<TracNghiem lua_chon={["f(x, y) = (x + y, 0)", "f(x, y) = (x + 1, y)", "f(x, y) = (x², y)", "f(x, y) = (xy, x)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $(x + y, 0) = \begin{pmatrix} 1 & 1 \\ 0 & 0 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}$ là nhân ma trận nên tuyến tính.
+
+**Bước 2.** $(x + 1, y)$ có $f(0) \ne 0$. $(x^2, y)$: $f(2, 0) = (4, 0) \ne 2f(1, 0) = (2, 0)$. $(xy, x)$: $f(2, 2) = (4, 2) \ne 2f(1, 1) = (2, 2)$.
+
+**Kết luận.** Chỉ phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Ánh xạ tuyến tính $f : \mathbb{R}^2 \to \mathbb{R}^2$ thoả $f(1, 0) = (2, 3)$ và $f(0, 1) = (-1, 4)$. Tính $f(3, -2)$ và nhập toạ độ thứ nhất.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $(3, -2) = 3e_1 - 2e_2$, nên $f(3, -2) = 3f(e_1) - 2f(e_2)$.
+
+**Bước 2.** $= 3(2, 3) - 2(-1, 4) = (6 + 2,\ 9 - 8) = (8, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chứng minh $f(x, y, z) = (x + 2y - z,\ 3x - y)$ là ánh xạ tuyến tính $\mathbb{R}^3 \to \mathbb{R}^2$ và viết ma trận chính tắc của $f$.
+
+<LoiGiai>
+
+**Bước 1.** Với $u = (x, y, z)$, $v = (x', y', z')$, $k, l \in \mathbb{R}$:
+
+$$
+f(ku + lv) = \big((kx + lx') + 2(ky + ly') - (kz + lz'),\ 3(kx + lx') - (ky + ly')\big).
+$$
+
+**Bước 2.** Tách theo $k$ và $l$: $= k(x + 2y - z,\ 3x - y) + l(x' + 2y' - z',\ 3x' - y') = kf(u) + lf(v)$.
+
+**Bước 3.** $f(e_1) = (1, 3)$, $f(e_2) = (2, -1)$, $f(e_3) = (-1, 0)$:
+
+$$
+A = \begin{pmatrix} 1 & 2 & -1 \\ 3 & -1 & 0 \end{pmatrix}.
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm $m$ để $f(x, y) = \big(x + y + m^2 - 1,\ (m + 1)xy + y\big)$ là ánh xạ tuyến tính $\mathbb{R}^2 \to \mathbb{R}^2$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1 (điều kiện cần).** $f(0, 0) = (m^2 - 1, 0)$ phải bằng $(0, 0)$: $m = 1$ hoặc $m = -1$.
+
+**Bước 2.** $m = 1$: $f(x, y) = (x + y,\ 2xy + y)$; $f(1, 1) = (2, 3)$ nhưng $f(2, 2) = (4, 10) \ne 2f(1, 1) = (4, 6)$: không tuyến tính.
+
+**Bước 3.** $m = -1$: $f(x, y) = (x + y, y)$, là nhân với ma trận $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$: tuyến tính.
+
+**Kết luận.** $m = -1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $T : \mathbb{R}_2[x] \to \mathbb{R}^2$, $T(p) = (p(0), p(1))$. Chứng minh $T$ tuyến tính, tính $T(1 + x + x^2)$ và tìm một đa thức $p \ne 0$ có $T(p) = (0, 0)$.
+
+<LoiGiai>
+
+**Bước 1.** $T(kp + lq) = \big((kp + lq)(0), (kp + lq)(1)\big) = \big(kp(0) + lq(0),\ kp(1) + lq(1)\big) = kT(p) + lT(q)$.
+
+**Bước 2.** $T(1 + x + x^2) = (1, 3)$.
+
+**Bước 3.** Cần $p(0) = p(1) = 0$, tức $0$ và $1$ là nghiệm: $p = x(x - 1) = x^2 - x$ là một đa thức như vậy (mọi bội $c(x^2 - x)$ cũng thế).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm ánh xạ tuyến tính $f : \mathbb{R}^2 \to \mathbb{R}^2$ thoả $f(1, 2) = (3, 1)$ và $f(2, 3) = (1, 1)$.
+
+<LoiGiai>
+
+**Bước 1.** $\begin{vmatrix} 1 & 2 \\ 2 & 3 \end{vmatrix} = -1 \ne 0$: $((1, 2), (2, 3))$ là cơ sở, $f$ tồn tại duy nhất.
+
+**Bước 2.** Viết $(x, y) = a(1, 2) + b(2, 3)$: $a + 2b = x$, $2a + 3b = y$. Giải: $a = -3x + 2y$, $b = 2x - y$ (thử: $a + 2b = x$, $2a + 3b = y$).
+
+**Bước 3.** $f(x, y) = a(3, 1) + b(1, 1) = (3a + b,\ a + b) = (-7x + 5y,\ -x + y)$.
+
+**Kiểm tra.** $f(1, 2) = (-7 + 10, -1 + 2) = (3, 1)$; $f(2, 3) = (-14 + 15, -2 + 3) = (1, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $A = \begin{pmatrix} 1 & 2 \\ 0 & 1 \end{pmatrix}$ và $T : M_2(\mathbb{R}) \to M_2(\mathbb{R})$, $T(X) = AX - XA$. Chứng minh $T$ tuyến tính, tính $T(E_{11})$ với $E_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, và chỉ ra hai ma trận khác $0$ có ảnh bằng $0$.
+
+<LoiGiai>
+
+**Bước 1.** $T(kX + lY) = A(kX + lY) - (kX + lY)A = k(AX - XA) + l(AY - YA) = kT(X) + lT(Y)$, nhờ tính phân phối của phép nhân ma trận.
+
+**Bước 2.** $AE_{11} = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$, $E_{11}A = \begin{pmatrix} 1 & 2 \\ 0 & 0 \end{pmatrix}$, nên $T(E_{11}) = \begin{pmatrix} 0 & -2 \\ 0 & 0 \end{pmatrix}$.
+
+**Bước 3.** $T(X) = 0 \iff AX = XA$. Hai ma trận giao hoán với $A$: $I$ và chính $A$. Vậy $T(I) = T(A) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $f : V \to W$ tuyến tính. Chứng minh: nếu $\{f(v_1), \ldots, f(v_k)\}$ độc lập tuyến tính thì $\{v_1, \ldots, v_k\}$ độc lập tuyến tính. Chiều ngược lại có đúng không?
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $c_1v_1 + \cdots + c_kv_k = 0$. Áp $f$: $c_1f(v_1) + \cdots + c_kf(v_k) = f(0) = 0$.
+
+**Bước 2.** Hệ ảnh độc lập nên $c_1 = \cdots = c_k = 0$. Vậy $\{v_i\}$ độc lập.
+
+**Bước 3 (chiều ngược sai).** Với $f(x, y) = (x, 0)$ (chiếu lên trục hoành), $\{(1, 0), (0, 1)\}$ độc lập nhưng ảnh $\{(1, 0), (0, 0)\}$ chứa vectơ $0$ nên phụ thuộc. (Chiều ngược đúng khi $f$ đơn ánh, xem bài sau.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Có tồn tại ánh xạ tuyến tính $f : \mathbb{R}^2 \to \mathbb{R}^2$ nào thoả đồng thời các điều kiện sau không? Nếu có, có duy nhất không?
+
+a) $f(1, 2) = (1, 0)$ và $f(2, 4) = (0, 1)$.
+
+b) $f(1, 1) = (1, 0)$, $f(2, -1) = (0, 1)$ và $f(1, -2) = (-1, 1)$.
+
+<LoiGiai>
+
+**Bước 1 (a).** $(2, 4) = 2(1, 2)$, nên mọi $f$ tuyến tính phải có $f(2, 4) = 2f(1, 2) = (2, 0) \ne (0, 1)$. Không tồn tại.
+
+**Bước 2 (b, hai điều kiện đầu).** $((1, 1), (2, -1))$ là cơ sở (định thức $-3 \ne 0$), nên có duy nhất $f$ thoả hai điều kiện đầu.
+
+**Bước 3 (b, điều kiện thứ ba).** $(1, -2) = (2, -1) - (1, 1)$, nên $f(1, -2) = (0, 1) - (1, 0) = (-1, 1)$: đúng điều kiện thứ ba.
+
+**Kết luận.** a) không tồn tại; b) tồn tại và duy nhất. Khi các vectơ đã cho có quan hệ tuyến tính, các ảnh phải thoả **cùng** quan hệ đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f : V \to W$ tuyến tính và $S = \{v_1, \ldots, v_k\} \subseteq V$. Chứng minh $f(\operatorname{span} S) = \operatorname{span}\{f(v_1), \ldots, f(v_k)\}$. Áp dụng: tìm ảnh của mặt phẳng $U = \{(x, y, z) : x + y + z = 0\}$ qua $f(x, y, z) = (x - y,\ y - z)$.
+
+<LoiGiai>
+
+**Bước 1 ($\subseteq$).** Phần tử của $f(\operatorname{span} S)$ có dạng $f(\sum c_iv_i) = \sum c_if(v_i) \in \operatorname{span}\{f(v_i)\}$.
+
+**Bước 2 ($\supseteq$).** Ngược lại, $\sum c_if(v_i) = f(\sum c_iv_i)$ với $\sum c_iv_i \in \operatorname{span} S$.
+
+**Bước 3 (áp dụng).** $U$ có cơ sở $v_1 = (1, -1, 0)$, $v_2 = (0, 1, -1)$ (hai nghiệm cơ bản của $x + y + z = 0$). $f(v_1) = (2, -1)$, $f(v_2) = (-1, 2)$, không tỉ lệ. Vậy $f(U) = \operatorname{span}\{(2, -1), (-1, 2)\} = \mathbb{R}^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm ánh xạ affine với ánh xạ tuyến tính">
+
+$f(x) = Ax + b$ với $b \ne 0$ (đường thẳng $y = 2x + 1$, một lớp mạng nơ-ron có hệ số chặn) **không** tuyến tính theo nghĩa đại số tuyến tính: $f(0) = b \ne 0$. Chỉ $x \mapsto Ax$ là tuyến tính.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra f(0) = 0 rồi kết luận tuyến tính">
+
+$f(0) = 0$ chỉ là điều kiện cần. $g(x, y) = (xy, x)$ và $h(x, y) = (|x|, y)$ đều thoả $f(0) = 0$ mà không tuyến tính. Muốn chứng minh phải kiểm tra $f(ku + lv) = kf(u) + lf(v)$ với $u, v, k, l$ **tổng quát**.
+
+</SaiLam>
+
+<SaiLam tieu_de="xếp ảnh của vectơ cơ sở thành hàng của ma trận">
+
+Ma trận chính tắc có **cột** thứ $j$ là $f(e_j)$. Với $f : \mathbb{R}^3 \to \mathbb{R}^2$, ma trận có cỡ $2 \times 3$ (số hàng = số chiều miền ảnh), không phải $3 \times 2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm thứ tự khi hợp thành">
+
+$g \circ f$ (làm $f$ trước) ứng với $BA$, không phải $AB$. Phép nhân ma trận không giao hoán, nên thứ tự sai cho ánh xạ khác hẳn (ví dụ 5).
+
+</SaiLam>
