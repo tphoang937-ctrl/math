@@ -1,0 +1,489 @@
+---
+mo_ta: Tập lồi, tổ hợp lồi và giao các nửa không gian; hàm lồi, trên đồ thị, bất đẳng thức Jensen, tiêu chuẩn bậc nhất (tiếp tuyến nằm dưới) và bậc hai (Hesse nửa xác định dương), cực tiểu địa phương là toàn cục; hàm mất mát lồi trong học máy.
+thoi_luong: 90
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 7, mục 7.3 Convex Optimization (tập lồi, hàm lồi, epigraph, điều kiện bậc nhất và bậc hai)"
+  - tai_lieu: toan-cho-ml-zhang
+    vi_tri: "Phụ lục A. Basics of Convex Analysis (tính lồi mạnh, bất đẳng thức Jensen, tối ưu lồi)"
+cap_nhat: 2026-12-06
+---
+
+import TapLoi from '../../../../components/tuong-tac/toan-cho-ml/TapLoi.astro';
+import CatTuyenHamLoi from '../../../../components/tuong-tac/toan-cho-ml/CatTuyenHamLoi.astro';
+
+## Trực giác
+
+Trong bài <LienKetBai id="giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien" />, giải phương trình $\nabla f(x) = 0$ chỉ tìm được **điểm dừng**: điểm đó có thể là cực tiểu toàn cục, cực tiểu địa phương (mắc kẹt ở một thung lũng nông), hoặc thậm chí là điểm yên ngựa. Với mạng nơ-ron nhiều lớp, mặt đồ thị của hàm mất mát có vô số hố sâu nông khác nhau nên việc tìm nghiệm tối ưu toàn cục nói chung là rất khó.
+
+Ngược lại, có một lớp bài toán tối ưu mà **hình dạng của hàm mất mát giống như một cái bát**: không có hố giả, không có yên ngựa, mọi đáy địa phương đều là đáy thấp nhất toàn cục. Đó là **tối ưu lồi** (convex optimization). Hồi quy tuyến tính, hồi quy Ridge, hồi quy logistic và máy vectơ tựa (SVM) đều là bài toán lồi: chỉ cần tới nơi có gradient bằng 0 là chắc chắn đã tìm được nghiệm tốt nhất.
+
+Bức tranh hình học của tính lồi gói gọn trong hai hình ảnh đơn giản:
+
+- **Tập lồi**: lấy hai điểm bất kỳ trong tập, đoạn thẳng nối chúng nằm trọn bên trong tập (không có chỗ lõm vào hay lỗ thủng).
+- **Hàm lồi**: nối hai điểm bất kỳ trên đồ thị bằng một dây cung, dây cung luôn nằm **trên** đồ thị; nếu hàm có đạo hàm, mọi tiếp tuyến (hay siêu phẳng tiếp xúc) luôn nằm **dưới** đồ thị.
+
+## Minh hoạ tương tác
+
+Ở minh hoạ thứ nhất, chọn tập hợp $C$, kéo hai điểm $x$, $y$ bên trong $C$ và trượt $\lambda \in [0; 1]$ để quan sát tổ hợp lồi $z = (1 - \lambda)x + \lambda y$. Với hình vành khăn hoặc hình chữ L, tìm cách đặt $x$, $y$ sao cho phần đoạn thẳng tô đỏ đi ra ngoài $C$.
+
+<TapLoi preset="dia-tron" />
+
+Ở minh hoạ thứ hai, chọn hàm số, kéo hai đầu mút $a$, $b$ của dây cung trên đồ thị và chỉnh $x_0$ để dịch chuyển tiếp tuyến. Chú ý: với các hàm lồi như $\frac{1}{2}x^2$ hay $\ln(1 + e^x)$, dây cung luôn nằm trên đồ thị và tiếp tuyến luôn nằm dưới đồ thị; với hàm không lồi như $x^3 - 3x$ hay $(x^2 - 1)^2$, phần vi phạm sẽ hiện màu đỏ.
+
+<CatTuyenHamLoi preset="parabol" />
+
+## Định nghĩa
+
+### Tập lồi và phép toán bảo toàn
+
+<DinhNghia tieu_de="tập lồi và tổ hợp lồi">
+
+Tập $C \subset \mathbb R^n$ gọi là **tập lồi** (convex set) nếu với mọi $x, y \in C$ và mọi $\lambda \in [0; 1]$, điểm
+
+$$
+(1 - \lambda)x + \lambda y \in C .
+$$
+
+Với $x_1, \dots, x_m \in \mathbb R^n$ và $\lambda_1, \dots, \lambda_m \ge 0$ thoả $\sum_{i=1}^m \lambda_i = 1$, tổng $\sum_{i=1}^m \lambda_i x_i$ gọi là một **tổ hợp lồi** của các điểm đó. **Bao lồi** $\operatorname{conv}(S)$ của tập $S$ là tập tất cả các tổ hợp lồi của các phần tử thuộc $S$ (tập lồi nhỏ nhất chứa $S$).
+
+</DinhNghia>
+
+Các tập lồi nền tảng thường gặp trong học máy:
+
+- **Siêu phẳng và nửa không gian**: $\{x \in \mathbb R^n : a^T x = b\}$ và $\{x \in \mathbb R^n : a^T x \le b\}$ ($a \ne 0$).
+- **Quả cầu theo chuẩn bất kỳ**: $B(c, r) = \{x \in \mathbb R^n : \lVert x - c\rVert \le r\}$ lồi vì theo bất đẳng thức tam giác,
+  $$\lVert (1-\lambda)x + \lambda y - c\rVert \le (1-\lambda)\lVert x - c\rVert + \lambda\lVert y - c\rVert \le (1-\lambda)r + \lambda r = r .$$
+
+<TinhChat tieu_de="phép toán giữ tính lồi của tập hợp">
+
+1. **Giao bất kỳ**: nếu $\{C_\alpha\}_{\alpha \in I}$ là họ các tập lồi thì $\bigcap_{\alpha \in I} C_\alpha$ là tập lồi. Đặc biệt, **đa diện lồi** $\{x : Ax \le b\}$ là giao hữu hạn của các nửa không gian nên luôn lồi.
+2. **Ảnh và nghịch ảnh qua ánh xạ affine**: nếu $C \subset \mathbb R^n$ lồi, $D \subset \mathbb R^m$ lồi và $f(x) = Ax + b$ là ánh xạ affine thì $f(C)$ và $f^{-1}(D)$ đều là tập lồi.
+
+</TinhChat>
+
+*Chứng minh.* (1) Lấy $x, y \in \bigcap_\alpha C_\alpha$ và $\lambda \in [0; 1]$. Với mỗi $\alpha$, $x, y \in C_\alpha$ và $C_\alpha$ lồi nên $(1-\lambda)x + \lambda y \in C_\alpha$. Suy ra điểm này thuộc phần giao. (2) Nếu $u = Ax_1 + b, v = Ax_2 + b$ với $x_1, x_2 \in C$ thì $(1-\lambda)u + \lambda v = A\big((1-\lambda)x_1 + \lambda x_2\big) + b \in f(C)$. Tương tự, nếu $Ax_1 + b, Ax_2 + b \in D$ thì $A\big((1-\lambda)x_1 + \lambda x_2\big) + b = (1-\lambda)(Ax_1+b) + \lambda(Ax_2+b) \in D$. $\square$
+
+### Hàm lồi, trên đồ thị và Jensen
+
+<DinhNghia tieu_de="hàm lồi, lồi chặt, lồi mạnh">
+
+Cho tập lồi $C \subset \mathbb R^n$ và hàm $f: C \to \mathbb R$.
+
+- $f$ gọi là **hàm lồi** (convex) trên $C$ nếu với mọi $x, y \in C$ và mọi $\lambda \in [0; 1]$:
+  $$f\big((1 - \lambda)x + \lambda y\big) \le (1 - \lambda)f(x) + \lambda f(y) .$$
+- $f$ gọi là **hàm lồi chặt** (strictly convex) nếu bất đẳng thức trên là **chặt** ($\lt$) với mọi $x \ne y$ và $\lambda \in (0; 1)$.
+- Với $\mu \gt 0$, $f$ gọi là **$\mu$-lồi mạnh** ($\mu$-strongly convex) trên $C$ nếu hàm $x \mapsto f(x) - \frac{\mu}{2}\lVert x\rVert^2$ là hàm lồi trên $C$, tương đương với
+  $$f\big((1 - \lambda)x + \lambda y\big) \le (1 - \lambda)f(x) + \lambda f(y) - \frac{\mu}{2}\lambda(1 - \lambda)\lVert x - y\rVert^2 .$$
+- $f$ gọi là **hàm lõm** (concave) nếu $-f$ là hàm lồi.
+
+</DinhNghia>
+
+<LuuY tieu_de="khác biệt thuật ngữ với Giải tích 1">
+
+Trong giáo trình Giải tích truyền thống (như ở bài <LienKetBai id="giai-tich-1/dao-ham/khao-sat-ham-so" />), đồ thị có $f'' \gt 0$ đôi khi được gọi là "đồ thị lõm" (nhìn từ trên xuống). Trong tối ưu hoá và học máy hiện đại, chuẩn thuật ngữ quốc tế gọi hàm thoả mãn bất đẳng thức dây cung ở trên ($f'' \ge 0$) là **hàm lồi** (convex function). Trong toàn bộ môn Toán cho ML ta thống nhất theo nghĩa này.
+
+</LuuY>
+
+<DinhLy tieu_de="liên hệ giữa hàm lồi và tập lồi qua trên đồ thị">
+
+Cho $f: C \to \mathbb R$ với $C$ là tập lồi. Định nghĩa **trên đồ thị** (epigraph) của $f$ là tập
+
+$$
+\operatorname{epi}(f) = \big\{(x, t) \in C \times \mathbb R : f(x) \le t\big\} .
+$$
+
+Khi đó $f$ là hàm lồi trên $C$ **khi và chỉ khi** $\operatorname{epi}(f)$ là tập lồi trong $\mathbb R^{n+1}$.
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) Giả sử $f$ lồi. Lấy $(x, s), (y, t) \in \operatorname{epi}(f)$ (tức $f(x) \le s$, $f(y) \le t$) và $\lambda \in [0; 1]$. Vì $C$ lồi nên $(1-\lambda)x + \lambda y \in C$, và
+$$f\big((1-\lambda)x + \lambda y\big) \le (1-\lambda)f(x) + \lambda f(y) \le (1-\lambda)s + \lambda t ,$$
+nên $(1-\lambda)(x, s) + \lambda(y, t) \in \operatorname{epi}(f)$.
+($\Leftarrow$) Giả sử $\operatorname{epi}(f)$ lồi. Với mọi $x, y \in C$, ta có $(x, f(x)) \in \operatorname{epi}(f)$ và $(y, f(y)) \in \operatorname{epi}(f)$. Khi đó tổ hợp lồi $\big((1-\lambda)x + \lambda y,\ (1-\lambda)f(x) + \lambda f(y)\big) \in \operatorname{epi}(f)$, tức $f((1-\lambda)x + \lambda y) \le (1-\lambda)f(x) + \lambda f(y)$. $\square$
+
+<DinhLy tieu_de="bất đẳng thức Jensen">
+
+Nếu $f: C \to \mathbb R$ là hàm lồi thì với mọi $m \ge 1$, mọi $x_1, \dots, x_m \in C$ và mọi $\lambda_1, \dots, \lambda_m \ge 0$ có $\sum_{i=1}^m \lambda_i = 1$:
+
+$$
+f\!\left(\sum_{i=1}^m \lambda_i x_i\right) \le \sum_{i=1}^m \lambda_i f(x_i) .
+$$
+
+Tổng quát với biến ngẫu nhiên $X$ nhận giá trị trong $C$ (nếu $f(X)$ khả tích): $f(\mathbb E[X]) \le \mathbb E[f(X)]$.
+
+</DinhLy>
+
+*Chứng minh (quy nạp theo $m$).* Với $m = 1, 2$ đúng trực tiếp theo định nghĩa. Giả sử đúng tới $m - 1$. Nếu $\lambda_m = 1$ thì các $\lambda_i$ còn lại bằng $0$, bất đẳng thức hiển nhiên. Với $\lambda_m \lt 1$, đặt $s = 1 - \lambda_m = \sum_{i=1}^{m-1}\lambda_i \gt 0$ và $y = \sum_{i=1}^{m-1}\frac{\lambda_i}{s} x_i \in C$ (do giả thiết quy nạp bảo đảm tổ hợp lồi nằm trong $C$). Dùng tính lồi cho hai điểm $y, x_m$ với trọng số $s, \lambda_m$, rồi áp dụng giả thiết quy nạp cho $y$:
+
+$$
+f\!\left(\sum_{i=1}^m \lambda_i x_i\right) = f(s y + \lambda_m x_m) \le s f(y) + \lambda_m f(x_m) \le s \sum_{i=1}^{m-1} \frac{\lambda_i}{s} f(x_i) + \lambda_m f(x_m) = \sum_{i=1}^m \lambda_i f(x_i) .
+$$
+
+Vậy bất đẳng thức đúng với mọi $m \ge 1$. $\square$
+
+<TinhChat tieu_de="các phép toán bảo toàn tính lồi của hàm số">
+
+- **Tổ hợp tuyến tính không âm**: nếu $f_1, f_2$ lồi và $\alpha, \beta \ge 0$ thì $\alpha f_1 + \beta f_2$ lồi.
+- **Giá trị lớn nhất từng điểm**: nếu $\{f_\alpha\}_{\alpha \in I}$ là họ các hàm lồi thì $g(x) = \sup_{\alpha \in I} f_\alpha(x)$ là hàm lồi (vì $\operatorname{epi}(g) = \bigcap_{\alpha \in I} \operatorname{epi}(f_\alpha)$ là giao các tập lồi).
+- **Hợp thành với ánh xạ affine**: nếu $f$ lồi thì $x \mapsto f(Ax + b)$ cũng là hàm lồi.
+
+</TinhChat>
+
+### Tiêu chuẩn bậc nhất và bậc hai
+
+Khi $f$ khả vi, có hai tiêu chuẩn thay thế rất tiện lợi cho bất đẳng thức dây cung.
+
+<DinhLy tieu_de="tiêu chuẩn bậc nhất của hàm lồi">
+
+Cho $C \subset \mathbb R^n$ là tập mở lồi và $f: C \to \mathbb R$ khả vi trên $C$. Khi đó $f$ là hàm lồi trên $C$ **khi và chỉ khi**
+
+$$
+f(y) \ge f(x) + \nabla f(x)^T (y - x) \qquad \forall x, y \in C .
+$$
+
+Hơn nữa, $f$ lồi chặt khi và chỉ khi bất đẳng thức chặt với mọi $x \ne y$; $f$ là $\mu$-lồi mạnh khi và chỉ khi $f(y) \ge f(x) + \nabla f(x)^T(y - x) + \frac{\mu}{2}\lVert y - x\rVert^2$ với mọi $x, y \in C$.
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) Giả sử $f$ lồi. Với mọi $x, y \in C$ và $t \in (0; 1]$:
+$$f\big(x + t(y - x)\big) = f\big((1 - t)x + t y\big) \le (1 - t)f(x) + t f(y) = f(x) + t\big(f(y) - f(x)\big) .$$
+Chuyển vế và chia cho $t \gt 0$:
+$$f(y) - f(x) \ge \frac{f\big(x + t(y - x)\big) - f(x)}{t} .$$
+Cho $t \to 0^+$, theo định nghĩa đạo hàm theo hướng của hàm khả vi, vế phải tiến tới $\nabla f(x)^T(y - x)$, nên $f(y) \ge f(x) + \nabla f(x)^T(y - x)$.
+
+($\Leftarrow$) Giả sử bất đẳng thức bậc nhất đúng khắp $C$. Lấy bất kỳ $x, y \in C$, $\lambda \in [0; 1]$ và đặt $z = (1 - \lambda)x + \lambda y \in C$. Áp dụng giả thiết tại điểm $z$ cho hai điểm $x$ và $y$:
+$$f(x) \ge f(z) + \nabla f(z)^T(x - z), \qquad f(y) \ge f(z) + \nabla f(z)^T(y - z) .$$
+Nhân bất đẳng thức thứ nhất với $(1 - \lambda) \ge 0$, nhân bất đẳng thức thứ hai với $\lambda \ge 0$ rồi cộng lại:
+$$(1 - \lambda)f(x) + \lambda f(y) \ge f(z) + \nabla f(z)^T\big((1 - \lambda)x + \lambda y - z\big) = f(z) ,$$
+vì $(1 - \lambda)x + \lambda y - z = 0$. Vậy $f$ lồi. Trường hợp $\mu$-lồi mạnh suy ra ngay bằng cách áp dụng tiêu chuẩn bậc nhất cho hàm $g(x) = f(x) - \frac{\mu}{2}\lVert x\rVert^2$ có $\nabla g(x) = \nabla f(x) - \mu x$. $\square$
+
+<DinhLy tieu_de="tiêu chuẩn bậc hai của hàm lồi">
+
+Cho $C \subset \mathbb R^n$ là tập mở lồi và $f \in C^2(C)$ có ma trận Hesse $\nabla^2 f(x)$. Khi đó:
+
+1. $f$ lồi trên $C$ **khi và chỉ khi** $\nabla^2 f(x) \succeq 0$ (nửa xác định dương) với mọi $x \in C$.
+2. Nếu $\nabla^2 f(x) \succ 0$ (xác định dương) với mọi $x \in C$ thì $f$ **lồi chặt** trên $C$.
+3. $f$ là **$\mu$-lồi mạnh** trên $C$ khi và chỉ khi $\nabla^2 f(x) \succeq \mu I$ (mọi trị riêng của Hesse đều $\ge \mu$) với mọi $x \in C$.
+
+</DinhLy>
+
+*Chứng minh.* Cố định hai điểm bất kỳ $x, y \in C$, đặt $v = y - x$ và xét hàm một biến $\varphi(t) = f(x + t v)$ trên $[0; 1]$. Theo quy tắc dây chuyền, $\varphi'(t) = \nabla f(x + t v)^T v$ và $\varphi''(t) = v^T \nabla^2 f(x + t v) v$.
+
+- ($\Leftarrow$) Giả sử $\nabla^2 f(z) \succeq 0$ với mọi $z \in C$, tức $\varphi''(t) \ge 0$ với mọi $t \in [0; 1]$. Theo công thức Taylor bậc nhất với phần dư Lagrange cho $\varphi$, tồn tại $c \in (0; 1)$ sao cho
+  $$f(y) = \varphi(1) = \varphi(0) + \varphi'(0) + \frac{1}{2}\varphi''(c) = f(x) + \nabla f(x)^T(y - x) + \frac{1}{2}v^T\nabla^2 f(x + c v) v \ge f(x) + \nabla f(x)^T(y - x) .$$
+  Theo tiêu chuẩn bậc nhất, $f$ lồi. Nếu $\nabla^2 f \succ 0$ trên $C$ thì với $y \ne x$ ($v \ne 0$) ta có $\varphi''(c) \gt 0$, suy ra bất đẳng thức chặt và $f$ lồi chặt. Tương tự, $\nabla^2 f \succeq \mu I$ kéo theo $\varphi''(c) \ge \mu \lVert v\rVert^2$, tức $\mu$-lồi mạnh.
+- ($\Rightarrow$) Ngược lại, giả sử $f$ lồi. Với mọi $x \in C$, $v \in \mathbb R^n$ và $t \gt 0$ đủ nhỏ sao cho $x + t v \in C$, theo tiêu chuẩn bậc nhất,
+  $$\varphi(t) - \varphi(0) - t\varphi'(0) \ge 0 .$$
+  Mặt khác, khai triển Taylor bậc hai cho $\varphi$ tại $0$ cho $\varphi(t) = \varphi(0) + t\varphi'(0) + \frac{t^2}{2}\varphi''(0) + o(t^2)$. Chia cho $t^2 / 2 \gt 0$ rồi cho $t \to 0^+$ ta thu được $\varphi''(0) = v^T \nabla^2 f(x) v \ge 0$. Vì $v$ tuỳ ý nên $\nabla^2 f(x) \succeq 0$. $\square$
+
+Chú ý: chiều ngược của (2) **không đúng** — hàm $f(x) = x^4$ lồi chặt trên $\mathbb R$ nhưng $f''(0) = 0$. Khái niệm ma trận đối xứng nửa xác định dương và xác định dương được trình bày kỹ ở <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" />.
+
+### Cực tiểu toàn cục và hàm mất mát
+
+Tính chất sau đây lý giải vì sao tối ưu lồi là trụ cột của học máy cổ điển.
+
+<DinhLy tieu_de="cực tiểu địa phương là toàn cục">
+
+Cho $f: C \to \mathbb R$ là hàm lồi trên tập lồi $C$. Khi đó:
+
+1. Mọi điểm cực tiểu địa phương của $f$ trên $C$ đều là **cực tiểu toàn cục**.
+2. Tập nghiệm tối ưu $X^* = \{x \in C : f(x) = \inf_{z \in C} f(z)\}$ là một **tập lồi**.
+3. Nếu $f$ **lồi chặt** trên $C$ thì $f$ có **tối đa một** điểm cực tiểu toàn cục.
+4. Nếu $C$ mở và $f$ khả vi trên $C$ thì $x^* \in C$ là cực tiểu toàn cục **khi và chỉ khi** $\nabla f(x^*) = 0$.
+
+</DinhLy>
+
+*Chứng minh.* (1) Giả sử $x^*$ là cực tiểu địa phương: tồn tại bán kính $r \gt 0$ sao cho $f(z) \ge f(x^*)$ với mọi $z \in C \cap B(x^*, r)$. Lấy bất kỳ $y \in C$ ($y \ne x^*$). Chọn $\lambda \in (0; 1)$ đủ nhỏ để $\lambda \lVert y - x^*\rVert \lt r$, đặt $z = (1 - \lambda)x^* + \lambda y \in C$. Vì $\lVert z - x^*\rVert = \lambda \lVert y - x^*\rVert \lt r$ nên theo tính cực tiểu địa phương và tính lồi:
+$$f(x^*) \le f(z) \le (1 - \lambda)f(x^*) + \lambda f(y) \implies \lambda\big(f(y) - f(x^*)\big) \ge 0 \implies f(y) \ge f(x^*) .$$
+Vậy $x^*$ là cực tiểu toàn cục.
+
+(2) Nếu $x, y \in X^*$ (cùng đạt giá trị nhỏ nhất $f^*$) và $\lambda \in [0; 1]$, đặt $z = (1-\lambda)x + \lambda y \in C$. Ta có $f^* \le f(z) \le (1-\lambda)f(x) + \lambda f(y) = f^*$, nên $f(z) = f^*$ và $z \in X^*$.
+
+(3) Nếu có hai cực tiểu phân biệt $x \ne y$ đều đạt $f^*$ thì trung điểm $z = \frac{1}{2}(x + y) \in C$ cho $f(z) \lt \frac{1}{2}f^* + \frac{1}{2}f^* = f^*$, vô lý.
+
+(4) Nếu $x^*$ là cực tiểu trên tập mở $C$ thì theo điều kiện cần Fermat, $\nabla f(x^*) = 0$. Ngược lại, nếu $\nabla f(x^*) = 0$ thì tiêu chuẩn bậc nhất cho $f(y) \ge f(x^*) + 0^T(y - x^*) = f(x^*)$ với mọi $y \in C$, tức $x^*$ là cực tiểu toàn cục. $\square$
+
+<CongThuc tieu_de="một số hàm mất mát lồi quen thuộc trong học máy">
+
+- **Bình phương tối thiểu (MSE)**: $L(w) = \dfrac{1}{n}\lVert Xw - y\rVert_2^2$ (lồi, với $\nabla^2 L = \frac{2}{n}X^T X \succeq 0$)
+- **Hồi quy Ridge**: $L(w) = \dfrac{1}{n}\lVert Xw - y\rVert_2^2 + \dfrac{\lambda}{2}\lVert w\rVert_2^2$ ($\lambda$-lồi mạnh với $\lambda \gt 0$)
+- **Mất mát logistic**: $\ell(z) = \ln(1 + e^{-z})$ (lồi chặt, có $\ell''(z) = \sigma(z)(1 - \sigma(z)) \gt 0$)
+- **Mất mát bản lề (Hinge loss, SVM)**: $\ell(z) = \max(0, 1 - z)$ (lồi dù không khả vi tại $z = 1$)
+- **Chính quy hoá L1 / L2**: $\lVert w\rVert_1$, $\lVert w\rVert_2$ (lồi theo bất đẳng thức tam giác của chuẩn)
+
+</CongThuc>
+
+## Ví dụ
+
+<ViDu tieu_de="đa diện lồi từ các ràng buộc tuyến tính">
+
+Chứng minh tập nghiệm chấp nhận được của một hệ bất đẳng thức tuyến tính $P = \{x \in \mathbb R^n : Ax \le b\}$ (với $A \in \mathbb R^{m \times n}$, $b \in \mathbb R^m$) là tập lồi.
+
+**Lời giải.** Gọi $a_i^T$ là hàng thứ $i$ của $A$. Khi đó $P = \bigcap_{i=1}^m H_i$, trong đó $H_i = \{x \in \mathbb R^n : a_i^T x \le b_i\}$.
+
+- Với mỗi $i$, lấy $x, y \in H_i$ và $\lambda \in [0; 1]$:
+  $$a_i^T\big((1 - \lambda)x + \lambda y\big) = (1 - \lambda)(a_i^T x) + \lambda(a_i^T y) \le (1 - \lambda)b_i + \lambda b_i = b_i ,$$
+  nên $H_i$ là tập lồi.
+- Theo tính chất giao các tập lồi, $P = \bigcap_{i=1}^m H_i$ là tập lồi.
+
+</ViDu>
+
+<ViDu tieu_de="hàm mất mát logistic và hàm log-sum-exp">
+
+Chứng minh $h(x) = \ln\!\left(\sum_{i=1}^n e^{x_i}\right)$ là hàm lồi trên $\mathbb R^n$ (gặp trong phân loại nhiều lớp softmax).
+
+**Lời giải.** Tính các đạo hàm riêng cấp một và cấp hai của $h$: đặt $S(x) = \sum_{j=1}^n e^{x_j}$ và $p_i = \dfrac{e^{x_i}}{S(x)} \gt 0$ (ta có $\sum_{i=1}^n p_i = 1$).
+
+- Đạo hàm cấp một: $\dfrac{\partial h}{\partial x_i} = \dfrac{e^{x_i}}{S(x)} = p_i$, tức $\nabla h(x) = p$.
+- Đạo hàm cấp hai: $\dfrac{\partial^2 h}{\partial x_i^2} = p_i - p_i^2$ và với $i \ne k$ thì $\dfrac{\partial^2 h}{\partial x_i \partial x_k} = -p_i p_k$. Do đó
+  $$\nabla^2 h(x) = \operatorname{diag}(p) - p p^T .$$
+- Kiểm tra nửa xác định dương: với mọi $v \in \mathbb R^n$,
+  $$v^T \nabla^2 h(x) v = \sum_{i=1}^n p_i v_i^2 - \left(\sum_{i=1}^n p_i v_i\right)^2 .$$
+  Theo bất đẳng thức Cauchy–Schwarz áp dụng cho hai vectơ $(\sqrt{p_1}, \dots, \sqrt{p_n})$ và $(\sqrt{p_1}v_1, \dots, \sqrt{p_n}v_n)$:
+  $$\left(\sum_{i=1}^n p_i v_i\right)^2 \le \left(\sum_{i=1}^n p_i\right)\left(\sum_{i=1}^n p_i v_i^2\right) = \sum_{i=1}^n p_i v_i^2 .$$
+  Vậy $v^T \nabla^2 h(x) v \ge 0$ với mọi $v \in \mathbb R^n$, tức $\nabla^2 h(x) \succeq 0$ khắp nơi: $h$ là hàm lồi trên $\mathbb R^n$.
+
+</ViDu>
+
+<ViDu tieu_de="hồi quy Ridge luôn có nghiệm duy nhất">
+
+Cho ma trận dữ liệu $X \in \mathbb R^{n \times p}$, vectơ mục tiêu $y \in \mathbb R^n$ và hệ số $\lambda \gt 0$. Xét hàm mất mát hồi quy Ridge
+
+$$
+J(w) = \frac{1}{n}\lVert Xw - y\rVert_2^2 + \frac{\lambda}{2}\lVert w\rVert_2^2 .
+$$
+
+Chứng minh $J$ là $\lambda$-lồi mạnh trên $\mathbb R^p$ và tìm cực tiểu toàn cục duy nhất của $J$.
+
+**Lời giải.** Khai triển $J(w) = \frac{1}{n}(w^T X^T X w - 2 y^T X w + y^T y) + \frac{\lambda}{2} w^T w$. Ta tính được:
+
+$$
+\nabla J(w) = \frac{2}{n}X^T(Xw - y) + \lambda w, \qquad \nabla^2 J(w) = \frac{2}{n}X^T X + \lambda I_p .
+$$
+
+Với mọi $v \in \mathbb R^p$:
+
+$$
+v^T \nabla^2 J(w) v = \frac{2}{n}\lVert Xv\rVert_2^2 + \lambda \lVert v\rVert_2^2 \ge \lambda \lVert v\rVert_2^2 ,
+$$
+
+nên $\nabla^2 J(w) \succeq \lambda I_p$. Theo tiêu chuẩn bậc hai, $J$ là $\lambda$-lồi mạnh (và do đó lồi chặt) trên toàn $\mathbb R^p$, ngay cả khi $X$ có các cột phụ thuộc tuyến tính hoặc $p \gt n$.
+
+Do đó, giải $\nabla J(w) = 0 \iff \left(\frac{2}{n}X^T X + \lambda I_p\right)w = \frac{2}{n}X^T y$ cho nghiệm cực tiểu toàn cục duy nhất:
+
+$$
+w^* = \left(X^T X + \frac{n\lambda}{2} I_p\right)^{-1} X^T y .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="suy ra bất đẳng thức AM–GM từ Jensen">
+
+Với $a_1, \dots, a_n \gt 0$, chứng minh $\left(\prod_{i=1}^n a_i\right)^{1/n} \le \dfrac{1}{n}\sum_{i=1}^n a_i$ bằng bất đẳng thức Jensen.
+
+**Lời giải.** Xét hàm $f(t) = -\ln t$ trên tập mở lồi $C = (0; +\infty)$. Vì $f''(t) = \dfrac{1}{t^2} \gt 0$ với mọi $t \gt 0$ nên $f$ lồi chặt trên $(0; +\infty)$.
+
+Áp dụng bất đẳng thức Jensen với $\lambda_1 = \dots = \lambda_n = \frac{1}{n}$:
+
+$$
+-\ln\!\left(\frac{1}{n}\sum_{i=1}^n a_i\right) \le \frac{1}{n}\sum_{i=1}^n (-\ln a_i) = -\ln\!\left(\prod_{i=1}^n a_i\right)^{1/n} .
+$$
+
+Nhân hai vế với $-1$ và lấy hàm mũ $e^{(\cdot)}$ (tăng ngặt), ta thu được bất đẳng thức trung bình cộng – trung bình nhân:
+
+$$
+\left(\prod_{i=1}^n a_i\right)^{1/n} \le \frac{1}{n}\sum_{i=1}^n a_i .
+$$
+
+Dấu bằng xảy ra khi và chỉ khi $a_1 = \dots = a_n$ (do $-\ln t$ lồi chặt).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập nào sau đây trong $\mathbb R^2$ **không** phải là tập lồi?
+
+<TracNghiem lua_chon={["{(x; y) : x² + y² = 1}", "{(x; y) : x² + y² ≤ 1}", "{(x; y) : 2x − 3y ≤ 5}", "{(x; y) : |x| + |y| ≤ 1}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Hai điểm $A = (-1; 0)$ và $B = (1; 0)$ đều thuộc đường tròn $x^2 + y^2 = 1$.
+
+**Bước 2.** Trung điểm $\frac{1}{2}A + \frac{1}{2}B = (0; 0)$ có $0^2 + 0^2 = 0 \ne 1$, nên không thuộc tập. Vậy đường tròn $\{(x; y) : x^2 + y^2 = 1\}$ không lồi.
+
+**Kiểm tra các tập còn lại.** Hình tròn $\le 1$ và hình thoi $\lvert x\rvert + \lvert y\rvert \le 1$ đều là quả cầu theo chuẩn $L_2$ và $L_1$ nên lồi; $2x - 3y \le 5$ là nửa không gian nên lồi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm nào sau đây là hàm lồi trên $\mathbb R$?
+
+<TracNghiem lua_chon={["f(x) = ln(1 + eˣ)", "f(x) = x³ − 3x", "f(x) = −x² + 4x", "f(x) = sin x"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Tính đạo hàm cấp hai của $f(x) = \ln(1 + e^x)$: $f'(x) = \dfrac{e^x}{1 + e^x}$, nên
+$$f''(x) = \frac{e^x}{(1 + e^x)^2} \gt 0 \qquad \forall x \in \mathbb R .$$
+
+**Bước 2.** Theo tiêu chuẩn bậc hai, $f$ lồi chặt trên $\mathbb R$. Ba hàm còn lại đều có $f''$ âm trên một phần hoặc toàn bộ $\mathbb R$: $(x^3 - 3x)'' = 6x \lt 0$ khi $x \lt 0$; $(-x^2 + 4x)'' = -2 \lt 0$; $(\sin x)'' = -\sin x$ đổi dấu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho hàm lồi $f(x) = x^2 - 2x + 3$. Với $a = -1$, $b = 3$ và $\lambda = \frac{1}{4}$, tính độ cao của dây cung phía trên đồ thị tại điểm $x_\lambda = (1 - \lambda)a + \lambda b$:
+
+$$
+\Delta = (1 - \lambda)f(a) + \lambda f(b) - f\big((1 - \lambda)a + \lambda b\big) .
+$$
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Tính tại hai đầu mút: $f(-1) = (-1)^2 - 2(-1) + 3 = 6$ và $f(3) = 3^2 - 2\cdot 3 + 3 = 6$. Giá trị dây cung tại $\lambda = \frac{1}{4}$ là
+$$\frac{3}{4}\cdot 6 + \frac{1}{4}\cdot 6 = 6 .$$
+
+**Bước 2.** Điểm trên đoạn là $x_\lambda = \frac{3}{4}(-1) + \frac{1}{4}\cdot 3 = 0$, và $f(0) = 3$.
+
+**Bước 3.** Suy ra $\Delta = 6 - 3 = 3 \ge 0$. (Kiểm tra bằng hằng đẳng thức cho hàm bậc hai $ax^2 + bx + c$: $\Delta = a\lambda(1 - \lambda)(b - a)^2 = 1 \cdot \frac{1}{4}\cdot\frac{3}{4}\cdot 4^2 = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho hàm lồi $f(x) = e^{2x} - 4x$. Tiếp tuyến của đồ thị tại $x_0 = 0$ có phương trình $y = T(x) = f(0) + f'(0)(x - 0)$. Tính giá trị $T(1)$ của tiếp tuyến tại $x = 1$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Tính $f(0) = e^0 - 0 = 1$ và $f'(x) = 2e^{2x} - 4$, nên $f'(0) = 2 - 4 = -2$.
+
+**Bước 2.** Phương trình tiếp tuyến tại $x_0 = 0$ là $T(x) = 1 - 2x$.
+
+**Bước 3.** Tại $x = 1$, $T(1) = 1 - 2(1) = -1$. Ta thấy $f(1) = e^2 - 4 \approx 3{,}389 \ge -1 = T(1)$, khớp với tiêu chuẩn bậc nhất của hàm lồi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Xét hàm hai biến $f(x, y) = \dfrac{5}{2}x^2 + 2xy + y^2 - 7x - 4y + 10$. Chứng minh $f$ là $1$-lồi mạnh trên $\mathbb R^2$ và tìm giá trị nhỏ nhất toàn cục $f^*$ của $f$.
+
+<DapSo gia_tri="9/2" />
+
+<LoiGiai>
+
+**Bước 1.** Tính gradient và ma trận Hesse:
+$$\nabla f(x, y) = \begin{pmatrix} 5x + 2y - 7 \\ 2x + 2y - 4 \end{pmatrix}, \qquad H = \nabla^2 f(x, y) = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix} .$$
+
+**Bước 2.** Tìm trị riêng của $H$: $\det(H - \lambda I) = (5 - \lambda)(2 - \lambda) - 4 = \lambda^2 - 7\lambda + 6 = (\lambda - 1)(\lambda - 6) = 0$. Hai trị riêng là $\lambda_1 = 1$, $\lambda_2 = 6$, nên $H \succeq 1\cdot I_2$ khắp $\mathbb R^2$. Vậy $f$ là $1$-lồi mạnh.
+
+**Bước 3.** Vì $f$ lồi mạnh, điểm cực tiểu toàn cục duy nhất là nghiệm của $\nabla f = 0$: từ $2x + 2y = 4 \Rightarrow y = 2 - x$, thế vào $5x + 2(2 - x) = 7 \Rightarrow 3x = 3 \Rightarrow x^* = 1, y^* = 1$.
+
+**Bước 4.** Giá trị nhỏ nhất toàn cục: $f^* = f(1, 1) = \frac{5}{2} + 2 + 1 - 7 - 4 + 10 = \frac{9}{2} = 4{,}5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Xét bài toán hồi quy Ridge một biến trên hai điểm dữ liệu $(1; 2)$ và $(-1; 0)$:
+
+$$
+J(w) = \frac{1}{2}\big[(w - 2)^2 + (-w)^2\big] + \frac{\lambda}{2}w^2 .
+$$
+
+Tìm giá trị $\lambda \gt 0$ để hằng số lồi mạnh chính xác của $J$ là $\mu = 5$ (tức $J''(w) = 5$).
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Rút gọn $J(w)$:
+$$J(w) = \frac{1}{2}(w^2 - 4w + 4 + w^2) + \frac{\lambda}{2}w^2 = \left(1 + \frac{\lambda}{2}\right)w^2 - 2w + 2 .$$
+
+**Bước 2.** Tính đạo hàm cấp hai: $J''(w) = 2 + \lambda$.
+
+**Bước 3.** Để $J''(w) = 5$ ta cần $2 + \lambda = 5 \implies \lambda = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Cho hai hàm lồi $f, g: C \to \mathbb R$ trên tập lồi $C$. Chứng minh $h(x) = \max\{f(x), g(x)\}$ cũng là hàm lồi trên $C$. Sau đó lấy một phản ví dụ chứng tỏ tích $f(x)g(x)$ của hai hàm lồi **không nhất thiết** là hàm lồi.
+
+<LoiGiai>
+
+**Bước 1 (chứng minh trực tiếp).** Với mọi $x, y \in C$ và $\lambda \in [0; 1]$, vì $f$ và $g$ đều lồi nên
+$$f\big((1-\lambda)x + \lambda y\big) \le (1-\lambda)f(x) + \lambda f(y) \le (1-\lambda)h(x) + \lambda h(y) ,$$
+$$g\big((1-\lambda)x + \lambda y\big) \le (1-\lambda)g(x) + \lambda g(y) \le (1-\lambda)h(x) + \lambda h(y) .$$
+Vì cả $f$ và $g$ tại $(1-\lambda)x + \lambda y$ đều không vượt quá $(1-\lambda)h(x) + \lambda h(y)$, giá trị lớn hơn trong hai số, tức $h\big((1-\lambda)x + \lambda y\big)$, cũng không vượt quá vế phải. Vậy $h$ lồi. (Cách khác: $\operatorname{epi}(h) = \operatorname{epi}(f) \cap \operatorname{epi}(g)$ là giao của hai tập lồi nên lồi.)
+
+**Bước 2 (phản ví dụ cho tích).** Lấy $f(x) = x$ và $g(x) = -x$ trên $\mathbb R$. Cả hai là hàm tuyến tính nên đều lồi. Tuy nhiên $p(x) = f(x)g(x) = -x^2$ có $p''(x) = -2 \lt 0$, là hàm lõm chặt, không lồi. (Ngay cả khi $f, g \ge 0$, vẫn có thể lấy $f(x) = x^2$ và $g(x) = (x - 1)^2$ hay $f(x) = \max(0, x)$, $g(x) = \max(0, 1 - x)$: tích $f(x)g(x) = x(1 - x)$ trên $[0; 1]$ có đạo hàm cấp hai $-2 \lt 0$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $f: \mathbb R^n \to \mathbb R$ là hàm lồi khả vi trên toàn $\mathbb R^n$ và $C \subset \mathbb R^n$ là một tập lồi khác rỗng. Chứng minh điều kiện tối ưu bậc nhất có ràng buộc: $x^* \in C$ là điểm cực tiểu toàn cục của $f$ trên $C$ **khi và chỉ khi**
+
+$$
+\nabla f(x^*)^T (x - x^*) \ge 0 \qquad \forall x \in C .
+$$
+
+<LoiGiai>
+
+**Bước 1 (chiều thuận $\Rightarrow$).** Giả sử $x^* \in C$ là cực tiểu toàn cục của $f$ trên $C$. Lấy bất kỳ $x \in C$. Với mọi $t \in (0; 1]$, do $C$ lồi nên $x_t = (1 - t)x^* + t x = x^* + t(x - x^*) \in C$, suy ra $f(x_t) \ge f(x^*)$. Chia cho $t \gt 0$ rồi cho $t \to 0^+$:
+$$\nabla f(x^*)^T(x - x^*) = \lim_{t \to 0^+} \frac{f\big(x^* + t(x - x^*)\big) - f(x^*)}{t} \ge 0 .$$
+
+**Bước 2 (chiều đảo $\Leftarrow$).** Giả sử $\nabla f(x^*)^T(x - x^*) \ge 0$ với mọi $x \in C$. Vì $f$ lồi khả vi, theo tiêu chuẩn bậc nhất:
+$$f(x) \ge f(x^*) + \nabla f(x^*)^T(x - x^*) \ge f(x^*) \qquad \forall x \in C .$$
+Vậy $x^*$ là cực tiểu toàn cục của $f$ trên $C$.
+
+**Ý nghĩa hình học.** Khi $x^*$ là điểm trong của $C$ (ví dụ $C = \mathbb R^n$), ta có thể lấy $x = x^* \pm \varepsilon \nabla f(x^*) \in C$, buộc $\nabla f(x^*) = 0$. Khi $x^*$ nằm trên biên của $C$, vectơ $-\nabla f(x^*)$ không được tạo góc nhọn với bất kỳ hướng nào đi vào trong tập $C$: hướng giảm bị chặn lại bởi biên của $C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm giữa lồi chặt và có cực tiểu">
+
+Hàm $f(x) = e^x$ **lồi chặt** trên $\mathbb R$ ($f''(x) = e^x \gt 0$ khắp nơi), nhưng **không có điểm cực tiểu** nào trên $\mathbb R$ vì $\inf_{x \in \mathbb R} e^x = 0$ không đạt được. Tiêu chuẩn "lồi chặt $\Rightarrow$ cực tiểu duy nhất" chỉ khẳng định **nếu** cực tiểu tồn tại thì nó duy nhất; để đảm bảo tồn tại cần thêm điều kiện như tập xác định compact hoặc tính bức (coercive: $f(x) \to +\infty$ khi $\lVert x\rVert \to +\infty$, chẳng hạn ở hàm $\mu$-lồi mạnh).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên giả thiết miền mở hoặc quên xét phần bù khi hợp hai tập lồi">
+
+**Hợp của hai tập lồi nói chung không phải tập lồi** (ví dụ hai đoạn thẳng rời nhau hoặc hình chữ thập); chỉ có **giao** của các tập lồi mới luôn bảo toàn tính lồi. Tương tự, định lý "hàm lồi khả vi có $\nabla f(x^*) = 0$ là cực tiểu" chỉ đúng cho bài toán không ràng buộc (hoặc $x^*$ nằm trong phần mở của tập ràng buộc); khi có ràng buộc biên $x \in C$, điểm cực tiểu thường có $\nabla f(x^*) \ne 0$ (như bài tập 8).
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy lồi chặt làm lồi mạnh">
+
+Hàm $f(x) = x^4$ lồi chặt ($f''(x) = 12x^2 \gt 0$ tại $x \ne 0$), nhưng **không** $\mu$-lồi mạnh trên $\mathbb R$ với bất kỳ $\mu \gt 0$ nào vì $f''(0) = 0$. Tương tự, hàm logistic $\ln(1 + e^x)$ lồi chặt trên $\mathbb R$ nhưng không lồi mạnh toàn cục vì độ cong $f''(x) \to 0$ khi $|x| \to \infty$; thêm số hạng chính quy hoá L2 $\frac{\lambda}{2}\lVert w\rVert^2$ biến nó thành $\lambda$-lồi mạnh và giúp thuật toán hướng giảm gradient hội tụ theo cấp số nhân.
+
+</SaiLam>
