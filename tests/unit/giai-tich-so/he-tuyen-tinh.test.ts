@@ -99,6 +99,11 @@ describe('khử Gauss', () => {
       ).x,
     ).toBeNull();
   });
+  it('ma trận khả nghịch nhưng điều kiện rất xấu (Hilbert 12) vẫn được giải, không bị coi là suy biến', () => {
+    const H = hilbert(12);
+    const r = khuGauss(H, nhanMV(H, new Array(12).fill(1)), { tru: 'cot' });
+    expect(r.x).not.toBeNull();
+  });
   it('tính với t chữ số có nghĩa: trụ ε nhỏ làm hỏng nghiệm, chọn trụ cứu lại', () => {
     const E = [
       [1e-4, 1],
