@@ -29,7 +29,6 @@ const ps = (t: number, m = 1): PhanSo => {
   const g = ucln(t, m) * Math.sign(m);
   return { t: t / g, m: m / g };
 };
-const cong = (a: PhanSo, b: PhanSo) => ps(a.t * b.m + b.t * a.m, a.m * b.m);
 const tru = (a: PhanSo, b: PhanSo) => ps(a.t * b.m - b.t * a.m, a.m * b.m);
 const nhan = (a: PhanSo, b: PhanSo) => ps(a.t * b.t, a.m * b.m);
 const chia = (a: PhanSo, b: PhanSo) => ps(a.t * b.m, a.m * b.t);
