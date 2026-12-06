@@ -1,0 +1,343 @@
+---
+mo_ta: Cực trị địa phương của hàm nhiều biến, điều kiện cần (điểm dừng), điều kiện đủ qua vi phân cấp hai và ma trận Hesse, quy tắc AC − B², tiêu chuẩn Sylvester cho ba biến, trường hợp chưa kết luận được.
+thoi_luong: 80
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 3, §1. Cực trị (điều kiện cần, điều kiện đủ)"
+cap_nhat: 2026-12-06
+---
+
+import PhanLoaiDiemDung from '../../../../components/tuong-tac/giai-tich-2/PhanLoaiDiemDung.astro';
+
+## Trực giác
+
+Ở đỉnh núi hay đáy thung lũng, mặt đất nằm ngang: mặt phẳng tiếp xúc song song với mặt nước, tức $\nabla f = 0$. Nhưng mặt đất cũng nằm ngang ở **đèo** (điểm yên ngựa): đi theo con đường vượt đèo thì đó là điểm cao nhất, còn đi theo sống núi cắt ngang thì đó là điểm thấp nhất. Vậy $\nabla f = 0$ chỉ là **điều kiện cần**.
+
+Để phân biệt đỉnh, đáy và đèo, ta nhìn độ cong, tức xấp xỉ bậc hai ở bài trước. Tại điểm dừng, $f(a + v) - f(a) \approx \frac12 d^2 f(a)(v)$, nên dấu của dạng toàn phương $d^2 f$ quyết định: dương theo mọi hướng là đáy, âm theo mọi hướng là đỉnh, đổi dấu là đèo. Với hai biến, toàn bộ phép thử gói gọn vào dấu của $AC - B^2$ và $A$.
+
+## Minh hoạ tương tác
+
+Kéo ba thanh $A = f_{xx}$, $B = f_{xy}$, $C = f_{yy}$: hình 3D vẽ mặt $z = \frac12(Ax^2 + 2Bxy + Cy^2)$ quanh điểm dừng $P$, kèm bản đồ đường mức. Quan sát: khi $AC - B^2 > 0$ đường mức là các elip (cực trị), khi $AC - B^2 \lt 0$ là các hyperbol (yên ngựa), và khi $AC - B^2 = 0$ mặt suy biến thành máng, bậc hai không đủ để kết luận.
+
+<PhanLoaiDiemDung />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="cực trị địa phương">
+
+Hàm $f$ đạt **cực đại** (địa phương) tại $M_0$ nếu có một lân cận $U$ của $M_0$ sao cho $f(M) \le f(M_0)$ với mọi $M \in U$; đạt **cực tiểu** nếu $f(M) \ge f(M_0)$. Cực đại và cực tiểu gọi chung là **cực trị**. Nếu bất đẳng thức là chặt khi $M \ne M_0$, ta nói cực trị **chặt**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện cần (Fermat)">
+
+Nếu $f$ đạt cực trị tại $M_0$ và có các đạo hàm riêng tại $M_0$ thì $\nabla f(M_0) = 0$, tức $f_x(M_0) = f_y(M_0) = 0$.
+
+</DinhLy>
+
+*Lý do.* Hàm một biến $x \mapsto f(x, y_0)$ đạt cực trị tại $x_0$ nên đạo hàm của nó, chính là $f_x(M_0)$, bằng 0. Tương tự với $y$.
+
+Điểm có $\nabla f = 0$ gọi là **điểm dừng**. Cực trị chỉ có thể xảy ra tại điểm dừng hoặc tại điểm mà đạo hàm riêng không tồn tại (như đỉnh nón $\sqrt{x^2 + y^2}$).
+
+<DinhLy tieu_de="điều kiện đủ cho hàm hai biến">
+
+Cho $f$ lớp $C^2$ quanh điểm dừng $M_0$. Đặt $A = f_{xx}(M_0)$, $B = f_{xy}(M_0)$, $C = f_{yy}(M_0)$ và $\Delta = AC - B^2$.
+
+1. $\Delta > 0$, $A > 0$: $f$ đạt **cực tiểu** chặt tại $M_0$.
+2. $\Delta > 0$, $A \lt 0$: $f$ đạt **cực đại** chặt tại $M_0$.
+3. $\Delta \lt 0$: $f$ **không** đạt cực trị tại $M_0$ ($M_0$ là điểm yên ngựa).
+4. $\Delta = 0$: **chưa kết luận** được; phải xét trực tiếp dấu của $f(M) - f(M_0)$.
+
+</DinhLy>
+
+*Lý do.* Theo Taylor, $f(M_0 + v) - f(M_0) = \frac12(Ah^2 + 2Bhk + Ck^2) + o(h^2 + k^2)$. Khi $A \ne 0$: $Ah^2 + 2Bhk + Ck^2 = \frac{1}{A}\big[(Ah + Bk)^2 + \Delta k^2\big]$, nên với $\Delta > 0$ dạng toàn phương cùng dấu với $A$ và chỉ bằng 0 khi $v = 0$; với $\Delta \lt 0$ nó nhận cả hai dấu.
+
+<DinhLy tieu_de="trường hợp n biến (tiêu chuẩn Sylvester)">
+
+Cho $f$ lớp $C^2$ quanh điểm dừng $M_0$, ma trận Hesse $H = \left[f_{x_ix_j}(M_0)\right]$ với các định thức con chính góc trái trên $D_1, D_2, \dots, D_n$.
+
+- Nếu $D_k > 0$ với mọi $k$ ($H$ xác định dương): cực tiểu.
+- Nếu $(-1)^k D_k > 0$ với mọi $k$, tức $D_1 \lt 0, D_2 > 0, D_3 \lt 0, \dots$ ($H$ xác định âm): cực đại.
+- Nếu $\det H \ne 0$ mà không rơi vào hai trường hợp trên ($H$ không xác định dấu): không có cực trị.
+
+</DinhLy>
+
+Tiêu chuẩn Sylvester và dạng toàn phương được học kỹ trong Đại số tuyến tính; với $n = 2$, $D_1 = A$, $D_2 = AC - B^2$, ta trở lại định lý trước.
+
+## Ví dụ
+
+<ViDu tieu_de="một điểm dừng">
+
+Tìm cực trị của $f = x^2 + y^2 - 2x + 4y$.
+
+**Lời giải.** $f_x = 2x - 2 = 0$, $f_y = 2y + 4 = 0$: điểm dừng $(1, -2)$. $A = 2$, $B = 0$, $C = 2$, $\Delta = 4 > 0$, $A > 0$: cực tiểu, $f(1, -2) = -5$. (Kiểm tra: $f = (x - 1)^2 + (y + 2)^2 - 5$.)
+
+</ViDu>
+
+<ViDu tieu_de="cực tiểu và yên ngựa">
+
+Tìm cực trị của $f = x^3 + y^3 - 3xy$.
+
+**Lời giải.** **Điểm dừng.** $f_x = 3x^2 - 3y = 0$, $f_y = 3y^2 - 3x = 0$, tức $y = x^2$ và $x = y^2 = x^4$. Suy ra $x(x^3 - 1) = 0$: $x = 0$ hoặc $x = 1$. Hai điểm dừng $(0, 0)$ và $(1, 1)$.
+
+**Đạo hàm cấp hai.** $f_{xx} = 6x$, $f_{xy} = -3$, $f_{yy} = 6y$.
+
+- Tại $(0, 0)$: $A = 0$, $B = -3$, $C = 0$, $\Delta = -9 \lt 0$: không có cực trị.
+- Tại $(1, 1)$: $A = 6$, $B = -3$, $C = 6$, $\Delta = 27 > 0$, $A > 0$: cực tiểu, $f(1, 1) = -1$.
+
+</ViDu>
+
+<ViDu tieu_de="khi Δ = 0">
+
+Xét gốc toạ độ của $f = x^4 + y^4$ và $g = x^3 + y^2$.
+
+**Lời giải.** Cả hai có điểm dừng $(0, 0)$ với $\Delta = 0$: định lý không kết luận.
+
+- $f(x, y) - f(0, 0) = x^4 + y^4 > 0$ khi $(x, y) \ne 0$: cực tiểu chặt.
+- $g(x, 0) = x^3$ đổi dấu khi $x$ đi qua 0: $g$ không đạt cực trị tại gốc.
+
+Hai hàm có cùng "dữ liệu bậc hai" nhưng kết luận khác nhau, nên trường hợp $\Delta = 0$ phải xét bằng tay.
+
+</ViDu>
+
+<ViDu tieu_de="ba biến">
+
+Tìm cực trị của $f = x^2 + y^2 + z^2 - xy + x - 2z$.
+
+**Lời giải.** **Điểm dừng.** $f_x = 2x - y + 1 = 0$, $f_y = 2y - x = 0$, $f_z = 2z - 2 = 0$. Từ $x = 2y$: $3y + 1 = 0$, nên $y = -\frac13$, $x = -\frac23$, $z = 1$.
+
+**Ma trận Hesse.** $H = \begin{bmatrix} 2 & -1 & 0 \\ -1 & 2 & 0 \\ 0 & 0 & 2\end{bmatrix}$, $D_1 = 2$, $D_2 = 3$, $D_3 = 6$, đều dương: cực tiểu.
+
+**Giá trị.** $f\left(-\frac23, -\frac13, 1\right) = \frac49 + \frac19 + 1 - \frac29 - \frac23 - 2 = -\frac43$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Điểm dừng của $f = x^2 + xy + y^2 - 3x$ là
+
+<TracNghiem lua_chon={["(2; −1)", "(1; −2)", "(3/2; 0)", "(0; 0)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = 2x + y - 3 = 0$, $f_y = x + 2y = 0$.
+
+**Bước 2.** Từ phương trình hai $x = -2y$; thế vào: $-4y + y - 3 = 0 \Rightarrow y = -1$, $x = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tại một điểm dừng của hàm lớp $C^2$ có $f_{xx} = 2$, $f_{xy} = 3$, $f_{yy} = 4$. Kết luận nào đúng?
+
+<TracNghiem lua_chon={["Không có cực trị (điểm yên ngựa)", "Cực tiểu", "Cực đại", "Chưa kết luận được"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Ở đây $A = 2$, $B = 3$, $C = 4$, nên $\Delta = AC - B^2 = 2\cdot4 - 3^2 = 8 - 9 = -1 \lt 0$.
+
+**Bước 2.** Theo điều kiện đủ, $\Delta \lt 0$ nghĩa là dạng toàn phương $2h^2 + 6hk + 4k^2$ nhận cả hai dấu: chẳng hạn với $(h, k) = (1, 0)$ nó bằng $2 > 0$, còn với $(h, k) = (3, -2)$ nó bằng $18 - 36 + 16 = -2 \lt 0$.
+
+**Bước 3.** Vậy điểm dừng là điểm yên ngựa, không có cực trị. Chú ý: $A > 0$ và $C > 0$ chưa đủ để kết luận cực tiểu; số hạng hỗn hợp $B$ có thể "lấn át".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm giá trị cực tiểu của $f = x^2 + y^2 - 2x + 4y + 1$.
+
+<DapSo gia_tri="-4" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = 2x - 2 = 0$, $f_y = 2y + 4 = 0$: điểm dừng $(1, -2)$.
+
+**Bước 2.** $A = C = 2$, $B = 0$, $\Delta = 4 > 0$, $A > 0$: cực tiểu.
+
+**Bước 3.** $f(1, -2) = 1 + 4 - 2 - 8 + 1 = -4$. (Kiểm tra: $f = (x - 1)^2 + (y + 2)^2 - 4$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm cực trị của $f = 4xy - x^4 - y^4$. Giá trị cực đại bằng bao nhiêu?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** $f_x = 4y - 4x^3 = 0$, $f_y = 4x - 4y^3 = 0$, tức $y = x^3$, $x = y^3 = x^9$. Suy ra $x(x^8 - 1) = 0$: $x \in \{0, 1, -1\}$. Ba điểm $(0, 0)$, $(1, 1)$, $(-1, -1)$.
+
+**Bước 2.** $f_{xx} = -12x^2$, $f_{xy} = 4$, $f_{yy} = -12y^2$.
+
+**Bước 3.** Tại $(0, 0)$: $\Delta = 0 - 16 \lt 0$, yên ngựa. Tại $(\pm1, \pm1)$: $A = -12$, $C = -12$, $\Delta = 144 - 16 = 128 > 0$, $A \lt 0$: cực đại, $f = 4 - 1 - 1 = 2$.
+
+**Kết luận.** Cực đại bằng 2 tại $(1, 1)$ và $(-1, -1)$; không có cực tiểu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm cực trị của $f = x^3 - 3x + y^2$. Giá trị cực tiểu bằng bao nhiêu?
+
+<DapSo gia_tri="-2" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = 3x^2 - 3 = 0$, $f_y = 2y = 0$: điểm dừng $(1, 0)$, $(-1, 0)$.
+
+**Bước 2.** $f_{xx} = 6x$, $f_{xy} = 0$, $f_{yy} = 2$.
+
+**Bước 3.** Tại $(1, 0)$: $A = 6$, $\Delta = 12 > 0$: cực tiểu, $f = 1 - 3 = -2$. Tại $(-1, 0)$: $A = -6$, $\Delta = -12 \lt 0$: yên ngựa.
+
+**Lưu ý.** $-2$ chỉ là cực tiểu **địa phương**: $f(x, 0) = x^3 - 3x \to -\infty$ khi $x \to -\infty$, nên $f$ không có giá trị nhỏ nhất trên $\mathbb R^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm cực trị của $f = x^4 + y^4 - 2(x - y)^2$. Giá trị cực tiểu bằng bao nhiêu?
+
+<DapSo gia_tri="-8" />
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** $f_x = 4x^3 - 4(x - y) = 0$, $f_y = 4y^3 + 4(x - y) = 0$. Cộng hai phương trình: $x^3 + y^3 = 0 \Rightarrow y = -x$. Thế vào phương trình đầu: $4x^3 - 8x = 0 \Rightarrow x \in \{0, \sqrt2, -\sqrt2\}$. Ba điểm $(0, 0)$, $(\sqrt2, -\sqrt2)$, $(-\sqrt2, \sqrt2)$.
+
+**Bước 2.** $f_{xx} = 12x^2 - 4$, $f_{xy} = 4$, $f_{yy} = 12y^2 - 4$.
+
+**Bước 3.** Tại $(\pm\sqrt2, \mp\sqrt2)$: $A = C = 20$, $B = 4$, $\Delta = 400 - 16 > 0$, $A > 0$: cực tiểu, $f = 4 + 4 - 2(2\sqrt2)^2 = -8$.
+
+**Bước 4. Gốc toạ độ.** $A = C = -4$, $B = 4$, $\Delta = 0$: chưa kết luận. Xét trực tiếp: dọc $y = x$, $f = 2x^4 > 0 = f(0, 0)$; dọc $y = 0$, $f = x^4 - 2x^2 \lt 0$ khi $0 \lt \lvert x\rvert \lt \sqrt2$. Vậy gốc không phải cực trị.
+
+**Kết luận.** Cực tiểu $-8$ tại hai điểm $(\sqrt2, -\sqrt2)$ và $(-\sqrt2, \sqrt2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm cực trị của $f = e^{x - y}(x^2 - 2y^2)$.
+
+<DapSo gia_tri="8/e^2" />
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** Đặt $g = x^2 - 2y^2$. $f_x = e^{x-y}(g + 2x)$, $f_y = e^{x-y}(-g - 4y)$. Vì $e^{x-y} > 0$: $g + 2x = 0$ và $g + 4y = 0$, suy ra $x = 2y$. Thế vào: $4y^2 - 2y^2 + 4y = 0 \Rightarrow y = 0$ hoặc $y = -2$. Hai điểm $(0, 0)$, $(-4, -2)$.
+
+**Bước 2. Đạo hàm cấp hai.**
+$f_{xx} = e^{x-y}(g + 4x + 2)$, $f_{xy} = e^{x-y}(-g - 2x - 4y)$, $f_{yy} = e^{x-y}(g + 8y - 4)$.
+
+**Bước 3.** Tại $(0, 0)$: $A = 2$, $B = 0$, $C = -4$, $\Delta = -8 \lt 0$: không có cực trị.
+
+**Bước 4.** Tại $(-4, -2)$: $g = 8$, $e^{x-y} = e^{-2}$. $A = -6e^{-2}$, $B = 8e^{-2}$, $C = -12e^{-2}$, $\Delta = (72 - 64)e^{-4} > 0$, $A \lt 0$: cực đại, $f(-4, -2) = 8e^{-2} \approx 1{,}083$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm cực trị của $f = x^3 + y^2 + z^2 + 12xy + 2z$.
+
+<DapSo gia_tri="-6913" />
+
+<LoiGiai>
+
+**Bước 1. Điểm dừng.** $f_x = 3x^2 + 12y = 0$, $f_y = 2y + 12x = 0$, $f_z = 2z + 2 = 0$. Từ đó $z = -1$, $y = -6x$, $3x^2 - 72x = 0 \Rightarrow x = 0$ hoặc $x = 24$. Hai điểm $M_1(0, 0, -1)$, $M_2(24, -144, -1)$.
+
+**Bước 2. Hesse.** $H = \begin{bmatrix} 6x & 12 & 0 \\ 12 & 2 & 0 \\ 0 & 0 & 2\end{bmatrix}$.
+
+**Bước 3.** Tại $M_1$: $D_1 = 0$, $D_2 = -144 \lt 0$, $\det H = -288 \ne 0$: $H$ không xác định dấu, không có cực trị.
+
+**Bước 4.** Tại $M_2$: $D_1 = 144$, $D_2 = 288 - 144 = 144$, $D_3 = 2\cdot144 = 288$, đều dương: cực tiểu,
+$f(M_2) = 13824 + 20736 + 1 - 41472 - 2 = -6913$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f = (y - x^2)(y - 2x^2)$. Chứng minh: hạn chế của $f$ lên **mọi** đường thẳng qua gốc đều đạt cực tiểu tại gốc, nhưng $f$ không đạt cực trị tại gốc.
+
+<LoiGiai>
+
+**Bước 1. Đường thẳng $x = 0$:** $f(0, y) = y^2 \ge 0 = f(0, 0)$.
+
+**Bước 2. Đường thẳng $y = kx$:** $f = (kx - x^2)(kx - 2x^2) = x^2(k - x)(k - 2x)$. Với $k \ne 0$, khi $\lvert x\rvert \lt \frac{\lvert k\rvert}{2}$ hai thừa số $k - x$, $k - 2x$ cùng dấu với $k$, nên $f \ge 0$. Với $k = 0$: $f = 2x^4 \ge 0$. Vậy trên mỗi đường thẳng, gốc là cực tiểu.
+
+**Bước 3. Theo parabol $y = \frac32 x^2$:** $f = \left(\frac12x^2\right)\left(-\frac12x^2\right) = -\frac14x^4 \lt 0$ khi $x \ne 0$. Mọi lân cận của gốc đều chứa điểm có $f \lt 0 = f(0, 0)$, nên gốc không phải cực tiểu; nó cũng không phải cực đại vì $f(0, y) = y^2 > 0$.
+
+**Bài học.** Kiểm tra theo các đường thẳng là không đủ. Ở đây $\Delta = 0$ ($A = 0$, $B = 0$, $C = 2$), nên điều kiện đủ không giúp được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tìm đường thẳng $y = ax + b$ khớp nhất (theo nghĩa bình phương tối thiểu) với ba điểm $(0, 1)$, $(1, 3)$, $(2, 4)$, tức là cực tiểu hoá $S(a, b) = \sum_{i}(ax_i + b - y_i)^2$. Hệ số góc $a$ bằng bao nhiêu?
+
+<DapSo gia_tri="3/2" />
+
+<LoiGiai>
+
+**Bước 1.** $S = (b - 1)^2 + (a + b - 3)^2 + (2a + b - 4)^2$.
+
+**Bước 2. Điểm dừng.**
+$S_a = 2(a + b - 3) + 4(2a + b - 4) = 2(5a + 3b - 11) = 0$;
+$S_b = 2(b - 1) + 2(a + b - 3) + 2(2a + b - 4) = 2(3a + 3b - 8) = 0$.
+
+**Bước 3.** Trừ hai phương trình: $2a = 3 \Rightarrow a = \frac32$, $b = \frac{8 - 4{,}5}{3} = \frac76$.
+
+**Bước 4. Kiểm tra cực tiểu.** $S_{aa} = 10$, $S_{ab} = 6$, $S_{bb} = 6$, $\Delta = 60 - 36 = 24 > 0$, $A > 0$: cực tiểu. Vì $S$ là đa thức bậc hai với Hesse xác định dương, đây còn là giá trị **nhỏ nhất** toàn cục.
+
+**Kết luận.** Đường thẳng $y = \frac32x + \frac76$. Đây chính là phương pháp hồi quy tuyến tính.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="giải thiếu nghiệm của hệ điểm dừng">
+
+Hệ $f_x = 0$, $f_y = 0$ thường phi tuyến. Chia hai vế cho một biểu thức chứa ẩn (như chia cho $x$) làm mất nghiệm $x = 0$. Nên phân tích thành nhân tử ($x(x^3 - 1) = 0$), hoặc cộng, trừ hai phương trình để tìm quan hệ đơn giản ($y = -x$, $x = 2y$) rồi thế lại.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận khi Δ = 0">
+
+$\Delta = 0$ không có nghĩa "không có cực trị", cũng không có nghĩa "có cực trị". Phải xét dấu $f(M) - f(M_0)$ trực tiếp: tìm hai đường đi qua $M_0$ cho hai dấu khác nhau (không cực trị), hoặc chứng minh một bất đẳng thức (có cực trị).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhìn A và C mà quên B">
+
+$A > 0$, $C > 0$ chưa đủ cho cực tiểu (bài tập 2). Luôn tính $\Delta = AC - B^2$ trước, rồi mới nhìn dấu $A$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm cực trị địa phương với giá trị lớn nhất, nhỏ nhất">
+
+Cực trị là khái niệm **địa phương**. Một hàm có thể có cực tiểu mà không có giá trị nhỏ nhất (bài tập 5). Bài toán giá trị lớn nhất, nhỏ nhất trên một miền đóng còn phải xét biên, sẽ học ở chương sau.
+
+</SaiLam>
