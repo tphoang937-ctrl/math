@@ -20,6 +20,6 @@ const list = (await getCollection('cauThi', (c) => c.data.bai.includes(lesson)))
   {list.length === 0 ? (
     <p class="trong">Chưa có câu Thực chiến nào gắn với bài này.</p>
   ) : (
-    list.map((c) => <CauThi cau={c} />)
+    list.map((c, i) => <CauThi cau={c} stt={i + 1} />)
   )}
 </div>

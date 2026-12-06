@@ -9,16 +9,18 @@ interface Props {
   id: string;
   muc: MucDo;
   tieu_de?: string;
+  /** số thứ tự trong bài; trang bài học tự điền (src/lib/rehype-danh-so.ts) */
+  so?: number | string;
 }
-const { id, muc, tieu_de } = Astro.props;
+const { id, muc, tieu_de, so } = Astro.props;
 if (!MUC_DO.includes(muc)) throw new Error(`<BaiTap id="${id}">: muc="${muc}" không hợp lệ (${MUC_DO.join(', ')})`);
 const lesson = (Astro.params as { id?: string }).id ?? 'thanh-phan';
 const fullId = `${lesson}#${id}`;
 ---
 <section class="bai-tap" data-bai-tap={fullId} data-muc={muc} id={id}>
   <header>
-    <span class="nhan-bai-tap">{tieu_de ?? 'Bài tập'}</span>
-    <span class={`muc-do muc-${muc}`} title="Mức độ khó">{TEN_MUC_DO[muc]}</span>
+    <span class="ten-bai-tap"><span class="nhan-bai-tap">{tieu_de ?? 'Bài tập'}</span>{so !== undefined && so !== '' && <span class="so-bai-tap">{so}</span>}</span>
+    <span class={`muc-do muc-${muc}`} data-bac={MUC_DO.indexOf(muc) + 1} title={`Mức độ khó: ${MUC_DO.indexOf(muc) + 1}/4`}>{TEN_MUC_DO[muc]}</span>
   </header>
   <div class="noi-dung"><slot /></div>
 </section>

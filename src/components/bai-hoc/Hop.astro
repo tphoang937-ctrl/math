@@ -1,8 +1,13 @@
 ---
-/** Hộp nội dung: định nghĩa, định lý, ví dụ, lưu ý, sai lầm. */
+/**
+ * Hộp nội dung: định nghĩa, định lý, tính chất, hệ quả, ví dụ, lưu ý, sai lầm.
+ * Kiểu chung trong src/styles/global.css (.hop, --mau-<loại>): nhãn loại nhỏ có màu, tiêu đề tách riêng.
+ */
 interface Props {
   loai: 'dinh-nghia' | 'dinh-ly' | 'vi-du' | 'luu-y' | 'sai-lam' | 'tinh-chat' | 'he-qua';
   tieu_de?: string;
+  /** số thứ tự (ví dụ): "Ví dụ 2". Trang bài học tự đánh số (src/lib/rehype-danh-so.ts). */
+  so?: number | string;
 }
 const TEN = {
   'dinh-nghia': 'Định nghĩa',
@@ -13,9 +18,10 @@ const TEN = {
   'tinh-chat': 'Tính chất',
   'he-qua': 'Hệ quả',
 } as const;
-const { loai, tieu_de } = Astro.props;
+const { loai, tieu_de, so } = Astro.props;
+const nhan = so !== undefined && so !== '' ? `${TEN[loai]} ${so}` : TEN[loai];
 ---
-<aside class={`hop hop-${loai}`}>
-  <p class="hop-nhan"><strong>{TEN[loai]}</strong>{tieu_de && <span> ({tieu_de})</span>}</p>
+<div class={`hop hop-${loai}`}>
+  <p class="hop-nhan"><span class="hop-loai">{nhan}</span>{tieu_de && <><span class="an-chu">: </span><span class="hop-tieu-de">{tieu_de}</span></>}</p>
   <slot />
-</aside>
+</div>

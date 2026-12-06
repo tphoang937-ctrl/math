@@ -2,6 +2,8 @@
 import Hop from './Hop.astro';
 interface Props {
   tieu_de?: string;
+  /** số thứ tự; trang bài học tự điền (src/lib/rehype-danh-so.ts) */
+  so?: number | string;
 }
 ---
-<Hop loai="vi-du" tieu_de={Astro.props.tieu_de}><slot /></Hop>
+<Hop loai="vi-du" tieu_de={Astro.props.tieu_de} so={Astro.props.so}><slot /></Hop>
