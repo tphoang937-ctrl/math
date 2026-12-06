@@ -23,7 +23,7 @@ const total = qs.reduce((s, q) => s + (q.data.diem ?? 0), 0);
   <p class="vun-banh"><a href={href('de-thi/')}>Đề thi</a> / <a href={examHref(exam.data.mon)}>{ten}</a></p>
   <h1>{examLabel(exam.data, ten)}</h1>
   {exam.data.giu_cho && <p><span class="giu-cho">GIỮ CHỖ</span> Đề này là dữ liệu giữ chỗ để minh hoạ cấu trúc, không phải đề thi thật.</p>}
-  <p>Thời gian: {exam.data.thoi_gian} phút · {qs.length} câu{total > 0 && ` · tổng ${total} điểm`} · Nguồn: {doc?.data.ten ?? exam.data.tai_lieu}</p>
+  <p>{exam.data.thoi_gian ? `Thời gian: ${exam.data.thoi_gian} phút` : 'Đề không ghi thời gian (đồng hồ đếm xuôi, có thể tự đặt)'} · {qs.length} câu{total > 0 && ` · tổng ${total} điểm`} · Nguồn: {doc?.data.ten ?? exam.data.tai_lieu}</p>
   {exam.data.ghi_chu && <p>{exam.data.ghi_chu}</p>}
   <ExamTimer client:load minutes={exam.data.thoi_gian} />
   <p>Làm hết đề rồi mới mở lời giải từng câu. Lời giải ghi “tự soạn” không phải đáp án chính thức.</p>

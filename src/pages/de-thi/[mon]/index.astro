@@ -22,7 +22,7 @@ const questions = await getCollection('cauThi');
       {exams.map((e) => (
         <li>
           <a data-de-thi href={examHref(mon, e.id.split('/').slice(1).join('/'))}>{examLabel(e.data, ten)}</a>
-          {' '}– {questions.filter((q) => q.data.de_thi === e.id).length} câu, {e.data.thoi_gian} phút
+          {' '}– {questions.filter((q) => q.data.de_thi === e.id).length} câu{e.data.thoi_gian ? `, ${e.data.thoi_gian} phút` : ''}
           {e.data.giu_cho && <span class="giu-cho">GIỮ CHỖ</span>}
         </li>
       ))}
