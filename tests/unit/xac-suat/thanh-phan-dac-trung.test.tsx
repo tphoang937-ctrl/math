@@ -18,14 +18,14 @@ describe('HamDacTrung', () => {
     const r = readout(container);
     expect(r).toContain(fmt(0.7 + 0.3 * Math.cos(1), 4));
     expect(r).toContain(fmt(0.3 * Math.sin(1), 4));
-    expect(r).toContain('E(X) ≈ 0,3');
+    expect(r).toContain('E(Y) ≈ 0,3');
     expect(container.querySelectorAll('polyline').length).toBeGreaterThanOrEqual(2);
   });
-  it('dịch X thành X + b: môđun |φ(t₀)| không đổi, E(X) tăng b', () => {
+  it('dịch X thành Y = X + b: môđun |φ(t₀)| không đổi, E(Y) = E(X) + b', () => {
     const { container } = render(<HamDacTrung phan_phoi="mu" t0={1} b={2} />);
     const r = readout(container);
     expect(r).toContain(`|φ(t₀)| = ${fmt(1 / Math.sqrt(2), 4)}`);
-    expect(r).toContain('E(X) ≈ 3');
+    expect(r).toContain('E(Y) ≈ 3');
   });
   it('Cauchy: φ không khả vi tại 0, không có kỳ vọng', () => {
     const { container } = render(<HamDacTrung phan_phoi="mu" />);

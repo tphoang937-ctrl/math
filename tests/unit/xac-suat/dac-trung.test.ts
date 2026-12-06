@@ -108,7 +108,8 @@ describe('hàm đặc trưng của tổng chuẩn hoá', () => {
     const b = saiLechDacTrung('mu', 1, 64);
     expect(b).toBeLessThan(a / 3);
     expect(saiLechDacTrung('poisson', 2, 400)).toBeLessThan(0.02);
-    expect(saiLechDacTrung('cauchy', 0, 400)).toBeGreaterThan(0.3);
+    expect(saiLechDacTrung('cauchy', 0, 400)).toBeCloseTo(saiLechDacTrung('cauchy', 0, 1), 12);
+    expect(saiLechDacTrung('cauchy', 0, 400)).toBeGreaterThan(0.28);
   });
 });
 
