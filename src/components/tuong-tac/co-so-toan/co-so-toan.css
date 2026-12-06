@@ -91,3 +91,29 @@
 .cst-vach.cst-mn { stroke: var(--phu); stroke-width: 3.5; }
 .cst-nhan-mn { font-weight: 700; fill: var(--phu); }
 .cst-nhan-lon { font-size: 17px; }
+/* DuongCheoCantor */
+.cst-cantor { border-collapse: collapse; margin: 0 auto; font-family: ui-monospace, monospace; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+.cst-cantor th, .cst-cantor td { padding: 2px 3px; text-align: center; min-width: 1.3em; }
+.cst-cantor th.cst-cantor-cot { font-size: 0.7rem; font-weight: 400; color: var(--chu-nhat); }
+.cst-cantor td.cst-cantor-dau { text-align: right; white-space: nowrap; padding-right: 0; color: var(--chu-nhat); }
+.cst-cantor td.cst-cheo { border: 1px dashed var(--chinh); border-radius: 4px; }
+.cst-cantor td.cst-cheo.cst-dung { background: var(--chinh); border-style: solid; color: #fff; font-weight: 700; }
+.cst-cantor tr.cst-chon td { background: color-mix(in srgb, var(--phu) 12%, transparent); }
+.cst-cantor tr.cst-cantor-y { border-top: 2px solid var(--chu); }
+.cst-cantor tr.cst-cantor-y th { font-weight: 700; }
+.cst-cantor td.cst-moi { color: var(--phu); font-weight: 700; }
+.cst-cantor td.cst-chua { color: var(--chu-nhat); }
+.cst-cantor td.cst-khac { outline: 3px solid var(--phu); outline-offset: -1px; border-radius: 4px; }
+.cst-cantor .cst-nut { padding: 0 5px; color: var(--chu); }
+.cst-cantor .cst-nut[aria-pressed='true'] { color: #fff; }
+/* DemHuuTi */
+.cst-zigzag { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
+.cst-o-pq { fill: var(--nen); stroke: var(--vien); }
+.cst-o-pq.cst-dung { fill: var(--chinh); stroke: var(--chinh); }
+.cst-o-pq.cst-bo { fill: color-mix(in srgb, var(--chu-nhat) 18%, var(--nen)); }
+.cst-chu-pq text { font-size: 12px; text-anchor: middle; fill: var(--chu); paint-order: stroke; stroke: var(--nen); stroke-width: 3px; }
+.cst-chu-pq.cst-xa text { fill: var(--chu-nhat); }
+.cst-chu-pq.cst-dung text { fill: #fff; font-weight: 700; stroke: var(--chinh); }
+.cst-chu-pq.cst-bo text { fill: var(--chu-nhat); text-decoration: line-through; stroke: none; }
+.cst-chu-pq text.cst-stt { font-size: 9px; text-anchor: start; font-weight: 400; }
+.cst-duong-zigzag { fill: none; stroke: var(--phu); stroke-width: 2.5; stroke-linejoin: round; opacity: 0.85; }
