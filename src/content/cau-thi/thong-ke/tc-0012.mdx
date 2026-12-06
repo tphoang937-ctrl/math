@@ -1,0 +1,97 @@
+---
+bai: [thong-ke/dinh-tinh-phi-tham-so/so-sanh-hai-ti-le, thong-ke/dinh-tinh-phi-tham-so/kiem-dinh-chi-binh-phuong, thong-ke/tong-hop-spss/chon-phep-kiem-dinh]
+muc: van-dung-cao
+bo_de: bo-001
+thu_tu: 4
+diem: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-de-tkud-ck-2024-2025
+---
+
+Để so sánh về hiệu quả của thuốc A và thuốc B khi dùng để chữa một loại bệnh, người ta thống kê đối với một số người bệnh đã sử dụng thuốc và tình trạng bệnh của họ. Dưới đây là một phần kết quả nhận được khi phân tích số liệu bằng công cụ Crosstabs/Chi-square trên SPSS:
+
+**Bảng 1. Case Processing Summary**
+
+| | Valid N | Valid Percent | Missing N | Missing Percent | Total N | Total Percent |
+|---|---:|---:|---:|---:|---:|---:|
+| Dùng loại thuốc * Tình trạng bệnh | 500 | 100.0% | 0 | 0.0% | 500 | 100.0% |
+
+**Bảng 2. Dùng loại thuốc * Tình trạng bệnh Crosstabulation**
+
+| Dùng loại thuốc | | Không khỏi bệnh | Khỏi bệnh | Total |
+|---|---|---:|---:|---:|
+| Thuốc A | Count | 42 | 158 | 200 |
+| | Expected Count | 64.8 | 135.2 | 200.0 |
+| | Residual | −22.8 | 22.8 | |
+| Thuốc B | Count | 120 | 180 | 300 |
+| | Expected Count | 97.2 | 202.8 | 300.0 |
+| | Residual | 22.8 | −22.8 | |
+| Total | Count | 162 | 338 | 500 |
+| | Expected Count | 162.0 | 338.0 | 500.0 |
+
+**Bảng 3. Chi-Square Tests**
+
+| | Value | df | Asymptotic Significance (2-sided) | Exact Sig. (2-sided) | Exact Sig. (1-sided) |
+|---|---:|---:|---:|---:|---:|
+| Pearson Chi-Square | 19.779ᵃ | 1 | .000 | | |
+| Continuity Correctionᵇ | 18.921 | 1 | .000 | | |
+| Likelihood Ratio | 20.458 | 1 | .000 | | |
+| Fisher's Exact Test | | | | .000 | .000 |
+| Linear-by-Linear Association | 19.739 | 1 | .000 | | |
+| N of Valid Cases | 500 | | | | |
+
+*a. 0 cells (0.0%) have expected count less than 5. The minimum expected count is 64.80.*
+
+*b. Computed only for a 2x2 table*
+
+a. Hãy giải thích thông tin của các số liệu trong ba bảng kết quả (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+b. Hãy chỉ ra nguồn gốc của các số liệu trong ba bảng kết quả (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+c. Với mức ý nghĩa 5%, hãy đánh giá xem tỉ lệ chữa khỏi bệnh của thuốc A có cao hơn thuốc B hay không.
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Bảng 1: 500 người bệnh, cả 500 có đủ thông tin hai biến (Valid 100%), không thiếu dữ liệu.
+- Bảng 2: bảng chéo $2\times2$: 200 người dùng thuốc A (158 khỏi, 42 không khỏi), 300 người dùng thuốc B (180 khỏi, 120 không khỏi). *Expected Count* là số người kỳ vọng nếu khả năng khỏi bệnh không phụ thuộc loại thuốc; *Residual* $= O - E$. Thuốc A có nhiều người khỏi hơn kỳ vọng 22,8 người, thuốc B ít hơn 22,8 người.
+- Bảng 3:
+  - Pearson $\chi^2 = 19{,}779$ (df 1, Sig. $< 0{,}0005$).
+  - Continuity Correction $18{,}921$: $\chi^2$ có hiệu chỉnh Yates, chỉ tính cho bảng $2\times2$ (chú thích b).
+  - Likelihood Ratio $G^2 = 20{,}458$.
+  - Fisher's Exact Test: p-value chính xác hai phía và một phía đều $< 0{,}0005$.
+  - Linear-by-Linear $19{,}739$.
+  - N of Valid Cases $= 500$.
+  - Chú thích a: không ô nào có $E < 5$; $E$ nhỏ nhất là $64{,}80$.
+
+**b. Nguồn gốc số liệu.**
+
+- Bảng 1: $500 + 0 = 500$; $500/500 = 100\%$.
+- Bảng 2: tổng hàng, cột: $42 + 158 = 200$, $120 + 180 = 300$, $42 + 120 = 162$, $158 + 180 = 338$. $E_{ij} = \frac{(\text{tổng hàng})(\text{tổng cột})}{N}$: $\frac{200\cdot 162}{500} = 64{,}8$; $\frac{200\cdot 338}{500} = 135{,}2$; $\frac{300\cdot 162}{500} = 97{,}2$; $\frac{300\cdot 338}{500} = 202{,}8$. Residual: $42 - 64{,}8 = -22{,}8$, $158 - 135{,}2 = 22{,}8$, …
+- Bảng 3: mọi $\lvert O - E\rvert = 22{,}8$, nên
+  $\chi^2 = 22{,}8^2\left(\frac{1}{64{,}8} + \frac{1}{135{,}2} + \frac{1}{97{,}2} + \frac{1}{202{,}8}\right) = 519{,}84\cdot 0{,}038047 = 19{,}779$;
+  Yates: $(22{,}8 - 0{,}5)^2\cdot 0{,}038047 = 497{,}29\cdot 0{,}038047 = 18{,}921$;
+  $G^2 = 2\sum O\ln\frac{O}{E} = 20{,}458$;
+  Linear-by-Linear $= \frac{N-1}{N}\chi^2 = \frac{499}{500}\cdot 19{,}779 = 19{,}739$ (đúng cho bảng $2\times2$);
+  $\mathrm{df} = (2-1)(2-1) = 1$; $E_{\min} = 64{,}8$ khớp chú thích a. Giá trị Fisher cần tính bằng phần mềm.
+
+**c. Kiểm định một phía.**
+
+**Bước 1 – giả thuyết.** $p_A$, $p_B$ là tỉ lệ khỏi bệnh khi dùng thuốc A, B. $H_0: p_A = p_B$; $H_1: p_A > p_B$.
+
+**Bước 2 – tỉ lệ mẫu.** $\hat p_A = 158/200 = 0{,}79$; $\hat p_B = 180/300 = 0{,}60$; tỉ lệ gộp $\bar p = 338/500 = 0{,}676$.
+
+**Bước 3 – thống kê.**
+
+$$
+z = \frac{0{,}79 - 0{,}60}{\sqrt{0{,}676\cdot 0{,}324\left(\frac{1}{200} + \frac{1}{300}\right)}} = \frac{0{,}19}{0{,}04272} = 4{,}447,
+$$
+
+và $z^2 = 19{,}779$ đúng bằng Pearson $\chi^2$. p-value một phía $= P(Z \ge 4{,}447) \approx 0{,}000004$; Fisher's Exact Sig. (1-sided) cũng $< 0{,}0005$.
+
+**Bước 4 – kết luận.** $z = 4{,}447 > z_{0{,}05} = 1{,}645$ và chênh lệch theo đúng hướng $\hat p_A > \hat p_B$: bác bỏ $H_0$. Với mức ý nghĩa 5%, tỉ lệ chữa khỏi bệnh của thuốc A cao hơn thuốc B.
+
+*Lưu ý:* Sig. hai phía của Pearson $\chi^2$ chỉ cho biết hai tỉ lệ khác nhau; muốn kết luận "A cao hơn" phải xét hướng (Residual, tỉ lệ mẫu) và dùng p-value một phía.
+
+</LoiGiai>

@@ -1,0 +1,45 @@
+---
+bai: [thong-ke/kiem-dinh/kiem-dinh-ti-le, thong-ke/tong-hop-spss/chon-phep-kiem-dinh]
+muc: thong-hieu
+bo_de: bo-001
+thu_tu: 2
+diem: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-de-tkud-ck-2024-2025
+---
+
+Theo báo cáo của một cơ sở dạy nghề, tỉ lệ học viên ngành Công nghệ thông tin có việc làm sau một năm tốt nghiệp là 95%. Người ta khảo sát ngẫu nhiên đối với một số cựu học viên thuộc đối tượng này và phân tích số liệu bằng công cụ Binomial Test trên SPSS. Dưới đây là kết quả nhận được:
+
+**Binomial Test**
+
+| | | Category | N | Observed Prop. | Test Prop. | Exact Sig. (1-tailed) |
+|---|---|---|---:|---:|---:|---:|
+| Tình trạng việc làm | Group 1 | Đã có việc làm | 182 | .91 | .95 | .012ᵃ |
+| | Group 2 | Chưa có việc làm | 18 | .09 | | |
+| | Total | | 200 | 1.00 | | |
+
+*a. Alternative hypothesis states that the proportion of cases in the first group < .95.*
+
+a. Hãy giải thích thông tin của các số liệu trong bảng kết quả trên.
+
+b. Với mức ý nghĩa 5%, hãy đánh giá về nhận định: tỉ lệ học viên ngành Công nghệ thông tin có việc làm sau một năm tốt nghiệp của cơ sở dạy nghề nhỏ hơn 95%.
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Khảo sát $n = 200$ cựu học viên: 182 người đã có việc làm (Group 1), 18 người chưa có (Group 2); $182 + 18 = 200$.
+- **Observed Prop.**: tỉ lệ mẫu $\hat p = 182/200 = 0{,}91$ đã có việc làm và $18/200 = 0{,}09$ chưa có; tổng $1{,}00$.
+- **Test Prop.** $p_0 = 0{,}95$: tỉ lệ cần kiểm định (con số trong báo cáo), áp cho Group 1.
+- **Exact Sig. (1-tailed)** $= 0{,}012$: p-value một phía tính chính xác bằng phân phối nhị thức $B(200;\ 0{,}95)$: $P(X \le 182) = \sum_{k=0}^{182} C_{200}^k\, 0{,}95^k\, 0{,}05^{200-k} \approx 0{,}0121$.
+- Chú thích a: đối thiết $H_1$ là tỉ lệ của Group 1 nhỏ hơn $0{,}95$ (SPSS chọn phía theo việc tỉ lệ mẫu $0{,}91$ nhỏ hơn $0{,}95$).
+
+**b. Kiểm định.**
+
+**Bước 1 – giả thuyết.** $H_0: p = 0{,}95$; $H_1: p < 0{,}95$ (nhận định cần đánh giá), với $p$ là tỉ lệ có việc làm sau một năm.
+
+**Bước 2 – p-value.** Exact Sig. (1-tailed) $= 0{,}012$. Kiểm tra bằng xấp xỉ chuẩn: $z = \dfrac{0{,}91 - 0{,}95}{\sqrt{0{,}95\cdot 0{,}05/200}} = \dfrac{-0{,}04}{0{,}01541} = -2{,}596 < -z_{0{,}05} = -1{,}645$, cùng kết luận.
+
+**Bước 3 – kết luận.** $0{,}012 < 0{,}05$: bác bỏ $H_0$. Với mức ý nghĩa 5%, nhận định "tỉ lệ có việc làm sau một năm nhỏ hơn 95%" là có cơ sở; con số 95% trong báo cáo có thể đã cao hơn thực tế.
+
+</LoiGiai>

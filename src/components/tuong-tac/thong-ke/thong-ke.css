@@ -29,3 +29,16 @@
 .tk-cheo-o small { display: block; opacity: 0.75; }
 .tk-cheo-chu { font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
 .tk-hang-diem { font-variant-numeric: tabular-nums; }
+.tk-chon { display: grid; gap: 10px; padding: 4px 2px; }
+.tk-chon-da { margin: 0; padding-left: 1.3em; font-size: 0.9rem; display: grid; gap: 2px; }
+.tk-chon-cau { font-weight: 600; margin: 0 0 6px; }
+.tk-chon-lc { display: grid; gap: 6px; }
+.tk-chon-lc button, .tk-chon-nut button { text-align: left; padding: 8px 10px; border: 1px solid var(--vien); border-radius: 8px; background: var(--nen); color: inherit; font: inherit; cursor: pointer; }
+.tk-chon-lc button:hover, .tk-chon-lc button:focus-visible, .tk-chon-nut button:hover { border-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 10%, transparent); }
+.tk-chon-nut { display: flex; flex-wrap: wrap; gap: 8px; }
+.tk-chon-kq { border-left: 4px solid var(--tot); padding: 6px 12px; }
+.tk-chon-ten { font-size: 1.1rem; font-weight: 700; margin: 0 0 6px; }
+.tk-chon-kq dl { margin: 0 0 8px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 10px; }
+.tk-chon-kq dt { font-weight: 600; }
+.tk-chon-kq dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 480px) { .tk-chon-kq dl { grid-template-columns: 1fr; } .tk-chon-kq dd { margin-bottom: 4px; } }
