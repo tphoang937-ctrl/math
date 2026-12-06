@@ -13,7 +13,7 @@ import GreenLuuSo from '../../../../components/tuong-tac/giai-tich-2/GreenLuuSo.
 
 ## Trực giác
 
-Chia một miền $D$ thành lưới ô vuông nhỏ. Quanh mỗi ô, đi một vòng ngược chiều kim đồng hồ và cộng $F\cdot d\vec r$: theo bài Trường vectơ, lưu số quanh một ô nhỏ xấp xỉ $(\text{rot } F)\times(\text{diện tích ô})$. Bây giờ cộng lưu số của **tất cả** các ô. Mỗi cạnh chung giữa hai ô kề nhau được đi hai lần theo hai chiều ngược nhau, nên triệt tiêu. Chỉ còn lại các cạnh nằm trên biên ngoài. Vậy:
+Chia một miền $D$ thành lưới ô vuông nhỏ. Quanh mỗi ô, đi một vòng ngược chiều kim đồng hồ và cộng $F\cdot d\vec r$: theo bài Trường vectơ, lưu số quanh một ô nhỏ xấp xỉ rot của $F$ nhân với diện tích ô, $(Q_x - P_y)\,\Delta A$. Bây giờ cộng lưu số của **tất cả** các ô. Mỗi cạnh chung giữa hai ô kề nhau được đi hai lần theo hai chiều ngược nhau, nên triệt tiêu. Chỉ còn lại các cạnh nằm trên biên ngoài. Vậy:
 
 $$
 \oint_{\partial D} P\,dx + Q\,dy \;=\; \iint_D (Q_x - P_y)\,dx\,dy .
@@ -21,7 +21,7 @@ $$
 
 Đó là **công thức Green**: tổng độ xoáy bên trong bằng lưu số dọc biên. Cùng lập luận với lượng chảy ra khỏi từng ô cho dạng thông lượng: tổng nguồn bên trong ($\iint\operatorname{div}F$) bằng lượng chảy qua biên ($\oint F\cdot n\,ds$).
 
-Hai hệ quả dùng nhiều: (1) muốn tính một tích phân đường khó trên đường kín, đổi sang tích phân kép thường dễ hơn (mọi câu Thực chiến của bài đều theo cách này); (2) chọn $Q = x$, $P = 0$ thì $\iint 1 = $ diện tích, nên **diện tích tính được chỉ từ biên**. Công thức "dây giày" tính diện tích đa giác từ toạ độ các đỉnh, dùng trong xử lý bản đồ số và thị giác máy tính, chính là công thức Green cho đường gấp khúc (bài tập 8).
+Hai hệ quả dùng nhiều: (1) muốn tính một tích phân đường khó trên đường kín, đổi sang tích phân kép thường dễ hơn (mọi câu Thực chiến của bài đều theo cách này); (2) chọn $Q = x$, $P = 0$ thì $\iint 1 = $ diện tích, nên **diện tích tính được chỉ từ biên**. Công thức "dây giày" tính diện tích đa giác từ toạ độ các đỉnh, dùng trong xử lý bản đồ số và thị giác máy tính, chính là công thức Green cho đường gấp khúc ([bài tập công thức dây giày](#bt-8)).
 
 ## Minh hoạ tương tác
 
@@ -99,7 +99,7 @@ $$
 
 *Chứng minh.* Nếu tiếp tuyến đơn vị theo hướng dương là $T = (x', y')/\lVert\vec r\,'\rVert$ thì pháp tuyến ngoài là $T$ quay một góc vuông theo chiều kim đồng hồ: $n = (y', -x')/\lVert\vec r\,'\rVert$ (miền nằm bên trái nên bên ngoài nằm bên phải). Do đó $F\cdot n\,ds = P\,dy - Q\,dx$. Áp dụng Green cho cặp $(-Q, P)$: $\iint \big(P_x - (-Q)_y\big) = \iint (P_x + Q_y)$. $\square$
 
-Lấy $D$ là hình tròn bán kính $\varepsilon$ quanh $a$ và chia hai vế cho $\pi\varepsilon^2$, cho $\varepsilon \to 0$: ta được công thức giới hạn của div đã nêu ở bài Trường vectơ (bài tập 7 làm chặt điều này).
+Lấy $D$ là hình tròn bán kính $\varepsilon$ quanh $a$ và chia hai vế cho $\pi\varepsilon^2$, cho $\varepsilon \to 0$: ta được công thức giới hạn của div đã nêu ở bài Trường vectơ: thương $\frac{1}{\pi\varepsilon^2}\iint \operatorname{div}F$ là giá trị trung bình của $\operatorname{div}F$ trên hình tròn, nằm giữa giá trị nhỏ nhất và lớn nhất của nó, nên dần về $\operatorname{div}F(a)$ khi $\operatorname{div}F$ liên tục.
 
 ### Tích phân không phụ thuộc đường đi
 
@@ -189,10 +189,10 @@ Kiểm trực tiếp: cạnh phải $x = 1$, $n = (1, 0)$: $\int_0^1 1\,dy = 1$;
 
 Cho $C$ là đường cong kín, trơn, bao gốc toạ độ một lần, hướng dương. Tính $\displaystyle\oint_C \frac{x\,dy - y\,dx}{x^2 + y^2}$.
 
-**Lời giải.** Chọn $\varepsilon$ nhỏ để đường tròn $C_\varepsilon: x^2 + y^2 = \varepsilon^2$ nằm trong miền bao bởi $C$. Gọi $D$ là miền nằm giữa $C$ và $C_\varepsilon$; trên một lân cận của $D\cup\partial D$ (không chứa gốc), $P, Q$ thuộc lớp $C^1$ và $Q_x - P_y = 0$. Biên dương của $D$ là $C$ (ngược chiều kim đồng hồ) cùng $C_\varepsilon$ đi **cùng** chiều kim đồng hồ. Theo Green:
+**Lời giải.** Chọn $\varepsilon$ nhỏ để đường tròn $C_\varepsilon: x^2 + y^2 = \varepsilon^2$ nằm trong miền bao bởi $C$. Gọi $D$ là miền nằm giữa $C$ và $C_\varepsilon$; trên một lân cận của $D\cup\partial D$ (không chứa gốc), $P, Q$ thuộc lớp $C^1$ và $Q_x - P_y = 0$. Biên dương của $D$ là $C$ (ngược chiều kim đồng hồ) cùng $C_\varepsilon$ đi **cùng** chiều kim đồng hồ. Ký hiệu $\oint_{C_\varepsilon}$ là tích phân trên $C_\varepsilon$ đi ngược chiều kim đồng hồ; đi cùng chiều thì đổi dấu. Theo Green:
 
 $$
-\oint_C - \oint_{C_\varepsilon\,(\text{ngược chiều kim đồng hồ})} = \iint_D 0 = 0 .
+\oint_C - \oint_{C_\varepsilon} = \iint_D 0 = 0 .
 $$
 
 Vậy $\oint_C = \oint_{C_\varepsilon} = \int_0^{2\pi}\dfrac{\varepsilon^2(\cos^2 t + \sin^2 t)}{\varepsilon^2}\,dt = 2\pi$, với mọi đường $C$ như vậy, dù $C$ có hình dạng phức tạp đến đâu. Nếu $C$ không bao gốc thì tích phân bằng $0$ (Green áp dụng trực tiếp).
@@ -386,7 +386,7 @@ $A_1A_2$: $0\cdot 0 - 4\cdot 0 = 0$; $A_2A_3$: $4\cdot 2 - 3\cdot 0 = 8$; $A_3A_
 
 <SaiLam tieu_de="dùng Green khi trường có điểm kỳ dị trong miền">
 
-Công thức Green đòi $P, Q$ có đạo hàm riêng liên tục trên **cả** miền đóng $D\cup\partial D$. Với $\dfrac{x\,dy - y\,dx}{x^2 + y^2}$ trên đường tròn tâm $O$, kết luận "$Q_x - P_y = 0$ nên tích phân bằng $0$" là sai; đáp số đúng là $2\pi$. Phải khoét bỏ điểm kỳ dị như ví dụ 4.
+Công thức Green đòi $P, Q$ có đạo hàm riêng liên tục trên **cả** miền đóng $D\cup\partial D$. Với $\dfrac{x\,dy - y\,dx}{x^2 + y^2}$ trên đường tròn tâm $O$, kết luận "$Q_x - P_y = 0$ nên tích phân bằng $0$" là sai; đáp số đúng là $2\pi$. Phải khoét bỏ điểm kỳ dị như ví dụ "miền có lỗ".
 
 </SaiLam>
 

@@ -197,7 +197,11 @@ export interface KetQuaGreen {
   thongLuong: number;
   /** ∬_D div F dA */
   divKep: number;
-  /** trường không xác định hoặc hai vế lệch nhau rõ rệt: giả thiết của công thức Green bị vi phạm trong miền */
+  /** hai vế của dạng lưu số bằng nhau (sai khác trong mức sai số tính toán) */
+  khopLuuSo: boolean;
+  /** hai vế của dạng thông lượng bằng nhau */
+  khopThongLuong: boolean;
+  /** trường không xác định hoặc hai vế lệch nhau rõ rệt ở một trong hai dạng: giả thiết của công thức Green bị vi phạm trong miền */
   chuaDiemKyDi: boolean;
 }
 
@@ -212,7 +216,9 @@ export function kiemGreen(F: Truong2, mien: Mien, n = 60): KetQuaGreen {
   const giua: Diem2 = mien.loai === 'chu-nhat' ? [(mien.x[0] + mien.x[1]) / 2, (mien.y[0] + mien.y[1]) / 2] : mien.tam;
   const khongXacDinh = !F(giua[0], giua[1]).every(Number.isFinite);
   const lech = (u: number, v: number) => Math.abs(u - v) > 1e-3 * (1 + Math.abs(u) + Math.abs(v));
-  return { luuSo, rotKep, thongLuong, divKep, chuaDiemKyDi: khongXacDinh || lech(luuSo, rotKep) || lech(thongLuong, divKep) };
+  const khopLuuSo = !lech(luuSo, rotKep);
+  const khopThongLuong = !lech(thongLuong, divKep);
+  return { luuSo, rotKep, thongLuong, divKep, khopLuuSo, khopThongLuong, chuaDiemKyDi: khongXacDinh || !khopLuuSo || !khopThongLuong };
 }
 
 export interface TruongMau {

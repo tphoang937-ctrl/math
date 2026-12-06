@@ -157,6 +157,18 @@ export default function ThongLuongMat({
   });
 
   const dienTich = Math.PI * R * R;
+  // F·n có đồng nhất bằng 0 trên đĩa không (trường nằm trong mặt đĩa), hay chỉ có tổng bằng 0 do bù trừ
+  const lotDoc = useMemo(() => {
+    if (che_do !== 'dia') return false;
+    const D = dia([0, 0, 0], R, rad(th), rad(ph));
+    let max = 0;
+    for (let i = 1; i <= 4; i++)
+      for (let j = 0; j < 12; j++) {
+        const v = F(...D.r((R * i) / 4, (2 * Math.PI * j) / 12));
+        max = Math.max(max, Math.abs(v[0] * n[0] + v[1] * n[1] + v[2] * n[2]));
+      }
+    return max < 1e-9;
+  }, [F, che_do, R, th, ph]);
   return (
     <Demo
       title={che_do === 'dia' ? 'Thông lượng qua một đĩa xoay trong trường' : che_do === 'gauss' ? 'Công thức Gauss–Ostrogradski: thông lượng qua mặt kín' : 'Công thức Stokes: lưu số dọc biên và thông lượng của rot'}
@@ -190,7 +202,13 @@ export default function ThongLuongMat({
             <p>
               Thông lượng ≈ {gon(ketQua.a)}
               {M.id === 'deu' ? ` = (F·n) × diện tích = ${gon(n[2])} × ${gon(dienTich)}` : ''}.{' '}
-              {Math.abs(ketQua.a) < 1e-6 ? 'Trường lướt dọc mặt đĩa: không có gì xuyên qua.' : ketQua.a > 0 ? 'Dòng xuyên qua đĩa theo chiều của n.' : 'Dòng xuyên qua đĩa ngược chiều n.'}
+              {Math.abs(ketQua.a) < 1e-6
+                ? lotDoc
+                  ? 'Trường lướt dọc mặt đĩa: không có gì xuyên qua.'
+                  : 'Có chỗ dòng xuyên qua theo chiều n, có chỗ ngược chiều; hai phần bù trừ nên thông lượng (tổng có dấu) bằng 0.'
+                : ketQua.a > 0
+                  ? 'Dòng xuyên qua đĩa theo chiều của n.'
+                  : 'Dòng xuyên qua đĩa ngược chiều n.'}
             </p>
           </>
         ) : che_do === 'gauss' ? (

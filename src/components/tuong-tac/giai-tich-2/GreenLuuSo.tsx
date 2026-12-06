@@ -51,6 +51,7 @@ export default function GreenLuuSo({
   const bien = useMemo(() => Array.from({ length: 201 }, (_, i) => C.r(C.t[0] + ((C.t[1] - C.t[0]) * i) / 200)), [loai, c[0], c[1], s]);
   const gMau = useMemo(() => (dang === 'luu-so' ? (x: number, y: number) => rotSo(F, [x, y]) : (x: number, y: number) => divSo(F, [x, y])), [F, dang]);
   const [trai, phai] = dang === 'luu-so' ? [k.luuSo, k.rotKep] : [k.thongLuong, k.divKep];
+  const khop = dang === 'luu-so' ? k.khopLuuSo : k.khopThongLuong;
   const muiBien = [0.1, 0.35, 0.6, 0.85].map((u) => {
     const t0 = C.t[0] + (C.t[1] - C.t[0]) * u;
     const a = C.r(t0);
@@ -99,9 +100,11 @@ export default function GreenLuuSo({
             </p>
           )}
           <p>
-            {k.chuaDiemKyDi
+            {!khop
               ? 'Hai vế không khớp: trong miền có điểm trường không khả vi liên tục (ở đây là gốc toạ độ), giả thiết của công thức Green bị vi phạm.'
-              : `Hai vế khớp (lệch ≈ ${gon(Math.abs(trai - phai), 6)} do tính gần đúng).`}
+              : k.chuaDiemKyDi
+                ? 'Ở dạng này hai vế tình cờ bằng nhau, nhưng trong miền có điểm trường không khả vi liên tục (ở đây là gốc toạ độ): giả thiết của công thức Green bị vi phạm, nên không được dùng công thức để suy ra kết quả.'
+                : `Hai vế khớp (lệch ≈ ${gon(Math.abs(trai - phai), 6)} do tính gần đúng).`}
           </p>
           <p>{M.ghiChu}</p>
         </>
