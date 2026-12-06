@@ -1,0 +1,401 @@
+---
+mo_ta: Hội tụ hầu chắc chắn, theo xác suất, theo trung bình bậc p và theo phân phối; quan hệ kéo theo giữa các dạng hội tụ (có chứng minh), các phản ví dụ kinh điển, bổ đề Borel–Cantelli, định lý ánh xạ liên tục và Slutsky.
+thoi_luong: 100
+nguon:
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 2, §2.1 Các dạng hội tụ (định nghĩa và ví dụ, tính chất), tr. 57–68"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 2 Laws of Large Numbers (mục 2.3 Borel–Cantelli Lemmas); Chương 3, mục 3.2 Weak Convergence"
+cap_nhat: 2026-12-06
+---
+
+import CacDangHoiTu from '../../../../components/tuong-tac/xac-suat/CacDangHoiTu.tsx';
+
+## Trực giác
+
+Một dãy số $a_n \to a$ có một nghĩa duy nhất. Nhưng biến ngẫu nhiên $X_n$ là một **hàm** của kết quả $\omega$ của phép thử, nên "$X_n$ tiến về $X$" có nhiều nghĩa khác nhau, tuỳ ta đòi hỏi điều gì:
+
+- **Hầu chắc chắn**: cố định một kết quả $\omega$, dãy số $X_n(\omega)$ hội tụ về $X(\omega)$, và điều đó đúng với gần như mọi $\omega$ (trừ một tập xác suất 0). Nhìn **cả quỹ đạo** của từng $\omega$.
+- **Theo xác suất**: với mỗi $n$ lớn, xác suất để $X_n$ lệch xa $X$ là nhỏ. Chỉ nhìn **từng thời điểm** $n$; tập các $\omega$ "xấu" có thể nhỏ dần nhưng đổi chỗ liên tục.
+- **Theo trung bình bậc $p$**: độ lệch trung bình $E|X_n - X|^p$ dần về 0. Với $p = 2$ đây là sai số bình phương trung bình (MSE). Không chỉ cần lệch xa hiếm, mà các lần lệch hiếm đó cũng không được quá lớn.
+- **Theo phân phối**: chỉ hàm phân phối của $X_n$ tiến về hàm phân phối của $X$; bản thân các giá trị $X_n(\omega)$ có thể chẳng gần $X(\omega)$ chút nào. Đây là dạng hội tụ trong định lý giới hạn trung tâm.
+
+Ba dạng đầu đều kéo theo hội tụ theo phân phối; hội tụ hầu chắc chắn và theo trung bình đều kéo theo hội tụ theo xác suất; ngoài ra (gần như) không có chiều ngược lại. Các phản ví dụ bên dưới cho thấy từng "khoảng hở".
+
+Trong thống kê và học máy: ước lượng **vững** nghĩa là hội tụ theo xác suất về tham số thật; phân tích **tiệm cận chuẩn** của ước lượng là hội tụ theo phân phối; MSE là chuẩn $L^2$; kết quả "thuật toán gradient ngẫu nhiên hội tụ" thường được phát biểu hầu chắc chắn.
+
+## Minh hoạ tương tác
+
+Chọn ví dụ trong danh sách. Ở ví dụ đầu (cũng là một câu Thực chiến), kéo $p$ qua ngưỡng $2{,}5$: đường $\log_{10} E|X_n|^p$ đổi từ dốc xuống sang dốc lên, trong khi xác suất $X_n \ne 0$ vẫn giảm rất nhanh. Ở "Cửa sổ trượt", kéo $\omega$ và $n$: cửa sổ quét qua $[0; 1]$ ngày càng hẹp (xác suất về 0), nhưng mỗi lượt quét đều đi qua $\omega$, nên quỹ đạo $X_n(\omega)$ có số 1 xuất hiện mãi. Ở "Gai cao dần", quỹ đạo nào cũng về 0 sau hữu hạn bước, nhưng kỳ vọng luôn bằng 1.
+
+<CacDangHoiTu client:visible vi_du="luy-thua" p={2} omega={0.3} />
+
+## Định nghĩa
+
+Trong cả bài, $X, X_1, X_2, \dots$ là các biến ngẫu nhiên xác định trên **cùng** một không gian xác suất $(\Omega, \mathcal F, P)$ (trừ hội tụ theo phân phối, không cần điều này).
+
+<DinhNghia tieu_de="bốn dạng hội tụ">
+
+1. **Hầu chắc chắn**: $X_n \xrightarrow{h.c.c.} X$ nếu $P\big(\{\omega : X_n(\omega) \to X(\omega)\}\big) = 1$.
+2. **Theo xác suất**: $X_n \xrightarrow{P} X$ nếu với mọi $\varepsilon > 0$, $\lim_{n \to \infty} P(|X_n - X| \ge \varepsilon) = 0$.
+3. **Theo trung bình bậc $p$** ($p > 0$), hay **trong $L^p$**: $X_n \xrightarrow{L^p} X$ nếu $E|X_n|^p, E|X|^p < \infty$ và $\lim_{n \to \infty} E|X_n - X|^p = 0$. Với $p = 2$: hội tụ **bình phương trung bình**.
+4. **Theo phân phối** (hội tụ yếu): $X_n \xrightarrow{d} X$ nếu $F_{X_n}(x) \to F_X(x)$ tại **mọi điểm $x$ mà $F_X$ liên tục**.
+
+</DinhNghia>
+
+<LuuY tieu_de="vì sao chỉ đòi hỏi tại điểm liên tục">
+
+$X_n = \frac1n$ (hằng số) rõ ràng "tiến về" $X = 0$. Nhưng $F_{X_n}(0) = P(X_n \le 0) = 0$ với mọi $n$, còn $F_X(0) = 1$. Tại điểm nhảy $x = 0$ của $F_X$ không có hội tụ; ở mọi điểm khác thì có. Nếu đòi hội tụ tại mọi $x$, định nghĩa sẽ loại cả ví dụ hiển nhiên này.
+
+</LuuY>
+
+### Quan hệ giữa các dạng hội tụ
+
+<DinhLy tieu_de="sơ đồ kéo theo">
+
+1. $X_n \xrightarrow{L^p} X$ $\Rightarrow$ $X_n \xrightarrow{P} X$.
+2. Với $0 < p < q$: $X_n \xrightarrow{L^q} X$ $\Rightarrow$ $X_n \xrightarrow{L^p} X$.
+3. $X_n \xrightarrow{h.c.c.} X$ $\Rightarrow$ $X_n \xrightarrow{P} X$.
+4. $X_n \xrightarrow{P} X$ $\Rightarrow$ $X_n \xrightarrow{d} X$.
+5. Nếu $c$ là **hằng số** thì $X_n \xrightarrow{d} c$ $\Leftrightarrow$ $X_n \xrightarrow{P} c$.
+
+Không có kéo theo nào khác đúng trong trường hợp tổng quát (xem các phản ví dụ).
+
+</DinhLy>
+
+**Chứng minh 1.** Áp dụng Markov cho $|X_n - X|^p \ge 0$: $P(|X_n - X| \ge \varepsilon) = P(|X_n - X|^p \ge \varepsilon^p) \le \dfrac{E|X_n - X|^p}{\varepsilon^p} \to 0$.
+
+**Chứng minh 2.** Đặt $Y_n = |X_n - X|$ và lấy $\delta > 0$ bất kỳ. Trên $\{Y_n \le \delta\}$ có $Y_n^p \le \delta^p$; trên $\{Y_n > \delta\}$ có $Y_n^p = Y_n^q\, Y_n^{p - q} \le Y_n^q\, \delta^{p - q}$ (vì $p - q < 0$). Do đó
+
+$$
+E(Y_n^p) \le \delta^p + \delta^{p - q}\, E(Y_n^q) .
+$$
+
+Cho $n \to \infty$: $\limsup_n E(Y_n^p) \le \delta^p$. Vì $\delta > 0$ tuỳ ý nên $E(Y_n^p) \to 0$.
+
+**Chứng minh 3.** Cố định $\varepsilon > 0$, đặt $A_n = \bigcup_{m \ge n} \{|X_m - X| \ge \varepsilon\}$. Dãy $A_n$ giảm; nếu $\omega \in \bigcap_n A_n$ thì $|X_m(\omega) - X(\omega)| \ge \varepsilon$ với vô hạn $m$, nên $X_m(\omega) \not\to X(\omega)$. Vậy $P\left(\bigcap_n A_n\right) = 0$, và theo tính liên tục của xác suất $P(A_n) \to 0$. Cuối cùng $P(|X_n - X| \ge \varepsilon) \le P(A_n) \to 0$.
+
+**Chứng minh 4.** Cho $x$ là điểm liên tục của $F = F_X$ và $\varepsilon > 0$. Nếu $X_n \le x$ thì hoặc $X \le x + \varepsilon$, hoặc $|X_n - X| > \varepsilon$; do đó
+
+$$
+F_{X_n}(x) \le F(x + \varepsilon) + P(|X_n - X| \ge \varepsilon) .
+$$
+
+Tương tự, nếu $X \le x - \varepsilon$ thì $X_n \le x$ hoặc $|X_n - X| \ge \varepsilon$, nên $F(x - \varepsilon) \le F_{X_n}(x) + P(|X_n - X| \ge \varepsilon)$. Cho $n \to \infty$:
+
+$$
+F(x - \varepsilon) \le \liminf_n F_{X_n}(x) \le \limsup_n F_{X_n}(x) \le F(x + \varepsilon) .
+$$
+
+Cho $\varepsilon \to 0$; vì $F$ liên tục tại $x$, hai đầu cùng tiến về $F(x)$.
+
+Chứng minh 5 (chiều $\Rightarrow$) là bài tập 10; chiều $\Leftarrow$ là trường hợp riêng của 4.
+
+<DinhLy tieu_de="bổ đề Borel–Cantelli">
+
+Cho các biến cố $A_1, A_2, \dots$ Ký hiệu $\{A_n \text{ v.h.l.}\}$ là biến cố "vô hạn biến cố $A_n$ xảy ra".
+
+1. Nếu $\sum_n P(A_n) < \infty$ thì $P(A_n \text{ v.h.l.}) = 0$.
+2. Nếu các $A_n$ **độc lập** và $\sum_n P(A_n) = \infty$ thì $P(A_n \text{ v.h.l.}) = 1$.
+
+</DinhLy>
+
+**Chứng minh 1.** $\{A_n \text{ v.h.l.}\} \subset \bigcup_{m \ge n} A_m$ với mọi $n$, nên $P(A_n \text{ v.h.l.}) \le \sum_{m \ge n} P(A_m)$, là phần dư của một chuỗi hội tụ, dần về 0. Phần 2 xem bài tập 9 (một trường hợp riêng).
+
+<HeQua tieu_de="điều kiện đủ cho hội tụ hầu chắc chắn">
+
+Nếu với mọi $\varepsilon > 0$, $\sum_n P(|X_n - X| \ge \varepsilon) < \infty$, thì $X_n \xrightarrow{h.c.c.} X$.
+
+</HeQua>
+
+**Chứng minh.** Với $\varepsilon = \frac1k$, theo Borel–Cantelli, ngoài một tập $N_k$ xác suất 0, chỉ có hữu hạn $n$ với $|X_n - X| \ge \frac1k$. Ngoài tập $N = \bigcup_k N_k$ (vẫn xác suất 0) điều đó đúng với mọi $k$, tức là $X_n(\omega) \to X(\omega)$.
+
+<DinhLy tieu_de="ánh xạ liên tục và Slutsky – thừa nhận">
+
+1. Nếu $g$ liên tục và $X_n \to X$ (hầu chắc chắn, theo xác suất, hoặc theo phân phối) thì $g(X_n) \to g(X)$ theo cùng dạng đó.
+2. (Slutsky) Nếu $X_n \xrightarrow{d} X$ và $Y_n \xrightarrow{P} c$ (hằng số) thì $X_n + Y_n \xrightarrow{d} X + c$ và $X_n Y_n \xrightarrow{d} cX$.
+3. (Riesz) Nếu $X_n \xrightarrow{P} X$ thì có một dãy con $X_{n_k} \xrightarrow{h.c.c.} X$.
+
+</DinhLy>
+
+Slutsky được dùng liên tục trong thống kê: chẳng hạn thay độ lệch chuẩn chưa biết bằng ước lượng của nó (hội tụ theo xác suất) mà không làm thay đổi phân phối giới hạn.
+
+## Ví dụ
+
+<ViDu tieu_de="một dãy hội tụ theo mọi nghĩa">
+
+$X_n \sim U\left[0; \frac1n\right]$ trên cùng không gian, chẳng hạn $X_n = \frac{U}{n}$ với $U \sim U[0; 1]$.
+
+- **Hầu chắc chắn**: với mọi $\omega$, $X_n(\omega) = \frac{U(\omega)}{n} \to 0$.
+- **Trong $L^p$**: $E|X_n|^p = \dfrac{E(U^p)}{n^p} = \dfrac{1}{(p + 1) n^p} \to 0$ với mọi $p > 0$.
+- **Theo xác suất**: $P(X_n \ge \varepsilon) = \max(0, 1 - n\varepsilon) = 0$ khi $n \ge \frac1\varepsilon$.
+- **Theo phân phối**: $F_{X_n}(x) \to 0$ khi $x < 0$ và $\to 1$ khi $x > 0$, đúng là hàm phân phối của hằng số 0 trừ điểm nhảy $x = 0$ (và $F_{X_n}(0) = 0 \ne 1$, như đã lưu ý).
+
+</ViDu>
+
+<ViDu tieu_de="theo xác suất nhưng không hầu chắc chắn: cửa sổ trượt">
+
+Lấy $\Omega = [0; 1]$ với xác suất là độ dài, $\omega$ là một điểm chọn đều. Viết $n = 2^k + j$ với $0 \le j < 2^k$ và đặt $X_n = \mathbf 1_{I_n}$, $I_n = \left[\frac{j}{2^k}; \frac{j + 1}{2^k}\right)$: ở tầng $k$, $2^k$ cửa sổ dài $2^{-k}$ quét hết $[0; 1]$.
+
+- $P(X_n \ne 0) = 2^{-k} \to 0$ và $E|X_n|^p = 2^{-k} \to 0$: hội tụ về 0 theo xác suất và trong mọi $L^p$.
+- Nhưng mỗi tầng có đúng một cửa sổ chứa $\omega$, nên $X_n(\omega) = 1$ với vô hạn $n$ (và $= 0$ với vô hạn $n$ khác): $X_n(\omega)$ không hội tụ, với **mọi** $\omega$.
+
+Dãy con $X_{2^k} = \mathbf 1_{[0;\, 2^{-k})}$ thì hội tụ về 0 với mọi $\omega > 0$, đúng như định lý Riesz.
+
+</ViDu>
+
+<ViDu tieu_de="hầu chắc chắn nhưng không trong L¹: gai cao dần">
+
+Cùng $\Omega = [0; 1]$, đặt $X_n = n \cdot \mathbf 1_{[0;\, 1/n]}$.
+
+- Với $\omega > 0$: khi $n > \frac1\omega$ thì $\omega \notin [0; \frac1n]$, nên $X_n(\omega) = 0$ từ đó về sau. Vậy $X_n \to 0$ hầu chắc chắn (chỉ trừ $\omega = 0$).
+- $E(X_n) = n \cdot \frac1n = 1$ với mọi $n$: không hội tụ về 0 trong $L^1$.
+
+Một khối lượng xác suất ngày càng nhỏ mang giá trị ngày càng lớn giữ kỳ vọng không đổi.
+
+</ViDu>
+
+<ViDu tieu_de="theo phân phối nhưng không theo xác suất">
+
+Cho $X \sim N(0; 1)$ và $X_n = -X$ với mọi $n$. Vì phân phối chuẩn tắc đối xứng, $X_n$ có **cùng** phân phối $N(0; 1)$ với $X$, nên $X_n \xrightarrow{d} X$ hiển nhiên. Nhưng $|X_n - X| = 2|X|$ không phụ thuộc $n$, và $P(|X_n - X| \ge 1) = P(|X| \ge 0{,}5) \approx 0{,}617 \not\to 0$.
+
+Hội tụ theo phân phối chỉ nói về **phân phối**, không nói gì về giá trị của $X_n$ và $X$ trên cùng một $\omega$.
+
+</ViDu>
+
+<ViDu tieu_de="giá trị lớn nhất của các biến đều">
+
+$U_1, U_2, \dots$ độc lập, đều trên $[0; 1]$; $M_n = \max(U_1, \dots, U_n)$.
+
+- $P(M_n \le x) = x^n$ trên $[0; 1]$, nên $P(|M_n - 1| \ge \varepsilon) = (1 - \varepsilon)^n$. Chuỗi $\sum_n (1 - \varepsilon)^n$ hội tụ, nên theo hệ quả Borel–Cantelli, $M_n \to 1$ hầu chắc chắn.
+- **Phóng to** sai số: với $x > 0$ và $n > x$,
+
+$$
+P\big(n(1 - M_n) > x\big) = P\left(M_n < 1 - \frac xn\right) = \left(1 - \frac xn\right)^n \xrightarrow[n \to \infty]{} e^{-x} .
+$$
+
+Vậy $n(1 - M_n) \xrightarrow{d} \mathrm{Exp}(1)$: sai số $1 - M_n$ có bậc $\frac1n$ và có dạng phân phối mũ sau khi nhân $n$. Đây là mẫu chung "hội tụ về hằng số, rồi phóng to sai số để được giới hạn theo phân phối" mà định lý giới hạn trung tâm sẽ lặp lại với trung bình mẫu.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X_n$ nhận giá trị 1 với xác suất $\frac1n$ và giá trị 0 với xác suất $1 - \frac1n$. Tính $P(|X_n - 0| \ge 0{,}5)$ khi $n = 20$.
+
+<DapSo gia_tri="0.05" />
+
+<LoiGiai>
+
+**Bước 1.** $|X_n| \ge 0{,}5$ xảy ra khi và chỉ khi $X_n = 1$.
+
+**Bước 2.** $P(|X_n| \ge 0{,}5) = \frac1n = \frac{1}{20} = 0{,}05$. Tổng quát xác suất này $\to 0$, nên $X_n \xrightarrow{P} 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $X_n$ như bài 1, tính $E|X_n - 0|^2$ khi $n = 50$.
+
+<DapSo gia_tri="0.02" />
+
+<LoiGiai>
+
+**Bước 1.** $|X_n|^2 = X_n$ vì $X_n \in \{0, 1\}$, nên $E|X_n|^2 = P(X_n = 1) = \frac1n$.
+
+**Bước 2.** Với $n = 50$: $0{,}02$. Vì $\frac1n \to 0$ nên $X_n \xrightarrow{L^2} 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+$Y_n$ nhận giá trị $n$ với xác suất $\frac1n$ và giá trị 0 với xác suất còn lại. Tính $E|Y_n|^{1/2}$ khi $n = 100$, và cho biết với những $p > 0$ nào thì $Y_n \xrightarrow{L^p} 0$.
+
+<DapSo gia_tri="0.1" />
+
+<LoiGiai>
+
+**Bước 1.** $E|Y_n|^p = n^p \cdot \frac1n = n^{p - 1}$.
+
+**Bước 2.** Với $p = \frac12$, $n = 100$: $100^{-1/2} = 0{,}1$.
+
+**Bước 3.** $n^{p - 1} \to 0$ khi và chỉ khi $p < 1$. Vậy $Y_n \xrightarrow{L^p} 0$ đúng với $0 < p < 1$; với $p = 1$ thì $E|Y_n| = 1$ với mọi $n$. Trong khi đó $P(Y_n \ne 0) = \frac1n \to 0$: luôn có hội tụ theo xác suất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+$X_n \sim U\left[0; \frac1n\right]$. Tính $P(X_n \ge 0{,}01)$ khi $n = 50$.
+
+<DapSo gia_tri="0.5" />
+
+<LoiGiai>
+
+**Bước 1.** $P(X_n \ge \varepsilon) = \dfrac{\frac1n - \varepsilon}{\frac1n} = 1 - n\varepsilon$ khi $\varepsilon < \frac1n$.
+
+**Bước 2.** $n = 50$, $\varepsilon = 0{,}01 < 0{,}02$: $1 - 0{,}5 = 0{,}5$. Khi $n \ge 100$ xác suất này bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Khẳng định nào **sai** trong trường hợp tổng quát?
+
+<TracNghiem lua_chon={["Hội tụ trong L² kéo theo hội tụ theo xác suất", "Hội tụ hầu chắc chắn kéo theo hội tụ theo phân phối", "Hội tụ hầu chắc chắn kéo theo hội tụ trong L¹", "Hội tụ theo phân phối về một hằng số kéo theo hội tụ theo xác suất về hằng số đó"]} dung={2} />
+
+<LoiGiai>
+
+**Phương án 1 đúng** (bất đẳng thức Markov). **Phương án 2 đúng**: hầu chắc chắn $\Rightarrow$ theo xác suất $\Rightarrow$ theo phân phối. **Phương án 4 đúng** (định lý, ý 5).
+
+**Phương án 3 sai.** Phản ví dụ gai cao dần $X_n = n\, \mathbf 1_{[0; 1/n]}$: hội tụ về 0 hầu chắc chắn nhưng $E|X_n| = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+$X_n$ nhận các giá trị $-n^3$, $0$, $n^3$ với xác suất $\frac{1}{2n^4}$, $1 - \frac{1}{n^4}$, $\frac{1}{2n^4}$. Tìm số $p_0$ sao cho $X_n \xrightarrow{L^p} 0$ khi và chỉ khi $0 < p < p_0$.
+
+<DapSo gia_tri="4/3" />
+
+<LoiGiai>
+
+**Bước 1.** $|X_n|^p = n^{3p}$ với xác suất $\frac{1}{n^4}$, bằng 0 với xác suất còn lại: $E|X_n|^p = n^{3p - 4}$.
+
+**Bước 2.** $n^{3p - 4} \to 0 \iff 3p - 4 < 0 \iff p < \frac43$. Với $p = \frac43$ thì $E|X_n|^p = 1$; với $p > \frac43$ thì $\to \infty$.
+
+**Bước 3.** Vậy $p_0 = \frac43$. (Mọi $p$: $P(X_n \ne 0) = n^{-4} \to 0$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$U_1, \dots, U_n$ độc lập, đều trên $[0; 1]$, $M_n = \max_i U_i$. Tính $P(|M_n - 1| \ge 0{,}05)$ khi $n = 50$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.0769" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $M_n \le 1$ nên $|M_n - 1| \ge 0{,}05 \iff M_n \le 0{,}95$.
+
+**Bước 2.** $M_n \le 0{,}95$ khi và chỉ khi **mọi** $U_i \le 0{,}95$; do độc lập, $P = 0{,}95^{50} \approx 0{,}0769$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với $M_n$ như bài 7, tính chính xác $P\big(n(1 - M_n) > 1\big)$ khi $n = 100$ (4 chữ số thập phân) và so với giá trị giới hạn $e^{-1}$.
+
+<DapSo gia_tri="0.366" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $n(1 - M_n) > 1 \iff M_n < 1 - \frac1n = 0{,}99$.
+
+**Bước 2.** $P(M_n < 0{,}99) = 0{,}99^{100} \approx 0{,}3660$.
+
+**Bước 3.** Giới hạn $e^{-1} \approx 0{,}3679$: sai khác chưa tới $0{,}002$, đúng như $n(1 - M_n) \xrightarrow{d} \mathrm{Exp}(1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+$X_1, X_2, \dots$ **độc lập**, $P(X_n = 1) = \frac1n$, $P(X_n = 0) = 1 - \frac1n$. Chứng minh $X_n \xrightarrow{P} 0$ nhưng $X_n$ không hội tụ về 0 hầu chắc chắn.
+
+<LoiGiai>
+
+**Bước 1 – theo xác suất.** Với $0 < \varepsilon \le 1$: $P(|X_n| \ge \varepsilon) = \frac1n \to 0$.
+
+**Bước 2 – quy về "vô hạn lần".** Vì $X_n \in \{0, 1\}$, dãy $X_n(\omega) \to 0$ khi và chỉ khi $X_n(\omega) = 0$ từ một chỉ số nào đó trở đi. Ta chứng minh với mọi $n$, $P(X_m = 0 \text{ với mọi } m \ge n) = 0$.
+
+**Bước 3 – tính bằng độc lập.** Với $N > n \ge 2$:
+
+$$
+P(X_m = 0,\ n \le m \le N) = \prod_{m=n}^{N} \left(1 - \frac1m\right) = \prod_{m=n}^{N} \frac{m - 1}{m} = \frac{n - 1}{N} \xrightarrow[N \to \infty]{} 0 .
+$$
+
+Theo tính liên tục của xác suất (dãy biến cố giảm theo $N$), $P(X_m = 0 \ \forall m \ge n) = 0$.
+
+**Bước 4 – kết luận.** Biến cố "$X_n \to 0$" là hợp đếm được theo $n$ của các biến cố xác suất 0 ở bước 3, nên có xác suất 0: hầu chắc chắn $X_n = 1$ vô hạn lần. Đây là phần 2 của bổ đề Borel–Cantelli ($\sum \frac1n = \infty$ và độc lập).
+
+**So sánh.** Nếu $P(X_n = 1) = \frac{1}{n^2}$ thì $\sum \frac{1}{n^2} < \infty$ và theo phần 1, $X_n \to 0$ hầu chắc chắn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh: nếu $X_n \xrightarrow{d} c$ với $c$ là hằng số thì $X_n \xrightarrow{P} c$.
+
+<LoiGiai>
+
+**Bước 1 – hàm phân phối giới hạn.** Hằng số $c$ có $F(x) = 0$ khi $x < c$ và $F(x) = 1$ khi $x \ge c$; $F$ liên tục tại mọi $x \ne c$. Vậy $F_{X_n}(x) \to 0$ với $x < c$ và $\to 1$ với $x > c$.
+
+**Bước 2 – tách hai đuôi.** Với $\varepsilon > 0$:
+
+$$
+P(|X_n - c| \ge \varepsilon) = P(X_n \le c - \varepsilon) + P(X_n \ge c + \varepsilon) \le F_{X_n}(c - \varepsilon) + 1 - F_{X_n}\left(c + \tfrac\varepsilon2\right) ,
+$$
+
+vì $\{X_n \ge c + \varepsilon\} \subset \{X_n > c + \frac\varepsilon2\}$.
+
+**Bước 3 – qua giới hạn.** $c - \varepsilon$ và $c + \frac\varepsilon2$ đều là điểm liên tục của $F$, nên vế phải $\to 0 + 1 - 1 = 0$. Vậy $X_n \xrightarrow{P} c$.
+
+**Ghi chú.** Lấy $c + \frac\varepsilon2$ thay vì $c + \varepsilon$ để làm việc với $F_{X_n}$ (xác suất dạng $\le$) mà không cần biết $P(X_n = c + \varepsilon)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kiểm tra hội tụ theo xác suất rồi kết luận hội tụ trong Lᵖ">
+
+$P(X_n \ne 0) \to 0$ không đủ: phải tính $E|X_n|^p$. Giá trị hiếm nhưng rất lớn có thể làm moment không giảm (gai cao dần, ví dụ $\pm n^2$ với $p \ge 2{,}5$).
+
+</SaiLam>
+
+<SaiLam tieu_de="tính E|Xₙ|ᵖ mà quên trị tuyệt đối">
+
+Với $X_n = \pm n^2$ đối xứng, $E(X_n^3) = 0$ nhưng $E|X_n|^3 = n$. Hội tụ trong $L^3$ đòi $E|X_n - X|^3 \to 0$, có trị tuyệt đối.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng hội tụ theo phân phối cho biết Xₙ gần X">
+
+$X_n = -X$ với $X \sim N(0; 1)$ hội tụ theo phân phối về $X$, nhưng luôn cách $X$ một khoảng $2|X|$. Hội tụ theo phân phối thậm chí không cần $X_n$ và $X$ cùng không gian xác suất.
+
+</SaiLam>
+
+<SaiLam tieu_de="đòi hàm phân phối hội tụ tại mọi điểm">
+
+Tại điểm nhảy của $F_X$ có thể không hội tụ (ví dụ $X_n = \frac1n \to 0$). Định nghĩa chỉ yêu cầu tại các điểm liên tục của $F_X$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Borel–Cantelli phần 2 mà không có độc lập">
+
+$\sum P(A_n) = \infty$ một mình không đủ để kết luận vô hạn $A_n$ xảy ra. Ví dụ $A_n = [0; \frac1n]$ trên $\Omega = [0; 1]$: $\sum \frac1n = \infty$ nhưng với $\omega > 0$, chỉ hữu hạn $A_n$ chứa $\omega$.
+
+</SaiLam>
