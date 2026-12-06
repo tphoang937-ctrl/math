@@ -1,0 +1,42 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 5
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho $H = \{(a, b, c, d) : a - 2c = 0;\ b - c + 2d = 0\} \subset \mathbb{R}^4$. Tìm một cơ sở trực chuẩn của $H$ đối với tích vô hướng chính tắc trong $\mathbb{R}^4$.
+
+<LoiGiai>
+
+**Bước 1 (một cơ sở của $H$).** $H$ là không gian nghiệm của hệ thuần nhất $\begin{cases} a - 2c = 0 \\ b - c + 2d = 0 \end{cases}$, hạng 2, nên $\dim H = 4 - 2 = 2$. Chọn $c, d$ tự do: $a = 2c$, $b = c - 2d$, tức
+
+$$
+(a, b, c, d) = c\,(2, 1, 1, 0) + d\,(0, -2, 0, 1).
+$$
+
+Hai vectơ $v_1 = (2, 1, 1, 0)$, $v_2 = (0, -2, 0, 1)$ sinh ra $H$ và độc lập tuyến tính (nhìn toạ độ thứ 3 và thứ 4), nên là một cơ sở của $H$.
+
+**Bước 2 (Gram–Schmidt).** $u_1 = v_1 = (2, 1, 1, 0)$, $\|u_1\|^2 = 4 + 1 + 1 = 6$. $\langle v_2, u_1\rangle = 0 - 2 + 0 + 0 = -2$, nên
+
+$$
+u_2 = v_2 - \frac{-2}{6}\,u_1 = (0, -2, 0, 1) + \frac13(2, 1, 1, 0) = \left(\frac23, -\frac53, \frac13, 1\right).
+$$
+
+Nhân với 3 (không đổi phương, không làm mất tính trực giao) để bỏ mẫu: $u_2' = (2, -5, 1, 3)$.
+
+**Bước 3 (kiểm tra).** $\langle u_1, u_2'\rangle = 4 - 5 + 1 + 0 = 0$. $u_2' \in H$: $2 - 2 \cdot 1 = 0$ và $-5 - 1 + 2 \cdot 3 = 0$.
+
+**Bước 4 (chuẩn hoá).** $\|u_1\| = \sqrt6$, $\|u_2'\| = \sqrt{4 + 25 + 1 + 9} = \sqrt{39}$.
+
+**Kết luận.** Một cơ sở trực chuẩn của $H$:
+
+$$
+e_1 = \frac{1}{\sqrt6}(2, 1, 1, 0), \qquad e_2 = \frac{1}{\sqrt{39}}(2, -5, 1, 3).
+$$
+
+Cơ sở trực chuẩn không duy nhất: chọn cơ sở ban đầu khác (hoặc đổi thứ tự $v_1, v_2$) sẽ cho kết quả khác, nhưng cùng sinh ra $H$.
+
+</LoiGiai>
