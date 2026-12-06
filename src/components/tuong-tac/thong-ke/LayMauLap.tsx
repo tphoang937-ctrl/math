@@ -64,7 +64,7 @@ export default function LayMauLap({ tong_the = 'lech-phai', n: n0 = 5, hat_giong
           </>
         )
       }
-      note="Trên: mật độ của tổng thể và các giá trị của mẫu vừa lấy. Dưới: histogram (đã chuẩn hoá thành mật độ) của mọi x̄ đã ghi. Tăng n: histogram hẹp lại theo 1/√n và ngày càng giống hình chuông, kể cả khi tổng thể lệch phải hay có hai đỉnh."
+      note="Hình thứ nhất: mật độ của tổng thể, các chấm là giá trị của mẫu vừa lấy. Hình thứ hai: histogram (đã chuẩn hoá thành mật độ) của mọi x̄ đã ghi. Tăng n: histogram hẹp lại theo 1/√n và ngày càng giống hình chuông, kể cả khi tổng thể lệch phải hay có hai đỉnh."
     >
       <div class="tk-luoi-2">
         <Plot x={[a, b]} y={[-yMax1 * 0.12, yMax1]} width={360} height={200} label="Mật độ tổng thể và mẫu cuối" xLabel="x" yLabel="">

@@ -57,7 +57,7 @@ export default function DuLieuMau({ du_lieu, mien, buoc = 1, ten_bien = 'x' }: D
       }
       note="Chấm đỏ là x̄ (điểm cân bằng của dải điểm), vạch xanh là trung vị. Hộp trải từ Q1 tới Q3, râu kéo tới điểm xa nhất còn nằm trong rào 1,5·IQR; điểm ngoài rào là ngoại lai."
     >
-      <Plot x={[lo, hi]} y={[-2.4, yMax]} width={640} height={250} label={`Dữ liệu ${ten_bien} trên trục số và biểu đồ hộp`} xLabel={ten_bien} yLabel="">
+      <Plot x={[lo, hi]} y={[-2.4, yMax]} width={480} height={240} label={`Dữ liệu ${ten_bien} trên trục số và biểu đồ hộp`} xLabel={ten_bien} yLabel="">
         <Polygon points={[[h.q1, yb - 0.45], [h.q3, yb - 0.45], [h.q3, yb + 0.45], [h.q1, yb + 0.45]]} tone="phu" opacity={0.25} />
         <Segment from={[h.q2, yb - 0.45]} to={[h.q2, yb + 0.45]} tone="tot" />
         <Segment from={[h.rauDuoi, yb]} to={[h.q1, yb]} tone="phu" />
