@@ -196,3 +196,14 @@ details.loi-giai[open] > summary .an { display: inline; }
 .chu-giai { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.85rem; color: var(--chu-nhat); margin: 8px 0; }
 .bang { width: 100%; font-size: 0.92rem; }
 .bang th, .bang td { border-bottom: 1px solid var(--vien); padding: 4px 8px; text-align: left; }
+
+/* Trang Lộ trình: bài theo môn → chương (src/pages/index.astro) */
+.mon-chuong { border: 1px solid var(--vien); border-radius: 8px; background: var(--nen-hop); margin: 6px 0; padding: 0 12px; }
+.mon-chuong > summary { cursor: pointer; padding: 8px 0; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; }
+.mon-chuong > summary .ten { font-weight: 600; }
+.mon-chuong .chuong h4 { margin: 10px 0 4px; font-size: 1rem; }
+.mon-chuong ol { margin: 0 0 6px; padding-left: 1.6rem; }
+.mon-chuong li.co-noi-dung > a { font-weight: 600; }
+.mon-chuong li.chua-co > a { color: var(--chu-nhat); }
+.mon-chuong .xem-mon { margin: 8px 0 12px; }
+.mon-lien-quan p { margin: 4px 0; }

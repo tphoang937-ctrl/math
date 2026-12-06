@@ -1,0 +1,56 @@
+---
+/**
+ * Thanh chuyển môn trên đầu trang: mọi môn theo nhóm, đánh dấu môn của trang hiện tại.
+ * Dùng <details> nên chạy cả khi không có JavaScript; script nhỏ chỉ để đóng khi bấm ra ngoài / Esc.
+ */
+import { loadCurriculum } from '../../lib/curriculum';
+import { monHienTai, nhomMon } from '../../lib/dieu-huong';
+import { subjectHref } from '../../lib/url';
+
+const { subjects } = await loadCurriculum();
+const cur = monHienTai(Astro.url.pathname, import.meta.env.BASE_URL, subjects.map((s) => s.id));
+const nhom = nhomMon(subjects.map((s) => ({ id: s.id, nhom: s.data.nhom, ten: s.data.ten, co: s.lessons.filter((l) => l.written).length })));
+const ten = subjects.find((s) => s.id === cur)?.data.ten;
+---
+<details class="chon-mon">
+  <summary><span class="nhan-chon">Môn:</span> {ten ?? 'Chọn môn'}</summary>
+  <div class="bang-mon">
+    {nhom.map((g) => (
+      <section>
+        <h2>{g.ten}</h2>
+        <ul>
+          {g.mon.map((m) => (
+            <li>
+              <a href={subjectHref(m.id)} data-chon-mon={m.id} aria-current={m.id === cur ? 'true' : undefined}>{m.ten}</a>
+              {m.co === 0 && <span class="nhan">chưa có bài</span>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</details>
+<script>
+  document.addEventListener('click', (e) => {
+    for (const d of document.querySelectorAll<HTMLDetailsElement>('details.chon-mon[open]')) if (!d.contains(e.target as Node)) d.open = false;
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') for (const d of document.querySelectorAll<HTMLDetailsElement>('details.chon-mon[open]')) d.open = false;
+  });
+</script>
+<style>
+  .chon-mon { position: relative; font-size: 0.95rem; }
+  .chon-mon summary { cursor: pointer; padding: 4px 10px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); list-style: none; white-space: nowrap; max-width: 70vw; overflow: hidden; text-overflow: ellipsis; }
+  .chon-mon summary::-webkit-details-marker { display: none; }
+  .chon-mon summary::after { content: ' ▾'; }
+  .nhan-chon { color: var(--chu-nhat); }
+  .bang-mon { position: absolute; left: 0; top: calc(100% + 6px); z-index: 10; background: var(--nen-hop); border: 1px solid var(--vien); border-radius: 8px; padding: 10px 14px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.12);
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 4px 20px; width: min(720px, calc(100vw - 32px)); max-height: 70vh; overflow-y: auto; }
+  .bang-mon h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--chu-nhat); margin: 6px 0 2px; }
+  .bang-mon ul { list-style: none; margin: 0; padding: 0; }
+  .bang-mon li { padding: 2px 0; }
+  .bang-mon a { text-decoration: none; }
+  .bang-mon a[aria-current='true'] { font-weight: 700; }
+  .bang-mon .nhan { font-size: 0.75rem; margin-left: 4px; }
+  @media (max-width: 600px) { .bang-mon { position: fixed; left: 16px; right: 16px; top: auto; width: auto; } }
+</style>
