@@ -1,6 +1,6 @@
 # Danh mục tài liệu nguồn trong Google Drive. KHÔNG chứa file, chỉ tên và vị trí.
 #
-# - so_huu: chu-du-an  → file của chính chủ dự án, được ghi lien_ket (liên kết Drive).
+# - so_huu: chu-du-an  → file của chính chủ dự án. Không ghi liên kết Google Drive/Docs (repo công khai).
 #   so_huu: chia-se    → thư viện người khác chia sẻ: chỉ ghi tên file và môn,
 #                         KHÔNG ghi liên kết hay ID thư mục.
 # - trang_thai: da-xac-minh (đã đối chiếu với danh mục Drive) | chua-xac-minh | giu-cho

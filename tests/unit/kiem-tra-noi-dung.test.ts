@@ -35,7 +35,7 @@ const TAI_LIEU = `- id: tl-a
   ten: De thi A.pdf
   loai: de-thi
   so_huu: chu-du-an
-  lien_ket: https://drive.google.com/file/d/abc/view
+  lien_ket: https://example.org/de-thi-a
   trang_thai: da-xac-minh
 `;
 
@@ -318,7 +318,47 @@ describe('quyền riêng tư và bản quyền', () => {
   it('liên kết Drive không được nằm rải trong bài học', () => {
     const f = base();
     f['src/content/bai/mon-a/c1/b1.mdx'] += '\n[sách](https://drive.google.com/file/d/123/view)\n';
-    expect(msgs(f).join('\n')).toMatch(/liên kết Drive chỉ được ghi trong danh mục/);
+    expect(msgs(f).join('\n')).toMatch(/b1\.mdx: có liên kết Google Drive\/Docs/);
+  });
+  it('không có liên kết Google Drive/Docs ở bất kỳ đâu, kể cả danh mục nguồn và file của chủ dự án', () => {
+    const f = base();
+    f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace('https://example.org/de-thi-a', 'https://drive.google.com/file/d/abc/view');
+    f['README.md'] = 'Ghi chú: https://docs.google.com/document/d/xyz/edit\n';
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/tai-lieu\.yaml: có liên kết Google Drive\/Docs/);
+    expect(m).toMatch(/README\.md: có liên kết Google Drive\/Docs/);
+  });
+});
+
+describe('không lộ thông tin đề thi trong chữ hiển thị', () => {
+  const lo = (m: string) => m.match(/nhắc thông tin đề thi/g)?.length ?? 0;
+  it('bài học, câu Thực chiến và nhãn minh hoạ không ghi năm học, giữa/cuối kỳ, học kỳ, mã đề, số câu của đề', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nĐây là câu 4b đề giữa kỳ 2026–2027.\n';
+    f[P_CAU] = cau('', `Khi $m = 1$, hệ trùng với câu 3a đề giữa kỳ 2023-2024.\n\n${SOL}`);
+    f['src/components/tuong-tac/mon-a/lib/mau.ts'] = "export const M = [{ label: 'x·e²ˣ tại 0  (đề cuối kỳ 2024–2025)' }];\n";
+    f['src/content/bai/mon-a/c1/b2.mdx'] = lesson(ex('bt-1', 'nhan-biet') + '\n\n' + ex('bt-2', 'thong-hieu'), '\nĐề thi học kỳ 2, mã đề 02, năm học 2024–2025.\n');
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/b1\.mdx: nhắc thông tin đề thi/);
+    expect(m).toMatch(/tc-0001\.mdx: nhắc thông tin đề thi/);
+    expect(m).toMatch(/mau\.ts: nhắc thông tin đề thi/);
+    expect(m).toMatch(/b2\.mdx: nhắc thông tin đề thi/);
+    expect(lo(m)).toBe(4);
+  });
+  it('nhắc "đề thi" chung chung hay "câu Thực chiến" thì không sao', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nDạng hay gặp trong đề thi; xem một câu Thực chiến ở dưới. Năm 2024 có 366 ngày.\n';
+    expect(lo(msgs(f).join('\n'))).toBe(0);
+  });
+  it('không áp dụng cho test, danh mục nguồn và tài liệu nội bộ', () => {
+    const f = base();
+    f['src/content/nguon/mon-a.yaml'] = `- id: mon-a-de-gk
+  ten: Đề giữa kỳ 2024-2025.pdf
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+`;
+    expect(lo(msgs(f).join('\n'))).toBe(0);
   });
 });
 
