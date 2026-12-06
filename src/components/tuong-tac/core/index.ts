@@ -10,3 +10,4 @@ export { usePlayer, type PlayerState } from './usePlayer';
 export { PlayerControls } from './PlayerControls';
 export { makeScale, niceStep, ticks, type Scale } from './scale';
 export { Tex } from './Tex';
+export { BanPhimKyHieu, chenTaiConTro, KY_HIEU, BO_KY_HIEU, type KyHieu, type BanPhimKyHieuProps } from './BanPhimKyHieu';

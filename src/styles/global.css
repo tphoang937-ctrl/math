@@ -343,6 +343,11 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 .tt-table th { text-align: left; padding-right: 12px; font-weight: 600; }
 .tt-table td { padding-right: 12px; }
 .tt-note { font-size: 0.88rem; color: var(--chu-nhat); margin: 8px 0 0; }
+/* hàng nút chèn ký hiệu cho ô nhập biểu thức (core/BanPhimKyHieu) */
+.tt-ban-phim { display: flex; flex-wrap: wrap; gap: var(--k-1); margin-top: var(--k-1); max-width: 100%; }
+.tt-ban-phim button { min-width: 40px; min-height: 40px; padding: 0 var(--k-2); font-family: var(--font-mono); font-size: var(--co-chu); line-height: 1; display: inline-grid; place-items: center; touch-action: manipulation; }
+@media (pointer: coarse) { .tt-ban-phim button { min-width: var(--cham); min-height: var(--cham); } }
+.tt-go-tat { margin-top: var(--k-1); }
 .tt-ok { color: var(--tot); font-weight: 600; }
 .tt-bad { color: var(--xau); font-weight: 600; }
 
