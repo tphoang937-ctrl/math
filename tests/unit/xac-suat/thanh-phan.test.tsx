@@ -4,6 +4,7 @@ import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import BonCachLayMau from '../../../src/components/xac-suat/BonCachLayMau';
 import TanSuatHoiTu from '../../../src/components/xac-suat/TanSuatHoiTu';
+import CayBayes from '../../../src/components/xac-suat/CayBayes';
 import LuoiXucXac from '../../../src/components/xac-suat/LuoiXucXac';
 
 afterEach(() => cleanup());
@@ -65,5 +66,16 @@ describe('TanSuatHoiTu', () => {
     const { container } = render(<TanSuatHoiTu hat_giong={1} />);
     fireEvent.change(screen.getByLabelText('Phép thử'), { target: { value: 'xuc-xac' } });
     expect(readout(container)).toContain('1/6');
+  });
+});
+
+describe('CayBayes', () => {
+  it('đọc giá trị tiên đoán dương và cập nhật khi đổi tỉ lệ bệnh', () => {
+    const { container } = render(<CayBayes ti_le={0.01} do_nhay={0.99} dac_hieu={0.95} />);
+    expect(readout(container)).toContain('P(bệnh | dương tính) ≈ 0,1667');
+    const s = screen.getAllByRole('slider')[0]!;
+    fireEvent.input(s, { target: { value: '0.1' } });
+    expect(readout(container)).toContain('P(bệnh | dương tính) ≈ 0,6875');
+    expect(container.querySelectorAll('svg.tt-plot').length).toBeGreaterThan(0);
   });
 });
