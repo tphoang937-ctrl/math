@@ -9,7 +9,7 @@ nguon:
 cap_nhat: 2026-12-06
 ---
 
-import SupInfTrenTrucSo from '../../../../components/tuong-tac/giai-tich-1/SupInfTrenTrucSo.tsx';
+import SupInfTrenTrucSo from '../../../../components/tuong-tac/giai-tich-1/SupInfTrenTrucSo.astro';
 
 Quy ước dùng trong cả môn (theo giáo trình): $\mathbb{N} = \{1, 2, 3, \dots\}$, tức số tự nhiên bắt đầu từ 1.
 Khi đề bài viết $A = \{a_n \mid n \in \mathbb{N}\}$ thì số hạng đầu tiên là $a_1$.
@@ -46,11 +46,12 @@ chặn trên thử $M$; dải xanh là khoảng $(M - \varepsilon, M]$.
   điểm nằm trong dải xanh thì $M$ là cận trên đúng.
 - Chuyển sang "chặn dưới và inf" để làm điều tương tự với $\inf$.
 
-<SupInfTrenTrucSo client:visible preset="mu-2" />
+<SupInfTrenTrucSo preset="mu-2" />
 
 ## Định nghĩa
 
 <DinhNghia tieu_de="chặn trên, chặn dưới, max, min">
+
 Cho $A \subset \mathbb{R}$, $A \neq \varnothing$.
 
 1. Số $M$ là một **chặn trên** của $A$ nếu $x \le M$ với mọi $x \in A$. Khi $A$ có ít nhất một chặn
@@ -59,26 +60,32 @@ Cho $A \subset \mathbb{R}$, $A \neq \varnothing$.
    **bị chặn dưới**. Tập vừa bị chặn trên vừa bị chặn dưới gọi là **bị chặn**.
 3. $M$ là **phần tử lớn nhất** của $A$, viết $M = \max A$, nếu $M$ là chặn trên của $A$ **và**
    $M \in A$. Tương tự, $m = \min A$ nếu $m$ là chặn dưới của $A$ và $m \in A$.
+
 </DinhNghia>
 
 <DinhNghia tieu_de="cận trên đúng, cận dưới đúng">
+
 Cho $A \subset \mathbb{R}$ khác rỗng.
 
 - Nếu $A$ bị chặn trên, chặn trên **nhỏ nhất** của $A$ gọi là **cận trên đúng** (supremum) của $A$,
   ký hiệu $\sup A$.
 - Nếu $A$ bị chặn dưới, chặn dưới **lớn nhất** của $A$ gọi là **cận dưới đúng** (infimum) của $A$,
   ký hiệu $\inf A$.
+
 </DinhNghia>
 
 <DinhLy tieu_de="tiên đề cận trên đúng">
+
 Mọi tập con khác rỗng, bị chặn trên của $\mathbb{R}$ đều có cận trên đúng (thuộc $\mathbb{R}$).
 Hệ quả: mọi tập con khác rỗng, bị chặn dưới của $\mathbb{R}$ đều có cận dưới đúng.
+
 </DinhLy>
 
 Đây là tiên đề phân biệt $\mathbb{R}$ với $\mathbb{Q}$ (xem bài *Tiên đề số thực* của môn Cơ sở
 toán). Công cụ dùng nhiều nhất khi làm bài là đặc trưng sau.
 
 <DinhLy tieu_de="đặc trưng ε của sup và inf">
+
 Cho $A \subset \mathbb{R}$ khác rỗng và $s, t \in \mathbb{R}$.
 
 $$
@@ -97,18 +104,23 @@ $$
 
 Điều kiện (i) nói $s$ là một chặn trên; điều kiện (ii) nói mọi số nhỏ hơn $s$ (dạng $s - \varepsilon$)
 đều **không** là chặn trên, tức $s$ là chặn trên nhỏ nhất.
+
 </DinhLy>
 
 <TinhChat tieu_de="quan hệ giữa max và sup">
+
 - Nếu $A$ có phần tử lớn nhất thì $\sup A = \max A$. Ngược lại, $\sup A$ là phần tử lớn nhất của $A$
   khi và chỉ khi $\sup A \in A$.
 - $\max A$ có thể không tồn tại ngay cả khi $A$ bị chặn (ví dụ $A = (0, 1)$).
 - Với $A$ hữu hạn, khác rỗng thì $\max A$, $\min A$ luôn tồn tại.
+
 </TinhChat>
 
 <TinhChat tieu_de="tính chất Archimedes">
+
 Với mọi $x \in \mathbb{R}$ có $n \in \mathbb{N}$ sao cho $n > x$. Hệ quả: với mọi $\varepsilon > 0$
 có $n \in \mathbb{N}$ sao cho $\dfrac1n < \varepsilon$ (lấy $n > \dfrac1\varepsilon$).
+
 </TinhChat>
 
 Tính chất Archimedes là "chìa khoá" để kiểm điều kiện (ii) trong các bài về dãy: khi cần
@@ -126,6 +138,7 @@ $a_n > s - \varepsilon$, ta biến đổi về dạng "$n$ đủ lớn" rồi d�
 ## Ví dụ
 
 <ViDu tieu_de="khoảng nửa mở">
+
 Tìm $\sup A$, $\inf A$, $\max A$, $\min A$ với $A = (1, 2]$.
 
 **Lời giải.** Mọi $x \in A$ thoả $1 < x \le 2$.
@@ -138,9 +151,11 @@ Tìm $\sup A$, $\inf A$, $\max A$, $\min A$ với $A = (1, 2]$.
 
 Chú ý vì sao phải lấy $\min(\varepsilon/2, 1)$: nếu $\varepsilon$ lớn (chẳng hạn $\varepsilon = 10$)
 thì $1 + \varepsilon/2 = 6 \notin A$.
+
 </ViDu>
 
 <ViDu tieu_de="dãy tăng tiến sát một số">
+
 Cho $a_n = 1 - \dfrac1n$, $A = \{a_n \mid n \in \mathbb{N}\}$. Tìm $\sup A$, $\inf A$, $\max A$, $\min A$.
 
 **Lời giải.**
@@ -152,9 +167,11 @@ Cho $a_n = 1 - \dfrac1n$, $A = \{a_n \mid n \in \mathbb{N}\}$. Tìm $\sup A$, $\
    có $n_0 \in \mathbb{N}$ với $n_0 > \tfrac1\varepsilon$, khi đó
    $a_{n_0} = 1 - \tfrac1{n_0} > 1 - \varepsilon$. Vậy $\sup A = 1$.
 4. *Kết luận:* $1 \notin A$ (vì $1 - \tfrac1n = 1$ vô nghiệm), nên $A$ không có phần tử lớn nhất.
+
 </ViDu>
 
 <ViDu tieu_de="dãy đổi dấu: tách chẵn lẻ">
+
 Cho $a_n = (-1)^n + \dfrac1n$. Tìm $\sup A$, $\inf A$, $\max A$, $\min A$ với $A = \{a_n \mid n \in \mathbb{N}\}$.
 
 **Lời giải.** Tách theo tính chẵn lẻ của $n$.
@@ -173,21 +190,26 @@ $a_{2k-1} = -1 + \tfrac1{2k-1} < -1 + \varepsilon$. Vậy $\inf A = -1$.
 *Min:* $a_n = -1$ không xảy ra (cả hai trường hợp đều $> -1$), nên $A$ không có phần tử nhỏ nhất.
 
 Dùng minh hoạ ở trên với dãy $(-1)^n + 1/n$ để thấy các điểm lẻ dồn xuống sát $-1$.
+
 </ViDu>
 
 <ViDu tieu_de="tập cho bởi bất đẳng thức">
+
 Cho $B = \{x \in \mathbb{R} : x^2 - 3x + 2 < 0\}$. Tìm $\sup B$, $\inf B$ và cho biết $B$ có max, min không.
 
 **Lời giải.** $x^2 - 3x + 2 = (x - 1)(x - 2) < 0 \iff 1 < x < 2$. Vậy $B = (1, 2)$. Lập luận như
 ví dụ đầu: $\sup B = 2$, $\inf B = 1$, cả hai đều không thuộc $B$ nên $B$ không có max và min.
+
 </ViDu>
 
 ## Bài tập
 
 <BaiTap id="bt-1" muc="nhan-biet">
+
 Cho $A = [0, 3)$. Tìm $\sup A$, $\inf A$, $\max A$, $\min A$ (nếu có).
 
 <LoiGiai>
+
 Mọi $x \in A$ thoả $0 \le x < 3$.
 
 - $0$ là chặn dưới và $0 \in A$, nên $\min A = \inf A = 0$.
@@ -196,15 +218,19 @@ Mọi $x \in A$ thoả $0 \le x < 3$.
 - $3 \notin A$ nên $A$ không có phần tử lớn nhất.
 
 Kết luận: $\sup A = 3$, không có $\max A$; $\inf A = \min A = 0$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-2" muc="nhan-biet">
+
 Cho $A = \left\{\dfrac1n \;\middle|\; n \in \mathbb{N}\right\}$. Tính $\sup A$ (nhập một số).
 
 <DapSo gia_tri="1" />
 
 <LoiGiai>
+
 Dãy $\tfrac1n$ giảm ngặt: $\tfrac1{n+1} < \tfrac1n$.
 
 - Lớn nhất là số hạng đầu: $\max A = \sup A = 1$.
@@ -213,10 +239,13 @@ Dãy $\tfrac1n$ giảm ngặt: $\tfrac1{n+1} < \tfrac1n$.
 - $\tfrac1n = 0$ vô nghiệm nên $A$ không có phần tử nhỏ nhất.
 
 Đáp số: $\sup A = 1$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-3" muc="thong-hieu">
+
 Khẳng định nào sau đây **đúng** với mọi tập $A \subset \mathbb{R}$ khác rỗng, bị chặn trên?
 
 <TracNghiem
@@ -230,19 +259,24 @@ Khẳng định nào sau đây **đúng** với mọi tập $A \subset \mathbb{R
 />
 
 <LoiGiai>
+
 - Phương án 1 sai: $A = (0, 1)$ bị chặn trên nhưng không có phần tử lớn nhất.
 - Phương án 2 sai: cũng với $A = (0, 1)$, $\sup A = 1 \notin A$.
 - Phương án 3 đúng: $\sup A$ là chặn trên **nhỏ nhất**, mà $\sup A - \varepsilon < \sup A$, nên
   $\sup A - \varepsilon$ không thể là chặn trên. Đây chính là điều kiện (ii) của đặc trưng ε.
 - Phương án 4 sai: $A = (0, 1)$ có chặn trên $M = 5$ nhưng $\sup A = 1 \ne 5$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-4" muc="thong-hieu">
+
 Cho $a_n = \dfrac{2n + 1}{n + 2}$, $A = \{a_n \mid n \in \mathbb{N}\}$. Tìm $\sup A$, $\inf A$,
 $\max A$, $\min A$ (nếu có).
 
 <LoiGiai>
+
 1. *Viết lại:* $a_n = \dfrac{2(n + 2) - 3}{n + 2} = 2 - \dfrac{3}{n + 2}$.
 2. *Đơn điệu:* $n$ tăng thì $\tfrac{3}{n+2}$ giảm, nên $a_n$ tăng ngặt. Do đó
    $\min A = \inf A = a_1 = 2 - 1 = 1$.
@@ -252,13 +286,17 @@ $\max A$, $\min A$ (nếu có).
 4. $a_n = 2$ vô nghiệm nên $A$ không có phần tử lớn nhất.
 
 Kết luận: $\sup A = 2$, không có $\max A$, $\inf A = \min A = 1$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-5" muc="thong-hieu">
+
 Cho $C = \{x \in \mathbb{R} : x^2 < 2\}$. Chứng minh $\sup C = \sqrt2$ và $C$ không có phần tử lớn nhất.
 
 <LoiGiai>
+
 1. $x^2 < 2 \iff -\sqrt2 < x < \sqrt2$, nên $C = (-\sqrt2, \sqrt2)$.
 2. (i) Mọi $x \in C$ thoả $x < \sqrt2$: $\sqrt2$ là chặn trên.
 3. (ii) Cho $\varepsilon > 0$, đặt $\delta = \min\left(\tfrac\varepsilon2, \sqrt2\right)$ và
@@ -268,16 +306,20 @@ Cho $C = \{x \in \mathbb{R} : x^2 < 2\}$. Chứng minh $\sup C = \sqrt2$ và $C$
 
 Nhận xét: nếu chỉ xét trong $\mathbb{Q}$, tập $C \cap \mathbb{Q}$ bị chặn trên nhưng không có cận trên
 đúng **hữu tỷ**: đó là lý do cần tiên đề cận trên đúng của $\mathbb{R}$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-6" muc="van-dung">
+
 Cho $a_n = \dfrac{n^2 + 1}{2n^2 + 3}$. Tìm $\sup A$, $\inf A$, $\max A$, $\min A$ với
 $A = \{a_n \mid n \in \mathbb{N}\}$. Nhập giá trị $\inf A$.
 
 <DapSo gia_tri="2/5" />
 
 <LoiGiai>
+
 1. *Viết lại:* $a_n = \dfrac12 \cdot \dfrac{2n^2 + 2}{2n^2 + 3} = \dfrac12\left(1 - \dfrac{1}{2n^2 + 3}\right) = \dfrac12 - \dfrac{1}{2(2n^2 + 3)}$.
 2. *Đơn điệu:* $2n^2 + 3$ tăng theo $n$ nên $\tfrac{1}{2(2n^2+3)}$ giảm, suy ra $a_n$ tăng ngặt.
    Vậy $\min A = \inf A = a_1 = \dfrac{2}{5}$.
@@ -290,41 +332,53 @@ $A = \{a_n \mid n \in \mathbb{N}\}$. Nhập giá trị $\inf A$.
 Kiểm tra bằng số: $a_1 = 0{,}4$; $a_2 = 5/11 \approx 0{,}4545$; $a_{10} = 101/203 \approx 0{,}4975$.
 
 Đáp số: $\inf A = \min A = \tfrac25$, $\sup A = \tfrac12$, không có $\max A$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-7" muc="van-dung">
+
 Cho $D = \left\{\dfrac1m + \dfrac1n \;\middle|\; m, n \in \mathbb{N}\right\}$. Tìm $\sup D$, $\inf D$,
 $\max D$, $\min D$ (nếu có).
 
 <LoiGiai>
+
 1. *Sup, max:* $\tfrac1m \le 1$ và $\tfrac1n \le 1$ nên mọi phần tử $\le 2$; và $2 = \tfrac11 + \tfrac11 \in D$.
    Vậy $\max D = \sup D = 2$.
 2. *Inf:* (i) mọi phần tử $> 0$. (ii) Cho $\varepsilon > 0$, chọn $n \in \mathbb{N}$ với $n > \tfrac2\varepsilon$
    (Archimedes) và lấy $m = n$: $\tfrac1n + \tfrac1n = \tfrac2n < \varepsilon$. Vậy $\inf D = 0$.
 3. *Min:* $\tfrac1m + \tfrac1n > 0$ luôn đúng nên $0 \notin D$: không có phần tử nhỏ nhất.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-8" muc="van-dung">
+
 Cho $A, B$ là hai tập con khác rỗng, bị chặn của $\mathbb{R}$ và $A \subset B$. Chứng minh
 $\inf B \le \inf A \le \sup A \le \sup B$.
 
 <LoiGiai>
+
 1. *$\sup A \le \sup B$:* với mọi $x \in A$ ta có $x \in B$ nên $x \le \sup B$. Vậy $\sup B$ là một chặn
    trên của $A$. Vì $\sup A$ là chặn trên **nhỏ nhất** của $A$, suy ra $\sup A \le \sup B$.
 2. *$\inf B \le \inf A$:* tương tự, mọi $x \in A$ thuộc $B$ nên $x \ge \inf B$; $\inf B$ là một chặn dưới
    của $A$, mà $\inf A$ là chặn dưới **lớn nhất**, nên $\inf B \le \inf A$.
 3. *$\inf A \le \sup A$:* lấy một phần tử $a \in A$ (có vì $A \ne \varnothing$), ta có
    $\inf A \le a \le \sup A$.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-9" muc="van-dung-cao">
+
 Cho $A, B \subset \mathbb{R}$ khác rỗng, bị chặn trên và $A + B = \{a + b \mid a \in A, b \in B\}$.
 Chứng minh $\sup(A + B) = \sup A + \sup B$.
 
 <LoiGiai>
+
 Đặt $s = \sup A$, $t = \sup B$. Ta kiểm hai điều kiện của đặc trưng ε cho số $s + t$ và tập $A + B$.
 
 1. *(i) $s + t$ là chặn trên:* mọi phần tử của $A + B$ có dạng $a + b$ với $a \le s$, $b \le t$, nên
@@ -336,13 +390,17 @@ Chứng minh $\sup(A + B) = \sup A + \sup B$.
 
 Ý tưởng chia $\varepsilon$ thành hai nửa $\tfrac\varepsilon2 + \tfrac\varepsilon2$ sẽ gặp lại rất nhiều
 lần trong chứng minh về giới hạn.
+
 </LoiGiai>
+
 </BaiTap>
 
 <BaiTap id="bt-10" muc="van-dung-cao">
+
 Cho $a_n = (-1)^n\left(1 - \dfrac1n\right)$. Tìm $\sup A$, $\inf A$ và chứng minh $A$ không có max, min.
 
 <LoiGiai>
+
 1. *Tách chẵn lẻ:* $a_{2k} = 1 - \tfrac1{2k}$ (tăng, tiến về $1$); $a_{2k-1} = -\left(1 - \tfrac{1}{2k-1}\right)$
    (giảm, tiến về $-1$). Vài số hạng: $a_1 = 0$, $a_2 = \tfrac12$, $a_3 = -\tfrac23$, $a_4 = \tfrac34$.
 2. *Chặn:* mọi $n$: $\left|a_n\right| = 1 - \tfrac1n < 1$, nên $-1 < a_n < 1$.
@@ -351,7 +409,9 @@ Cho $a_n = (-1)^n\left(1 - \dfrac1n\right)$. Tìm $\sup A$, $\inf A$ và chứng
 4. *Inf:* $-1$ là chặn dưới. Cho $\varepsilon > 0$, chọn $k$ với $2k - 1 > \tfrac1\varepsilon$, khi đó
    $a_{2k-1} = -1 + \tfrac{1}{2k-1} < -1 + \varepsilon$. Vậy $\inf A = -1$.
 5. *Không có max, min:* vì $-1 < a_n < 1$ với mọi $n$, nên $\pm1 \notin A$.
+
 </LoiGiai>
+
 </BaiTap>
 
 ## Thực chiến
@@ -361,27 +421,37 @@ Cho $a_n = (-1)^n\left(1 - \dfrac1n\right)$. Tìm $\sup A$, $\inf A$ và chứng
 ## Sai lầm thường gặp
 
 <SaiLam tieu_de="đồng nhất sup với max">
+
 "$\sup A = 1$ nên $\max A = 1$." Sai khi $1 \notin A$. Luôn kiểm tra $\sup A$ có thuộc $A$ hay không
 trước khi kết luận về $\max$. Ví dụ $A = \{1 - \tfrac1n\}$ có $\sup A = 1$ nhưng không có $\max$.
+
 </SaiLam>
 
 <SaiLam tieu_de="chỉ kiểm tra điều kiện (i)">
+
 Chỉ ra "$a_n < 2$ với mọi $n$" mới chứng minh $2$ là **một** chặn trên, chưa chứng minh $2$ là
 $\sup$. Phải kiểm thêm điều kiện (ii): mọi số nhỏ hơn $2$ đều bị một số hạng vượt qua.
+
 </SaiLam>
 
 <SaiLam tieu_de="nhầm quy ước ℕ">
+
 Theo giáo trình, $\mathbb{N} = \{1, 2, 3, \dots\}$. Nếu tính cả $n = 0$ thì với
 $a_n = \tfrac{2^n}{2^n + 5}$ sẽ được $a_0 = \tfrac16$ và kết luận $\min A$ sai. Khi đề không nói rõ,
 ghi quy ước mình dùng vào bài làm.
+
 </SaiLam>
 
 <SaiLam tieu_de="kết luận đơn điệu từ vài số hạng">
+
 Tính $a_1, a_2, a_3$ thấy tăng rồi kết luận "dãy tăng" là chưa đủ. Phải chứng minh cho mọi $n$
 (xét hiệu, thương hoặc hàm số tương ứng, xem bài *Dãy số đơn điệu và dãy bị chặn*).
+
 </SaiLam>
 
 <SaiLam tieu_de="chọn x nằm ngoài tập">
+
 Khi kiểm (ii), phần tử chọn ra phải **thuộc** $A$. Với $A = (1, 2]$ và $\varepsilon = 10$, chọn
 $x = 1 + \tfrac\varepsilon2 = 6$ là sai vì $6 \notin A$; phải chặn lại bằng $\min(\tfrac\varepsilon2, 1)$.
+
 </SaiLam>

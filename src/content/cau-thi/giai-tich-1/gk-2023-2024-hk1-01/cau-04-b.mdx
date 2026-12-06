@@ -1,0 +1,26 @@
+---
+de_thi: giai-tich-1/gk-2023-2024-hk1-01
+so_cau: 4
+y: b
+bai: [giai-tich-1/day-so/day-so-va-tinh-chat]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho $a_n = \dfrac{e^n}{2e^n + 1}$. Chứng minh rằng $(a_n)$ tăng và bị chặn trên.
+
+<LoiGiai>
+
+**Bước 1 (viết lại).** Chia tử và mẫu cho $e^n > 0$:
+$$a_n = \frac{1}{2 + e^{-n}}.$$
+
+**Bước 2 (tăng).** $n \mapsto e^{-n}$ giảm ngặt, nên $2 + e^{-n}$ giảm ngặt và luôn dương, do đó
+$a_n = \dfrac{1}{2 + e^{-n}}$ tăng ngặt. Có thể kiểm bằng hiệu:
+$$a_{n+1} - a_n = \frac{e^{-n} - e^{-n-1}}{\left(2 + e^{-n-1}\right)\left(2 + e^{-n}\right)} = \frac{e^{-n}\left(1 - e^{-1}\right)}{\left(2 + e^{-n-1}\right)\left(2 + e^{-n}\right)} > 0.$$
+
+**Bước 3 (bị chặn trên).** $e^{-n} > 0$ nên $2 + e^{-n} > 2$ và $a_n < \dfrac12$ với mọi $n$.
+
+**Kết luận.** $(a_n)$ tăng ngặt và bị chặn trên bởi $\tfrac12$ (hơn nữa $a_n \ge a_1 = \tfrac{e}{2e+1} > 0$,
+nên dãy bị chặn).
+
+</LoiGiai>
