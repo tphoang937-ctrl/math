@@ -1,0 +1,508 @@
+---
+mo_ta: Tích vô hướng đưa độ dài, khoảng cách, góc và sự vuông góc vào không gian vectơ; bất đẳng thức Cauchy–Schwarz, định lý Pythagore, hình chiếu lên một vectơ và độ tương tự cosine.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 1, mục 1.2 (độ dài và tích vô hướng); mục 4.2 (chiếu lên một đường thẳng)"
+  - tai_lieu: dai-so-tuyen-tinh-noi-dung-dai-so
+    vi_tri: "Chương 10 (dạng song tuyến tính, không gian Euclid)"
+cap_nhat: 2026-12-06
+---
+
+import TichVoHuong from '../../../../components/tuong-tac/dai-so-tuyen-tinh/TichVoHuong.astro';
+
+## Trực giác
+
+Đến giờ, không gian vectơ chỉ biết **cộng** và **nhân với số**. Nó chưa biết một vectơ "dài" bao nhiêu, hai vectơ "lệch nhau" bao nhiêu, hay khi nào chúng "vuông góc". Tích vô hướng thêm đúng một phép toán, và từ phép toán đó mọc ra cả hình học: độ dài, khoảng cách, góc, vuông góc, hình chiếu.
+
+Trong mặt phẳng ta đã quen công thức
+
+$$
+u \cdot v = u_1v_1 + u_2v_2 = \|u\|\,\|v\|\cos\theta .
+$$
+
+Đọc công thức này theo hai cách:
+
+- **Theo toạ độ** (vế trái): nhân từng cặp toạ độ rồi cộng. Tính được trong mọi $\mathbb{R}^n$, không cần vẽ.
+- **Theo hình học** (vế phải): $\|v\|\cos\theta$ là độ dài **có dấu** của bóng (hình chiếu) của $v$ trên đường thẳng chứa $u$. Vậy $u \cdot v$ = độ dài $u$ nhân độ dài bóng của $v$ lên $u$. Dấu cho biết góc nhọn ($+$), vuông ($0$) hay tù ($-$).
+
+Ý tưởng then chốt của bài: **lấy vế trái làm định nghĩa** rồi **suy ra** góc từ nó. Khi đó "góc giữa hai vectơ trong $\mathbb{R}^{1000}$" hay "góc giữa hai đa thức" trở thành khái niệm có nghĩa.
+
+### Liên hệ với dữ liệu
+
+Trong khoa học dữ liệu, gần như mọi thứ là vectơ: một khách hàng là vectơ các đặc trưng, một văn bản là vectơ đếm từ, một từ là vectơ nhúng (embedding). Tích vô hướng xuất hiện khắp nơi:
+
+- mô hình tuyến tính dự đoán $\hat y = w \cdot x$ (trọng số "chấm" đặc trưng);
+- **độ tương tự cosine** $\cos\theta = \dfrac{u \cdot v}{\|u\|\,\|v\|}$ đo hai văn bản, hai sản phẩm giống nhau tới đâu, bất kể độ dài;
+- hệ số tương quan Pearson chính là cosine của góc giữa hai cột dữ liệu đã trừ trung bình.
+
+## Minh hoạ tương tác
+
+Kéo đầu hai vectơ $u$ (xanh) và $v$ (cam). Quan sát: khi $v$ quay qua đường vuông góc với $u$, tích vô hướng đổi dấu và hình chiếu của $v$ lật sang phía ngược lại; bấm **Đặt v vuông góc với u** để thấy $u \cdot v = 0$. Thử kéo $v$ dọc theo đường nét đứt vuông góc với $u$: tích vô hướng **không đổi**, vì bóng của $v$ trên $u$ không đổi. Cuối cùng xếp $u$, $v$ cùng phương để thấy dấu bằng trong bất đẳng thức Cauchy–Schwarz.
+
+<TichVoHuong u={[4, 1]} v={[1.5, 3]} />
+
+## Định nghĩa
+
+### Tích vô hướng chính tắc trên ℝⁿ
+
+<DinhNghia tieu_de="tích vô hướng chính tắc">
+
+Với $u = (u_1, \ldots, u_n)$ và $v = (v_1, \ldots, v_n)$ trong $\mathbb{R}^n$,
+
+$$
+\langle u, v \rangle = u \cdot v = u_1v_1 + u_2v_2 + \cdots + u_nv_n = \sum_{i=1}^{n} u_iv_i .
+$$
+
+Viết $u, v$ thành ma trận cột thì $\langle u, v\rangle = u^T v$ (ma trận $1 \times 1$ đồng nhất với một số). Kết quả là một **số**, không phải vectơ.
+
+</DinhNghia>
+
+### Tích vô hướng tổng quát
+
+Các tính chất của tích vô hướng chính tắc được lấy làm tiên đề, để dùng được cho mọi không gian vectơ thực.
+
+<DinhNghia tieu_de="tích vô hướng, không gian Euclid">
+
+Cho $V$ là không gian vectơ trên $\mathbb{R}$. Một **tích vô hướng** trên $V$ là quy tắc đặt mỗi cặp $u, v \in V$ với một số thực $\langle u, v\rangle$ sao cho với mọi $u, v, w \in V$ và mọi $k \in \mathbb{R}$:
+
+1. **Đối xứng:** $\langle u, v \rangle = \langle v, u \rangle$.
+2. **Cộng tính:** $\langle u + v, w \rangle = \langle u, w \rangle + \langle v, w \rangle$.
+3. **Thuần nhất:** $\langle ku, v \rangle = k\langle u, v \rangle$.
+4. **Xác định dương:** $\langle u, u \rangle \ge 0$, và $\langle u, u \rangle = 0$ **chỉ khi** $u = 0$.
+
+Không gian vectơ thực **hữu hạn chiều** cùng một tích vô hướng gọi là **không gian Euclid**.
+
+</DinhNghia>
+
+Tiên đề 2 và 3 nói tích vô hướng tuyến tính theo biến thứ nhất; nhờ đối xứng nó cũng tuyến tính theo biến thứ hai: $\langle u, kv + lw\rangle = k\langle u, v\rangle + l\langle u, w\rangle$. Đặc biệt $\langle 0, v\rangle = \langle 0 \cdot 0, v \rangle = 0 \cdot \langle 0, v\rangle = 0$.
+
+<LuuY tieu_de="vài tích vô hướng hay gặp">
+
+- **Có trọng số** trên $\mathbb{R}^n$: $\langle u, v\rangle = w_1u_1v_1 + \cdots + w_nu_nv_n$ với mọi $w_i > 0$ (trọng số âm hoặc bằng 0 làm hỏng tiên đề 4). Dùng khi các toạ độ có tầm quan trọng khác nhau, như hồi quy có trọng số.
+- **Tổng quát trên** $\mathbb{R}^n$: $\langle u, v \rangle = u^T G v$ với $G$ là ma trận đối xứng thoả $x^TGx > 0$ với mọi $x \ne 0$ (ma trận **xác định dương**, học ở bài dạng toàn phương).
+- **Trên đa thức** $\mathbb{R}_n[x]$ hoặc hàm liên tục trên $[a, b]$: $\langle p, q\rangle = \displaystyle\int_a^b p(x)q(x)\,dx$. Tiên đề 4 đúng vì $\int_a^b p^2\,dx = 0$ với $p$ liên tục buộc $p \equiv 0$ trên $[a, b]$, và đa thức có vô số nghiệm thì là đa thức không.
+- **Trên ma trận** $M_{m \times n}(\mathbb{R})$: $\langle A, B\rangle = \operatorname{tr}(A^TB) = \sum_{i,j} a_{ij}b_{ij}$ (tích vô hướng chính tắc khi trải ma trận thành vectơ dài $mn$).
+
+</LuuY>
+
+### Độ dài và khoảng cách
+
+<DinhNghia tieu_de="chuẩn và khoảng cách">
+
+Trong không gian Euclid $V$:
+
+- **Chuẩn** (độ dài) của $u$: $\|u\| = \sqrt{\langle u, u\rangle}$. Với tích vô hướng chính tắc, $\|u\| = \sqrt{u_1^2 + \cdots + u_n^2}$.
+- **Khoảng cách** giữa $u$ và $v$: $d(u, v) = \|u - v\|$.
+- $u$ là **vectơ đơn vị** nếu $\|u\| = 1$. Với $u \ne 0$, vectơ $\dfrac{u}{\|u\|}$ là vectơ đơn vị cùng hướng với $u$ (gọi là **chuẩn hoá** $u$).
+
+</DinhNghia>
+
+Từ tiên đề 3: $\|ku\| = \sqrt{k^2\langle u, u\rangle} = |k|\,\|u\|$.
+
+### Bất đẳng thức Cauchy–Schwarz
+
+<DinhLy tieu_de="bất đẳng thức Cauchy–Schwarz">
+
+Với mọi $u, v$ trong không gian có tích vô hướng,
+
+$$
+|\langle u, v \rangle| \le \|u\|\,\|v\| .
+$$
+
+Dấu bằng xảy ra khi và chỉ khi $u, v$ phụ thuộc tuyến tính (cùng phương).
+
+</DinhLy>
+
+**Chứng minh.** Nếu $v = 0$ thì hai vế đều bằng 0 và $u, v$ phụ thuộc tuyến tính. Xét $v \ne 0$. Với mọi số thực $t$, theo tiên đề 4 và tính tuyến tính hai biến,
+
+$$
+0 \le \langle u - tv, u - tv \rangle = \|u\|^2 - 2t\langle u, v\rangle + t^2\|v\|^2 .
+$$
+
+Chọn $t = \dfrac{\langle u, v\rangle}{\|v\|^2}$ (đây chính là hệ số hình chiếu ở dưới), ta được
+
+$$
+0 \le \|u\|^2 - 2\frac{\langle u, v\rangle^2}{\|v\|^2} + \frac{\langle u, v\rangle^2}{\|v\|^2} = \|u\|^2 - \frac{\langle u, v\rangle^2}{\|v\|^2},
+$$
+
+tức $\langle u, v\rangle^2 \le \|u\|^2\|v\|^2$; lấy căn hai vế được điều phải chứng minh.
+
+Dấu bằng: nếu $\langle u, v\rangle^2 = \|u\|^2\|v\|^2$ thì với $t$ đã chọn, $\langle u - tv, u - tv\rangle = 0$, nên theo tiên đề 4, $u = tv$: hai vectơ cùng phương. Ngược lại nếu $u = kv$ thì $|\langle u, v\rangle| = |k|\,\|v\|^2 = \|u\|\,\|v\|$. $\blacksquare$
+
+<HeQua tieu_de="bất đẳng thức tam giác">
+
+$\|u + v\| \le \|u\| + \|v\|$, do đó $d(u, w) \le d(u, v) + d(v, w)$.
+
+</HeQua>
+
+**Chứng minh.** $\|u + v\|^2 = \|u\|^2 + 2\langle u, v \rangle + \|v\|^2 \le \|u\|^2 + 2\|u\|\,\|v\| + \|v\|^2 = (\|u\| + \|v\|)^2$, dùng $\langle u, v \rangle \le |\langle u, v\rangle| \le \|u\|\,\|v\|$. Lấy căn hai vế (đều không âm). Bất đẳng thức về khoảng cách: áp dụng cho $u - v$ và $v - w$. $\blacksquare$
+
+### Góc và sự vuông góc
+
+Cauchy–Schwarz cho $-1 \le \dfrac{\langle u, v\rangle}{\|u\|\,\|v\|} \le 1$ khi $u, v \ne 0$, nên định nghĩa sau hợp lệ.
+
+<DinhNghia tieu_de="góc giữa hai vectơ, trực giao">
+
+- Với $u, v \ne 0$, **góc** giữa chúng là số $\theta \in [0; \pi]$ thoả $\cos\theta = \dfrac{\langle u, v\rangle}{\|u\|\,\|v\|}$.
+- $u$ và $v$ **trực giao** (vuông góc), ký hiệu $u \perp v$, nếu $\langle u, v \rangle = 0$. Vectơ $0$ trực giao với mọi vectơ.
+- $u$ trực giao với tập $W \subset V$ nếu $u \perp w$ với mọi $w \in W$.
+
+</DinhNghia>
+
+Trong $\mathbb{R}^2$ và $\mathbb{R}^3$, góc này trùng với góc hình học quen thuộc: theo định lý hàm cos trong tam giác dựng trên $u$, $v$, $u - v$, ta có $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2\|u\|\,\|v\|\cos\theta$; mặt khác khai triển $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2\,u\cdot v$. So sánh hai đẳng thức được $u \cdot v = \|u\|\,\|v\|\cos\theta$.
+
+<DinhLy tieu_de="Pythagore">
+
+Nếu $u \perp v$ thì $\|u + v\|^2 = \|u\|^2 + \|v\|^2$. Tổng quát, nếu $u_1, \ldots, u_k$ đôi một trực giao thì $\|u_1 + \cdots + u_k\|^2 = \|u_1\|^2 + \cdots + \|u_k\|^2$.
+
+</DinhLy>
+
+**Chứng minh.** $\|u + v\|^2 = \langle u + v, u + v\rangle = \|u\|^2 + 2\langle u, v\rangle + \|v\|^2$, mà $\langle u, v \rangle = 0$. Với $k$ vectơ: khai triển $\langle \sum_i u_i, \sum_j u_j \rangle = \sum_{i,j} \langle u_i, u_j \rangle$, mọi số hạng $i \ne j$ bằng 0. $\blacksquare$
+
+Chiều ngược lại cũng đúng trong không gian thực: nếu $\|u + v\|^2 = \|u\|^2 + \|v\|^2$ thì $\langle u, v\rangle = 0$.
+
+### Hình chiếu lên một vectơ
+
+Đây là viên gạch cho cả chương: Gram–Schmidt và bình phương tối thiểu đều là phép chiếu lặp lại.
+
+<DinhLy tieu_de="hình chiếu trực giao lên một đường thẳng">
+
+Cho $a \ne 0$ và $x$ trong không gian Euclid $V$. Có duy nhất số $c$ sao cho $x - ca \perp a$, đó là
+
+$$
+c = \frac{\langle x, a\rangle}{\langle a, a\rangle}, \qquad \operatorname{proj}_a x = \frac{\langle x, a\rangle}{\langle a, a\rangle}\, a .
+$$
+
+Hơn nữa, $\operatorname{proj}_a x$ là điểm **gần $x$ nhất** trên đường thẳng $\{ta : t \in \mathbb{R}\}$: với mọi $t$, $\|x - ta\| \ge \|x - ca\|$, dấu bằng chỉ khi $t = c$.
+
+</DinhLy>
+
+**Chứng minh.** $\langle x - ca, a\rangle = \langle x, a\rangle - c\langle a, a\rangle$ bằng 0 khi và chỉ khi $c = \langle x, a\rangle / \langle a, a\rangle$ (chia được vì $\langle a, a \rangle > 0$). Với $t$ bất kỳ, $x - ta = (x - ca) + (c - t)a$, hai số hạng trực giao, nên theo Pythagore
+
+$$
+\|x - ta\|^2 = \|x - ca\|^2 + (c - t)^2\|a\|^2 \ge \|x - ca\|^2,
+$$
+
+dấu bằng khi và chỉ khi $t = c$. $\blacksquare$
+
+Số $\dfrac{\langle x, a\rangle}{\|a\|}$ (có thể âm) là **độ dài có dấu** của hình chiếu; nếu $a$ là vectơ đơn vị thì hình chiếu đơn giản là $\langle x, a\rangle a$. Khoảng cách từ $x$ tới đường thẳng là $\|x - \operatorname{proj}_a x\|$, và theo Pythagore, $\|x - \operatorname{proj}_a x\|^2 = \|x\|^2 - \dfrac{\langle x, a\rangle^2}{\|a\|^2}$.
+
+## Ví dụ
+
+<ViDu tieu_de="độ dài, khoảng cách, góc trong ℝ³">
+
+Cho $u = (1, 2, 2)$, $v = (2, -1, 2)$ với tích vô hướng chính tắc.
+
+- $u \cdot v = 1 \cdot 2 + 2 \cdot (-1) + 2 \cdot 2 = 4$.
+- $\|u\| = \sqrt{1 + 4 + 4} = 3$, $\|v\| = \sqrt{4 + 1 + 4} = 3$.
+- $\cos\theta = \dfrac{4}{3 \cdot 3} = \dfrac{4}{9}$, nên $\theta = \arccos\dfrac{4}{9} \approx 63{,}6^\circ$ (góc nhọn vì $u \cdot v > 0$).
+- $d(u, v) = \|u - v\| = \|(-1, 3, 0)\| = \sqrt{10}$.
+
+**Kiểm tra** bằng hàm cos: $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2u\cdot v = 9 + 9 - 8 = 10$. Khớp.
+
+Vectơ đơn vị cùng hướng với $u$: $\dfrac{u}{\|u\|} = \left(\dfrac13, \dfrac23, \dfrac23\right)$.
+
+</ViDu>
+
+<ViDu tieu_de="hình chiếu và khoảng cách tới một đường thẳng">
+
+Chiếu $x = (1, 2, 3)$ lên đường thẳng sinh bởi $a = (1, 1, 1)$.
+
+**Bước 1.** $\langle x, a\rangle = 1 + 2 + 3 = 6$, $\langle a, a\rangle = 3$, nên $c = 2$ và $\operatorname{proj}_a x = (2, 2, 2)$.
+
+**Bước 2.** Phần vuông góc $e = x - \operatorname{proj}_a x = (-1, 0, 1)$. Kiểm tra $\langle e, a\rangle = -1 + 0 + 1 = 0$.
+
+**Bước 3.** Khoảng cách từ $x$ tới đường thẳng là $\|e\| = \sqrt 2$. Pythagore: $\|x\|^2 = 14 = \|(2, 2, 2)\|^2 + \|e\|^2 = 12 + 2$.
+
+**Ý nghĩa thống kê.** Chiếu lên $(1, 1, \ldots, 1)$ thay mỗi toạ độ bằng **trung bình** của chúng ($\bar x = 2$); phần vuông góc $e$ là dữ liệu đã **trừ trung bình**. Bình phương độ dài của $e$ chia cho $n$ là phương sai mẫu (dạng chia $n$).
+
+</ViDu>
+
+<ViDu tieu_de="góc giữa hai đa thức">
+
+Trên $\mathbb{R}_2[x]$ với $\langle p, q\rangle = \int_0^1 p(x)q(x)\,dx$, tính góc giữa $p = 1$ và $q = x$, và tìm số $a$ để $x + a \perp 1$.
+
+**Lời giải.** $\langle 1, x\rangle = \int_0^1 x\,dx = \dfrac12$, $\|1\|^2 = \int_0^1 1\,dx = 1$, $\|x\|^2 = \int_0^1 x^2\,dx = \dfrac13$. Vậy
+
+$$
+\cos\theta = \frac{1/2}{1 \cdot \frac{1}{\sqrt3}} = \frac{\sqrt3}{2}, \qquad \theta = \frac{\pi}{6}.
+$$
+
+$\langle x + a, 1\rangle = \dfrac12 + a = 0 \iff a = -\dfrac12$: đa thức $x - \dfrac12$ trực giao với hằng số $1$. (Đây đúng là $x$ trừ đi hình chiếu của nó lên $1$; bài sau tiếp tục quá trình này để được các đa thức trực giao.)
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra một công thức có là tích vô hướng">
+
+Trên $\mathbb{R}^2$, xét $\langle x, y\rangle_1 = x_1y_1 + 3x_2y_2$ và $\langle x, y\rangle_2 = x_1y_1 - x_2y_2$.
+
+**$\langle\cdot,\cdot\rangle_1$ là tích vô hướng.** Đối xứng: rõ. Cộng tính và thuần nhất theo $x$: biểu thức tuyến tính theo $(x_1, x_2)$ khi cố định $y$. Xác định dương: $\langle x, x\rangle_1 = x_1^2 + 3x_2^2 \ge 0$, bằng 0 khi và chỉ khi $x_1 = x_2 = 0$. Đây là tích vô hướng có trọng số $(1, 3)$.
+
+**$\langle\cdot,\cdot\rangle_2$ không là tích vô hướng.** Ba tiên đề đầu vẫn đúng, nhưng $\langle (0, 1), (0, 1)\rangle_2 = -1 < 0$: vi phạm tiên đề 4. (Nó còn cho $\langle(1, 1), (1, 1)\rangle_2 = 0$ dù $(1, 1) \ne 0$.)
+
+</ViDu>
+
+<ViDu tieu_de="độ tương tự cosine giữa các văn bản">
+
+Ba văn bản được mã hoá thành vectơ đếm số lần xuất hiện của bốn từ (dữ liệu, mô hình, bóng đá, học):
+
+$$
+d_1 = (2, 1, 0, 1), \quad d_2 = (4, 2, 0, 2), \quad d_3 = (0, 1, 3, 0).
+$$
+
+- $\cos(d_1, d_2) = \dfrac{8 + 2 + 0 + 2}{\sqrt6 \cdot \sqrt{24}} = \dfrac{12}{12} = 1$: góc 0. Văn bản 2 dài gấp đôi nhưng **cùng tỉ lệ từ**, nên giống hệt về chủ đề. Khoảng cách Euclid $\|d_1 - d_2\| = \sqrt6$ lại khá lớn: khoảng cách bị độ dài văn bản chi phối, cosine thì không.
+- $\cos(d_1, d_3) = \dfrac{0 + 1 + 0 + 0}{\sqrt6 \cdot \sqrt{10}} = \dfrac{1}{\sqrt{60}} \approx 0{,}13$: gần vuông góc, hai chủ đề gần như không liên quan.
+
+Vectơ đếm có toạ độ không âm nên cosine nằm trong $[0; 1]$. Với vectơ nhúng (embedding) có toạ độ âm, cosine có thể âm.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính tích vô hướng chính tắc của $u = (1, -2, 3)$ và $v = (4, 0, -1)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Nhân từng cặp toạ độ: $1 \cdot 4 = 4$, $(-2) \cdot 0 = 0$, $3 \cdot (-1) = -3$.
+
+**Bước 2.** Cộng lại: $u \cdot v = 4 + 0 - 3 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính độ dài của $u = (2, -1, 2, 4)$ trong $\mathbb{R}^4$ với tích vô hướng chính tắc.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $\langle u, u \rangle = 2^2 + (-1)^2 + 2^2 + 4^2 = 4 + 1 + 4 + 16 = 25$.
+
+**Bước 2.** $\|u\| = \sqrt{25} = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Vectơ đơn vị cùng hướng với $u = (2, -1, 2)$ là:
+
+<TracNghiem lua_chon={["(2; −1; 2)/5", "(2/3; −1/3; 2/3)", "(2/9; −1/9; 2/9)", "(−2/3; 1/3; −2/3)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $\|u\| = \sqrt{4 + 1 + 4} = 3$.
+
+**Bước 2.** Chuẩn hoá: $\dfrac{u}{\|u\|} = \left(\dfrac23, -\dfrac13, \dfrac23\right)$. Kiểm tra: $\dfrac{4 + 1 + 4}{9} = 1$.
+
+**Vì sao các phương án khác sai.** Chia cho $5$ hay $9 = \|u\|^2$ không cho độ dài 1 (lần lượt được $3/5$ và $1/3$). Phương án cuối có độ dài 1 nhưng **ngược** hướng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm $m$ để $u = (1, m, 2)$ và $v = (m, 3, -4)$ trực giao.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $u \cdot v = 1 \cdot m + m \cdot 3 + 2 \cdot (-4) = 4m - 8$.
+
+**Bước 2.** $u \perp v \iff 4m - 8 = 0 \iff m = 2$.
+
+**Thử lại.** $u = (1, 2, 2)$, $v = (2, 3, -4)$: $2 + 6 - 8 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính góc (theo radian) giữa $u = (1, 0, 1)$ và $v = (0, 1, 1)$.
+
+<DapSo gia_tri="pi/3" />
+
+<LoiGiai>
+
+**Bước 1.** $u \cdot v = 0 + 0 + 1 = 1$; $\|u\| = \|v\| = \sqrt 2$.
+
+**Bước 2.** $\cos\theta = \dfrac{1}{\sqrt2 \cdot \sqrt2} = \dfrac12$, mà $\theta \in [0; \pi]$, nên $\theta = \dfrac{\pi}{3}$.
+
+**Hình học.** $u$, $v$ và $u - v = (1, -1, 0)$ đều có độ dài $\sqrt 2$: tam giác đều, góc $60^\circ$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm hình chiếu của $x = (3, 1, 2)$ lên đường thẳng sinh bởi $a = (1, 2, -2)$ và tính khoảng cách từ $x$ tới đường thẳng đó. Nhập khoảng cách.
+
+<DapSo gia_tri="5*sqrt(5)/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\langle x, a\rangle = 3 + 2 - 4 = 1$, $\langle a, a\rangle = 1 + 4 + 4 = 9$. Hệ số $c = \dfrac19$.
+
+**Bước 2.** $\operatorname{proj}_a x = \dfrac19(1, 2, -2) = \left(\dfrac19, \dfrac29, -\dfrac29\right)$.
+
+**Bước 3.** Phần vuông góc $e = x - \operatorname{proj}_a x = \left(\dfrac{26}{9}, \dfrac79, \dfrac{20}{9}\right)$. Kiểm tra $\langle e, a\rangle = \dfrac{26 + 14 - 40}{9} = 0$.
+
+**Bước 4.** $\|e\|^2 = \dfrac{676 + 49 + 400}{81} = \dfrac{1125}{81} = \dfrac{125}{9}$, nên khoảng cách là $\|e\| = \dfrac{\sqrt{125}}{3} = \dfrac{5\sqrt5}{3} \approx 3{,}73$.
+
+**Cách thứ hai (Pythagore).** $\|e\|^2 = \|x\|^2 - \dfrac{\langle x, a\rangle^2}{\|a\|^2} = 14 - \dfrac19 = \dfrac{125}{9}$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $\mathbb{R}_2[x]$ với $\langle p, q\rangle = \int_0^1 p(x)q(x)\,dx$, tìm $a$ để $p = x^2 + ax$ trực giao với đa thức hằng $1$.
+
+<DapSo gia_tri="-2/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\langle x^2 + ax, 1\rangle = \int_0^1 (x^2 + ax)\,dx = \dfrac13 + \dfrac a2$.
+
+**Bước 2.** Trực giao $\iff \dfrac13 + \dfrac a2 = 0 \iff a = -\dfrac23$.
+
+**Thử lại.** $\int_0^1 \left(x^2 - \dfrac23 x\right) dx = \dfrac13 - \dfrac13 = 0$.
+
+**Nhận xét.** Trực giao với $1$ theo tích vô hướng này nghĩa là **giá trị trung bình** trên $[0; 1]$ bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Trong một không gian Euclid, biết $\|u\| = 3$, $\|v\| = 4$, $\|u + v\| = 6$. Tính $\|u - v\|$.
+
+<DapSo gia_tri="sqrt(14)" />
+
+<LoiGiai>
+
+**Bước 1 (đẳng thức hình bình hành).** Khai triển
+
+$$
+\|u + v\|^2 = \|u\|^2 + 2\langle u, v\rangle + \|v\|^2, \qquad \|u - v\|^2 = \|u\|^2 - 2\langle u, v\rangle + \|v\|^2 .
+$$
+
+Cộng lại: $\|u + v\|^2 + \|u - v\|^2 = 2\|u\|^2 + 2\|v\|^2$ (tổng bình phương hai đường chéo bằng tổng bình phương bốn cạnh của hình bình hành).
+
+**Bước 2.** $36 + \|u - v\|^2 = 2 \cdot 9 + 2 \cdot 16 = 50$, nên $\|u - v\|^2 = 14$ và $\|u - v\| = \sqrt{14}$.
+
+**Kiểm tra bằng cách thứ hai.** Từ đẳng thức đầu: $\langle u, v \rangle = \dfrac{36 - 9 - 16}{2} = \dfrac{11}{2}$. Thế vào đẳng thức thứ hai: $9 - 11 + 16 = 14$. Khớp. (Trừ hai đẳng thức cho **đồng nhất thức phân cực** $\langle u, v\rangle = \frac14\left(\|u + v\|^2 - \|u - v\|^2\right) = \frac{36 - 14}{4} = \frac{11}{2}$: tích vô hướng được xác định hoàn toàn bởi độ dài.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Trên $\mathbb{R}^2$ cho $\langle x, y \rangle = 2x_1y_1 - x_1y_2 - x_2y_1 + a\,x_2y_2$. Tìm mọi giá trị của $a$ để đây là một tích vô hướng.
+
+<LoiGiai>
+
+**Bước 1 (dạng ma trận).** $\langle x, y\rangle = x^T G y$ với $G = \begin{pmatrix} 2 & -1 \\ -1 & a\end{pmatrix}$. Vì $G$ đối xứng, $\langle x, y \rangle = x^TGy = (x^TGy)^T = y^TG^Tx = \langle y, x\rangle$: đối xứng đúng với mọi $a$.
+
+**Bước 2.** Với $y$ cố định, $x \mapsto x^TGy$ tuyến tính (tích ma trận phân phối với phép cộng và giao hoán với số), nên tiên đề 2 và 3 đúng với mọi $a$.
+
+**Bước 3 (xác định dương).** Bình phương đủ:
+
+$$
+\langle x, x\rangle = 2x_1^2 - 2x_1x_2 + a x_2^2 = 2\left(x_1 - \frac{x_2}{2}\right)^2 + \left(a - \frac12\right)x_2^2 .
+$$
+
+- Nếu $a > \frac12$: tổng hai số hạng không âm, bằng 0 buộc $x_2 = 0$ rồi $x_1 = 0$. Tiên đề 4 đúng.
+- Nếu $a \le \frac12$: chọn $x = (1, 2)$ thì $\langle x, x\rangle = 2 \cdot 0 + (a - \frac12) \cdot 4 \le 0$ dù $x \ne 0$. Tiên đề 4 sai.
+
+**Kết luận.** Đây là tích vô hướng khi và chỉ khi $a > \dfrac12$. (Tương đương: $\det G = 2a - 1 > 0$ và $2 > 0$, tiêu chuẩn Sylvester sẽ gặp ở bài dạng toàn phương.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho dữ liệu $(x_1, y_1), \ldots, (x_n, y_n)$ với các $x_i$ không bằng nhau hết, các $y_i$ cũng vậy. Hệ số tương quan mẫu là
+
+$$
+r = \frac{\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum_{i=1}^n (x_i - \bar x)^2}\ \sqrt{\sum_{i=1}^n (y_i - \bar y)^2}} .
+$$
+
+Chứng minh $-1 \le r \le 1$, và $|r| = 1$ khi và chỉ khi mọi điểm dữ liệu nằm trên một đường thẳng không nằm ngang.
+
+<LoiGiai>
+
+**Bước 1 (viết thành vectơ).** Đặt $\tilde x = (x_1 - \bar x, \ldots, x_n - \bar x)$ và $\tilde y = (y_1 - \bar y, \ldots, y_n - \bar y)$ trong $\mathbb{R}^n$. Khi đó tử số là $\tilde x \cdot \tilde y$ và mẫu số là $\|\tilde x\|\,\|\tilde y\|$, tức
+
+$$
+r = \frac{\tilde x \cdot \tilde y}{\|\tilde x\|\,\|\tilde y\|} = \cos\theta,
+$$
+
+với $\theta$ là góc giữa hai vectơ dữ liệu đã trừ trung bình. Giả thiết bảo đảm $\tilde x \ne 0$, $\tilde y \ne 0$.
+
+**Bước 2 (Cauchy–Schwarz).** $|\tilde x \cdot \tilde y| \le \|\tilde x\|\,\|\tilde y\|$, chia hai vế cho số dương $\|\tilde x\|\,\|\tilde y\|$ được $|r| \le 1$.
+
+**Bước 3 (dấu bằng).** $|r| = 1$ khi và chỉ khi $\tilde y = k\tilde x$ với $k \ne 0$ (dấu bằng của Cauchy–Schwarz; $k \ne 0$ vì $\tilde y \ne 0$), tức $y_i - \bar y = k(x_i - \bar x)$ với mọi $i$, tức mọi điểm nằm trên đường thẳng $y = \bar y + k(x - \bar x)$ có hệ số góc $k \ne 0$. Khi đó $r = 1$ nếu $k > 0$, $r = -1$ nếu $k < 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="coi tích vô hướng là một vectơ">
+
+$u \cdot v$ là một **số**. Nhân từng toạ độ rồi **để nguyên** (được $(u_1v_1, \ldots, u_nv_n)$) là phép nhân từng phần tử, không phải tích vô hướng; phải cộng các tích lại.
+
+</SaiLam>
+
+<SaiLam tieu_de="u · v = 0 thì u = 0 hoặc v = 0">
+
+Sai: $(1, 1) \cdot (1, -1) = 0$ mà cả hai khác $0$. Tích vô hướng bằng 0 nghĩa là **vuông góc**. Chỉ có $\langle u, u\rangle = 0$ mới buộc $u = 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng độ dài như cộng số">
+
+Nói chung $\|u + v\| \ne \|u\| + \|v\|$; chỉ có bất đẳng thức tam giác $\|u + v\| \le \|u\| + \|v\|$, dấu bằng khi $u, v$ cùng hướng. Cũng vậy, $\|u + v\|^2 = \|u\|^2 + \|v\|^2$ chỉ đúng khi $u \perp v$; quên số hạng $2\langle u, v\rangle$ là lỗi rất hay gặp khi khai triển.
+
+</SaiLam>
+
+<SaiLam tieu_de="kéo số ra khỏi tích vô hướng sai số lần">
+
+$\langle ku, kv\rangle = k^2\langle u, v\rangle$ (mỗi biến kéo ra một $k$), và $\|ku\| = |k|\,\|u\|$ chứ không phải $k\|u\|$: $\|-2u\| = 2\|u\|$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra '= 0 chỉ khi u = 0'">
+
+Khi kiểm tra tiên đề 4, chỉ chứng minh $\langle u, u\rangle \ge 0$ là **chưa đủ**. Ví dụ trên $\mathbb{R}_1[x]$, công thức $\langle p, q \rangle = p(0)q(0)$ có đủ ba tiên đề đầu và $\langle p, p\rangle = p(0)^2 \ge 0$, nhưng $p = x \ne 0$ có $\langle p, p\rangle = 0$: không phải tích vô hướng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nói về góc với vectơ không">
+
+Công thức $\cos\theta = \dfrac{\langle u, v\rangle}{\|u\|\,\|v\|}$ chia cho $\|u\|\,\|v\|$, nên góc **không xác định** khi có vectơ không. Tuy vậy theo định nghĩa, vectơ không vẫn trực giao với mọi vectơ.
+
+</SaiLam>

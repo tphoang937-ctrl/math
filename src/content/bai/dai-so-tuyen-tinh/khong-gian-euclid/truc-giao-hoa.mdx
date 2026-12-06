@@ -1,0 +1,622 @@
+---
+mo_ta: Hệ trực giao, trực chuẩn và toạ độ theo cơ sở trực chuẩn; phần bù trực giao; phép chiếu trực giao lên không gian con là điểm gần nhất; quá trình Gram–Schmidt, ma trận trực giao và phân tích QR.
+thoi_luong: 75
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 4, mục 4.1 (không gian con trực giao), 4.2 (phép chiếu), 4.4 (cơ sở trực chuẩn và Gram–Schmidt)"
+  - tai_lieu: dai-so-tuyen-tinh-noi-dung-dai-so
+    vi_tri: "Chương 10 (không gian Euclid, trực chuẩn hoá)"
+cap_nhat: 2026-12-06
+---
+
+import GramSchmidt3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/GramSchmidt3D.astro';
+import ChieuMatPhang3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/ChieuMatPhang3D.astro';
+
+## Trực giác
+
+Trong mặt phẳng, hệ trục $Ox, Oy$ dễ dùng vì hai trục **vuông góc** và mỗi trục dài **một đơn vị**. Nhờ vậy:
+
+- toạ độ của một điểm đọc ra bằng cách chiếu vuông góc xuống từng trục, không phải giải hệ phương trình;
+- độ dài tính bằng Pythagore: $\|x\|^2 = x_1^2 + x_2^2$.
+
+Một cơ sở bất kỳ (hai vectơ xiên nhau, dài ngắn khác nhau) vẫn biểu diễn được mọi vectơ, nhưng mất cả hai tiện lợi trên. Bài này trả lời hai câu hỏi:
+
+1. **Chiếu lên một không gian con.** Cho mặt phẳng $W$ qua gốc trong $\mathbb{R}^3$ và một điểm $b$ ngoài nó. Điểm nào của $W$ gần $b$ nhất? Câu trả lời: chân đường vuông góc hạ từ $b$, gọi là hình chiếu $p$; đoạn nối $e = b - p$ vuông góc với cả mặt phẳng.
+2. **Làm thẳng một cơ sở xiên.** Từ các vectơ $v_1, v_2, v_3$ độc lập bất kỳ, dựng các vectơ vuông góc từng đôi sinh ra cùng không gian. Ý tưởng của **Gram–Schmidt**: giữ $v_1$; với $v_2$, trừ đi phần "đã có" (hình chiếu lên $v_1$), giữ phần **mới**; với $v_3$, trừ đi hình chiếu lên mặt phẳng của hai vectơ trước. Mỗi bước chỉ là một phép chiếu của bài trước.
+
+### Liên hệ với dữ liệu
+
+Bài toán "điểm gần nhất trong một không gian con" chính là **hồi quy tuyến tính** (bài sau): dự đoán $\hat y$ là hình chiếu của vectơ dữ liệu $y$ lên không gian sinh bởi các cột đặc trưng, phần dư vuông góc với mọi đặc trưng. Gram–Schmidt (dưới dạng phân tích QR) là cách máy tính giải hồi quy ổn định về số; PCA thì chọn một cơ sở trực chuẩn "tốt nhất" cho đám dữ liệu.
+
+## Minh hoạ tương tác
+
+Bấm **Bước sau** để chạy Gram–Schmidt trên ba vectơ của $\mathbb{R}^3$. Ở bước 2 quan sát hình chiếu của $v_2$ lên đường thẳng chứa $u_1$; ở bước 3, hình chiếu của $v_3$ lên mặt phẳng $\operatorname{span}\{u_1, u_2\}$. Xoay khung để thấy $u_3$ đứng thẳng góc với mặt phẳng đó. Thử hệ mẫu **Có vectơ phụ thuộc** để thấy một bước cho ra vectơ không.
+
+<GramSchmidt3D he={[[2, 1, 0], [1, 2, 1], [0, 1, 2]]} />
+
+Minh hoạ thứ hai chiếu $b$ lên mặt phẳng $W = \operatorname{span}\{a_1, a_2\}$. Kéo hai thanh trượt để di chuyển điểm thử $q$ trên $W$ và theo dõi $\|b - q\|^2$: nó luôn bằng $\|e\|^2$ cộng thêm $\|p - q\|^2$, nên nhỏ nhất đúng khi $q = p$. Sửa $b$ thành $a_1 + a_2$ để thấy sai số bằng 0.
+
+<ChieuMatPhang3D a1={[1, 1, 1]} a2={[0, 1, 2]} b={[6, 0, 0]} />
+
+## Định nghĩa
+
+Trong cả bài, $V$ là một không gian Euclid (không gian vectơ thực hữu hạn chiều có tích vô hướng); với $\mathbb{R}^n$, ngầm hiểu tích vô hướng chính tắc nếu không nói gì thêm.
+
+### Hệ trực giao, trực chuẩn
+
+<DinhNghia tieu_de="hệ trực giao, hệ trực chuẩn">
+
+- Hệ $u_1, \ldots, u_k$ là **trực giao** nếu $\langle u_i, u_j \rangle = 0$ với mọi $i \ne j$.
+- Hệ là **trực chuẩn** nếu nó trực giao và mọi vectơ có độ dài 1: $\langle e_i, e_j\rangle = \delta_{ij}$ (bằng 1 khi $i = j$, bằng 0 khi $i \ne j$).
+- Một cơ sở là cơ sở trực giao (trực chuẩn) nếu nó là hệ trực giao (trực chuẩn).
+
+</DinhNghia>
+
+<DinhLy tieu_de="hệ trực giao các vectơ khác không thì độc lập">
+
+Nếu $u_1, \ldots, u_k$ trực giao và đều khác $0$ thì chúng độc lập tuyến tính.
+
+</DinhLy>
+
+**Chứng minh.** Giả sử $c_1u_1 + \cdots + c_ku_k = 0$. Lấy tích vô hướng hai vế với $u_j$: mọi số hạng $c_i\langle u_i, u_j\rangle$ với $i \ne j$ bằng 0, còn lại $c_j\langle u_j, u_j\rangle = 0$. Vì $u_j \ne 0$ nên $\langle u_j, u_j\rangle > 0$, suy ra $c_j = 0$. Điều này đúng với mọi $j$. $\blacksquare$
+
+Hệ quả: trong không gian $n$ chiều, $n$ vectơ khác không trực giao từng đôi tự động là một cơ sở.
+
+<DinhLy tieu_de="toạ độ theo cơ sở trực giao">
+
+Nếu $u_1, \ldots, u_n$ là cơ sở trực giao của $V$ thì với mọi $x \in V$,
+
+$$
+x = \frac{\langle x, u_1\rangle}{\langle u_1, u_1\rangle}u_1 + \cdots + \frac{\langle x, u_n\rangle}{\langle u_n, u_n\rangle}u_n .
+$$
+
+Với cơ sở trực chuẩn $e_1, \ldots, e_n$: $x = \sum_i \langle x, e_i\rangle e_i$ và $\|x\|^2 = \sum_i \langle x, e_i\rangle^2$ (đẳng thức Parseval).
+
+</DinhLy>
+
+**Chứng minh.** Viết $x = c_1u_1 + \cdots + c_nu_n$ (có vì là cơ sở). Lấy tích vô hướng với $u_j$ như trên: $\langle x, u_j \rangle = c_j\langle u_j, u_j\rangle$, nên $c_j = \langle x, u_j\rangle / \langle u_j, u_j\rangle$. Với cơ sở trực chuẩn, $c_j = \langle x, e_j\rangle$, và theo Pythagore cho các vectơ $c_je_j$ đôi một trực giao, $\|x\|^2 = \sum_j c_j^2\|e_j\|^2 = \sum_j c_j^2$. $\blacksquare$
+
+So với bài cơ sở và toạ độ: ở đó tìm toạ độ phải **giải hệ** $n$ phương trình; ở đây mỗi toạ độ là **một** tích vô hướng.
+
+### Phần bù trực giao
+
+<DinhNghia tieu_de="phần bù trực giao">
+
+Với $W$ là không gian con của $V$, **phần bù trực giao** của $W$ là
+
+$$
+W^\perp = \{x \in V : \langle x, w \rangle = 0 \text{ với mọi } w \in W\}.
+$$
+
+</DinhNghia>
+
+<TinhChat tieu_de="của phần bù trực giao">
+
+1. $W^\perp$ là không gian con của $V$.
+2. Nếu $W = \operatorname{span}\{w_1, \ldots, w_k\}$ thì $x \in W^\perp \iff \langle x, w_i\rangle = 0$ với $i = 1, \ldots, k$ (chỉ cần kiểm tra trên một hệ sinh).
+3. $W \cap W^\perp = \{0\}$.
+4. Trong $\mathbb{R}^n$: nếu $W$ là không gian sinh bởi các **hàng** của ma trận $M$ thì $W^\perp = \{x : Mx = 0\}$ là không gian nghiệm của $M$, do đó $\dim W + \dim W^\perp = n$.
+
+</TinhChat>
+
+**Chứng minh.** (1) $0 \in W^\perp$; nếu $x, y \in W^\perp$ thì $\langle kx + ly, w\rangle = k\langle x, w \rangle + l\langle y, w\rangle = 0$. (2) Chiều thuận hiển nhiên; chiều nghịch: mọi $w \in W$ có dạng $\sum c_iw_i$, nên $\langle x, w \rangle = \sum c_i\langle x, w_i\rangle = 0$. (3) Nếu $x \in W \cap W^\perp$ thì $\langle x, x\rangle = 0$, nên $x = 0$. (4) Theo (2), $x \in W^\perp$ khi và chỉ khi $x$ trực giao với từng hàng của $M$, tức $Mx = 0$. Theo định lý số chiều, $\dim\{x : Mx = 0\} = n - \operatorname{r}(M) = n - \dim W$. $\blacksquare$
+
+Ví dụ: trong $\mathbb{R}^3$, phần bù trực giao của đường thẳng $\operatorname{span}\{(a, b, c)\}$ là mặt phẳng $ax + by + cz = 0$, và ngược lại. Vectơ pháp tuyến của mặt phẳng chính là cơ sở của phần bù trực giao.
+
+### Phép chiếu lên không gian con
+
+<DinhLy tieu_de="phân tích trực giao và xấp xỉ tốt nhất">
+
+Cho $W$ là không gian con của $V$ có cơ sở trực giao $u_1, \ldots, u_k$. Với mọi $x \in V$:
+
+1. $x$ viết được **duy nhất** dưới dạng $x = p + e$ với $p \in W$ và $e \in W^\perp$, trong đó
+
+$$
+p = \operatorname{proj}_W x = \sum_{i=1}^{k} \frac{\langle x, u_i\rangle}{\langle u_i, u_i\rangle}\,u_i .
+$$
+
+2. $p$ là điểm của $W$ **gần $x$ nhất**: $\|x - w\| > \|x - p\|$ với mọi $w \in W$, $w \ne p$. Số $\|x - p\| = \|e\|$ gọi là khoảng cách từ $x$ tới $W$.
+
+</DinhLy>
+
+**Chứng minh.** *Tồn tại.* Đặt $p$ như công thức (thuộc $W$) và $e = x - p$. Với mỗi $j$, do các $u_i$ trực giao,
+
+$$
+\langle e, u_j\rangle = \langle x, u_j\rangle - \sum_i \frac{\langle x, u_i\rangle}{\langle u_i, u_i\rangle}\langle u_i, u_j\rangle = \langle x, u_j\rangle - \frac{\langle x, u_j\rangle}{\langle u_j, u_j\rangle}\langle u_j, u_j\rangle = 0,
+$$
+
+nên $e$ trực giao với một hệ sinh của $W$, tức $e \in W^\perp$.
+
+*Duy nhất.* Nếu $x = p + e = p' + e'$ với $p, p' \in W$, $e, e' \in W^\perp$ thì $p - p' = e' - e$ vừa thuộc $W$ vừa thuộc $W^\perp$, nên bằng $0$.
+
+*Gần nhất.* Với $w \in W$: $x - w = (x - p) + (p - w)$, trong đó $x - p = e \in W^\perp$ và $p - w \in W$ trực giao nhau. Theo Pythagore,
+
+$$
+\|x - w\|^2 = \|e\|^2 + \|p - w\|^2 \ge \|e\|^2,
+$$
+
+dấu bằng khi và chỉ khi $w = p$. $\blacksquare$
+
+Ánh xạ $x \mapsto \operatorname{proj}_W x$ là ánh xạ tuyến tính, có ảnh là $W$ và hạt nhân là $W^\perp$; chiếu hai lần như chiếu một lần.
+
+<LuuY tieu_de="dạng ma trận: phương trình chuẩn và ma trận chiếu">
+
+Trong $\mathbb{R}^m$, nếu $W$ là không gian cột của ma trận $A$ cỡ $m \times n$ có các cột **độc lập** (không cần trực giao), thì $p = A\hat x$ với $\hat x$ là nghiệm của **phương trình chuẩn**
+
+$$
+A^TA\,\hat x = A^Tb, \qquad\text{tức}\qquad p = A(A^TA)^{-1}A^T b .
+$$
+
+Lý do: $e = b - A\hat x$ phải trực giao với từng cột của $A$, tức $A^T(b - A\hat x) = 0$. (Ma trận $A^TA$ khả nghịch khi các cột độc lập; chứng minh ở bài sau.) Ma trận $P = A(A^TA)^{-1}A^T$ là **ma trận chiếu**: $P^2 = P$, $P^T = P$. Nếu các cột của $Q$ trực chuẩn thì $Q^TQ = I$ và $P = QQ^T$.
+
+</LuuY>
+
+### Quá trình Gram–Schmidt
+
+<DinhLy tieu_de="trực giao hoá Gram–Schmidt">
+
+Cho $v_1, \ldots, v_k$ độc lập tuyến tính trong $V$. Đặt
+
+$$
+u_1 = v_1, \qquad u_j = v_j - \sum_{i=1}^{j-1} \frac{\langle v_j, u_i \rangle}{\langle u_i, u_i\rangle}\,u_i \quad (j = 2, \ldots, k).
+$$
+
+Khi đó $u_1, \ldots, u_k$ trực giao, đều khác $0$, và $\operatorname{span}\{u_1, \ldots, u_j\} = \operatorname{span}\{v_1, \ldots, v_j\}$ với mọi $j$. Chuẩn hoá $e_j = u_j / \|u_j\|$ được hệ trực chuẩn sinh ra cùng không gian.
+
+</DinhLy>
+
+**Chứng minh** (quy nạp theo $j$). Với $j = 1$: $u_1 = v_1 \ne 0$ vì hệ độc lập. Giả sử $u_1, \ldots, u_{j-1}$ trực giao, khác $0$ và $W_{j-1} := \operatorname{span}\{u_1, \ldots, u_{j-1}\} = \operatorname{span}\{v_1, \ldots, v_{j-1}\}$. Công thức cho $u_j$ chính là $u_j = v_j - \operatorname{proj}_{W_{j-1}} v_j$, nên theo định lý phân tích trực giao, $u_j \in W_{j-1}^\perp$: $u_j$ trực giao với $u_1, \ldots, u_{j-1}$. Nếu $u_j = 0$ thì $v_j = \operatorname{proj}_{W_{j-1}} v_j \in \operatorname{span}\{v_1, \ldots, v_{j-1}\}$, trái với tính độc lập; vậy $u_j \ne 0$. Cuối cùng $u_j$ là tổ hợp tuyến tính của $v_j$ và các $u_i \in W_{j-1}$, nên $u_j \in \operatorname{span}\{v_1, \ldots, v_j\}$; ngược lại $v_j = u_j + \operatorname{proj}_{W_{j-1}} v_j \in \operatorname{span}\{u_1, \ldots, u_j\}$. Hai span bằng nhau. $\blacksquare$
+
+<HeQua tieu_de="mọi không gian Euclid có cơ sở trực chuẩn">
+
+Mọi không gian Euclid $V \ne \{0\}$ có cơ sở trực chuẩn (Gram–Schmidt cho một cơ sở bất kỳ). Mọi hệ trực chuẩn của $V$ bổ sung được thành cơ sở trực chuẩn.
+
+</HeQua>
+
+**Chứng minh ý sau.** Bổ sung hệ trực chuẩn $e_1, \ldots, e_k$ thành một cơ sở $e_1, \ldots, e_k, v_{k+1}, \ldots, v_n$ (định lý bổ sung cơ sở), rồi chạy Gram–Schmidt: $k$ vectơ đầu đã trực chuẩn nên giữ nguyên. $\blacksquare$
+
+<CacBuoc>
+
+<Buoc>
+
+**Chọn** một hệ sinh (tốt nhất là một cơ sở) $v_1, \ldots, v_k$ của không gian cần trực chuẩn hoá. Với không gian cho bởi phương trình, giải hệ thuần nhất để có cơ sở.
+
+</Buoc>
+
+<Buoc>
+
+**Lần lượt tính** $u_j = v_j - \sum_{i < j} \frac{\langle v_j, u_i\rangle}{\langle u_i, u_i\rangle}u_i$. Mỗi hệ số dùng các $u_i$ **đã trực giao**, không dùng $v_i$. Nếu ra $u_j = 0$ thì $v_j$ phụ thuộc các vectơ trước: bỏ nó.
+
+</Buoc>
+
+<Buoc>
+
+**Kiểm tra ngay** $\langle u_j, u_i\rangle = 0$ với các $i < j$ trước khi đi tiếp. Có thể nhân $u_j$ với một số khác $0$ để bỏ mẫu số: không ảnh hưởng tính trực giao và các bước sau.
+
+</Buoc>
+
+<Buoc>
+
+**Chuẩn hoá ở cuối** (nếu đề hỏi trực chuẩn): $e_j = u_j / \|u_j\|$. Để căn tới cuối cùng giúp tránh tính toán với căn ở giữa chừng.
+
+</Buoc>
+
+</CacBuoc>
+
+### Ma trận trực giao và phân tích QR
+
+<DinhNghia tieu_de="ma trận trực giao">
+
+Ma trận vuông $Q$ cấp $n$ gọi là **ma trận trực giao** nếu $Q^TQ = I$, tức các cột của $Q$ là một cơ sở trực chuẩn của $\mathbb{R}^n$. Khi đó $Q^{-1} = Q^T$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của ma trận trực giao">
+
+Nếu $Q$ trực giao thì:
+
+1. $\langle Qx, Qy\rangle = \langle x, y\rangle$ và $\|Qx\| = \|x\|$: $Q$ giữ nguyên tích vô hướng, độ dài, góc (phép quay hoặc phép quay kèm đối xứng).
+2. $\det Q = \pm 1$.
+3. $Q^T$ cũng trực giao (các **hàng** của $Q$ cũng trực chuẩn); tích hai ma trận trực giao là ma trận trực giao.
+
+</TinhChat>
+
+**Chứng minh.** (1) $\langle Qx, Qy \rangle = (Qx)^T(Qy) = x^TQ^TQy = x^Ty$. (2) $1 = \det I = \det(Q^TQ) = (\det Q)^2$. (3) $Q^T = Q^{-1}$ nên $QQ^T = I$, tức $(Q^T)^TQ^T = I$; và $(Q_1Q_2)^T(Q_1Q_2) = Q_2^TQ_1^TQ_1Q_2 = I$. $\blacksquare$
+
+Chú ý: ma trận $Q$ cỡ $m \times n$ với $m > n$ có các cột trực chuẩn vẫn thoả $Q^TQ = I_n$, nhưng $QQ^T \ne I_m$; $QQ^T$ là ma trận chiếu lên không gian cột của $Q$.
+
+<DinhLy tieu_de="phân tích QR">
+
+Nếu $A$ cỡ $m \times n$ có các cột $a_1, \ldots, a_n$ độc lập thì $A = QR$, trong đó $Q$ cỡ $m \times n$ có các cột trực chuẩn $e_1, \ldots, e_n$ (Gram–Schmidt của các cột của $A$) và $R$ là ma trận tam giác trên cấp $n$, khả nghịch, với $r_{ij} = \langle a_j, e_i\rangle$.
+
+</DinhLy>
+
+**Chứng minh.** Theo Gram–Schmidt, $a_j \in \operatorname{span}\{e_1, \ldots, e_j\}$, và vì các $e_i$ trực chuẩn, $a_j = \sum_{i \le j}\langle a_j, e_i\rangle e_i$. Viết các đẳng thức này cho $j = 1, \ldots, n$ thành ma trận được $A = QR$ với $r_{ij} = 0$ khi $i > j$. Phần tử chéo $r_{jj} = \langle a_j, e_j\rangle = \|u_j\| > 0$ (vì $a_j = u_j + $ một vectơ trực giao với $e_j$), nên $R$ khả nghịch. $\blacksquare$
+
+## Ví dụ
+
+<ViDu tieu_de="toạ độ theo cơ sở trực chuẩn">
+
+Cho $e_1 = \left(\frac35, \frac45\right)$, $e_2 = \left(-\frac45, \frac35\right)$ và $x = (2, 1)$.
+
+**Bước 1.** Kiểm tra: $\langle e_1, e_2\rangle = -\frac{12}{25} + \frac{12}{25} = 0$, $\|e_1\| = \|e_2\| = 1$. Đây là cơ sở trực chuẩn (hệ trục $Oxy$ quay một góc).
+
+**Bước 2.** Toạ độ: $\langle x, e_1\rangle = \frac{6 + 4}{5} = 2$, $\langle x, e_2\rangle = \frac{-8 + 3}{5} = -1$. Vậy $x = 2e_1 - e_2$.
+
+**Thử lại.** $2e_1 - e_2 = \left(\frac65 + \frac45, \frac85 - \frac35\right) = (2, 1)$. Parseval: $2^2 + (-1)^2 = 5 = \|x\|^2$.
+
+</ViDu>
+
+<ViDu tieu_de="Gram–Schmidt trong ℝ³">
+
+Trực chuẩn hoá $v_1 = (1, 1, 0)$, $v_2 = (1, 0, 1)$, $v_3 = (0, 1, 1)$.
+
+**Bước 1.** $u_1 = v_1 = (1, 1, 0)$, $\|u_1\|^2 = 2$.
+
+**Bước 2.** $\langle v_2, u_1\rangle = 1$, nên $u_2 = v_2 - \frac12 u_1 = \left(\frac12, -\frac12, 1\right)$. Nhân 2: $u_2' = (1, -1, 2)$, $\|u_2'\|^2 = 6$. Kiểm tra $\langle u_2', u_1\rangle = 1 - 1 + 0 = 0$.
+
+**Bước 3.** $\langle v_3, u_1\rangle = 1$, $\langle v_3, u_2'\rangle = 0 - 1 + 2 = 1$, nên
+
+$$
+u_3 = v_3 - \frac12 u_1 - \frac16 u_2' = \left(0 - \frac12 - \frac16,\ 1 - \frac12 + \frac16,\ 1 - 0 - \frac13\right) = \left(-\frac23, \frac23, \frac23\right).
+$$
+
+Nhân $\frac32$: $u_3' = (-1, 1, 1)$, $\|u_3'\|^2 = 3$. Kiểm tra: $\langle u_3', u_1\rangle = -1 + 1 = 0$, $\langle u_3', u_2'\rangle = -1 - 1 + 2 = 0$.
+
+**Bước 4.** Cơ sở trực chuẩn:
+
+$$
+e_1 = \frac{1}{\sqrt2}(1, 1, 0), \quad e_2 = \frac{1}{\sqrt6}(1, -1, 2), \quad e_3 = \frac{1}{\sqrt3}(-1, 1, 1).
+$$
+
+Chọn hệ mẫu **Hệ cho phân số gọn** trong minh hoạ để xem lại từng bước.
+
+</ViDu>
+
+<ViDu tieu_de="chiếu lên một mặt phẳng và khoảng cách">
+
+Tìm hình chiếu của $b = (6, 0, 0)$ lên $W = \operatorname{span}\{a_1, a_2\}$ với $a_1 = (1, 1, 1)$, $a_2 = (0, 1, 2)$, và khoảng cách từ $b$ tới $W$.
+
+**Bước 1 (cơ sở trực giao của $W$).** $u_1 = a_1$, $\|u_1\|^2 = 3$; $\langle a_2, u_1\rangle = 3$ nên $u_2 = a_2 - u_1 = (-1, 0, 1)$, $\|u_2\|^2 = 2$.
+
+**Bước 2 (công thức chiếu).** $\langle b, u_1 \rangle = 6$, $\langle b, u_2\rangle = -6$:
+
+$$
+p = \frac63 u_1 + \frac{-6}{2}u_2 = (2, 2, 2) + (3, 0, -3) = (5, 2, -1).
+$$
+
+**Bước 3.** $e = b - p = (1, -2, 1)$. Kiểm tra $\langle e, a_1\rangle = 1 - 2 + 1 = 0$, $\langle e, a_2 \rangle = -2 + 2 = 0$. Khoảng cách $\|e\| = \sqrt6$.
+
+**Cách thứ hai (phương trình chuẩn).** $A = [a_1\ a_2]$, $A^TA = \begin{pmatrix} 3 & 3 \\ 3 & 5\end{pmatrix}$, $A^Tb = \begin{pmatrix} 6 \\ 0\end{pmatrix}$. Giải: $\hat x = (5, -3)$, $p = 5a_1 - 3a_2 = (5, 2, -1)$. Khớp. Đây là cấu hình mặc định của minh hoạ thứ hai.
+
+</ViDu>
+
+<ViDu tieu_de="phần bù trực giao trong ℝ⁴">
+
+Cho $W = \operatorname{span}\{(1, 0, 1, 0), (0, 1, 0, 1)\} \subset \mathbb{R}^4$. Tìm một cơ sở trực chuẩn của $W^\perp$.
+
+**Bước 1.** $x = (x_1, x_2, x_3, x_4) \in W^\perp \iff x_1 + x_3 = 0$ và $x_2 + x_4 = 0$. Chọn $x_3, x_4$ tự do: $x = x_3(-1, 0, 1, 0) + x_4(0, -1, 0, 1)$. $\dim W^\perp = 2 = 4 - \dim W$.
+
+**Bước 2.** Hai vectơ $(-1, 0, 1, 0)$, $(0, -1, 0, 1)$ đã trực giao (tích vô hướng bằng 0), chỉ cần chuẩn hoá:
+
+$$
+W^\perp:\quad \frac{1}{\sqrt2}(-1, 0, 1, 0),\ \ \frac{1}{\sqrt2}(0, -1, 0, 1).
+$$
+
+Kết hợp với cơ sở trực chuẩn $\frac{1}{\sqrt2}(1, 0, 1, 0), \frac{1}{\sqrt2}(0, 1, 0, 1)$ của $W$, ta được một cơ sở trực chuẩn của cả $\mathbb{R}^4$.
+
+</ViDu>
+
+<ViDu tieu_de="đa thức trực giao">
+
+Trên $\mathbb{R}_2[x]$ với $\langle p, q\rangle = \int_{-1}^{1}p(x)q(x)\,dx$, trực giao hoá $1, x, x^2$.
+
+**Bước 1.** $u_1 = 1$, $\|u_1\|^2 = \int_{-1}^1 dx = 2$.
+
+**Bước 2.** $\langle x, 1\rangle = \int_{-1}^1 x\,dx = 0$ (hàm lẻ), nên $u_2 = x$, $\|u_2\|^2 = \frac23$.
+
+**Bước 3.** $\langle x^2, 1\rangle = \frac23$, $\langle x^2, x \rangle = 0$, nên $u_3 = x^2 - \frac{2/3}{2}\cdot 1 = x^2 - \frac13$.
+
+Các đa thức $1,\ x,\ x^2 - \frac13$ (sai khác hằng số) là **đa thức Legendre**. Dùng chúng làm đặc trưng trong hồi quy đa thức thay cho $1, x, x^2$ giúp các cột của ma trận dữ liệu "gần trực giao", hệ số ước lượng ổn định hơn.
+
+</ViDu>
+
+<ViDu tieu_de="phân tích QR của một ma trận 3×2">
+
+Phân tích $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \\ 0 & 1\end{pmatrix}$ thành $QR$.
+
+**Bước 1 (Gram–Schmidt các cột).** Như ví dụ Gram–Schmidt ở trên: $e_1 = \frac{1}{\sqrt2}(1, 1, 0)$, $e_2 = \frac{1}{\sqrt6}(1, -1, 2)$.
+
+**Bước 2 (tính $R$).** $r_{11} = \langle a_1, e_1\rangle = \sqrt2$, $r_{12} = \langle a_2, e_1\rangle = \frac{1}{\sqrt2}$, $r_{22} = \langle a_2, e_2\rangle = \frac{1 + 2}{\sqrt6} = \frac{\sqrt6}{2}$.
+
+$$
+A = \underbrace{\begin{pmatrix} \frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt2} & -\frac{1}{\sqrt6} \\ 0 & \frac{2}{\sqrt6}\end{pmatrix}}_{Q}\underbrace{\begin{pmatrix} \sqrt2 & \frac{1}{\sqrt2} \\ 0 & \frac{\sqrt6}{2}\end{pmatrix}}_{R}.
+$$
+
+**Thử lại cột 2.** $\frac{1}{\sqrt2}e_1 + \frac{\sqrt6}{2}e_2 = \frac12(1, 1, 0) + \frac12(1, -1, 2) = (1, 0, 1) = a_2$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hệ vectơ nào sau đây là hệ trực giao?
+
+<TracNghiem lua_chon={["(1; 1; 0), (0; 1; 1)", "(1; 2; −1), (1; 0; 1)", "(1; −1; 0), (1; 1; 1), (0; 0; 1)", "(2; 1), (1; 2)"]} dung={1} />
+
+<LoiGiai>
+
+Tính tích vô hướng từng cặp.
+
+**Phương án 1.** $0 + 1 + 0 = 1 \ne 0$: không trực giao.
+
+**Phương án 2.** $1 + 0 - 1 = 0$: trực giao.
+
+**Phương án 3.** Hai cặp đầu bằng 0, nhưng $(1, 1, 1) \cdot (0, 0, 1) = 1 \ne 0$: phải xét **mọi** cặp, nên không trực giao.
+
+**Phương án 4.** $2 + 2 = 4 \ne 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với cơ sở trực chuẩn $e_1 = \frac{1}{\sqrt2}(1, 1)$, $e_2 = \frac{1}{\sqrt2}(1, -1)$ của $\mathbb{R}^2$, tìm toạ độ thứ hai của $x = (4, -2)$ (hệ số của $e_2$).
+
+<DapSo gia_tri="3*sqrt(2)" />
+
+<LoiGiai>
+
+**Bước 1.** Theo cơ sở trực chuẩn, toạ độ thứ $i$ là $\langle x, e_i\rangle$, không cần giải hệ.
+
+**Bước 2.** $\langle x, e_2\rangle = \frac{4 - (-2)}{\sqrt2} = \frac{6}{\sqrt2} = 3\sqrt2$. (Tương tự $\langle x, e_1 \rangle = \frac{2}{\sqrt2} = \sqrt2$.)
+
+**Thử lại.** $\sqrt2 e_1 + 3\sqrt2 e_2 = (1, 1) + 3(1, -1) = (4, -2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $u_1 = (1, 1, 0)$, $u_2 = (1, -1, 1)$ và $W = \operatorname{span}\{u_1, u_2\}$. Tính khoảng cách từ $x = (2, 0, 3)$ tới $W$.
+
+<DapSo gia_tri="2*sqrt(6)/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\langle u_1, u_2\rangle = 1 - 1 + 0 = 0$: $u_1, u_2$ đã là cơ sở trực giao của $W$, dùng được công thức chiếu.
+
+**Bước 2.** $\langle x, u_1 \rangle = 2$, $\|u_1\|^2 = 2$; $\langle x, u_2\rangle = 2 + 0 + 3 = 5$, $\|u_2\|^2 = 3$.
+
+$$
+p = 1 \cdot u_1 + \frac53 u_2 = \left(\frac83, -\frac23, \frac53\right).
+$$
+
+**Bước 3.** $e = x - p = \left(-\frac23, \frac23, \frac43\right)$. Kiểm tra: $\langle e, u_1\rangle = 0$, $\langle e, u_2\rangle = \frac{-2 - 2 + 4}{3} = 0$.
+
+**Bước 4.** Khoảng cách $\|e\| = \frac{\sqrt{4 + 4 + 16}}{3} = \frac{\sqrt{24}}{3} = \frac{2\sqrt6}{3}$.
+
+**Kiểm tra bằng Pythagore.** $\|x\|^2 = 13$, $\|p\|^2 = \frac{64 + 4 + 25}{9} = \frac{93}{9}$, $\|e\|^2 = \frac{24}{9}$; $\frac{93 + 24}{9} = 13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $Q = \frac13\begin{pmatrix} 1 & 2 & 2 \\ 2 & 1 & -2 \\ 2 & -2 & 1\end{pmatrix}$. Chứng tỏ $Q$ là ma trận trực giao rồi giải $Qx = (3, 3, 3)$. Nhập $x_1$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Các cột $\frac13(1, 2, 2)$, $\frac13(2, 1, -2)$, $\frac13(2, -2, 1)$ có độ dài $\frac{\sqrt9}{3} = 1$; tích vô hướng từng cặp (bỏ hệ số $\frac19$): $2 + 2 - 4 = 0$, $2 - 4 + 2 = 0$, $4 - 2 - 2 = 0$. Vậy $Q^TQ = I$.
+
+**Bước 2.** $Q^{-1} = Q^T$, nên $x = Q^T(3, 3, 3)$:
+
+$$
+x = \frac13\big(1 \cdot 3 + 2 \cdot 3 + 2 \cdot 3,\ 2 \cdot 3 + 1 \cdot 3 - 2 \cdot 3,\ 2 \cdot 3 - 2 \cdot 3 + 1 \cdot 3\big) = (5, 1, 1).
+$$
+
+**Thử lại.** $Qx = \frac13(5 + 2 + 2, 10 + 1 - 2, 10 - 2 + 1) = (3, 3, 3)$. Độ dài được giữ nguyên: $\|x\|^2 = 27 = \|(3, 3, 3)\|^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Dùng Gram–Schmidt trực chuẩn hoá $v_1 = (1, 2, 2)$, $v_2 = (-1, 0, 2)$, $v_3 = (0, 0, 1)$.
+
+<LoiGiai>
+
+**Bước 1.** $u_1 = (1, 2, 2)$, $\|u_1\|^2 = 9$.
+
+**Bước 2.** $\langle v_2, u_1\rangle = -1 + 0 + 4 = 3$, nên $u_2 = v_2 - \frac39 u_1 = \left(-\frac43, -\frac23, \frac43\right)$. Nhân $\frac32$: $u_2' = (-2, -1, 2)$, $\|u_2'\|^2 = 9$. Kiểm tra $\langle u_2', u_1\rangle = -2 - 2 + 4 = 0$.
+
+**Bước 3.** $\langle v_3, u_1\rangle = 2$, $\langle v_3, u_2' \rangle = 2$, nên
+
+$$
+u_3 = v_3 - \frac29u_1 - \frac29u_2' = \left(-\frac29 + \frac49,\ -\frac49 + \frac29,\ 1 - \frac49 - \frac49\right) = \left(\frac29, -\frac29, \frac19\right).
+$$
+
+Nhân 9: $u_3' = (2, -2, 1)$. Kiểm tra: $\langle u_3', u_1\rangle = 2 - 4 + 2 = 0$, $\langle u_3', u_2'\rangle = -4 + 2 + 2 = 0$.
+
+**Bước 4.** Cả ba có độ dài 3, nên cơ sở trực chuẩn là
+
+$$
+e_1 = \tfrac13(1, 2, 2),\quad e_2 = \tfrac13(-2, -1, 2),\quad e_3 = \tfrac13(2, -2, 1).
+$$
+
+Có thể nhập ba vectơ ban đầu vào minh hoạ Gram–Schmidt để đối chiếu từng bước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $W = \operatorname{span}\{(1, 1, 0, 1), (0, 1, 1, -1)\} \subset \mathbb{R}^4$. Tìm một cơ sở của $W^\perp$ và nhập $\dim W^\perp$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $x \in W^\perp \iff \begin{cases} x_1 + x_2 + x_4 = 0 \\ x_2 + x_3 - x_4 = 0\end{cases}$ (chỉ cần trực giao với hai vectơ sinh).
+
+**Bước 2.** Hệ có hạng 2, chọn $x_3, x_4$ tự do: $x_2 = -x_3 + x_4$, $x_1 = -x_2 - x_4 = x_3 - 2x_4$. Vậy
+
+$$
+x = x_3(1, -1, 1, 0) + x_4(-2, 1, 0, 1).
+$$
+
+**Bước 3.** Cơ sở của $W^\perp$: $(1, -1, 1, 0)$, $(-2, 1, 0, 1)$; $\dim W^\perp = 4 - 2 = 2$.
+
+**Thử lại.** $(1, -1, 1, 0) \cdot (1, 1, 0, 1) = 0$, $(1, -1, 1, 0) \cdot (0, 1, 1, -1) = 0$, $(-2, 1, 0, 1) \cdot (1, 1, 0, 1) = 0$, $(-2, 1, 0, 1) \cdot (0, 1, 1, -1) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính khoảng cách từ $x = (1, 2, 3)$ tới mặt phẳng $W = \operatorname{span}\{(1, 0, 1), (1, 1, 0)\}$.
+
+<DapSo gia_tri="4*sqrt(3)/3" />
+
+<LoiGiai>
+
+**Bước 1 (cơ sở trực giao của $W$).** $u_1 = (1, 0, 1)$, $\|u_1\|^2 = 2$. $\langle (1, 1, 0), u_1\rangle = 1$, nên $u_2 = (1, 1, 0) - \frac12(1, 0, 1) = \left(\frac12, 1, -\frac12\right)$; nhân 2: $u_2' = (1, 2, -1)$, $\|u_2'\|^2 = 6$.
+
+**Bước 2 (chiếu).** $\langle x, u_1 \rangle = 4$, $\langle x, u_2'\rangle = 1 + 4 - 3 = 2$:
+
+$$
+p = \frac42(1, 0, 1) + \frac26(1, 2, -1) = \left(\frac73, \frac23, \frac53\right).
+$$
+
+**Bước 3.** $e = x - p = \left(-\frac43, \frac43, \frac43\right)$, $\|e\| = \frac43\sqrt3 = \frac{4\sqrt3}{3}$.
+
+**Cách thứ hai (vectơ pháp tuyến).** $W^\perp$ có số chiều 1, sinh bởi $n$ trực giao với $(1, 0, 1)$ và $(1, 1, 0)$; giải được $n = (-1, 1, 1)$. Khoảng cách là độ dài hình chiếu của $x$ lên $n$: $\dfrac{|\langle x, n \rangle|}{\|n\|} = \dfrac{|-1 + 2 + 3|}{\sqrt3} = \dfrac{4}{\sqrt3}$. Khớp (và $e = \frac43 n$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm ma trận $P$ của phép chiếu trực giao lên $W = \operatorname{span}\{(1, 0, 1), (1, 1, 0)\}$ trong $\mathbb{R}^3$, kiểm tra $P^2 = P$, và tính $P(1, 2, 3)$.
+
+<LoiGiai>
+
+**Bước 1 (qua phần bù).** Theo bài trước, $W^\perp = \operatorname{span}\{n\}$ với $n = (-1, 1, 1)$. Vì $x = \operatorname{proj}_W x + \operatorname{proj}_{W^\perp} x$, ta có $P = I - \dfrac{nn^T}{n^Tn}$:
+
+$$
+P = I - \frac13\begin{pmatrix} 1 & -1 & -1 \\ -1 & 1 & 1 \\ -1 & 1 & 1\end{pmatrix} = \frac13\begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & -1 \\ 1 & -1 & 2\end{pmatrix}.
+$$
+
+**Bước 2 (đối chiếu bằng công thức $A(A^TA)^{-1}A^T$).** $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0\end{pmatrix}$, $A^TA = \begin{pmatrix} 2 & 1 \\ 1 & 2\end{pmatrix}$, $(A^TA)^{-1} = \frac13\begin{pmatrix} 2 & -1 \\ -1 & 2\end{pmatrix}$. Nhân ra được đúng ma trận ở bước 1 (ví dụ hàng 1: $\frac13(1, 1)\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix} = \frac13(2, 1, 1)$).
+
+**Bước 3 ($P^2 = P$).** Hàng 1 của $P^2$: $\frac19\big(2 \cdot 2 + 1 \cdot 1 + 1 \cdot 1,\ 2 \cdot 1 + 1 \cdot 2 + 1 \cdot (-1),\ 2 \cdot 1 + 1 \cdot (-1) + 1 \cdot 2\big) = \frac19(6, 3, 3) = \frac13(2, 1, 1)$; tương tự hai hàng còn lại. Tổng quát: $P^2 = I - 2\frac{nn^T}{n^Tn} + \frac{n(n^Tn)n^T}{(n^Tn)^2} = P$.
+
+**Bước 4.** $P(1, 2, 3) = \frac13(2 + 2 + 3,\ 1 + 4 - 3,\ 1 - 2 + 6) = \left(\frac73, \frac23, \frac53\right)$, khớp với bài trước.
+
+**Nhận xét.** $\operatorname{tr} P = \frac{2 + 2 + 2}{3} = 2 = \dim W$: vết của ma trận chiếu bằng số chiều của không gian được chiếu lên.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Trên $\mathbb{R}_2[x]$ với $\langle p, q\rangle = \int_0^1 p(x)q(x)\,dx$, trực giao hoá hệ $1, x, x^2$ (không cần chuẩn hoá) và tính $\|u_3\|^2$ của vectơ thứ ba thu được.
+
+<DapSo gia_tri="1/180" />
+
+<LoiGiai>
+
+**Bước 1.** $u_1 = 1$, $\|u_1\|^2 = 1$.
+
+**Bước 2.** $\langle x, 1 \rangle = \frac12$, nên $u_2 = x - \frac12$. $\|u_2\|^2 = \int_0^1 \left(x - \frac12\right)^2dx = \left[\frac{(x - 1/2)^3}{3}\right]_0^1 = \frac{1}{24} + \frac{1}{24} = \frac{1}{12}$.
+
+**Bước 3.** $\langle x^2, 1\rangle = \frac13$; $\langle x^2, x - \frac12\rangle = \frac14 - \frac16 = \frac{1}{12}$, hệ số $\frac{1/12}{1/12} = 1$. Vậy
+
+$$
+u_3 = x^2 - \frac13 \cdot 1 - 1 \cdot \left(x - \frac12\right) = x^2 - x + \frac16 .
+$$
+
+Kiểm tra: $\int_0^1 \left(x^2 - x + \frac16\right)dx = \frac13 - \frac12 + \frac16 = 0$; $\int_0^1 x\left(x^2 - x + \frac16\right)dx = \frac14 - \frac13 + \frac{1}{12} = 0$.
+
+**Bước 4.** $\left(x^2 - x + \frac16\right)^2 = (x^2 - x)^2 + \frac13(x^2 - x) + \frac{1}{36}$, và $\int_0^1 (x^2 - x)^2dx = \frac15 - \frac12 + \frac13 = \frac{1}{30}$, $\int_0^1 (x^2 - x)\,dx = -\frac16$. Vậy
+
+$$
+\|u_3\|^2 = \frac{1}{30} - \frac{1}{18} + \frac{1}{36} = \frac{6 - 10 + 5}{180} = \frac{1}{180}.
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Vẫn với tích vô hướng $\langle p, q\rangle = \int_0^1 pq\,dx$. Tìm đa thức bậc không quá 1, $q(x) = \alpha + \beta x$, làm cực tiểu $\int_0^1 \left(x^2 - q(x)\right)^2dx$, và tính giá trị nhỏ nhất đó.
+
+<DapSo gia_tri="1/180" />
+
+<LoiGiai>
+
+**Bước 1 (đặt bài toán thành phép chiếu).** Đại lượng cần cực tiểu là $\|x^2 - q\|^2$ với $q$ chạy trên $W = \mathbb{R}_1[x] = \operatorname{span}\{1, x\}$. Theo định lý xấp xỉ tốt nhất, nghiệm là $q = \operatorname{proj}_W x^2$.
+
+**Bước 2 (cơ sở trực giao của $W$).** Từ bài trước: $u_1 = 1$, $u_2 = x - \frac12$, với $\|u_1\|^2 = 1$, $\|u_2\|^2 = \frac{1}{12}$.
+
+**Bước 3 (chiếu).** $\langle x^2, u_1\rangle = \frac13$, $\langle x^2, u_2\rangle = \frac{1}{12}$:
+
+$$
+q = \frac13 \cdot 1 + \frac{1/12}{1/12}\left(x - \frac12\right) = x - \frac16 .
+$$
+
+**Bước 4 (giá trị nhỏ nhất).** $x^2 - q = x^2 - x + \frac16$, đúng là $u_3$ của bài trước, nên giá trị nhỏ nhất là $\|u_3\|^2 = \frac{1}{180}$.
+
+**Kiểm tra bằng giải tích.** $F(\alpha, \beta) = \int_0^1 (x^2 - \alpha - \beta x)^2dx$; $F_\alpha = 0 \iff \alpha + \frac{\beta}{2} = \frac13$, $F_\beta = 0 \iff \frac{\alpha}{2} + \frac{\beta}{3} = \frac14$. Giải: $\beta = 1$, $\alpha = -\frac16$. Khớp. Đây là "hồi quy liên tục": bài sau làm điều tương tự với dữ liệu rời rạc.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chiếu lên các vᵢ cũ thay vì các uᵢ đã trực giao">
+
+Ở bước $j$ phải trừ hình chiếu lên $u_1, \ldots, u_{j-1}$ (đã trực giao), **không** lên $v_1, \ldots, v_{j-1}$. Ví dụ với $v_1 = (1, 1, 0)$, $v_2 = (1, 0, 1)$, $v_3 = (0, 1, 1)$: nếu tính $v_3 - \frac{\langle v_3, v_1\rangle}{\|v_1\|^2}v_1 - \frac{\langle v_3, v_2\rangle}{\|v_2\|^2}v_2 = (0, 1, 1) - \frac12(1, 1, 0) - \frac12(1, 0, 1) = \left(-1, \frac12, \frac12\right)$ thì tích vô hướng với $v_1$ bằng $-\frac12 \ne 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức chiếu với cơ sở không trực giao">
+
+$\operatorname{proj}_W x = \sum \frac{\langle x, u_i\rangle}{\langle u_i, u_i \rangle}u_i$ **chỉ đúng khi các $u_i$ trực giao**. Với $W = \operatorname{span}\{(1, 0), (1, 1)\} = \mathbb{R}^2$ và $x = (0, 1)$, công thức cho $0 \cdot (1, 0) + \frac12(1, 1) = \left(\frac12, \frac12\right)$, trong khi hình chiếu đúng là chính $x$. Phải trực giao hoá trước, hoặc dùng phương trình chuẩn.
+
+</SaiLam>
+
+<SaiLam tieu_de="chia cho ‖u‖ thay vì ‖u‖²">
+
+Hệ số chiếu là $\frac{\langle x, u\rangle}{\langle u, u\rangle} = \frac{\langle x, u \rangle}{\|u\|^2}$. Số $\frac{\langle x, u\rangle}{\|u\|}$ là độ dài có dấu của hình chiếu, không phải hệ số đứng trước $u$. Hai số chỉ trùng nhau khi $\|u\| = 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên chuẩn hoá, hoặc nghĩ cơ sở trực chuẩn là duy nhất">
+
+Đề hỏi cơ sở **trực chuẩn** thì phải chia cho độ dài ở cuối; dừng ở $u_j$ mới chỉ được cơ sở trực giao. Ngược lại, cơ sở trực chuẩn không duy nhất: đổi thứ tự các $v_j$ hay chọn cơ sở ban đầu khác cho kết quả khác, đều đúng nếu trực chuẩn và sinh ra cùng không gian.
+
+</SaiLam>
+
+<SaiLam tieu_de="QQᵀ = I cho mọi Q có cột trực chuẩn">
+
+Chỉ khi $Q$ **vuông**. Với $Q$ cỡ $3 \times 1$ là $\frac{1}{\sqrt3}(1, 1, 1)^T$: $Q^TQ = 1$ nhưng $QQ^T = \frac13\begin{pmatrix} 1 & 1 & 1 \\ 1 & 1 & 1 \\ 1 & 1 & 1\end{pmatrix} \ne I_3$; đó là ma trận chiếu lên đường thẳng $\operatorname{span}\{(1, 1, 1)\}$.
+
+</SaiLam>
