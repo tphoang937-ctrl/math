@@ -17,7 +17,7 @@ $$f(x) = \begin{cases} \dfrac{\ln(1 + 4x)}{2x}, & x \neq 0, \\ m^2 + 2, & x = 0.
 **Bước 2 (tính đạo hàm với $m = 0$).** Theo định nghĩa,
 $$f'(0) = \lim_{x\to0}\frac{f(x) - 2}{x} = \lim_{x\to0}\frac{\ln(1 + 4x) - 4x}{2x^2}.$$
 
-**Bước 3.** Dạng $\frac00$. Dùng khai triển $\ln(1 + u) = u - \dfrac{u^2}{2} + o(u^2)$ với $u = 4x$: $\ln(1 + 4x) - 4x = -8x^2 + o(x^2)$. Do đó tỉ số tiến về $\dfrac{-8}{2} = -4$. (Cách khác: L'Hôpital, $\dfrac{\frac{4}{1+4x} - 4}{4x} = \dfrac{-16x}{4x(1+4x)} \to -4$.)
+**Bước 3.** Dạng $\frac00$. Dùng khai triển $\ln(1 + u) = u - \frac{u^2}{2} + o(u^2)$ với $u = 4x$: $\ln(1 + 4x) - 4x = -8x^2 + o(x^2)$. Do đó tỉ số tiến về $\frac{-8}{2} = -4$. (Cách khác: L'Hôpital, $\frac{\frac{4}{1+4x} - 4}{4x} = \frac{-16x}{4x(1+4x)} \to -4$.)
 
 **Kết luận.** $f$ khả vi tại $0$ khi và chỉ khi $m = 0$, và khi đó $f'(0) = -4$.
 
