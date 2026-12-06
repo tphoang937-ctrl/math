@@ -1,0 +1,31 @@
+---
+bai: [co-so-toan/anh-xa/anh-xa]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 5
+nguon_noi_bo: co-so-toan-de-2018-2019
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R^* &\to \mathbb R \setminus \{-3\} \\
+x &\mapsto \frac{1}{x} - 3
+\end{aligned}
+$$
+
+Tìm: $f(1)$, $f(5)$, $f^{-1}(3)$.
+
+<LoiGiai>
+
+**Bước 1 (ảnh).** $1, 5 \in \mathbb R^*$ nên
+$$f(1) = \frac{1}{1} - 3 = -2, \qquad f(5) = \frac{1}{5} - 3 = -\frac{14}{5}.$$
+
+**Bước 2 (tạo ảnh).** $3 \in \mathbb R \setminus \{-3\}$. $f^{-1}(3) = \{x \in \mathbb R^* \mid f(x) = 3\}$:
+$$\frac{1}{x} - 3 = 3 \iff \frac{1}{x} = 6 \iff x = \frac{1}{6},$$
+và $\tfrac16 \in \mathbb R^*$ (khác $0$).
+
+**Bước 3 (kết luận).** $f(1) = -2$, $f(5) = -\tfrac{14}{5}$, $f^{-1}(3) = \left\{\tfrac{1}{6}\right\}$. Kiểm tra: $f\left(\tfrac16\right) = 6 - 3 = 3$.
+
+</LoiGiai>

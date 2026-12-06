@@ -1,0 +1,39 @@
+---
+bai: [co-so-toan/anh-xa/anh-xa]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 6
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Cho ánh xạ
+$$
+\begin{aligned}
+f\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x^5 + 2
+\end{aligned}
+$$
+
+Cho thêm ánh xạ
+$$
+\begin{aligned}
+g\colon \mathbb R &\to \mathbb R \\
+x &\mapsto x + 1
+\end{aligned}
+$$
+Tìm các ánh xạ tích: $g \circ f$ và $f \circ g$.
+
+<LoiGiai>
+
+**Bước 1 (kiểm tra điều kiện).** $f\colon \mathbb R \to \mathbb R$ và $g\colon \mathbb R \to \mathbb R$: tập đích của mỗi ánh xạ là tập nguồn của ánh xạ kia, nên cả $g \circ f$ và $f \circ g$ đều xác định, đều là ánh xạ từ $\mathbb R$ vào $\mathbb R$.
+
+**Bước 2 ($g \circ f$).** Với mọi $x \in \mathbb R$:
+$$(g \circ f)(x) = g\big(f(x)\big) = f(x) + 1 = x^5 + 3.$$
+
+**Bước 3 ($f \circ g$).** Với mọi $x \in \mathbb R$:
+$$(f \circ g)(x) = f\big(g(x)\big) = (x + 1)^5 + 2.$$
+
+**Kết luận.** $g \circ f\colon \mathbb R \to \mathbb R,\ x \mapsto x^5 + 3$ và $f \circ g\colon \mathbb R \to \mathbb R,\ x \mapsto (x + 1)^5 + 2$. Hai ánh xạ này khác nhau: tại $x = 1$, $(g \circ f)(1) = 4$ còn $(f \circ g)(1) = 2^5 + 2 = 34$.
+
+</LoiGiai>
