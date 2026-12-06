@@ -76,16 +76,20 @@ test('neo sâu tới phần tử trong tab đang ẩn: mở đúng tab rồi cu�
   await expect(khung(page, 'bai-tap').getByRole('tab', { name: /Vận dụng/ })).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('#bt-4')).toBeInViewport();
   await page.goto(`${BAI_TAB}#phan-ba`);
-  await expect(page.locator('#phan-ba')).toBeVisible();
-  await expect(page.locator('#phan-ba')).toBeInViewport();
+  // đầu mục ### trùng nhãn tab chỉ ẩn khỏi mắt: kiểm ô chứa nó hiện và nằm trong khung nhìn
+  await expect(page.locator('.o-tab:has(#phan-ba)')).toBeVisible();
+  await expect(page.locator('.o-tab:has(#phan-ba)')).toBeInViewport();
 });
 
 test('bấm mục trong thanh mục lục tới mục con nằm trong tab ẩn: chọn tab, đầu mục hiện ngay dưới đầu trang', async ({ page }) => {
   await page.goto(BAI_TAB);
-  await expect(page.locator('#phan-hai-co-cong-thuc-a-1')).toBeHidden();
+  await expect(page.locator('.o-tab:has(#phan-hai-co-cong-thuc-a-1)')).toBeHidden();
   await page.locator('[data-muc-luc] a[data-muc="phan-hai-co-cong-thuc-a-1"]').click();
-  await expect(page.locator('#phan-hai-co-cong-thuc-a-1')).toBeVisible();
-  await expect(page.locator('#phan-hai-co-cong-thuc-a-1')).toBeInViewport();
+  await expect(page.locator('.o-tab:has(#phan-hai-co-cong-thuc-a-1)')).toBeVisible();
+  await expect(page.locator('.o-tab:has(#phan-hai-co-cong-thuc-a-1)')).toBeInViewport();
+  const top = await page.locator('.o-tab:has(#phan-hai-co-cong-thuc-a-1)').evaluate((e) => e.getBoundingClientRect().top);
+  expect(top).toBeLessThan(250); // ngay dưới đầu trang, không bị che
+  expect(top).toBeGreaterThan(0);
   await expect(page).toHaveURL(/#phan-hai-co-cong-thuc-a-1$/);
 });
 
