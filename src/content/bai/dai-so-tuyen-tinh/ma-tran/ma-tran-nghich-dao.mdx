@@ -1,0 +1,442 @@
+---
+mo_ta: Ma trận nghịch đảo "hoàn tác" phép nhân với A; tìm A⁻¹ bằng khử Gauss–Jordan trên [A | I], nhận biết ma trận không khả nghịch và giải phương trình ma trận AX = B, XA = B.
+thoi_luong: 55
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 1, mục 1.4 Ma trận khả nghịch, tính ma trận nghịch đảo (1.4.1–1.4.2), tr. 18–24"
+cap_nhat: 2026-12-06
+---
+
+import KhuGauss from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhuGauss.astro';
+
+## Trực giác
+
+Với số thực, phương trình $3x = 6$ giải bằng cách nhân hai vế với $3^{-1} = \tfrac13$, vì $\tfrac13 \cdot 3 = 1$. Với ma trận, ta muốn giải $AX = B$ theo cùng cách: tìm một ma trận $A^{-1}$ sao cho $A^{-1}A = I$, rồi $X = A^{-1}B$.
+
+Hình dung $A$ như một phép biến đổi (nhân vectơ $x$ thành $Ax$). $A^{-1}$ là phép **hoàn tác**: biến $Ax$ trở lại $x$. Có những phép không hoàn tác được: nếu $A$ ép cả mặt phẳng xuống một đường thẳng thì nhiều điểm khác nhau rơi vào cùng một chỗ, và không có cách nào biết điểm ban đầu là điểm nào. Ma trận như vậy **không khả nghịch** (suy biến).
+
+Còn cách tính? Mỗi phép biến đổi sơ cấp trên hàng chính là nhân bên trái với một ma trận đơn giản (ma trận sơ cấp). Nếu một dãy phép biến đổi đưa $A$ về $I$, thì tích các ma trận sơ cấp đó chính là $A^{-1}$. Mẹo: thực hiện **cùng** các phép đó lên $I$ đặt cạnh $A$; khi vế trái thành $I$ thì vế phải thành $A^{-1}$:
+
+$$
+(A \mid I) \longrightarrow (I \mid A^{-1}).
+$$
+
+## Minh hoạ tương tác
+
+Bấm **Bước tiếp** để xem Gauss–Jordan biến $(A \mid I)$ thành $(I \mid A^{-1})$. Để ý mọi phép biến đổi tác động lên **cả hàng**, gồm cả nửa phải.
+
+<KhuGauss maTran={[[1, 2, 3, 1, 0, 0], [0, 1, 4, 0, 1, 0], [5, 6, 0, 0, 0, 1]]} soCotHeSo={3} rutGon tieuDe="Tìm ma trận nghịch đảo bằng Gauss–Jordan trên [A | I]" />
+
+Với ma trận dưới đây, hàng 3 bằng tổng hai hàng đầu. Chạy tới cuối: nửa trái không thể thành $I$.
+
+<KhuGauss maTran={[[1, 2, 3, 1, 0, 0], [2, 4, 7, 0, 1, 0], [3, 6, 10, 0, 0, 1]]} soCotHeSo={3} rutGon tieuDe="Ma trận suy biến: không đưa được nửa trái về I" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="ma trận khả nghịch">
+
+Ma trận vuông $A$ cấp $n$ gọi là **khả nghịch** nếu tồn tại ma trận vuông $B$ cấp $n$ sao cho
+
+$$
+AB = BA = I_n.
+$$
+
+Khi đó $B$ là duy nhất, gọi là **ma trận nghịch đảo** của $A$, ký hiệu $A^{-1}$. Ma trận không khả nghịch còn gọi là **suy biến**.
+
+</DinhNghia>
+
+Tính duy nhất: nếu $B$ và $C$ đều thoả thì $B = BI = B(AC) = (BA)C = IC = C$.
+
+Chỉ ma trận **vuông** mới được nói tới khả nghịch theo định nghĩa này.
+
+<TinhChat tieu_de="ma trận nghịch đảo">
+
+Với $A, B$ khả nghịch cùng cấp và $k \ne 0$:
+
+1. $(A^{-1})^{-1} = A$;
+2. $(AB)^{-1} = B^{-1}A^{-1}$ (đổi thứ tự);
+3. $(A^T)^{-1} = (A^{-1})^T$;
+4. $(kA)^{-1} = \tfrac1k A^{-1}$;
+5. $(A^k)^{-1} = (A^{-1})^k$.
+
+</TinhChat>
+
+Kiểm tra tính chất 2: $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I$, tương tự theo chiều kia.
+
+<DinhLy tieu_de="các điều kiện tương đương với khả nghịch">
+
+Với $A$ vuông cấp $n$, các mệnh đề sau tương đương:
+
+1. $A$ khả nghịch;
+2. $r(A) = n$;
+3. dạng bậc thang rút gọn của $A$ là $I_n$;
+4. hệ thuần nhất $AX = 0$ chỉ có nghiệm tầm thường;
+5. với mọi $B$, hệ $AX = B$ có nghiệm duy nhất (và $X = A^{-1}B$);
+6. tồn tại $B$ vuông với $AB = I$ (chỉ cần một phía);
+7. $\det A \ne 0$ (chương 2).
+
+</DinhLy>
+
+Với ma trận $2 \times 2$ có công thức nhanh: nếu $ad - bc \ne 0$ thì
+
+$$
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix},
+$$
+
+còn nếu $ad - bc = 0$ thì ma trận không khả nghịch. (Kiểm tra bằng cách nhân lại.)
+
+### Thuật toán Gauss–Jordan tìm $A^{-1}$
+
+1. Lập ma trận $(A \mid I_n)$ cỡ $n \times 2n$.
+2. Dùng các phép biến đổi sơ cấp trên **hàng** của cả ma trận để đưa nửa trái về bậc thang rút gọn.
+3. Nếu nửa trái thành $I_n$ thì nửa phải là $A^{-1}$. Nếu nửa trái xuất hiện một hàng toàn $0$ thì $r(A) < n$: $A$ không khả nghịch, dừng lại.
+
+### Giải phương trình ma trận
+
+- $AX = B$ với $A$ khả nghịch: $X = A^{-1}B$ (nhân $A^{-1}$ **bên trái**). Có thể khử trực tiếp $(A \mid B) \to (I \mid X)$ mà không cần tính $A^{-1}$.
+- $XA = B$ với $A$ khả nghịch: $X = BA^{-1}$ (nhân $A^{-1}$ **bên phải**).
+
+## Ví dụ
+
+<ViDu tieu_de="ma trận 2×2">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}$.
+
+**Lời giải.** $ad - bc = 6 - 5 = 1 \ne 0$, nên
+
+$$
+A^{-1} = \frac{1}{1}\begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}.
+$$
+
+Kiểm tra: $AA^{-1} = \begin{pmatrix} 6 - 5 & -2 + 2 \\ 15 - 15 & -5 + 6 \end{pmatrix} = I_2$.
+
+</ViDu>
+
+<ViDu tieu_de="Gauss–Jordan cho ma trận 3×3">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.
+
+**Lời giải.**
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 5 & 6 & 0 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 - 5h_1}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 0 & -4 & -15 & -5 & 0 & 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 + 4h_2}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 1 & 4 & 0 & 1 & 0 \\ 0 & 0 & 1 & -5 & 4 & 1 \end{array}\right).
+$$
+
+Nửa trái đã bậc thang với 3 trụ, nên $A$ khả nghịch. Khử ngược:
+
+$$
+\xrightarrow[h_1 \to h_1 - 3h_3]{h_2 \to h_2 - 4h_3}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 16 & -12 & -3 \\ 0 & 1 & 0 & 20 & -15 & -4 \\ 0 & 0 & 1 & -5 & 4 & 1 \end{array}\right)
+\xrightarrow{h_1 \to h_1 - 2h_2}
+\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & -24 & 18 & 5 \\ 0 & 1 & 0 & 20 & -15 & -4 \\ 0 & 0 & 1 & -5 & 4 & 1 \end{array}\right).
+$$
+
+Vậy $A^{-1} = \begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix}$. Kiểm tra hàng 1 của $A$ nhân cột 1 của $A^{-1}$: $-24 + 40 - 15 = 1$; hàng 1 nhân cột 2: $18 - 30 + 12 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận không khả nghịch">
+
+Xét tính khả nghịch của $A = \begin{pmatrix} 1 & 2 & 3 \\ 2 & 4 & 7 \\ 3 & 6 & 10 \end{pmatrix}$.
+
+**Lời giải.**
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 2 & 4 & 7 & 0 & 1 & 0 \\ 3 & 6 & 10 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 0 & 1 & -2 & 1 & 0 \\ 0 & 0 & 1 & -3 & 0 & 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 - h_2}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 3 & 1 & 0 & 0 \\ 0 & 0 & 1 & -2 & 1 & 0 \\ 0 & 0 & 0 & -1 & -1 & 1 \end{array}\right).
+$$
+
+Nửa trái có hàng 3 toàn 0, $r(A) = 2 < 3$: $A$ không khả nghịch. (Nguyên nhân: cột 2 của $A$ gấp đôi cột 1, nên $A(2, -1, 0)^T = 0$, tức $A$ "ép" vectơ khác 0 về 0.)
+
+</ViDu>
+
+<ViDu tieu_de="giải phương trình ma trận AX = B">
+
+Tìm $X$ sao cho $\begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix} X = \begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 1 \end{pmatrix}$.
+
+**Lời giải.** $A = \begin{pmatrix} 1 & 2 \\ 3 & 5 \end{pmatrix}$ có $ad - bc = 5 - 6 = -1 \ne 0$, $A^{-1} = \frac{1}{-1}\begin{pmatrix} 5 & -2 \\ -3 & 1 \end{pmatrix} = \begin{pmatrix} -5 & 2 \\ 3 & -1 \end{pmatrix}$. $X$ phải có cỡ $2 \times 3$ và
+
+$$
+X = A^{-1}B = \begin{pmatrix} -5 & 2 \\ 3 & -1 \end{pmatrix}\begin{pmatrix} 1 & 0 & 2 \\ 2 & 1 & 1 \end{pmatrix} = \begin{pmatrix} -5 + 4 & 0 + 2 & -10 + 2 \\ 3 - 2 & 0 - 1 & 6 - 1 \end{pmatrix} = \begin{pmatrix} -1 & 2 & -8 \\ 1 & -1 & 5 \end{pmatrix}.
+$$
+
+Kiểm tra cột 3: $A(-8, 5)^T = (-8 + 10, -24 + 25)^T = (2, 1)^T$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ma trận nào sau đây **không** khả nghịch?
+
+<TracNghiem lua_chon={["(1 2 ; 3 4)", "(2 4 ; 3 6)", "(0 1 ; 1 0)", "(5 0 ; 0 −1)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Với ma trận $2\times2$, $A$ khả nghịch $\iff ad - bc \ne 0$.
+
+**Bước 2.** Tính: A: $4 - 6 = -2$; B: $12 - 12 = 0$; C: $0 - 1 = -1$; D: $-5 - 0 = -5$.
+
+**Bước 3.** Chỉ B có $ad - bc = 0$ (hai hàng tỉ lệ: hàng 2 bằng $\tfrac32$ hàng 1), nên không khả nghịch. Chọn B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 4 & 7 \\ 2 & 4 \end{pmatrix}$. Nhập phần tử hàng 1, cột 2 của $A^{-1}$.
+
+<DapSo gia_tri="-7/2" />
+
+<LoiGiai>
+
+**Bước 1.** $ad - bc = 16 - 14 = 2 \ne 0$.
+
+**Bước 2.** $A^{-1} = \dfrac12\begin{pmatrix} 4 & -7 \\ -2 & 4 \end{pmatrix} = \begin{pmatrix} 2 & -\tfrac72 \\ -1 & 2 \end{pmatrix}$.
+
+**Bước 3 (kiểm tra).** $AA^{-1} = \begin{pmatrix} 8 - 7 & -14 + 14 \\ 4 - 4 & -7 + 8 \end{pmatrix} = I_2$. Phần tử cần tìm là $-\tfrac72$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$ bằng Gauss–Jordan.
+
+<LoiGiai>
+
+**Bước 1.** $A$ đã là tam giác trên với các phần tử chéo bằng 1, chỉ cần khử ngược:
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 1 & 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 & 1 & 0 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow[h_1 \to h_1 - h_3]{h_2 \to h_2 - h_3}
+\left(\begin{array}{ccc|ccc} 1 & 1 & 0 & 1 & 0 & -1 \\ 0 & 1 & 0 & 0 & 1 & -1 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow{h_1 \to h_1 - h_2}
+\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 1 & -1 & 0 \\ 0 & 1 & 0 & 0 & 1 & -1 \\ 0 & 0 & 1 & 0 & 0 & 1 \end{array}\right).
+$$
+
+**Bước 2.** $A^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+**Bước 3 (kiểm tra).** Hàng 1 của $A$ nhân các cột của $A^{-1}$: $(1, -1 + 1, -1 + 1) = (1, 0, 0)$; các hàng khác tương tự. (Ý nghĩa: $A$ biến dãy $(x_1, x_2, x_3)$ thành các "tổng dồn từ dưới lên", $A^{-1}$ lấy hiệu liên tiếp.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$. Nhập phần tử hàng 1, cột 3 của $A^{-1}$.
+
+<DapSo gia_tri="-1/2" />
+
+<LoiGiai>
+
+**Bước 1 (khử xuôi).**
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 0 & 0 \\ 1 & 1 & 0 & 0 & 1 & 0 \\ 0 & 1 & 1 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow{h_2 \to h_2 - h_1}
+\left(\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & -1 & -1 & 1 & 0 \\ 0 & 1 & 1 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 - h_2}
+\left(\begin{array}{ccc|ccc} 1 & 0 & 1 & 1 & 0 & 0 \\ 0 & 1 & -1 & -1 & 1 & 0 \\ 0 & 0 & 2 & 1 & -1 & 1 \end{array}\right).
+$$
+
+**Bước 2 (khử ngược).** $h_3 \to \tfrac12 h_3$: $(0, 0, 1 \mid \tfrac12, -\tfrac12, \tfrac12)$. Rồi $h_2 \to h_2 + h_3$ và $h_1 \to h_1 - h_3$:
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & \tfrac12 & \tfrac12 & -\tfrac12 \\ 0 & 1 & 0 & -\tfrac12 & \tfrac12 & \tfrac12 \\ 0 & 0 & 1 & \tfrac12 & -\tfrac12 & \tfrac12 \end{array}\right).
+$$
+
+**Bước 3.** $A^{-1} = \frac12\begin{pmatrix} 1 & 1 & -1 \\ -1 & 1 & 1 \\ 1 & -1 & 1 \end{pmatrix}$, phần tử hàng 1 cột 3 là $-\tfrac12$. Kiểm tra: hàng 1 của $A$ nhân cột 3: $-\tfrac12 + 0 + \tfrac12 = 0$; hàng 3 nhân cột 3: $0 + \tfrac12 + \tfrac12 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm ma trận $X$ thoả $X\begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}$. Nhập phần tử hàng 1, cột 1 của $X$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Phương trình dạng $XA = B$ nên $X = BA^{-1}$ (nhân $A^{-1}$ bên **phải** hai vế).
+
+**Bước 2.** $A = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, $ad - bc = 1$, $A^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$.
+
+**Bước 3.**
+
+$$
+X = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}\begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix} = \begin{pmatrix} 6 - 1 & -3 + 1 \\ 2 - 4 & -1 + 4 \end{pmatrix} = \begin{pmatrix} 5 & -2 \\ -2 & 3 \end{pmatrix}.
+$$
+
+**Bước 4 (kiểm tra).** $XA = \begin{pmatrix} 5 - 2 & 5 - 4 \\ -2 + 3 & -2 + 6 \end{pmatrix} = \begin{pmatrix} 3 & 1 \\ 1 & 4 \end{pmatrix}$. (Nếu tính nhầm $A^{-1}B$ sẽ ra $\begin{pmatrix} 5 & -2 \\ -2 & 3 \end{pmatrix}$ ở đây chỉ vì $A$, $B$ đối xứng và giao hoán; nói chung hai kết quả khác nhau.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm $m$ để $A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 5 & 1 \\ 0 & 1 & m \end{pmatrix}$ khả nghịch, rồi tìm $A^{-1}$ khi $m = 2$.
+
+<LoiGiai>
+
+**Bước 1.** $h_2 \to h_2 - 2h_1$ được $(0, 1, 1)$; $h_3 \to h_3 - h_2$ được $(0, 0, m - 1)$. Vậy $r(A) = 3 \iff m \ne 1$: $A$ khả nghịch khi và chỉ khi $m \ne 1$.
+
+**Bước 2 ($m = 2$).** Làm cùng các phép trên $(A \mid I)$:
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 1 & -2 & 1 & 0 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right)
+\xrightarrow{h_2 \to h_2 - h_3}
+\left(\begin{array}{ccc|ccc} 1 & 2 & 0 & 1 & 0 & 0 \\ 0 & 1 & 0 & -4 & 2 & -1 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right)
+\xrightarrow{h_1 \to h_1 - 2h_2}
+\left(\begin{array}{ccc|ccc} 1 & 0 & 0 & 9 & -4 & 2 \\ 0 & 1 & 0 & -4 & 2 & -1 \\ 0 & 0 & 1 & 2 & -1 & 1 \end{array}\right).
+$$
+
+(Hàng 3 của nửa phải: $(0,0,1) - (-2, 1, 0) = (2, -1, 1)$.)
+
+**Bước 3.** $A^{-1} = \begin{pmatrix} 9 & -4 & 2 \\ -4 & 2 & -1 \\ 2 & -1 & 1 \end{pmatrix}$. Kiểm tra hàng 2 của $A$ nhân cột 1: $18 - 20 + 2 = 0$; hàng 3 nhân cột 3: $0 - 1 + 2 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm nghịch đảo của $A = \begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & -1 \\ 0 & -1 & 2 \end{pmatrix}$ (ma trận này xuất hiện khi rời rạc hoá đạo hàm cấp hai). Nhập phần tử hàng 2, cột 2 của $A^{-1}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Đưa hàng có trụ $-1$ lên đầu cho dễ: $h_1 \leftrightarrow h_2$, rồi $h_1 \to -h_1$:
+
+$$
+\left(\begin{array}{ccc|ccc} 1 & -2 & 1 & 0 & -1 & 0 \\ 2 & -1 & 0 & 1 & 0 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \end{array}\right)
+\xrightarrow{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|ccc} 1 & -2 & 1 & 0 & -1 & 0 \\ 0 & 3 & -2 & 1 & 2 & 0 \\ 0 & -1 & 2 & 0 & 0 & 1 \end{array}\right).
+$$
+
+**Bước 2.** $h_2 \leftrightarrow h_3$, $h_2 \to -h_2$: hàng 2 thành $(0, 1, -2 \mid 0, 0, -1)$. Rồi $h_3 \to h_3 - 3h_2$: $(0, 0, 4 \mid 1, 2, 3)$.
+
+**Bước 3.** $h_3 \to \tfrac14 h_3$: $(0, 0, 1 \mid \tfrac14, \tfrac12, \tfrac34)$. Khử ngược: $h_2 \to h_2 + 2h_3$ được $(0, 1, 0 \mid \tfrac12, 1, \tfrac12)$; $h_1 \to h_1 - h_3$ được $(1, -2, 0 \mid -\tfrac14, -\tfrac32, -\tfrac34)$; $h_1 \to h_1 + 2h_2$ được $(1, 0, 0 \mid \tfrac34, \tfrac12, \tfrac14)$.
+
+**Bước 4.**
+
+$$
+A^{-1} = \begin{pmatrix} \tfrac34 & \tfrac12 & \tfrac14 \\ \tfrac12 & 1 & \tfrac12 \\ \tfrac14 & \tfrac12 & \tfrac34 \end{pmatrix} = \frac14\begin{pmatrix} 3 & 2 & 1 \\ 2 & 4 & 2 \\ 1 & 2 & 3 \end{pmatrix}.
+$$
+
+Kiểm tra hàng 1 của $A$ nhân cột 1: $\tfrac{6 - 2}{4} = 1$; hàng 2 nhân cột 1: $\tfrac{-3 + 4 - 1}{4} = 0$. Phần tử hàng 2 cột 2 là $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $A = \begin{pmatrix} 1 & 1 \\ -1 & 0 \end{pmatrix}$. Chứng minh $A^2 - A + I = O$, suy ra $A$ khả nghịch và $A^{-1} = I - A$. Tính $A^3$ và $A^{2026}$.
+
+<LoiGiai>
+
+**Bước 1.** $A^2 = \begin{pmatrix} 1 - 1 & 1 + 0 \\ -1 + 0 & -1 + 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & -1 \end{pmatrix}$, nên $A^2 - A + I = \begin{pmatrix} 0 - 1 + 1 & 1 - 1 + 0 \\ -1 + 1 + 0 & -1 - 0 + 1 \end{pmatrix} = O$.
+
+**Bước 2.** Từ $A^2 - A + I = O$: $A(I - A) = A - A^2 = I$, và tương tự $(I - A)A = I$. Theo định nghĩa, $A$ khả nghịch và $A^{-1} = I - A = \begin{pmatrix} 0 & -1 \\ 1 & 1 \end{pmatrix}$.
+
+**Bước 3.** Nhân $A^2 - A + I = O$ với $(A + I)$: $(A + I)(A^2 - A + I) = A^3 + I = O$, nên $A^3 = -I$.
+
+**Bước 4.** $2026 = 3 \cdot 675 + 1$, nên $A^{2026} = (A^3)^{675}A = (-I)^{675}A = -A = \begin{pmatrix} -1 & -1 \\ 1 & 0 \end{pmatrix}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Ma trận vuông $N$ gọi là **luỹ linh** nếu $N^k = O$ với một số nguyên dương $k$. Chứng minh khi đó $I - N$ khả nghịch và
+
+$$
+(I - N)^{-1} = I + N + N^2 + \cdots + N^{k-1}.
+$$
+
+Áp dụng tìm nghịch đảo của $\begin{pmatrix} 1 & -2 & 3 \\ 0 & 1 & -4 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $S = I + N + \cdots + N^{k-1}$. Nhân và rút gọn kiểu "tổng lồng":
+
+$$
+(I - N)S = (I + N + \cdots + N^{k-1}) - (N + N^2 + \cdots + N^{k}) = I - N^k = I.
+$$
+
+Tương tự $S(I - N) = I - N^k = I$ (vì $N$ giao hoán với các luỹ thừa của nó). Vậy $(I - N)^{-1} = S$.
+
+**Bước 2 (áp dụng).** Ma trận đã cho là $I - N$ với $N = \begin{pmatrix} 0 & 2 & -3 \\ 0 & 0 & 4 \\ 0 & 0 & 0 \end{pmatrix}$. Tính $N^2 = \begin{pmatrix} 0 & 0 & 8 \\ 0 & 0 & 0 \\ 0 & 0 & 0 \end{pmatrix}$, $N^3 = O$.
+
+**Bước 3.** $(I - N)^{-1} = I + N + N^2 = \begin{pmatrix} 1 & 2 & -3 + 8 \\ 0 & 1 & 4 \\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} 1 & 2 & 5 \\ 0 & 1 & 4 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+**Bước 4 (kiểm tra).** Hàng 1 của ma trận đã cho nhân cột 3: $5 - 8 + 3 = 0$; hàng 2 nhân cột 3: $4 - 4 = 0$. Đây là phiên bản ma trận của chuỗi hình học $\frac{1}{1 - x} = 1 + x + x^2 + \cdots$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A, B$ vuông cấp $n$ thoả $AB = I_n$. Chứng minh $BA = I_n$ (vì vậy trong định nghĩa khả nghịch chỉ cần kiểm một phía).
+
+<LoiGiai>
+
+**Bước 1 ($B$ khả nghịch).** Xét hệ thuần nhất $BX = 0$. Nếu $BX = 0$ thì $X = IX = (AB)X = A(BX) = A0 = 0$. Vậy hệ $BX = 0$ chỉ có nghiệm tầm thường, nên $r(B) = n$ (hệ quả về hệ thuần nhất), và theo định lý các điều kiện tương đương, $B$ khả nghịch: có $B^{-1}$ với $BB^{-1} = B^{-1}B = I$.
+
+**Bước 2.** Nhân hai vế $AB = I$ với $B^{-1}$ bên phải: $A = AI = A(BB^{-1}) = (AB)B^{-1} = B^{-1}$.
+
+**Bước 3.** Do đó $BA = BB^{-1} = I$. $\blacksquare$
+
+(Với ma trận không vuông, kết luận sai: $A = (1\ \ 0)$, $B = (1\ \ 0)^T$ cho $AB = (1) = I_1$ nhưng $BA = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} \ne I_2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="viết X = B / A hoặc X = BA⁻¹ cho phương trình AX = B">
+
+Không có phép chia ma trận. Với $AX = B$, phải nhân $A^{-1}$ **bên trái**: $X = A^{-1}B$. Với $XA = B$ thì $X = BA^{-1}$. Vì phép nhân không giao hoán, hai kết quả nói chung khác nhau (và có khi một trong hai tích không có nghĩa về cỡ).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghịch đảo từng phần tử">
+
+$A^{-1}$ **không** phải ma trận gồm các số $1/a_{ij}$. Ví dụ $\begin{pmatrix} 2 & 1 \\ 5 & 3 \end{pmatrix}^{-1} = \begin{pmatrix} 3 & -1 \\ -5 & 2 \end{pmatrix}$, không phải $\begin{pmatrix} 1/2 & 1 \\ 1/5 & 1/3 \end{pmatrix}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="(AB)⁻¹ = A⁻¹B⁻¹">
+
+Đúng là $(AB)^{-1} = B^{-1}A^{-1}$ (đổi thứ tự), giống như cởi giày rồi cởi tất theo thứ tự ngược với lúc mang vào. Ngoài ra $(A + B)^{-1}$ nói chung **không** bằng $A^{-1} + B^{-1}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng phép biến đổi cột khi tìm nghịch đảo">
+
+Trong $(A \mid I) \to (I \mid A^{-1})$ chỉ dùng biến đổi **hàng**. Trộn cả biến đổi hàng và cột trong cùng một lần tính sẽ cho kết quả sai.
+
+</SaiLam>
