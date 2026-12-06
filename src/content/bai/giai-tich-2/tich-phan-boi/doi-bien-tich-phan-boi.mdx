@@ -1,0 +1,412 @@
+---
+mo_ta: Công thức đổi biến trong tích phân kép, Jacobian là hệ số co giãn diện tích, toạ độ cực và toạ độ cực suy rộng, đổi biến kiểu u = xy, v = y/x, tích phân Gauss và hằng số chuẩn hoá của phân phối chuẩn.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 4, §1. Tích phân bội hai (đổi biến, Định lý 1.17; toạ độ cực, Ví dụ 1.7–1.8), tr. 199–201"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 15, mục 15.3 (toạ độ cực) và 15.9 (đổi biến trong tích phân bội)"
+cap_nhat: 2026-12-06
+---
+
+import BienDangLuoi from '../../../../components/tuong-tac/giai-tich-2/BienDangLuoi.astro';
+import ChuanHoaGauss from '../../../../components/tuong-tac/giai-tich-2/ChuanHoaGauss.astro';
+
+## Trực giác
+
+Ở một biến, phép thế $x = g(u)$ đổi $dx$ thành $g'(u)\,du$: một đoạn nhỏ dài $du$ bị kéo giãn thành đoạn dài $|g'(u)|\,du$. Ở hai biến, phép đổi biến $(u, v) \mapsto (x, y)$ biến một **ô** chữ nhật nhỏ $\Delta u \times \Delta v$ thành một mảnh cong gần như **hình bình hành**. Hai cạnh của hình bình hành đó là $T_u\,\Delta u$ và $T_v\,\Delta v$ (đạo hàm riêng của phép đổi biến, xem <LienKetBai id="giai-tich-2/dao-ham-rieng/dao-ham-ham-hop" />), nên diện tích của nó là $|\det|$ của ma trận Jacobi nhân $\Delta u\,\Delta v$. Đây đúng là ý nghĩa hình học của định thức ở <LienKetBai id="dai-so-tuyen-tinh/dinh-thuc/dinh-thuc" />: định thức là hệ số co giãn diện tích của phép biến đổi tuyến tính. Vì vậy
+
+$$
+dx\,dy = \left|\frac{\partial(x, y)}{\partial(u, v)}\right| du\,dv .
+$$
+
+Ta đổi biến để **miền** trở nên đơn giản (hình tròn thành hình chữ nhật trong toạ độ cực, miền giữa bốn đường cong thành hình vuông) hoặc để **hàm** trở nên đơn giản ($x^2 + y^2$ thành $r^2$).
+
+Thành quả đẹp nhất của bài: tích phân $\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}$, không tính được bằng nguyên hàm, nhưng tính được bằng cách bình phương nó thành tích phân kép rồi chuyển sang toạ độ cực. Đây là lý do mật độ chuẩn có hằng số $\frac{1}{\sqrt{2\pi}}$.
+
+## Minh hoạ tương tác
+
+Trong hình thứ nhất, chọn một phép đổi biến, kéo **góc ô** ở mặt phẳng $(u, v)$ bên trái và thu nhỏ **cạnh ô**: bên phải là ảnh của lưới và của ô đang xét. Quan sát tỉ số giữa diện tích ảnh và $|J|\,\Delta u\,\Delta v$ tiến về 1 khi ô nhỏ dần; với phép tuyến tính, tỉ số bằng 1 ngay cả khi ô lớn. Ở toạ độ cực, kéo ô về gần $r = 0$: ô bị ép bẹp vì $J = r$.
+
+<BienDangLuoi phep="cuc" />
+
+Trong hình thứ hai, kéo $R$: hình vuông $[-R; R]^2$ bị kẹp giữa hai hình tròn bán kính $R$ và $R\sqrt2$, trên đó tích phân của $e^{-x^2-y^2}$ tính đúng được bằng toạ độ cực.
+
+<ChuanHoaGauss R={1} />
+
+## Định nghĩa
+
+### Công thức đổi biến
+
+<DinhNghia tieu_de="định thức Jacobi">
+
+Cho phép đổi biến $T(u, v) = \big(x(u, v), y(u, v)\big)$ có các đạo hàm riêng. **Định thức Jacobi** (Jacobian) của $T$ là
+
+$$
+J(u, v) = \frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} x_u & x_v \\ y_u & y_v \end{vmatrix} = x_u y_v - x_v y_u .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="đổi biến trong tích phân kép">
+
+Giả sử:
+
+1. $T$ thuộc lớp $C^1$ trên một tập mở chứa miền đóng, bị chặn $D'$ trong mặt phẳng $(u, v)$, biên của $D'$ có diện tích không;
+2. $T$ là song ánh từ $D'$ lên $D = T(D')$ (cho phép vi phạm trên một tập có diện tích không);
+3. $J(u, v) \ne 0$ trên $D'$ (cũng cho phép bằng 0 trên một tập có diện tích không).
+
+Khi đó với mọi $f$ liên tục trên $D$:
+
+$$
+\iint_D f(x, y)\,dx\,dy = \iint_{D'} f\big(x(u, v), y(u, v)\big)\,\big|J(u, v)\big|\,du\,dv .
+$$
+
+</DinhLy>
+
+**Vì sao có $|J|$.** Trường hợp $T$ tuyến tính, $T(u, v) = (au + bv,\ cu + dv)$: ô $[u_0; u_0 + h] \times [v_0; v_0 + k]$ biến thành hình bình hành dựng trên hai vectơ $(a, c)\,h$ và $(b, d)\,k$, có diện tích $|ad - bc|\,hk = |J|\,hk$. Vậy với phép tuyến tính, công thức đúng cho từng ô, và do đó đúng cho mọi tổng Riemann.
+
+Với $T$ tổng quát, quanh $(u_0, v_0)$ ta có xấp xỉ tuyến tính $T(u_0 + h, v_0 + k) \approx T(u_0, v_0) + T_u h + T_v k$ (vi phân, <LienKetBai id="giai-tich-2/dao-ham-rieng/vi-phan-gradient" />). Ảnh của một ô nhỏ gần với hình bình hành dựng trên $T_u h$, $T_v k$, nên diện tích ảnh $= |J(u_0, v_0)|\,hk + o(hk)$ (minh hoạ ở trên kiểm tra điều này bằng số). Thay vào tổng Riemann của $f$ trên lưới ảnh rồi qua giới hạn được công thức. Chứng minh đầy đủ cần kiểm soát đều phần dư $o(hk)$; giáo trình trình bày một chứng minh ở chương sau bằng tích phân đường.
+
+<TinhChat tieu_de="Jacobian của phép ngược">
+
+Nếu $T$ khả nghịch, lớp $C^1$ với nghịch đảo $C^1$, thì theo quy tắc dây chuyền, ma trận Jacobi của $T^{-1}$ là nghịch đảo ma trận Jacobi của $T$, do đó
+
+$$
+\frac{\partial(x, y)}{\partial(u, v)} = \frac{1}{\dfrac{\partial(u, v)}{\partial(x, y)}} .
+$$
+
+</TinhChat>
+
+Tính chất này rất tiện khi đề cho $u, v$ theo $x, y$ (như $u = xy$, $v = y/x$): ta tính $\frac{\partial(u, v)}{\partial(x, y)}$ trực tiếp, không cần giải ra $x, y$ theo $u, v$.
+
+### Toạ độ cực
+
+<DinhLy tieu_de="tích phân kép trong toạ độ cực">
+
+Với $x = r\cos\varphi$, $y = r\sin\varphi$ ($r \ge 0$), ta có $J = \begin{vmatrix} \cos\varphi & -r\sin\varphi \\ \sin\varphi & r\cos\varphi \end{vmatrix} = r$. Nếu $D$ được mô tả bởi $\alpha \le \varphi \le \beta$ ($\beta - \alpha \le 2\pi$), $r_1(\varphi) \le r \le r_2(\varphi)$ thì
+
+$$
+\iint_D f(x, y)\,dx\,dy = \int_\alpha^\beta \left( \int_{r_1(\varphi)}^{r_2(\varphi)} f(r\cos\varphi, r\sin\varphi)\,r\,dr \right) d\varphi .
+$$
+
+</DinhLy>
+
+Phép đổi biến không song ánh tại $r = 0$ (cả đoạn $\varphi \in [0; 2\pi]$ dồn về gốc) và trên tia $\varphi = 0 \equiv 2\pi$; đó là các tập có diện tích không, nên định lý vẫn áp dụng được. Dùng toạ độ cực khi miền là hình tròn, hình vành khăn, hình quạt, hoặc khi hàm chứa $x^2 + y^2$.
+
+<HeQua tieu_de="toạ độ cực suy rộng">
+
+Với $x = a r\cos\varphi$, $y = b r\sin\varphi$ ($a, b > 0$) thì $J = abr$. Elip $\frac{x^2}{a^2} + \frac{y^2}{b^2} \le 1$ ứng với $0 \le r \le 1$, $0 \le \varphi \le 2\pi$; diện tích elip là $\int_0^{2\pi}\int_0^1 abr\,dr\,d\varphi = \pi ab$.
+
+</HeQua>
+
+### Tích phân Gauss và phân phối chuẩn
+
+<DinhLy tieu_de="tích phân Gauss">
+
+$$
+\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}, \qquad \int_{-\infty}^{+\infty} \frac{1}{\sqrt{2\pi}}\,e^{-x^2/2}\,dx = 1 .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Đặt $I(R) = \int_{-R}^{R} e^{-x^2}\,dx$ và $g(x, y) = e^{-x^2 - y^2} > 0$. Theo Fubini trên hình vuông $Q_R = [-R; R]^2$: $\iint_{Q_R} g\,dA = \int_{-R}^{R} e^{-x^2}dx \cdot \int_{-R}^{R} e^{-y^2}dy = I(R)^2$.
+
+Gọi $B_\rho$ là hình tròn tâm $O$ bán kính $\rho$. Trong toạ độ cực, $\iint_{B_\rho} g\,dA = \int_0^{2\pi}\int_0^{\rho} e^{-r^2}\,r\,dr\,d\varphi = \pi\big(1 - e^{-\rho^2}\big)$.
+
+Vì $B_R \subset Q_R \subset B_{R\sqrt2}$ và $g > 0$:
+$\pi\big(1 - e^{-R^2}\big) \le I(R)^2 \le \pi\big(1 - e^{-2R^2}\big)$. Cho $R \to +\infty$, theo nguyên lý kẹp $I(R)^2 \to \pi$, và $I(R) > 0$ nên $\int_{-\infty}^{+\infty} e^{-x^2}dx = \sqrt\pi$. Đổi biến $x = t/\sqrt2$ cho đẳng thức thứ hai. $\blacksquare$
+
+Đẳng thức thứ hai nói hàm $\varphi(t) = \frac{1}{\sqrt{2\pi}}e^{-t^2/2}$ đúng là một mật độ xác suất: đó là mật độ chuẩn tắc ở <LienKetBai id="xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan" />. Cùng ý tưởng: nếu $X, Y$ độc lập cùng phân phối chuẩn tắc thì mật độ đồng thời $\frac{1}{2\pi}e^{-(x^2 + y^2)/2}$ chỉ phụ thuộc $r$, nên mọi câu hỏi về khoảng cách $\sqrt{X^2 + Y^2}$ tới gốc đều giải gọn bằng toạ độ cực (bài tập cuối).
+
+## Ví dụ
+
+<ViDu tieu_de="hình tròn trong toạ độ cực">
+
+Tính $\iint_D (x^2 + y^2)\,dA$, $D: x^2 + y^2 \le 4$.
+
+**Lời giải.** $D$: $0 \le r \le 2$, $0 \le \varphi \le 2\pi$; $x^2 + y^2 = r^2$, $dA = r\,dr\,d\varphi$:
+
+$$
+\int_0^{2\pi}\int_0^2 r^2 \cdot r\,dr\,d\varphi = 2\pi \cdot \frac{2^4}{4} = 8\pi .
+$$
+
+*Kiểm tra bằng ý nghĩa:* đây là mômen quán tính của đĩa đồng chất bán kính 2 đối với gốc, công thức $\frac{\pi a^4}{2}$ với $a = 2$ cho $8\pi$.
+
+</ViDu>
+
+<ViDu tieu_de="miền tròn lệch tâm">
+
+Tính diện tích phần hình tròn $x^2 + y^2 \le 2x$ nằm ngoài hình tròn $x^2 + y^2 \le 1$.
+
+**Lời giải.** $x^2 + y^2 \le 2x \iff r^2 \le 2r\cos\varphi \iff r \le 2\cos\varphi$ (cần $\cos\varphi \ge 0$). Ngoài hình tròn đơn vị: $r \ge 1$. Điều kiện $1 \le 2\cos\varphi$ cho $-\frac{\pi}{3} \le \varphi \le \frac{\pi}{3}$. Diện tích
+
+$$
+S = \int_{-\pi/3}^{\pi/3}\int_1^{2\cos\varphi} r\,dr\,d\varphi = \int_{-\pi/3}^{\pi/3} \frac{4\cos^2\varphi - 1}{2}\,d\varphi = \int_{-\pi/3}^{\pi/3} \left(\frac12 + \cos 2\varphi\right) d\varphi = \frac{\pi}{3} + \sin\frac{2\pi}{3} = \frac{\pi}{3} + \frac{\sqrt3}{2} .
+$$
+
+*Kiểm tra bằng số:* $\approx 1{,}9132$, nhỏ hơn diện tích $\pi$ của hình tròn $x^2 + y^2 \le 2x$, hợp lý.
+
+</ViDu>
+
+<ViDu tieu_de="phép đổi biến tuyến tính">
+
+Tính $\iint_D (x + y)^2\,dA$, $D$ là hình bình hành giới hạn bởi $x + y = 0$, $x + y = 2$, $x - y = 0$, $x - y = 1$.
+
+**Lời giải.** Đặt $u = x + y \in [0; 2]$, $v = x - y \in [0; 1]$: miền mới là hình chữ nhật. $\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2$, nên $|J| = \left|\frac{\partial(x, y)}{\partial(u, v)}\right| = \frac12$.
+
+$$
+\iint_D (x + y)^2\,dA = \int_0^2\int_0^1 u^2 \cdot \frac12\,dv\,du = \frac12 \cdot \frac83 = \frac43 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="miền giữa hai hyperbol và hai đường thẳng">
+
+Tính diện tích miền $D$ trong góc phần tư thứ nhất giới hạn bởi $xy = 1$, $xy = 4$, $y = x$, $y = 3x$.
+
+**Lời giải.** Bốn đường biên là các đường mức của $u = xy$ và $v = y/x$: $D = \{1 \le u \le 4,\ 1 \le v \le 3\}$. Phép $(x, y) \mapsto (u, v)$ là song ánh từ góc phần tư thứ nhất lên $\{u, v > 0\}$ (ngược lại: $x = \sqrt{u/v}$, $y = \sqrt{uv}$).
+
+$$
+\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} y & x \\ -y/x^2 & 1/x \end{vmatrix} = \frac{y}{x} + \frac{y}{x} = 2v, \qquad \left|\frac{\partial(x, y)}{\partial(u, v)}\right| = \frac{1}{2v} .
+$$
+
+$$
+S(D) = \int_1^4\int_1^3 \frac{1}{2v}\,dv\,du = 3 \cdot \frac{\ln 3}{2} = \frac{3\ln 3}{2} \approx 1{,}648 .
+$$
+
+*Kiểm tra bằng cách khác:* dùng $x = \sqrt{u/v}$, $y = \sqrt{uv}$ tính trực tiếp $x_u y_v - x_v y_u = \frac{1}{2\sqrt{uv}}\cdot\frac{\sqrt u}{2\sqrt v} + \frac{\sqrt u}{2 v\sqrt v}\cdot\frac{\sqrt v}{2\sqrt u} = \frac{1}{4v} + \frac{1}{4v} = \frac{1}{2v}$, khớp.
+
+</ViDu>
+
+<ViDu tieu_de="xác suất trong hình tròn của phân phối chuẩn hai chiều">
+
+$X, Y$ độc lập, cùng phân phối chuẩn tắc. Tính $P(X^2 + Y^2 \le R^2)$.
+
+**Lời giải.** Mật độ đồng thời là tích hai mật độ biên: $f(x, y) = \frac{1}{2\pi}e^{-(x^2 + y^2)/2}$. Trong toạ độ cực:
+
+$$
+P = \int_0^{2\pi}\int_0^R \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\varphi = \Big[-e^{-r^2/2}\Big]_0^R = 1 - e^{-R^2/2} .
+$$
+
+Với $R = 2$: $P \approx 0{,}865$. So với một chiều, $P(|X| \le 2) \approx 0{,}954$: trong hai chiều, "trong vòng 2 độ lệch chuẩn" chứa ít xác suất hơn. Hiện tượng này càng rõ khi số chiều tăng, một phần của "lời nguyền số chiều" trong học máy.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khi chuyển sang toạ độ cực $x = r\cos\varphi$, $y = r\sin\varphi$, phần tử diện tích $dx\,dy$ được thay bằng:
+
+<TracNghiem lua_chon={["r dr dφ", "dr dφ", "r² dr dφ", "r sin φ dr dφ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $J = \begin{vmatrix} \cos\varphi & -r\sin\varphi \\ \sin\varphi & r\cos\varphi \end{vmatrix} = r\cos^2\varphi + r\sin^2\varphi = r$.
+
+**Bước 2.** $dx\,dy = |J|\,dr\,d\varphi = r\,dr\,d\varphi$ (vì $r \ge 0$). Hình học: ô cực $\Delta r \times \Delta\varphi$ ở bán kính $r$ có cạnh cong dài $r\,\Delta\varphi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\iint_D \sqrt{x^2 + y^2}\,dA$, $D: x^2 + y^2 \le 9$.
+
+<DapSo gia_tri="18*pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $D$: $0 \le r \le 3$, $0 \le \varphi \le 2\pi$; $\sqrt{x^2 + y^2} = r$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^3 r \cdot r\,dr\,d\varphi = 2\pi \cdot \frac{27}{3} = 18\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $|J|$ của phép đổi biến $x = u + 2v$, $y = 3u - v$. Ảnh của hình vuông đơn vị trong mặt phẳng $(u, v)$ có diện tích bao nhiêu?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** $J = \begin{vmatrix} 1 & 2 \\ 3 & -1 \end{vmatrix} = -1 - 6 = -7$, nên $|J| = 7$.
+
+**Bước 2.** Phép tuyến tính nhân mọi diện tích lên $|J|$ lần: ảnh của hình vuông đơn vị (hình bình hành dựng trên $(1, 3)$ và $(2, -1)$) có diện tích $7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\iint_D y\,dA$, $D$ là nửa hình tròn $x^2 + y^2 \le 4$, $y \ge 0$.
+
+<DapSo gia_tri="16/3" />
+
+<LoiGiai>
+
+**Bước 1.** $D$: $0 \le r \le 2$, $0 \le \varphi \le \pi$; $y = r\sin\varphi$.
+
+**Bước 2.** $\int_0^{\pi}\int_0^2 r\sin\varphi \cdot r\,dr\,d\varphi = \frac{8}{3}\int_0^\pi \sin\varphi\,d\varphi = \frac83 \cdot 2 = \frac{16}{3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\iint_D \dfrac{dA}{x^2 + y^2}$, $D$ là hình vành khăn $1 \le x^2 + y^2 \le 4$.
+
+<DapSo gia_tri="2*pi*ln(2)" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $D$: $1 \le r \le 2$, $0 \le \varphi \le 2\pi$; hàm dưới dấu tích phân là $\frac{1}{r^2}$, liên tục trên $D$.
+
+**Bước 2.** $\int_0^{2\pi}\int_1^2 \frac{1}{r^2}\cdot r\,dr\,d\varphi = 2\pi\ln 2 \approx 4{,}355$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\iint_D (x + y)^2 e^{x - y}\,dA$, $D: |x| + |y| \le 1$.
+
+<DapSo gia_tri="(e - 1/e)/3" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $D$ là hình vuông xoay, bốn cạnh nằm trên $x + y = \pm 1$, $x - y = \pm 1$. Đặt $u = x + y$, $v = x - y$: $D' = [-1; 1] \times [-1; 1]$.
+
+**Bước 2.** $\frac{\partial(u, v)}{\partial(x, y)} = -2$, nên $|J| = \frac12$.
+
+**Bước 3.** $\iint_{D'} u^2 e^v \cdot \frac12\,du\,dv = \frac12 \cdot \int_{-1}^1 u^2\,du \cdot \int_{-1}^1 e^v\,dv = \frac12 \cdot \frac23 \cdot (e - e^{-1}) = \frac{e - e^{-1}}{3} \approx 0{,}7835$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\iint_D \sqrt{x^2 + y^2}\,dA$, $D$ là hình tròn $x^2 + y^2 \le 2x$.
+
+<DapSo gia_tri="32/9" />
+
+<LoiGiai>
+
+**Bước 1.** $x^2 + y^2 \le 2x \iff r \le 2\cos\varphi$, với $-\frac\pi2 \le \varphi \le \frac\pi2$ (hình tròn tâm $(1, 0)$ bán kính 1, tiếp xúc trục $Oy$ tại gốc).
+
+**Bước 2.** $\int_{-\pi/2}^{\pi/2}\int_0^{2\cos\varphi} r \cdot r\,dr\,d\varphi = \int_{-\pi/2}^{\pi/2} \frac{8\cos^3\varphi}{3}\,d\varphi$.
+
+**Bước 3.** $\int_{-\pi/2}^{\pi/2}\cos^3\varphi\,d\varphi = \int_{-\pi/2}^{\pi/2}(1 - \sin^2\varphi)\cos\varphi\,d\varphi = \left[\sin\varphi - \frac{\sin^3\varphi}{3}\right]_{-\pi/2}^{\pi/2} = \frac43$. Kết quả: $\frac83 \cdot \frac43 = \frac{32}{9}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính diện tích miền trong góc phần tư thứ nhất giới hạn bởi $y = x$, $y = 2x$, $xy = 1$, $xy = 2$.
+
+<DapSo gia_tri="ln(2)/2" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = xy \in [1; 2]$, $v = y/x \in [1; 2]$: miền mới là hình vuông $[1; 2]^2$.
+
+**Bước 2.** $\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} y & x \\ -y/x^2 & 1/x \end{vmatrix} = \frac{2y}{x} = 2v$, nên $\left|\frac{\partial(x, y)}{\partial(u, v)}\right| = \frac{1}{2v}$.
+
+**Bước 3.** $S = \int_1^2\int_1^2 \frac{1}{2v}\,dv\,du = 1 \cdot \frac{\ln 2}{2} \approx 0{,}3466$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\iint_D \left(\dfrac{x^2}{4} + \dfrac{y^2}{9}\right) dA$, $D$ là miền elip $\dfrac{x^2}{4} + \dfrac{y^2}{9} \le 1$.
+
+<DapSo gia_tri="3*pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ cực suy rộng $x = 2r\cos\varphi$, $y = 3r\sin\varphi$, $J = 6r$; $D$: $0 \le r \le 1$, $0 \le \varphi \le 2\pi$; hàm dưới dấu tích phân bằng $r^2$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^1 r^2 \cdot 6r\,dr\,d\varphi = 2\pi \cdot \frac64 = 3\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Dùng tích phân Gauss chứng minh $\displaystyle\int_0^{+\infty} e^{-x^2/(2\sigma^2)}\,dx = \sigma\sqrt{\frac{\pi}{2}}$ với $\sigma > 0$, rồi suy ra mật độ $f(x) = \dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-(x - \mu)^2/(2\sigma^2)}$ có tích phân trên $\mathbb{R}$ bằng 1.
+
+<LoiGiai>
+
+**Bước 1.** Đổi biến $x = \sigma\sqrt2\,t$, $dx = \sigma\sqrt2\,dt$: $\int_0^{+\infty} e^{-x^2/(2\sigma^2)}dx = \sigma\sqrt2\int_0^{+\infty} e^{-t^2}dt$.
+
+**Bước 2.** $e^{-t^2}$ là hàm chẵn nên $\int_0^{+\infty} e^{-t^2}dt = \frac12\sqrt\pi$. Vậy tích phân bằng $\sigma\sqrt2 \cdot \frac{\sqrt\pi}{2} = \sigma\sqrt{\frac\pi2}$.
+
+**Bước 3.** Với $f$: đổi biến $s = x - \mu$ (tịnh tiến không đổi tích phân), $\int_{\mathbb R} f = \frac{1}{\sigma\sqrt{2\pi}} \cdot 2\sigma\sqrt{\frac\pi2} = \frac{2\sigma\sqrt\pi}{\sigma\sqrt2\sqrt{2\pi}} = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+$X, Y$ độc lập, cùng phân phối chuẩn tắc. Tính $P(X^2 + Y^2 \le 1)$.
+
+<DapSo gia_tri="1 - exp(-1/2)" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Mật độ đồng thời $f(x, y) = \frac{1}{2\pi}e^{-(x^2 + y^2)/2}$ (tích hai mật độ biên, do độc lập).
+
+**Bước 2.** Miền $x^2 + y^2 \le 1$: $0 \le r \le 1$, $0 \le \varphi \le 2\pi$.
+
+**Bước 3.** $P = \int_0^{2\pi}\int_0^1 \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\varphi = \int_0^1 e^{-r^2/2}\,r\,dr = 1 - e^{-1/2} \approx 0{,}3935$.
+
+**Nhận xét.** Tổng quát, $P(X^2 + Y^2 \le t) = 1 - e^{-t/2}$: biến $X^2 + Y^2$ có phân phối mũ với tham số $\frac12$ (cũng là phân phối khi bình phương hai bậc tự do).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên thừa số r">
+
+Viết $\iint_{x^2 + y^2 \le 9} dA = \int_0^{2\pi}\int_0^3 dr\,d\varphi = 6\pi$ là sai; đúng là $\int_0^{2\pi}\int_0^3 r\,dr\,d\varphi = 9\pi$, diện tích hình tròn bán kính 3. (Với bán kính 2 hai cách tình cờ cùng ra $4\pi$, nên đừng thử bằng bán kính 2.) Luôn viết $dA = r\,dr\,d\varphi$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Jacobian của phép ngược">
+
+Khi đề cho $u = u(x, y)$, $v = v(x, y)$, định thức tính trực tiếp là $\frac{\partial(u, v)}{\partial(x, y)}$; trong tích phân cần $\left|\frac{\partial(x, y)}{\partial(u, v)}\right|$, là **nghịch đảo** của nó. Nhân nhầm với $\frac{\partial(u, v)}{\partial(x, y)}$ cho kết quả sai hẳn.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên trị tuyệt đối">
+
+Định thức có thể âm (như $-2$, $-7$ ở trên). Công thức dùng $|J|$: diện tích không âm. Bỏ dấu giá trị tuyệt đối làm tích phân của hàm dương ra số âm.
+
+</SaiLam>
+
+<SaiLam tieu_de="sai miền của góc φ">
+
+Hình tròn $x^2 + y^2 \le 2x$ ứng với $-\frac\pi2 \le \varphi \le \frac\pi2$, $0 \le r \le 2\cos\varphi$, không phải $0 \le \varphi \le 2\pi$ (với $\cos\varphi \lt 0$ thì $r \le 2\cos\varphi$ vô nghiệm). Luôn vẽ miền để đọc khoảng góc.
+
+</SaiLam>
