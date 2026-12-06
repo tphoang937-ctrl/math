@@ -1,0 +1,471 @@
+---
+mo_ta: Ma trận chéo hoá được, tiêu chuẩn chéo hoá (đủ n vectơ riêng độc lập; bội hình học bằng bội đại số), thuật toán tìm P và D, ứng dụng tính luỹ thừa ma trận, chuỗi Markov và dãy truy hồi.
+thoi_luong: 75
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 5, mục 5.2 Chéo hoá ma trận"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 6, §6.2 Diagonalizing a matrix"
+cap_nhat: 2026-12-06
+---
+
+import CheoHoa3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/CheoHoa3D.astro';
+import LuyThuaMaTran from '../../../../components/tuong-tac/dai-so-tuyen-tinh/LuyThuaMaTran.astro';
+
+## Trực giác
+
+Bài <LienKetBai id="dai-so-tuyen-tinh/anh-xa-tuyen-tinh/ma-tran-doi-co-so" /> đặt câu hỏi: chọn cơ sở nào để ma trận của một phép biến đổi đơn giản nhất? Câu trả lời tốt nhất có thể là một **cơ sở gồm toàn vectơ riêng**. Theo cơ sở đó, mỗi vectơ cơ sở chỉ bị co giãn: $Ap_j = \lambda_jp_j$. Vì vậy ma trận là ma trận chéo
+
+$$
+D = \operatorname{diag}(\lambda_1, \ldots, \lambda_n), \qquad A = PDP^{-1},
+$$
+
+trong đó cột của $P$ là các vectơ riêng.
+
+Chéo hoá biến các phép tính khó thành phép tính trên từng số:
+
+- $A^{100} = PD^{100}P^{-1}$, và $D^{100}$ chỉ là luỹ thừa từng phần tử chéo;
+- hành vi dài hạn của $A^kx$ do trị riêng có trị tuyệt đối lớn nhất quyết định. Đây là cơ sở của chuỗi Markov, phương pháp luỹ thừa và PageRank.
+
+Không phải ma trận nào cũng chéo hoá được. Phép trượt $(x, y) \mapsto (x + y, y)$ chỉ có **một** phương riêng, không đủ để làm cơ sở của $\mathbb{R}^2$.
+
+## Minh hoạ tương tác
+
+Trong khung 3D, mỗi màu là một không gian riêng. Mũi tên mảnh là vectơ riêng $p$, mũi tên đậm là $Ap = \lambda p$. Nạp lần lượt các ma trận mẫu và đếm xem các không gian riêng có "lấp đầy" đủ 3 chiều không:
+
+- chéo hoá được khi có ba đường, hoặc một mặt phẳng và một đường;
+- không chéo hoá được khi chỉ có hai đường.
+
+<CheoHoa3D A={[[4, 0, 1], [2, 3, 2], [1, 0, 4]]} />
+
+Minh hoạ thứ hai dùng chéo hoá để tính $A^kx_0$. Kéo $x_0$, tăng $k$, và quan sát thành phần theo trị riêng lớn hơn lấn át dần.
+
+<LuyThuaMaTran mau="markov" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="chéo hoá được">
+
+Ma trận $A \in M_n(\mathbb{K})$ gọi là **chéo hoá được** (trên $\mathbb{K}$) nếu nó đồng dạng với một ma trận chéo, tức là tồn tại $P$ khả nghịch và $D$ chéo sao cho $P^{-1}AP = D$. Phép biến đổi $f : V \to V$ chéo hoá được nếu có một cơ sở của $V$ để $[f]_B$ là ma trận chéo.
+
+</DinhNghia>
+
+<DinhLy tieu_de="chéo hoá được và vectơ riêng">
+
+$A \in M_n(\mathbb{K})$ chéo hoá được $\iff$ $A$ có $n$ vectơ riêng độc lập tuyến tính. Khi đó, nếu $p_1, \ldots, p_n$ là $n$ vectơ riêng độc lập với $Ap_j = \lambda_jp_j$, thì
+
+$$
+P = (p_1 \ p_2 \ \cdots \ p_n), \qquad P^{-1}AP = \operatorname{diag}(\lambda_1, \ldots, \lambda_n).
+$$
+
+</DinhLy>
+
+*Chứng minh.* Với $D = \operatorname{diag}(\lambda_1, \ldots, \lambda_n)$ và $P$ có các cột $p_j$, ta có
+
+$$
+AP = (Ap_1 \ \cdots \ Ap_n) \quad\text{và}\quad PD = (\lambda_1p_1 \ \cdots \ \lambda_np_n).
+$$
+
+Do đó $AP = PD$ $\iff$ $Ap_j = \lambda_jp_j$ với mọi $j$. Ngoài ra, $P$ khả nghịch $\iff$ các cột của nó độc lập tuyến tính. Ghép hai điều này: $P^{-1}AP = D$ với $P$ khả nghịch $\iff$ các cột của $P$ là $n$ vectơ riêng độc lập. $\square$
+
+<DinhLy tieu_de="vectơ riêng của các trị riêng khác nhau thì độc lập">
+
+Nếu $v_1, \ldots, v_k$ là các vectơ riêng ứng với các trị riêng **đôi một khác nhau** $\lambda_1, \ldots, \lambda_k$ thì $v_1, \ldots, v_k$ độc lập tuyến tính. Hệ quả: ma trận cấp $n$ có $n$ trị riêng phân biệt (trong $\mathbb{K}$) thì chéo hoá được.
+
+</DinhLy>
+
+*Chứng minh.* Quy nạp theo $k$. Với $k = 1$, đúng vì $v_1 \ne 0$. Giả sử khẳng định đúng với $k - 1$, và $c_1v_1 + \cdots + c_kv_k = 0$.
+
+Tác động $A$ vào hai vế được $\sum c_i\lambda_iv_i = 0$. Nhân hai vế của đẳng thức ban đầu với $\lambda_k$ được $\sum c_i\lambda_kv_i = 0$. Trừ hai đẳng thức:
+
+$$
+\sum_{i < k} c_i(\lambda_i - \lambda_k)v_i = 0.
+$$
+
+Theo giả thiết quy nạp, $c_i(\lambda_i - \lambda_k) = 0$ với mọi $i < k$. Vì $\lambda_i \ne \lambda_k$ nên $c_i = 0$ với mọi $i < k$. Còn lại $c_kv_k = 0$, mà $v_k \ne 0$, nên $c_k = 0$. $\square$
+
+Tổng quát hơn: nếu ghép các cơ sở của các không gian riêng khác nhau thì được một hệ độc lập tuyến tính (chứng minh tương tự).
+
+<DinhLy tieu_de="tiêu chuẩn chéo hoá">
+
+Với mỗi trị riêng $\lambda_0$: $1 \le \dim E(\lambda_0) \le$ bội đại số của $\lambda_0$. Ma trận $A$ chéo hoá được trên $\mathbb{K}$ khi và chỉ khi:
+
+1. đa thức đặc trưng có đủ $n$ nghiệm trong $\mathbb{K}$ (tính cả bội), và
+2. với **mọi** trị riêng, bội hình học $\dim E(\lambda)$ bằng bội đại số.
+
+</DinhLy>
+
+*Chứng minh bất đẳng thức.* Gọi $k = \dim E(\lambda_0)$. Lấy cơ sở $(v_1, \ldots, v_k)$ của $E(\lambda_0)$, rồi bổ sung thành một cơ sở $B$ của $\mathbb{K}^n$. Vì $Av_i = \lambda_0v_i$, ma trận của $x \mapsto Ax$ theo $B$ có dạng khối
+
+$$
+\begin{pmatrix} \lambda_0I_k & * \\ 0 & C \end{pmatrix}.
+$$
+
+Ma trận này đồng dạng với $A$, nên $P_A(\lambda) = (\lambda_0 - \lambda)^k\det(C - \lambda I)$. Do đó bội đại số của $\lambda_0$ ít nhất bằng $k$.
+
+*Chứng minh tiêu chuẩn.* Ghép cơ sở của các không gian riêng được một hệ độc lập gồm $\sum\dim E(\lambda_i)$ vectơ. Tổng này bằng $n$ khi và chỉ khi các bội hình học bằng các bội đại số và tổng các bội đại số bằng $n$. $\square$
+
+<CacBuoc>
+
+<Buoc>
+
+**Tính** $P_A(\lambda) = \det(A - \lambda I)$ và tìm mọi trị riêng cùng bội đại số. Nếu không đủ $n$ nghiệm trong $\mathbb{K}$ thì kết luận không chéo hoá được.
+
+</Buoc>
+
+<Buoc>
+
+**Với mỗi trị riêng** $\lambda_i$, tìm cơ sở của $E(\lambda_i)$ bằng cách giải $(A - \lambda_iI)x = 0$. Số chiều $\dim E(\lambda_i) = n - r(A - \lambda_iI)$. Nếu có một $\lambda_i$ mà số chiều này nhỏ hơn bội đại số thì kết luận không chéo hoá được.
+
+</Buoc>
+
+<Buoc>
+
+**Lập** $P$ có các cột là các vectơ cơ sở vừa tìm, và $D$ là ma trận chéo có các trị riêng xếp **theo đúng thứ tự cột** của $P$. Kiểm tra bằng $AP = PD$ (không cần tính $P^{-1}$).
+
+</Buoc>
+
+</CacBuoc>
+
+<HeQua tieu_de="luỹ thừa ma trận">
+
+Nếu $A = PDP^{-1}$ thì $A^k = PD^kP^{-1}$, với $D^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_n^k)$. Viết $x_0 = c_1p_1 + \cdots + c_np_n$ thì
+
+$$
+A^kx_0 = c_1\lambda_1^kp_1 + \cdots + c_n\lambda_n^kp_n.
+$$
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="chéo hoá ma trận 2×2 và tính Aᵏ">
+
+Chéo hoá $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \end{pmatrix}$ và tính $A^k$.
+
+**Bước 1.** Theo bài trước, $A$ có trị riêng $2$ và $3$, với $E(2) = \operatorname{span}\{(1, 1)\}$ và $E(3) = \operatorname{span}\{(2, 1)\}$. Hai trị riêng phân biệt nên $A$ chéo hoá được.
+
+**Bước 2.** $P = \begin{pmatrix} 1 & 2 \\ 1 & 1 \end{pmatrix}$, $D = \begin{pmatrix} 2 & 0 \\ 0 & 3 \end{pmatrix}$, $P^{-1} = \begin{pmatrix} -1 & 2 \\ 1 & -1 \end{pmatrix}$.
+
+**Bước 3.**
+
+$$
+A^k = P\begin{pmatrix} 2^k & 0 \\ 0 & 3^k \end{pmatrix}P^{-1} = \begin{pmatrix} 2 \cdot 3^k - 2^k & 2^{k+1} - 2 \cdot 3^k \\ 3^k - 2^k & 2^{k+1} - 3^k \end{pmatrix}.
+$$
+
+**Kiểm tra.** Với $k = 1$: $\begin{pmatrix} 6 - 2 & 4 - 6 \\ 3 - 2 & 4 - 3 \end{pmatrix} = A$. Với $k = 0$: $\begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I$.
+
+</ViDu>
+
+<ViDu tieu_de="trị riêng bội 2 vẫn chéo hoá được">
+
+Chéo hoá $A = \begin{pmatrix} 4 & 0 & 1 \\ 2 & 3 & 2 \\ 1 & 0 & 4 \end{pmatrix}$.
+
+**Bước 1.** Khai triển theo cột 2:
+
+$$
+P_A(\lambda) = (3 - \lambda)\big[(4 - \lambda)^2 - 1\big] = (3 - \lambda)^2(5 - \lambda).
+$$
+
+Trị riêng: $3$ (bội 2) và $5$ (bội 1).
+
+**Bước 2 ($\lambda = 3$).** $A - 3I = \begin{pmatrix} 1 & 0 & 1 \\ 2 & 0 & 2 \\ 1 & 0 & 1 \end{pmatrix}$ có hạng 1, hệ chỉ còn $x + z = 0$. Cơ sở của $E(3)$: $(0, 1, 0)$, $(-1, 0, 1)$. Bội hình học 2 bằng bội đại số.
+
+**Bước 3 ($\lambda = 5$).** $A - 5I = \begin{pmatrix} -1 & 0 & 1 \\ 2 & -2 & 2 \\ 1 & 0 & -1 \end{pmatrix}$ cho $x = z$ và $2x - 2y + 2z = 0$, tức $y = 2x$. $E(5) = \operatorname{span}\{(1, 2, 1)\}$.
+
+**Bước 4.**
+
+$$
+P = \begin{pmatrix} 0 & -1 & 1 \\ 1 & 0 & 2 \\ 0 & 1 & 1 \end{pmatrix}, \qquad D = \begin{pmatrix} 3 & 0 & 0 \\ 0 & 3 & 0 \\ 0 & 0 & 5 \end{pmatrix}.
+$$
+
+Kiểm tra: $\det P = 2 \ne 0$, và cột 3 cho $A(1, 2, 1)^T = (5, 10, 5)^T = 5(1, 2, 1)^T$.
+
+</ViDu>
+
+<ViDu tieu_de="không chéo hoá được">
+
+Xét $A = \begin{pmatrix} 3 & 1 & 0 \\ -1 & 1 & 0 \\ 0 & 0 & 2 \end{pmatrix}$.
+
+**Bước 1.** Khai triển theo hàng 3:
+
+$$
+P_A(\lambda) = (2 - \lambda)\big[(3 - \lambda)(1 - \lambda) + 1\big] = (2 - \lambda)(\lambda - 2)^2 = -(\lambda - 2)^3.
+$$
+
+Trị riêng duy nhất là $2$, bội đại số 3.
+
+**Bước 2.** $A - 2I = \begin{pmatrix} 1 & 1 & 0 \\ -1 & -1 & 0 \\ 0 & 0 & 0 \end{pmatrix}$ có hạng 1, nên $\dim E(2) = 2 < 3$.
+
+**Kết luận.** $A$ không chéo hoá được. Có thể thấy nhanh hơn: nếu $P^{-1}AP = D$ thì $D = 2I$, khi đó $A = P(2I)P^{-1} = 2I$, vô lý.
+
+</ViDu>
+
+<ViDu tieu_de="chuỗi Markov hai trạng thái">
+
+Mỗi năm, 20% khách hàng của hãng X chuyển sang hãng Y và 30% khách của Y chuyển sang X. Gọi $x_k = (a_k, b_k)$ là thị phần sau $k$ năm, khi đó
+
+$$
+x_{k+1} = Ax_k, \qquad A = \begin{pmatrix} 0{,}8 & 0{,}3 \\ 0{,}2 & 0{,}7 \end{pmatrix}.
+$$
+
+Ban đầu X chiếm toàn bộ thị trường, $x_0 = (1, 0)$. Tìm thị phần về lâu dài.
+
+**Bước 1.** $\operatorname{tr}A = 1{,}5$ và $\det A = 0{,}5$, nên $P_A(\lambda) = \lambda^2 - 1{,}5\lambda + 0{,}5 = (\lambda - 1)(\lambda - 0{,}5)$.
+
+**Bước 2.** $E(1)$: $-0{,}2x + 0{,}3y = 0$, vectơ riêng $(3, 2)$. $E(0{,}5)$: $0{,}3x + 0{,}3y = 0$, vectơ riêng $(1, -1)$.
+
+**Bước 3.** $x_0 = 0{,}2(3, 2) + 0{,}4(1, -1)$, nên
+
+$$
+x_k = 0{,}2(3, 2) + 0{,}4 \cdot 0{,}5^k(1, -1) \xrightarrow{k \to \infty} (0{,}6;\ 0{,}4).
+$$
+
+Về lâu dài, X giữ 60% thị phần, bất kể điểm xuất phát. Đây là **phân phối dừng**, tức vectơ riêng ứng với $\lambda = 1$ được chuẩn hoá để tổng toạ độ bằng 1. Kiểm tra: $A(0{,}6;\ 0{,}4)^T = (0{,}48 + 0{,}12;\ 0{,}12 + 0{,}28)^T = (0{,}6;\ 0{,}4)^T$.
+
+</ViDu>
+
+<ViDu tieu_de="công thức tổng quát của dãy Fibonacci">
+
+Dãy Fibonacci: $F_0 = 0$, $F_1 = 1$, $F_{n+1} = F_n + F_{n-1}$.
+
+**Bước 1 (viết dạng ma trận).** Đặt $u_n = (F_{n+1}, F_n)^T$. Khi đó $u_{n} = Au_{n-1}$ với $A = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$, nên $u_n = A^nu_0$ với $u_0 = (1, 0)^T$.
+
+**Bước 2.** $P_A(\lambda) = \lambda^2 - \lambda - 1$, có nghiệm $\varphi = \tfrac{1 + \sqrt{5}}{2}$ và $\psi = \tfrac{1 - \sqrt{5}}{2}$. Vectơ riêng: $(\varphi, 1)$ và $(\psi, 1)$, vì $A(\lambda, 1)^T = (\lambda + 1, \lambda)^T = \lambda(\lambda, 1)^T$ khi $\lambda^2 = \lambda + 1$.
+
+**Bước 3.** $u_0 = (1, 0) = \tfrac{1}{\sqrt{5}}\big[(\varphi, 1) - (\psi, 1)\big]$, vì $\varphi - \psi = \sqrt{5}$. Do đó
+
+$$
+u_n = \tfrac{1}{\sqrt{5}}\big[\varphi^n(\varphi, 1) - \psi^n(\psi, 1)\big], \qquad F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}.
+$$
+
+**Kiểm tra.** Với $n = 2$: $\varphi^2 - \psi^2 = (\varphi - \psi)(\varphi + \psi) = \sqrt{5} \cdot 1$, nên $F_2 = 1$. Vì $|\psi| < 1$, khi $n$ lớn thì $F_{n+1}/F_n \to \varphi \approx 1{,}618$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ma trận $A$ cấp 3 có ba trị riêng $1$, $2$, $5$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["A chéo hoá được", "A không chéo hoá được", "Chưa đủ thông tin để kết luận", "A chéo hoá được khi và chỉ khi A đối xứng"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Ba trị riêng đôi một khác nhau cho ba vectơ riêng độc lập tuyến tính (định lý về vectơ riêng của các trị riêng khác nhau).
+
+**Bước 2.** Ma trận cấp 3 có 3 vectơ riêng độc lập thì chéo hoá được, với $D = \operatorname{diag}(1, 2, 5)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $A = PDP^{-1}$ với $D = \begin{pmatrix} 2 & 0 \\ 0 & -1 \end{pmatrix}$. Tính $\det(A^3)$.
+
+<DapSo gia_tri="-8" />
+
+<LoiGiai>
+
+**Bước 1.** $A^3 = PD^3P^{-1}$ với $D^3 = \operatorname{diag}(8, -1)$.
+
+**Bước 2.** $\det(A^3) = \det D^3 = 8 \cdot (-1) = -8$. Cách khác: $(\det A)^3 = (-2)^3 = -8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Chéo hoá $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$: tìm $P$ khả nghịch và $D$ chéo với $P^{-1}AP = D$.
+
+<LoiGiai>
+
+**Bước 1.** $P_A(\lambda) = (\lambda - 3)(\lambda + 1)$, với $E(3) = \operatorname{span}\{(1, 1)\}$ và $E(-1) = \operatorname{span}\{(1, -1)\}$.
+
+**Bước 2.** $P = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, $D = \begin{pmatrix} 3 & 0 \\ 0 & -1 \end{pmatrix}$.
+
+**Kiểm tra.** $AP = \begin{pmatrix} 3 & -1 \\ 3 & 1 \end{pmatrix} = PD$. Nếu đổi thứ tự cột của $P$ thì phải đổi thứ tự trên đường chéo của $D$ tương ứng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Ma trận nào sau đây chéo hoá được trên $\mathbb{R}$?
+
+<TracNghiem lua_chon={["(1 1; 0 1) (hàng 1 là 1, 1; hàng 2 là 0, 1)", "(0 −1; 1 0)", "(1 1; 0 2)", "(3 1; −1 1)"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $\begin{pmatrix} 1 & 1 \\ 0 & 2 \end{pmatrix}$ là ma trận tam giác với hai trị riêng phân biệt $1$ và $2$, nên chéo hoá được.
+
+**Bước 2 (các phương án khác).**
+
+- $\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}$: $\lambda = 1$ kép, nhưng $E(1) = \operatorname{span}\{(1, 0)\}$ chỉ 1 chiều.
+- $\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$: $P(\lambda) = \lambda^2 + 1$ không có nghiệm thực.
+- $\begin{pmatrix} 3 & 1 \\ -1 & 1 \end{pmatrix}$: $P(\lambda) = (\lambda - 2)^2$, và $A - 2I = \begin{pmatrix} 1 & 1 \\ -1 & -1 \end{pmatrix}$ có hạng 1, nên $\dim E(2) = 1 < 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm $m$ để $A = \begin{pmatrix} 2 & 0 & 0 \\ m & 2 & 0 \\ 3 & 1 & 1 \end{pmatrix}$ chéo hoá được.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $A$ là ma trận tam giác dưới, nên $P_A(\lambda) = (2 - \lambda)^2(1 - \lambda)$. Trị riêng $2$ có bội đại số 2.
+
+**Bước 2.** $A - 2I = \begin{pmatrix} 0 & 0 & 0 \\ m & 0 & 0 \\ 3 & 1 & -1 \end{pmatrix}$. Nếu $m \ne 0$, hai hàng cuối không tỉ lệ nên hạng bằng 2, và $\dim E(2) = 1 < 2$. Nếu $m = 0$, hạng bằng 1 và $\dim E(2) = 2$.
+
+**Kết luận.** $A$ chéo hoá được $\iff m = 0$. (Trị riêng $1$ có bội 1 nên luôn thoả điều kiện.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chéo hoá $A = \begin{pmatrix} 2 & 0 & 0 \\ 1 & 2 & -1 \\ 1 & 0 & 1 \end{pmatrix}$ và tính $A^k$.
+
+<LoiGiai>
+
+**Bước 1.** Theo ví dụ 2 của bài Trị riêng và vectơ riêng:
+
+- $\lambda = 2$ có bội đại số 2, cơ sở của $E(2)$ là $(0, 1, 0)$, $(1, 0, 1)$;
+- $\lambda = 1$ có $E(1) = \operatorname{span}\{(0, 1, 1)\}$.
+
+Mọi bội hình học bằng bội đại số, nên $A$ chéo hoá được.
+
+**Bước 2.**
+
+$$
+P = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}, \quad D = \begin{pmatrix} 2 & 0 & 0 \\ 0 & 2 & 0 \\ 0 & 0 & 1 \end{pmatrix}, \quad P^{-1} = \begin{pmatrix} 1 & 1 & -1 \\ 1 & 0 & 0 \\ -1 & 0 & 1 \end{pmatrix}.
+$$
+
+**Bước 3.** $A^k = PD^kP^{-1}$, với $D^k = \operatorname{diag}(2^k, 2^k, 1)$. Tính $PD^k = \begin{pmatrix} 0 & 2^k & 0 \\ 2^k & 0 & 1 \\ 0 & 2^k & 1 \end{pmatrix}$, rồi
+
+$$
+A^k = \begin{pmatrix} 2^k & 0 & 0 \\ 2^k - 1 & 2^k & 1 - 2^k \\ 2^k - 1 & 0 & 1 \end{pmatrix}.
+$$
+
+**Kiểm tra.** Với $k = 1$, công thức cho lại đúng $A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Ma trận $A = \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & -3 & 3 \end{pmatrix}$ có chéo hoá được không?
+
+<LoiGiai>
+
+**Bước 1.** Khai triển $\det(A - \lambda I)$ theo hàng 1:
+
+$$
+-\lambda\big[-\lambda(3 - \lambda) + 3\big] - 1 \cdot (0 - 1) = -\lambda^3 + 3\lambda^2 - 3\lambda + 1 = -(\lambda - 1)^3.
+$$
+
+Trị riêng duy nhất là $1$, bội đại số 3.
+
+**Bước 2.** $A - I = \begin{pmatrix} -1 & 1 & 0 \\ 0 & -1 & 1 \\ 1 & -3 & 2 \end{pmatrix}$. Hai hàng đầu độc lập, và hàng 3 bằng $-h_1 + 2h_2$, nên hạng bằng 2. Do đó $\dim E(1) = 1 < 3$, với $E(1) = \operatorname{span}\{(1, 1, 1)\}$.
+
+**Kết luận.** $A$ không chéo hoá được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $A = \begin{pmatrix} 5 & -3 \\ 6 & -4 \end{pmatrix}$. Tính phần tử ở hàng 1, cột 1 của $A^{10}$.
+
+<DapSo gia_tri="2047" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{tr}A = 1$ và $\det A = -2$, nên $P_A(\lambda) = \lambda^2 - \lambda - 2 = (\lambda - 2)(\lambda + 1)$.
+
+**Bước 2.** $E(2)$: $3x - 3y = 0$, vectơ riêng $(1, 1)$. $E(-1)$: $6x - 3y = 0$, vectơ riêng $(1, 2)$.
+
+**Bước 3.** $P = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$, $P^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 1 \end{pmatrix}$, và
+
+$$
+A^n = P\begin{pmatrix} 2^n & 0 \\ 0 & (-1)^n \end{pmatrix}P^{-1} = \begin{pmatrix} 2^{n+1} - (-1)^n & (-1)^n - 2^n \\ 2^{n+1} - 2(-1)^n & 2(-1)^n - 2^n \end{pmatrix}.
+$$
+
+**Bước 4.** Với $n = 10$: $2^{11} - 1 = 2047$. Kiểm tra công thức với $n = 1$: $\begin{pmatrix} 4 + 1 & -1 - 2 \\ 4 + 2 & -2 - 2 \end{pmatrix} = A$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $A$ vuông cấp $n$ với $A^2 = A$. Chứng minh $A$ chéo hoá được và mọi trị riêng của $A$ thuộc $\{0, 1\}$.
+
+<LoiGiai>
+
+**Bước 1 (trị riêng).** Nếu $Av = \lambda v$ với $v \ne 0$ thì $\lambda v = Av = A^2v = \lambda^2v$. Do đó $\lambda^2 = \lambda$, tức $\lambda \in \{0, 1\}$.
+
+**Bước 2 (đủ vectơ riêng).** Theo bài tập 10 của bài Hạt nhân và ảnh, $\mathbb{K}^n = \operatorname{Ker}A \oplus \operatorname{Im}A$. Mọi $w = Av \in \operatorname{Im}A$ thoả $Aw = A^2v = Av = w$, nên $\operatorname{Im}A \subseteq E(1)$. Còn $\operatorname{Ker}A = E(0)$.
+
+**Bước 3.** Ghép một cơ sở của $\operatorname{Ker}A$ với một cơ sở của $\operatorname{Im}A$ được một cơ sở của $\mathbb{K}^n$ gồm toàn vectơ riêng. Vậy $A$ chéo hoá được, với $D = \operatorname{diag}(1, \ldots, 1, 0, \ldots, 0)$, trong đó có $r(A)$ số 1.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A$ chéo hoá được và $A^k = 0$ với một số nguyên dương $k$ nào đó. Chứng minh $A = 0$. Suy ra $\begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ không chéo hoá được.
+
+<LoiGiai>
+
+**Bước 1.** Viết $A = PDP^{-1}$. Khi đó $0 = A^k = PD^kP^{-1}$, nên $D^k = P^{-1}0P = 0$.
+
+**Bước 2.** $D^k = \operatorname{diag}(\lambda_1^k, \ldots, \lambda_n^k) = 0$, nên mọi $\lambda_i = 0$. Suy ra $D = 0$ và $A = P0P^{-1} = 0$.
+
+**Bước 3.** $N = \begin{pmatrix} 0 & 1 \\ 0 & 0 \end{pmatrix}$ thoả $N^2 = 0$ nhưng $N \ne 0$. Nếu $N$ chéo hoá được thì theo trên $N = 0$, vô lý. Vậy $N$ không chéo hoá được.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xếp trị riêng trong D không khớp thứ tự cột của P">
+
+Cột $j$ của $P$ là vectơ riêng ứng với phần tử chéo thứ $j$ của $D$. Đổi chỗ hai cột của $P$ mà không đổi $D$ thì $P^{-1}AP \ne D$. Luôn kiểm tra bằng $AP = PD$ từng cột.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng trị riêng bội thì không chéo hoá được">
+
+Trị riêng bội không cản trở chéo hoá. Điều quan trọng là bội hình học có bằng bội đại số hay không. Ví dụ 2 có trị riêng $3$ bội 2 nhưng vẫn chéo hoá được, và $2I$ có trị riêng bội 2 nhưng đã là ma trận chéo.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ lấy một vectơ riêng cho trị riêng bội">
+
+Với $\lambda$ có $\dim E(\lambda) = 2$, phải lấy **hai** vectơ độc lập của $E(\lambda)$ làm hai cột của $P$. Chỉ lấy một vectơ thì $P$ thiếu cột. Lấy hai vectơ tỉ lệ thì $P$ không khả nghịch.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm A = PDP⁻¹ với A = P⁻¹DP">
+
+Với $P$ có các cột là vectơ riêng: $P^{-1}AP = D$, tương đương $A = PDP^{-1}$ và $A^k = PD^kP^{-1}$. Viết $A^k = P^{-1}D^kP$ là sai, trừ khi $P$ lại là ma trận chuyển theo chiều ngược.
+
+</SaiLam>
