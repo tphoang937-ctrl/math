@@ -167,6 +167,8 @@ test.describe('điện thoại (390px)', () => {
       expect(top).toBeGreaterThanOrEqual(await dayThanhDinh(page));
       expect(top).toBeLessThan((await dayThanhDinh(page)) + 60);
     }).toPass();
+    // khi đọc, phần dính ở đỉnh chỉ còn thanh mục lục gọn (đầu trang nhiều dòng cuộn đi theo trang)
+    expect(await dayThanhDinh(page)).toBeLessThanOrEqual(56);
     // nút hiện tên mục đang đọc
     await expect(nut).toContainText('Bài tập');
     await expect(nav).toBeInViewport();
