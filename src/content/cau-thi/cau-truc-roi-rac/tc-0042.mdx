@@ -1,0 +1,26 @@
+---
+bai: [cau-truc-roi-rac/dem/nguyen-ly-chuong-bo-cau]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-009
+thu_tu: 5
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+Bên trong một tam giác đều có cạnh bằng 2, người ta đặt ngẫu nhiên 5 điểm. Sử dụng nguyên lý Dirichlet, chứng minh rằng luôn tồn tại ít nhất 2 điểm có khoảng cách không vượt quá 1.
+
+<LoiGiai>
+
+**Bước 1 (dựng "hộp").** Nối trung điểm ba cạnh của tam giác đều $T$ cạnh 2. Ba đường trung bình chia $T$ thành 4 tam giác đều cạnh 1 (tính cả biên), và 4 tam giác nhỏ này phủ kín $T$.
+
+**Bước 2 (xếp "vật").** Mỗi điểm trong 5 điểm thuộc ít nhất một tam giác nhỏ; điểm nằm trên cạnh chung thì gán cho một tam giác tuỳ ý trong các tam giác chứa nó. Như vậy 5 điểm được xếp vào 4 tam giác nhỏ.
+
+**Bước 3 (Dirichlet).** Vì $5 > 4$, có một tam giác nhỏ chứa ít nhất $\lceil 5/4 \rceil = 2$ điểm, gọi là $P, Q$.
+
+**Bước 4 (khoảng cách trong tam giác cạnh 1).** Ta chứng minh hai điểm bất kỳ trong một tam giác (kể cả biên) cách nhau không quá cạnh dài nhất. Với $P$ cố định, hàm $Q \mapsto |PQ|$ là hàm lồi, nên trên tam giác nó đạt giá trị lớn nhất tại một đỉnh $V$: $|PQ| \le |PV|$. Lặp lại lập luận với $V$ cố định và $P$ thay đổi: $|PV| \le |WV|$ với $W$ là một đỉnh nào đó. Mà khoảng cách giữa hai đỉnh của tam giác đều cạnh 1 là 0 hoặc 1. Vậy $|PQ| \le 1$.
+
+**Kết luận.** Luôn có hai điểm trong 5 điểm có khoảng cách không vượt quá 1.
+
+**Ghi chú.** Không thay được 5 bằng 4: đặt 4 điểm tại ba đỉnh và trọng tâm thì khoảng cách nhỏ nhất là $2/\sqrt3 \approx 1{,}15 > 1$. Số "hộp" (4) quyết định số điểm cần (5).
+
+</LoiGiai>

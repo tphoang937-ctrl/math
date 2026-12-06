@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/dem/bao-ham-loai-tru]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-013
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d2
+---
+
+Tìm số nghiệm nguyên của phương trình sau:
+
+$$
+x_1 + x_2 + x_3 = 12
+$$
+
+với $0 \le x_1 \le 3$; $0 \le x_2 \le 2$; $0 \le x_3 \le 5$.
+
+<LoiGiai>
+
+**Bước 1.** Gọi $U$ là tập nghiệm nguyên không âm của $x_1 + x_2 + x_3 = 12$: $|U| = C_{14}^{2} = 91$. Các tập vi phạm: $A_1: x_1 \ge 4$, $A_2: x_2 \ge 3$, $A_3: x_3 \ge 6$.
+
+**Bước 2.** Đếm từng số hạng (trừ cận dưới mới khỏi 12, rồi dùng $C_{m+2}^{2}$):
+
+- $|A_1|$: còn 8, $C_{10}^{2} = 45$; $|A_2|$: còn 9, $C_{11}^{2} = 55$; $|A_3|$: còn 6, $C_8^2 = 28$. Tổng $128$.
+- $|A_1 \cap A_2|$: còn 5, $C_7^2 = 21$; $|A_1 \cap A_3|$: còn 2, $C_4^2 = 6$; $|A_2 \cap A_3|$: còn 3, $C_5^2 = 10$. Tổng $37$.
+- $|A_1 \cap A_2 \cap A_3|$: còn $12 - 13 = -1 < 0$, bằng 0.
+
+**Bước 3.** $|A_1 \cup A_2 \cup A_3| = 128 - 37 + 0 = 91$, nên số nghiệm cần tìm là $91 - 91 = 0$.
+
+**Kiểm tra trực tiếp.** Với các cận đã cho, $x_1 + x_2 + x_3 \le 3 + 2 + 5 = 10 < 12$, nên phương trình không có nghiệm nào. Kết quả bù trừ khớp.
+
+**Kết luận.** Phương trình không có nghiệm nguyên nào thoả điều kiện (0 nghiệm).
+
+</LoiGiai>

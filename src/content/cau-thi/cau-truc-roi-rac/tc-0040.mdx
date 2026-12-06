@@ -1,0 +1,35 @@
+---
+bai: [cau-truc-roi-rac/dem/to-hop-lap]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 5
+diem: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2023-2024-hk1-d2
+---
+
+Cho phương trình $x_1 + x_2 + x_3 + x_4 + x_5 = 15$.
+
+a. Phương trình có bao nhiêu nghiệm nguyên không âm?
+
+b. Nếu $x_2 < 5$, phương trình có bao nhiêu nghiệm nguyên không âm?
+
+<LoiGiai>
+
+**Câu a.**
+
+**Bước 1.** Mỗi nghiệm nguyên không âm ứng với một dãy gồm 15 dấu sao và 4 vạch ngăn (5 ẩn cần 4 vạch): số sao trước vạch thứ nhất là $x_1$, giữa vạch thứ nhất và thứ hai là $x_2$, v.v.
+
+**Bước 2.** Dãy có $15 + 4 = 19$ vị trí, chọn 4 vị trí đặt vạch: $C_{19}^{4} = \dfrac{19 \cdot 18 \cdot 17 \cdot 16}{24} = 3876$ nghiệm.
+
+**Câu b.**
+
+**Bước 1.** Đếm phần bù: số nghiệm có $x_2 \ge 5$. Đặt $y_2 = x_2 - 5 \ge 0$, phương trình thành $x_1 + y_2 + x_3 + x_4 + x_5 = 10$, có $C_{14}^{4} = 1001$ nghiệm.
+
+**Bước 2.** Số nghiệm có $x_2 < 5$ là $3876 - 1001 = 2875$.
+
+**Kiểm tra bằng cách thứ hai.** Cố định $x_2 = t$ ($t = 0, \dots, 4$), bốn ẩn còn lại có tổng $15 - t$, số nghiệm $C_{18-t}^{3}$. Tổng: $C_{18}^3 + C_{17}^3 + C_{16}^3 + C_{15}^3 + C_{14}^3 = 816 + 680 + 560 + 455 + 364 = 2875$.
+
+**Kết luận.** a) 3876 nghiệm; b) 2875 nghiệm.
+
+</LoiGiai>

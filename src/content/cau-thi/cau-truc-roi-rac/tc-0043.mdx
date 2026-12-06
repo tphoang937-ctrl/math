@@ -1,0 +1,38 @@
+---
+bai: [cau-truc-roi-rac/dem/nguyen-ly-dem, cau-truc-roi-rac/dem/hoan-vi-to-hop]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-011
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2024-2025
+---
+
+Có tổng cộng bao nhiêu cách đi từ $O$ đến $B$ thông qua $A$ sao cho trên mỗi con đường ta chỉ đi từ trái sang phải?
+
+<figure class="hinh-de">
+<svg viewBox="0 0 360 300" width="100%" style={{ maxWidth: "360px" }} role="img" aria-label="Lưới hình thoi mở rộng từ O sang phải; A nằm ở cột thứ ba, cao hơn O một nấc; B ở cột thứ sáu, ngang O">
+<path d="M30 160L80 135M30 160L80 185M80 185L130 160M80 185L130 210M80 135L130 110M80 135L130 160M130 210L180 185M130 210L180 235M130 160L180 135M130 160L180 185M130 110L180 85M130 110L180 135M180 235L230 210M180 235L230 260M180 185L230 160M180 185L230 210M180 135L230 110M180 135L230 160M180 85L230 60M180 85L230 110M230 260L280 235M230 260L280 285M230 210L280 185M230 210L280 235M230 160L280 135M230 160L280 185M230 110L280 85M230 110L280 135M230 60L280 35M230 60L280 85M280 285L330 260M280 235L330 210M280 235L330 260M280 185L330 160M280 185L330 210M280 135L330 110M280 135L330 160M280 85L330 60M280 85L330 110M280 35L330 60" fill="none" stroke="currentColor" stroke-width="1.5" />
+<circle cx="30" cy="160" r="4" fill="currentColor" />
+<circle cx="180" cy="135" r="4" fill="currentColor" />
+<circle cx="330" cy="160" r="4" fill="currentColor" />
+<text x="12" y="165" fill="currentColor" font-style="italic">O</text>
+<text x="174" y="158" fill="currentColor" font-style="italic">A</text>
+<text x="340" y="165" fill="currentColor" font-style="italic">B</text>
+</svg>
+</figure>
+
+<LoiGiai>
+
+**Bước 1 (mô hình).** Mỗi bước đi theo một cạnh của lưới sang phải, hoặc chéo lên (ký hiệu $L$), hoặc chéo xuống ($X$). Gọi "nấc" là độ cao: bước $L$ tăng một nấc, bước $X$ giảm một nấc. Trên hình, $A$ cách $O$ ba bước và cao hơn $O$ một nấc; $B$ cách $O$ sáu bước và ngang $O$.
+
+**Bước 2 (từ $O$ đến $A$).** Gọi $l, x$ là số bước $L$, $X$: $l + x = 3$, $l - x = 1$, nên $l = 2$, $x = 1$. Một đường đi là một xâu gồm 2 chữ $L$ và 1 chữ $X$; chọn vị trí của chữ $X$: $C_3^1 = 3$ đường.
+
+**Bước 3 (từ $A$ đến $B$).** $l + x = 3$, $l - x = -1$, nên $l = 1$, $x = 2$: $C_3^1 = 3$ đường. Các đường này đều nằm trong lưới (không chạm biên phải trước khi tới $B$).
+
+**Bước 4 (quy tắc nhân).** Một đường từ $O$ đến $B$ qua $A$ là ghép một đường $O \to A$ với một đường $A \to B$, hai lựa chọn độc lập: $3 \cdot 3 = 9$ đường.
+
+**Kiểm tra.** Liệt kê theo xâu: $O \to A$ là $LLX, LXL, XLL$; $A \to B$ là $LXX, XLX, XXL$; ghép đủ $3 \times 3 = 9$ xâu dài 6, mỗi xâu có đúng 3 chữ $L$ (đúng vì $B$ ngang $O$).
+
+**Kết luận.** Có 9 cách đi từ $O$ đến $B$ qua $A$.
+
+</LoiGiai>

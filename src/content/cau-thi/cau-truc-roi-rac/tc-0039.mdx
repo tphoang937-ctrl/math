@@ -1,0 +1,35 @@
+---
+bai: [cau-truc-roi-rac/dem/hoan-vi-to-hop]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 2
+diem: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+---
+
+Cho tập hợp 10 số nguyên $X = \{1, 2, \dots, 9, 10\}$.
+
+a. Có bao nhiêu tập hợp con chứa 4 phần tử của $X$?
+
+b. Có bao nhiêu tập hợp con chứa 4 phần tử của $X$ mà phần tử bé nhất của mỗi tập hợp con là 3?
+
+<LoiGiai>
+
+**Câu a.**
+
+**Bước 1.** Tập con 4 phần tử của $X$ là tổ hợp chập 4 của 10 phần tử (không xét thứ tự).
+
+**Bước 2.** $C_{10}^{4} = \dfrac{10 \cdot 9 \cdot 8 \cdot 7}{4!} = \dfrac{5040}{24} = 210$.
+
+**Câu b.**
+
+**Bước 1.** Phần tử bé nhất là 3 khi và chỉ khi tập con chứa 3 và không chứa 1, 2.
+
+**Bước 2.** Ba phần tử còn lại lấy trong $\{4, 5, \dots, 10\}$, gồm 7 phần tử; mỗi cách chọn 3 số trong đó thêm số 3 cho đúng một tập thoả mãn và ngược lại.
+
+**Bước 3.** Số tập con là $C_7^3 = \dfrac{7 \cdot 6 \cdot 5}{6} = 35$.
+
+**Kết luận.** a) 210; b) 35.
+
+</LoiGiai>

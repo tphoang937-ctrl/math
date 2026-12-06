@@ -1,0 +1,43 @@
+---
+bai: [cau-truc-roi-rac/dem/hoan-vi-to-hop]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 4
+diem: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2022-2023-hk1-d2
+---
+
+Cho tập hợp 12 số nguyên $E = \{1, 2, \dots, 11, 12\}$.
+
+a. Có bao nhiêu tập hợp con chứa 6 phần tử của $E$?
+
+b. Có bao nhiêu tập hợp con chứa 6 phần tử của $E$ mà phần tử bé nhất của chúng là 4?
+
+<LoiGiai>
+
+**Câu a.**
+
+**Bước 1.** Một tập con 6 phần tử của $E$ là một cách chọn 6 phần tử trong 12 phần tử, không phân biệt thứ tự: đó là một tổ hợp chập 6 của 12.
+
+**Bước 2.** Số tập con là
+
+$$
+C_{12}^{6} = \frac{12!}{6!\,6!} = \frac{12 \cdot 11 \cdot 10 \cdot 9 \cdot 8 \cdot 7}{720} = \frac{665\,280}{720} = 924.
+$$
+
+**Câu b.**
+
+**Bước 1.** Phần tử bé nhất là 4 nghĩa là: tập con **chứa** 4, và **không chứa** 1, 2, 3.
+
+**Bước 2.** Vậy 5 phần tử còn lại phải lấy trong các số lớn hơn 4, tức là trong $\{5, 6, \dots, 12\}$, tập này có $12 - 4 = 8$ phần tử. Ngược lại, mọi cách chọn 5 số trong tập đó, thêm số 4, đều cho một tập con 6 phần tử có phần tử bé nhất là 4.
+
+**Bước 3.** Số tập con cần đếm là
+
+$$
+C_{8}^{5} = C_8^3 = \frac{8 \cdot 7 \cdot 6}{6} = 56.
+$$
+
+**Kết luận.** a) 924 tập con; b) 56 tập con.
+
+</LoiGiai>

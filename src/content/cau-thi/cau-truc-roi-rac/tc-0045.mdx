@@ -1,0 +1,60 @@
+---
+bai: [cau-truc-roi-rac/dem/bao-ham-loai-tru]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-012
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d1
+---
+
+a) Tìm số nghiệm nguyên của phương trình sau:
+
+$$
+x_1 + x_2 + x_3 = 10
+$$
+
+với $0 \le x_1 \le 2$; $0 \le x_2 \le 4$; $0 \le x_3 \le 6$.
+
+b) Tìm số nghiệm nguyên của phương trình sau:
+
+$$
+x_1 + x_2 + x_3 + x_4 = 20
+$$
+
+với $0 \le x_1 \le 3$; $x_2 \ge 2$; $x_3 > 4$.
+
+<LoiGiai>
+
+Số nghiệm nguyên không âm của $y_1 + \dots + y_k = m$ là $C_{m+k-1}^{k-1}$ (bằng 0 nếu $m < 0$).
+
+**Câu a.**
+
+**Bước 1.** Gọi $U$ là tập nghiệm nguyên không âm của $x_1 + x_2 + x_3 = 10$; $|U| = C_{12}^{2} = 66$. Gọi $A_1, A_2, A_3$ là tập các nghiệm vi phạm cận trên: $A_1: x_1 \ge 3$, $A_2: x_2 \ge 5$, $A_3: x_3 \ge 7$. Cần tìm $|U| - |A_1 \cup A_2 \cup A_3|$.
+
+**Bước 2.** Mỗi tập (hoặc giao) đếm bằng cách trừ cận dưới mới khỏi vế phải:
+
+- $|A_1|$: tổng còn $10 - 3 = 7$, có $C_9^2 = 36$; $|A_2|$: còn $5$, có $C_7^2 = 21$; $|A_3|$: còn $3$, có $C_5^2 = 10$.
+- $|A_1 \cap A_2|$: còn $10 - 3 - 5 = 2$, có $C_4^2 = 6$; $|A_1 \cap A_3|$: còn $0$, có $C_2^2 = 1$; $|A_2 \cap A_3|$: còn $-2 < 0$, có $0$.
+- $|A_1 \cap A_2 \cap A_3| = 0$.
+
+**Bước 3.** Theo nguyên lý bù trừ: $|A_1 \cup A_2 \cup A_3| = (36 + 21 + 10) - (6 + 1 + 0) + 0 = 60$.
+
+**Bước 4.** Số nghiệm cần tìm: $66 - 60 = 6$.
+
+**Kiểm tra bằng liệt kê.** $x_3 = 10 - x_1 - x_2 \le 6$ đòi $x_1 + x_2 \ge 4$. Với $x_1 = 0$: $x_2 = 4$; $x_1 = 1$: $x_2 \in \{3, 4\}$; $x_1 = 2$: $x_2 \in \{2, 3, 4\}$. Tổng $1 + 2 + 3 = 6$.
+
+**Câu b.**
+
+**Bước 1.** Đề không ghi điều kiện cho $x_4$; như ở câu a, hiểu là $x_4 \ge 0$ (nếu $x_4$ là số nguyên tuỳ ý thì có vô số nghiệm). Điều kiện $x_3 > 4$ với $x_3$ nguyên nghĩa là $x_3 \ge 5$.
+
+**Bước 2.** Đặt $y_2 = x_2 - 2$, $y_3 = x_3 - 5$: phương trình thành $x_1 + y_2 + y_3 + x_4 = 13$, các ẩn không âm, thêm $x_1 \le 3$.
+
+**Bước 3.** Không xét cận trên: $C_{16}^{3} = 560$ nghiệm. Vi phạm $x_1 \ge 4$: tổng còn $9$, có $C_{12}^{3} = 220$ nghiệm.
+
+**Bước 4.** Số nghiệm: $560 - 220 = 340$.
+
+**Kiểm tra.** Cố định $x_1 = t \in \{0,1,2,3\}$, ba ẩn còn lại có tổng $13 - t$: $C_{15}^2 + C_{14}^2 + C_{13}^2 + C_{12}^2 = 105 + 91 + 78 + 66 = 340$.
+
+**Kết luận.** a) 6 nghiệm; b) 340 nghiệm (với $x_4 \ge 0$).
+
+</LoiGiai>
