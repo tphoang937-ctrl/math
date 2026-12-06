@@ -21,6 +21,8 @@ import {
   kiemGreen,
   TRUONG_MAU,
   DUONG_MAU,
+  luoiMuiTen,
+  luoiGiaTri,
 } from '../../../src/components/tuong-tac/giai-tich-2/lib/truong-vecto';
 import {
   bienDichTruong3,
@@ -64,6 +66,30 @@ describe('trường vectơ 2D: div và rot bằng sai phân', () => {
       const F = bienDichTruong2(m.P, m.Q);
       expect(F(0.37, -0.81).every(Number.isFinite)).toBe(true);
     }
+  });
+});
+
+describe('lưới mũi tên và lưới màu để vẽ trường', () => {
+  it('lưới n × n mũi tên đặt ở tâm ô, mũi tên dài nhất bằng 0,8 cỡ ô, cùng hướng với F', () => {
+    const F = bienDichTruong2('x', 'y');
+    const ds = luoiMuiTen(F, [-2, 2], [-2, 2], 4);
+    expect(ds.length).toBe(16);
+    const dai = ds.map((m) => Math.hypot(m.q[0] - m.p[0], m.q[1] - m.p[1]));
+    expect(Math.max(...dai)).toBeCloseTo(0.8, 9);
+    const m = ds.find((d) => d.p[0] === 1.5 && d.p[1] === 0.5)!;
+    expect((m.q[1] - m.p[1]) / (m.q[0] - m.p[0])).toBeCloseTo(1 / 3, 9);
+    expect(m.doLon).toBeCloseTo(Math.hypot(1.5, 0.5), 9);
+  });
+  it('bỏ qua điểm trường không xác định (xoáy điểm tại gốc)', () => {
+    const F = bienDichTruong2('-y/(x^2+y^2)', 'x/(x^2+y^2)');
+    const ds = luoiMuiTen(F, [-1, 1], [-1, 1], 3);
+    expect(ds.length).toBe(8);
+  });
+  it('lưới giá trị: các ô với giá trị g tại tâm và giá trị tuyệt đối lớn nhất', () => {
+    const L = luoiGiaTri((x, y) => x + y, [0, 2], [0, 2], 2);
+    expect(L.o.length).toBe(4);
+    expect(L.o.find((c) => c.x[0] === 1 && c.y[0] === 1)!.v).toBeCloseTo(3, 12);
+    expect(L.maxAbs).toBeCloseTo(3, 12);
   });
 });
 
