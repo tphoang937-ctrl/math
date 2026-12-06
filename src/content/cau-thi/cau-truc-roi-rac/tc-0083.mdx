@@ -1,0 +1,44 @@
+---
+bai: [cau-truc-roi-rac/do-thi/duong-di-ngan-nhat]
+muc: thong-hieu
+bo_de: bo-007
+thu_tu: 8
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2024-2025-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+Cho đồ thị vô hướng có trọng số sau:
+
+<HinhDoThi
+  dinh={['A', 'B', 'C', 'D']}
+  canh={[['A', 'B', 1], ['A', 'B', 3], ['A', 'C', 6], ['B', 'C', 5], ['B', 'D', 4], ['B', 'D', 2], ['C', 'D', 7]]}
+  vi_tri={[[190, 30], [60, 130], [310, 130], [190, 235]]}
+  trong_so
+/>
+
+Mô tả các bước tìm đường đi ngắn nhất từ đỉnh $A$ đến đỉnh $D$.
+
+<LoiGiai>
+
+**Bước 0: chuẩn bị.** Mọi trọng số dương nên dùng được thuật toán Dijkstra. Giữa hai đỉnh có cạnh song song, đường đi ngắn nhất chỉ dùng cạnh nhẹ hơn: giữa $A$ và $B$ giữ cạnh $1$ (bỏ cạnh $3$), giữa $B$ và $D$ giữ cạnh $2$ (bỏ cạnh $4$). Mỗi đỉnh mang nhãn $(L, \mathrm{tr})$: độ dài đường tốt nhất đã biết và đỉnh đứng trước.
+
+**Bước 1: khởi tạo.** $L(A) = 0$; $L(B) = L(C) = L(D) = \infty$.
+
+**Bước 2: cố định $A$.** Nới lỏng các cạnh từ $A$: $L(B) = 0 + 1 = 1$, $\mathrm{tr}(B) = A$; $L(C) = 0 + 6 = 6$, $\mathrm{tr}(C) = A$.
+
+**Bước 3: cố định $B$** (nhãn $1$ nhỏ nhất trong $B, C, D$). Nới lỏng: $C$: $1 + 5 = 6$, không nhỏ hơn $6$ nên giữ nguyên; $D$: $1 + 2 = 3 < \infty$, đặt $L(D) = 3$, $\mathrm{tr}(D) = B$.
+
+**Bước 4: cố định $D$** (nhãn $3$ nhỏ hơn $L(C) = 6$). Đỉnh đích đã được cố định nên có thể dừng: $d(A, D) = 3$.
+
+| Bước | Cố định | $B$ | $C$ | $D$ |
+|---|---|---|---|---|
+| 1 | $A$ | $(1, A)$ | $(6, A)$ | $\infty$ |
+| 2 | $B$ | $*$ | $(6, A)$ | $(3, B)$ |
+| 3 | $D$ | — | $(6, A)$ | $*$ |
+
+**Bước 5: truy vết.** $D \leftarrow B \leftarrow A$: đường đi ngắn nhất là $A \to B \to D$ (dùng cạnh $A$–$B$ trọng số $1$ và cạnh $B$–$D$ trọng số $2$), độ dài $1 + 2 = 3$.
+
+**Kiểm tra bằng liệt kê** các đường đi sơ cấp từ $A$ tới $D$ (mỗi cặp cạnh song song lấy cạnh nhẹ): $A, B, D$: $3$; $A, C, D$: $6 + 7 = 13$; $A, B, C, D$: $1 + 5 + 7 = 13$; $A, C, B, D$: $6 + 5 + 2 = 13$. Nhỏ nhất là $3$.
+
+</LoiGiai>
