@@ -1,0 +1,489 @@
+---
+mo_ta: Sai số của tổng, hiệu, tích, thương, luỹ thừa; công thức tổng quát Δy ≈ Σ|∂f/∂xᵢ|Δxᵢ; hiện tượng mất chính xác khi trừ hai số gần nhau; bài toán ngược của lý thuyết sai số và nguyên lý ảnh hưởng đều.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 1, mục 1.3 Sai số tính toán, 1.3.1–1.3.4 (tr. 4–7)"
+  - tai_lieu: giai-tich-so-utc-so-gan-dung
+    vi_tri: "Phần sai số của phép toán và bài toán ngược"
+  - tai_lieu: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+    vi_tri: "Câu IV (Thực chiến)"
+  - tai_lieu: giai-tich-so-hcmute-tud-ck-2018-2019-hk1
+    vi_tri: "Câu 1 (Thực chiến)"
+  - tai_lieu: giai-tich-so-hcmute-tud-ck-2019-2020-hk1
+    vi_tri: "Câu 1 (Thực chiến)"
+cap_nhat: 2026-12-06
+---
+
+import LanTruyenSaiSo from '../../../../components/tuong-tac/giai-tich-so/LanTruyenSaiSo.tsx';
+
+## Trực giác
+
+Ta hiếm khi dùng một số đo một cách trực tiếp; thường ta đưa nó vào công thức: diện tích $S = xy$,
+gia tốc trọng trường $g = 4\pi^2 L / T^2$, độ lệch chuẩn của dữ liệu… Câu hỏi của bài: **nếu đầu vào
+sai một chút thì đầu ra sai bao nhiêu?**
+
+Ý tưởng then chốt đến từ đạo hàm: gần một điểm, hàm khả vi gần như tuyến tính,
+$f(x + h) \approx f(x) + f'(x)h$. Vậy sai số $h$ ở đầu vào bị **nhân với $|f'(x)|$** khi đi ra. Với
+nhiều biến, mỗi biến đóng góp phần của nó, và trong trường hợp xấu nhất các phần đó cộng dồn:
+$$
+\Delta_y \approx |f'_{x_1}|\Delta_{x_1} + |f'_{x_2}|\Delta_{x_2} + \dots
+$$
+
+Từ đó rút ra hai "luật" dễ nhớ: cộng trừ thì **sai số tuyệt đối** cộng lại; nhân chia thì **sai số
+tương đối** cộng lại. Và một cảnh báo quan trọng: trừ hai số gần bằng nhau thì sai số tuyệt đối vẫn
+nhỏ, nhưng kết quả cũng rất nhỏ, nên sai số tương đối bùng lên.
+
+Bài toán ngược cũng rất thực tế: muốn diện tích sai không quá $1\,\mathrm{m^2}$ thì phải mua thước
+chính xác đến đâu?
+
+## Minh hoạ tương tác
+
+Chọn phép tính, kéo $x$, $y$ và sai số $\Delta x$, $\Delta y$. Thanh trên là khoảng giá trị **thật**
+của kết quả khi $x, y$ chạy khắp các khoảng sai số; thanh dưới là khoảng $f \pm \Delta f$ theo công
+thức tuyến tính.
+
+- Với phép nhân và sai số nhỏ, hai thanh gần như trùng nhau: công thức tuyến tính rất tốt. Tăng
+  $\Delta x, \Delta y$ lên cỡ $1$ để thấy chúng bắt đầu lệch (phần bậc hai bị bỏ qua).
+- Chọn phép trừ, đặt $x = 10{,}01$, $y = 10$: sai số tương đối đầu vào chỉ $0{,}05\%$ mà kết quả sai tới
+  $100\%$.
+- Chọn phép chia và kéo $y$ gần $0$: chuyện gì xảy ra với sai số?
+
+<LanTruyenSaiSo client:visible phep="tru" x={10.01} y={10} dx={0.005} dy={0.005} />
+
+## Định nghĩa
+
+Bài toán: tính $y = f(x_1, \dots, x_n)$, trong đó chỉ biết các số gần đúng $x_i$ của giá trị đúng
+$x_i^*$ với sai số tuyệt đối $\Delta_{x_i}$ (tức $|x_i - x_i^*| \le \Delta_{x_i}$). Ta muốn một sai số
+tuyệt đối $\Delta_y$ của $y$.
+
+<DinhLy tieu_de="công thức tổng quát của sai số tính toán">
+
+Giả sử $f$ có các đạo hàm riêng liên tục trên hộp
+$D = \prod_i [x_i - \Delta_{x_i};\, x_i + \Delta_{x_i}]$. Khi đó
+
+$$
+|f(x_1^*, \dots, x_n^*) - f(x_1, \dots, x_n)| \le \sum_{i=1}^n \Big(\max_{D} |f'_{x_i}|\Big)\Delta_{x_i} .
+$$
+
+Khi các $\Delta_{x_i}$ đủ nhỏ, có thể thay $\max_D |f'_{x_i}|$ bằng giá trị tại điểm gần đúng, được
+công thức thường dùng
+
+$$
+\Delta_y \approx \sum_{i=1}^n \big|f'_{x_i}(x_1, \dots, x_n)\big|\,\Delta_{x_i},
+\qquad
+\delta_y = \frac{\Delta_y}{|y|} \approx \sum_{i=1}^n \Big|\frac{\partial}{\partial x_i}\ln|f|\Big|\,\Delta_{x_i} .
+$$
+
+</DinhLy>
+
+Bất đẳng thức đầu là chặt chẽ (chứng minh bằng định lý giá trị trung bình, bài tập 10). Công thức thứ
+hai là xấp xỉ bậc nhất: bỏ qua các số hạng cỡ $\Delta_{x_i}\Delta_{x_j}$. Trong đề thi và thực hành, ta
+dùng công thức thứ hai và làm tròn $\Delta_y$ **lên**.
+
+<HeQua tieu_de="sai số của các phép tính cơ bản">
+
+1. **Cộng, trừ.** $y = x_1 \pm x_2 \pm \dots \pm x_n$ thì $\Delta_y = \Delta_{x_1} + \dots + \Delta_{x_n}$
+   (đúng chính xác, không chỉ xấp xỉ).
+2. **Nhân, chia.** $y = \dfrac{x_1 \cdots x_p}{x_{p+1}\cdots x_n}$ (các $x_i \ne 0$) thì
+   $\delta_y \approx \delta_{x_1} + \dots + \delta_{x_n}$.
+3. **Luỹ thừa.** $y = x^\alpha$ thì $\delta_y \approx |\alpha|\,\delta_x$. Bình phương làm sai số tương
+   đối gấp đôi; khai căn bậc hai làm nó giảm một nửa; nghịch đảo giữ nguyên.
+4. **Hàm một biến.** $y = f(x)$ thì $\Delta_y \approx |f'(x)|\,\Delta_x$.
+
+</HeQua>
+
+Với hệ quả 2, lấy logarit: $\ln|y| = \sum_{i \le p}\ln|x_i| - \sum_{i > p}\ln|x_i|$, nên
+$\big|\partial \ln|y| / \partial x_i\big| = 1/|x_i|$, và công thức tổng quát cho
+$\delta_y \approx \sum \Delta_{x_i}/|x_i| = \sum \delta_{x_i}$.
+
+<LuuY tieu_de="mất chính xác khi trừ hai số gần nhau">
+
+Với $y = x_1 - x_2$: $\delta_y = \dfrac{\Delta_{x_1} + \Delta_{x_2}}{|x_1 - x_2|}$. Khi $x_1 \approx x_2$,
+mẫu số rất nhỏ nên $\delta_y$ có thể lớn hơn $\delta_{x_1}, \delta_{x_2}$ hàng nghìn lần. Quy tắc thực
+hành: **tránh công thức có hiệu của hai số gần nhau**, biến đổi công thức trước khi tính (bài sau sẽ
+học các cách biến đổi).
+
+</LuuY>
+
+<DinhNghia tieu_de="bài toán ngược và nguyên lý ảnh hưởng đều">
+
+**Bài toán ngược** của lý thuyết sai số: cho trước sai số cho phép $\Delta$ của $y = f(x_1, \dots, x_n)$,
+tìm các $\Delta_{x_i}$ sao cho $\sum_i |f'_{x_i}|\Delta_{x_i} \le \Delta$.
+
+Bài toán có vô số nghiệm. **Nguyên lý ảnh hưởng đều** chọn nghiệm trong đó mọi biến đóng góp như nhau:
+$|f'_{x_i}|\Delta_{x_i} = \Delta / n$, tức
+
+$$
+\Delta_{x_i} = \frac{\Delta}{n\,|f'_{x_i}|}, \qquad i = 1, \dots, n .
+$$
+
+Các $\Delta_{x_i}$ tìm được phải làm tròn **xuống** (để tổng vẫn $\le \Delta$).
+
+</DinhNghia>
+
+Phiên bản tương đối: nếu muốn $\delta_y \le \delta$ với $y$ là tích, thương thì chọn
+$\delta_{x_i} = \delta / n$.
+
+## Ví dụ
+
+<ViDu tieu_de="chu vi và diện tích một tấm bảng">
+
+Tấm bảng hình chữ nhật đo được $x = 3{,}25 \pm 0{,}01\,\mathrm{m}$, $y = 1{,}8 \pm 0{,}02\,\mathrm{m}$.
+Tính chu vi, diện tích và sai số; viết kết quả theo quy ước mọi chữ số đều chắc.
+
+**Lời giải.**
+
+*Chu vi.* $P = 2(x + y) = 10{,}1\,\mathrm{m}$. Đây là tổng nên
+$\Delta_P = 2(\Delta_x + \Delta_y) = 0{,}06$. So sánh: $0{,}06 \le 0{,}5$ (hàng đơn vị chắc),
+$0{,}06 > 0{,}05$ (hàng phần mười không chắc). Vậy $P = 10{,}1 \pm 0{,}06$; theo quy ước chữ số chắc
+viết $P \approx 10\,\mathrm{m}$ (sai số sau làm tròn $0{,}06 + 0{,}1 = 0{,}16 \le 0{,}5$).
+
+*Diện tích.* $S = xy = 5{,}85\,\mathrm{m^2}$. Đây là tích nên
+$$
+\delta_S \approx \frac{0{,}01}{3{,}25} + \frac{0{,}02}{1{,}8} \approx 0{,}00308 + 0{,}01112 = 0{,}0142,
+\qquad \Delta_S = 5{,}85 \cdot 0{,}0142 \approx 0{,}084 .
+$$
+$0{,}084 > 0{,}05$ nên chữ số $8$ (hàng phần mười) không chắc; chỉ chữ số $5$ chắc. Kết quả:
+$S = 5{,}85 \pm 0{,}084\,\mathrm{m^2}$, hoặc giữ một chữ số không chắc: $S \approx 5{,}9\,\mathrm{m^2}$.
+
+Nhận xét: chiều rộng $y$ có sai số tương đối lớn gấp gần 4 lần $x$ và chi phối sai số của $S$. Muốn
+$S$ chính xác hơn, đo lại $y$ chứ không phải $x$.
+
+</ViDu>
+
+<ViDu tieu_de="thể tích quả cầu khi π cũng là số gần đúng">
+
+Đo bán kính một quả cầu được $r = 2{,}15 \pm 0{,}005\,\mathrm{cm}$, lấy $\pi \approx 3{,}14$. Tính
+$V = \frac43\pi r^3$ và sai số.
+
+**Lời giải.** $\pi$ cũng là số gần đúng: $|\pi - 3{,}14| < 0{,}0016$, nên coi $\pi$ là một biến với
+$\Delta_\pi = 0{,}0016$ ($\frac43$ là số đúng). $V$ là tích nên
+$$
+\delta_V \approx \delta_\pi + 3\delta_r = \frac{0{,}0016}{3{,}14} + 3\cdot\frac{0{,}005}{2{,}15}
+\approx 0{,}00051 + 0{,}00698 = 0{,}00749 .
+$$
+$V = \frac43 \cdot 3{,}14 \cdot 2{,}15^3 \approx 41{,}609\,\mathrm{cm^3}$, $\Delta_V \approx 41{,}609 \cdot 0{,}00749
+\approx 0{,}312$. Vậy $V = 41{,}6 \pm 0{,}32\,\mathrm{cm^3}$ (đã cộng sai số làm tròn $0{,}009$).
+
+Thừa số $3$ trước $\delta_r$ là hệ quả của luỹ thừa bậc ba: sai số tương đối của bán kính bị nhân ba.
+
+</ViDu>
+
+<ViDu tieu_de="hiệu hai số gần nhau">
+
+Hai số đo $x = 5{,}2347$ và $y = 5{,}2311$, mọi chữ số đều chắc. Tính $z = x - y$ và sai số tương đối.
+
+**Lời giải.** Mọi chữ số chắc nên $\Delta_x = \Delta_y = 0{,}00005$; sai số tương đối của mỗi số chỉ
+khoảng $0{,}001\%$. Hiệu $z = 0{,}0036$, $\Delta_z = 0{,}0001$, nên
+$$
+\delta_z = \frac{0{,}0001}{0{,}0036} \approx 2{,}8\% .
+$$
+Sai số tương đối tăng gần $3000$ lần. $x, y$ có 5 chữ số chắc, còn $z = 0{,}0036$ chỉ còn 1 chữ số chắc
+(chữ số $3$, vì $0{,}0001 \le 0{,}0005$ nhưng $> 0{,}00005$).
+
+</ViDu>
+
+<ViDu tieu_de="bài toán ngược: đo hình nón cần chính xác đến đâu">
+
+Một khối hình nón có bán kính đáy $r \approx 3\,\mathrm{m}$, chiều cao $h \approx 4\,\mathrm{m}$
+($\pi$ lấy chính xác từ máy tính). Hỏi phải đo $r$, $h$ với sai số tuyệt đối bao nhiêu để thể tích
+$V = \frac13\pi r^2 h$ có sai số không quá $0{,}1\,\mathrm{m^3}$?
+
+**Lời giải.** Đạo hàm riêng tại $(3; 4)$:
+$$
+V'_r = \tfrac23 \pi r h = 8\pi \approx 25{,}133, \qquad V'_h = \tfrac13 \pi r^2 = 3\pi \approx 9{,}425 .
+$$
+Có $n = 2$ biến; nguyên lý ảnh hưởng đều cho
+$$
+\Delta_r = \frac{0{,}1}{2 \cdot 25{,}133} \approx 0{,}00199, \qquad \Delta_h = \frac{0{,}1}{2 \cdot 9{,}425} \approx 0{,}00531 .
+$$
+Làm tròn xuống: $\Delta_r \le 0{,}0019\,\mathrm{m}$ (khoảng 2 mm), $\Delta_h \le 0{,}0053\,\mathrm{m}$ (khoảng 5 mm).
+Kiểm tra: $25{,}133 \cdot 0{,}0019 + 9{,}425 \cdot 0{,}0053 \approx 0{,}0478 + 0{,}0500 = 0{,}0978 \le 0{,}1$.
+
+</ViDu>
+
+<ViDu tieu_de="sai số của giá trị hàm số">
+
+Biết $x = 0{,}5236 \pm 0{,}0005$ (xấp xỉ $\pi/6$). Đánh giá sai số của $y = \sin x$.
+
+**Lời giải.** $\Delta_y \approx |\cos x|\,\Delta_x = \cos(0{,}5236)\cdot 0{,}0005 \approx 0{,}866 \cdot 0{,}0005
+\approx 0{,}00044$. Với $y = \sin(0{,}5236) \approx 0{,}50000$, ta có $y = 0{,}5000 \pm 0{,}00044$: 3 chữ
+số chắc ($5, 0, 0$). Đạo hàm $|\cos x| < 1$ nên phép lấy sin làm sai số tuyệt đối **nhỏ đi** một chút.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $x = 1{,}25 \pm 0{,}005$; $y = 3{,}7 \pm 0{,}05$; $z = 0{,}014 \pm 0{,}0005$. Tìm sai số tuyệt đối
+của $u = x + y - z$.
+
+<DapSo gia_tri="0,0555" />
+
+<LoiGiai>
+
+**Bước 1.** $u$ là tổng đại số nên sai số tuyệt đối bằng tổng các sai số tuyệt đối (dấu trừ không làm
+sai số triệt tiêu).
+
+**Bước 2.** $\Delta_u = 0{,}005 + 0{,}05 + 0{,}0005 = 0{,}0555$.
+
+Nhận xét: $y$ có sai số lớn nhất và quyết định gần như toàn bộ $\Delta_u$; tính $x$, $z$ chính xác hơn
+cũng không cải thiện được bao nhiêu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Biết $\delta_x = 0{,}2\%$ và $\delta_y = 0{,}5\%$. Sai số tương đối của $u = x/y$ xấp xỉ bao nhiêu phần
+trăm? (Nhập số phần trăm.)
+
+<DapSo gia_tri="0,7" />
+
+<LoiGiai>
+
+**Bước 1.** Với tích và thương, sai số tương đối cộng lại (kể cả khi chia):
+$\delta_u \approx \delta_x + \delta_y$.
+
+**Bước 2.** $\delta_u \approx 0{,}2\% + 0{,}5\% = 0{,}7\%$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Biết $\delta_x = 0{,}4\%$. Sai số tương đối của $x^3$ là bao nhiêu phần trăm? Của $\sqrt{x}$ thì sao?
+(Nhập kết quả cho $x^3$.)
+
+<DapSo gia_tri="1,2" />
+
+<LoiGiai>
+
+**Bước 1.** Với $y = x^\alpha$: $\ln y = \alpha\ln x$, nên $\delta_y \approx |\alpha|\,\delta_x$.
+
+**Bước 2.** $\alpha = 3$: $\delta_{x^3} \approx 3 \cdot 0{,}4\% = 1{,}2\%$.
+
+**Bước 3.** $\alpha = \tfrac12$: $\delta_{\sqrt x} \approx 0{,}2\%$. Khai căn làm kết quả chính xác hơn
+(về tương đối), luỹ thừa làm kém đi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Đo bán kính một hình tròn được $r = 5{,}4 \pm 0{,}02\,\mathrm{cm}$ và lấy $\pi \approx 3{,}14$. Tính sai số
+tuyệt đối của diện tích $S = \pi r^2$ (có kể sai số của $\pi$, lấy $\Delta_\pi = 0{,}0016$).
+
+<DapSo gia_tri="0,725" sai_so={0.003} />
+
+<LoiGiai>
+
+**Bước 1.** $S = 3{,}14 \cdot 5{,}4^2 = 3{,}14 \cdot 29{,}16 \approx 91{,}562\,\mathrm{cm^2}$.
+
+**Bước 2.** $S$ là tích $\pi \cdot r \cdot r$, nên
+$\delta_S \approx \delta_\pi + 2\delta_r = \dfrac{0{,}0016}{3{,}14} + 2\cdot\dfrac{0{,}02}{5{,}4}
+\approx 0{,}00051 + 0{,}00741 = 0{,}00792$.
+
+**Bước 3.** $\Delta_S = |S|\,\delta_S \approx 91{,}562 \cdot 0{,}00792 \approx 0{,}725\,\mathrm{cm^2}$.
+Vậy $S = 91{,}56 \pm 0{,}73\,\mathrm{cm^2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Hai số $x = 1{,}0012$ và $y = 1{,}0001$ có mọi chữ số đều chắc. Tính sai số tương đối của $x - y$ (dạng
+số thập phân).
+
+<DapSo gia_tri="0,0909" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** Mọi chữ số chắc, chữ số cuối ở hàng $10^{-4}$, nên $\Delta_x = \Delta_y = 0{,}00005$.
+
+**Bước 2.** $x - y = 0{,}0011$ và $\Delta_{x-y} = 0{,}0001$.
+
+**Bước 3.** $\delta_{x - y} = \dfrac{0{,}0001}{0{,}0011} \approx 0{,}0909 = 9{,}09\%$, trong khi mỗi số
+ban đầu chỉ có sai số tương đối khoảng $0{,}005\%$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $x = 2{,}718 \pm 0{,}0003$. Tính $y = \ln x$, sai số tuyệt đối $\Delta_y$ và số chữ số chắc của $y$.
+(Nhập $\Delta_y$.)
+
+<DapSo gia_tri="0,00011" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1.** $y = \ln 2{,}718 \approx 0{,}999896$.
+
+**Bước 2.** $(\ln x)' = 1/x$ nên $\Delta_y \approx \dfrac{\Delta_x}{x} = \dfrac{0{,}0003}{2{,}718} \approx
+0{,}000110$. (Chú ý: sai số **tuyệt đối** của $\ln x$ bằng sai số **tương đối** của $x$.)
+
+**Bước 3.** Chữ số chắc của $0{,}999896$: hàng $10^{-3}$ có $0{,}0005 \ge 0{,}00011$, chắc; hàng $10^{-4}$
+có $0{,}00005 < 0{,}00011$, không chắc. Vậy $y$ có 3 chữ số chắc ($9, 9, 9$), viết $y \approx 0{,}9999$
+(giữ một chữ số không chắc).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một bể hình hộp chữ nhật có kích thước xấp xỉ $2\,\mathrm{m} \times 3\,\mathrm{m} \times 5\,\mathrm{m}$.
+Theo nguyên lý ảnh hưởng đều (phiên bản tương đối), phải đo cạnh dài $5\,\mathrm{m}$ với sai số tuyệt đối
+tối đa bao nhiêu mét để thể tích có sai số tương đối không quá $0{,}3\%$?
+
+<DapSo gia_tri="0,005" />
+
+<LoiGiai>
+
+**Bước 1.** $V = xyz$ là tích nên $\delta_V \approx \delta_x + \delta_y + \delta_z$. Cần
+$\delta_V \le 0{,}3\%$.
+
+**Bước 2.** Ảnh hưởng đều: $\delta_x = \delta_y = \delta_z = 0{,}3\% / 3 = 0{,}1\%$.
+
+**Bước 3.** Với cạnh $z = 5$: $\Delta_z = 5 \cdot 0{,}001 = 0{,}005\,\mathrm{m}$ (5 mm). Tương tự
+$\Delta_x = 0{,}002$, $\Delta_y = 0{,}003$. Cạnh dài được phép sai nhiều hơn (về tuyệt đối) vì điều kiện
+là trên sai số tương đối.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Gia tốc trọng trường được tính qua con lắc đơn: $g = \dfrac{4\pi^2 L}{T^2}$. Đo được
+$L = 1{,}000 \pm 0{,}002\,\mathrm{m}$ và chu kỳ $T = 2{,}006 \pm 0{,}004\,\mathrm{s}$ ($\pi$ coi là chính
+xác). Tính $g$ và $\Delta_g$. (Nhập $\Delta_g$.)
+
+<DapSo gia_tri="0,0588" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $g = \dfrac{4\pi^2 \cdot 1}{2{,}006^2} = \dfrac{39{,}478}{4{,}024} \approx 9{,}8107\,\mathrm{m/s^2}$.
+
+**Bước 2.** $g$ là tích–thương, $T$ ở mũ $2$, nên
+$\delta_g \approx \delta_L + 2\delta_T = \dfrac{0{,}002}{1} + 2\cdot\dfrac{0{,}004}{2{,}006} \approx 0{,}002
++ 0{,}00399 = 0{,}00599$.
+
+**Bước 3.** $\Delta_g \approx 9{,}8107 \cdot 0{,}00599 \approx 0{,}0588$. Vậy $g = 9{,}81 \pm 0{,}06\,\mathrm{m/s^2}$.
+
+Nhận xét: sai số của $T$ đóng góp gấp đôi sai số của $L$. Đó là lý do trong thí nghiệm người ta đo thời
+gian của nhiều chu kỳ rồi chia ra.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Có đẳng thức đúng $(\sqrt2 - 1)^6 = 99 - 70\sqrt2$. Thay $\sqrt2$ bằng $1{,}414$ (với
+$\Delta = 0{,}00022$) vào hai vế. Tính hai kết quả, đánh giá sai số của từng cách và cho biết nên dùng
+công thức nào. Giải thích bằng lý thuyết sai số.
+
+<LoiGiai>
+
+**Bước 1. Tính.** Vế trái: $(1{,}414 - 1)^6 = 0{,}414^6 \approx 0{,}0050350$. Vế phải:
+$99 - 70 \cdot 1{,}414 = 99 - 98{,}98 = 0{,}02$. Hai kết quả khác nhau tới 4 lần!
+
+**Bước 2. Sai số vế trái.** $f(t) = (t - 1)^6$, $f'(t) = 6(t-1)^5$:
+$\Delta \approx 6 \cdot 0{,}414^5 \cdot 0{,}00022 \approx 6 \cdot 0{,}01221 \cdot 0{,}00022 \approx 0{,}0000161$.
+Sai số tương đối $\approx 0{,}0000161 / 0{,}005035 \approx 0{,}32\%$.
+
+**Bước 3. Sai số vế phải.** $g(t) = 99 - 70t$, $g'(t) = -70$:
+$\Delta \approx 70 \cdot 0{,}00022 = 0{,}0154$. So với giá trị $0{,}02$ thì sai số tương đối khoảng $77\%$;
+so với giá trị đúng ($\approx 0{,}00505$) thì sai thực sự khoảng $300\%$.
+
+**Bước 4. Kết luận.** Dùng vế trái. Vế phải là hiệu của hai số gần nhau ($99$ và $98{,}98$) và hệ số
+$70$ khuếch đại sai số của $\sqrt2$; vế trái thì sai số $0{,}00022$ bị nhân với $6 \cdot 0{,}414^5 \approx 0{,}073$,
+tức là bị thu nhỏ. Kiểm tra với $\sqrt2 = 1{,}41421356\ldots$: giá trị đúng $\approx 0{,}0050506$; vế trái
+sai $0{,}0000156 \le 0{,}0000161$, vế phải sai $0{,}0149 \le 0{,}0154$: cả hai đánh giá đều đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh bất đẳng thức trong định lý công thức tổng quát: nếu $f$ có các đạo hàm riêng liên tục trên
+hộp $D$ chứa cả $x = (x_1, \dots, x_n)$ và $x^* = (x_1^*, \dots, x_n^*)$ thì
+$|f(x^*) - f(x)| \le \sum_i M_i \Delta_{x_i}$ với $M_i = \max_D |f'_{x_i}|$.
+
+<LoiGiai>
+
+**Bước 1. Đưa về một biến.** Đặt $\varphi(t) = f\big(x + t(x^* - x)\big)$, $t \in [0; 1]$. Hộp $D$ lồi
+nên đoạn thẳng nối $x$ và $x^*$ nằm trong $D$, do đó $\varphi$ xác định và khả vi liên tục trên $[0;1]$, với
+$$
+\varphi'(t) = \sum_{i=1}^n f'_{x_i}\big(x + t(x^*-x)\big)\,(x_i^* - x_i)
+$$
+(quy tắc đạo hàm hàm hợp).
+
+**Bước 2. Định lý Lagrange.** Có $\tau \in (0; 1)$ để
+$f(x^*) - f(x) = \varphi(1) - \varphi(0) = \varphi'(\tau)$.
+
+**Bước 3. Đánh giá.** Điểm $\xi = x + \tau(x^* - x)$ thuộc $D$, nên $|f'_{x_i}(\xi)| \le M_i$; và
+$|x_i^* - x_i| \le \Delta_{x_i}$. Theo bất đẳng thức tam giác
+$$
+|f(x^*) - f(x)| = \Big|\sum_i f'_{x_i}(\xi)(x_i^* - x_i)\Big| \le \sum_i M_i \Delta_{x_i} .
+$$
+
+**Nhận xét.** Công thức "thực hành" thay $M_i$ bằng $|f'_{x_i}(x)|$; vì $f'_{x_i}$ liên tục, khi hộp nhỏ
+thì hai số này gần nhau, sai khác cỡ $\Delta^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cộng sai số tương đối cho phép cộng, trừ">
+
+Với $x \pm y$ thì cộng **sai số tuyệt đối**; với $xy$, $x/y$ thì cộng **sai số tương đối**. Viết
+$\delta_{x+y} = \delta_x + \delta_y$ là sai (ví dụ $x - y$ với $x \approx y$ cho sai số tương đối lớn hơn
+nhiều so với $\delta_x + \delta_y$).
+
+</SaiLam>
+
+<SaiLam tieu_de="để sai số triệt tiêu">
+
+$\Delta_{x - y} = \Delta_x + \Delta_y$, không phải $\Delta_x - \Delta_y$: ta đánh giá trường hợp xấu nhất,
+khi hai sai số cùng làm kết quả lệch về một phía.
+
+</SaiLam>
+
+<SaiLam tieu_de="một biến xuất hiện nhiều lần">
+
+Với $f = \dfrac{x}{1 + x}$, không được coi tử và mẫu là hai số độc lập rồi cộng sai số tương đối
+($\delta \approx \delta_x + \delta_{1+x}$). Phải lấy đạo hàm theo chính biến $x$:
+$f'(x) = \dfrac{1}{(1+x)^2}$, $\Delta_f \approx \dfrac{\Delta_x}{(1+x)^2}$, nhỏ hơn nhiều.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên sai số của hằng số">
+
+$\pi \approx 3{,}14$, $g \approx 9{,}8$, $\sqrt2 \approx 1{,}41$ đều là số gần đúng. Nếu đề không nói "bỏ
+qua sai số của $\pi$" thì phải tính $\Delta_\pi$ (ví dụ $0{,}0016$ cho $3{,}14$).
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn sai lệch chiều trong bài toán ngược">
+
+Bài toán thuận: làm tròn $\Delta_y$ **lên**. Bài toán ngược: làm tròn các $\Delta_{x_i}$ cho phép
+**xuống**. Làm ngược lại thì kết luận "đủ chính xác" có thể sai.
+
+</SaiLam>
