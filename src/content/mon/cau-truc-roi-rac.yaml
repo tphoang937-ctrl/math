@@ -37,9 +37,9 @@ chuong:
     ten: Quan hệ
     do_kho: 2
     bai:
-      - { id: quan-he-hai-ngoi, ten: Quan hệ hai ngôi và các tính chất, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
-      - { id: quan-he-tuong-duong, ten: Quan hệ tương đương và phân hoạch, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi] }
-      - { id: quan-he-thu-tu, ten: Quan hệ thứ tự và biểu đồ Hasse, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi] }
+      - { id: quan-he-hai-ngoi, ten: Quan hệ hai ngôi và các tính chất, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop, cau-truc-roi-rac/tap-hop-anh-xa/anh-xa, cau-truc-roi-rac/dem/nguyen-ly-dem] }
+      - { id: quan-he-tuong-duong, ten: Quan hệ tương đương và phân hoạch, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi, cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
+      - { id: quan-he-thu-tu, ten: Quan hệ thứ tự và biểu đồ Hasse, do_kho: 2, tien_quyet: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi, cau-truc-roi-rac/dem/hoan-vi-to-hop] }
   - id: truy-hoi
     ten: Hệ thức truy hồi và hàm sinh
     do_kho: 2

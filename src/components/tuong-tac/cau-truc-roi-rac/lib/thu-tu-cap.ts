@@ -1,5 +1,5 @@
 /**
- * Một số quan hệ thứ tự hay gặp trong đề thi, trên số nguyên dương hoặc cặp số nguyên (chương Quan hệ):
+ * Một số quan hệ thứ tự hay gặp, trên số nguyên dương hoặc cặp số nguyên (chương Quan hệ):
  * chia hết; tích (a ≤ c và b ≤ d); (a ≤ c và b | d); từ điển. Phân tích một tập con hữu hạn A:
  * phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu (trong A) và sup, inf trong TẬP NỀN (có thể nằm ngoài A).
  * Có test: tests/unit/cau-truc-roi-rac/thu-tu-cap.test.ts.
@@ -84,6 +84,8 @@ const timThuTu = (id: string) => THU_TU.find((t) => t.id === id) ?? THU_TU[0]!;
 export function docPhanTu(
   src: string,
   kieu: KieuPhanTu,
+  /** id quan hệ thứ tự (THU_TU): "le-chia" xét trên ℕ* × ℕ* nên đòi a, b nguyên dương */
+  id?: string,
 ): { ds?: PhanTu[]; loi?: string } {
   let ds: PhanTu[];
   if (kieu === "so") {
@@ -105,6 +107,8 @@ export function docPhanTu(
       Number(m[2]),
     ]);
     if (!ds.length) return { loi: "Chưa có phần tử nào." };
+    if (id === "le-chia" && ds.some((x) => x.some((v) => v <= 0)))
+      return { loi: "Với quan hệ này (trên ℕ* × ℕ*), a, b phải là số nguyên dương." };
   }
   const khoa = ds.map((x) => x.join(","));
   const trung = khoa.find((k, i) => khoa.indexOf(k) !== i);
