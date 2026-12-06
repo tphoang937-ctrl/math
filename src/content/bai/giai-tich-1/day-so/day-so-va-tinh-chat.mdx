@@ -1,0 +1,375 @@
+---
+mo_ta: Dãy số cho bởi công thức và bởi hệ thức truy hồi; dãy tăng, giảm, đơn điệu, bị chặn; ba cách xét đơn điệu (hiệu, thương, hàm số) và quy nạp cho dãy truy hồi.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương II, §1 Dãy bị chặn (tr. 36–37) và §3 Dãy đơn điệu (tr. 51–55)"
+cap_nhat: 2026-12-06
+---
+
+import DonDieuBiChan from '../../../../components/mon/giai-tich-1/DonDieuBiChan.astro';
+
+## Trực giác
+
+Một dãy số là một danh sách vô hạn có thứ tự $a_1, a_2, a_3, \dots$: doanh thu từng tháng, giá trị hàm
+mất mát sau từng vòng lặp huấn luyện, số dư tài khoản sau mỗi kỳ tính lãi. Trước khi hỏi dãy "đi về
+đâu" (giới hạn, bài sau), ta hỏi hai câu đơn giản hơn:
+
+- **Dãy có đi một chiều không?** Hàm mất mát của thuật toán giảm dần đều sau mỗi vòng là một dãy
+  **giảm**. Dãy lúc lên lúc xuống là **không đơn điệu**.
+- **Dãy có bị kẹp trong một khoảng không?** Hàm mất mát luôn $\ge 0$: dãy **bị chặn dưới** bởi $0$.
+
+Hai tính chất này kết hợp lại rất mạnh: ở bài *Dãy đơn điệu, số e…* ta sẽ thấy dãy giảm và bị chặn
+dưới **chắc chắn hội tụ**. Đó là lý do đề thi hay hỏi "chứng minh dãy tăng và bị chặn trên".
+
+## Minh hoạ tương tác
+
+Chọn một dãy và kéo số số hạng. Điểm màu xanh lớn hơn số hạng liền trước, màu đỏ nhỏ hơn. Bảng bên
+dưới cho hiệu $a_{n+1} - a_n$ và thương $a_{n+1}/a_n$ của các số hạng đầu: so sánh dấu của hiệu với
+việc thương lớn hơn hay nhỏ hơn $1$. Hai đường đứt nét là cận trên đúng và cận dưới đúng.
+
+<DonDieuBiChan preset="gk26" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="dãy số">
+
+Một **dãy số** (thực) là một hàm $a: \mathbb{N} \to \mathbb{R}$, $n \mapsto a_n$. Ký hiệu $(a_n)$
+hoặc $(a_n)_{n \ge 1}$; $a_n$ là **số hạng tổng quát**. Dãy có thể cho bởi:
+
+- **công thức** của $a_n$ theo $n$, ví dụ $a_n = \dfrac{n}{n + 1}$;
+- **hệ thức truy hồi**: cho vài số hạng đầu và quy tắc tính $a_{n+1}$ từ các số hạng trước, ví dụ
+  $a_1 = 1$, $a_{n+1} = \sqrt{2 + a_n}$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="dãy đơn điệu">
+
+Dãy $(a_n)$ là
+
+- **tăng** nếu $a_n \le a_{n+1}$ với mọi $n$; **tăng ngặt** nếu $a_n < a_{n+1}$ với mọi $n$;
+- **giảm** nếu $a_n \ge a_{n+1}$ với mọi $n$; **giảm ngặt** nếu $a_n > a_{n+1}$ với mọi $n$;
+- **đơn điệu** nếu tăng hoặc giảm.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="dãy bị chặn">
+
+Dãy $(a_n)$ **bị chặn trên** nếu có $M$ với $a_n \le M$ mọi $n$; **bị chặn dưới** nếu có $m$ với
+$a_n \ge m$ mọi $n$; **bị chặn** nếu vừa bị chặn trên vừa bị chặn dưới, tương đương: có $K > 0$ với
+$|a_n| \le K$ mọi $n$. Nói cách khác, $(a_n)$ bị chặn khi tập giá trị $\{a_n \mid n \in \mathbb{N}\}$
+bị chặn (bài *Cận trên đúng và cận dưới đúng*).
+
+</DinhNghia>
+
+### Ba cách xét tính đơn điệu
+
+<TinhChat tieu_de="các dấu hiệu đơn điệu">
+
+1. **Xét hiệu:** nếu $a_{n+1} - a_n > 0$ với mọi $n$ thì dãy tăng ngặt; $< 0$ thì giảm ngặt.
+2. **Xét thương** (chỉ khi mọi $a_n > 0$): nếu $\dfrac{a_{n+1}}{a_n} > 1$ với mọi $n$ thì dãy tăng
+   ngặt; $< 1$ thì giảm ngặt. Thích hợp với dãy có tích, luỹ thừa, giai thừa.
+3. **Xét hàm số:** nếu $a_n = f(n)$ với $f$ tăng ngặt (giảm ngặt) trên $[1, +\infty)$ thì dãy tăng
+   ngặt (giảm ngặt). Muốn biết $f$ đơn điệu có thể biến đổi đại số, hoặc dùng đạo hàm (chương 4).
+
+Với **dãy truy hồi**, thường dùng **quy nạp**: chứng minh một bất đẳng thức đúng với $n = 1$ và
+"đúng với $n$ thì đúng với $n + 1$".
+
+</TinhChat>
+
+<LuuY tieu_de="điều ngược lại của cách 3 không đúng">
+
+Dãy $a_n = f(n)$ tăng không có nghĩa $f$ tăng trên $[1, +\infty)$: ví dụ $f(x) = x + \sin(2\pi x)$
+dao động, nhưng $f(n) = n$ tăng. Cách 3 chỉ dùng theo chiều "hàm đơn điệu ⇒ dãy đơn điệu".
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="xét hiệu">
+
+Xét tính đơn điệu và bị chặn của $a_n = \dfrac{n}{n^2 + 1}$.
+
+**Lời giải.** Tính hiệu, quy đồng:
+
+$$
+a_{n+1} - a_n = \frac{n + 1}{(n + 1)^2 + 1} - \frac{n}{n^2 + 1}
+= \frac{(n + 1)(n^2 + 1) - n\left(n^2 + 2n + 2\right)}{\left((n+1)^2 + 1\right)(n^2 + 1)}
+= \frac{1 - n - n^2}{\left((n+1)^2 + 1\right)(n^2 + 1)}.
+$$
+
+Với $n \ge 1$: $1 - n - n^2 \le -1 < 0$, mẫu dương, nên dãy **giảm ngặt**.
+
+Bị chặn: $a_n > 0$; và $n^2 + 1 \ge 2n$ (vì $(n - 1)^2 \ge 0$) nên $a_n \le \dfrac{n}{2n} = \dfrac12$.
+Vậy $0 < a_n \le \tfrac12$: dãy bị chặn. (Số $\tfrac12 = a_1$, khớp với dãy giảm.)
+
+</ViDu>
+
+<ViDu tieu_de="xét thương, và trường hợp không ngặt">
+
+Xét tính đơn điệu của $a_n = \dfrac{2^n}{n!}$.
+
+**Lời giải.** Mọi $a_n > 0$, xét thương:
+
+$$
+\frac{a_{n+1}}{a_n} = \frac{2^{n+1}}{(n + 1)!} \cdot \frac{n!}{2^n} = \frac{2}{n + 1}.
+$$
+
+- $n = 1$: thương $= 1$, tức $a_2 = a_1$ ($a_1 = 2$, $a_2 = \tfrac42 = 2$).
+- $n \ge 2$: thương $\le \tfrac23 < 1$, tức $a_{n+1} < a_n$.
+
+Kết luận: dãy **giảm** (không ngặt) với mọi $n$, và giảm ngặt kể từ $n = 2$. Bị chặn: $0 < a_n \le 2$.
+
+</ViDu>
+
+<ViDu tieu_de="xét hàm số">
+
+Chứng minh $a_n = \dfrac{3^n}{3^n + 2}$ tăng ngặt và bị chặn.
+
+**Lời giải.** Viết $a_n = \dfrac{(3^n + 2) - 2}{3^n + 2} = 1 - \dfrac{2}{3^n + 2}$.
+
+Xét $f(x) = 1 - \dfrac{2}{3^x + 2}$: $3^x$ tăng ngặt, nên $3^x + 2$ tăng ngặt và dương, $\dfrac{2}{3^x + 2}$
+giảm ngặt, và $f$ tăng ngặt. Do đó dãy tăng ngặt.
+
+Bị chặn: $0 < \dfrac{2}{3^n + 2} < 1$ nên $0 < a_n < 1$. Chính xác hơn, vì dãy tăng:
+$a_1 = \tfrac35 \le a_n < 1$.
+
+</ViDu>
+
+<ViDu tieu_de="dãy truy hồi: quy nạp">
+
+Cho $a_1 = 1$, $a_{n+1} = \sqrt{2 + a_n}$. Chứng minh dãy tăng ngặt và bị chặn trên bởi $2$.
+
+**Lời giải.**
+
+1. *Bị chặn trên bởi 2* (quy nạp theo $n$). $a_1 = 1 < 2$. Giả sử $a_n < 2$, thì
+   $a_{n+1} = \sqrt{2 + a_n} < \sqrt{4} = 2$. Vậy $a_n < 2$ mọi $n$. Cũng có $a_n > 0$ mọi $n$.
+2. *Tăng ngặt.* Vì $a_n > 0$ và $a_{n+1} > 0$:
+   $a_{n+1} > a_n \iff 2 + a_n > a_n^2 \iff (2 - a_n)(1 + a_n) > 0$, đúng vì $0 < a_n < 2$.
+
+Ba số hạng đầu: $1$; $\sqrt3 \approx 1{,}732$; $\sqrt{2 + \sqrt3} \approx 1{,}932$. Kết hợp với bài sau,
+dãy hội tụ, và giới hạn $L$ thoả $L = \sqrt{2 + L}$, tức $L = 2$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Viết bốn số hạng đầu của dãy $a_1 = 1$, $a_{n+1} = 2a_n + 1$, rồi dự đoán công thức của $a_n$.
+Nhập $a_4$.
+
+<DapSo gia_tri="15" />
+
+<LoiGiai>
+
+1. $a_1 = 1$, $a_2 = 2 \cdot 1 + 1 = 3$, $a_3 = 2 \cdot 3 + 1 = 7$, $a_4 = 2 \cdot 7 + 1 = 15$.
+2. Dự đoán $a_n = 2^n - 1$. Kiểm bằng quy nạp: $a_1 = 2 - 1 = 1$ đúng; nếu $a_n = 2^n - 1$ thì
+   $a_{n+1} = 2(2^n - 1) + 1 = 2^{n+1} - 1$.
+
+Đáp số: $a_4 = 15$, $a_n = 2^n - 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Dãy $a_n = 1 + \dfrac1n$ tăng hay giảm? Có bị chặn không?
+
+<LoiGiai>
+
+1. *Đơn điệu:* $a_{n+1} - a_n = \dfrac{1}{n+1} - \dfrac1n = -\dfrac{1}{n(n+1)} < 0$: dãy giảm ngặt.
+   Hiệu luôn âm với mọi $n \ge 1$, nên mỗi số hạng nhỏ hơn số hạng đứng trước nó.
+2. *Bị chặn dưới:* vì $\tfrac1n > 0$ nên $a_n > 1$ với mọi $n$.
+3. *Bị chặn trên:* dãy giảm nên mọi số hạng không vượt quá số hạng đầu, $a_n \le a_1 = 2$.
+4. Kết luận: $1 < a_n \le 2$, dãy giảm ngặt và bị chặn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Xét tính đơn điệu và bị chặn của $a_n = \dfrac{n + 1}{2n + 3}$.
+
+<LoiGiai>
+
+1. *Hiệu:*
+   $a_{n+1} - a_n = \dfrac{n + 2}{2n + 5} - \dfrac{n + 1}{2n + 3} = \dfrac{(n + 2)(2n + 3) - (n + 1)(2n + 5)}{(2n + 5)(2n + 3)}$.
+2. Tử số: $(2n^2 + 7n + 6) - (2n^2 + 7n + 5) = 1 > 0$. Mẫu dương. Vậy dãy **tăng ngặt**.
+3. *Bị chặn:* $a_n = \dfrac12 \cdot \dfrac{2n + 2}{2n + 3} < \dfrac12$; dãy tăng nên $a_n \ge a_1 = \dfrac25$.
+   Vậy $\tfrac25 \le a_n < \tfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh $a_n = \sqrt{n + 1} - \sqrt{n}$ giảm ngặt và bị chặn.
+
+<LoiGiai>
+
+1. *Nhân liên hợp:* $a_n = \dfrac{(n + 1) - n}{\sqrt{n + 1} + \sqrt n} = \dfrac{1}{\sqrt{n + 1} + \sqrt n}$.
+2. Mẫu $\sqrt{n + 1} + \sqrt n$ tăng ngặt theo $n$ và dương, nên $a_n$ giảm ngặt.
+3. *Bị chặn:* $a_n > 0$, và $a_n \le a_1 = \sqrt2 - 1$. Vậy $0 < a_n \le \sqrt2 - 1$.
+
+Lưu ý: xét hiệu trực tiếp $a_{n+1} - a_n$ với các căn rất rối; nhân liên hợp trước giúp thấy ngay.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $a_n = \dfrac{5^n}{n!}$. Dãy có đơn điệu không? Tìm số hạng lớn nhất của dãy.
+
+<LoiGiai>
+
+1. *Thương:* $\dfrac{a_{n+1}}{a_n} = \dfrac{5^{n+1}}{(n+1)!} \cdot \dfrac{n!}{5^n} = \dfrac{5}{n + 1}$.
+2. So sánh với $1$:
+   - $n \le 3$: $\tfrac{5}{n+1} > 1$, nên $a_1 < a_2 < a_3 < a_4$;
+   - $n = 4$: $\tfrac55 = 1$, nên $a_5 = a_4$;
+   - $n \ge 5$: $\tfrac{5}{n+1} < 1$, nên $a_5 > a_6 > a_7 > \dots$
+3. Dãy tăng rồi giảm: **không đơn điệu** (nhưng giảm kể từ $n = 4$).
+4. Lớn nhất: $a_4 = a_5 = \dfrac{5^4}{4!} = \dfrac{625}{24} \approx 26{,}04$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $a_n = \dfrac{n}{2^n}$. Xét tính đơn điệu, chứng minh dãy bị chặn và tìm $\max$ của tập
+$\{a_n \mid n \in \mathbb{N}\}$. Nhập giá trị lớn nhất.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+1. *Thương:* $\dfrac{a_{n+1}}{a_n} = \dfrac{n + 1}{2^{n+1}} \cdot \dfrac{2^n}{n} = \dfrac{n + 1}{2n}$.
+2. $\dfrac{n+1}{2n} \le 1 \iff n + 1 \le 2n \iff n \ge 1$, dấu bằng khi $n = 1$. Vậy $a_2 = a_1$ và
+   $a_{n+1} < a_n$ với $n \ge 2$: dãy **giảm** (giảm ngặt từ $n = 2$).
+3. *Bị chặn:* $0 < a_n \le a_1 = \tfrac12$.
+4. $\max = a_1 = a_2 = \tfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $a_1 = 1$, $a_{n+1} = \sqrt{6 + a_n}$. Chứng minh $(a_n)$ tăng ngặt và bị chặn trên bởi $3$.
+
+<LoiGiai>
+
+1. *Chặn trên (quy nạp):* $a_1 = 1 < 3$. Nếu $a_n < 3$ thì $a_{n+1} = \sqrt{6 + a_n} < \sqrt9 = 3$.
+   Hiển nhiên $a_n > 0$ mọi $n$.
+2. *Tăng ngặt:* vì hai vế dương,
+   $a_{n+1} > a_n \iff 6 + a_n > a_n^2 \iff a_n^2 - a_n - 6 < 0 \iff (a_n - 3)(a_n + 2) < 0$.
+3. Do $0 < a_n < 3$: $a_n - 3 < 0$, $a_n + 2 > 0$, tích âm. Vậy dãy tăng ngặt.
+
+Kiểm số: $a_2 = \sqrt7 \approx 2{,}646$, $a_3 = \sqrt{6 + \sqrt7} \approx 2{,}940$, đúng là tăng và $< 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $a_n = 1 + \dfrac{1}{2^2} + \dfrac{1}{3^2} + \dots + \dfrac{1}{n^2}$. Chứng minh $(a_n)$ tăng ngặt
+và $a_n < 2$ với mọi $n$.
+
+<LoiGiai>
+
+1. *Tăng ngặt:* $a_{n+1} - a_n = \dfrac{1}{(n + 1)^2} > 0$.
+2. *Chặn trên:* với $k \ge 2$, $\dfrac{1}{k^2} < \dfrac{1}{k(k - 1)} = \dfrac{1}{k - 1} - \dfrac1k$.
+3. Cộng các bất đẳng thức với $k = 2, \dots, n$ (tổng lồng nhau, các số hạng giữa triệt tiêu):
+   $$a_n < 1 + \left(1 - \frac12\right) + \left(\frac12 - \frac13\right) + \dots + \left(\frac{1}{n-1} - \frac1n\right) = 2 - \frac1n < 2.$$
+   Với $n = 1$: $a_1 = 1 < 2$ cũng đúng.
+
+(Ở chương 6 ta sẽ biết dãy này tiến về $\tfrac{\pi^2}{6} \approx 1{,}645$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $0 < a_1 < 1$ và $a_{n+1} = a_n(2 - a_n)$. Chứng minh $0 < a_n < 1$ với mọi $n$ và $(a_n)$ tăng ngặt.
+
+<LoiGiai>
+
+1. *Mẹo:* $1 - a_{n+1} = 1 - 2a_n + a_n^2 = (1 - a_n)^2$.
+2. *Quy nạp* cho $0 < 1 - a_n < 1$: đúng với $n = 1$. Nếu $0 < 1 - a_n < 1$ thì
+   $1 - a_{n+1} = (1 - a_n)^2 \in (0, 1)$. Vậy $0 < a_n < 1$ với mọi $n$.
+3. *Tăng ngặt:* $a_{n+1} - a_n = a_n(2 - a_n) - a_n = a_n(1 - a_n) > 0$ theo bước 2.
+
+Nhận xét: $1 - a_n = (1 - a_1)^{2^{n-1}}$, khoảng cách tới $1$ bị bình phương sau mỗi bước, nên dãy
+tiến về $1$ rất nhanh (đây là phép lặp Newton tìm nghịch đảo $1/c$ với $c = 1$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $H_n = 1 + \dfrac12 + \dfrac13 + \dots + \dfrac1n$. Chứng minh $H_{2^k} \ge 1 + \dfrac k2$ với mọi
+$k \in \mathbb{N}$, và suy ra $(H_n)$ tăng nhưng **không** bị chặn trên.
+
+<LoiGiai>
+
+1. *Nhóm số hạng:* với $j \ge 1$, nhóm $\dfrac{1}{2^{j-1} + 1} + \dots + \dfrac{1}{2^j}$ có $2^{j-1}$ số
+   hạng, mỗi số hạng $\ge \dfrac{1}{2^j}$, nên tổng nhóm $\ge 2^{j-1} \cdot \dfrac{1}{2^j} = \dfrac12$.
+2. $H_{2^k} = 1 + \sum_{j=1}^{k}(\text{nhóm } j) \ge 1 + \dfrac k2$.
+3. *Tăng:* $H_{n+1} - H_n = \dfrac{1}{n+1} > 0$.
+4. *Không bị chặn trên:* với $M$ bất kỳ, chọn $k > 2(M - 1)$ (Archimedes), khi đó
+   $H_{2^k} \ge 1 + \tfrac k2 > M$. Không có $M$ nào chặn trên được.
+
+So với bài 8: số hạng $\tfrac1n$ giảm về $0$ chậm hơn $\tfrac{1}{n^2}$ và tổng thì không bị chặn.
+Đây là chuỗi điều hoà (chương 6).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xét thương với dãy có số hạng âm">
+
+$\dfrac{a_{n+1}}{a_n} < 1$ chỉ suy ra $a_{n+1} < a_n$ khi $a_n > 0$. Với $a_n = -\tfrac1n$ (tăng):
+$\dfrac{a_{n+1}}{a_n} = \dfrac{n}{n+1} < 1$ nhưng $a_{n+1} > a_n$. Kiểm dấu trước khi xét thương.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận từ vài số hạng đầu">
+
+Bài 5 cho thấy $\tfrac{5^n}{n!}$ tăng ở bốn số hạng đầu rồi mới giảm. Bảng giá trị chỉ để **dự đoán**;
+kết luận phải dựa trên hiệu, thương hoặc hàm số cho **mọi** $n$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm 'bị chặn' với 'bị chặn một phía'">
+
+$a_n = n$ bị chặn dưới (bởi $1$) nhưng không bị chặn. "Bị chặn" nghĩa là có cả chặn trên lẫn chặn dưới.
+
+</SaiLam>
+
+<SaiLam tieu_de="quy nạp thiếu bước">
+
+Khi chứng minh dãy truy hồi bị chặn, phải kiểm cả bước cơ sở ($n = 1$) và dùng **giả thiết quy nạp**
+trong bước chuyển. Viết "$a_{n+1} = \sqrt{6 + a_n} < 3$" mà không nói vì sao $a_n < 3$ là lập luận vòng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tăng và tăng ngặt">
+
+Trong bài 6, $a_1 = a_2 = \tfrac12$ nên dãy **giảm** nhưng không giảm ngặt trên toàn bộ $\mathbb{N}$.
+Nếu đề hỏi "giảm ngặt" thì phải nói rõ là giảm ngặt kể từ $n = 2$.
+
+</SaiLam>
