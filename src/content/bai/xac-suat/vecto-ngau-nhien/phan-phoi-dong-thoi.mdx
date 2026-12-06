@@ -255,7 +255,7 @@ $f(x, y) = k$ trên tam giác $T = \{0 \le y \le x \le 1\}$, bằng 0 ngoài $T$
 
 **Biên.** $f_X(x) = \int_0^x 2\, dy = 2x$, $f_Y(y) = \int_y^1 2\, dx = 2(1 - y)$, đều trên $[0; 1]$. Không độc lập: giá là tam giác, không phải hình chữ nhật (chẳng hạn $f(0{,}1;\ 0{,}9) = 0$ nhưng $f_X(0{,}1) f_Y(0{,}9) = 0{,}04 > 0$).
 
-**Điều kiện.** Với $0 < x \le 1$: $f_{Y \mid X}(y \mid x) = \dfrac{2}{2x} = \dfrac1x$ trên $[0; x]$. Vậy biết $X = x$ thì $Y \sim U[0; x]$, $E(Y \mid X = x) = \dfrac x2$. Chẳng hạn $P(Y \le 0{,}5 \mid X = 0{,}8) = \dfrac{0{,}5}{0{,}8} = 0{,}625$.
+**Điều kiện.** Với $0 < x \le 1$: $f_{Y \mid X}(y \mid x) = \frac{2}{2x} = \frac1x$ trên $[0; x]$. Vậy biết $X = x$ thì $Y \sim U[0; x]$, $E(Y \mid X = x) = \frac x2$. Chẳng hạn $P(Y \le 0{,}5 \mid X = 0{,}8) = \frac{0{,}5}{0{,}8} = 0{,}625$.
 
 **Một xác suất.** $P(X + Y \le 1)$: miền là tam giác đỉnh $(0, 0)$, $(1, 0)$, $\left(\tfrac12, \tfrac12\right)$, diện tích $\tfrac14$, nên xác suất $= 2 \cdot \tfrac14 = \tfrac12$.
 
@@ -371,7 +371,7 @@ $$
 \int_0^1\!\int_0^2 c\, x y^2\, dy\, dx = c \int_0^1 x\, dx \int_0^2 y^2\, dy = c \cdot \frac12 \cdot \frac83 = \frac{4c}{3} .
 $$
 
-**Bước 2.** $\dfrac{4c}{3} = 1$ nên $c = \dfrac34$.
+**Bước 2.** $\frac{4c}{3} = 1$ nên $c = \frac34$.
 
 </LoiGiai>
 
@@ -479,7 +479,7 @@ Giả sử $(X, Y)$ có mật độ $f(x, y) = g(x) h(y)$ với $g, h \ge 0$ là
 
 **Bước 1 – hằng số.** Đặt $G = \int_{\mathbb R} g$, $H = \int_{\mathbb R} h$. Theo Fubini, $1 = \iint g(x) h(y)\, dx\, dy = GH$, nên $G, H > 0$ và $GH = 1$.
 
-**Bước 2 – biên.** $f_X(x) = \int g(x) h(y)\, dy = g(x) H = \dfrac{g(x)}{G}$, tương tự $f_Y(y) = \dfrac{h(y)}{H}$.
+**Bước 2 – biên.** $f_X(x) = \int g(x) h(y)\, dy = g(x) H = \frac{g(x)}{G}$, tương tự $f_Y(y) = \frac{h(y)}{H}$.
 
 **Bước 3 – độc lập.** $f_X(x) f_Y(y) = \dfrac{g(x) h(y)}{GH} = g(x) h(y) = f(x, y)$ với mọi $(x, y)$. Theo tiêu chuẩn độc lập cho mật độ, $X, Y$ độc lập.
 
