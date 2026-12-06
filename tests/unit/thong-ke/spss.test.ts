@@ -1,6 +1,6 @@
 /** Dựng bảng kết quả kiểu SPSS từ số liệu tóm tắt (src/components/tuong-tac/thong-ke/lib/spss.ts). */
 import { describe, expect, it } from 'vitest';
-import { soSpss, sigSpss, bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, bangCrosstabs, bangMannWhitney, bangWilcoxon, bangKruskal } from '../../../src/components/tuong-tac/thong-ke/lib/spss';
+import { soSpss, sigSpss, bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, bangCrosstabs, bangMannWhitney, bangWilcoxon, bangKruskal, bangCorrelations, bangRegression } from '../../../src/components/tuong-tac/thong-ke/lib/spss';
 
 const o = (b: ReturnType<typeof bangOneSample>, bang: number, hang: number, cot: number) => b.bang[bang]!.hang[hang]!.o[cot];
 
@@ -147,5 +147,39 @@ describe('bảng phi tham số', () => {
     const b = bangKruskal({ ten: 'Y', nhom: [{ ten: 'A', x: [1, 2, 3, 4, 10] }, { ten: 'B', x: [2, 3, 3, 4, 5] }, { ten: 'C', x: [5, 6, 8, 9, 12] }] });
     expect(gts(b, 0, 2)).toEqual(['5', '12.10']);
     expect(b.bang[1]!.hang.map((h) => h.o[0]?.gt)).toEqual(['6.385', '2', '.041']);
+  });
+});
+
+describe('bảng tương quan và hồi quy', () => {
+  const x = [1, 2, 3, 4, 5, 6, 7, 8];
+  const y = [52, 55, 61, 60, 68, 70, 75, 79];
+  it('Correlations: ma trận đối xứng, ** khi Sig. < 0,01', () => {
+    const b = bangCorrelations({ ten_x: 'Giờ học', ten_y: 'Điểm', x, y });
+    const t = b.bang[0]!;
+    expect(t.cot).toEqual(['Giờ học', 'Điểm']);
+    expect(t.hang.map((h) => h.nhan)).toEqual([
+      ['Giờ học', 'Pearson Correlation'], ['', 'Sig. (2-tailed)'], ['', 'N'],
+      ['Điểm', 'Pearson Correlation'], ['', 'Sig. (2-tailed)'], ['', 'N'],
+    ]);
+    expect(gts(b, 0, 0)).toEqual(['1', '.988**']);
+    expect(gts(b, 0, 1)).toEqual(['', '.000']);
+    expect(gts(b, 0, 2)).toEqual(['8', '8']);
+    expect(gts(b, 0, 3)).toEqual(['.988**', '1']);
+    expect(t.chu_thich?.[0]).toBe('**. Correlation is significant at the 0.01 level (2-tailed).');
+  });
+  it('Regression: Model Summary, ANOVA, Coefficients', () => {
+    const b = bangRegression({ ten_x: 'Giờ học', ten_y: 'Điểm', x, y });
+    expect(b.bang.map((t) => t.tieu_de)).toEqual(['Model Summary', 'ANOVAᵃ', 'Coefficientsᵃ']);
+    expect(gts(b, 0, 0)).toEqual(['.988ᵃ', '.976', '.972', '1.58865']);
+    expect(b.bang[0]!.chu_thich?.[0]).toBe('a. Predictors: (Constant), Giờ học');
+    expect(b.bang[1]!.hang.map((h) => h.nhan[1])).toEqual(['Regression', 'Residual', 'Total']);
+    expect(gts(b, 1, 0)).toEqual(['624.857', '1', '624.857', '247.585', '.000ᵇ']);
+    expect(gts(b, 1, 1)).toEqual(['15.143', '6', '2.524', '', '']);
+    expect(gts(b, 1, 2)).toEqual(['640.000', '7', '', '', '']);
+    expect(b.bang[1]!.chu_thich).toEqual(['a. Dependent Variable: Điểm', 'b. Predictors: (Constant), Giờ học']);
+    expect(b.bang[2]!.hang.map((h) => h.nhan[1])).toEqual(['(Constant)', 'Giờ học']);
+    expect(gts(b, 2, 0)).toEqual(['47.643', '1.238', '', '38.488', '.000']);
+    expect(gts(b, 2, 1)).toEqual(['3.857', '.245', '.988', '15.735', '.000']);
+    expect(b.giai_thich['b1']?.thay_so).toContain('3{,}857');
   });
 });

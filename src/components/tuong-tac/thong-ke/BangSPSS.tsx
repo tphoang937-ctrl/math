@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Demo, Tex } from '../core';
-import { bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, bangCrosstabs, bangMannWhitney, bangWilcoxon, bangKruskal, type KetQuaSpss, type BangSpss } from './lib/spss';
+import { bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, bangCrosstabs, bangMannWhitney, bangWilcoxon, bangKruskal, bangCorrelations, bangRegression, type KetQuaSpss, type BangSpss } from './lib/spss';
 import './thong-ke.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
@@ -14,6 +14,8 @@ const MAU: Record<string, (so_lieu: any) => KetQuaSpss> = {
   'mann-whitney': bangMannWhitney,
   wilcoxon: bangWilcoxon,
   kruskal: bangKruskal,
+  correlations: bangCorrelations,
+  regression: bangRegression,
 };
 
 export interface BangSPSSProps {
