@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/tich-phan-lebesgue]
+muc: van-dung
+nguon_noi_bo: giai-tich-thuc-de-do-do-5
+---
+
+Cho $a, b \in \mathbb{R}$, $a < b$. Cho
+
+$$
+f(x) = \begin{cases} 3x + 2 & x \in \mathbb{Q}, \\ x^2 & x \in \mathbb{R} \setminus \mathbb{Q}. \end{cases}
+$$
+
+(a) Chứng minh hàm $f$ không khả tích Riemann trên $(a, b)$.
+
+(b) Chứng minh hàm $f$ khả tích Lebesgue trên khoảng $(a, b)$. Tính $\int_{(a, b)} f(x)\,dm(x)$.
+
+<LoiGiai>
+
+**(a) Bước 1.** Đặt $h(x) = x^2 - (3x + 2)$, liên tục, chỉ bằng $0$ tại hai điểm $\frac{3 \pm \sqrt{17}}{2}$. $f$ bị chặn trên $[a, b]$.
+
+**(a) Bước 2.** Trên một đoạn con $I$ bất kỳ của phân hoạch, với mỗi $x \in I$ có dãy hữu tỉ và dãy vô tỉ trong $I$ tiến về $x$, cho các giá trị của $f$ tiến về $3x + 2$ và về $x^2$. Do đó $\sup_I f - \inf_I f \ge |h(x)|$ với mọi $x \in I$, tức $\sup_I f - \inf_I f \ge \sup_I |h|$.
+
+**(a) Bước 3.** Với mọi phân hoạch $P$, tổng trên trừ tổng dưới của $f$ không nhỏ hơn tổng trên Darboux của $|h|$, mà tổng này $\ge \int_a^b |h(x)|\,dx$. Vì $|h|$ liên tục, không âm và chỉ bằng $0$ tại tối đa hai điểm, $\int_a^b |h| = c > 0$. Hiệu tổng trên và tổng dưới luôn $\ge c$, không tiến về $0$: $f$ không khả tích Riemann.
+
+**(b) Bước 1.** $f = x^2$ ngoài tập $\mathbb{Q}$ có độ đo Lebesgue $0$, nên $f = x^2$ hầu khắp nơi; $x^2$ liên tục, bị chặn trên khoảng bị chặn nên khả tích, kéo theo $f$ khả tích Lebesgue trên $(a, b)$.
+
+**(b) Bước 2.** Tích phân không đổi khi sửa hàm trên tập độ đo $0$:
+
+$$
+\int_{(a, b)} f\,dm = \int_a^b x^2\,dx = \frac{b^3 - a^3}{3} .
+$$
+
+</LoiGiai>

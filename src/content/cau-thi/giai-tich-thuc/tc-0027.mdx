@@ -1,0 +1,22 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/dinh-ly-hoi-tu]
+muc: van-dung
+bo_de: bo-005
+thu_tu: 5
+diem: 2
+nguon_noi_bo: giai-tich-thuc-de-do-do-4
+---
+
+Đặt hàm $F(\theta) = \int_0^\infty e^{-x}\sin\left(\theta\sqrt x\right) dx$. Chứng minh hàm $F$ liên tục theo biến $\theta \in \mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1 (có nghĩa).** Với mỗi $\theta$, hàm $x \mapsto e^{-x}\sin(\theta\sqrt x)$ liên tục trên $[0, \infty)$ nên đo được, và $\left|e^{-x}\sin(\theta\sqrt x)\right| \le e^{-x}$ với $\int_0^\infty e^{-x}dx = 1$: khả tích Lebesgue, $F(\theta)$ xác định.
+
+**Bước 2 (liên tục theo tham số).** Với mỗi $x \ge 0$ cố định, $\theta \mapsto e^{-x}\sin(\theta\sqrt x)$ liên tục.
+
+**Bước 3 (hàm chặn chung).** $g(x) = e^{-x}$ khả tích và chặn hàm dưới dấu tích phân với **mọi** $\theta$.
+
+**Bước 4 (hội tụ bị chặn).** Cho $\theta_n \to \theta_0$. Đặt $f_n(x) = e^{-x}\sin(\theta_n\sqrt x)$: $f_n(x) \to e^{-x}\sin(\theta_0\sqrt x)$ và $|f_n| \le g$. Theo định lý hội tụ bị chặn $F(\theta_n) \to F(\theta_0)$. Đúng với mọi dãy $\theta_n \to \theta_0$, nên $F$ liên tục tại $\theta_0$, với mọi $\theta_0 \in \mathbb{R}$.
+
+</LoiGiai>

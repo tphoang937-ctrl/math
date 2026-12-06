@@ -1,0 +1,17 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: nhan-biet
+nguon_noi_bo: giai-tich-thuc-de-do-do-6
+---
+
+Cho không gian đo $(X, \mathcal{M}, \mu)$. Cho $\mu(X) = 10$. Cho $A_1, A_2, A_3 \in \mathcal{M}$ với $\mu(A_i) = i$. Giả sử $A_i \cap A_j = \varnothing$ $(i \ne j)$. Tìm $\mu\left(\bigcap_{i=1}^3 A_i^c\right)$.
+
+<LoiGiai>
+
+**Bước 1 (De Morgan).** $\bigcap_{i=1}^3 A_i^c = X \setminus (A_1 \cup A_2 \cup A_3)$.
+
+**Bước 2 (cộng tính).** Các $A_i$ rời nhau: $\mu(A_1 \cup A_2 \cup A_3) = 1 + 2 + 3 = 6$.
+
+**Bước 3 (phần bù).** $\mu(X) = 10$ hữu hạn nên $\mu\left(\bigcap_{i=1}^3 A_i^c\right) = 10 - 6 = 4$.
+
+</LoiGiai>
