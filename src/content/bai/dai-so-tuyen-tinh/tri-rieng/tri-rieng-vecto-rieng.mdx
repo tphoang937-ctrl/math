@@ -72,7 +72,7 @@ $P_A(\lambda) = \det(A - \lambda I)$ là một đa thức bậc $n$ theo $\lambd
 
 *Chứng minh.* Có $v \ne 0$ với $Av = \lambda v$ $\iff$ hệ thuần nhất $(A - \lambda I)v = 0$ có nghiệm không tầm thường $\iff$ $A - \lambda I$ không khả nghịch $\iff \det(A - \lambda I) = 0$. $\square$
 
-Khi khai triển định thức, mỗi số hạng là tích $n$ phần tử, mỗi phần tử có bậc theo $\lambda$ không quá 1, và số hạng chứa cả $n$ phần tử chéo cho $(-1)^n\lambda^n$. Do đó
+Khi khai triển định thức theo định nghĩa, mỗi số hạng là tích của $n$ phần tử nằm ở $n$ hàng và $n$ cột khác nhau; chỉ các phần tử chéo $a_{ii} - \lambda$ chứa $\lambda$, mỗi phần tử có bậc 1. Số hạng ứng với đường chéo là $(a_{11} - \lambda)\cdots(a_{nn} - \lambda) = (-1)^n\lambda^n + (-1)^{n-1}(a_{11} + \cdots + a_{nn})\lambda^{n-1} + \cdots$. Mọi số hạng khác bỏ qua ít nhất hai phần tử chéo (nếu chọn đúng $n - 1$ phần tử chéo thì phần tử còn lại cũng buộc phải nằm trên đường chéo), nên có bậc không quá $n - 2$ và không ảnh hưởng tới hệ số của $\lambda^n$, $\lambda^{n-1}$. Hệ số tự do là $P_A(0) = \det A$. Do đó
 
 $$
 P_A(\lambda) = (-1)^n\lambda^n + (-1)^{n-1}(\operatorname{tr}A)\lambda^{n-1} + \cdots + \det A.
@@ -134,7 +134,7 @@ Tìm trị riêng và vectơ riêng của $A = \begin{pmatrix} 4 & -2 \\ 1 & 1 \
 
 **Bước 3 ($\lambda = 3$).** $A - 3I = \begin{pmatrix} 1 & -2 \\ 1 & -2 \end{pmatrix}$, hệ cho $x = 2y$. $E(3) = \operatorname{span}\{(2, 1)\}$.
 
-**Kiểm tra.** $A(2, 1)^T = (8 - 2,\ 2 + 1)^T = (6, 3)^T = 3(2, 1)^T$. Đây chính là cơ sở làm ma trận chéo ở ví dụ 1 của bài trước.
+**Kiểm tra.** $A(2, 1)^T = (8 - 2,\ 2 + 1)^T = (6, 3)^T = 3(2, 1)^T$. Đây chính là cơ sở làm ma trận chéo trong ví dụ Tìm cơ sở làm ma trận chéo của bài trước.
 
 </ViDu>
 
@@ -334,7 +334,9 @@ Gọi $S$ là phép đối xứng của $\mathbb{R}^3$ qua mặt phẳng $(\alph
 
 **Bước 2.** Vectơ pháp tuyến $n = (1, 1, 1)$ bị lật: $S(n) = -n$. Do đó $\lambda = -1$ là trị riêng, $E(-1) \supseteq \operatorname{span}\{n\}$.
 
-**Bước 3.** Ta có $\dim E(1) + \dim E(-1) \le 3$, mà các vectơ riêng của hai trị riêng khác nhau thì độc lập tuyến tính. Do đó $E(1) = (\alpha)$ và $E(-1) = \operatorname{span}\{(1, 1, 1)\}$, và không còn trị riêng nào khác.
+**Bước 3.** $E(1) \cap E(-1) = \{0\}$ (nếu $S(v) = v$ và $S(v) = -v$ thì $v = -v$, tức $v = 0$), nên theo công thức số chiều của tổng và giao, $\dim E(1) + \dim E(-1) = \dim\big(E(1) + E(-1)\big) \le 3$. Kết hợp $\dim E(1) \ge 2$, $\dim E(-1) \ge 1$ được dấu bằng: $E(1) = (\alpha)$ và $E(-1) = \operatorname{span}\{(1, 1, 1)\}$.
+
+**Bước 4.** Ba vectơ $(1, -1, 0)$, $(1, 0, -1)$, $(1, 1, 1)$ lập thành một cơ sở $B$ của $\mathbb{R}^3$ (vì $E(1) + E(-1)$ có số chiều 3), và $[S]_B = \operatorname{diag}(1, 1, -1)$. Ma trận đồng dạng có cùng đa thức đặc trưng, nên $P_S(\lambda) = (1 - \lambda)^2(-1 - \lambda)$: không còn trị riêng nào khác.
 
 **Kiểm tra bằng đại số.** $S(x) = x - 2\dfrac{x \cdot n}{n \cdot n}n$ có ma trận $I - \tfrac{2}{3}J$, với $J$ là ma trận toàn số 1. Vết của nó là $3 - 2 = 1$, khớp với $1 + 1 - 1$.
 

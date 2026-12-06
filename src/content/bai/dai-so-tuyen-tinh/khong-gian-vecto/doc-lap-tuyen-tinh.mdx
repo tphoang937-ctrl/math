@@ -179,10 +179,10 @@ Tìm $m$ để $\{(1, 1, m), (1, m, 1), (m, 1, 1)\}$ phụ thuộc tuyến tính
 **Bước 1.** Ba vectơ trong $\mathbb{R}^3$: phụ thuộc $\iff \det = 0$. Cộng hai cột sau vào cột đầu, mỗi phần tử cột đầu thành $m + 2$:
 
 $$
-\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ m & 1 & 1 \end{vmatrix} = (m + 2)\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ 1 & 1 & 1 \end{vmatrix} = -(m + 2)(m - 1)^2.
+\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ m & 1 & 1 \end{vmatrix} = (m + 2)\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ 1 & 1 & 1 \end{vmatrix} = (m + 2)\begin{vmatrix} 0 & 0 & m - 1 \\ 0 & m - 1 & 0 \\ 1 & 1 & 1 \end{vmatrix} = -(m + 2)(m - 1)^2.
 $$
 
-(Phép tính chi tiết ở bài tập 8 của bài Tính chất định thức.)
+(Bước giữa: trừ hàng 3 khỏi hàng 1 và hàng 2, rồi khai triển theo cột 1: chỉ còn phần tử $1$ ở vị trí $(3, 1)$, nhân với định thức con $\begin{vmatrix} 0 & m - 1 \\ m - 1 & 0 \end{vmatrix} = -(m - 1)^2$.)
 
 **Bước 2.** $\det = 0 \iff m = 1$ hoặc $m = -2$. Với $m = 1$ ba vectơ trùng nhau; với $m = -2$ tổng ba vectơ là $(0, 0, 0)$.
 
@@ -212,7 +212,7 @@ Hệ nào sau đây **phụ thuộc** tuyến tính?
 
 **Bước 2.** Hệ cuối: $\det \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix} = 1(1 - 0) - 1(0 - 1) + 0 = 2 \ne 0$, độc lập.
 
-**Kết luận.** Phương án thứ ba.
+**Kết luận.** Phương án C.
 
 </LoiGiai>
 

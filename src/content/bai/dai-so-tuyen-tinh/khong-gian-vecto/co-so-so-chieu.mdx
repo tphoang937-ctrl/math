@@ -91,8 +91,10 @@ Cho $\dim V = n \ge 1$.
 
 </DinhLy>
 
-*Chứng minh (3) và (2).* Bổ sung: nếu hệ độc lập $S$ chưa sinh $V$, chọn $v \notin \operatorname{span} S$ thì $S \cup \{v\}$ vẫn độc lập (bài tập 9 bài trước). Lặp lại; theo (1), quá trình dừng sau không quá $n$ bước, lúc đó $S$ là hệ sinh độc lập. Rút gọn: nếu hệ sinh $S$ phụ thuộc thì có một vectơ là tổ hợp của các vectơ còn lại, bỏ nó đi $\operatorname{span}$ không đổi; lặp tới khi độc lập.
-(2): $n$ vectơ độc lập bổ sung được thành cơ sở, cơ sở có đúng $n$ vectơ nên không cần bổ sung gì: chính nó là cơ sở. $n$ vectơ sinh $V$ chứa một cơ sở có $n$ vectơ, tức chính nó. (4) tương tự: một cơ sở của $W$ là hệ độc lập trong $V$. $\square$
+*Chứng minh.* (1) Một cơ sở $B$ gồm $n$ vectơ vừa sinh $V$ vừa độc lập. Theo bổ đề thay thế với hệ sinh $B$, mọi hệ độc lập có không quá $n$ vectơ. Nếu có một hệ sinh gồm $m < n$ vectơ thì, cũng theo bổ đề, hệ độc lập $B$ có không quá $m < n$ vectơ: vô lý.
+(3) Bổ sung: nếu hệ độc lập $S$ chưa sinh $V$, chọn $v \notin \operatorname{span} S$ thì $S \cup \{v\}$ vẫn độc lập (bài tập về thêm một vectơ ngoài span ở bài Tổ hợp tuyến tính, hệ sinh và độc lập tuyến tính). Lặp lại; theo (1), quá trình dừng sau không quá $n$ bước, lúc đó $S$ là hệ sinh độc lập. Rút gọn: nếu hệ sinh $S$ phụ thuộc thì có một vectơ là tổ hợp của các vectơ còn lại, bỏ nó đi $\operatorname{span}$ không đổi; lặp tới khi độc lập (hệ hữu hạn nên quá trình dừng; nếu bỏ hết thì $V = \operatorname{span}\varnothing = \{0\}$, trái với $n \ge 1$).
+(2) $n$ vectơ độc lập bổ sung được thành cơ sở, cơ sở có đúng $n$ vectơ nên không cần bổ sung gì: chính nó là cơ sở. $n$ vectơ sinh $V$ chứa một cơ sở có $n$ vectơ, tức chính nó.
+(4) Trước hết $W$ có cơ sở: bắt đầu từ hệ rỗng, lần lượt thêm vectơ của $W$ nằm ngoài span của các vectơ đã chọn. Mỗi hệ thu được độc lập trong $W$, nên cũng độc lập trong $V$, nên có không quá $n$ vectơ theo (1); vậy quá trình dừng, và hệ cuối cùng là một cơ sở của $W$. Cơ sở đó độc lập trong $V$ nên $\dim W \le n$. Nếu $\dim W = n$ thì nó là $n$ vectơ độc lập của $V$, theo (2) là cơ sở của $V$; vì vậy $V$ là span của cơ sở đó, mà span này nằm trong $W$, nên $W = V$. $\square$
 
 <HeQua tieu_de="cơ sở của Kⁿ">
 
@@ -138,7 +140,7 @@ $P$ luôn khả nghịch và $P^{-1} = P_{B' \to B}$.
 
 </DinhLy>
 
-*Chứng minh.* Nếu $[x]_{B'} = (c_1, \ldots, c_n)^T$ thì $x = \sum_j c_jb'_j$. Lấy toạ độ theo $B$ (phép lấy toạ độ tuyến tính): $[x]_B = \sum_j c_j[b'_j]_B = P\,[x]_{B'}$. Nếu $P y = 0$ thì vectơ $\sum y_jb'_j$ có toạ độ theo $B$ bằng $0$, nên bằng $0$, nên $y = 0$ do $B'$ độc lập; vậy $P$ khả nghịch. $\square$
+*Chứng minh.* Nếu $[x]_{B'} = (c_1, \ldots, c_n)^T$ thì $x = \sum_j c_jb'_j$. Lấy toạ độ theo $B$ (phép lấy toạ độ tuyến tính): $[x]_B = \sum_j c_j[b'_j]_B = P\,[x]_{B'}$. Nếu $P y = 0$ thì vectơ $\sum y_jb'_j$ có toạ độ theo $B$ bằng $0$, nên bằng $0$, nên $y = 0$ do $B'$ độc lập; vậy $P$ khả nghịch. Cuối cùng, đổi vai trò hai cơ sở được $[x]_{B'} = P_{B' \to B}[x]_B$, nên $P_{B' \to B}P[x]_{B'} = [x]_{B'}$ với mọi $x$; cho $[x]_{B'}$ chạy qua các cột chính tắc được $P_{B' \to B}P = I$, tức $P_{B' \to B} = P^{-1}$. $\square$
 
 Trường hợp hay gặp nhất: $V = \mathbb{K}^n$, $B = E$ là cơ sở chính tắc. Khi đó $[v]_E = v$ nên $P_{E \to B'} = (b'_1 \ \cdots \ b'_n)$ chỉ là ma trận có **các vectơ của $B'$ làm cột**, và $[x]_{B'} = P^{-1}x$: tìm toạ độ chính là giải hệ $P c = x$.
 
@@ -244,11 +246,11 @@ Hệ nào là một cơ sở của $\mathbb{R}^2$?
 
 <LoiGiai>
 
-**Bước 1.** Cơ sở của $\mathbb{R}^2$ phải có đúng 2 vectơ: loại hệ thứ hai (3 vectơ, phụ thuộc).
+**Bước 1.** Cơ sở của $\mathbb{R}^2$ phải có đúng 2 vectơ: loại phương án B (3 vectơ, phụ thuộc).
 
 **Bước 2.** $((1, 2), (2, 4))$ tỉ lệ; $((0, 0), (1, 0))$ chứa vectơ không: đều phụ thuộc.
 
-**Bước 3.** $\begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2 \ne 0$: hệ thứ ba độc lập, có 2 vectơ, nên là cơ sở.
+**Bước 3.** $\begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2 \ne 0$: hệ ở phương án C độc lập, có 2 vectơ, nên là cơ sở.
 
 </LoiGiai>
 
@@ -430,7 +432,7 @@ a) Tính $L_i(j)$ với $i, j \in \{0, 1, 2\}$. b) Chứng minh $(L_0, L_1, L_2)
 
 <SaiLam tieu_de="đặt toạ độ của cơ sở cũ theo cơ sở mới vào ma trận chuyển">
 
-Cột thứ $j$ của $P_{B \to B'}$ là toạ độ của vectơ **mới** $b'_j$ theo cơ sở **cũ** $B$. Đặt ngược sẽ được $P^{-1}$ thay vì $P$. Luôn kiểm tra lại bằng một vectơ cụ thể như trong ví dụ 3.
+Cột thứ $j$ của $P_{B \to B'}$ là toạ độ của vectơ **mới** $b'_j$ theo cơ sở **cũ** $B$. Đặt ngược sẽ được $P^{-1}$ thay vì $P$. Luôn kiểm tra lại bằng một vectơ cụ thể như trong ví dụ về ma trận chuyển cơ sở trong $\mathbb{R}^2$.
 
 </SaiLam>
 
