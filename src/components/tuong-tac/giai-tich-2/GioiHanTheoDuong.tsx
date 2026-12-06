@@ -3,26 +3,13 @@
  * Hai đường cho hai giá trị khác nhau ⇒ giới hạn không tồn tại. Các đường cùng cho một giá trị thì chưa kết luận được.
  */
 import { useMemo, useState, useEffect } from 'preact/hooks';
-import { Plot, usePlot, FunctionGraph, Point, Slider, Select, Demo } from '../core';
+import { Plot, FunctionGraph, Point, Slider, Select, Demo } from '../core';
 import { fmt } from '../../../lib/math/format';
 import Mat3D from './Mat3D';
 import BanDoDuongMuc from './BanDoDuongMuc';
+import { DuongGapKhuc } from './ve2d';
 import { bienDichHam2, luoiMat, type Diem2, type Diem3 } from './lib/mat-cong';
 import { HAM_GIOI_HAN, DUONG_TIEN, gioiHanDocDuong, ketLuanGioiHan, tenDuong } from './lib/gioi-han';
-
-/** Đường gấp khúc theo toạ độ toán, vẽ trong <Plot>. */
-export function DuongGapKhuc({ diem, tone = 'nhan', net = 3 }: { diem: Diem2[]; tone?: string; net?: number }) {
-  const s = usePlot();
-  return (
-    <polyline
-      class={`tt-${tone}`}
-      style={{ stroke: 'var(--c)' }}
-      fill="none"
-      stroke-width={net}
-      points={diem.map(([a, b]) => `${s.px(a).toFixed(1)},${s.py(b).toFixed(1)}`).join(' ')}
-    />
-  );
-}
 
 export default function GioiHanTheoDuong({ preset = '2xy', presets }: { preset?: string; presets?: string[] }) {
   const list = HAM_GIOI_HAN.filter((h) => !presets || presets.includes(h.id));
