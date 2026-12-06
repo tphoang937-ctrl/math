@@ -78,4 +78,17 @@ describe('CayBayes', () => {
     expect(readout(container)).toContain('P(bệnh | dương tính) ≈ 0,6875');
     expect(container.querySelectorAll('svg.tt-plot').length).toBeGreaterThan(0);
   });
+  it('nhãn của lưới diện tích nằm trong khung vẽ (không bị cắt mất)', () => {
+    const { container } = render(<CayBayes ti_le={0.01} do_nhay={0.99} dac_hieu={0.95} />);
+    const luoi = container.querySelectorAll('svg.tt-plot')[1]!;
+    const cao = Number(luoi.getAttribute('viewBox')!.split(' ')[3]);
+    const nhan = [...luoi.querySelectorAll('text.tt-label')];
+    expect(nhan.map((t) => t.textContent)).toEqual(expect.arrayContaining(['bệnh', 'không bệnh']));
+    for (const t of nhan) {
+      const y = Number(t.getAttribute('y'));
+      // y là đường chân chữ: chữ cao khoảng 12 đơn vị phía trên
+      expect(y, t.textContent ?? '').toBeGreaterThanOrEqual(12);
+      expect(y, t.textContent ?? '').toBeLessThanOrEqual(cao);
+    }
+  });
 });
