@@ -99,7 +99,7 @@ trong đó $U$ ($m \times m$) và $V$ ($n \times n$) là ma trận trực giao, 
 
 *Chứng minh (dựng trực tiếp).* Lấy $v_1, \dots, v_n$ và $\sigma_i$ như ở mục trên; đặt $V = (v_1 \cdots v_n)$, trực giao.
 
-Với $i \le r$, đặt $u_i = \dfrac{Av_i}{\sigma_i}$. Theo tính chất hình học của $\sigma$, $u_1, \dots, u_r$ trực chuẩn: $u_i \cdot u_j = \dfrac{(Av_i) \cdot (Av_j)}{\sigma_i\sigma_j}$ bằng $0$ khi $i \ne j$ và bằng $\dfrac{\sigma_i^2}{\sigma_i^2} = 1$ khi $i = j$. Bổ sung thành cơ sở trực chuẩn $u_1, \dots, u_m$ của $\mathbb R^m$ (Gram–Schmidt) và đặt $U = (u_1 \cdots u_m)$, trực giao.
+Với $i \le r$, đặt $u_i = \frac{Av_i}{\sigma_i}$. Theo tính chất hình học của $\sigma$, $u_1, \dots, u_r$ trực chuẩn: $u_i \cdot u_j = \frac{(Av_i) \cdot (Av_j)}{\sigma_i\sigma_j}$ bằng $0$ khi $i \ne j$ và bằng $\frac{\sigma_i^2}{\sigma_i^2} = 1$ khi $i = j$. Bổ sung thành cơ sở trực chuẩn $u_1, \dots, u_m$ của $\mathbb R^m$ (Gram–Schmidt) và đặt $U = (u_1 \cdots u_m)$, trực giao.
 
 Kiểm tra $AV = U\Sigma$ theo từng cột: với $i \le r$, $Av_i = \sigma_iu_i$ theo cách đặt; với $i > r$, $\|Av_i\| = \sigma_i = 0$ nên $Av_i = 0 = \sigma_iu_i$ (cột thứ $i$ của $U\Sigma$ bằng $\sigma_iu_i$ nếu $i \le m$, bằng 0 nếu $i > m$). Nhân phải hai vế với $V^T = V^{-1}$ được $A = U\Sigma V^T$.
 
@@ -229,7 +229,7 @@ Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x
 <DinhLy tieu_de="PCA là trị riêng của S, là SVD của X_c">
 
 1. Thành phần chính thứ $k$ là vectơ riêng $q_k$ của $S$ ứng với trị riêng lớn thứ $k$, $\lambda_k$; phương sai theo hướng đó bằng $\lambda_k$.
-2. Nếu $X_c = U\Sigma V^T$ thì $S = V\dfrac{\Sigma^T\Sigma}{n - 1}V^T$. Do đó các thành phần chính là các cột của $V$, $\lambda_k = \dfrac{\sigma_k^2}{n - 1}$, và ma trận điểm số là $X_cV = U\Sigma$.
+2. Nếu $X_c = U\Sigma V^T$ thì $S = V\frac{\Sigma^T\Sigma}{n - 1}V^T$. Do đó các thành phần chính là các cột của $V$, $\lambda_k = \frac{\sigma_k^2}{n - 1}$, và ma trận điểm số là $X_cV = U\Sigma$.
 
 </DinhLy>
 
@@ -303,7 +303,7 @@ $$
 A_1 = \sigma_1u_1v_1^T = 5 \cdot \frac{1}{\sqrt2}\begin{pmatrix} 1 \\ 1 \end{pmatrix} \cdot \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 & 0 \end{pmatrix} = \begin{pmatrix} 2{,}5 & 2{,}5 & 0 \\ 2{,}5 & 2{,}5 & 0 \end{pmatrix}.
 $$
 
-$A - A_1 = \begin{pmatrix} 0{,}5 & -0{,}5 & 2 \\ -0{,}5 & 0{,}5 & -2 \end{pmatrix}$, có $\|A - A_1\|_F^2 = 4 \cdot 0{,}25 + 2 \cdot 4 = 9 = \sigma_2^2$. Kiểm tra chuẩn: $\|A\|_F^2 = 9 + 4 + 4 + 4 + 9 + 4 = 34 = 25 + 9$. Sai số tương đối $\dfrac{3}{\sqrt{34}} \approx 51{,}4\%$: lớp thứ nhất giữ được $\dfrac{25}{34} \approx 73{,}5\%$ "năng lượng" $\|A\|_F^2$.
+$A - A_1 = \begin{pmatrix} 0{,}5 & -0{,}5 & 2 \\ -0{,}5 & 0{,}5 & -2 \end{pmatrix}$, có $\|A - A_1\|_F^2 = 4 \cdot 0{,}25 + 2 \cdot 4 = 9 = \sigma_2^2$. Kiểm tra chuẩn: $\|A\|_F^2 = 9 + 4 + 4 + 4 + 9 + 4 = 34 = 25 + 9$. Sai số tương đối $\frac{3}{\sqrt{34}} \approx 51{,}4\%$: lớp thứ nhất giữ được $\frac{25}{34} \approx 73{,}5\%$ "năng lượng" $\|A\|_F^2$.
 
 </ViDu>
 
@@ -405,7 +405,7 @@ Tìm SVD của $A = \begin{pmatrix} 2 & 2 \\ -1 & 1 \end{pmatrix}$. Nhập $\sig
 
 **Bước 2.** $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
 
-**Bước 3.** $u_1 = \dfrac{Av_1}{2\sqrt2} = \dfrac{1}{2\sqrt2} \cdot \dfrac{1}{\sqrt2}(4, 0) = (1, 0)$; $u_2 = \dfrac{Av_2}{\sqrt2} = \dfrac{1}{\sqrt2} \cdot \dfrac{1}{\sqrt2}(0, 2) = (0, 1)$.
+**Bước 3.** $u_1 = \frac{Av_1}{2\sqrt2} = \frac{1}{2\sqrt2} \cdot \frac{1}{\sqrt2}(4, 0) = (1, 0)$; $u_2 = \frac{Av_2}{\sqrt2} = \frac{1}{\sqrt2} \cdot \frac{1}{\sqrt2}(0, 2) = (0, 1)$.
 
 **Kết luận.**
 
@@ -461,7 +461,7 @@ Tìm SVD đầy đủ của $A = \begin{pmatrix} 1 & 1 \\ 0 & 1 \\ 1 & 0 \end{pm
 
 **Bước 1.** $A^TA = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$, trị riêng $3$ và $1$: $\sigma_1 = \sqrt3$, $\sigma_2 = 1$; $v_1 = \frac{1}{\sqrt2}(1, 1)$, $v_2 = \frac{1}{\sqrt2}(-1, 1)$.
 
-**Bước 2.** $u_1 = \dfrac{Av_1}{\sqrt3} = \dfrac{1}{\sqrt6}(2, 1, 1)$, $u_2 = \dfrac{Av_2}{1} = \dfrac{1}{\sqrt2}(0, 1, -1)$.
+**Bước 2.** $u_1 = \frac{Av_1}{\sqrt3} = \frac{1}{\sqrt6}(2, 1, 1)$, $u_2 = \frac{Av_2}{1} = \frac{1}{\sqrt2}(0, 1, -1)$.
 
 **Bước 3.** $u_3$ đơn vị vuông góc với $u_1, u_2$: giải $A^Ty = 0$, tức $y_1 + y_3 = 0$ và $y_1 + y_2 = 0$, được $y = (1, -1, -1)$; $u_3 = \frac{1}{\sqrt3}(1, -1, -1)$.
 

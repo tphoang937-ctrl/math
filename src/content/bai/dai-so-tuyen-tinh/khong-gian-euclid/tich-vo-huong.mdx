@@ -186,7 +186,7 @@ $$
 
 dấu bằng khi và chỉ khi $t = c$. $\blacksquare$
 
-Số $\dfrac{\langle x, a\rangle}{\|a\|}$ (có thể âm) là **độ dài có dấu** của hình chiếu; nếu $a$ là vectơ đơn vị thì hình chiếu đơn giản là $\langle x, a\rangle a$. Khoảng cách từ $x$ tới đường thẳng là $\|x - \operatorname{proj}_a x\|$, và theo Pythagore, $\|x - \operatorname{proj}_a x\|^2 = \|x\|^2 - \dfrac{\langle x, a\rangle^2}{\|a\|^2}$.
+Số $\frac{\langle x, a\rangle}{\|a\|}$ (có thể âm) là **độ dài có dấu** của hình chiếu; nếu $a$ là vectơ đơn vị thì hình chiếu đơn giản là $\langle x, a\rangle a$. Khoảng cách từ $x$ tới đường thẳng là $\|x - \operatorname{proj}_a x\|$, và theo Pythagore, $\|x - \operatorname{proj}_a x\|^2 = \|x\|^2 - \frac{\langle x, a\rangle^2}{\|a\|^2}$.
 
 ## Ví dụ
 
@@ -196,7 +196,7 @@ Cho $u = (1, 2, 2)$, $v = (2, -1, 2)$ với tích vô hướng chính tắc.
 
 - $u \cdot v = 1 \cdot 2 + 2 \cdot (-1) + 2 \cdot 2 = 4$.
 - $\|u\| = \sqrt{1 + 4 + 4} = 3$, $\|v\| = \sqrt{4 + 1 + 4} = 3$.
-- $\cos\theta = \dfrac{4}{3 \cdot 3} = \dfrac{4}{9}$, nên $\theta = \arccos\dfrac{4}{9} \approx 63{,}6^\circ$ (góc nhọn vì $u \cdot v > 0$).
+- $\cos\theta = \frac{4}{3 \cdot 3} = \frac{4}{9}$, nên $\theta = \arccos\frac{4}{9} \approx 63{,}6^\circ$ (góc nhọn vì $u \cdot v > 0$).
 - $d(u, v) = \|u - v\| = \|(-1, 3, 0)\| = \sqrt{10}$.
 
 **Kiểm tra** bằng hàm cos: $\|u - v\|^2 = \|u\|^2 + \|v\|^2 - 2u\cdot v = 9 + 9 - 8 = 10$. Khớp.
@@ -223,13 +223,13 @@ Chiếu $x = (1, 2, 3)$ lên đường thẳng sinh bởi $a = (1, 1, 1)$.
 
 Trên $\mathbb{R}_2[x]$ với $\langle p, q\rangle = \int_0^1 p(x)q(x)\,dx$, tính góc giữa $p = 1$ và $q = x$, và tìm số $a$ để $x + a \perp 1$.
 
-**Lời giải.** $\langle 1, x\rangle = \int_0^1 x\,dx = \dfrac12$, $\|1\|^2 = \int_0^1 1\,dx = 1$, $\|x\|^2 = \int_0^1 x^2\,dx = \dfrac13$. Vậy
+**Lời giải.** $\langle 1, x\rangle = \int_0^1 x\,dx = \frac12$, $\|1\|^2 = \int_0^1 1\,dx = 1$, $\|x\|^2 = \int_0^1 x^2\,dx = \frac13$. Vậy
 
 $$
 \cos\theta = \frac{1/2}{1 \cdot \frac{1}{\sqrt3}} = \frac{\sqrt3}{2}, \qquad \theta = \frac{\pi}{6}.
 $$
 
-$\langle x + a, 1\rangle = \dfrac12 + a = 0 \iff a = -\dfrac12$: đa thức $x - \dfrac12$ trực giao với hằng số $1$. (Đây đúng là $x$ trừ đi hình chiếu của nó lên $1$; bài sau tiếp tục quá trình này để được các đa thức trực giao.)
+$\langle x + a, 1\rangle = \frac12 + a = 0 \iff a = -\frac12$: đa thức $x - \frac12$ trực giao với hằng số $1$. (Đây đúng là $x$ trừ đi hình chiếu của nó lên $1$; bài sau tiếp tục quá trình này để được các đa thức trực giao.)
 
 </ViDu>
 
@@ -302,7 +302,7 @@ Vectơ đơn vị cùng hướng với $u = (2, -1, 2)$ là:
 
 **Bước 1.** $\|u\| = \sqrt{4 + 1 + 4} = 3$.
 
-**Bước 2.** Chuẩn hoá: $\dfrac{u}{\|u\|} = \left(\dfrac23, -\dfrac13, \dfrac23\right)$. Kiểm tra: $\dfrac{4 + 1 + 4}{9} = 1$.
+**Bước 2.** Chuẩn hoá: $\frac{u}{\|u\|} = \left(\frac23, -\frac13, \frac23\right)$. Kiểm tra: $\frac{4 + 1 + 4}{9} = 1$.
 
 **Vì sao các phương án khác sai.** Chia cho $5$ hay $9 = \|u\|^2$ không cho độ dài 1 (lần lượt được $3/5$ và $1/3$). Phương án cuối có độ dài 1 nhưng **ngược** hướng.
 
@@ -338,7 +338,7 @@ Tính góc (theo radian) giữa $u = (1, 0, 1)$ và $v = (0, 1, 1)$.
 
 **Bước 1.** $u \cdot v = 0 + 0 + 1 = 1$; $\|u\| = \|v\| = \sqrt 2$.
 
-**Bước 2.** $\cos\theta = \dfrac{1}{\sqrt2 \cdot \sqrt2} = \dfrac12$, mà $\theta \in [0; \pi]$, nên $\theta = \dfrac{\pi}{3}$.
+**Bước 2.** $\cos\theta = \frac{1}{\sqrt2 \cdot \sqrt2} = \frac12$, mà $\theta \in [0; \pi]$, nên $\theta = \frac{\pi}{3}$.
 
 **Hình học.** $u$, $v$ và $u - v = (1, -1, 0)$ đều có độ dài $\sqrt 2$: tam giác đều, góc $60^\circ$.
 
@@ -358,9 +358,9 @@ Tìm hình chiếu của $x = (3, 1, 2)$ lên đường thẳng sinh bởi $a = 
 
 **Bước 2.** $\operatorname{proj}_a x = \dfrac19(1, 2, -2) = \left(\dfrac19, \dfrac29, -\dfrac29\right)$.
 
-**Bước 3.** Phần vuông góc $e = x - \operatorname{proj}_a x = \left(\dfrac{26}{9}, \dfrac79, \dfrac{20}{9}\right)$. Kiểm tra $\langle e, a\rangle = \dfrac{26 + 14 - 40}{9} = 0$.
+**Bước 3.** Phần vuông góc $e = x - \operatorname{proj}_a x = \left(\frac{26}{9}, \frac79, \frac{20}{9}\right)$. Kiểm tra $\langle e, a\rangle = \frac{26 + 14 - 40}{9} = 0$.
 
-**Bước 4.** $\|e\|^2 = \dfrac{676 + 49 + 400}{81} = \dfrac{1125}{81} = \dfrac{125}{9}$, nên khoảng cách là $\|e\| = \dfrac{\sqrt{125}}{3} = \dfrac{5\sqrt5}{3} \approx 3{,}73$.
+**Bước 4.** $\|e\|^2 = \frac{676 + 49 + 400}{81} = \frac{1125}{81} = \frac{125}{9}$, nên khoảng cách là $\|e\| = \frac{\sqrt{125}}{3} = \frac{5\sqrt5}{3} \approx 3{,}73$.
 
 **Cách thứ hai (Pythagore).** $\|e\|^2 = \|x\|^2 - \dfrac{\langle x, a\rangle^2}{\|a\|^2} = 14 - \dfrac19 = \dfrac{125}{9}$. Khớp.
 
