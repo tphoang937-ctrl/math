@@ -173,21 +173,21 @@ function TruMat({ a0, b0 }: { a0: number; b0: number }) {
       note="Các vạch là lưới k/n. Vì bước lưới ngắn hơn độ dài khoảng nên lưới không thể 'bước qua' khoảng: vạch đầu tiên bên phải a rơi vào trong. Thu hẹp khoảng: n lớn lên nhưng luôn tồn tại."
     >
       <div class="cst-cuon">
-        <svg class="cst-truc-so" viewBox={`0 0 ${W} 80`} role="img" aria-label={`Phân số ${m}/${n} nằm trong khoảng (a, b)`}>
-          <line x1={X0} x2={X1} y1={40} y2={40} class="cst-truc-nen" />
-          <line x1={sx(a)} x2={sx(b)} y1={40} y2={40} class="cst-doan" />
-          <circle cx={sx(a)} cy={40} r={5} class="cst-mut cst-mo" />
-          <circle cx={sx(b)} cy={40} r={5} class="cst-mut cst-mo" />
-          <text x={sx(a)} y={70} class="cst-nhan-moc">
+        <svg class="cst-truc-so" viewBox={`0 0 ${W} 90`} role="img" aria-label={`Phân số ${m}/${n} nằm trong khoảng (a, b)`}>
+          <line x1={X0} x2={X1} y1={45} y2={45} class="cst-truc-nen" />
+          <line x1={sx(a)} x2={sx(b)} y1={45} y2={45} class="cst-doan" />
+          <circle cx={sx(a)} cy={45} r={5} class="cst-mut cst-mo" />
+          <circle cx={sx(b)} cy={45} r={5} class="cst-mut cst-mo" />
+          <text x={sx(a)} y={80} class="cst-nhan-moc cst-nhan-lon">
             a
           </text>
-          <text x={sx(b)} y={70} class="cst-nhan-moc">
+          <text x={sx(b)} y={80} class="cst-nhan-moc cst-nhan-lon">
             b
           </text>
           {rang.map((j) => (
-            <line key={j} x1={sx(j / n)} x2={sx(j / n)} y1={30} y2={50} class={j === m ? 'cst-vach cst-mn' : 'cst-vach'} />
+            <line key={j} x1={sx(j / n)} x2={sx(j / n)} y1={34} y2={56} class={j === m ? 'cst-vach cst-mn' : 'cst-vach'} />
           ))}
-          <text x={sx(m / n)} y={20} class="cst-nhan-moc cst-nhan-mn">
+          <text x={sx(m / n)} y={22} class="cst-nhan-moc cst-nhan-lon cst-nhan-mn">
             {m}/{n}
           </text>
         </svg>

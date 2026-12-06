@@ -90,3 +90,4 @@
 .cst-vach { stroke: var(--chu-nhat); stroke-width: 1.5; }
 .cst-vach.cst-mn { stroke: var(--phu); stroke-width: 3.5; }
 .cst-nhan-mn { font-weight: 700; fill: var(--phu); }
+.cst-nhan-lon { font-size: 17px; }
