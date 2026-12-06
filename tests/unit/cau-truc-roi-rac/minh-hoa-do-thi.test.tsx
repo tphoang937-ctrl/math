@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/pre
 import DoThiCoBan from '../../../src/components/tuong-tac/cau-truc-roi-rac/DoThiCoBan';
 import DuyetDoThi from '../../../src/components/tuong-tac/cau-truc-roi-rac/DuyetDoThi';
 import EulerHamilton from '../../../src/components/tuong-tac/cau-truc-roi-rac/EulerHamilton';
+import HinhDoThi from '../../../src/components/tuong-tac/cau-truc-roi-rac/HinhDoThi';
 
 afterEach(() => cleanup());
 
@@ -175,5 +176,24 @@ describe('EulerHamilton', () => {
     expect(screen.getByRole('alert').textContent).toMatch(/không kề/);
     bamDinh('a', 'e');
     expect(screen.getByRole('alert').textContent).toMatch(/đã đi qua/);
+  });
+});
+
+describe('HinhDoThi (hình tĩnh)', () => {
+  it('vẽ nhãn đỉnh, trọng số và mũi tên khi có hướng', () => {
+    const { container } = render(
+      <HinhDoThi dinh={['A', 'B', 'C']} canh={[['A', 'B', 4], ['B', 'C', 2]]} co_huong trong_so mo_ta="Đồ thị có hướng ba đỉnh" />,
+    );
+    expect(screen.getByRole('img', { name: 'Đồ thị có hướng ba đỉnh' })).toBeTruthy();
+    expect([...container.querySelectorAll('.dinh text')].map((t) => t.textContent)).toEqual(['A', 'B', 'C']);
+    expect([...container.querySelectorAll('.trong-so')].map((t) => t.textContent)).toEqual(['4', '2']);
+    expect(container.querySelectorAll('[marker-end]').length).toBe(2);
+    // hình tĩnh: không có nút bấm
+    expect(screen.queryAllByRole('button').length).toBe(0);
+  });
+  it('không trọng số thì không vẽ nhãn cạnh; có thể ghi nhãn cạnh e1, e2…', () => {
+    const { container } = render(<HinhDoThi dinh={['a', 'b']} canh={[['a', 'b'], ['a', 'b']]} nhan_canh />);
+    expect(container.querySelectorAll('.trong-so').length).toBe(0);
+    expect([...container.querySelectorAll('.nhan-canh')].map((t) => t.textContent)).toEqual(['e1', 'e2']);
   });
 });

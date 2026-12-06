@@ -25,6 +25,10 @@ export interface KhungDoThiProps {
   onBamNen?: (p: Diem) => void;
   onKeoDinh?: (i: number, p: Diem) => void;
   moTa?: string;
+  /** hình tĩnh: không có nút bấm, svg có vai trò img */
+  tinh?: boolean;
+  /** ghi nhãn e1, e2… cạnh mỗi cạnh (thay cho trọng số) */
+  nhanCanh?: boolean;
 }
 
 export const tenCanh = (g: DoThi, i: number) => {
@@ -48,6 +52,8 @@ export default function KhungDoThi({
   onBamNen,
   onKeoDinh,
   moTa,
+  tinh,
+  nhanCanh,
 }: KhungDoThiProps) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   const svg = useRef<SVGSVGElement>(null);
@@ -77,7 +83,7 @@ export default function KhungDoThi({
       ref={svg}
       class="ctrr-svg ctrr-do-thi"
       viewBox={`0 0 ${W} ${H}`}
-      role="group"
+      role={tinh ? 'img' : 'group'}
       aria-label={moTa ?? 'Hình vẽ đồ thị'}
       style={{ maxWidth: `${Math.round(W * 1.35)}px`, margin: '0 auto' }}
       onPointerMove={(e) => {
@@ -114,6 +120,10 @@ export default function KhungDoThi({
           <text x={h.nhan[0]} y={h.nhan[1] + 4} text-anchor="middle" class="trong-so">
             {g.canh[i]!.w}
           </text>
+        ) : nhanCanh ? (
+          <text x={h.nhan[0]} y={h.nhan[1] + 4} text-anchor="middle" class="nhan-canh">
+            e{i + 1}
+          </text>
         ) : null;
         const duong = <path d={h.d} class="duong" marker-end={g.coHuong ? `url(#mui-${id})` : undefined} />;
         if (!onBamCanh)
@@ -142,6 +152,15 @@ export default function KhungDoThi({
       })}
       {pos.map(([x, y], i) => {
         const pd = phuDe?.(i);
+        if (tinh)
+          return (
+            <g key={i} class={`dinh ${lopDinh?.(i) ?? ''}`} data-dinh={i}>
+              <circle cx={x} cy={y} r={r} />
+              <text x={x} y={y + 5} text-anchor="middle">
+                {g.nhan[i]}
+              </text>
+            </g>
+          );
         return (
           <g
             key={i}

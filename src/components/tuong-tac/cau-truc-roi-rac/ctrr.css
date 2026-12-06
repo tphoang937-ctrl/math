@@ -78,7 +78,7 @@
 .ctrr-do-thi .canh.xet .duong { stroke: var(--nhan); stroke-width: 3.5; }
 .ctrr-do-thi .canh.loai .duong { stroke: var(--xau); stroke-dasharray: 4 3; }
 .ctrr-do-thi .mui { fill: var(--chu-nhat); }
-.ctrr-do-thi .trong-so { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--nen-hop); stroke-width: 4px; stroke-linejoin: round; }
+.ctrr-do-thi .trong-so, .ctrr-do-thi .nhan-canh { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--nen-hop); stroke-width: 4px; stroke-linejoin: round; }
 .ctrr-do-thi .dinh circle { fill: var(--nen-hop); stroke: var(--chu); stroke-width: 1.5; }
 .ctrr-do-thi .dinh.bam-duoc { cursor: pointer; }
 .ctrr-do-thi .dinh:focus-visible { outline: none; }
@@ -101,3 +101,4 @@
 .ctrr-chu-thich { color: var(--chu-nhat); font-size: var(--co-chu-nho, 13px); caption-side: top; text-align: left; margin: 0 0 4px; }
 .ctrr-danh-sach-ke { list-style: none; padding: 0; margin: 0; font-family: var(--font-mono, ui-monospace, monospace); font-size: 0.92rem; }
 .ctrr-bang td.le { color: var(--nhan); font-weight: 700; }
+.ctrr-hinh-do-thi { margin: var(--k-3, 12px) auto; max-width: 30rem; }
