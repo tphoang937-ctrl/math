@@ -1,0 +1,453 @@
+---
+mo_ta: Đưa hệ về dạng x = Bx + g và lặp; điều kiện đủ ‖B‖ < 1, ma trận chéo trội; phương pháp Jacobi (lặp đơn) và Gauss–Seidel; sai số tiên nghiệm, hậu nghiệm và số bước lặp; điều kiện cần và đủ theo bán kính phổ; liên hệ với hạ theo toạ độ.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Lecture 66 Jacobi, Gauss-Seidel and SOR methods"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 11 Iterative Linear Solvers, mục 11.4 Other iterative algorithms"
+  - tai_lieu: giai-tich-so-burden-faires
+    vi_tri: "Chương 7, mục 7.3 The Jacobi and Gauss-Seidel iterative techniques"
+cap_nhat: 2026-12-06
+---
+
+import LapJacobiSeidel from '../../../../components/tuong-tac/giai-tich-so/LapJacobiSeidel.tsx';
+
+## Trực giác
+
+Phương pháp lặp đơn cho phương trình $x = \varphi(x)$ ở chương trước có bản sao cho hệ tuyến tính: viết $Ax = b$ thành
+$x = Bx + g$ rồi lặp $x^{(k+1)} = Bx^{(k)} + g$. Nếu $B$ **co** (làm vectơ ngắn lại, $\|B\| < 1$) thì sai số bị nhân với một
+số nhỏ hơn 1 sau mỗi bước, và dãy hội tụ về nghiệm với mọi điểm xuất phát.
+
+Cách tự nhiên nhất để có $B$: giải phương trình thứ $i$ theo ẩn $x_i$. Nếu mỗi phương trình có hệ số đường chéo "trội" hơn
+các hệ số khác (ma trận **chéo trội**), thì ẩn $x_i$ chủ yếu do phương trình $i$ quyết định, các ẩn khác chỉ góp phần
+nhỏ, và phép lặp co. Đó là phương pháp **Jacobi** (giáo trình Việt Nam thường gọi là phương pháp lặp đơn cho hệ). Cải tiến
+**Gauss–Seidel**: tính xong $x_1$ mới thì dùng ngay nó để tính $x_2$, thường nhanh gấp đôi.
+
+Vì sao cần lặp khi đã có khử Gauss? Với hệ rất lớn và **thưa** (mỗi phương trình chỉ chứa vài ẩn: lưới sai phân của
+phương trình đạo hàm riêng, đồ thị mạng xã hội, hệ PageRank), khử Gauss lấp đầy các số 0 và tốn $O(n^3)$, còn một bước
+lặp chỉ tốn cỡ số phần tử khác 0. Gauss–Seidel cũng chính là **hạ theo toạ độ** (coordinate descent) cho hàm
+$f(x) = \frac12 x^TAx - b^Tx$ khi $A$ đối xứng xác định dương: mỗi lần cập nhật $x_i$ là cực tiểu hoá $f$ theo đúng một toạ
+độ, ý tưởng dùng rộng rãi trong học máy (chẳng hạn huấn luyện Lasso, SVM).
+
+## Minh hoạ tương tác
+
+Mỗi phương trình của hệ hai ẩn là một đường thẳng, nghiệm là giao điểm (vòng tròn). Bấm "Bước tiếp" để chạy: Jacobi đi các
+đoạn chéo, Gauss–Seidel đi bậc thang (đổi $x$ trước rồi dùng ngay để đổi $y$). Kéo điểm xuất phát đi chỗ khác: với hệ hội
+tụ thì đi đâu cũng về giao điểm. Chọn hệ "không chéo trội" để thấy cả hai văng ra xa, rồi chọn hệ thứ tư (chỉ đổi thứ tự
+hai phương trình) để thấy chúng hội tụ. Đồ thị dưới là $\log_{10}$ sai số: hai đường gần thẳng, độ dốc của Seidel gấp đôi.
+
+<LapJacobiSeidel client:visible preset="cheo-troi" buoc={3} />
+
+## Định nghĩa
+
+### Dạng lặp và điều kiện hội tụ
+
+<DinhNghia tieu_de="phương pháp lặp đơn cho hệ">
+
+Đưa $Ax = b$ về dạng tương đương $x = Bx + g$. Chọn $x^{(0)}$ tuỳ ý và lặp
+
+$$
+x^{(k+1)} = Bx^{(k)} + g, \qquad k = 0, 1, 2, \ldots
+$$
+
+$B$ gọi là **ma trận lặp**. Nếu $x^{(k)} \to x^*$ thì $x^* = Bx^* + g$, tức $x^*$ là nghiệm của hệ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ và đánh giá sai số">
+
+Nếu $q = \|B\| < 1$ với một chuẩn ma trận cảm sinh nào đó, thì hệ có nghiệm duy nhất $x^*$, dãy lặp hội tụ về $x^*$ với
+mọi $x^{(0)}$, và
+
+$$
+\|x^{(k)} - x^*\| \le \frac{q}{1 - q}\,\|x^{(k)} - x^{(k-1)}\| \ \text{(hậu nghiệm)}, \qquad
+\|x^{(k)} - x^*\| \le \frac{q^k}{1 - q}\,\|x^{(1)} - x^{(0)}\| \ \text{(tiên nghiệm)} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** $x^{(k+1)} - x^{(k)} = B(x^{(k)} - x^{(k-1)})$ nên $\|x^{(k+1)} - x^{(k)}\| \le q\|x^{(k)} - x^{(k-1)}\| \le q^k\|x^{(1)} - x^{(0)}\|$.
+Với $m > k$: $\|x^{(m)} - x^{(k)}\| \le (q^k + \cdots + q^{m-1})\|x^{(1)} - x^{(0)}\| \le \frac{q^k}{1-q}\|x^{(1)} - x^{(0)}\|$, nên dãy là dãy
+Cauchy, hội tụ về $x^*$ nào đó, và $x^* = Bx^* + g$. Nghiệm duy nhất vì nếu $y^* = By^* + g$ thì
+$\|x^* - y^*\| \le q\|x^* - y^*\|$ buộc $x^* = y^*$. Cho $m \to \infty$ được đánh giá tiên nghiệm. Đánh giá hậu nghiệm: từ
+$x^{(k)} - x^* = B(x^{(k-1)} - x^*)$ suy ra $\|x^{(k)} - x^*\| \le q\|x^{(k-1)} - x^{(k)}\| + q\|x^{(k)} - x^*\|$, chuyển vế. $\blacksquare$
+
+Từ đánh giá tiên nghiệm, số bước đủ để sai số $\le \varepsilon$ là số nguyên $k$ nhỏ nhất thoả
+
+$$
+k \ge \frac{\ln\big(\varepsilon(1 - q)/\|x^{(1)} - x^{(0)}\|\big)}{\ln q} .
+$$
+
+### Jacobi và Gauss–Seidel
+
+<DinhNghia tieu_de="Jacobi và Gauss–Seidel">
+
+Tách $A = L + D + U$ ($D$ đường chéo, $L$ phần dưới, $U$ phần trên đường chéo), giả sử $a_{ii} \ne 0$.
+
+**Jacobi** (lặp đơn): giải phương trình $i$ theo $x_i$, dùng toàn bộ giá trị cũ:
+
+$$
+x_i^{(k+1)} = \frac{1}{a_{ii}}\Big(b_i - \sum_{j \ne i} a_{ij}x_j^{(k)}\Big), \qquad B_J = -D^{-1}(L + U),\ g = D^{-1}b .
+$$
+
+**Gauss–Seidel**: dùng ngay các giá trị mới $x_1^{(k+1)}, \ldots, x_{i-1}^{(k+1)}$ vừa tính:
+
+$$
+x_i^{(k+1)} = \frac{1}{a_{ii}}\Big(b_i - \sum_{j < i} a_{ij}x_j^{(k+1)} - \sum_{j > i} a_{ij}x_j^{(k)}\Big), \qquad B_{GS} = -(D + L)^{-1}U .
+$$
+
+Gauss–Seidel chỉ cần lưu **một** vectơ (ghi đè từng thành phần), Jacobi cần hai.
+
+</DinhNghia>
+
+<DinhLy tieu_de="ma trận chéo trội">
+
+Nếu $A$ chéo trội nghiêm ngặt theo hàng, $|a_{ii}| > \sum_{j \ne i}|a_{ij}|$ với mọi $i$, thì
+
+$$
+q = \|B_J\|_\infty = \max_i \sum_{j \ne i}\frac{|a_{ij}|}{|a_{ii}|} < 1,
+$$
+
+nên Jacobi hội tụ với mọi $x^{(0)}$. Gauss–Seidel cũng hội tụ, và các đánh giá sai số với cùng số $q$ ở trên vẫn đúng cho
+Gauss–Seidel (trong chuẩn $\|\cdot\|_\infty$).
+
+</DinhLy>
+
+**Chứng minh (cho Gauss–Seidel).** Gọi $e^{(k)} = x^{(k)} - x^*$. Trừ công thức lặp cho đẳng thức của nghiệm đúng:
+$e_i^{(k+1)} = -\frac{1}{a_{ii}}\big(\sum_{j < i}a_{ij}e_j^{(k+1)} + \sum_{j > i}a_{ij}e_j^{(k)}\big)$. Đặt $\alpha_i = \sum_{j<i}|a_{ij}/a_{ii}|$,
+$\beta_i = \sum_{j>i}|a_{ij}/a_{ii}|$, $\alpha_i + \beta_i \le q$. Gọi $i$ là chỉ số đạt $\|e^{(k+1)}\|_\infty$:
+$\|e^{(k+1)}\|_\infty \le \alpha_i\|e^{(k+1)}\|_\infty + \beta_i\|e^{(k)}\|_\infty$, nên
+$\|e^{(k+1)}\|_\infty \le \frac{\beta_i}{1 - \alpha_i}\|e^{(k)}\|_\infty \le q\|e^{(k)}\|_\infty$ (vì $\beta_i \le q - \alpha_i \le q(1 - \alpha_i)$).
+Lập luận tương tự với $x^{(k+1)} - x^{(k)}$ cho các đánh giá sai số. $\blacksquare$
+
+<DinhLy tieu_de="điều kiện cần và đủ">
+
+Phép lặp $x^{(k+1)} = Bx^{(k)} + g$ hội tụ với **mọi** $x^{(0)}$ khi và chỉ khi bán kính phổ $\rho(B) = \max_i|\lambda_i(B)| < 1$. Khi
+đó sai số giảm cỡ $\rho(B)^k$: mỗi chữ số thập phân đúng thêm cần khoảng $-1/\log_{10}\rho(B)$ bước.
+
+</DinhLy>
+
+**Ý chứng minh.** Sai số thoả $e^{(k)} = B^ke^{(0)}$. Nếu $B$ chéo hoá được, $B = V\Lambda V^{-1}$, thì
+$e^{(k)} = V\Lambda^kV^{-1}e^{(0)} \to 0$ với mọi $e^{(0)}$ khi và chỉ khi mọi $|\lambda_i| < 1$. Trường hợp tổng quát dùng dạng
+Jordan. Vì $\rho(B) \le \|B\|$, điều kiện $\|B\| < 1$ là đủ nhưng không cần. $\blacksquare$
+
+<TinhChat tieu_de="so sánh hai phương pháp">
+
+- Với $A$ đối xứng xác định dương, Gauss–Seidel luôn hội tụ (Jacobi thì chưa chắc).
+- Với nhiều lớp ma trận thường gặp (chẳng hạn ma trận ba đường chéo), $\rho(B_{GS}) = \rho(B_J)^2$: Seidel cần khoảng một nửa số
+  bước của Jacobi.
+- Có những hệ Jacobi hội tụ mà Seidel phân kỳ và ngược lại; hai điều kiện đủ ở trên là cách an toàn để kết luận.
+
+</TinhChat>
+
+<LuuY tieu_de="đổi thứ tự hoặc tổ hợp phương trình">
+
+Hội tụ phụ thuộc vào **cách viết** hệ, không chỉ vào nghiệm. Trước khi lặp, hãy sắp lại các phương trình để hệ số lớn nhất
+của mỗi hàng nằm trên đường chéo. Nếu không sắp được, lấy tổ hợp tuyến tính của các phương trình (không đổi nghiệm) để tạo
+một hàng chéo trội; bài Thực chiến có một ví dụ.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="bảng lặp Jacobi">
+
+Giải $8x_1 + 2x_2 - x_3 = 9$, $x_1 - 6x_2 + 2x_3 = -3$, $2x_1 + x_2 + 5x_3 = 8$ (nghiệm đúng $(1; 1; 1)$) bằng Jacobi từ $x^{(0)} = 0$.
+
+**Dạng lặp.** Chéo trội ($8 > 3$, $6 > 3$, $5 > 3$):
+$x_1 = 1{,}125 - 0{,}25x_2 + 0{,}125x_3$, $x_2 = 0{,}5 + \frac16 x_1 + \frac13 x_3$, $x_3 = 1{,}6 - 0{,}4x_1 - 0{,}2x_2$.
+Tổng hàng của $B$: $0{,}375$; $0{,}5$; $0{,}6$, nên $q = 0{,}6$ và $\frac{q}{1-q} = 1{,}5$.
+
+| $k$ | $x_1$ | $x_2$ | $x_3$ | $\|x^{(k)} - x^{(k-1)}\|_\infty$ | cận hậu nghiệm | sai số thật |
+|---|---|---|---|---|---|---|
+| 1 | 1,125 | 0,5 | 1,6 | 1,6 | 2,4 | 0,6 |
+| 2 | 1,2 | 1,220833 | 1,05 | 0,720833 | 1,08 | 0,2208 |
+| 3 | 0,951042 | 1,05 | 0,875833 | 0,248958 | 0,373 | 0,1242 |
+| 4 | 0,971979 | 0,950451 | 1,009583 | 0,13375 | 0,201 | 0,0495 |
+| 5 | 1,013585 | 0,998524 | 1,021118 | 0,048073 | 0,0721 | 0,0211 |
+
+Cận hậu nghiệm luôn lớn hơn sai số thật, như định lý bảo đảm. Bước 12 đạt sai số $6 \cdot 10^{-5}$.
+
+</ViDu>
+
+<ViDu tieu_de="Gauss–Seidel trên cùng hệ">
+
+Cùng hệ, từ $x^{(0)} = 0$. Bước 1: $x_1 = 1{,}125$; $x_2 = 0{,}5 + \frac16(1{,}125) + \frac13 \cdot 0 = 0{,}6875$ (đã dùng $x_1$ mới);
+$x_3 = 1{,}6 - 0{,}4(1{,}125) - 0{,}2(0{,}6875) = 1{,}0125$.
+
+| $k$ | $x_1$ | $x_2$ | $x_3$ | sai số thật |
+|---|---|---|---|---|
+| 1 | 1,125 | 0,6875 | 1,0125 | 0,3125 |
+| 2 | 1,079687 | 1,017448 | 0,964635 | 0,0797 |
+| 3 | 0,991217 | 0,986748 | 1,006163 | 0,0133 |
+| 4 | 1,004083 | 1,002735 | 0,997820 | 0,0041 |
+| 5 | 0,999044 | 0,999114 | 1,000560 | 0,00096 |
+
+Sau 5 bước Seidel sai số đã nhỏ hơn Jacobi sau 5 bước khoảng 20 lần. Bán kính phổ: $\rho(B_J) \approx 0{,}428$,
+$\rho(B_{GS}) \approx 0{,}281$.
+
+</ViDu>
+
+<ViDu tieu_de="đánh giá tiên nghiệm số bước">
+
+Ở ví dụ 1, $q = 0{,}6$ và $\|x^{(1)} - x^{(0)}\|_\infty = 1{,}6$. Để chắc chắn sai số $\le 10^{-4}$ cần
+
+$$
+k \ge \frac{\ln(10^{-4} \cdot 0{,}4/1{,}6)}{\ln 0{,}6} = \frac{\ln(2{,}5 \cdot 10^{-5})}{\ln 0{,}6} \approx 20{,}7 ,
+$$
+
+tức $k = 21$ bước. Thực tế 12 bước đã đủ: đánh giá tiên nghiệm dùng để **lập kế hoạch** (an toàn nhưng bi quan), còn khi
+lặp thật thì dừng theo đánh giá hậu nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="cùng một hệ, hai cách viết">
+
+Hệ $x + 2y = 3$, $3x + y = 4$ (nghiệm $(1; 1)$). Viết theo thứ tự đã cho: $x = 3 - 2y$, $y = 4 - 3x$, $B_J = \begin{pmatrix} 0 & -2 \\ -3 & 0 \end{pmatrix}$,
+$\rho = \sqrt6 \approx 2{,}45$. Từ $0$: $(3; 4) \to (-5; -5) \to (13; 19) \to \ldots$, phân kỳ.
+
+Đổi thứ tự: $3x + y = 4$, $x + 2y = 3$, chéo trội: $x = \frac{4 - y}{3}$, $y = \frac{3 - x}{2}$, $\|B_J\|_\infty = \frac12$. Từ $0$:
+$(1{,}3333; 1{,}5) \to (0{,}8333; 0{,}8333) \to (1{,}0556; 1{,}0833) \to (0{,}9722; 0{,}9722) \to \ldots \to (1; 1)$.
+
+</ViDu>
+
+<ViDu tieu_de="‖B‖ lớn hơn 1 mà vẫn hội tụ">
+
+$A = \begin{pmatrix} 2 & 1 \\ 3 & 2 \end{pmatrix}$, $b = (3; 5)$, nghiệm $(1; 1)$. Hàng 2 không chéo trội ($2 < 3$):
+$B_J = \begin{pmatrix} 0 & -0{,}5 \\ -1{,}5 & 0 \end{pmatrix}$, $\|B_J\|_\infty = \|B_J\|_1 = 1{,}5$. Điều kiện đủ không áp dụng được, nhưng trị
+riêng của $B_J$ là $\pm\sqrt{0{,}75}$, $\rho = 0{,}866 < 1$, nên Jacobi vẫn hội tụ, chậm: các bước chẵn
+$0{,}25;\ 0{,}4375;\ 0{,}578;\ \ldots \to 1$, sai số nhân $0{,}75$ sau mỗi hai bước.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hệ $5x + y = 7$, $x + 4y = 9$. Thực hiện một bước Jacobi từ $x^{(0)} = (0; 0)$. Nhập $y^{(1)}$.
+
+<DapSo gia_tri="2,25" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng lặp: $x = (7 - y)/5$, $y = (9 - x)/4$.
+
+**Bước 2.** Từ $(0; 0)$: $x^{(1)} = 1{,}4$, $y^{(1)} = 9/4 = 2{,}25$ (Jacobi dùng $x^{(0)} = 0$, không dùng $x^{(1)}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Ma trận nào chéo trội nghiêm ngặt theo hàng?
+
+<TracNghiem lua_chon={['[[3, 2, 1], [1, 4, 2], [0, 1, 2]]', '[[5, 2, 2], [1, 4, 2], [1, 1, 3]]', '[[2, 1, 1], [1, 3, 1], [1, 1, 2]]', '[[4, 1, 0], [5, 2, 1], [0, 1, 3]]']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** So $|a_{ii}|$ với tổng các phần tử còn lại của hàng.
+
+**Bước 2.** Phương án 1: hàng 1: $3 = 2 + 1$, không nghiêm ngặt. Phương án 2: $5 > 4$, $4 > 3$, $3 > 2$: chéo trội. Phương án 3:
+hàng 1: $2 = 1 + 1$. Phương án 4: hàng 2: $2 < 5 + 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cùng hệ của bài 1, thực hiện một bước **Gauss–Seidel** từ $(0; 0)$. Nhập $y^{(1)}$.
+
+<DapSo gia_tri="1,9" />
+
+<LoiGiai>
+
+**Bước 1.** $x^{(1)} = (7 - 0)/5 = 1{,}4$.
+
+**Bước 2.** Dùng ngay $x^{(1)}$: $y^{(1)} = (9 - 1{,}4)/4 = 1{,}9$. (Nghiệm đúng $(1; 2)$: Seidel đã gần hơn Jacobi ở $y$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho hệ $10x_1 + 2x_2 - x_3 = 15$, $x_1 + 8x_2 + 3x_3 = 14$, $-2x_1 + x_2 + 5x_3 = -5$. Đưa về dạng Jacobi và tính $q = \|B\|_\infty$.
+
+<DapSo gia_tri="0,6" />
+
+<LoiGiai>
+
+**Bước 1.** $x_1 = 1{,}5 - 0{,}2x_2 + 0{,}1x_3$; $x_2 = 1{,}75 - 0{,}125x_1 - 0{,}375x_3$; $x_3 = -1 + 0{,}4x_1 - 0{,}2x_2$.
+
+**Bước 2.** Tổng trị tuyệt đối theo hàng: $0{,}3$; $0{,}5$; $0{,}6$. Vậy $q = 0{,}6 < 1$: lặp hội tụ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Một phép lặp có $q = \|B\|_\infty = 0{,}6$; hai bước liên tiếp có $\|x^{(k)} - x^{(k-1)}\|_\infty = 0{,}01$. Đánh giá sai số của $x^{(k)}$.
+
+<DapSo gia_tri="0,015" />
+
+<LoiGiai>
+
+**Bước 1.** Đánh giá hậu nghiệm: $\|x^{(k)} - x^*\|_\infty \le \dfrac{q}{1 - q}\|x^{(k)} - x^{(k-1)}\|_\infty$.
+
+**Bước 2.** $\dfrac{0{,}6}{0{,}4} \cdot 0{,}01 = 0{,}015$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Phép lặp có $q = 0{,}5$ và $\|x^{(1)} - x^{(0)}\|_\infty = 2$. Theo đánh giá tiên nghiệm, cần ít nhất bao nhiêu bước để sai số không
+vượt quá $10^{-3}$?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $\dfrac{0{,}5^k}{1 - 0{,}5}\cdot 2 \le 10^{-3}$, tức $0{,}5^k \le 2{,}5 \cdot 10^{-4}$.
+
+**Bước 2.** $k \ge \dfrac{\ln(2{,}5 \cdot 10^{-4})}{\ln 0{,}5} = \dfrac{-8{,}294}{-0{,}693} \approx 11{,}97$.
+
+**Bước 3.** $k = 12$. Kiểm tra: $0{,}5^{12} = 2{,}44 \cdot 10^{-4} \le 2{,}5 \cdot 10^{-4}$, còn $0{,}5^{11} = 4{,}9 \cdot 10^{-4}$ thì không.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Với hệ của bài 4, lặp Jacobi ba bước từ $x^{(0)} = (0; 0; 0)$ và đánh giá sai số của $x^{(3)}$. Nhập $x_3^{(3)}$.
+
+<DapSo gia_tri="-0,9675" />
+
+<LoiGiai>
+
+**Bước 1.** Dùng dạng lặp ở bài 4.
+
+| $k$ | $x_1$ | $x_2$ | $x_3$ | $\|x^{(k)} - x^{(k-1)}\|_\infty$ |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | |
+| 1 | 1,5 | 1,75 | $-1$ | 1,75 |
+| 2 | 1,05 | 1,9375 | $-0{,}75$ | 0,45 |
+| 3 | 1,0375 | 1,9 | $-0{,}9675$ | 0,2175 |
+
+Chẳng hạn $k = 2$: $x_1 = 1{,}5 - 0{,}2(1{,}75) + 0{,}1(-1) = 1{,}05$; $x_2 = 1{,}75 - 0{,}125(1{,}5) - 0{,}375(-1) = 1{,}9375$;
+$x_3 = -1 + 0{,}4(1{,}5) - 0{,}2(1{,}75) = -0{,}75$.
+
+**Bước 2.** $\|x^{(3)} - x^*\|_\infty \le \dfrac{0{,}6}{0{,}4} \cdot 0{,}2175 = 0{,}32625$.
+
+**Đối chiếu.** Nghiệm đúng $(1; 2; -1)$, sai số thật $0{,}1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cùng hệ, lặp **Gauss–Seidel** hai bước từ $(0; 0; 0)$. Nhập $x_1^{(2)}$ (5 chữ số thập phân).
+
+<DapSo gia_tri="1,11625" sai_so={0.00001} />
+
+<LoiGiai>
+
+**Bước 1.** $k = 1$: $x_1 = 1{,}5$; $x_2 = 1{,}75 - 0{,}125(1{,}5) - 0 = 1{,}5625$; $x_3 = -1 + 0{,}4(1{,}5) - 0{,}2(1{,}5625) = -0{,}7125$.
+
+**Bước 2.** $k = 2$: $x_1 = 1{,}5 - 0{,}2(1{,}5625) + 0{,}1(-0{,}7125) = 1{,}11625$;
+$x_2 = 1{,}75 - 0{,}125(1{,}11625) - 0{,}375(-0{,}7125) = 1{,}87766$; $x_3 = -1 + 0{,}4(1{,}11625) - 0{,}2(1{,}87766) = -0{,}92903$.
+
+**Nhận xét.** Sai số thật sau hai bước: Seidel $0{,}122$, Jacobi $0{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh: nếu $A$ chéo trội nghiêm ngặt theo **cột** thì Jacobi hội tụ. (Gợi ý: dùng chuẩn $\|\cdot\|_1$ cho ma trận
+$\tilde B = -(L + U)D^{-1}$ và liên hệ với $B_J$.)
+
+<LoiGiai>
+
+**Bước 1.** $B_J = -D^{-1}(L + U) = D^{-1}\tilde BD$ với $\tilde B = -(L + U)D^{-1}$: hai ma trận đồng dạng nên có cùng trị riêng,
+$\rho(B_J) = \rho(\tilde B)$.
+
+**Bước 2.** Phần tử của $\tilde B$ là $-a_{ij}/a_{jj}$ ($i \ne j$), nên tổng trị tuyệt đối cột $j$ là $\sum_{i \ne j}|a_{ij}|/|a_{jj}| < 1$ do
+chéo trội theo cột. Vậy $\|\tilde B\|_1 < 1$.
+
+**Bước 3.** $\rho(B_J) = \rho(\tilde B) \le \|\tilde B\|_1 < 1$; theo điều kiện cần và đủ, Jacobi hội tụ với mọi $x^{(0)}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A = \begin{pmatrix} 1 & a \\ a & 1 \end{pmatrix}$. Tìm $\rho(B_J)$, $\rho(B_{GS})$ theo $a$. Với $a = 0{,}9$, ước lượng số bước Jacobi cần để sai số
+giảm $10^6$ lần.
+
+<DapSo gia_tri="132" sai_so={2} />
+
+<LoiGiai>
+
+**Bước 1.** $B_J = \begin{pmatrix} 0 & -a \\ -a & 0 \end{pmatrix}$, trị riêng $\pm a$, $\rho(B_J) = |a|$.
+
+**Bước 2.** $B_{GS} = -(D + L)^{-1}U = -\begin{pmatrix} 1 & 0 \\ -a & 1 \end{pmatrix}\begin{pmatrix} 0 & a \\ 0 & 0 \end{pmatrix} = \begin{pmatrix} 0 & -a \\ 0 & a^2 \end{pmatrix}$,
+$\rho(B_{GS}) = a^2 = \rho(B_J)^2$. Cả hai hội tụ khi và chỉ khi $|a| < 1$.
+
+**Bước 3.** Sai số giảm cỡ $\rho^k$: cần $0{,}9^k \le 10^{-6}$, $k \ge \dfrac{6}{-\log_{10}0{,}9} = \dfrac{6}{0{,}0458} \approx 131{,}1$, tức khoảng 132 bước. Seidel
+($\rho = 0{,}81$) cần khoảng 66 bước. Khi $a \to 1$ ma trận gần suy biến ($\kappa_2 = \frac{1 + a}{1 - a}$) và cả hai chậm dần: số điều
+kiện lớn làm phép lặp chậm, giống như hạ gradient trên hàm có đường mức dẹt.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lặp mà không kiểm tra điều kiện hội tụ">
+
+Luôn tính $q = \|B\|$ trước (hoặc chỉ ra ma trận chéo trội). Không có $q < 1$ thì không có công thức đánh giá sai số, và dãy có
+thể phân kỳ.
+
+</SaiLam>
+
+<SaiLam tieu_de="giữ nguyên thứ tự phương trình của đề">
+
+Đề thường viết các phương trình không theo thứ tự ẩn trội. Chọn cho mỗi ẩn phương trình có hệ số của ẩn đó lớn nhất (bài
+Thực chiến về hệ bốn ẩn $x, y, z, t$ là ví dụ điển hình).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng giá trị mới trong Jacobi">
+
+Jacobi tính cả vectơ $x^{(k+1)}$ chỉ từ $x^{(k)}$. Lỡ dùng ngay $x_1^{(k+1)}$ để tính $x_2^{(k+1)}$ là đã làm Gauss–Seidel; kết quả
+khác bảng đáp số của đề "lặp đơn".
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hai đánh giá sai số">
+
+Hậu nghiệm: $\frac{q}{1-q}\|x^{(k)} - x^{(k-1)}\|$ (hiệu **hai bước cuối**). Tiên nghiệm: $\frac{q^k}{1-q}\|x^{(1)} - x^{(0)}\|$ (hiệu **hai
+bước đầu**, có $q^k$). Đề hỏi "đánh giá sai số ở bước lặp thứ ba" thường dùng hậu nghiệm vì chặt hơn.
+
+</SaiLam>
+
+<SaiLam tieu_de="dừng khi hai bước gần nhau mà q gần 1">
+
+Khi $q = 0{,}99$, hệ số $\frac{q}{1 - q} = 99$: hai bước cách nhau $10^{-4}$ vẫn có thể còn sai số $10^{-2}$. Điều kiện dừng phải nhân
+với $\frac{q}{1-q}$.
+
+</SaiLam>
