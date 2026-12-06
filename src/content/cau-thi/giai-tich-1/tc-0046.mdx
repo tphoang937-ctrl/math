@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-1/chuoi/chuoi-duong]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 8
+nguon_noi_bo: giai-tich-1-de-ck-2024-2025
+---
+
+Xét sự hội tụ của chuỗi số $\displaystyle\sum_{n=1}^{+\infty}\frac{n^3 + 1}{n^4 + 25}$.
+
+<LoiGiai>
+
+**Bước 1.** Chuỗi số dương, $a_n = \dfrac{n^3 + 1}{n^4 + 25} \to 0$ (điều kiện cần thoả, chưa kết luận được). Khi $n$ lớn, $a_n \sim \dfrac{n^3}{n^4} = \dfrac1n$.
+
+**Bước 2 (so sánh giới hạn với $b_n = \frac1n$).**
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n} = \lim_{n\to\infty}\frac{n^4 + n}{n^4 + 25} = 1 \in (0; +\infty) .
+$$
+
+**Bước 3.** Chuỗi điều hoà $\sum\frac1n$ phân kỳ, nên chuỗi đã cho **phân kỳ**.
+
+**Cách khác.** Với $n \ge 3$: $n^4 + 25 \le 2n^4$ và $n^3 + 1 > n^3$, nên $a_n > \dfrac{1}{2n}$.
+
+</LoiGiai>

@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-1/chuoi/chuoi-duong]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 8
+nguon_noi_bo: giai-tich-1-de-ck-2023-2024
+---
+
+Xét sự hội tụ của chuỗi số $\displaystyle\sum_{n=1}^{+\infty}\frac{n^2}{n^3 + 23}$.
+
+<LoiGiai>
+
+**Bước 1.** Chuỗi số dương, $a_n = \dfrac{n^2}{n^3 + 23}$. Điều kiện cần không giúp kết luận vì $a_n \to 0$. Khi $n$ lớn, $a_n$ "giống" $\dfrac{n^2}{n^3} = \dfrac1n$: so sánh với chuỗi điều hoà $b_n = \dfrac1n$.
+
+**Bước 2 (so sánh giới hạn).**
+
+$$
+\lim_{n\to\infty}\frac{a_n}{b_n} = \lim_{n\to\infty}\frac{n^3}{n^3 + 23} = 1 \in (0; +\infty) .
+$$
+
+**Bước 3.** Hai chuỗi $\sum a_n$ và $\sum\frac1n$ cùng hội tụ hoặc cùng phân kỳ. Chuỗi điều hoà $\sum\frac1n$ phân kỳ, nên chuỗi đã cho **phân kỳ**.
+
+**Cách khác (so sánh trực tiếp).** Với $n \ge 3$: $n^3 + 23 \le 2n^3$, nên $a_n \ge \dfrac{1}{2n}$, mà $\sum\frac{1}{2n}$ phân kỳ.
+
+</LoiGiai>
