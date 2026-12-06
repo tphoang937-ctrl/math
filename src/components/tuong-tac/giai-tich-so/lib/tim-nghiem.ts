@@ -190,3 +190,30 @@ export function uocLuongBac(e: number[]): number[] {
   for (let n = 1; n + 1 < v.length; n++) p.push(Math.log(v[n + 1]! / v[n]!) / Math.log(v[n]! / v[n - 1]!));
   return p;
 }
+
+/**
+ * Bậc hội tụ "trung bình": hệ số góc của đường hồi quy bình phương tối thiểu của ln eₙ₊₁ theo ln eₙ.
+ * Chỉ dùng các cặp có cả hai sai số trong (1e-13; ∞) để tránh vùng sai số máy. Ít hơn 2 cặp: NaN.
+ */
+export function bacHoiQuy(e: number[]): number {
+  const xs: number[] = [];
+  const ys: number[] = [];
+  for (let n = 0; n + 1 < e.length; n++) {
+    const a = e[n]!;
+    const b = e[n + 1]!;
+    if (a > 1e-13 && b > 1e-13 && Number.isFinite(a) && Number.isFinite(b)) {
+      xs.push(Math.log(a));
+      ys.push(Math.log(b));
+    }
+  }
+  if (xs.length < 2) return NaN;
+  const mx = xs.reduce((s, v) => s + v, 0) / xs.length;
+  const my = ys.reduce((s, v) => s + v, 0) / ys.length;
+  let sxy = 0;
+  let sxx = 0;
+  xs.forEach((x, i) => {
+    sxy += (x - mx) * (ys[i]! - my);
+    sxx += (x - mx) ** 2;
+  });
+  return sxy / sxx;
+}
