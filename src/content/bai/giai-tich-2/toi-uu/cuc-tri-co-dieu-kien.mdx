@@ -23,7 +23,7 @@ $$
 
 Số $\lambda$ gọi là **nhân tử Lagrange**. Điều kiện này cùng với $g = c$ cho đủ phương trình để tìm các điểm nghi ngờ, mà không cần giải $y$ theo $x$ từ ràng buộc.
 
-Bài toán có ràng buộc xuất hiện khắp nơi: tối đa sản lượng với ngân sách cố định (kinh tế), tìm điểm gần nhất trên một mặt (hình học), tìm hướng $w$ với $\lVert w\rVert = 1$ làm phương sai của dữ liệu chiếu lên lớn nhất (phân tích thành phần chính, PCA, ví dụ 5).
+Bài toán có ràng buộc xuất hiện khắp nơi: tối đa sản lượng với ngân sách cố định (kinh tế), tìm điểm gần nhất trên một mặt (hình học), tìm hướng $w$ với $\lVert w\rVert = 1$ làm phương sai của dữ liệu chiếu lên lớn nhất (phân tích thành phần chính, PCA; xem ví dụ hướng có phương sai lớn nhất).
 
 ## Minh hoạ tương tác
 
@@ -38,7 +38,7 @@ Kéo thanh $t$ để điểm $P$ chạy trên đường ràng buộc (màu xanh)
 Cho $f, g$ xác định trên tập mở $D \subset \mathbb R^2$ và $S = \{(x, y) \in D : g(x, y) = 0\}$. Điểm $M_0 \in S$ là điểm **cực đại có điều kiện** của $f$ (với điều kiện $g = 0$) nếu có một lân cận $U$ của $M_0$ sao cho
 
 $$
-f(M) \le f(M_0) \quad \text{với mọi } M \in U \cap S.
+f(M) \le f(M_0) \qquad \forall M \in U \cap S.
 $$
 
 Tương tự cho **cực tiểu có điều kiện** ($\ge$). Ràng buộc dạng $g(x, y) = c$ đưa về dạng trên bằng cách thay $g$ bởi $g - c$.
@@ -82,10 +82,10 @@ Sách giáo trình viết $L = f + \lambda g$; khi đó $\lambda$ đổi dấu, 
 Cho $f, g$ thuộc lớp $C^2$ quanh $M_0$, $\nabla g(M_0) \ne 0$ và $(M_0, \lambda_0)$ là điểm dừng của $L = f - \lambda g$. Xét
 
 $$
-d^2 L(M_0) = L_{xx}\,dx^2 + 2L_{xy}\,dx\,dy + L_{yy}\,dy^2 \quad (\text{tính với } \lambda = \lambda_0)
+d^2 L(M_0) = L_{xx}\,dx^2 + 2L_{xy}\,dx\,dy + L_{yy}\,dy^2
 $$
 
-trên các $(dx, dy) \ne (0, 0)$ thoả $g_x(M_0)\,dx + g_y(M_0)\,dy = 0$ (hướng tiếp xúc với ràng buộc).
+(các đạo hàm riêng của $L$ tính tại $M_0$ với $\lambda = \lambda_0$) trên các $(dx, dy) \ne (0, 0)$ thoả $g_x(M_0)\,dx + g_y(M_0)\,dy = 0$ (hướng tiếp xúc với ràng buộc).
 
 - Nếu $d^2L(M_0) > 0$ trên các hướng đó: $M_0$ là cực tiểu có điều kiện.
 - Nếu $d^2L(M_0) \lt 0$: $M_0$ là cực đại có điều kiện.
@@ -298,7 +298,7 @@ Tìm giá trị lớn nhất của $f = xy$ trên elip $x^2 + 4y^2 = 8$.
 
 <BaiTap id="bt-5" muc="van-dung">
 
-Sản lượng $f(x, y) = \sqrt{xy}$, giá lao động 2, giá vốn 8, ngân sách $2x + 8y = 16$. Tìm phương án tối ưu và nhân tử $\lambda$. Dùng $\lambda$, ước lượng sản lượng tối đa tăng thêm bao nhiêu khi ngân sách tăng từ 16 lên 17.
+Sản lượng $f(x, y) = \sqrt{xy}$, giá lao động 2, giá vốn 8, ngân sách $2x + 8y = 16$. Tìm phương án tối ưu và nhân tử $\lambda$. Dùng $\lambda$, ước lượng sản lượng tối đa tăng thêm bao nhiêu khi ngân sách tăng từ 16 lên 17. Nhập $\lambda$.
 
 <DapSo gia_tri="1/8" />
 
@@ -438,13 +438,13 @@ Từ $2y = 2\lambda y$ mà "giản ước $y$" để có $\lambda = 1$ là bỏ 
 
 <SaiLam tieu_de="dùng Hesse tự do để phân loại">
 
-Phân loại cực trị có điều kiện dựa vào dấu $d^2L$ **chỉ trên các hướng tiếp xúc** với ràng buộc (hoặc định thức Hesse viền), không phải ma trận Hesse của $f$ hay của $L$ trên mọi hướng. Ví dụ 1: Hesse của $L = xy - \lambda(\dots)$ là $\begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$, không xác định dấu, nhưng trên hướng $dx + dy = 0$ thì $d^2L \lt 0$: vẫn là cực đại có điều kiện.
+Phân loại cực trị có điều kiện dựa vào dấu $d^2L$ **chỉ trên các hướng tiếp xúc** với ràng buộc (hoặc định thức Hesse viền), không phải ma trận Hesse của $f$ hay của $L$ trên mọi hướng. Trong ví dụ khử biến và Lagrange cho cùng một bài, Hesse của $L = xy - \lambda(\dots)$ là $\begin{bmatrix} 0 & 1 \\ 1 & 0\end{bmatrix}$, không xác định dấu, nhưng trên hướng $dx + dy = 0$ thì $d^2L \lt 0$: vẫn là cực đại có điều kiện.
 
 </SaiLam>
 
 <SaiLam tieu_de="quên điểm có ∇g = 0 và đầu mút">
 
-Định lý Lagrange chỉ bắt được các điểm có $\nabla g \ne 0$ nằm bên trong tập ràng buộc. Điểm kỳ dị của ràng buộc (bài tập 9) và đầu mút khi ràng buộc kèm điều kiện như $x, y \ge 0$ phải xét riêng.
+Định lý Lagrange chỉ bắt được các điểm có $\nabla g \ne 0$ nằm bên trong tập ràng buộc. Điểm kỳ dị của ràng buộc (bài tập đường cong $y^2 = x^3$) và đầu mút khi ràng buộc kèm điều kiện như $x, y \ge 0$ phải xét riêng.
 
 </SaiLam>
 

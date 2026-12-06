@@ -27,7 +27,7 @@ Vì sao không giải luôn $\nabla f = 0$ như bài cực trị? Trong học m�
 
 ## Minh hoạ tương tác
 
-Chọn hàm, kéo điểm xuất phát $x_0$ và chỉnh tốc độ học $\eta$. Với **bát dẹt** $x^2 + 8y^2$, tăng dần $\eta$ qua ngưỡng $0{,}125$ hiện trong khung số liệu: quỹ đạo từ đi vòng zig-zag chuyển sang dao động ngày càng rộng rồi phân kỳ. Với **hai hố**, kéo $x_0$ qua trục $Oy$ để thấy thuật toán rơi vào cực tiểu khác. Đồ thị bên phải là "đường mất mát" $\log_{10}(f(x_k) - f^*)$: hội tụ nhanh thì đường dốc xuống thẳng.
+Chọn hàm, kéo điểm xuất phát $x_0$ và chỉnh tốc độ học $\eta$. Với **bát dẹt** $x^2 + 8y^2$, tăng dần $\eta$ qua ngưỡng $0{,}125$ hiện trong khung số liệu: quỹ đạo từ đi vòng zig-zag chuyển sang dao động ngày càng rộng rồi phân kỳ. Với **hai hố**, kéo $x_0$ qua trục $Oy$ để thấy thuật toán rơi vào cực tiểu khác. Đồ thị thứ hai là "đường mất mát" $\log_{10}(f(x_k) - f^*)$: hội tụ nhanh thì đường dốc xuống thẳng.
 
 <HuongGiamGradient />
 
@@ -101,7 +101,7 @@ Khi $\kappa = M/m$ lớn, đường mức là các elip rất dẹt. Gradient vu
 
 <LuuY tieu_de="hàm không lồi: điểm dừng chưa chắc là cực tiểu">
 
-Với hàm có nhiều điểm dừng, dãy (nếu hội tụ) chỉ tới **một điểm dừng**: có thể là cực tiểu địa phương nào đó tuỳ điểm xuất phát, và trong trường hợp đặc biệt có thể là điểm yên ngựa (ví dụ 4). Hàm mất mát của mạng nơ-ron không lồi, nên kết quả huấn luyện phụ thuộc cách khởi tạo tham số.
+Với hàm có nhiều điểm dừng, dãy (nếu hội tụ) chỉ tới **một điểm dừng**: có thể là cực tiểu địa phương nào đó tuỳ điểm xuất phát, và trong trường hợp đặc biệt có thể là điểm yên ngựa (xem ví dụ kẹt ở điểm yên ngựa). Hàm mất mát của mạng nơ-ron không lồi, nên kết quả huấn luyện phụ thuộc cách khởi tạo tham số.
 
 </LuuY>
 
@@ -157,12 +157,12 @@ Tính một bước từ $(0; 0)$ với $\eta = 0{,}3$, và tìm ngưỡng tốc
 
 <ViDu tieu_de="kẹt ở điểm yên ngựa">
 
-Cho $f(x, y) = (x^2 - 1)^2 + y^2$ với $0 \lt \eta \lt 1$. Chạy hướng giảm gradient từ $(0; 1)$ và từ $(\varepsilon; 1)$ với $\varepsilon > 0$ nhỏ.
+Cho $f(x, y) = (x^2 - 1)^2 + y^2$ với $0 \lt \eta \lt \frac14$. Chạy hướng giảm gradient từ $(0; 1)$ và từ $(\varepsilon; 1)$ với $\varepsilon > 0$ nhỏ.
 
 **Lời giải.** $\nabla f = \big(4x(x^2 - 1);\ 2y\big)$. Điểm dừng: $(0; 0)$, $(\pm1; 0)$. Hesse $\mathrm{diag}(12x^2 - 4;\ 2)$: tại $(\pm1; 0)$ là $\mathrm{diag}(8; 2)$, cực tiểu; tại gốc là $\mathrm{diag}(-4; 2)$, điểm yên ngựa.
 
 - Từ $(0; 1)$: thành phần thứ nhất của gradient bằng $4\cdot 0\cdot(0 - 1) = 0$, nên $x_k = 0$ mãi mãi; $y_{k+1} = (1 - 2\eta)y_k \to 0$ vì $\lvert 1 - 2\eta\rvert \lt 1$. Dãy hội tụ về **điểm yên ngựa** $(0; 0)$.
-- Từ $(\varepsilon; 1)$: gần $x = 0$ có $x_{k+1} = x_k - 4\eta x_k(x_k^2 - 1) \approx (1 + 4\eta)x_k$, nên $x_k$ lớn dần, thoát khỏi gốc và đi về cực tiểu $(1; 0)$.
+- Từ $(\varepsilon; 1)$: gần $x = 0$ có $x_{k+1} = x_k - 4\eta x_k(x_k^2 - 1) \approx (1 + 4\eta)x_k$, nên $x_k$ lớn dần, thoát khỏi gốc và đi về cực tiểu $(1; 0)$. Điều kiện $\eta \lt \frac14$ cần cho bước này: Hesse tại $(1; 0)$ là $\mathrm{diag}(8; 2)$, ngưỡng $2/8$. Với $\frac14 \lt \eta \lt 1$, dãy xuất phát từ $(0; 1)$ vẫn về gốc, nhưng dãy xuất phát từ $(\varepsilon; 1)$ không hội tụ (dao động mãi hoặc văng ra xa).
 
 Điểm yên ngựa "hút" theo hướng $y$ nhưng "đẩy" theo hướng $x$; chỉ một tập điểm xuất phát rất mỏng (đường $x = 0$) mới kẹt lại. Thử trong minh hoạ với hàm hai hố.
 
@@ -264,7 +264,7 @@ Chạy hướng giảm gradient cho $f(x, y) = (x^2 - 1)^2 + y^2$ từ $x_0 = (0
 
 <BaiTap id="bt-6" muc="van-dung">
 
-Cho $f(x, y) = x^2 + 9y^2$. Tìm tốc độ học $\eta^*$ làm hệ số co $\rho = \max\big(\lvert 1 - 2\eta\rvert, \lvert 1 - 18\eta\rvert\big)$ nhỏ nhất. Hệ số co khi đó bằng bao nhiêu, và cần khoảng bao nhiêu bước để sai số giảm $10^6$ lần?
+Cho $f(x, y) = x^2 + 9y^2$. Tìm tốc độ học $\eta^*$ làm hệ số co $\rho = \max\big(\lvert 1 - 2\eta\rvert, \lvert 1 - 18\eta\rvert\big)$ nhỏ nhất. Hệ số co khi đó bằng bao nhiêu, và cần khoảng bao nhiêu bước để sai số giảm $10^6$ lần? Nhập $\eta^*$.
 
 <DapSo gia_tri="1/10" />
 
@@ -304,7 +304,7 @@ Cho $f(x, y) = x^2 + xy + y^2$. Tìm ngưỡng $\eta_0$ sao cho hướng giảm 
 
 <BaiTap id="bt-8" muc="van-dung">
 
-Với dữ liệu $(1; 2), (2; 3)$ và mô hình $y = wx$ (một tham số), hàm mất mát là $L(w) = \frac12\big[(w - 2)^2 + (2w - 3)^2\big]$. Tìm $w^*$ cực tiểu, và ngưỡng $\eta_0$ để $w_{k+1} = w_k - \eta L'(w_k)$ hội tụ với mọi $w_0$.
+Với dữ liệu $(1; 2), (2; 3)$ và mô hình $y = wx$ (một tham số), hàm mất mát là $L(w) = \frac12\big[(w - 2)^2 + (2w - 3)^2\big]$. Tìm $w^*$ cực tiểu, và ngưỡng $\eta_0$ để $w_{k+1} = w_k - \eta L'(w_k)$ hội tụ với mọi $w_0$. Nhập $\eta_0$.
 
 <DapSo gia_tri="2/5" />
 
@@ -380,7 +380,7 @@ Chỉ đúng tới một ngưỡng. Với hàm bậc hai, $\eta \ge 2/\lambda_{\
 
 <SaiLam tieu_de="hội tụ là tới cực tiểu">
 
-Giới hạn của dãy (nếu có) chỉ là điểm dừng: có thể là cực tiểu địa phương, có thể là điểm yên ngựa (ví dụ 4, bài tập 5). Muốn kết luận cực tiểu phải kiểm tra thêm, ví dụ bằng Hesse như bài cực trị.
+Giới hạn của dãy (nếu có) chỉ là điểm dừng: có thể là cực tiểu địa phương, có thể là điểm yên ngựa (ví dụ kẹt ở điểm yên ngựa, bài tập chạy từ $(0; 0{,}5)$). Muốn kết luận cực tiểu phải kiểm tra thêm, ví dụ bằng Hesse như bài cực trị.
 
 </SaiLam>
 
