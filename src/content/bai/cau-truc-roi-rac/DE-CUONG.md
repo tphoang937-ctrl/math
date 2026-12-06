@@ -64,9 +64,9 @@ và bám đề thi của học phần, nên không lấy các bài đó làm ti�
 
 | Bài | Độ khó | Khái niệm | Tiên quyết | Minh hoạ |
 |---|---|---|---|---|
-| Quan hệ hai ngôi và các tính chất (`quan-he-hai-ngoi`) | 1 | quan hệ, ma trận, đồ thị của quan hệ, phản xạ, đối xứng, phản xứng, bắc cầu, quan hệ ngược, hợp thành | `tap-hop-anh-xa/tap-hop` | `MaTranQuanHe`: bật/tắt từng cặp, xem tính chất và cặp vi phạm |
-| Quan hệ tương đương và phân hoạch (`quan-he-tuong-duong`) | 2 | quan hệ tương đương, lớp tương đương, tập thương, phân hoạch, đồng dư mod m | `quan-he-hai-ngoi` | `MaTranQuanHe` chế độ tương đương: tô lớp, bao đóng |
-| Quan hệ thứ tự và biểu đồ Hasse (`quan-he-thu-tu`) | 2 | thứ tự bộ phận/toàn phần, biểu đồ Hasse, lớn nhất, nhỏ nhất, tối đại, tối tiểu, cận trên, sup, inf, thứ tự từ điển | `quan-he-hai-ngoi` | `BieuDoHasse`: chọn tập và quan hệ, tự dựng biểu đồ, chọn tập con để xem sup/inf |
+| Quan hệ hai ngôi và các tính chất (`quan-he-hai-ngoi`) | 1 | quan hệ, ma trận, đồ thị của quan hệ, phản xạ, đối xứng, phản xứng, bắc cầu, quan hệ ngược, hợp thành | `tap-hop-anh-xa/tap-hop` | `MaTranQuanHe` (co-so-toan): bật/tắt từng cặp, xem tính chất; `BaoDongQuanHe`: ngược, hợp thành, bao đóng phản xạ/đối xứng/bắc cầu (Warshall từng bước) |
+| Quan hệ tương đương và phân hoạch (`quan-he-tuong-duong`) | 2 | quan hệ tương đương, lớp tương đương, tập thương, phân hoạch, đồng dư mod m | `quan-he-hai-ngoi` | `PhanHoach` (co-so-toan): lớp đồng dư mod m; `BaoDongQuanHe` chế độ tương đương: bao đóng tương đương và các lớp |
+| Quan hệ thứ tự và biểu đồ Hasse (`quan-he-thu-tu`) | 2 | thứ tự bộ phận/toàn phần, biểu đồ Hasse, lớn nhất, nhỏ nhất, tối đại, tối tiểu, cận trên, sup, inf, thứ tự từ điển | `quan-he-hai-ngoi` | `HasseThuTu`: chia hết, thứ tự tích, (≤, \|), từ điển trên số/cặp số; Hasse, lớn nhất, tối đại, sup/inf trong tập nền; `BieuDoHasse` (co-so-toan) cho P({1,2,3}) |
 
 ## Chương 5. Hệ thức truy hồi (`truy-hoi`, độ khó 2)
 

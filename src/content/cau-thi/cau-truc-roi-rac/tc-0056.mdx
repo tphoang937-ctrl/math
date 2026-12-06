@@ -1,0 +1,39 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2022-2023-hk1-d2
+---
+
+Giả sử $\mathbb{Z}$ là tập hợp các số nguyên. Xét quan hệ hai ngôi $R$ trên $\mathbb{Z} \times \mathbb{Z}$ như sau:
+
+$$
+\forall (a, b), (c, d) \in \mathbb{Z} \times \mathbb{Z}, \quad (a, b) \,R\, (c, d) \iff a \le c \text{ và } b \le d.
+$$
+
+a. Chứng minh rằng $R$ là một quan hệ thứ tự trên $\mathbb{Z} \times \mathbb{Z}$.
+
+b. Tìm min, max, inf, sup của tập hợp $A = \{(3, 5), (6, 4), (9, 15), (12, 20)\}$ theo quan hệ thứ tự $R$.
+
+<LoiGiai>
+
+**a.** Mỗi tính chất suy ra từ tính chất tương ứng của $\le$ trên $\mathbb{Z}$, áp dụng cho từng thành phần.
+
+- Phản xạ: $a \le a$, $b \le b$.
+- Phản xứng: $a \le c \le a$ và $b \le d \le b$ cho $a = c$, $b = d$.
+- Bắc cầu: $a \le c \le e$ và $b \le d \le f$ cho $a \le e$, $b \le f$.
+
+Vậy $R$ là quan hệ thứ tự (thứ tự tích). Nó không toàn phần: $(3, 5)$ và $(6, 4)$ không so sánh được.
+
+**b.**
+
+**Bước 1 (max).** $(12, 20)$: $3, 6, 9 \le 12$ và $5, 4, 15 \le 20$, nên mọi phần tử của $A$ đều $R$ $(12, 20)$. Vậy $\max A = (12, 20)$, và $\sup A = \max A = (12, 20)$.
+
+**Bước 2 (min).** Phần tử nhỏ nhất phải có cả hai thành phần nhỏ nhất: thành phần đầu nhỏ nhất là $3$ (ở $(3, 5)$), thành phần sau nhỏ nhất là $4$ (ở $(6, 4)$), không phần tử nào có cả hai. Vậy **không có min**; $(3, 5)$ và $(6, 4)$ là hai phần tử tối tiểu.
+
+**Bước 3 (inf).** $(c, d)$ là chặn dưới $\iff c \le \min(3, 6, 9, 12) = 3$ và $d \le \min(5, 4, 15, 20) = 4$. Chặn dưới lớn nhất là $(3, 4)$. Vậy $\inf A = (3, 4)$, không thuộc $A$.
+
+</LoiGiai>

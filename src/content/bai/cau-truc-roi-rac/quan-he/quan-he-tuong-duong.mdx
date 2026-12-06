@@ -1,0 +1,437 @@
+---
+mo_ta: Quan hệ tương đương, lớp tương đương và tập thương; tương ứng một-một giữa quan hệ tương đương và phân hoạch; quan hệ "cùng ảnh"; đồng dư modulo m và tập Zₘ; bao đóng tương đương và số Bell.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3
+    vi_tri: "Chương 3, §3.2.4 (quan hệ tương đương, lớp tương đương, Định lý 2.1 và 2.2)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Quan hệ: quan hệ tương đương, lớp tương đương và phân hoạch"
+cap_nhat: 2026-12-06
+---
+
+import PhanHoach from '../../../../components/tuong-tac/co-so-toan/PhanHoach.tsx';
+import BaoDongQuanHe from '../../../../components/tuong-tac/cau-truc-roi-rac/BaoDongQuanHe.astro';
+
+## Trực giác
+
+Rất nhiều quan hệ có dạng "**cùng** một thứ gì đó": cùng số dư khi chia cho $5$, cùng tổng hai thành phần, cùng giá trị tuyệt đối, cùng lớp học, cùng biểu diễn một phân số ($\frac12 = \frac24$). Những quan hệ này luôn có ba tính chất: ai cũng "cùng" với chính mình (phản xạ), "cùng" theo hai chiều như nhau (đối xứng), và "cùng" truyền qua trung gian (bắc cầu). Quan hệ có đủ ba tính chất gọi là **quan hệ tương đương**.
+
+Điều đáng giá là điều ngược lại cũng đúng: quan hệ tương đương **luôn** chia tập nền thành các nhóm rời nhau, mỗi phần tử thuộc đúng một nhóm, và hai phần tử tương đương khi và chỉ khi chúng chung nhóm. Các nhóm đó là **lớp tương đương**. Ta chuyển từ làm việc với từng phần tử sang làm việc với từng lớp: số nguyên thành $5$ lớp số dư, phân số thành số hữu tỉ.
+
+Trong khoa học dữ liệu, một phép phân cụm "cứng" (mỗi điểm thuộc đúng một cụm) chính là một phân hoạch, tức một quan hệ tương đương "cùng cụm". Còn quan hệ "giống nhau" (khoảng cách nhỏ hơn một ngưỡng) thì thường **không** bắc cầu: $a$ giống $b$, $b$ giống $c$ nhưng $a$ có thể khác xa $c$. Lấy **bao đóng tương đương** của quan hệ "giống nhau" (nối tiếp các cặp giống nhau thành chuỗi) cho ra đúng các cụm của phương pháp phân cụm liên kết đơn (single linkage).
+
+## Minh hoạ tương tác
+
+**Lớp tương đương.** Với quan hệ đồng dư $a \equiv b \pmod m$ trên một đoạn số nguyên, các phần tử tự gom thành lớp; bấm một số để xem lớp của nó. Đổi $m$ và đếm số lớp; thử chọn một quy tắc không phải quan hệ tương đương (ví dụ $a \le b$ hay $|a - b| \le 1$) để thấy các phần tử **không** gom thành nhóm rời nhau được.
+
+<PhanHoach client:visible quy_tac="dong-du" m={5} tu={-10} den={14} />
+
+**Bao đóng tương đương.** Quan hệ ban đầu chỉ có ba cặp "giống nhau" trên $\{1, \dots, 6\}$. Phép toán "Bao đóng tương đương" thêm các cặp tối thiểu để có đủ phản xạ, đối xứng, bắc cầu, rồi liệt kê các lớp. Bấm thêm một ô (ví dụ cặp $(3, 4)$) và quan sát hai lớp nhập làm một; đổi phép toán sang "Bao đóng đối xứng" hay "Bao đóng bắc cầu" riêng lẻ để thấy mỗi bước một mình chưa đủ.
+
+<BaoDongQuanHe n={6} cap={[[1, 2], [2, 3], [5, 4]]} phep="tuong-duong" />
+
+## Định nghĩa
+
+### Quan hệ tương đương và lớp tương đương
+
+<DinhNghia tieu_de="quan hệ tương đương">
+
+Quan hệ $R$ trên tập $A \ne \varnothing$ là **quan hệ tương đương** nếu $R$ phản xạ, đối xứng và bắc cầu. Khi đó ta thường viết $a \sim b$ thay cho $a \,R\, b$.
+
+Với $a \in A$, **lớp tương đương** của $a$ là $[a] = \{x \in A \mid x \sim a\}$ (còn ký hiệu $\overline{a}$); $a$ gọi là một **đại diện** của lớp. Tập mọi lớp tương đương là **tập thương** $A/{\sim} = \{[a] \mid a \in A\}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất của lớp tương đương">
+
+Cho $\sim$ là quan hệ tương đương trên $A$ và $a, b \in A$.
+
+1. $a \in [a]$; nói riêng $[a] \ne \varnothing$.
+2. $a \sim b \iff [a] = [b]$.
+3. Hoặc $[a] = [b]$, hoặc $[a] \cap [b] = \varnothing$.
+4. $\bigcup_{a \in A} [a] = A$.
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. Do phản xạ, $a \sim a$.
+2. ($\Rightarrow$) Giả sử $a \sim b$. Nếu $x \in [a]$ thì $x \sim a$ và $a \sim b$, nên $x \sim b$ (bắc cầu), tức $x \in [b]$; vậy $[a] \subseteq [b]$. Do đối xứng $b \sim a$, lý luận tương tự cho $[b] \subseteq [a]$. ($\Leftarrow$) Nếu $[a] = [b]$ thì $a \in [a] = [b]$ (ý 1), tức $a \sim b$.
+3. Nếu $[a] \cap [b] \ne \varnothing$, lấy $x$ thuộc cả hai: $x \sim a$, $x \sim b$. Đối xứng và bắc cầu cho $a \sim x \sim b$, nên $a \sim b$ và $[a] = [b]$ theo ý 2.
+4. Mỗi $a \in A$ thuộc lớp $[a]$. $\blacksquare$
+
+Ý 2 là công cụ dùng nhiều nhất: muốn biết hai đại diện có cho cùng một lớp không, chỉ cần kiểm tra chúng có tương đương không. Vì thế khi liệt kê tập thương, phải loại các lớp trùng nhau như $[1] = [6]$ theo modulo $5$.
+
+### Phân hoạch
+
+<DinhNghia tieu_de="phân hoạch">
+
+Một **phân hoạch** của tập $A$ là một họ $\mathcal{P}$ các tập con của $A$ sao cho: mỗi tập trong $\mathcal{P}$ khác rỗng; hai tập khác nhau trong $\mathcal{P}$ thì rời nhau; hợp của mọi tập trong $\mathcal{P}$ bằng $A$. Mỗi tập trong $\mathcal{P}$ gọi là một **khối**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="quan hệ tương đương và phân hoạch là một">
+
+1. Nếu $\sim$ là quan hệ tương đương trên $A$ thì $A/{\sim}$ là một phân hoạch của $A$.
+2. Ngược lại, nếu $\mathcal{P}$ là một phân hoạch của $A$ thì quan hệ "$a \sim b$ khi $a$ và $b$ cùng một khối" là quan hệ tương đương, và các lớp của nó đúng là các khối của $\mathcal{P}$.
+
+Hai cách đi này ngược nhau, nên có tương ứng một-một giữa các quan hệ tương đương trên $A$ và các phân hoạch của $A$.
+
+</DinhLy>
+
+**Chứng minh.** Ý 1 là ba ý 1, 3, 4 của định lý trước. Ý 2: mỗi $a$ thuộc đúng một khối $B_a$ (có ít nhất một khối vì hợp bằng $A$, không quá một vì các khối rời nhau). Khi đó $a \sim b \iff B_a = B_b$, tức $\sim$ là quan hệ "cùng giá trị" của ánh xạ $a \mapsto B_a$, hiển nhiên phản xạ, đối xứng, bắc cầu; và $[a] = \{b \mid B_b = B_a\} = B_a$. $\blacksquare$
+
+<TinhChat tieu_de="quan hệ cùng ảnh">
+
+Cho ánh xạ $f : A \to Y$. Quan hệ $a \sim_f b \iff f(a) = f(b)$ là quan hệ tương đương trên $A$, và các lớp của nó là các nghịch ảnh khác rỗng $f^{-1}(y)$, $y \in f(A)$. Ngược lại mọi quan hệ tương đương $\sim$ đều có dạng này, với $f$ là **ánh xạ thương** $A \to A/{\sim}$, $a \mapsto [a]$.
+
+</TinhChat>
+
+Nhờ tính chất này, cách nhanh nhất để chứng minh một quan hệ là tương đương thường là nhìn ra nó có dạng "$f(a) = f(b)$": $a + b = c + d$ là "cùng tổng", $|x| = |y|$ là "cùng giá trị tuyệt đối", $a \equiv b \pmod m$ là "cùng số dư".
+
+### Đồng dư modulo m
+
+<DinhNghia tieu_de="đồng dư, tập Zₘ">
+
+Cho số nguyên $m \ge 2$. Hai số nguyên $a, b$ **đồng dư modulo $m$**, viết $a \equiv b \pmod m$, nếu $m \mid a - b$. Đây là quan hệ tương đương (cũng là quan hệ "cùng số dư khi chia cho $m$"), có đúng $m$ lớp $[0], [1], \dots, [m - 1]$, với $[r] = \{km + r \mid k \in \mathbb{Z}\}$. Tập thương ký hiệu $\mathbb{Z}_m$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="đồng dư tương thích với cộng và nhân">
+
+Nếu $a \equiv a'$ và $b \equiv b' \pmod m$ thì $a + b \equiv a' + b'$ và $ab \equiv a'b' \pmod m$. Do đó phép toán $[a] + [b] = [a + b]$, $[a] \cdot [b] = [ab]$ trên $\mathbb{Z}_m$ **không phụ thuộc** cách chọn đại diện.
+
+</DinhLy>
+
+**Chứng minh.** Viết $a' = a + km$, $b' = b + lm$. Khi đó $a' + b' = (a + b) + (k + l)m$ và $a'b' = ab + (al + bk + klm)m$. $\blacksquare$
+
+Ví dụ trong $\mathbb{Z}_6$: $[4] + [5] = [9] = [3]$, $[2] \cdot [3] = [6] = [0]$ (hai lớp khác $[0]$ nhân lại bằng $[0]$). Số học trên đồng hồ, trên ngày trong tuần, mã kiểm tra (số ISBN, số tài khoản), hàm băm "lấy dư" đều là số học trong $\mathbb{Z}_m$.
+
+### Bao đóng tương đương
+
+<DinhLy tieu_de="bao đóng tương đương">
+
+Quan hệ tương đương nhỏ nhất chứa quan hệ $R$ trên $A$ là $\big(R \cup R^{-1} \cup \Delta_A\big)^{+}$: lấy bao đóng phản xạ và đối xứng trước, bao đóng bắc cầu sau. Hai phần tử tương đương theo quan hệ này khi và chỉ khi nối được với nhau bằng một chuỗi $a = x_0, x_1, \dots, x_k = b$ trong đó mỗi bước $x_i, x_{i+1}$ có quan hệ $R$ theo một chiều nào đó.
+
+</DinhLy>
+
+**Chứng minh (phác).** Đặt $S = R \cup R^{-1} \cup \Delta_A$: phản xạ, đối xứng. Bao đóng bắc cầu $S^+$ vẫn phản xạ (chứa $S$) và vẫn đối xứng (đảo ngược một đường đi trong $S$ được một đường đi trong $S$, vì $S$ đối xứng), lại bắc cầu: vậy là quan hệ tương đương chứa $R$. Mọi quan hệ tương đương $T \supseteq R$ chứa $S$ (vì $T$ phản xạ, đối xứng) nên chứa $S^+$ (vì $T$ bắc cầu). $\blacksquare$
+
+Thứ tự quan trọng: lấy bắc cầu **trước** rồi mới đối xứng có thể mất bắc cầu. Ví dụ $R = \{(1, 2), (3, 2)\}$: $R^+ = R$, đối xứng hoá được $\{(1, 2), (2, 1), (3, 2), (2, 3)\}$, thiếu $(1, 3)$.
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh tương đương và tìm các lớp">
+
+Trên $\mathbb{R}^2$, xét $(x, y) \sim (x', y') \iff x^2 + y^2 = x'^2 + y'^2$. Chứng minh $\sim$ là quan hệ tương đương, mô tả các lớp và tập thương.
+
+**Lời giải.**
+
+**Bước 1.** Đặt $f(x, y) = x^2 + y^2$. Khi đó $(x, y) \sim (x', y') \iff f(x, y) = f(x', y')$: quan hệ cùng ảnh, nên là quan hệ tương đương (phản xạ, đối xứng, bắc cầu thừa hưởng từ dấu $=$).
+
+**Bước 2.** Lớp của $(x_0, y_0)$ là $\{(x, y) \mid x^2 + y^2 = r^2\}$ với $r = \sqrt{x_0^2 + y_0^2}$: đường tròn tâm $O$ bán kính $r$; riêng $[(0, 0)] = \{(0, 0)\}$.
+
+**Bước 3.** Tập thương là họ các đường tròn đồng tâm $O$ (kể cả "đường tròn" bán kính $0$). Mỗi lớp ứng đúng một số $r \ge 0$, nên tập thương "giống như" nửa đường thẳng $[0; +\infty)$: chọn đại diện $(r, 0)$ cho mỗi lớp.
+
+</ViDu>
+
+<ViDu tieu_de="từ phân hoạch sang quan hệ">
+
+Cho phân hoạch $\mathcal{P} = \{\{1, 2\}, \{3\}, \{4, 5, 6\}\}$ của $A = \{1, \dots, 6\}$. Quan hệ tương đương tương ứng có bao nhiêu cặp? Viết ma trận của nó.
+
+**Lời giải.** Hai phần tử tương đương khi cùng khối. Một khối $k$ phần tử cho $k^2$ cặp (kể cả các cặp $(a, a)$), nên quan hệ có $2^2 + 1^2 + 3^2 = 14$ cặp. Sắp các phần tử theo khối, ma trận gồm các **khối vuông toàn $1$** dọc đường chéo:
+
+$$
+\begin{pmatrix}
+1 & 1 & 0 & 0 & 0 & 0 \\
+1 & 1 & 0 & 0 & 0 & 0 \\
+0 & 0 & 1 & 0 & 0 & 0 \\
+0 & 0 & 0 & 1 & 1 & 1 \\
+0 & 0 & 0 & 1 & 1 & 1 \\
+0 & 0 & 0 & 1 & 1 & 1
+\end{pmatrix}.
+$$
+
+Đây là hình dạng chung của ma trận một quan hệ tương đương khi xếp phần tử theo lớp.
+
+</ViDu>
+
+<ViDu tieu_de="quan hệ gần nhau và bao đóng của nó">
+
+Trên $\mathbb{Z}$ xét $a \,R\, b \iff |a - b| \le 1$. $R$ có là quan hệ tương đương không? Tìm bao đóng tương đương của $R$.
+
+**Lời giải.**
+
+**Bước 1.** $R$ phản xạ, đối xứng nhưng không bắc cầu: $0 \,R\, 1$, $1 \,R\, 2$ mà $|0 - 2| = 2$. Vậy $R$ không là quan hệ tương đương.
+
+**Bước 2.** Theo định lý bao đóng, $a, b$ tương đương trong bao đóng khi có chuỗi $a = x_0, x_1, \dots, x_k = b$ với các bước chênh nhau không quá $1$. Với $a < b$ chuỗi $a, a + 1, \dots, b$ luôn dùng được.
+
+**Bước 3.** Vậy mọi cặp số nguyên đều tương đương: bao đóng là $\mathbb{Z} \times \mathbb{Z}$, chỉ có **một** lớp.
+
+Bài học cho phân cụm liên kết đơn: nếu dữ liệu dày đặc, chuỗi "giống nhau" có thể nối mọi thứ thành một cụm (hiện tượng "chaining").
+
+</ViDu>
+
+<ViDu tieu_de="số học trong Z₇">
+
+Trong $\mathbb{Z}_7$, giải phương trình $[3] \cdot [x] = [5]$ và tính $[3]^{100}$.
+
+**Lời giải.**
+
+**Bước 1.** Thử $x = 0, 1, \dots, 6$: $3x \bmod 7$ lần lượt bằng $0, 3, 6, 2, 5, 1, 4$. Vậy $[3][4] = [12] = [5]$: nghiệm duy nhất $[x] = [4]$.
+
+**Bước 2.** $3^1 = 3$, $3^2 = 9 \equiv 2$, $3^3 \equiv 6$, $3^4 \equiv 18 \equiv 4$, $3^5 \equiv 12 \equiv 5$, $3^6 \equiv 15 \equiv 1 \pmod 7$.
+
+**Bước 3.** $100 = 6 \cdot 16 + 4$, nên $3^{100} = (3^6)^{16} \cdot 3^4 \equiv 1 \cdot 4 = 4$. Vậy $[3]^{100} = [4]$.
+
+Mỗi bước thay số bằng số dư của nó là hợp lệ nhờ định lý tương thích: ta làm việc với lớp, không với số.
+
+</ViDu>
+
+<ViDu tieu_de="đếm quan hệ tương đương">
+
+Trên $A = \{1, 2, 3\}$ có bao nhiêu quan hệ tương đương? Liệt kê.
+
+**Lời giải.** Theo tương ứng một-một, đếm phân hoạch của $\{1, 2, 3\}$:
+
+- một khối: $\{\{1, 2, 3\}\}$;
+- hai khối (một khối $2$ phần tử, một khối $1$ phần tử): $\{\{1, 2\}, \{3\}\}$, $\{\{1, 3\}, \{2\}\}$, $\{\{2, 3\}, \{1\}\}$;
+- ba khối: $\{\{1\}, \{2\}, \{3\}\}$ (ứng với quan hệ bằng nhau $\Delta_A$).
+
+Tổng $5$ quan hệ tương đương, trong khi có $2^9 = 512$ quan hệ trên $A$. Số phân hoạch của tập $n$ phần tử gọi là **số Bell** $B_n$: $B_0 = 1, B_1 = 1, B_2 = 2, B_3 = 5, B_4 = 15, B_5 = 52$, thoả $B_{n+1} = \sum_{k=0}^{n} C_n^k B_k$ (chọn $k$ phần tử **không** cùng khối với phần tử mới, phân hoạch chúng theo $B_k$ cách).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Quan hệ nào trên $\mathbb{Z}$ là quan hệ tương đương?
+
+<TracNghiem lua_chon={['a R b ⇔ a ≤ b', 'a R b ⇔ a − b là số chẵn', 'a R b ⇔ |a − b| ≤ 1', 'a R b ⇔ ab > 0']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $a \le b$ không đối xứng. $|a - b| \le 1$ không bắc cầu ($0, 1, 2$). $ab > 0$ không phản xạ vì $0 \cdot 0 = 0$.
+
+**Bước 2.** $a - b$ chẵn: phản xạ ($0$ chẵn), đối xứng ($b - a = -(a - b)$), bắc cầu ($a - c = (a - b) + (b - c)$ là tổng hai số chẵn). Đây là đồng dư modulo $2$, có hai lớp: số chẵn và số lẻ.
+
+Kết luận: phương án 2.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Xét đồng dư modulo $4$ trên $A = \{0, 1, \dots, 20\}$. Lớp $[7]$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $x \in [7] \iff x \equiv 7 \equiv 3 \pmod 4$, tức $x$ chia $4$ dư $3$.
+
+**Bước 2.** Trong $\{0, \dots, 20\}$: $3, 7, 11, 15, 19$.
+
+Kết luận: $5$ phần tử. Kiểm tra: $21$ số chia đều cho $4$ lớp được $5, 5, 5, 5$ cộng thêm số $20$ vào lớp $[0]$: lớp $[0]$ có $6$, ba lớp kia mỗi lớp $5$; tổng $21$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trên $A = \{1, 2, \dots, 10\}$ xét $a \sim b \iff a^2 \equiv b^2 \pmod 5$. Quan hệ này có bao nhiêu lớp tương đương?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $\sim$ là quan hệ cùng ảnh của $f(a) = a^2 \bmod 5$, nên là quan hệ tương đương; các lớp ứng với các giá trị của $f$.
+
+**Bước 2.** Tính $a^2 \bmod 5$: $1 \to 1$, $2 \to 4$, $3 \to 4$, $4 \to 1$, $5 \to 0$, $6 \to 1$, $7 \to 4$, $8 \to 4$, $9 \to 1$, $10 \to 0$.
+
+**Bước 3.** Ba giá trị $0, 1, 4$ cho ba lớp: $\{5, 10\}$, $\{1, 4, 6, 9\}$, $\{2, 3, 7, 8\}$. Kiểm tra $2 + 4 + 4 = 10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Quan hệ tương đương ứng với phân hoạch $\{\{1, 2, 3\}, \{4, 5\}, \{6\}, \{7\}\}$ của $\{1, \dots, 7\}$ có bao nhiêu cặp?
+
+<DapSo gia_tri="15" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi khối $k$ phần tử đóng góp $k^2$ cặp (mọi cặp có thứ tự trong khối, kể cả $(a, a)$).
+
+**Bước 2.** $3^2 + 2^2 + 1^2 + 1^2 = 9 + 4 + 1 + 1 = 15$.
+
+**Kiểm tra.** $7$ cặp trên đường chéo, cộng $2 \cdot C_3^2 + 2 \cdot C_2^2 = 6 + 2 = 8$ cặp ngoài đường chéo: $15$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên $\mathbb{R}$ xét $x \sim y \iff x - y \in \mathbb{Z}$. Chứng minh $\sim$ là quan hệ tương đương, chỉ ra mỗi lớp có đúng một đại diện trong $[0; 1)$, và tìm lớp của $2{,}5$.
+
+<LoiGiai>
+
+**Bước 1.** Phản xạ: $x - x = 0 \in \mathbb{Z}$. Đối xứng: $y - x = -(x - y) \in \mathbb{Z}$. Bắc cầu: $x - z = (x - y) + (y - z) \in \mathbb{Z}$.
+
+**Bước 2 (đại diện).** Với $x \in \mathbb{R}$, $x - \lfloor x \rfloor \in [0; 1)$ và $x - (x - \lfloor x \rfloor) = \lfloor x \rfloor \in \mathbb{Z}$, nên lớp của $x$ có đại diện $x - \lfloor x \rfloor$ (phần lẻ của $x$) trong $[0; 1)$. Nếu $u, v \in [0; 1)$ cùng lớp thì $u - v \in \mathbb{Z} \cap (-1; 1) = \{0\}$, nên đại diện là duy nhất.
+
+**Bước 3.** $[2{,}5] = \{2{,}5 + k \mid k \in \mathbb{Z}\} = \{\dots, -0{,}5;\ 0{,}5;\ 1{,}5;\ 2{,}5; \dots\}$, đại diện $0{,}5$.
+
+Tập thương $\mathbb{R}/\mathbb{Z}$ "giống" đoạn $[0; 1)$ với hai đầu dán lại: một đường tròn. Đây là lý do góc (pha) được đo modulo $2\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Có bao nhiêu quan hệ tương đương trên một tập $4$ phần tử?
+
+<DapSo gia_tri="15" />
+
+<LoiGiai>
+
+**Bước 1.** Đếm phân hoạch của $\{1, 2, 3, 4\}$ theo cỡ các khối:
+
+- $4$: $1$ cách.
+- $3 + 1$: chọn phần tử đứng riêng, $4$ cách.
+- $2 + 2$: chia thành hai cặp, $3$ cách ($1$ đi với $2$, $3$ hoặc $4$).
+- $2 + 1 + 1$: chọn cặp, $C_4^2 = 6$ cách.
+- $1 + 1 + 1 + 1$: $1$ cách.
+
+**Bước 2.** Tổng $1 + 4 + 3 + 6 + 1 = 15$.
+
+**Kiểm tra bằng công thức truy hồi.** $B_4 = C_3^0 B_0 + C_3^1 B_1 + C_3^2 B_2 + C_3^3 B_3 = 1 + 3 + 6 + 5 = 15$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trong $\mathbb{Z}_7$, tìm $x \in \{0, 1, \dots, 6\}$ thoả $[3] \cdot [x] = [1]$ (nghịch đảo của $[3]$).
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $3x \equiv 1 \pmod 7$.
+
+**Bước 2.** Thử: $3 \cdot 5 = 15 = 2 \cdot 7 + 1$. Vậy $x = 5$.
+
+**Bước 3 (duy nhất).** Nếu $3x \equiv 3x' \pmod 7$ thì $7 \mid 3(x - x')$, mà $\gcd(3, 7) = 1$ nên $7 \mid x - x'$; với $x, x' \in \{0, \dots, 6\}$ suy ra $x = x'$.
+
+**Kiểm tra.** Ở ví dụ 4, $3^6 \equiv 1$ nên nghịch đảo của $3$ là $3^5 \equiv 5$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $f : A \to Y$ và quan hệ $a \sim b \iff f(a) = f(b)$. Chứng minh $\sim$ là quan hệ tương đương, các lớp là các tập $f^{-1}(y)$ với $y \in f(A)$, và $f$ đơn ánh khi và chỉ khi mọi lớp chỉ có một phần tử.
+
+<LoiGiai>
+
+**Bước 1.** $f(a) = f(a)$; $f(a) = f(b) \Rightarrow f(b) = f(a)$; $f(a) = f(b)$ và $f(b) = f(c)$ cho $f(a) = f(c)$. Vậy $\sim$ là quan hệ tương đương.
+
+**Bước 2.** $[a] = \{x \mid f(x) = f(a)\} = f^{-1}(\{f(a)\})$. Khi $a$ chạy trên $A$, $f(a)$ chạy trên $f(A)$; vậy các lớp đúng là các $f^{-1}(y)$, $y \in f(A)$ (các nghịch ảnh này khác rỗng).
+
+**Bước 3.** $f$ đơn ánh $\iff$ ($f(x) = f(a) \Rightarrow x = a$) $\iff [a] = \{a\}$ với mọi $a$.
+
+Kết quả: $|A/{\sim}| = |f(A)|$, số lớp bằng số giá trị khác nhau của $f$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Trên $\mathbb{Z}$, gọi $R$ là đồng dư modulo $2$ và $S$ là đồng dư modulo $3$. $R \cup S$ có là quan hệ tương đương không? Quan hệ tương đương nhỏ nhất chứa $R \cup S$ có bao nhiêu lớp?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $R \cup S$ phản xạ, đối xứng (vì $R$, $S$ có hai tính chất đó). Nhưng không bắc cầu: $0 \,R\, 2$ và $2 \,S\, 5$, trong khi $0 - 5 = -5$ không chia hết cho $2$ hay $3$, nên $(0, 5) \notin R \cup S$.
+
+**Bước 2 (bao đóng).** Theo định lý bao đóng, $a$ tương đương $b$ khi nối được bằng chuỗi các bước "chênh nhau một số chẵn" hoặc "chênh nhau bội của $3$". Từ $a$: $a \to a + 3$ (bước $S$) $\to a + 1$ (bước $R$, chênh $2$). Vậy $a$ tương đương $a + 1$ với mọi $a$.
+
+**Bước 3.** Lặp lại, mọi số nguyên tương đương nhau: chỉ có **$1$** lớp.
+
+Tổng quát: quan hệ tương đương sinh bởi đồng dư modulo $m$ và modulo $n$ là đồng dư modulo $\gcd(m, n)$; ở đây $\gcd(2, 3) = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Có bao nhiêu quan hệ tương đương trên một tập $5$ phần tử? Trong đó bao nhiêu quan hệ có đúng $2$ lớp?
+
+<DapSo gia_tri="52" />
+
+<LoiGiai>
+
+**Bước 1 (tổng số).** Dùng $B_{n+1} = \sum_{k=0}^{n} C_n^k B_k$ với $B_0, \dots, B_4 = 1, 1, 2, 5, 15$:
+
+$$
+B_5 = C_4^0 \cdot 1 + C_4^1 \cdot 1 + C_4^2 \cdot 2 + C_4^3 \cdot 5 + C_4^4 \cdot 15 = 1 + 4 + 12 + 20 + 15 = 52.
+$$
+
+**Bước 2 (đúng $2$ lớp).** Một phân hoạch thành $2$ khối ứng với một tập con $S$ khác $\varnothing$ và khác $A$ (khối chứa phần tử $1$, chẳng hạn), nhưng $S$ và $A \setminus S$ cho cùng phân hoạch. Số cách: $\frac{2^5 - 2}{2} = 15$.
+
+**Kiểm tra theo cỡ khối.** $4 + 1$: $5$ cách; $3 + 2$: $C_5^2 = 10$ cách; tổng $15$.
+
+Đáp số cần nhập: $52$ (tổng số quan hệ tương đương).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="liệt kê trùng các lớp tương đương">
+
+Với đồng dư modulo $3$, $[1]$ và $[4]$ là **cùng một** lớp ($1 \equiv 4$). Liệt kê tập thương phải chọn mỗi lớp một đại diện: $\mathbb{Z}/{\equiv_3} = \{[0], [1], [2]\}$. Kiểm tra: các lớp đã liệt kê phải rời nhau và phủ hết tập nền.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra phản xạ ở phần tử đặc biệt">
+
+"$a \sim b \iff ab > 0$" trông như "cùng dấu" nhưng không phản xạ tại $0$. "$\frac{a}{b} = \frac{c}{d}$" chỉ có nghĩa khi $b, d \ne 0$, vì thế tập nền phải là $\mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$, và bước bắc cầu cần chia cho (hoặc giản ước) một số khác $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi quan hệ giống nhau là quan hệ tương đương">
+
+"Gần nhau", "giống nhau trên $90\%$", "chênh nhau không quá $1$" thường phản xạ và đối xứng nhưng **không bắc cầu**, nên không chia được tập nền thành nhóm rời nhau. Muốn nhóm lại phải lấy bao đóng tương đương (ví dụ 3), và chấp nhận các nhóm có thể rất lớn.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết lớp tương đương bằng rỗng">
+
+$[a]$ luôn chứa $a$. Nếu tính ra một lớp rỗng hay một lớp không chứa đại diện của nó thì đã sai ở bước giải điều kiện.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy bao đóng bắc cầu trước bao đóng đối xứng">
+
+Đối xứng hoá một quan hệ bắc cầu có thể làm mất bắc cầu: $\{(1, 2), (3, 2)\}$ bắc cầu nhưng đối xứng hoá thì thiếu $(1, 3)$. Thứ tự đúng: phản xạ và đối xứng trước, bắc cầu sau cùng.
+
+</SaiLam>

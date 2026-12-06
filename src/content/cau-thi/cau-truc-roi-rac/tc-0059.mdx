@@ -1,0 +1,30 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-hai-ngoi, cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Giả sử $\mathbb{N}$ là tập các số tự nhiên khác $0$, $R$ là một quan hệ hai ngôi trên $\mathbb{N} \times \mathbb{N}$, định nghĩa như sau:
+
+$$
+\forall (a, b), (c, d) \in \mathbb{N} \times \mathbb{N}, \quad (a, b) \,R\, (c, d) \iff a \le c \ \text{và}\ b \mid d
+$$
+
+($b$ là ước số của $d$).
+
+Chứng minh $R$ là quan hệ thứ tự.
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** $a \le a$ và $b \mid b$, nên $(a, b) \,R\, (a, b)$.
+
+**Bước 2 (phản xứng).** Giả sử $(a, b) \,R\, (c, d)$ và $(c, d) \,R\, (a, b)$. Từ $a \le c$ và $c \le a$ được $a = c$. Từ $b \mid d$ và $d \mid b$: $d = kb$, $b = ld$ với $k, l$ nguyên dương, nên $b = lkb$, $lk = 1$, $k = l = 1$, tức $b = d$. Vậy $(a, b) = (c, d)$.
+
+**Bước 3 (bắc cầu).** Nếu $(a, b) \,R\, (c, d)$ và $(c, d) \,R\, (e, f)$ thì $a \le c \le e$ và $d = kb$, $f = ld$ nên $f = (lk) b$, tức $b \mid f$. Vậy $(a, b) \,R\, (e, f)$.
+
+Ba tính chất phản xạ, phản xứng, bắc cầu cho thấy $R$ là quan hệ thứ tự. (Phản xứng của "chia hết" cần các số **dương**: trên $\mathbb{Z}$ có $2 \mid -2$ và $-2 \mid 2$ mà $2 \ne -2$.)
+
+</LoiGiai>

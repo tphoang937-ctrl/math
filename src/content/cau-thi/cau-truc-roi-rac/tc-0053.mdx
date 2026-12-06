@@ -1,0 +1,38 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-tuong-duong]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-013
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d2
+---
+
+Xét quan hệ $R$ trên $\mathbb{Z}$ định bởi: $\forall x, y \in \mathbb{Z},\ x \,R\, y \iff \exists n \in \mathbb{Z},\ x = y 2^n$.
+
+1. Chứng minh $R$ là một quan hệ tương đương.
+2. Trong số các lớp tương đương $\overline{1}, \overline{2}, \overline{3}, \overline{4}$ có bao nhiêu lớp đôi một phân biệt?
+
+<LoiGiai>
+
+**1.** Chú ý $n$ được phép âm (khi đó $y 2^n$ phải là số nguyên vì bằng $x$).
+
+**Bước 1 (phản xạ).** $x = x \cdot 2^0$, nên $x \,R\, x$.
+
+**Bước 2 (đối xứng).** Nếu $x = y 2^n$ thì $y = x 2^{-n}$ với $-n \in \mathbb{Z}$, nên $y \,R\, x$.
+
+**Bước 3 (bắc cầu).** Nếu $x = y 2^n$ và $y = z 2^m$ thì $x = z 2^{n+m}$ với $n + m \in \mathbb{Z}$, nên $x \,R\, z$.
+
+Vậy $R$ là quan hệ tương đương.
+
+**2.**
+
+**Bước 1.** $1 = 2 \cdot 2^{-1}$ nên $1 \,R\, 2$, tức $\overline{1} = \overline{2}$. $4 = 1 \cdot 2^2$ nên $\overline{4} = \overline{1}$.
+
+**Bước 2.** $3$ không quan hệ với $1$: nếu $3 = 1 \cdot 2^n$ thì $2^n = 3$, vô lý ($2^n$ với $n \ge 0$ là $1, 2, 4, \dots$; với $n < 0$ không nguyên). Vậy $\overline{3} \ne \overline{1}$.
+
+**Bước 3.** Do đó $\overline{1} = \overline{2} = \overline{4} \ne \overline{3}$: có **$2$** lớp đôi một phân biệt.
+
+**Mô tả các lớp.** $\overline{0} = \{0\}$. Với $x \ne 0$, viết $x = 2^k m$ với $m$ lẻ; khi đó $\overline{x} = \{m, 2m, 4m, 8m, \dots\}$ (cùng "phần lẻ" $m$). Ví dụ $\overline{1} = \{1, 2, 4, 8, \dots\}$, $\overline{3} = \{3, 6, 12, \dots\}$, $\overline{-5} = \{-5, -10, -20, \dots\}$.
+
+</LoiGiai>

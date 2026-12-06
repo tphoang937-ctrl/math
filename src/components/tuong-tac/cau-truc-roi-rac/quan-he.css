@@ -1,0 +1,13 @@
+/* Kiểu riêng cho minh hoạ chương Quan hệ (chỉ dùng token màu của khung). */
+.ctrr-hai-ma-tran { display: flex; flex-wrap: wrap; gap: var(--k-4, 16px); justify-content: center; }
+.ctrr-ma-tran-qh caption { caption-side: top; font-size: var(--co-chu-phu, 15px); color: var(--chu-nhat); padding-bottom: 4px; }
+.ctrr-ma-tran-qh td { min-width: 2em; }
+.ctrr-ma-tran-qh td .o { min-width: 1.8em; min-height: var(--cham-nho, 36px); text-align: center; }
+.ctrr-ma-tran-qh td.moi { outline: 3px solid var(--chinh); outline-offset: -3px; font-weight: 700; }
+.ctrr-ma-tran-qh td.mat { color: var(--xau); }
+.ctrr-mono { font-family: var(--font-mono, ui-monospace, monospace); }
+.ctrr-hasse .canh { stroke: var(--chu-nhat); stroke-width: 1.6; }
+.ctrr-hasse .nut rect { fill: var(--nen); stroke: var(--vien-dieu-khien, var(--vien)); stroke-width: 1.5; }
+.ctrr-hasse .nut.toi-dai rect { stroke: var(--chinh); stroke-width: 3; }
+.ctrr-hasse .nut.toi-tieu rect { fill: color-mix(in srgb, var(--tot) 25%, var(--nen)); }
+.ctrr-hasse text { font: 13px var(--font-mono, ui-monospace, monospace); }

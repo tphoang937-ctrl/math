@@ -1,0 +1,493 @@
+---
+mo_ta: Quan hệ hai ngôi như tập con của tích Descartes; biểu diễn bằng ma trận và đồ thị có hướng; quan hệ ngược, hợp thành và tích Boole; bốn tính chất phản xạ, đối xứng, phản xứng, bắc cầu; bao đóng và thuật toán Warshall.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3
+    vi_tri: "Chương 3, §3.2.1 (định nghĩa quan hệ, quan hệ ngược), §3.2.2 (các phép toán trên quan hệ), §3.2.3 (các loại quan hệ, biểu diễn bằng đồ thị)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Quan hệ: quan hệ và các tính chất, biểu diễn quan hệ, bao đóng của quan hệ (thuật toán Warshall)"
+cap_nhat: 2026-12-06
+---
+
+import MaTranQuanHe from '../../../../components/tuong-tac/co-so-toan/MaTranQuanHe.tsx';
+import BaoDongQuanHe from '../../../../components/tuong-tac/cau-truc-roi-rac/BaoDongQuanHe.astro';
+
+## Trực giác
+
+Một **quan hệ** chỉ trả lời một câu hỏi có/không cho từng cặp đối tượng: $a$ có "liên quan" tới $b$ không? "$a$ là ước của $b$", "$a$ theo dõi $b$ trên mạng xã hội", "sinh viên $a$ đăng ký học phần $b$". Muốn biết hết một quan hệ thì chỉ cần biết **tập các cặp có liên quan**; vì thế về mặt toán học, quan hệ **chính là** một tập cặp, tức một tập con của tích Descartes.
+
+Cách nhìn này rất gần với dữ liệu: một bảng hai cột trong cơ sở dữ liệu quan hệ (ví dụ bảng "đăng ký" gồm cột mã sinh viên và cột mã học phần) chính là một quan hệ hai ngôi; mỗi dòng là một cặp. Một mạng xã hội có hướng là một quan hệ trên tập người dùng, biểu diễn bằng **ma trận kề** $0/1$.
+
+Ánh xạ ở chương trước là trường hợp đặc biệt: quan hệ mà mỗi $a$ có **đúng một** $b$ đi kèm. Quan hệ tổng quát thì không ràng buộc gì: một $a$ có thể liên quan tới nhiều $b$, hoặc không tới $b$ nào.
+
+Với quan hệ trên một tập, có bốn tính chất được hỏi đi hỏi lại vì chúng ghép thành hai loại quan hệ quan trọng nhất (bài sau):
+
+- **phản xạ**: ai cũng liên quan tới chính mình;
+- **đối xứng**: liên quan theo một chiều thì cũng liên quan theo chiều ngược lại ("là bạn của");
+- **phản xứng**: hai chiều cùng xảy ra chỉ khi hai đối tượng trùng nhau ("$\le$");
+- **bắc cầu**: $a$ liên quan $b$, $b$ liên quan $c$ thì $a$ liên quan $c$ ("là tổ tiên của").
+
+## Minh hoạ tương tác
+
+**Bốn tính chất.** Chọn một quy tắc (ví dụ "a là ước của b") hoặc "Tự bật từng cặp", rồi bấm các ô của ma trận để thêm/bỏ cặp. Với mỗi tính chất bị vi phạm, ô viền đỏ chỉ ra **phản ví dụ** cụ thể. Thử: từ quan hệ rỗng, thêm vài cặp sao cho quan hệ vừa đối xứng vừa phản xứng; bạn sẽ thấy chỉ có thể dùng các ô trên đường chéo.
+
+<MaTranQuanHe client:visible n={4} quy_tac="chia-het" />
+
+**Hợp thành và bao đóng.** Ma trận bên trái là $R$ (bấm ô để sửa), bên phải là kết quả của phép toán đã chọn; ô viền đậm là cặp mới. Chọn "Bao đóng bắc cầu (Warshall)" rồi kéo thanh bước $k$ từ $0$ lên $n$: ở bước $k$, cặp $(i, j)$ được thêm khi đã có đường $i \to k \to j$. Quan hệ ban đầu là đường $1 \to 2 \to 3 \to 4$ với một cung quay lại $4 \to 2$: đoán trước bao đóng có bao nhiêu cặp rồi kiểm tra.
+
+<BaoDongQuanHe n={4} cap={[[1, 2], [2, 3], [3, 4], [4, 2]]} phep="bac-cau" />
+
+## Định nghĩa
+
+### Quan hệ và cách biểu diễn
+
+<DinhNghia tieu_de="quan hệ hai ngôi">
+
+Cho hai tập khác rỗng $A$, $B$. Một **quan hệ (hai ngôi)** từ $A$ vào $B$ là một tập con $R \subseteq A \times B$. Khi $(a, b) \in R$ ta viết $a \,R\, b$ và nói $a$ **có quan hệ** $R$ với $b$. Khi $A = B$, ta gọi $R$ là **quan hệ trên $A$**.
+
+**Miền xác định** $\operatorname{dom} R = \{a \in A \mid \exists b,\ a \,R\, b\}$ và **miền giá trị** $\operatorname{rge} R = \{b \in B \mid \exists a,\ a \,R\, b\}$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ma trận và đồ thị của quan hệ">
+
+Cho $A = \{a_1, \dots, a_m\}$, $B = \{b_1, \dots, b_n\}$ và $R \subseteq A \times B$.
+
+- **Ma trận** của $R$ là ma trận $0/1$ cỡ $m \times n$: $M_R = (m_{ij})$, $m_{ij} = 1$ nếu $a_i \,R\, b_j$, ngược lại $m_{ij} = 0$.
+- Khi $R$ là quan hệ trên $A$, **đồ thị có hướng** của $R$ có các đỉnh là phần tử của $A$ và một cung $a \to b$ cho mỗi cặp $(a, b) \in R$; cặp $(a, a)$ vẽ thành một **khuyên**.
+
+</DinhNghia>
+
+Trên tập $n$ phần tử có đúng $2^{n^2}$ quan hệ: mỗi ô trong $n^2$ ô của ma trận được chọn $0$ hoặc $1$ độc lập.
+
+### Phép toán trên quan hệ
+
+<DinhNghia tieu_de="hợp, giao, hiệu, quan hệ ngược, hợp thành">
+
+Vì quan hệ là tập hợp, ta có ngay $R \cup S$, $R \cap S$, $R \setminus S$ (với $R, S \subseteq A \times B$). Ngoài ra:
+
+- **Quan hệ ngược** của $R \subseteq A \times B$: $R^{-1} = \{(b, a) \mid (a, b) \in R\} \subseteq B \times A$.
+- **Hợp thành**: với $R \subseteq A \times B$ và $S \subseteq B \times C$,
+  $S \circ R = \{(a, c) \in A \times C \mid \exists b \in B,\ a \,R\, b \text{ và } b \,S\, c\}$.
+  Đi một bước theo $R$ rồi một bước theo $S$ (cùng quy ước với ánh xạ hợp: $R$ trước).
+- **Luỹ thừa** của quan hệ trên $A$: $R^1 = R$, $R^{k+1} = R^k \circ R$. Cặp $(a, b) \in R^k$ khi và chỉ khi trên đồ thị của $R$ có đường đi độ dài **đúng** $k$ từ $a$ tới $b$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="phép toán trên ma trận">
+
+Gọi $\lor$, $\land$ là phép "hoặc", "và" làm theo từng ô, và **tích Boole** $M \odot N$ là tích ma trận thông thường trong đó phép nhân thay bằng $\land$, phép cộng thay bằng $\lor$: phần tử $(i, j)$ bằng $\bigvee_k (m_{ik} \land n_{kj})$. Khi đó
+
+$$
+M_{R \cup S} = M_R \lor M_S, \quad M_{R \cap S} = M_R \land M_S, \quad M_{R^{-1}} = M_R^{T}, \quad M_{S \circ R} = M_R \odot M_S.
+$$
+
+</TinhChat>
+
+Lý do của công thức cuối: phần tử $(i, j)$ của $M_R \odot M_S$ bằng $1$ khi và chỉ khi có $k$ với $a_i \,R\, b_k$ và $b_k \,S\, c_j$, đúng định nghĩa hợp thành. Thứ tự trong tích là $M_R$ trước, $M_S$ sau.
+
+### Bốn tính chất
+
+<DinhNghia tieu_de="phản xạ, đối xứng, phản xứng, bắc cầu">
+
+Cho $R$ là quan hệ trên $A$.
+
+| Tính chất | Định nghĩa | Đọc trên ma trận / đồ thị |
+|---|---|---|
+| phản xạ | $\forall a \in A,\ a \,R\, a$ | đường chéo toàn $1$; mỗi đỉnh có khuyên |
+| đối xứng | $\forall a, b,\ a \,R\, b \Rightarrow b \,R\, a$ | $M_R$ đối xứng qua đường chéo; cung luôn đi cặp hai chiều |
+| phản xứng | $\forall a, b,\ (a \,R\, b \land b \,R\, a) \Rightarrow a = b$ | ngoài đường chéo, không có hai ô đối xứng cùng bằng $1$; không có cặp cung hai chiều |
+| bắc cầu | $\forall a, b, c,\ (a \,R\, b \land b \,R\, c) \Rightarrow a \,R\, c$ | có đường $a \to b \to c$ thì có cung tắt $a \to c$ |
+
+</DinhNghia>
+
+<DinhLy tieu_de="đặc trưng bằng phép toán">
+
+Với $\Delta_A = \{(a, a) \mid a \in A\}$ (quan hệ bằng nhau):
+
+1. $R$ phản xạ $\iff \Delta_A \subseteq R$.
+2. $R$ đối xứng $\iff R^{-1} = R$.
+3. $R$ phản xứng $\iff R \cap R^{-1} \subseteq \Delta_A$.
+4. $R$ bắc cầu $\iff R \circ R \subseteq R$.
+
+</DinhLy>
+
+**Chứng minh.** Ý 1 là định nghĩa viết lại. Ý 3: $(a, b) \in R \cap R^{-1}$ nghĩa là $a \,R\, b$ và $b \,R\, a$; phản xứng đòi khi đó $a = b$, tức $(a, b) \in \Delta_A$.
+
+Ý 2. ($\Rightarrow$) Nếu $(a, b) \in R$ thì $(b, a) \in R$ (đối xứng), tức $(a, b) \in R^{-1}$; vậy $R \subseteq R^{-1}$. Lấy ngược của hai vế được $R^{-1} \subseteq R$. ($\Leftarrow$) Nếu $a \,R\, b$ thì $(a, b) \in R = R^{-1}$, tức $(b, a) \in R$.
+
+Ý 4. ($\Rightarrow$) Nếu $(a, c) \in R \circ R$ thì có $b$ với $a \,R\, b$, $b \,R\, c$, nên $a \,R\, c$ do bắc cầu. ($\Leftarrow$) Nếu $a \,R\, b$ và $b \,R\, c$ thì $(a, c) \in R \circ R \subseteq R$. $\blacksquare$
+
+Ý 4 cho một cách kiểm tra bắc cầu bằng máy: tính $M_R \odot M_R$ và xem mọi ô $1$ của nó có là ô $1$ của $M_R$ không.
+
+### Bao đóng của quan hệ
+
+<DinhNghia tieu_de="bao đóng">
+
+Cho tính chất $P$ (phản xạ, đối xứng hoặc bắc cầu) và quan hệ $R$ trên $A$. **Bao đóng** $P$ của $R$ là quan hệ **nhỏ nhất** (theo bao hàm) có tính chất $P$ và chứa $R$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức bao đóng">
+
+1. Bao đóng phản xạ của $R$ là $R \cup \Delta_A$.
+2. Bao đóng đối xứng của $R$ là $R \cup R^{-1}$.
+3. Bao đóng bắc cầu của $R$ là $R^{+} = \bigcup_{k \ge 1} R^k$; nếu $|A| = n$ thì $R^{+} = R \cup R^2 \cup \dots \cup R^n$.
+
+</DinhLy>
+
+**Chứng minh ý 3.** $R^+$ chứa $R = R^1$. $R^+$ bắc cầu: nếu có đường độ dài $k$ từ $a$ tới $b$ và độ dài $l$ từ $b$ tới $c$ thì nối lại được đường độ dài $k + l$ từ $a$ tới $c$. $R^+$ nhỏ nhất: nếu $T \supseteq R$ bắc cầu thì bằng quy nạp $R^k \subseteq T$ với mọi $k$ (bước quy nạp: $R^{k+1} = R^k \circ R \subseteq T \circ T \subseteq T$), nên $R^+ \subseteq T$.
+Khi $|A| = n$: một đường đi từ $a$ tới $b$ dài hơn $n$ phải đi qua một đỉnh hai lần (có hơn $n$ đỉnh trên đường mà chỉ có $n$ đỉnh khác nhau); cắt bỏ đoạn vòng giữa hai lần đó được đường ngắn hơn cùng hai đầu. Lặp lại cho tới khi độ dài $\le n$. $\blacksquare$
+
+<LuuY tieu_de="thuật toán Warshall">
+
+Tính $R^+$ trực tiếp bằng $n - 1$ tích Boole tốn khoảng $n^4$ phép tính. **Warshall** làm trong $n^3$ bước: đặt $W_0 = M_R$; với $k = 1, \dots, n$,
+
+$$
+W_k[i][j] = W_{k-1}[i][j] \lor \big(W_{k-1}[i][k] \land W_{k-1}[k][j]\big).
+$$
+
+Ý nghĩa: $W_k[i][j] = 1$ khi có đường từ $i$ tới $j$ mà mọi đỉnh **ở giữa** thuộc $\{1, \dots, k\}$. Kết thúc, $W_n = M_{R^+}$. Đây cũng là khung của thuật toán Floyd–Warshall tìm đường đi ngắn nhất, sẽ gặp ở chương Đồ thị.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="kiểm tra bốn tính chất của một quan hệ hữu hạn">
+
+Trên $A = \{1, 2, 3, 4\}$ cho $R = \{(1, 1), (1, 2), (2, 1), (2, 2), (3, 4), (4, 1), (4, 4)\}$. Xét bốn tính chất.
+
+**Lời giải.**
+
+- Phản xạ: **không**, thiếu $(3, 3)$.
+- Đối xứng: **không**, có $(3, 4)$ mà không có $(4, 3)$.
+- Phản xứng: **không**, có $(1, 2)$ và $(2, 1)$ với $1 \ne 2$.
+- Bắc cầu: **không**, có $(3, 4)$ và $(4, 1)$ mà không có $(3, 1)$.
+
+Mỗi câu "không" chỉ cần **một** phản ví dụ. Ngược lại, để khẳng định "có" thì phải kiểm tra **mọi** trường hợp. Chú ý phản xứng và đối xứng không phải hai điều trái ngược: quan hệ này không có cả hai.
+
+</ViDu>
+
+<ViDu tieu_de="bốn quan hệ trên tập số nguyên">
+
+Xét các quan hệ trên $\mathbb{Z}$: $R_1$: $a \le b$; $R_2$: $|a - b| \le 1$; $R_3$: $a + b$ chẵn; $R_4$: $a < b$.
+
+**Lời giải.**
+
+| | phản xạ | đối xứng | phản xứng | bắc cầu |
+|---|---|---|---|---|
+| $R_1$: $a \le b$ | có | không ($1 \le 2$, $2 \not\le 1$) | có | có |
+| $R_2$: $\lvert a - b\rvert \le 1$ | có | có | không ($1 R_2 2$, $2 R_2 1$) | không ($1 R_2 2$, $2 R_2 3$, nhưng $\lvert 1 - 3 \rvert = 2$) |
+| $R_3$: $a + b$ chẵn | có ($2a$ chẵn) | có | không ($1 R_3 3$, $3 R_3 1$) | có |
+| $R_4$: $a < b$ | không ($1 \not< 1$) | không | có | có |
+
+Giải thích hai ô cần lập luận:
+
+- $R_3$ bắc cầu: nếu $a + b$ và $b + c$ chẵn thì $a + c = (a + b) + (b + c) - 2b$ chẵn.
+- $R_4$ phản xứng vì **không bao giờ** có đồng thời $a < b$ và $b < a$: giả thiết của phép kéo theo luôn sai, nên phép kéo theo luôn đúng ("đúng một cách trống rỗng").
+
+$R_1$ là ví dụ mẫu của quan hệ thứ tự, $R_3$ là ví dụ mẫu của quan hệ tương đương (cùng tính chẵn lẻ). Hai bài sau nghiên cứu hai loại này.
+
+</ViDu>
+
+<ViDu tieu_de="hợp thành bằng tích Boole">
+
+Trên $A = \{1, 2, 3\}$ cho $R = \{(1, 1), (1, 3), (2, 1), (3, 2)\}$ và $S = \{(1, 2), (2, 3), (3, 1), (3, 3)\}$. Tính $S \circ R$ và $R \circ S$.
+
+**Lời giải.**
+
+**Cách 1 (theo định nghĩa).** Với mỗi cặp $a \,R\, b$, nối tiếp mọi $b \,S\, c$:
+
+- $(1, 1) \in R$, rồi $1 \,S\, 2$: được $(1, 2)$.
+- $(1, 3) \in R$, rồi $3 \,S\, 1$, $3 \,S\, 3$: được $(1, 1)$, $(1, 3)$.
+- $(2, 1) \in R$, rồi $1 \,S\, 2$: được $(2, 2)$.
+- $(3, 2) \in R$, rồi $2 \,S\, 3$: được $(3, 3)$.
+
+Vậy $S \circ R = \{(1, 1), (1, 2), (1, 3), (2, 2), (3, 3)\}$.
+
+**Cách 2 (ma trận).**
+
+$$
+M_R \odot M_S =
+\begin{pmatrix} 1 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+\odot
+\begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & 1 \end{pmatrix}
+=
+\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
+Ví dụ ô $(1, 1)$: hàng 1 của $M_R$ là $(1, 0, 1)$, cột 1 của $M_S$ là $(0, 0, 1)$; vị trí thứ ba cùng bằng $1$, nên ô bằng $1$. Hai cách khớp nhau.
+
+Tương tự $R \circ S = \{(1, 1), (2, 2), (3, 1), (3, 2), (3, 3)\} \ne S \circ R$: hợp thành không giao hoán.
+
+</ViDu>
+
+<ViDu tieu_de="bao đóng bắc cầu bằng Warshall">
+
+Trên $A = \{1, 2, 3, 4\}$ cho $R = \{(1, 2), (2, 3), (3, 4), (4, 2)\}$ (quan hệ của minh hoạ thứ hai). Tìm bao đóng bắc cầu.
+
+**Lời giải.** Thực hiện Warshall, mỗi bước ghi các cặp **mới**:
+
+- $k = 1$: không có cung nào đi vào $1$, không thêm gì.
+- $k = 2$: các đỉnh đi tới $2$ là $1, 4$; từ $2$ đi tới $3$. Thêm $(1, 3)$, $(4, 3)$.
+- $k = 3$: đi tới $3$ (sau bước 2): $1, 2, 4$; từ $3$ đi tới $4$. Thêm $(1, 4)$, $(2, 4)$, $(4, 4)$.
+- $k = 4$: đi tới $4$: $1, 2, 3, 4$; từ $4$ đi tới $2, 3, 4$. Thêm $(2, 2)$, $(3, 2)$, $(3, 3)$.
+
+Kết quả có $12$ cặp: mọi $(i, j)$ với $i \in \{1, 2, 3, 4\}$, $j \in \{2, 3, 4\}$.
+
+**Kiểm tra bằng đồ thị.** $2 \to 3 \to 4 \to 2$ là một chu trình, nên ba đỉnh $2, 3, 4$ đi tới được nhau và tới chính mình; $1$ đi vào chu trình qua $2$ nên tới được $2, 3, 4$; không ai đi tới $1$. Đúng $4 \cdot 3 = 12$ cặp.
+
+</ViDu>
+
+<ViDu tieu_de="đếm quan hệ có tính chất cho trước">
+
+Trên tập $A$ có $n$ phần tử, có bao nhiêu quan hệ phản xạ? Đối xứng? Áp dụng $n = 3$.
+
+**Lời giải.**
+
+- Phản xạ: $n$ ô đường chéo bắt buộc bằng $1$, $n^2 - n$ ô còn lại tuỳ ý: $2^{n^2 - n}$ quan hệ. Với $n = 3$: $2^6 = 64$.
+- Đối xứng: ô $(i, j)$ và $(j, i)$ phải bằng nhau, nên chỉ được chọn tự do các ô trên và trong đường chéo: $\frac{n(n + 1)}{2}$ ô, cho $2^{n(n+1)/2}$ quan hệ. Với $n = 3$: $2^6 = 64$.
+- Vừa phản xạ vừa đối xứng: đường chéo cố định, chọn tự do các ô trên đường chéo: $2^{n(n-1)/2}$; với $n = 3$ là $2^3 = 8$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Quan hệ nào trên $A = \{1, 2, 3\}$ là **đối xứng**?
+
+<TracNghiem lua_chon={['{(1, 2), (2, 3), (3, 1)}', '{(1, 1), (1, 2), (2, 1), (3, 3)}', '{(1, 2), (2, 2)}', '{(1, 3), (3, 2), (2, 3)}']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Đối xứng: mỗi cặp $(a, b)$ có mặt thì $(b, a)$ cũng phải có mặt (cặp $(a, a)$ tự đối xứng).
+
+**Bước 2.** Phương án 1: có $(1, 2)$ mà thiếu $(2, 1)$. Phương án 3: thiếu $(2, 1)$. Phương án 4: có $(1, 3)$ mà thiếu $(3, 1)$. Phương án 2: $(1, 2)$ đi cùng $(2, 1)$, còn $(1, 1)$, $(3, 3)$ tự đối xứng.
+
+Kết luận: phương án 2.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $R = \{(1, 2), (2, 3), (3, 3)\}$ trên $\{1, 2, 3\}$. Quan hệ $R^2 = R \circ R$ có bao nhiêu cặp?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $(a, c) \in R^2$ khi có $b$ với $a \,R\, b$ và $b \,R\, c$ (đường đi hai bước).
+
+**Bước 2.** Từ $1$: $1 \to 2 \to 3$, được $(1, 3)$. Từ $2$: $2 \to 3 \to 3$, được $(2, 3)$. Từ $3$: $3 \to 3 \to 3$, được $(3, 3)$.
+
+**Bước 3.** $R^2 = \{(1, 3), (2, 3), (3, 3)\}$, có $3$ cặp.
+
+**Kiểm tra bằng ma trận.** Hàng $i$ của $M_R \odot M_R$ là "hoặc" của các hàng $k$ của $M_R$ với $k$ là các cột bằng $1$ ở hàng $i$: hàng 1 lấy hàng 2 $= (0, 0, 1)$; hàng 2 lấy hàng 3 $= (0, 0, 1)$; hàng 3 lấy hàng 3 $= (0, 0, 1)$. Ba ô $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trên tập $A$ có $3$ phần tử, có bao nhiêu quan hệ **không** phản xạ?
+
+<DapSo gia_tri="448" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng số quan hệ: $2^{3^2} = 2^9 = 512$.
+
+**Bước 2.** Số quan hệ phản xạ: đường chéo bắt buộc, $6$ ô còn lại tuỳ ý: $2^6 = 64$.
+
+**Bước 3.** Không phản xạ: $512 - 64 = 448$.
+
+Chú ý: "không phản xạ" (thiếu ít nhất một $(a, a)$) khác "phản phản xạ" (không có $(a, a)$ nào); số quan hệ phản phản xạ là $2^6 = 64$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $\mathbb{Z}$, xét $a \,R\, b \iff ab \ge 0$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={['R phản xạ, đối xứng, bắc cầu', 'R phản xạ, đối xứng, không bắc cầu', 'R đối xứng, bắc cầu, không phản xạ', 'R phản xạ, phản xứng, bắc cầu']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** $a \cdot a = a^2 \ge 0$.
+
+**Bước 2 (đối xứng).** $ab = ba$.
+
+**Bước 3 (bắc cầu?).** $-1 \,R\, 0$ (tích $0$), $0 \,R\, 1$ (tích $0$), nhưng $(-1) \cdot 1 = -1 < 0$: không bắc cầu. Số $0$ "nối" được mọi số với nhau.
+
+**Bước 4.** Không phản xứng vì $1 \,R\, 2$ và $2 \,R\, 1$.
+
+Kết luận: phương án 2. Nếu bỏ số $0$ (xét trên $\mathbb{Z} \setminus \{0\}$) thì $R$ trở thành "cùng dấu" và bắc cầu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $R = \{(1, 2), (2, 1), (2, 3)\}$ trên $\{1, 2, 3\}$. Tìm bao đóng phản xạ, bao đóng đối xứng và bao đóng bắc cầu. Nhập số cặp của bao đóng bắc cầu.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** $R \cup \Delta = \{(1, 1), (1, 2), (2, 1), (2, 2), (2, 3), (3, 3)\}$.
+
+**Bước 2 (đối xứng).** $R \cup R^{-1} = \{(1, 2), (2, 1), (2, 3), (3, 2)\}$.
+
+**Bước 3 (bắc cầu, Warshall).**
+$k = 1$: đi tới $1$ là $2$; từ $1$ đi tới $2$: thêm $(2, 2)$.
+$k = 2$: đi tới $2$ là $1, 2$; từ $2$ đi tới $1, 2, 3$: thêm $(1, 1)$, $(1, 3)$.
+$k = 3$: không ai đi ra từ $3$, không thêm.
+
+$R^+ = \{(1, 1), (1, 2), (1, 3), (2, 1), (2, 2), (2, 3)\}$: $6$ cặp.
+
+**Kiểm tra.** Từ $1$ hoặc $2$ đi tới được $1, 2, 3$ (vì $1 \leftrightarrow 2 \to 3$); từ $3$ không đi đâu. $2 \cdot 3 = 6$ cặp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trên tập $3$ phần tử, có bao nhiêu quan hệ **phản xứng**?
+
+<DapSo gia_tri="216" />
+
+<LoiGiai>
+
+**Bước 1.** Đường chéo không ảnh hưởng phản xứng: $3$ ô, mỗi ô $2$ cách, $2^3 = 8$.
+
+**Bước 2.** Các ô ngoài đường chéo đi thành $\frac{3 \cdot 2}{2} = 3$ cặp đối xứng $\{(i, j), (j, i)\}$. Phản xứng cấm cả hai cùng bằng $1$; mỗi cặp còn $3$ khả năng: $(0, 0)$, $(1, 0)$, $(0, 1)$. Được $3^3 = 27$.
+
+**Bước 3.** Quy tắc nhân: $8 \cdot 27 = 216$. Tổng quát $2^n \cdot 3^{n(n-1)/2}$.
+
+**Kiểm tra với $n = 2$.** Công thức cho $2^2 \cdot 3 = 12$; trực tiếp: $16$ quan hệ trên $2$ phần tử, trừ $4$ quan hệ chứa cả $(1, 2)$ và $(2, 1)$ (đường chéo tuỳ ý), còn $12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $\{1, 2, 3, 4\}$ cho $R = \{(1, 3), (2, 1), (3, 2), (3, 4)\}$. Tìm bao đóng bắc cầu $R^+$ bằng thuật toán Warshall và nhập số cặp của $R^+$.
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1 ($k = 1$).** Đi tới $1$: $2$. Từ $1$ đi tới: $3$. Thêm $(2, 3)$.
+
+**Bước 2 ($k = 2$).** Đi tới $2$: $3$. Từ $2$ đi tới: $1, 3$. Thêm $(3, 1)$, $(3, 3)$.
+
+**Bước 3 ($k = 3$).** Đi tới $3$: $1, 2, 3$. Từ $3$ đi tới: $1, 2, 3, 4$. Thêm $(1, 1)$, $(1, 2)$, $(1, 4)$, $(2, 2)$, $(2, 4)$.
+
+**Bước 4 ($k = 4$).** Từ $4$ không đi đâu: không thêm.
+
+$R^+$ gồm mọi $(i, j)$ với $i \in \{1, 2, 3\}$, $j \in \{1, 2, 3, 4\}$: $12$ cặp.
+
+**Kiểm tra.** $1 \to 3 \to 2 \to 1$ là chu trình, và $3 \to 4$; mỗi đỉnh $1, 2, 3$ đi tới được cả bốn đỉnh, còn $4$ không đi đâu: $3 \cdot 4 = 12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $R$, $S$ là hai quan hệ bắc cầu trên $A$. Chứng minh $R \cap S$ bắc cầu. $R \cup S$ có nhất thiết bắc cầu không?
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $(a, b), (b, c) \in R \cap S$. Vì $(a, b), (b, c) \in R$ và $R$ bắc cầu nên $(a, c) \in R$; tương tự $(a, c) \in S$. Vậy $(a, c) \in R \cap S$.
+
+**Bước 2 (phản ví dụ cho hợp).** Trên $\{1, 2, 3\}$, $R = \{(1, 2)\}$ và $S = \{(2, 3)\}$ đều bắc cầu (không có hai cặp nối tiếp nào, nên đúng một cách trống rỗng). Nhưng $R \cup S = \{(1, 2), (2, 3)\}$ thiếu $(1, 3)$: không bắc cầu.
+
+Nhận xét: vì giao của các quan hệ bắc cầu là bắc cầu, bao đóng bắc cầu cũng có thể định nghĩa là **giao** của mọi quan hệ bắc cầu chứa $R$; đó là quan hệ bắc cầu nhỏ nhất chứa $R$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Trên tập $5$ phần tử, có bao nhiêu quan hệ vừa **đối xứng** vừa **phản xứng**?
+
+<DapSo gia_tri="32" />
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $R$ đối xứng và phản xứng, và $(a, b) \in R$. Đối xứng cho $(b, a) \in R$; phản xứng cho $a = b$. Vậy mọi cặp của $R$ nằm trên đường chéo: $R \subseteq \Delta_A$.
+
+**Bước 2.** Ngược lại, mọi $R \subseteq \Delta_A$ đều đối xứng (mỗi $(a, a)$ tự đối xứng) và phản xứng (chỉ có $(a, b)$ với $a = b$).
+
+**Bước 3.** Số tập con của $\Delta_A$ là $2^5 = 32$.
+
+Đây là lời giải thích cho câu hỏi ở minh hoạ đầu bài.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $R$, $S$ là hai quan hệ đối xứng trên $A$. Chứng minh: $S \circ R$ đối xứng khi và chỉ khi $S \circ R = R \circ S$.
+
+<LoiGiai>
+
+**Bước 1 (bổ đề).** Với mọi quan hệ $R, S$: $(S \circ R)^{-1} = R^{-1} \circ S^{-1}$. Thật vậy $(c, a) \in (S \circ R)^{-1} \iff (a, c) \in S \circ R \iff \exists b:\ a \,R\, b,\ b \,S\, c \iff \exists b:\ c \,S^{-1}\, b,\ b \,R^{-1}\, a \iff (c, a) \in R^{-1} \circ S^{-1}$.
+
+**Bước 2.** Vì $R, S$ đối xứng nên $R^{-1} = R$, $S^{-1} = S$; bổ đề cho $(S \circ R)^{-1} = R \circ S$.
+
+**Bước 3.** $S \circ R$ đối xứng $\iff (S \circ R)^{-1} = S \circ R$ (đặc trưng đối xứng) $\iff R \circ S = S \circ R$ (Bước 2). $\blacksquare$
+
+**Ví dụ cho thấy điều kiện có thật.** Trên $\{1, 2, 3\}$, $R = \{(1, 2), (2, 1)\}$, $S = \{(2, 3), (3, 2)\}$ đều đối xứng; $S \circ R = \{(1, 3)\}$ không đối xứng, và $R \circ S = \{(3, 1)\} \ne S \circ R$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="coi phản xứng là 'không đối xứng'">
+
+Phản xứng và đối xứng **không** loại trừ nhau, cũng không phải phủ định của nhau. Quan hệ $\{(1, 1), (2, 2)\}$ vừa đối xứng vừa phản xứng; quan hệ ở ví dụ 1 không có tính nào. "Không đối xứng" chỉ cần **một** cặp $(a, b)$ có mặt mà $(b, a)$ vắng; phản xứng đòi **không có** cặp hai chiều nào với $a \ne b$.
+
+</SaiLam>
+
+<SaiLam tieu_de="bỏ qua trường hợp đúng một cách trống rỗng">
+
+Quan hệ $a < b$ là phản xứng, $\{(1, 2)\}$ là bắc cầu: giả thiết của phép kéo theo không bao giờ xảy ra thì phép kéo theo đúng. Ngược lại, quan hệ rỗng trên $A \ne \varnothing$ **không** phản xạ, vì phản xạ đòi sự có mặt của mọi $(a, a)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra bắc cầu chỉ với a, b, c khác nhau">
+
+Bắc cầu phải xét cả khi các phần tử trùng nhau. $R = \{(1, 2), (2, 1)\}$ có $1 \,R\, 2$, $2 \,R\, 1$ nên đòi $(1, 1)$; vắng $(1, 1)$ nên $R$ **không** bắc cầu. Đây cũng là lý do bao đóng bắc cầu ở ví dụ 4 có thêm $(2, 2)$, $(3, 3)$, $(4, 4)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đảo thứ tự khi hợp thành">
+
+$S \circ R$ đi theo $R$ **trước**, và có ma trận $M_R \odot M_S$ (không phải $M_S \odot M_R$). Nói chung $S \circ R \ne R \circ S$ (ví dụ 3).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ bao đóng bắc cầu chỉ cần thêm R²">
+
+$R \cup R^2$ chưa chắc bắc cầu: với đường $1 \to 2 \to 3 \to 4$, $R \cup R^2$ có $(1, 3)$, $(2, 4)$ nhưng thiếu $(1, 4)$. Phải lấy $R \cup R^2 \cup \dots \cup R^n$, hoặc chạy Warshall đủ $n$ bước.
+
+</SaiLam>

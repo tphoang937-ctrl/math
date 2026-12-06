@@ -1,0 +1,47 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-001
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Giả sử $R$ là một quan hệ hai ngôi trên tập hợp các số tự nhiên khác không $\mathbb{N}^*$ được định nghĩa như sau:
+
+$$
+\forall a, b \in \mathbb{N}^*, \quad a \,R\, b \iff a \mid b
+$$
+
+($a$ là ước số của $b$).
+
+a. Chứng minh $R$ là một quan hệ thứ tự trên $\mathbb{N}^*$.
+
+b. Tìm min, max, inf và sup của tập $A = \{4, 6, 8, 12\}$ theo quan hệ thứ tự $R$ trên.
+
+<LoiGiai>
+
+**a.**
+
+**Bước 1 (phản xạ).** $a = 1 \cdot a$ nên $a \mid a$.
+
+**Bước 2 (phản xứng).** Nếu $a \mid b$ và $b \mid a$ thì $b = ka$, $a = lb$ với $k, l \in \mathbb{N}^*$. Suy ra $a = lka$, $lk = 1$, nên $k = l = 1$ và $a = b$.
+
+**Bước 3 (bắc cầu).** Nếu $b = ka$ và $c = lb$ thì $c = (lk)a$, nên $a \mid c$.
+
+Vậy $R$ là quan hệ thứ tự.
+
+**b.**
+
+**Bước 1 (so sánh trong $A$).** $4 \mid 8$, $4 \mid 12$, $6 \mid 12$; các cặp còn lại không so sánh được: $4 \nmid 6$, $6 \nmid 8$, $8 \nmid 12$. Biểu đồ Hasse: $4$ nối lên $8$ và $12$; $6$ nối lên $12$.
+
+**Bước 2 (min, max).** min là phần tử chia hết **mọi** phần tử của $A$: $4 \nmid 6$ và $6 \nmid 4$, các số khác lại lớn hơn, nên **không có min**. max là phần tử là bội của mọi phần tử: $8$ không là bội của $6$, $12$ không là bội của $8$, nên **không có max**. (Các phần tử tối tiểu là $4, 6$; tối đại là $8, 12$.)
+
+**Bước 3 (inf).** Chặn dưới của $A$ trong $\mathbb{N}^*$ là các ước chung của $4, 6, 8, 12$: $\{1, 2\}$. Phần tử lớn nhất của tập này theo $R$ là $2$ (vì $1 \mid 2$). Vậy $\inf A = 2 = \text{ƯCLN}(4, 6, 8, 12)$.
+
+**Bước 4 (sup).** Chặn trên là các bội chung của $4, 6, 8, 12$, tức các bội của $\text{BCNN} = 24$: $\{24, 48, 72, \dots\}$. Phần tử nhỏ nhất theo $R$ là $24$ (nó chia hết mọi chặn trên). Vậy $\sup A = 24$.
+
+Kết luận: không có min, không có max, $\inf A = 2$, $\sup A = 24$ (cả hai không thuộc $A$).
+
+</LoiGiai>

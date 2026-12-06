@@ -1,0 +1,46 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: van-dung-cao
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-007
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2024-2025-hk2-d2
+---
+
+Với $x, y$ là hai số thực bất kỳ, xét quan hệ $\mathcal{R}$ được định nghĩa trên $\mathbb{R}$ như sau:
+
+$$
+x \,\mathcal{R}\, y \iff (x^2 < y^2) \lor \big((x^2 = y^2) \land (x \ge y)\big).
+$$
+
+(i) Chứng minh rằng $\mathcal{R}$ là quan hệ thứ tự trên $\mathbb{R}$. $\mathcal{R}$ có phải là quan hệ thứ tự toàn phần hay không? Nếu có (hoặc không) hãy chứng minh.
+
+(ii) Hãy tìm (nếu có) các phần tử bé nhất, lớn nhất và các phần tử tối tiểu, tối đại của $\mathcal{R}$.
+
+<LoiGiai>
+
+Trực giác: so sánh trước theo $x^2$ (tức theo $|x|$); khi $|x| = |y|$ thì số dương đứng trước số âm. Thứ tự là $0, 1, -1, 2, -2, \dots$ (với mọi số thực, không chỉ số nguyên).
+
+**(i) Thứ tự.**
+
+**Bước 1 (phản xạ).** $x^2 = x^2$ và $x \ge x$, nên $x \,\mathcal{R}\, x$.
+
+**Bước 2 (phản xứng).** Giả sử $x \,\mathcal{R}\, y$ và $y \,\mathcal{R}\, x$. Nếu $x^2 < y^2$ thì $y \,\mathcal{R}\, x$ đòi $y^2 < x^2$ hoặc $y^2 = x^2$, đều mâu thuẫn. Tương tự không thể $y^2 < x^2$. Vậy $x^2 = y^2$, và khi đó hai điều kiện cho $x \ge y$, $y \ge x$, nên $x = y$.
+
+**Bước 3 (bắc cầu).** Giả sử $x \,\mathcal{R}\, y$, $y \,\mathcal{R}\, z$; khi đó $x^2 \le y^2 \le z^2$.
+
+- Nếu một trong hai bất đẳng thức là thực sự thì $x^2 < z^2$, nên $x \,\mathcal{R}\, z$.
+- Nếu $x^2 = y^2 = z^2$ thì $x \ge y \ge z$, nên $x \ge z$ và $x \,\mathcal{R}\, z$.
+
+Vậy $\mathcal{R}$ là quan hệ thứ tự.
+
+**Bước 4 (toàn phần).** Lấy $x, y$ bất kỳ. Nếu $x^2 < y^2$ thì $x \,\mathcal{R}\, y$; nếu $y^2 < x^2$ thì $y \,\mathcal{R}\, x$; nếu $x^2 = y^2$ thì $x \ge y$ (khi đó $x \,\mathcal{R}\, y$) hoặc $y \ge x$ (khi đó $y \,\mathcal{R}\, x$). Mọi cặp đều so sánh được: $\mathcal{R}$ là thứ tự **toàn phần**.
+
+**(ii)**
+
+**Bước 1 (bé nhất).** Với mọi $y$: nếu $y \ne 0$ thì $0 = 0^2 < y^2$; nếu $y = 0$ thì $0 \,\mathcal{R}\, 0$. Vậy $0 \,\mathcal{R}\, y$ với mọi $y$: $0$ là phần tử **bé nhất**, và cũng là phần tử tối tiểu **duy nhất** (phần tử bé nhất luôn là tối tiểu duy nhất).
+
+**Bước 2 (lớn nhất).** Với mọi $x$, số $y = |x| + 1$ có $x^2 < y^2$, nên $x \,\mathcal{R}\, y$ và $y \ne x$; do phản xứng, $y \,\mathcal{R}\, x$ sai. Vậy không $x$ nào lớn hơn hay bằng mọi phần tử: **không có phần tử lớn nhất**. Cũng chính lập luận này cho thấy mọi $x$ đều có phần tử "lớn hơn hẳn", nên **không có phần tử tối đại**.
+
+</LoiGiai>
