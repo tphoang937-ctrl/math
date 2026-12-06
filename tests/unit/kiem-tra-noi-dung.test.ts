@@ -39,6 +39,10 @@ const TAI_LIEU = `- id: tl-a
   trang_thai: da-xac-minh
 `;
 
+/** tên miền Drive/Docs ghép chuỗi: repo không chứa liên kết nguyên văn (kể cả trong test) */
+const DRIVE = ['drive', 'google', 'com'].join('.');
+const DOCS = ['docs', 'google', 'com'].join('.');
+
 const SOL = `<LoiGiai>
 Bước 1: viết lại biểu thức cho gọn.
 
@@ -311,19 +315,19 @@ describe('quyền riêng tư và bản quyền', () => {
     const f = base();
     f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace(
       '  so_huu: chia-se\n  trang_thai: giu-cho',
-      '  so_huu: chia-se\n  lien_ket: https://drive.google.com/drive/folders/xyz\n  trang_thai: giu-cho',
+      `  so_huu: chia-se\n  lien_ket: https://${DRIVE}/drive/folders/xyz\n  trang_thai: giu-cho`,
     );
     expect(msgs(f).join('\n')).toMatch(/tl-a.*không được ghi liên kết/);
   });
   it('liên kết Drive không được nằm rải trong bài học', () => {
     const f = base();
-    f['src/content/bai/mon-a/c1/b1.mdx'] += '\n[sách](https://drive.google.com/file/d/123/view)\n';
+    f['src/content/bai/mon-a/c1/b1.mdx'] += `\n[sách](https://${DRIVE}/file/d/123/view)\n`;
     expect(msgs(f).join('\n')).toMatch(/b1\.mdx: có liên kết Google Drive\/Docs/);
   });
   it('không có liên kết Google Drive/Docs ở bất kỳ đâu, kể cả danh mục nguồn và file của chủ dự án', () => {
     const f = base();
-    f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace('https://example.org/de-thi-a', 'https://drive.google.com/file/d/abc/view');
-    f['README.md'] = 'Ghi chú: https://docs.google.com/document/d/xyz/edit\n';
+    f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace('https://example.org/de-thi-a', `https://${DRIVE}/file/d/abc/view`);
+    f['README.md'] = `Ghi chú: https://${DOCS}/document/d/xyz/edit\n`;
     const m = msgs(f).join('\n');
     expect(m).toMatch(/tai-lieu\.yaml: có liên kết Google Drive\/Docs/);
     expect(m).toMatch(/README\.md: có liên kết Google Drive\/Docs/);
@@ -418,7 +422,7 @@ describe('danh mục nguồn tách theo môn', () => {
   ten: X.pdf
   loai: bai-giang
   so_huu: chia-se
-  lien_ket: https://drive.google.com/file/d/1/view
+  lien_ket: https://${DRIVE}/file/d/1/view
   trang_thai: chua-xac-minh
 `;
     expect(msgs(f).join('\n')).toMatch(/mon-a-x.*không được ghi liên kết/);
