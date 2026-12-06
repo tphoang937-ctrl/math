@@ -43,12 +43,12 @@ describe('LuongTuLuoi', () => {
 describe('KiemTraSuyLuan', () => {
   it('modus ponens hợp lệ', () => {
     render(<KiemTraSuyLuan tien_de={['p → q', 'p']} ket_luan="q" />);
-    expect(screen.getByText(/hợp lệ/i).textContent).not.toMatch(/không/i);
+    expect(screen.getByTestId('ket-qua-suy-luan').textContent).not.toMatch(/không/i);
   });
 
   it('khẳng định hậu kiện không hợp lệ, chỉ ra dòng phản ví dụ', () => {
     const { container } = render(<KiemTraSuyLuan tien_de={['p → q', 'q']} ket_luan="p" />);
-    expect(screen.getByText(/không hợp lệ/i).textContent).toMatch(/p = 0, q = 1/);
+    expect(screen.getByTestId('ket-qua-suy-luan').textContent).toMatch(/p = 0, q = 1/);
     expect(container.querySelectorAll('tr.khac').length).toBe(1);
   });
 
@@ -89,20 +89,20 @@ describe('QuyNapDomino', () => {
   it('đẩy từ n = 1 với 2^n > n²: chuỗi dừng vì P(2) sai', () => {
     render(<QuyNapDomino preset="hai-mu-n" bat_dau={1} den={8} />);
     fireEvent.click(screen.getByRole('button', { name: /đẩy/i }));
-    expect(screen.getByRole('status').textContent).toMatch(/P\(2\) sai/);
+    expect(screen.getByTestId('thong-bao').textContent).toMatch(/P\(2\) sai/);
   });
 
   it('bắt đầu từ n₀ = 5 thì mọi quân tới 8 đều đổ', () => {
     const { container } = render(<QuyNapDomino preset="hai-mu-n" bat_dau={5} den={8} />);
     fireEvent.click(screen.getByRole('button', { name: /đẩy/i }));
     expect(container.querySelectorAll('.domino.do').length).toBe(4);
-    expect(screen.getByRole('status').textContent).toMatch(/đều đổ/);
+    expect(screen.getByTestId('thong-bao').textContent).toMatch(/đều đổ/);
   });
 
   it('bước cơ sở sai: không quân nào đổ', () => {
     const { container } = render(<QuyNapDomino preset="sai-co-so" den={6} />);
     fireEvent.click(screen.getByRole('button', { name: /đẩy/i }));
     expect(container.querySelectorAll('.domino.do').length).toBe(0);
-    expect(screen.getByRole('status').textContent).toMatch(/P\(1\) sai/);
+    expect(screen.getByTestId('thong-bao').textContent).toMatch(/P\(1\) sai/);
   });
 });

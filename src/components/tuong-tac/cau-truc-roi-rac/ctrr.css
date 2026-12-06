@@ -20,3 +20,25 @@
 .ctrr-chip.tot { background: color-mix(in srgb, var(--tot) 20%, transparent); color: var(--tot); }
 .ctrr-chip.xau { background: color-mix(in srgb, var(--xau) 18%, transparent); color: var(--xau); }
 .ctrr-hang { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.ctrr-input textarea { font: 1rem ui-monospace, 'SF Mono', Menlo, monospace; padding: 6px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: var(--chu); resize: vertical; }
+.ctrr-luong-tu { display: flex; flex-wrap: wrap; gap: 6px; grid-column: 1 / -1; }
+.ctrr-luong-tu button { font: 0.92rem ui-monospace, 'SF Mono', Menlo, monospace; padding: 4px 10px; border-radius: 6px; border: 1px solid var(--vien); background: var(--nen); color: var(--chu); cursor: pointer; }
+.ctrr-luong-tu button.dung { border-color: var(--tot); }
+.ctrr-luong-tu button.sai { border-color: var(--xau); }
+.ctrr-luong-tu button[aria-pressed='true'] { background: var(--nen-2); font-weight: 700; }
+.ctrr-bang td.nhan-chung { background: color-mix(in srgb, var(--tot) 26%, transparent); }
+.ctrr-bang td.phan-vi-du { background: color-mix(in srgb, var(--xau) 26%, transparent); }
+.ctrr-bang.ctrr-trai th, .ctrr-bang.ctrr-trai td { text-align: left; white-space: normal; }
+.ctrr-day-so { display: flex; flex-wrap: wrap; gap: 4px; }
+.ctrr-day-so .so { min-width: 2.1em; text-align: center; padding: 3px 0; border-radius: 6px; border: 1px solid var(--vien); font: 0.9rem ui-monospace, 'SF Mono', Menlo, monospace; }
+.ctrr-day-so .so.p { border: 2px solid var(--chu); font-weight: 700; }
+.ctrr-day-so .so.q { background: color-mix(in srgb, var(--chinh) 22%, transparent); }
+.ctrr-day-so .so.pvd { background: color-mix(in srgb, var(--xau) 35%, transparent); }
+.ctrr-cong-thuc { text-align: center; overflow-x: auto; }
+.ctrr-domino .nen { stroke: var(--vien); stroke-width: 2; }
+.ctrr-domino .domino rect { fill: var(--chinh); transition: transform 0.35s ease-in; }
+.ctrr-domino .domino.sai rect { fill: var(--xau); }
+.ctrr-domino .domino { transition: transform 0.35s ease-in; }
+.ctrr-domino .domino.do { transform: rotate(62deg); }
+.ctrr-domino text { font-size: 11px; }
+@media (prefers-reduced-motion: reduce) { .ctrr-domino .domino { transition: none; } }

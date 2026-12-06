@@ -1,0 +1,6 @@
+---
+import C from './LuongTuLuoi';
+import './ctrr.css';
+const props = Astro.props as Record<string, unknown>;
+---
+<div class="tt-dao" data-thanh-phan="LuongTuLuoi"><C client:visible {...props} /></div>
