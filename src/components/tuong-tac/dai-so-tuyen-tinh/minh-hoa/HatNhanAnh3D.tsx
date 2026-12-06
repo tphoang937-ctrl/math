@@ -48,7 +48,9 @@ export default function HatNhanAnh3D({ A: A0 = MAU['hang-2']!.A, tieuDe }: HatNh
   const imSo = imChiSo.map((j) => cot[j]!.map(toNumber));
   const dimKer = 3 - r;
 
-  const x0: V3 = [1, 1, -1];
+  // điểm thử: vectơ đầu tiên (trong ba vectơ độc lập) có ảnh khác 0, để thấy ảnh đứng yên khi trượt dọc Ker
+  const ungVien: V3[] = [[2, 1, 0], [1, 2, 1], [0, 1, 2]];
+  const x0: V3 = ungVien.find((u) => nhanMT(A, u).some((y) => y !== 0)) ?? ungVien[0]!;
   const huong = kerSo[0] ?? [0, 0, 0];
   const xt = x0.map((a, i) => a + t * huong[i]!) as V3;
   const fx = nhanMT(A, xt);

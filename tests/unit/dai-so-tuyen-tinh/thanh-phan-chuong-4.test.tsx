@@ -52,6 +52,17 @@ describe('HatNhanAnh3D', () => {
     expect(attr(container, 'data-dim-ker')).toBe('0');
     expect(container.textContent).toMatch(/đẳng cấu/);
   });
+  it('điểm thử ban đầu không nằm trong Ker (ảnh khác 0) với mọi ma trận mẫu', () => {
+    for (const A of [
+      [[1, 0, 1], [0, 1, 1], [1, 1, 2]],
+      [[1, 2, 3], [2, 4, 6], [1, 2, 3]],
+      [[1, 0, 0], [0, 1, 0], [0, 0, 0]],
+    ] as [number, number, number][][]) {
+      const { container } = render(<HatNhanAnh3D A={A} />);
+      expect(attr(container, 'data-anh-thu')).not.toBe('0,0,0');
+      cleanup();
+    }
+  });
   it('điểm thử chạy dọc x₀ + Ker thì ảnh không đổi', () => {
     const { container } = render(<HatNhanAnh3D A={[[1, 0, 1], [0, 1, 1], [1, 1, 2]]} />);
     const truoc = attr(container, 'data-anh-thu');

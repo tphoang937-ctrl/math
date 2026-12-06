@@ -122,12 +122,14 @@ export default function MaTranTheoCoSo({ anh_xa = 'doi-xung', b1: b10 = [1, 0], 
       readout={
         <div>
           <p data-ma-tran-e={maTranChu(AE)}>
-            Theo cơ sở chính tắc: <Tex tex={`[f]_E = ${toTexMaTran(AE)}`} />
+            Theo cơ sở chính tắc:
+            <Tex tex={`[f]_E = ${toTexMaTran(AE)}`} display />
           </p>
           {AB && Pinv ? (
             <>
               <p data-ma-tran-b={maTranChu(AB)}>
-                Theo cơ sở B: <Tex tex={`[f]_B = P^{-1}[f]_E\\,P = ${toTexMaTran(Pinv)}${toTexMaTran(AE)}${toTexMaTran(P)} = ${toTexMaTran(AB)}`} />
+                Theo cơ sở B:
+                <Tex display tex={`[f]_B = P^{-1}[f]_E\\,P = ${toTexMaTran(Pinv)}${toTexMaTran(AE)}${toTexMaTran(P)} = ${toTexMaTran(AB)}`} />
               </p>
               <p>
                 Cột 1 của [f]_B là toạ độ của f(b₁) theo B: f(b₁) = {toText(cot(0)[0]!)}·b₁ + ({toText(cot(0)[1]!)})·b₂; cột 2: f(b₂) ={' '}
