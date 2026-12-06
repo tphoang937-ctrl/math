@@ -84,8 +84,10 @@ Số $R$ ở trên gọi là **bán kính hội tụ**; khoảng $(x_0 - R; x_0 
 Nếu $\displaystyle\rho = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$ hoặc $\displaystyle\rho = \lim_{n\to\infty}\sqrt[n]{|a_n|}$ tồn tại (hữu hạn hoặc $+\infty$) thì
 
 $$
-R = \frac1\rho \qquad\left(\text{quy ước } \tfrac10 = +\infty,\ \tfrac{1}{+\infty} = 0\right).
+R = \frac1\rho .
 $$
+
+Quy ước $\frac10 = +\infty$ và $\frac{1}{+\infty} = 0$.
 
 Tổng quát (Cauchy–Hadamard): $R = \dfrac{1}{\limsup\sqrt[n]{|a_n|}}$, luôn đúng.
 
@@ -137,7 +139,7 @@ Nếu chuỗi luỹ thừa hội tụ tại đầu mút $x_0 + R$ thì hàm tổ
 Nếu $f(x) = \sum_{n=0}^{\infty}a_n(x - x_0)^n$ trên một khoảng $(x_0 - R; x_0 + R)$, $R > 0$, thì
 
 $$
-a_n = \frac{f^{(n)}(x_0)}{n!}\qquad\text{với mọi } n .
+a_n = \frac{f^{(n)}(x_0)}{n!}\qquad \forall n \ge 0 .
 $$
 
 Nói riêng, khai triển thành chuỗi luỹ thừa (nếu có) là **duy nhất**.
@@ -178,7 +180,7 @@ $f(x) = e^{-1/x^2}$ ($x \ne 0$), $f(0) = 0$ có mọi đạo hàm tại $0$ bằ
 | $\arctan x$ | $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n + 1}$ | $[-1; 1]$ |
 | $(1 + x)^\alpha$ | $\displaystyle\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n$, $\binom{\alpha}{n} = \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}$ | ít nhất $(-1; 1)$ |
 
-**Chứng minh cho $e^x$.** Mọi đạo hàm là $e^x$; trên $[-A; A]$ chúng bị chặn bởi $e^A$, nên $|R_n(x)| \le e^A\frac{A^{n+1}}{(n + 1)!} \to 0$ (giai thừa áp đảo luỹ thừa). $\sin$, $\cos$ tương tự với $M = 1$. $\ln(1 + x)$ và $\arctan x$ có được bằng cách tích phân từng số hạng chuỗi hình học (ví dụ 4), cộng định lý Abel ở đầu mút.
+**Chứng minh cho $e^x$.** Mọi đạo hàm là $e^x$; trên $[-A; A]$ chúng bị chặn bởi $e^A$, nên $|R_n(x)| \le e^A\frac{A^{n+1}}{(n + 1)!} \to 0$ (giai thừa áp đảo luỹ thừa). $\sin$, $\cos$ tương tự với $M = 1$. $\ln(1 + x)$ và $\arctan x$ có được bằng cách tích phân từng số hạng chuỗi hình học (xem ví dụ tích phân từng số hạng), cộng định lý Abel ở đầu mút.
 
 ## Ví dụ
 
