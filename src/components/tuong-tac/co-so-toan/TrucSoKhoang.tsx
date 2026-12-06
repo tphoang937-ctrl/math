@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, Tex } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Tex, useHopLeGanNhat } from '../core';
 import { bu, docTap, giao, hieu, hop, texTap, vietTap, type TapSo } from './lib/khoang';
 import './co-so-toan.css';
 
@@ -73,6 +73,10 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
   const rb = useMemo(() => thu(sb), [sb]);
   const ph = PHEP.find((x) => x.id === p)!;
   const loi = 'loi' in ra ? `Tập A: ${ra.loi}` : 'loi' in rb ? `Tập B: ${rb.loi}` : null;
+  // gõ dở: giữ tập hợp lệ gần nhất của từng ô (trục số không mất, trang không nhảy)
+  const hA = useHopLeGanNhat('S' in ra ? ra.S : null);
+  const hB = useHopLeGanNhat('S' in rb ? rb.S : null);
+  const dangCho = hA.dangCho || hB.dangCho;
 
   const controls = (
     <>
@@ -113,16 +117,8 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
     </>
   );
 
-  if (loi || 'loi' in ra || 'loi' in rb) {
-    return (
-      <Demo title="Tập số trên trục số" controls={controls} readout={<p role="alert" class="cst-loi">{loi}</p>}>
-        <p class="tt-note">Sửa tập để xem trục số.</p>
-      </Demo>
-    );
-  }
-
-  const A = ra.S;
-  const B = rb.S;
+  const A = hA.giaTri ?? [];
+  const B = hB.giaTri ?? [];
   const K = ph.tinh(A, B);
   const huuHan = [...A, ...B].flatMap((k) => [k.a.v, k.b.v]).filter(Number.isFinite);
   let lo = huuHan.length ? Math.min(...huuHan) : -5;
@@ -148,17 +144,18 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
       title="Tập số trên trục số"
       controls={controls}
       readout={
-        <>
+        <KetQuaCho dang_cho={dangCho} loi={loi} co_hinh_cu={!!hA.giaTri && !!hB.giaTri}>
           <p>
             <Tex class="cst-tex" tex={`A = ${texTap(A)}`} />, <Tex class="cst-tex" tex={`B = ${texTap(B)}`} />
           </p>
           <p data-ket-qua={vietTap(K)}>
             <Tex class="cst-tex" tex={`${ph.tex} = ${texTap(K)}`} />
           </p>
-        </>
+        </KetQuaCho>
       }
       note="Nhập bất phương trình theo x (x^2 - 7*x < 0, |x - 1| >= 2, dùng * cho phép nhân) hoặc tập viết bằng khoảng ([−3, 0] ∪ (2, +∞), {1}, R). Chấm đặc: đầu mút thuộc tập; chấm rỗng: không thuộc."
     >
+      <KhungCho dang_cho={dangCho}>
       <div class="cst-cuon">
         <svg class="cst-truc-so" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A = ${vietTap(A)}, B = ${vietTap(B)}, ${ph.nhan} = ${vietTap(K)}`}>
           {nhan.map((m) => (
@@ -174,6 +171,7 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
           <HangTruc S={K} ten={ph.nhan} y={3 * HANG - 18} sx={sx} kq />
         </svg>
       </div>
+      </KhungCho>
     </Demo>
   );
 }

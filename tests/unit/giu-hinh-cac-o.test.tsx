@@ -121,7 +121,7 @@ describe('Số và khoảng', () => {
   it('TrucSoKhoang: trục số cũ giữ lại khi gõ dở tập A', () => {
     const { container } = render(<TrucSoKhoang a="[0; 2]" b="[1; 3]" />);
     kiemGiuHinh(container, 'svg.cst-truc-so', () => go('Tập A', '[0; '), /Tập A/);
-    expect(container.querySelector('[data-hang="A"]')!.getAttribute('data-tap')).toBe('[0; 2]');
+    expect(container.querySelector('[data-hang="A"]')!.getAttribute('data-tap')).toBe('[0, 2]');
     go('Tập A', '[0; 5]');
     expect(khungCho(container)).toHaveLength(0);
   });

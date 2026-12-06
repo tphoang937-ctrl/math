@@ -72,6 +72,21 @@ describe('KhungCho', () => {
   });
 });
 
+describe('KhungCho có lý do', () => {
+  it('loi: nhãn chờ kèm lý do, đọc được bằng trình đọc màn hình (role=status)', () => {
+    const { container } = render(
+      <KhungCho dang_cho loi="Không đọc được số hữu tỉ.">
+        <ol data-testid="day" />
+      </KhungCho>,
+    );
+    const nhan = container.querySelector('.tt-khung-cho-nhan')!;
+    expect(nhan.getAttribute('role')).toBe('status');
+    expect(nhan.getAttribute('aria-hidden')).toBeNull();
+    expect(nhan.querySelector('.tt-loi-diu')!.textContent).toMatch(/Không đọc được số hữu tỉ/);
+    expect(screen.getByTestId('day')).toBeTruthy();
+  });
+});
+
 describe('KetQuaCho', () => {
   it('đang chờ: thông báo dịu kèm lý do; kết quả cũ giữ chỗ nhưng ẩn với trình đọc màn hình', () => {
     const { container } = render(

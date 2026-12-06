@@ -28,7 +28,7 @@ describe('BangChanTri – một công thức', () => {
   });
   it('báo lỗi cú pháp thay vì vỡ trang', () => {
     const { container } = render(<BangChanTri cong_thuc="p ∧" />);
-    expect(container.querySelector('.cst-loi')!.textContent).toContain('thiếu một mệnh đề');
+    expect(container.querySelector('.tt-loi-diu')!.textContent).toContain('thiếu một mệnh đề');
     expect(container.querySelectorAll('tbody tr')).toHaveLength(0);
   });
   it('nút gợi ý đổi công thức', () => {

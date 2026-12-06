@@ -25,19 +25,28 @@ export function useHopLeGanNhat<T>(giaTri: T | null | undefined): { giaTri: T | 
 
 const NHAN_CHO = 'Đang chờ biểu thức hợp lệ…';
 
-/** Bọc hình/bảng: khi đang chờ thì làm mờ và phủ nhãn chờ, không đổi kích thước. */
-export function KhungCho({ dang_cho, children, nhan = NHAN_CHO }: { dang_cho: boolean; children?: ComponentChildren; nhan?: string }) {
+/**
+ * Bọc hình/bảng: khi đang chờ thì làm mờ và phủ nhãn chờ, không đổi kích thước.
+ * `loi`: ghi luôn lý do trên nhãn (role=status) khi minh hoạ không có vùng KetQuaCho riêng cho phần này.
+ */
+export function KhungCho({ dang_cho, children, nhan = NHAN_CHO, loi }: { dang_cho: boolean; children?: ComponentChildren; nhan?: string; loi?: string | null }) {
   return (
     <div class="tt-khung-cho" data-dang-cho={dang_cho ? '' : undefined} aria-busy={dang_cho ? 'true' : 'false'}>
       <div class="tt-khung-cho-noi">{children}</div>
       {dang_cho && (
-        <div class="tt-khung-cho-nhan" aria-hidden="true">
-          <span class="tt-cho-cham">
+        <div class="tt-khung-cho-nhan" {...(loi ? { role: 'status' } : { 'aria-hidden': 'true' })}>
+          <span class="tt-cho-cham" aria-hidden="true">
             <i />
             <i />
             <i />
           </span>
-          {nhan}
+          {loi ? (
+            <span class="tt-loi-diu">
+              <span class="tt-loi-diu-tieu-de">{nhan}</span> {loi}
+            </span>
+          ) : (
+            nhan
+          )}
         </div>
       )}
     </div>

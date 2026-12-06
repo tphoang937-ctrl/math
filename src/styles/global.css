@@ -373,6 +373,7 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 .tt-ket-qua-lop { grid-area: 1 / 1; min-width: 0; }
 .tt-ket-qua-lop[data-an] { visibility: hidden; }
 .tt-loi-diu { margin: 4px 0; color: var(--chu-nhat); }
+.tt-khung-cho-nhan .tt-loi-diu { margin: 0; }
 .tt-loi-diu-tieu-de { font-weight: 600; }
 .tt-ok { color: var(--tot); font-weight: 600; }
 .tt-bad { color: var(--xau); font-weight: 600; }
@@ -464,3 +465,5 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 }
 @media (min-width: 1100px) { .muc-luc a { margin-left: -1px; } }
 @media (max-width: 1099px) { .bo-cuc-bai > article { max-width: var(--rong-doc); margin-inline: auto; } }
+/* khung giữ chỗ khi chưa có biểu thức hợp lệ nào: hình rỗng cùng cỡ thường gặp, không co khung */
+.tt-giu-cho { min-height: 160px; border: 1px dashed var(--vien); border-radius: var(--bo); }

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Plot, Segment, Point, Label, Slider, Toggle, Demo } from '../core';
+import { Plot, Segment, Point, Label, Slider, Toggle, Demo, KetQuaCho, KhungCho, useHopLeGanNhat } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { chuSoChac } from './lib/sai-so';
 
@@ -13,10 +13,11 @@ export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string
   const [chuoi, setChuoi] = useState(a);
   const [d, setD] = useState(delta);
   const [rong, setRong] = useState(false);
-  const hopLe = LA_SO.test(chuoi.trim());
-  const giaTri = hopLe ? Number(chuoi.trim().replace(',', '.')) : NaN;
-  const kq = hopLe ? chuSoChac(chuoi, d, rong ? 1 : 0.5) : null;
-  const chuoiHienThi = chuoi.trim().replace('.', ',');
+  // gõ dở a: giữ số hợp lệ gần nhất (hình và các chữ số không mất, trang không nhảy)
+  const { giaTri: chuoiOk, dangCho } = useHopLeGanNhat(LA_SO.test(chuoi.trim()) ? chuoi : null);
+  const giaTri = chuoiOk !== null ? Number(chuoiOk.trim().replace(',', '.')) : NaN;
+  const kq = chuoiOk !== null ? chuSoChac(chuoiOk, d, rong ? 1 : 0.5) : null;
+  const chuoiHienThi = (chuoiOk ?? chuoi).trim().replace('.', ',');
   // khung nhìn: rộng gấp 4 khoảng sai số, có ít nhất hai vạch
   const r = Math.max(d, 1e-12) * 4;
   const vx: [number, number] = [giaTri - r, giaTri + r];
@@ -35,7 +36,8 @@ export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string
         </>
       }
       readout={
-        kq ? (
+        <KetQuaCho dang_cho={dangCho} loi="Nhập một số thập phân (ví dụ 3,1416 hoặc 0.0523)." co_hinh_cu={!!kq}>
+        {kq ? (
           <>
             <p class="gts-chu-so" aria-label="Các chữ số có nghĩa">
               {kq.chuSo.map((c, i) => (
@@ -62,12 +64,12 @@ export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string
               {giaTri !== 0 ? `${fmt((100 * d) / Math.abs(giaTri), 4)}%` : 'không xác định'}.
             </p>
           </>
-        ) : (
-          <p>Nhập một số thập phân (ví dụ 3,1416 hoặc 0.0523).</p>
-        )
+        ) : null}
+        </KetQuaCho>
       }
       note={`Chữ số ở hàng 10^k là chắc khi Δa ≤ ω·10^k. Gạch liền: chắc; gạch đứt: không chắc. Đang xét số ${chuoiHienThi}.`}
     >
+      <KhungCho dang_cho={dangCho}>
       {kq ? (
         <Plot x={vx} y={[-1, 1]} height={140} grid={false} axes={false} label={`Khoảng chứa số đúng quanh a = ${chuoiHienThi}`}>
           <Segment from={[vx[0], 0]} to={[vx[1], 0]} tone="nhat" />
@@ -80,8 +82,9 @@ export default function ChuSoChac({ a = '3.1416', delta = 0.0005 }: { a?: string
           <Label x={giaTri} y={0.55} text={`a = ${chuoiHienThi}`} anchor="middle" />
         </Plot>
       ) : (
-        <svg role="img" aria-label="Chưa có số hợp lệ" viewBox="0 0 640 40" />
+        <Plot x={[-1, 1]} y={[-1, 1]} height={140} grid={false} axes={false} label="Chưa có số hợp lệ" />
       )}
+      </KhungCho>
     </Demo>
   );
 }

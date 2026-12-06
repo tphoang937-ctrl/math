@@ -39,9 +39,9 @@ describe('SoThucHuuTi – lỗ hổng của Q', () => {
     const { container } = render(<SoThucHuuTi che_do="lo-hong" />);
     const o = screen.getByLabelText('Số hữu tỉ dương r');
     fireEvent.input(o, { target: { value: 'abc' } });
-    expect(container.querySelector('[role=alert]')!.textContent).toContain('Không đọc được');
+    expect(container.querySelector('.tt-loi-diu')!.textContent).toContain('Không đọc được');
     fireEvent.input(o, { target: { value: '-2' } });
-    expect(container.querySelector('[role=alert]')!.textContent).toContain('r > 0');
+    expect(container.querySelector('.tt-loi-diu')!.textContent).toContain('r > 0');
   });
 });
 

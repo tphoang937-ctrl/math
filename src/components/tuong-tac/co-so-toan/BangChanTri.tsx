@@ -1,5 +1,6 @@
+import type { ComponentChildren } from 'preact';
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo, Toggle } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo, KetQuaCho, KhungCho, Toggle, useHopLeGanNhat } from '../core';
 import { Tex } from '../core';
 import { parseFormula, truthTable, classify, compare, toTex, LogicError, type Formula, type Env } from './lib/logic';
 import './co-so-toan.css';
@@ -31,6 +32,22 @@ export default function BangChanTri({
 
   const pa = useParsed(a);
   const pb = useParsed(b);
+  // gõ dở: giữ (các) công thức hợp lệ gần nhất, bảng không mất, trang không nhảy
+  const { giaTri: hl, dangCho } = useHopLeGanNhat(pa.f && (!compareMode || pb.f) ? { fa: pa.f, fb: pb.f } : null);
+  const loi = (pa.error ?? (compareMode ? pb.error : undefined)) || null;
+  const khung = (body: ComponentChildren, readout: ComponentChildren) => (
+    <Demo
+      title={header}
+      controls={controls}
+      readout={
+        <KetQuaCho dang_cho={dangCho} loi={loi} co_hinh_cu={!!hl}>
+          {readout}
+        </KetQuaCho>
+      }
+    >
+      <KhungCho dang_cho={dangCho}>{body ?? <div class="tt-giu-cho" />}</KhungCho>
+    </Demo>
+  );
 
   const header = compareMode ? 'So sánh hai công thức bằng bảng chân lí' : 'Bảng chân lí tự sinh';
   const controls = (
@@ -54,16 +71,15 @@ export default function BangChanTri({
   );
 
   if (compareMode) {
-    const err = pa.error ?? pb.error;
     let body = null;
     let readout = null;
-    if (!err && pa.f && pb.f) {
-      const c = compare(pa.f, pb.f);
+    if (hl && hl.fb) {
+      const c = compare(hl.fa, hl.fb);
       const diff = c.rows.filter((r) => r.a !== r.b).length;
       body = (
         <Table
           vars={c.vars}
-          heads={[toTex(pa.f), toTex(pb.f)]}
+          heads={[toTex(hl.fa), toTex(hl.fb)]}
           rows={c.rows.map((r) => ({ env: r.env, cells: [r.a, r.b], cls: r.a !== r.b ? 'cst-khac' : '' }))}
           kq={[0, 1]}
         />
@@ -78,25 +94,22 @@ export default function BangChanTri({
         </p>
       );
     }
-    return (
-      <Demo title={header} controls={controls} readout={err ? <p class="cst-loi">{err}</p> : readout}>
-        {err ? null : body}
-      </Demo>
-    );
+    return khung(body, readout);
   }
 
   let body = null;
   let readout = null;
-  if (pa.f) {
-    const t = truthTable(pa.f);
-    const k = classify(pa.f);
+  if (hl) {
+    const f = hl.fa;
+    const t = truthTable(f);
+    const k = classify(f);
     const nTrue = t.rows.filter((r) => r.value).length;
     const shown = trungGian ? t.columns.map((_, i) => i) : [t.columns.length - 1];
     const finalIsVar = t.columns.length === 0;
     body = (
       <Table
         vars={t.vars}
-        heads={finalIsVar ? [toTex(pa.f)] : shown.map((i) => t.columns[i].tex)}
+        heads={finalIsVar ? [toTex(f)] : shown.map((i) => t.columns[i].tex)}
         rows={t.rows.map((r) => ({
           env: r.env,
           cells: finalIsVar ? [r.value] : shown.map((i) => r.values[i]),
@@ -108,17 +121,13 @@ export default function BangChanTri({
     const ten = { 'hang-dung': 'hằng đúng', 'hang-sai': 'hằng sai', 'thoa-duoc': 'thoả được' }[k];
     readout = (
       <p>
-        Công thức <Tex class="cst-tex" tex={toTex(pa.f)} /> là <strong>{ten}</strong>: đúng ở {nTrue}/{t.rows.length} dòng.
+        Công thức <Tex class="cst-tex" tex={toTex(f)} /> là <strong>{ten}</strong>: đúng ở {nTrue}/{t.rows.length} dòng.
         {k === 'hang-dung' && ' Đây là một luật lôgic.'}
         {k === 'thoa-duoc' && ' Các dòng có kết quả 0 được tô đỏ ở cột cuối.'}
       </p>
     );
   }
-  return (
-    <Demo title={header} controls={controls} readout={pa.error ? <p class="cst-loi">{pa.error}</p> : readout}>
-      {pa.error ? null : body}
-    </Demo>
-  );
+  return khung(body, readout);
 }
 
 function useParsed(src: string): { f?: Formula; error?: string } {

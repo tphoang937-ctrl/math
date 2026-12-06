@@ -1,5 +1,6 @@
+import type { ComponentChildren } from 'preact';
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, NumberInput, Select } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, lopTuongDuong, tuQuyTac } from './lib/quan-he';
 import { range } from './lib/luong-tu';
 import './co-so-toan.css';
@@ -63,9 +64,23 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
     </>
   );
 
-  if (!r.f) return <Demo title="Lớp tương đương và phân hoạch" controls={controls} readout={<p class="cst-loi">{r.loi}</p>}>{null}</Demo>;
+  // gõ dở quy tắc: giữ quy tắc hợp lệ gần nhất (các lớp không mất, trang không nhảy)
+  const { giaTri: f, dangCho } = useHopLeGanNhat(r.f ?? null);
+  const kq = (noiDung: ComponentChildren) => (
+    <KetQuaCho dang_cho={dangCho} loi={r.loi} co_hinh_cu={!!f}>
+      {noiDung}
+    </KetQuaCho>
+  );
+  if (!f)
+    return (
+      <Demo title="Lớp tương đương và phân hoạch" controls={controls} readout={kq(null)}>
+        <KhungCho dang_cho={dangCho}>
+          <div class="tt-giu-cho" />
+        </KhungCho>
+      </Demo>
+    );
 
-  const k = kiemTra(tuQuyTac(X, r.f));
+  const k = kiemTra(tuQuyTac(X, f));
   const sai = (['phanXa', 'doiXung', 'bacCau'] as const).find((t) => !k[t].ok);
   if (sai) {
     const vd = k[sai].vd!.map((i) => so(X[i]!));
@@ -75,30 +90,32 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
       <Demo
         title="Lớp tương đương và phân hoạch"
         controls={controls}
-        readout={
+        readout={kq(
           <p class="cst-loi">
             Quan hệ không {TEN[sai]} trên X ({ly}), nên không là quan hệ tương đương: không chia được X thành các lớp.
-          </p>
-        }
+          </p>,
+        )}
       >
-        <div class="cst-truc">
-          {X.map((x) => (
-            <span key={x} class="cst-diem">
-              {so(x)}
-            </span>
-          ))}
-        </div>
+        <KhungCho dang_cho={dangCho}>
+          <div class="cst-truc">
+            {X.map((x) => (
+              <span key={x} class="cst-diem">
+                {so(x)}
+              </span>
+            ))}
+          </div>
+        </KhungCho>
       </Demo>
     );
   }
 
-  const lop = lopTuongDuong(X, r.f);
+  const lop = lopTuongDuong(X, f);
   const lopChon = chon === null ? null : lop.find((l) => l.includes(chon));
   return (
     <Demo
       title="Lớp tương đương và phân hoạch"
       controls={controls}
-      readout={
+      readout={kq(
         <>
           <p>
             Quan hệ phản xạ, đối xứng, bắc cầu trên X = {`{${so(X[0]!)}, …, ${so(X[X.length - 1]!)}}`}: X được chia thành <strong>{lop.length} lớp</strong> rời nhau, hợp lại bằng X. Tập thương X/R có {lop.length} phần tử.
@@ -108,10 +125,11 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
               [{so(chon)}] = {`{${lopChon.map(so).join(', ')}}`}: các phần tử có quan hệ với {so(chon)}.
             </p>
           )}
-        </>
-      }
+        </>,
+      )}
       note="Bấm một phần tử để tô lớp tương đương của nó. Lấy đại diện nào trong lớp thì lớp vẫn là một: [a] = [b] khi a R b."
     >
+      <KhungCho dang_cho={dangCho}>
       <div class="cst-phan-hoach">
         {lop.map((l, i) => (
           <div key={l[0]} class={`cst-lop cst-mau-${i % MAU}`}>
@@ -123,6 +141,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
           </div>
         ))}
       </div>
+      </KhungCho>
     </Demo>
   );
 }

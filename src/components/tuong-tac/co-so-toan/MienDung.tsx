@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, Select, Toggle, NumberInput } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Select, Toggle, NumberInput, useHopLeGanNhat } from '../core';
 import { Tex } from '../core';
 import {
   range,
@@ -107,9 +107,10 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
     </>
   );
 
-  if (!parsed.p) return <Demo title="Miền đúng và lượng từ" controls={controls} readout={<p class="cst-loi">{parsed.error}</p>}>{null}</Demo>;
-
-  const P = neg ? (x: number) => !parsed.p!(x) : parsed.p;
+  // gõ dở P(x): giữ hàm mệnh đề hợp lệ gần nhất (miền đúng không mất, trang không nhảy)
+  const { giaTri: hl, dangCho } = useHopLeGanNhat(parsed.p ? { p: parsed.p, tex: parsed.tex ?? '' } : null);
+  const p0 = hl?.p ?? (() => false);
+  const P = neg ? (x: number) => !p0(x) : p0;
   const qq = neg ? DOI[q] : q;
   const r = quantify(qq, P, D);
   const E = new Set(truthSet(P, D));
@@ -126,9 +127,9 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
       title="Miền đúng và lượng từ"
       controls={controls}
       readout={
-        <>
+        <KetQuaCho dang_cho={dangCho} loi={parsed.error} co_hinh_cu={!!hl}>
           <p>
-            <Tex class="cst-tex" tex={`P(x):\\ ${parsed.tex}`} />
+            <Tex class="cst-tex" tex={`P(x):\\ ${hl?.tex ?? ''}`} />
             {neg && (
               <>
                 {' '}— phủ định của <Tex class="cst-tex" tex={`${KY_HIEU[q]} x, P(x)`} /> là <Tex class="cst-tex" tex={`${KY_HIEU[qq]} x, \\overline{P(x)}`} />
@@ -140,9 +141,10 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
             <strong class={r.value ? 'cst-tot' : 'cst-loi'}>{r.value ? 'ĐÚNG' : 'SAI'}</strong>: {why}.
           </p>
           {b > hi && <p class="tt-note">Chỉ vẽ {MAX_DIEM} điểm đầu của miền.</p>}
-        </>
+        </KetQuaCho>
       }
     >
+      <KhungCho dang_cho={dangCho}>
       <div class="cst-truc" role="img" aria-label="Các điểm của miền, điểm thuộc miền đúng được tô">
         {D.map((x) => (
           <span key={x} class={`cst-diem${E.has(x) ? ' cst-dung' : ''}${r.at === x ? ' cst-nhan' : ''}`} title={`x = ${so(x)}`}>
@@ -150,6 +152,7 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
           </span>
         ))}
       </div>
+      </KhungCho>
     </Demo>
   );
 }

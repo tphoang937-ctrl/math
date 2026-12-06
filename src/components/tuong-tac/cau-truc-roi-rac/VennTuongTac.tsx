@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, useHopLeGanNhat } from '../core';
 import { bangPhan, parseTapHop, tenMien } from './lib/tap-hop';
 
 export interface VennTuongTacProps {
@@ -87,9 +87,14 @@ export default function VennTuongTac({ bieu_thuc = 'A ∩ B', so_sanh, so_tap = 
   const n = so_tap;
   const p1 = useMemo(() => thu(s1), [s1]);
   const p2 = useMemo(() => (ss ? thu(s2) : null), [s2, ss]);
-  const b1 = p1.ok ? bangPhan(p1.e, n) : null;
-  const b2 = p2 && p2.ok ? bangPhan(p2.e, n) : null;
+  // gõ dở: giữ biểu thức hợp lệ gần nhất của từng ô (hình không mất, trang không nhảy)
+  const h1 = useHopLeGanNhat(p1.ok ? p1.e : null);
+  const h2 = useHopLeGanNhat(p2 ? (p2.ok ? p2.e : null) : true);
+  const rong = new Array<boolean>(1 << n).fill(false);
+  const b1 = h1.giaTri ? bangPhan(h1.giaTri, n) : null;
+  const b2 = ss && h2.giaTri && h2.giaTri !== true ? bangPhan(h2.giaTri, n) : null;
   const loi = !p1.ok ? p1.msg : p2 && !p2.ok ? p2.msg : null;
+  const dangCho = h1.dangCho || h2.dangCho;
 
   let ketLuan = null;
   if (b1 && !ss) {
@@ -131,12 +136,22 @@ export default function VennTuongTac({ bieu_thuc = 'A ∩ B', so_sanh, so_tap = 
           )}
         </>
       }
-      readout={loi ? <p role="alert" class="tt-bad">{loi}</p> : ketLuan}
+      readout={
+        <KetQuaCho dang_cho={dangCho} loi={loi} co_hinh_cu={!!b1 && (!ss || !!b2)}>
+          {ketLuan}
+        </KetQuaCho>
+      }
       note="U là tập vũ trụ; phần bù cũng viết được ¬A. Rê chuột lên một vùng để xem tên vùng."
     >
       <div class={ss ? 'ctrr-venn-doi' : ''}>
-        {b1 ? <SoDo phan={b1} n={n} nhan={s1} /> : <p class="tt-note">Sửa biểu thức để xem biểu đồ.</p>}
-        {ss && (b2 ? <SoDo phan={b2} n={n} nhan={s2} /> : <p class="tt-note">Sửa biểu thức thứ hai.</p>)}
+        <KhungCho dang_cho={h1.dangCho}>
+          <SoDo phan={b1 ?? rong} n={n} nhan={s1} />
+        </KhungCho>
+        {ss && (
+          <KhungCho dang_cho={h2.dangCho}>
+            <SoDo phan={b2 ?? rong} n={n} nhan={s2} />
+          </KhungCho>
+        )}
       </div>
     </Demo>
   );
