@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-ham/khong-gian-hilbert/co-so-truc-chuan]
+muc: thong-hieu
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ck-3
+---
+
+Cho $H$ là không gian Hilbert trên trường số thực với tích vô hướng $\langle\cdot, \cdot\rangle$. Cho $\{u_1, u_2, \ldots, u_n\}$ là một họ trực chuẩn trong $H$ và $x \in H$. Giả sử $x = \sum_{k=1}^n c_ku_k$, với $c_k \in \mathbb{R}$, $\forall k \in \{1, 2, \ldots, n\}$.
+
+a) Chứng minh $c_i = \langle x, u_i\rangle$, $\forall i \in \{1, 2, \ldots, n\}$.
+
+b) Chứng minh $\|x\|_H^2 = \sum_{k=1}^n |c_k|^2$.
+
+<LoiGiai>
+
+Họ trực chuẩn nghĩa là $\langle u_i, u_k\rangle = 0$ khi $i \ne k$ và $\langle u_i, u_i\rangle = 1$.
+
+**a) Bước 1.** Lấy tích vô hướng hai vế của $x = \sum_k c_ku_k$ với $u_i$, dùng tính tuyến tính theo biến thứ nhất:
+
+$$
+\langle x, u_i\rangle = \sum_{k=1}^n c_k\langle u_k, u_i\rangle .
+$$
+
+**Bước 2.** Mọi số hạng với $k \ne i$ bằng 0, số hạng $k = i$ bằng $c_i \cdot 1$. Vậy $\langle x, u_i\rangle = c_i$.
+
+**b) Bước 3.** Khai triển bằng tính song tuyến tính:
+
+$$
+\|x\|^2 = \Big\langle\sum_{k=1}^n c_ku_k, \sum_{i=1}^n c_iu_i\Big\rangle = \sum_{k=1}^n\sum_{i=1}^n c_kc_i\langle u_k, u_i\rangle .
+$$
+
+**Bước 4.** Chỉ các số hạng $i = k$ còn lại, mỗi số hạng bằng $c_k^2$. Vậy $\|x\|_H^2 = \sum_{k=1}^n c_k^2 = \sum_{k=1}^n|c_k|^2$.
+
+**Nhận xét.** Đây là đẳng thức Parseval cho tổ hợp hữu hạn, và câu a) cho thấy hệ số trong một tổ hợp của họ trực chuẩn được xác định duy nhất (họ trực chuẩn độc lập tuyến tính). Với chuỗi vô hạn, cùng kết luận cần thêm tính liên tục của tích vô hướng (định lý "khi nào chuỗi $\sum c_ke_k$ hội tụ" trong bài).
+
+</LoiGiai>
