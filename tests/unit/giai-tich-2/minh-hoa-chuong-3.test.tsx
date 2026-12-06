@@ -29,6 +29,37 @@ describe('HuongGiamGradient', () => {
     expect(readout(container)).toMatch(/Trạng thái: hội tụ/);
     expect(readout(container)).toMatch(/x_k = \(1; 0\)/);
   });
+
+  it('η vượt ngưỡng nhưng chưa văng xa sau 40 bước: không khuyên tăng tốc độ học mà khuyên giảm', () => {
+    const { container } = render(<HuongGiamGradient preset="bat-det" />);
+    setSlider(/tốc độ học/i, Math.log10(0.13));
+    expect(readout(container)).not.toMatch(/Trạng thái: phân kỳ/);
+    expect(readout(container)).not.toMatch(/tăng số bước hoặc tốc độ học/);
+    expect(readout(container)).toMatch(/giảm tốc độ học/);
+  });
+
+  it('hai hố với η = 0,3 (quá ngưỡng 2/8 quanh cực tiểu): dãy dao động, khuyên giảm tốc độ học', () => {
+    const { container } = render(<HuongGiamGradient preset="hai-ho" diem={[0.4, 1]} />);
+    setSlider(/số bước/i, 300);
+    setSlider(/tốc độ học/i, Math.log10(0.3));
+    expect(readout(container)).not.toMatch(/Trạng thái: hội tụ/);
+    expect(readout(container)).not.toMatch(/tăng số bước hoặc tốc độ học/);
+    expect(readout(container)).toMatch(/giảm tốc độ học/);
+  });
+
+  it('thung lũng cong, η mặc định: bò chậm dọc đáy nhưng không bị coi là bước quá dài', () => {
+    const { container } = render(<HuongGiamGradient preset="thung-lung" />);
+    for (const n of [40, 150, 300]) {
+      setSlider(/số bước/i, n);
+      expect(readout(container)).not.toMatch(/giảm tốc độ học/);
+    }
+  });
+
+  it('η nhỏ, ít bước: vẫn gợi ý tăng số bước', () => {
+    const { container } = render(<HuongGiamGradient preset="bat-det" />);
+    setSlider(/tốc độ học/i, Math.log10(0.01));
+    expect(readout(container)).toMatch(/tăng số bước/);
+  });
 });
 
 describe('RangBuocTiepXuc', () => {

@@ -39,6 +39,12 @@ export default function HuongGiamGradient({ preset = 'bat-det', presets, diem }:
   const H = M.hesse;
   const lam = H ? triRiengDoiXung2(...H) : null;
   const nguong = lam ? 2 / lam[1] : NaN;
+  // Bước quá dài: hai bước cuối ngược chiều nhau (nhảy qua đáy) mà f không còn giảm, tức dãy dao động hoặc lớn dần.
+  // Khi đó cần giảm η chứ không phải tăng. (Bò chậm vì η nhỏ thì các bước cùng chiều nên không bị tính.)
+  const nguocChieu =
+    k >= 2 && (q[k]![0] - q[k - 1]![0]) * (q[k - 1]![0] - q[k - 2]![0]) + (q[k]![1] - q[k - 1]![1]) * (q[k - 1]![1] - q[k - 2]![1]) < 0;
+  const fTruoc2 = k >= 2 ? f(q[k - 2]![0], q[k - 2]![1]) : Infinity;
+  const quaDai = (lam !== null && eta >= nguong) || (nguocChieu && fk >= fTruoc2 - 1e-9 * Math.max(1, Math.abs(fTruoc2)));
 
   // hiển thị: kẹp điểm chạy ra xa vào quanh khung
   const wx = M.x[1] - M.x[0];
@@ -74,7 +80,9 @@ export default function HuongGiamGradient({ preset = 'bat-det', presets, diem }:
               ? `Trạng thái: hội tụ (gradient ≈ 0 sau ${k} bước).`
               : tt === 'phan-ky'
                 ? 'Trạng thái: phân kỳ (bước quá dài, điểm văng ra xa).'
-                : 'Trạng thái: chưa tới điểm dừng; tăng số bước hoặc tốc độ học.'}
+                : quaDai
+                  ? 'Trạng thái: chưa hội tụ, f không còn giảm (dãy dao động hoặc lớn dần): bước quá dài, hãy giảm tốc độ học.'
+                  : 'Trạng thái: chưa tới điểm dừng; tăng số bước hoặc tốc độ học.'}
           </p>
         </>
       }
