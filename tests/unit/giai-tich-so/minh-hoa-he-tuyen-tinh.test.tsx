@@ -1,0 +1,51 @@
+// @vitest-environment jsdom
+/** Test cho minh hoạ chương 3 (viết trước mã). */
+import { describe, expect, it, afterEach } from 'vitest';
+import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
+import KhuGaussTru from '../../../src/components/tuong-tac/giai-tich-so/KhuGaussTru';
+import KhuGaussTungBuoc from '../../../src/components/tuong-tac/giai-tich-so/KhuGaussTungBuoc';
+
+afterEach(() => cleanup());
+const q = (c: Element, k: string) => c.querySelector(`[data-ket-qua="${k}"]`)!.textContent!;
+
+describe('KhuGaussTru', () => {
+  it('ε = 10⁻⁴, t = 3 chữ số: không chọn trụ cho x = 0 (sai hẳn), chọn trụ cho x = 1', () => {
+    const { container } = render(<KhuGaussTru mu={4} t={3} />);
+    expect(q(container, 'x-khong-tru')).toBe('0');
+    expect(q(container, 'y-khong-tru')).toBe('1');
+    expect(q(container, 'x-co-tru')).toBe('1');
+    expect(q(container, 'he-so-nhan')).toBe('10000');
+  });
+  it('tăng số chữ số t thì không chọn trụ cũng đúng hơn', () => {
+    const { container } = render(<KhuGaussTru mu={4} t={8} />);
+    expect(Number(q(container, 'x-khong-tru').replace(',', '.'))).toBeCloseTo(1.0001, 3);
+  });
+  it('có hai thanh trượt (ε và t)', () => {
+    render(<KhuGaussTru mu={4} t={3} />);
+    expect(screen.getAllByRole('slider')).toHaveLength(2);
+  });
+});
+
+describe('KhuGaussTungBuoc', () => {
+  it('bảng có n hàng của ma trận bổ sung, ô trụ được đánh dấu', () => {
+    const { container } = render(<KhuGaussTungBuoc preset="vi-du" tru="cot" buoc={0} />);
+    expect(container.querySelectorAll('tbody tr[data-hang]')).toHaveLength(3);
+    expect(container.querySelectorAll('[data-tru]')).toHaveLength(1);
+    expect(container.querySelector('[data-tru]')!.textContent).toBe('−3');
+  });
+  it('chạy hết các bước thì hiện nghiệm', () => {
+    const { container } = render(<KhuGaussTungBuoc preset="vi-du" tru="cot" buoc={0} />);
+    const tiep = screen.getByRole('button', { name: /bước tiếp/i });
+    fireEvent.click(tiep);
+    fireEvent.click(tiep);
+    fireEvent.click(tiep);
+    expect(q(container, 'nghiem')).toContain('2');
+    expect(q(container, 'nghiem')).toContain('−1');
+  });
+  it('trụ toàn phần: trụ đầu là phần tử lớn nhất cả ma trận, ghi đổi thứ tự ẩn', () => {
+    const { container } = render(<KhuGaussTungBuoc preset="bon-an" tru="toan-phan" buoc={0} />);
+    expect(container.querySelector('[data-tru]')!.textContent).toBe('8');
+    fireEvent.click(screen.getByRole('button', { name: /bước tiếp/i }));
+    expect(container.querySelectorAll('thead th')[0]!.textContent).toBe('x₄');
+  });
+});
