@@ -1,0 +1,451 @@
+---
+mo_ta: So sánh cỡ của hai tập bằng song ánh thay cho đếm; tập hữu hạn và nguyên lí Dirichlet; tập đếm được (ℤ, ℕ × ℕ, ℚ); ℝ không đếm được bằng đường chéo Cantor; định lí Cantor |X| < |P(X)| và định lí Cantor–Bernstein.
+thoi_luong: 90
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 4 (đơn ánh, toàn ánh, song ánh, ánh xạ ngược, ánh xạ hợp, tr. 29–33) – nền cho bài này; phần lực lượng không có trong giáo trình, lời văn tự soạn"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "5_Ánh xạ / Lý thuyết.md, mục 1.4–1.8 và các định lí 2–4"
+cap_nhat: 2026-12-06
+---
+
+import DuongCheoCantor from '../../../../components/tuong-tac/co-so-toan/DuongCheoCantor.tsx';
+import DemHuuTi from '../../../../components/tuong-tac/co-so-toan/DemHuuTi.tsx';
+
+## Trực giác
+
+**So cỡ mà không cần đếm.** Một hội trường có bao nhiêu ghế và bao nhiêu khán giả? Không cần đếm: mời mỗi người ngồi một ghế. Nếu ai cũng có ghế và không ghế nào trống thì hai bên "đông bằng nhau". Phép ghép cặp một-đối-một đó chính là một **song ánh** (bài <LienKetBai id="co-so-toan/anh-xa/don-toan-song-anh">Đơn ánh, toàn ánh, song ánh và ánh xạ ngược</LienKetBai>). Ý tưởng của bài: hai tập **cùng lực lượng** khi có một song ánh giữa chúng. Định nghĩa này không cần tới số đếm, nên dùng được cả cho tập vô hạn.
+
+**Vô hạn thì lạ.** Ghép $n \leftrightarrow 2n$: $0 \leftrightarrow 0$, $1 \leftrightarrow 2$, $2 \leftrightarrow 4$, … Mỗi số tự nhiên được ghép với đúng một số chẵn và ngược lại. Vậy tập số chẵn, dù là một phần thực sự của $\mathbb N$, lại "đông bằng" $\mathbb N$. Với tập hữu hạn điều này không bao giờ xảy ra.
+
+**Hai loại vô hạn.** Một tập vô hạn gọi là **đếm được** nếu xếp được mọi phần tử của nó thành một dãy $a_0, a_1, a_2, \ldots$ không lặp: phần tử nào cũng có số thứ tự. $\mathbb Z$ đếm được ($0, -1, 1, -2, 2, \ldots$); bất ngờ hơn, $\mathbb Q$ cũng đếm được dù giữa hai số hữu tỉ bất kì luôn có vô số số hữu tỉ khác. Nhưng $\mathbb R$ thì **không**: Cantor chỉ ra rằng mọi danh sách số thực đều thiếu ít nhất một số, bằng cách dựng số bị thiếu từ đường chéo của danh sách.
+
+Với người làm dữ liệu: mọi chương trình máy tính là một xâu kí tự hữu hạn, và tập các xâu hữu hạn là đếm được (ví dụ 4). Tập các "bài toán có/không" trên $\mathbb N$ (mỗi tập con $A \subset \mathbb N$ là một bài toán "$n \in A$?") thì không đếm được (định lí Cantor). Vậy có những bài toán mà **không chương trình nào** giải được, chỉ vì chương trình quá ít.
+
+## Minh hoạ tương tác
+
+**Đếm $\mathbb Q$.** Ô ở cột $p$, hàng $q$ là phân số $p/q$; mọi số hữu tỉ dương đều có mặt trong lưới (nhiều lần). Bấm ▶| để đi từng ô theo đường zigzag qua các đường chéo $p + q = 2, 3, 4, \ldots$; phân số chưa tối giản (như $2/2$, $2/4$) bị bỏ qua vì giá trị của nó đã được đếm. Quan sát: mỗi đường chéo chỉ có hữu hạn ô, nên số nào cũng tới lượt sau hữu hạn bước.
+
+<DemHuuTi client:visible N={6} />
+
+**Đường chéo Cantor.** Mỗi dòng là một số $x_n \in (0; 1)$ viết dạng thập phân. Đi từng bước: ở bước $n$, nhìn chữ số thứ $n$ của $x_n$ (ô trên đường chéo) và chọn cho $y$ một chữ số khác ($5 \to 4$, chữ số khác $\to 5$). Sau mỗi bước, $y$ chắc chắn khác thêm một số trong danh sách. Bấm tên một dòng để xem $y$ khác số đó ở đâu; đổi danh sách nhiều lần, kể cả sang danh sách các số hữu tỉ: không danh sách nào chứa được $y$.
+
+<DuongCheoCantor client:visible n={6} />
+
+## Định nghĩa
+
+Trong bài này $\mathbb N = \{0, 1, 2, \ldots\}$, $\mathbb N^* = \{1, 2, 3, \ldots\}$ và với $n \in \mathbb N^*$ đặt $\mathbb N_n = \{1, 2, \ldots, n\}$.
+
+### Cùng lực lượng
+
+<DinhNghia tieu_de="hai tập cùng lực lượng">
+
+Hai tập $A$, $B$ gọi là **cùng lực lượng** (đẳng lực), kí hiệu $A \sim B$ hoặc $|A| = |B|$, nếu tồn tại một song ánh $f : A \to B$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="phản xạ, đối xứng, bắc cầu">
+
+Với mọi tập $A$, $B$, $C$:
+
+1. $A \sim A$;
+2. nếu $A \sim B$ thì $B \sim A$;
+3. nếu $A \sim B$ và $B \sim C$ thì $A \sim C$.
+
+**Chứng minh.** (1) Ánh xạ đồng nhất $\mathrm{id}_A$ là song ánh. (2) Nếu $f : A \to B$ song ánh thì ánh xạ ngược $f^{-1} : B \to A$ tồn tại và cũng là song ánh. (3) Nếu $f : A \to B$ và $g : B \to C$ là song ánh thì $g \circ f : A \to C$ là song ánh (hợp của hai đơn ánh là đơn ánh, của hai toàn ánh là toàn ánh).
+
+</TinhChat>
+
+<LuuY tieu_de="giống quan hệ tương đương">
+
+Ba tính chất trên chính là ba điều kiện của <LienKetBai id="co-so-toan/quan-he/quan-he-tuong-duong">quan hệ tương đương</LienKetBai>. Không có "tập của mọi tập hợp", nên ta không gọi $\sim$ là một quan hệ trên một tập; nhưng trên $\mathcal P(X)$ với $X$ cho trước, $\sim$ đúng là một quan hệ tương đương, và "lực lượng" là cái chung của cả một lớp tương đương.
+
+</LuuY>
+
+### Tập hữu hạn và nguyên lí Dirichlet
+
+<DinhNghia tieu_de="tập hữu hạn, tập vô hạn">
+
+Tập $A$ gọi là **hữu hạn** nếu $A = \varnothing$ hoặc $A \sim \mathbb N_n$ với một $n \in \mathbb N^*$; khi đó ta nói $A$ có $n$ phần tử và viết $|A| = n$ (quy ước $|\varnothing| = 0$). Tập không hữu hạn gọi là **vô hạn**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="nguyên lí Dirichlet (chuồng bồ câu)">
+
+Nếu $m > n \ge 1$ thì không có đơn ánh nào từ $\mathbb N_m$ vào $\mathbb N_n$.
+
+**Chứng minh (quy nạp theo $n$).** Gọi $P(n)$: "với mọi $m > n$, không có đơn ánh $\mathbb N_m \to \mathbb N_n$".
+
+*Cơ sở $n = 1$.* Nếu $m \ge 2$ thì mọi $f : \mathbb N_m \to \mathbb N_1$ có $f(1) = f(2) = 1$, không đơn ánh.
+
+*Bước quy nạp.* Giả sử $P(n)$ đúng, và giả sử phản chứng có $m > n + 1$ cùng đơn ánh $f : \mathbb N_m \to \mathbb N_{n+1}$.
+
+- Nếu $n + 1 \notin f(\mathbb N_m)$ thì $f$ là đơn ánh $\mathbb N_m \to \mathbb N_n$ với $m > n$, trái $P(n)$.
+- Nếu $f(a) = n + 1$ với một $a$ (duy nhất, vì $f$ đơn ánh): gọi $\tau$ là song ánh của $\mathbb N_m$ đổi chỗ $a$ và $m$ (giữ nguyên các số khác), đặt $h = f \circ \tau$. Thì $h$ đơn ánh và $h(m) = n + 1$, nên với $i \le m - 1$ có $h(i) \ne n + 1$. Thu hẹp $h$ về $\mathbb N_{m-1}$ được đơn ánh $\mathbb N_{m-1} \to \mathbb N_n$ với $m - 1 > n$, trái $P(n)$.
+
+Vậy $P(n + 1)$ đúng; theo nguyên lí quy nạp, $P(n)$ đúng với mọi $n \ge 1$.
+
+</DinhLy>
+
+<HeQua tieu_de="số phần tử được xác định duy nhất; ℕ vô hạn">
+
+1. Nếu $A \sim \mathbb N_m$ và $A \sim \mathbb N_n$ thì $m = n$. Thật vậy, khi đó $\mathbb N_m \sim \mathbb N_n$; nếu chẳng hạn $m > n$ thì song ánh $\mathbb N_m \to \mathbb N_n$ là một đơn ánh, trái nguyên lí Dirichlet. Do đó kí hiệu $|A| = n$ có nghĩa.
+2. $\mathbb N$ vô hạn. Nếu có song ánh $g : \mathbb N \to \mathbb N_n$ thì thu hẹp của $g$ trên $\mathbb N_{n+1} \subset \mathbb N$ là đơn ánh $\mathbb N_{n+1} \to \mathbb N_n$, vô lí ($\mathbb N \ne \varnothing$ nên cũng không thể $\mathbb N = \varnothing$).
+
+</HeQua>
+
+### So sánh lực lượng
+
+<DinhNghia tieu_de="lực lượng nhỏ hơn">
+
+Viết $|A| \le |B|$ nếu có một **đơn ánh** $A \to B$; viết $|A| < |B|$ nếu $|A| \le |B|$ và $A$, $B$ **không** cùng lực lượng (không có song ánh nào, chứ không chỉ một ánh xạ cụ thể không phải song ánh).
+
+</DinhNghia>
+
+<DinhLy tieu_de="Cantor–Bernstein (chỉ phát biểu)">
+
+Nếu có đơn ánh $f : A \to B$ và đơn ánh $g : B \to A$ thì $A \sim B$. Nói gọn: $|A| \le |B|$ và $|B| \le |A|$ kéo theo $|A| = |B|$.
+
+Chứng minh định lí này dài và nằm ngoài khuôn khổ bài; ta dùng nó như một công cụ: muốn chứng tỏ hai tập cùng lực lượng, chỉ cần tìm **hai đơn ánh** theo hai chiều, thường dễ hơn nhiều so với tìm thẳng một song ánh.
+
+</DinhLy>
+
+### Tập đếm được
+
+<DinhNghia tieu_de="tập đếm được">
+
+Tập $A$ gọi là **đếm được** nếu $A \sim \mathbb N$, tức là các phần tử của $A$ xếp được thành một dãy $a_0, a_1, a_2, \ldots$ đôi một khác nhau và vét hết $A$. Tập hữu hạn hoặc đếm được gọi là **không quá đếm được**. Tập vô hạn mà không đếm được gọi là **không đếm được**.
+
+</DinhNghia>
+
+<LuuY tieu_de="về thuật ngữ">
+
+Một số sách gọi "đếm được" cho cả tập hữu hạn (tức "không quá đếm được" ở đây) và nói "vô hạn đếm được" cho $A \sim \mathbb N$. Khi đọc tài liệu khác, kiểm tra lại quy ước. Vì $\mathbb N \sim \mathbb N^*$ (ví dụ 1), cũng có thể đánh số từ $1$: $A = \{x_1, x_2, \ldots\}$.
+
+</LuuY>
+
+<DinhLy tieu_de="tập con của ℕ">
+
+Mọi tập con vô hạn của $\mathbb N$ đều đếm được.
+
+**Chứng minh.** Cho $A \subset \mathbb N$ vô hạn. Dựng dãy bằng quy nạp: $a_0 = \min A$, và $a_{k+1} = \min\big(A \setminus \{a_0, \ldots, a_k\}\big)$. Tập lấy $\min$ luôn khác rỗng (nếu rỗng thì $A = \{a_0, \ldots, a_k\}$ hữu hạn), và có phần tử nhỏ nhất theo nguyên lí sắp thứ tự tốt của $\mathbb N$.
+
+*Đơn ánh.* $a_k$ là phần tử nhỏ nhất của $A \setminus \{a_0, \ldots, a_{k-1}\}$, nên mọi phần tử của $A \setminus \{a_0, \ldots, a_k\}$ đều lớn hơn $a_k$; nói riêng $a_{k+1} > a_k$. Do đó $a_0 < a_1 < a_2 < \cdots$; ánh xạ $k \mapsto a_k$ là đơn ánh $\mathbb N \to A$.
+
+*Toàn ánh.* Lấy $x \in A$, giả sử $x \notin \{a_0, \ldots, a_x\}$. Ở mỗi bước $k \le x$, $x$ còn nằm trong phần chưa chọn nên $a_k \le x$, mà $a_k \ne x$, vậy $a_k < x$. Khi đó $a_0, \ldots, a_x$ là $x + 1$ số đôi một khác nhau thuộc $\{0, 1, \ldots, x - 1\}$ (tập có $x$ phần tử): trái nguyên lí Dirichlet. Vậy $x = a_k$ với một $k \le x$.
+
+</DinhLy>
+
+<HeQua tieu_de="nhận ra tập không quá đếm được">
+
+1. $A$ không quá đếm được $\iff$ có một đơn ánh $A \to \mathbb N$.
+2. Mọi tập con của một tập không quá đếm được thì không quá đếm được.
+
+**Chứng minh.** (1) "$\Rightarrow$": nếu $A \sim \mathbb N_n$ thì song ánh đó, xem như ánh xạ vào $\mathbb N \supset \mathbb N_n$, là đơn ánh ($A = \varnothing$ thì hiển nhiên); nếu $A \sim \mathbb N$ thì càng có. "$\Leftarrow$": nếu $f : A \to \mathbb N$ đơn ánh thì $f$ là song ánh từ $A$ lên $f(A) \subset \mathbb N$. Nếu $f(A)$ hữu hạn thì $A$ hữu hạn; nếu $f(A)$ vô hạn thì $f(A)$ đếm được theo định lí trên, nên $A$ đếm được.
+
+(2) Nếu $B \subset A$ và $f : A \to \mathbb N$ đơn ánh thì thu hẹp của $f$ trên $B$ là đơn ánh $B \to \mathbb N$; áp dụng (1).
+
+</HeQua>
+
+<DinhLy tieu_de="ℤ, ℕ × ℕ và ℚ đếm được">
+
+1. $\mathbb Z$ đếm được: $f : \mathbb N \to \mathbb Z$, $f(n) = \dfrac n2$ nếu $n$ chẵn, $f(n) = -\dfrac{n+1}{2}$ nếu $n$ lẻ, là song ánh (liệt kê $0, -1, 1, -2, 2, \ldots$).
+2. $\mathbb N \times \mathbb N$ đếm được.
+3. $\mathbb Q$ đếm được.
+
+**Chứng minh.** (1) $f$ biến $n = 2k$ thành $k \ge 0$ và $n = 2k + 1$ thành $-(k+1) \le -1$. Ánh xạ $g : \mathbb Z \to \mathbb N$, $g(k) = 2k$ khi $k \ge 0$, $g(k) = -2k - 1$ khi $k < 0$, thoả $g \circ f = \mathrm{id}_{\mathbb N}$ và $f \circ g = \mathrm{id}_{\mathbb Z}$, nên $f$ là song ánh với ánh xạ ngược $g$.
+
+(2) Ánh xạ $(m, n) \mapsto 2^m 3^n$ là đơn ánh $\mathbb N \times \mathbb N \to \mathbb N$: nếu $2^m 3^n = 2^{m'} 3^{n'}$ thì theo tính duy nhất của phân tích ra thừa số nguyên tố, $m = m'$ và $n = n'$. Theo hệ quả, $\mathbb N \times \mathbb N$ không quá đếm được; nó vô hạn (chứa các cặp $(m, 0)$ đôi một khác nhau, $m \in \mathbb N$), nên đếm được. (Một song ánh cụ thể là $\pi(m, n) = \dfrac{(m+n)(m+n+1)}{2} + n$: đánh số các cặp theo từng đường chéo $m + n = 0, 1, 2, \ldots$)
+
+(3) Mỗi $r \in \mathbb Q$ viết duy nhất dưới dạng $r = \dfrac pq$ với $p \in \mathbb Z$, $q \in \mathbb N^*$ và $p$, $q$ nguyên tố cùng nhau. Ánh xạ $r \mapsto 2^{g(p)} 3^q$ (với $g$ như ở (1)) là đơn ánh $\mathbb Q \to \mathbb N$, vì từ $2^{g(p)} 3^q$ đọc lại được $g(p)$, $q$, rồi $p$. Vậy $\mathbb Q$ không quá đếm được; $\mathbb Q \supset \mathbb N$ vô hạn, nên $\mathbb Q$ đếm được. Đường zigzag ở minh hoạ cho một cách liệt kê tường minh các số hữu tỉ dương $r_1, r_2, \ldots$; khi đó $0, r_1, -r_1, r_2, -r_2, \ldots$ liệt kê hết $\mathbb Q$.
+
+</DinhLy>
+
+<HeQua tieu_de="tích và hợp của hai tập đếm được">
+
+Nếu $A$ và $B$ đếm được thì $A \times B$ và $A \cup B$ đếm được.
+
+**Chứng minh.** Gọi $\alpha : A \to \mathbb N$, $\beta : B \to \mathbb N$ là song ánh. Ánh xạ $(a, b) \mapsto (\alpha(a), \beta(b))$ là song ánh $A \times B \to \mathbb N \times \mathbb N$, mà $\mathbb N \times \mathbb N \sim \mathbb N$. Với hợp, đặt $h(x) = 2\alpha(x)$ nếu $x \in A$, $h(x) = 2\beta(x) + 1$ nếu $x \in B \setminus A$. Hai giá trị chẵn khác nhau vì $\alpha$ đơn ánh, hai giá trị lẻ khác nhau vì $\beta$ đơn ánh, chẵn khác lẻ; vậy $h : A \cup B \to \mathbb N$ đơn ánh. $A \cup B \supset A$ vô hạn, nên đếm được.
+
+</HeQua>
+
+### Tập không đếm được
+
+<DinhLy tieu_de="ℝ không đếm được (đường chéo Cantor)">
+
+Khoảng $(0; 1)$ không đếm được; do đó $\mathbb R$ không đếm được.
+
+**Chứng minh.** Ta dùng hai sự kiện về số thập phân (học ở Giải tích): mọi $x \in (0; 1)$ có khai triển $x = 0{,}d_1 d_2 d_3 \ldots$ với $d_i \in \{0, \ldots, 9\}$; và một số có hai khai triển khác nhau chỉ khi một khai triển tận cùng toàn chữ số $0$, khai triển kia tận cùng toàn chữ số $9$ (như $0{,}2000\ldots = 0{,}1999\ldots$).
+
+$(0; 1)$ vô hạn (chứa các số $\tfrac1{n+2}$ đôi một khác nhau). Giả sử phản chứng $(0; 1)$ đếm được: $(0; 1) = \{x_1, x_2, x_3, \ldots\}$. Với mỗi $n$, chọn một khai triển $x_n = 0{,}d_{n1} d_{n2} d_{n3} \ldots$ Định nghĩa
+$$y = 0{,}e_1 e_2 e_3 \ldots, \qquad e_n = \begin{cases} 4 & \text{nếu } d_{nn} = 5,\\ 5 & \text{nếu } d_{nn} \ne 5.\end{cases}$$
+Mọi chữ số của $y$ là $4$ hoặc $5$, nên $\tfrac49 = 0{,}444\ldots \le y \le 0{,}555\ldots = \tfrac59$, tức $y \in (0; 1)$. Khai triển của $y$ không tận cùng toàn $0$ hay toàn $9$, nên đó là khai triển **duy nhất** của $y$. Nếu $y = x_n$ với một $n$ nào đó thì khai triển đã chọn của $x_n$ phải trùng khai triển của $y$, nhưng chúng khác nhau ở chữ số thứ $n$ ($e_n \ne d_{nn}$). Vậy $y$ khác mọi $x_n$, trái với giả thiết danh sách vét hết $(0; 1)$.
+
+Cuối cùng, nếu $\mathbb R$ đếm được thì tập con $(0; 1)$ không quá đếm được (hệ quả trên); mà $(0; 1)$ vô hạn, nên nó đếm được: vô lí.
+
+</DinhLy>
+
+<DinhLy tieu_de="Cantor: |X| < |P(X)|">
+
+Với mọi tập $X$, không có toàn ánh nào từ $X$ lên $\mathcal P(X)$. Do đó $|X| < |\mathcal P(X)|$.
+
+**Chứng minh.** Cho ánh xạ bất kì $f : X \to \mathcal P(X)$ (mỗi $x$ ứng với một tập con $f(x)$ của $X$). Xét
+$$D = \{x \in X \mid x \notin f(x)\} \in \mathcal P(X).$$
+Nếu $D = f(a)$ với một $a \in X$ thì: $a \in D \iff a \notin f(a) \iff a \notin D$, vô lí. Vậy $D \notin f(X)$, $f$ không toàn ánh, nên không có song ánh $X \to \mathcal P(X)$. Mặt khác $x \mapsto \{x\}$ là đơn ánh $X \to \mathcal P(X)$, nên $|X| \le |\mathcal P(X)|$. Kết hợp lại: $|X| < |\mathcal P(X)|$.
+
+Đây cũng là một đường chéo: kẻ bảng hàng $x$, cột $x'$, ô ghi "$x' \in f(x)$?"; $D$ được dựng bằng cách **đảo** từng ô trên đường chéo, nên khác mọi hàng $f(x)$.
+
+</DinhLy>
+
+<HeQua tieu_de="vô số cỡ vô hạn">
+
+$|\mathbb N| < |\mathcal P(\mathbb N)| < |\mathcal P(\mathcal P(\mathbb N))| < \cdots$: không có tập "lớn nhất", và có vô số cỡ vô hạn khác nhau. Đặc biệt $\mathcal P(\mathbb N)$ không đếm được.
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="khách sạn vô hạn phòng: ℕ ~ ℕ* ~ tập số chẵn">
+
+Chứng minh $\mathbb N \sim \mathbb N^*$ và $\mathbb N \sim 2\mathbb N$, với $2\mathbb N = \{0, 2, 4, \ldots\}$.
+
+**Lời giải.** $f : \mathbb N \to \mathbb N^*$, $f(n) = n + 1$. Đơn ánh: $n + 1 = n' + 1 \Rightarrow n = n'$. Toàn ánh: mỗi $m \in \mathbb N^*$ có $m - 1 \in \mathbb N$ và $f(m - 1) = m$. Vậy $f$ song ánh.
+
+$g : \mathbb N \to 2\mathbb N$, $g(n) = 2n$. Đơn ánh: $2n = 2n' \Rightarrow n = n'$. Toàn ánh: mỗi số chẵn $2k$ ($k \in \mathbb N$) bằng $g(k)$.
+
+Hình ảnh: một khách sạn có phòng $0, 1, 2, \ldots$ đã kín khách. Mời khách phòng $n$ chuyển sang phòng $n + 1$: phòng $0$ trống cho khách mới, không ai mất phòng. Một tập vô hạn có thể cùng lực lượng với một tập con thực sự của nó.
+
+</ViDu>
+
+<ViDu tieu_de="một khoảng ngắn có “nhiều điểm” bằng cả đường thẳng">
+
+Chứng minh $(0; 1) \sim (a; b)$ với mọi $a < b$, và $(0; 1) \sim \mathbb R$.
+
+**Lời giải.** *Bước 1.* $\ell(x) = a + (b - a)x$ là song ánh $(0; 1) \to (a; b)$: hàm bậc nhất có hệ số $b - a > 0$ nên đồng biến ngặt (đơn ánh); với $t \in (a; b)$ thì $x = \dfrac{t - a}{b - a} \in (0; 1)$ và $\ell(x) = t$ (toàn ánh). Đặc biệt $(0; 1) \sim (-1; 1)$.
+
+*Bước 2.* Xét $\varphi : (-1; 1) \to \mathbb R$, $\varphi(t) = \dfrac{t}{1 - |t|}$ (mẫu dương vì $|t| < 1$) và $\psi : \mathbb R \to (-1; 1)$, $\psi(s) = \dfrac{s}{1 + |s|}$ (thuộc $(-1; 1)$ vì $\tfrac{|s|}{1 + |s|} < 1$).
+Với $s = \varphi(t)$: $|s| = \dfrac{|t|}{1 - |t|}$ nên $1 + |s| = \dfrac{1}{1 - |t|}$ và $\psi(s) = \dfrac{t}{1 - |t|} \cdot (1 - |t|) = t$. Với $t = \psi(s)$: $|t| = \dfrac{|s|}{1 + |s|}$ nên $1 - |t| = \dfrac1{1 + |s|}$ và $\varphi(t) = s$. Vậy $\psi \circ \varphi = \mathrm{id}$, $\varphi \circ \psi = \mathrm{id}$: $\varphi$ là song ánh.
+
+*Bước 3.* Theo tính bắc cầu, $(0; 1) \sim (-1; 1) \sim \mathbb R$.
+
+</ViDu>
+
+<ViDu tieu_de="thêm hai đầu mút: [0; 1] ~ (0; 1)">
+
+Chứng minh $[0; 1] \sim (0; 1)$ bằng hai cách: dùng Cantor–Bernstein, và chỉ ra song ánh cụ thể.
+
+**Lời giải.** *Cách 1.* Phép nhúng $(0; 1) \to [0; 1]$, $x \mapsto x$, là đơn ánh. Ánh xạ $[0; 1] \to (0; 1)$, $x \mapsto \dfrac{x + 1}{3}$, có ảnh trong $\left[\tfrac13; \tfrac23\right] \subset (0; 1)$ và là đơn ánh (hàm bậc nhất đồng biến ngặt). Theo Cantor–Bernstein, $[0; 1] \sim (0; 1)$.
+
+*Cách 2 (khách sạn vô hạn).* Chọn trong $[0; 1]$ dãy $0, 1, \tfrac12, \tfrac13, \tfrac14, \ldots$ và "dời phòng" hai bước:
+$$h(0) = \tfrac12,\qquad h\!\left(\tfrac1n\right) = \tfrac1{n + 2}\ (n \ge 1),\qquad h(x) = x \ \text{với các } x \text{ còn lại}.$$
+Trên tập $S = \{0\} \cup \{\tfrac1n \mid n \ge 1\}$, $h$ là song ánh lên $\{\tfrac1k \mid k \ge 2\}$: $0 \mapsto \tfrac12$, $1 \mapsto \tfrac13$, $\tfrac12 \mapsto \tfrac14$, … mỗi $\tfrac1k$ ($k \ge 2$) được đúng một phần tử tới. Ngoài $S$, $h$ là đồng nhất từ $[0; 1] \setminus S$ lên $(0; 1) \setminus \{\tfrac1k \mid k \ge 2\}$, và hai tập này bằng nhau. Ghép hai phần rời nhau, $h : [0; 1] \to (0; 1)$ là song ánh.
+
+</ViDu>
+
+<ViDu tieu_de="mọi chương trình máy tính: một tập đếm được">
+
+Cho bảng chữ cái hữu hạn $\Sigma = \{s_1, \ldots, s_b\}$ ($b \ge 1$). Chứng minh tập $\Sigma^*$ các xâu hữu hạn (kể cả xâu rỗng) trên $\Sigma$ là đếm được.
+
+**Lời giải.** *Bước 1 (mã hoá).* Cho xâu $w = s_{i_1} s_{i_2} \ldots s_{i_k}$ ứng với số tự nhiên có $k$ chữ số $i_1 i_2 \ldots i_k$ trong hệ cơ số $b + 1$; xâu rỗng ứng với $0$. Các chữ số $i_j \in \{1, \ldots, b\}$ đều khác $0$.
+
+*Bước 2 (đơn ánh).* Biểu diễn của một số tự nhiên dương trong hệ cơ số $b + 1$ là duy nhất (chữ số đầu khác $0$). Từ số mã đọc lại được độ dài $k$ và từng chữ số, tức đọc lại được $w$. Vậy phép mã hoá là đơn ánh $\Sigma^* \to \mathbb N$, và $\Sigma^*$ không quá đếm được.
+
+*Bước 3 (vô hạn).* Các xâu $s_1, s_1 s_1, s_1 s_1 s_1, \ldots$ đôi một khác nhau, nên $\Sigma^*$ vô hạn, do đó đếm được.
+
+*Ý nghĩa.* Mỗi chương trình (Python, R…) là một xâu hữu hạn trên bảng kí tự của máy, nên tập các chương trình đếm được. Tập các tập con $A \subset \mathbb N$ không đếm được (định lí Cantor). Nên có tập $A \subset \mathbb N$ mà không chương trình nào trả lời đúng câu hỏi "$n \in A$?" với mọi $n$.
+
+</ViDu>
+
+<ViDu tieu_de="số vô tỉ nhiều hơn số hữu tỉ">
+
+Chứng minh tập $\mathbb R \setminus \mathbb Q$ các số vô tỉ không đếm được.
+
+**Lời giải.** $\mathbb R \setminus \mathbb Q$ vô hạn (chứa $\sqrt2 + n$, $n \in \mathbb N$, đôi một khác nhau và đều vô tỉ). Giả sử phản chứng nó đếm được. $\mathbb Q$ đếm được, nên theo hệ quả về hợp, $\mathbb R = \mathbb Q \cup (\mathbb R \setminus \mathbb Q)$ đếm được, trái định lí Cantor về $\mathbb R$. Vậy $\mathbb R \setminus \mathbb Q$ không đếm được: theo nghĩa lực lượng, "hầu hết" số thực là vô tỉ, dù giữa hai số thực bất kì luôn có số hữu tỉ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập nào sau đây **không** đếm được?
+
+<TracNghiem lua_chon={["ℤ", "ℚ", "ℕ × ℕ", "(0; 1)"]} dung={3} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathbb Z$, $\mathbb N \times \mathbb N$ và $\mathbb Q$ đều đếm được (định lí trong mục Định nghĩa: có song ánh với $\mathbb N$ hoặc có đơn ánh vào $\mathbb N$ và vô hạn).
+
+**Bước 2.** $(0; 1)$ không đếm được theo lập luận đường chéo Cantor. Chọn phương án thứ tư.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Song ánh Cantor $\pi : \mathbb N \times \mathbb N \to \mathbb N$ cho bởi $\pi(m, n) = \dfrac{(m+n)(m+n+1)}{2} + n$. Tính $\pi(2, 3)$.
+
+<DapSo gia_tri="18" />
+
+<LoiGiai>
+
+**Bước 1.** $m + n = 5$, nên $\dfrac{(m+n)(m+n+1)}{2} = \dfrac{5 \cdot 6}{2} = 15$.
+
+**Bước 2.** $\pi(2, 3) = 15 + 3 = 18$.
+
+**Kiểm tra bằng cách đếm.** Các đường chéo $m + n = 0, 1, 2, 3, 4$ có lần lượt $1, 2, 3, 4, 5$ cặp, tổng $15$ cặp mang số $0$ tới $14$. Trên đường chéo $m + n = 5$, các cặp được đánh số theo $n = 0, 1, 2, 3, \ldots$: $(5, 0) \mapsto 15$, $(4, 1) \mapsto 16$, $(3, 2) \mapsto 17$, $(2, 3) \mapsto 18$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Bốn số đầu của một danh sách số trong $(0; 1)$ là
+$$x_1 = 0{,}5123\ldots,\quad x_2 = 0{,}3456\ldots,\quad x_3 = 0{,}7777\ldots,\quad x_4 = 0{,}1235\ldots$$
+Dựng $y$ bằng quy tắc đường chéo: chữ số thứ $n$ của $y$ là $4$ nếu chữ số thứ $n$ của $x_n$ là $5$, và là $5$ trong mọi trường hợp khác. Nhập số $0{,}e_1 e_2 e_3 e_4$ gồm bốn chữ số đầu của $y$.
+
+<DapSo gia_tri="0,4554" />
+
+<LoiGiai>
+
+**Bước 1 (đọc đường chéo).** Chữ số thứ 1 của $x_1$ là $5$; thứ 2 của $x_2$ là $4$; thứ 3 của $x_3$ là $7$; thứ 4 của $x_4$ là $5$.
+
+**Bước 2 (đổi).** $5 \to 4$, $4 \to 5$, $7 \to 5$, $5 \to 4$.
+
+**Bước 3.** $y = 0{,}4554\ldots$ Kiểm tra: $y$ khác $x_1$ ở chữ số 1 ($4 \ne 5$), khác $x_2$ ở chữ số 2 ($5 \ne 4$), khác $x_3$ ở chữ số 3 ($5 \ne 7$), khác $x_4$ ở chữ số 4 ($4 \ne 5$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh $(0; 1) \sim (2; 5)$ và $(0; 1) \sim (1; +\infty)$ bằng cách chỉ ra song ánh cụ thể.
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = 3x + 2$. Với $0 < x < 1$ thì $2 < 3x + 2 < 5$, nên $f$ đi từ $(0; 1)$ vào $(2; 5)$. Đơn ánh: $3x + 2 = 3x' + 2 \Rightarrow x = x'$. Toàn ánh: với $t \in (2; 5)$, $x = \dfrac{t - 2}{3} \in (0; 1)$ và $f(x) = t$.
+
+**Bước 2.** $g(x) = \dfrac1x$. Với $0 < x < 1$ thì $\dfrac1x > 1$, nên $g$ đi từ $(0; 1)$ vào $(1; +\infty)$. Đơn ánh: $\dfrac1x = \dfrac1{x'} \Rightarrow x = x'$. Toàn ánh: với $t > 1$, $x = \dfrac1t \in (0; 1)$ và $g(x) = t$.
+
+**Kết luận.** $f$, $g$ là song ánh, nên $(0; 1) \sim (2; 5)$ và $(0; 1) \sim (1; +\infty)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh tập $3\mathbb Z = \{3k \mid k \in \mathbb Z\}$ đếm được, và viết ra năm phần tử đầu của một cách liệt kê nó.
+
+<LoiGiai>
+
+**Bước 1.** $u : \mathbb Z \to 3\mathbb Z$, $u(k) = 3k$ là song ánh: $3k = 3k' \Rightarrow k = k'$; mỗi phần tử của $3\mathbb Z$ có dạng $3k = u(k)$.
+
+**Bước 2.** Song ánh $f : \mathbb N \to \mathbb Z$ ($f(n) = n/2$ khi $n$ chẵn, $-(n+1)/2$ khi $n$ lẻ) cho $\mathbb N \sim \mathbb Z$. Theo tính bắc cầu, $u \circ f : \mathbb N \to 3\mathbb Z$ là song ánh, nên $3\mathbb Z$ đếm được.
+
+**Bước 3.** $u \circ f$ cho dãy $u(0), u(-1), u(1), u(-2), u(2), \ldots = 0, -3, 3, -6, 6, \ldots$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chỉ ra một song ánh cụ thể từ $[0; 1)$ lên $(0; 1)$.
+
+<LoiGiai>
+
+**Bước 1 (ý tưởng).** Chỉ có một đầu mút $0$ "thừa". Chọn dãy $0, \tfrac12, \tfrac13, \tfrac14, \ldots$ trong $[0; 1)$ và dời mỗi phần tử lên một bước để $0$ có chỗ.
+
+**Bước 2 (định nghĩa).** $h(0) = \tfrac12$; $h\!\left(\tfrac1n\right) = \tfrac1{n+1}$ với $n \ge 2$; $h(x) = x$ với các $x \in [0; 1)$ còn lại.
+
+**Bước 3 (song ánh trên dãy).** Đặt $S = \{0\} \cup \{\tfrac1n \mid n \ge 2\}$ và $T = \{\tfrac1k \mid k \ge 2\}$. Trên $S$: $0 \mapsto \tfrac12$, $\tfrac12 \mapsto \tfrac13$, $\tfrac13 \mapsto \tfrac14$, … Mỗi $\tfrac1k \in T$ có đúng một tạo ảnh ($0$ nếu $k = 2$, $\tfrac1{k-1}$ nếu $k \ge 3$). Vậy $h$ là song ánh $S \to T$.
+
+**Bước 4 (phần còn lại).** $[0; 1) \setminus S = (0; 1) \setminus T$ (bỏ $0$ và các $\tfrac1n$, $n \ge 2$, ở cả hai phía), và $h$ là đồng nhất trên đó.
+
+**Bước 5.** $[0; 1) = S \cup ([0; 1) \setminus S)$ và $(0; 1) = T \cup ((0; 1) \setminus T)$ đều là hợp rời; $h$ là song ánh trên từng phần, nên là song ánh $[0; 1) \to (0; 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Gọi $S$ là tập mọi dãy vô hạn $(e_0, e_1, e_2, \ldots)$ với $e_i \in \{0, 1\}$. Chứng minh $S$ không đếm được bằng lập luận đường chéo, rồi suy ra $\mathcal P(\mathbb N)$ không đếm được.
+
+<LoiGiai>
+
+**Bước 1 ($S$ vô hạn).** Các dãy có đúng một số $1$ ở vị trí $k$, $k \in \mathbb N$, đôi một khác nhau.
+
+**Bước 2 (đường chéo).** Giả sử phản chứng $S = \{s^{(0)}, s^{(1)}, s^{(2)}, \ldots\}$, với $s^{(n)} = (s^{(n)}_0, s^{(n)}_1, \ldots)$. Định nghĩa $t = (t_0, t_1, \ldots)$ với $t_n = 1 - s^{(n)}_n$. Thì $t \in S$, và với mọi $n$, $t$ khác $s^{(n)}$ ở vị trí $n$. Vậy $t$ không có trong danh sách: mâu thuẫn. (Với dãy nhị phân không có rắc rối "$0{,}1999\ldots = 0{,}2$" như số thập phân: hai dãy bằng nhau khi và chỉ khi mọi số hạng bằng nhau.)
+
+**Bước 3 ($\mathcal P(\mathbb N) \sim S$).** Ánh xạ $\chi : \mathcal P(\mathbb N) \to S$ cho mỗi $A$ dãy đặc trưng $e_i = 1$ nếu $i \in A$, $e_i = 0$ nếu $i \notin A$. Hai tập khác nhau khác nhau ở một $i$, cho hai dãy khác nhau (đơn ánh); mỗi dãy $e$ là $\chi$ của $\{i \mid e_i = 1\}$ (toàn ánh).
+
+**Bước 4.** Nếu $\mathcal P(\mathbb N)$ đếm được thì $S \sim \mathcal P(\mathbb N) \sim \mathbb N$, trái bước 2. Vậy $\mathcal P(\mathbb N)$ không đếm được (khớp với định lí Cantor).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Gọi $\mathbb Z[x]$ là tập các đa thức hệ số nguyên. Chứng minh $\mathbb Z[x]$ đếm được. Suy ra tập các **số đại số** (số thực là nghiệm của một đa thức khác $0$ hệ số nguyên) đếm được, và tồn tại số thực không đại số (số siêu việt).
+
+<LoiGiai>
+
+**Bước 1 (mã hệ số).** Đặt $g : \mathbb Z \to \mathbb N^*$, $g(a) = 2a + 1$ nếu $a \ge 0$, $g(a) = -2a$ nếu $a < 0$. Giá trị lẻ ứng với $a \ge 0$, chẵn ứng với $a < 0$, và trong mỗi nhóm $g$ đơn ánh, nên $g$ đơn ánh và luôn $\ge 1$.
+
+**Bước 2 (mã đa thức).** Gọi $p_0 = 2, p_1 = 3, p_2 = 5, \ldots$ là các số nguyên tố theo thứ tự tăng. Đa thức $P = a_0 + a_1 x + \cdots + a_n x^n$ với $a_n \ne 0$ (biểu diễn này duy nhất) ứng với
+$$c(P) = p_0^{g(a_0)} p_1^{g(a_1)} \cdots p_n^{g(a_n)},$$
+và đa thức $0$ ứng với $c(0) = 1$.
+
+**Bước 3 ($c$ đơn ánh).** Mọi số mũ $g(a_i) \ge 1$, nên các thừa số nguyên tố của $c(P)$ đúng là $p_0, \ldots, p_n$. Theo tính duy nhất của phân tích ra thừa số nguyên tố, từ $c(P)$ đọc lại được $n$ và từng số mũ $g(a_i)$, rồi $a_i$ (vì $g$ đơn ánh). Vậy $c : \mathbb Z[x] \to \mathbb N$ đơn ánh; $\mathbb Z[x]$ vô hạn (chứa các đa thức hằng $0, 1, 2, \ldots$), nên đếm được.
+
+**Bước 4 (số đại số).** Gọi $\mathbb A$ là tập số đại số. Với $\alpha \in \mathbb A$, tập $\{c(P) \mid P \ne 0,\ P(\alpha) = 0\}$ là tập con khác rỗng của $\mathbb N$, có phần tử nhỏ nhất $m(\alpha)$; gọi $P_\alpha$ là đa thức có mã $m(\alpha)$. $P_\alpha \ne 0$ có hữu hạn nghiệm thực (không quá bậc của nó); xếp chúng tăng dần và gọi $i(\alpha)$ là vị trí của $\alpha$. Ánh xạ $\alpha \mapsto (m(\alpha), i(\alpha))$ là đơn ánh $\mathbb A \to \mathbb N \times \mathbb N$: hai số cho cùng cặp thì là nghiệm của cùng một đa thức ở cùng vị trí, nên bằng nhau. Vì $\mathbb N \times \mathbb N \sim \mathbb N$, $\mathbb A$ không quá đếm được; $\mathbb A \supset \mathbb N$ ($k$ là nghiệm của $x - k$) vô hạn, nên đếm được.
+
+**Bước 5 (số siêu việt).** Nếu $\mathbb R \setminus \mathbb A$ không quá đếm được thì $\mathbb R = \mathbb A \cup (\mathbb R \setminus \mathbb A)$ không quá đếm được (hợp của tập đếm được với tập hữu hạn hay đếm được, chứng minh như hệ quả về hợp), trái định lí Cantor. Vậy $\mathbb R \setminus \mathbb A$ không đếm được; nói riêng, có số siêu việt, dù lập luận này không chỉ ra số nào.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="“tập con thực sự thì ít phần tử hơn”">
+
+Chỉ đúng với tập hữu hạn. $2\mathbb N \subsetneq \mathbb N$ nhưng $2\mathbb N \sim \mathbb N$ qua $n \mapsto 2n$. Với tập vô hạn, so cỡ phải bằng song ánh, không bằng bao hàm.
+
+</SaiLam>
+
+<SaiLam tieu_de="“có một ánh xạ không phải song ánh, nên không cùng lực lượng”">
+
+Phép nhúng $\mathbb N \to \mathbb Z$ là đơn ánh không toàn ánh, vậy mà $\mathbb N \sim \mathbb Z$. Muốn kết luận $|A| < |B|$ phải chứng minh **không có song ánh nào**, thường bằng phản chứng như đường chéo Cantor; muốn kết luận $|A| = |B|$ thì chỉ cần một song ánh, hoặc hai đơn ánh theo hai chiều (Cantor–Bernstein).
+
+</SaiLam>
+
+<SaiLam tieu_de="“mọi tập vô hạn đều cùng lực lượng”">
+
+$\mathbb N$, $\mathbb Z$, $\mathbb Q$ cùng lực lượng, nhưng $\mathbb R$ và $\mathcal P(\mathbb N)$ thì lớn hơn hẳn; theo định lí Cantor còn có vô số cỡ vô hạn khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="“ℚ dày đặc nên không đếm được”">
+
+Giữa hai số hữu tỉ có vô số số hữu tỉ, nhưng đó là chuyện **thứ tự**, không phải chuyện lực lượng. Ta không liệt kê $\mathbb Q$ theo thứ tự tăng dần (điều đó bất khả), mà theo đường zigzag trên lưới $p/q$.
+
+</SaiLam>
+
+<SaiLam tieu_de="sơ hở trong lập luận đường chéo">
+
+- Đổi chữ số tuỳ ý có thể tạo ra số có hai khai triển: đổi thành chữ số $0$ hoặc $9$ có thể sinh $0{,}1999\ldots = 0{,}2000\ldots$, khi đó "khác chữ số" chưa chắc "khác số". Chỉ dùng hai chữ số $4$, $5$ để tránh điều này.
+- "Thêm $y$ vào đầu danh sách là xong": danh sách mới lại có đường chéo mới và lại thiếu một số $y'$. Lập luận áp dụng cho **mọi** danh sách, nên không danh sách nào vét hết $(0; 1)$.
+- Lập luận đường chéo trên các số hữu tỉ không chứng minh $\mathbb Q$ không đếm được: số $y$ dựng ra nói chung là vô tỉ, nên không thuộc $\mathbb Q$.
+
+</SaiLam>
