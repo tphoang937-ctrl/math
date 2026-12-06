@@ -1,0 +1,303 @@
+---
+mo_ta: Xác suất có điều kiện như việc thu hẹp không gian mẫu, công thức nhân, độc lập của hai biến cố và của nhiều biến cố.
+thoi_luong: 70
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 2, mục 2.1 Conditional Probability, tr. 31–33; Chương 5, mục 5.1 The multiplication rule, tr. 109–112"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 2, mục 2.1 Independence (định nghĩa độc lập của họ biến cố)"
+cap_nhat: 2026-12-06
+---
+
+import LuoiXucXac from '../../../../components/xac-suat/LuoiXucXac';
+
+## Trực giác
+
+Bạn tung hai xúc xắc nhưng chưa nhìn. Xác suất tổng bằng 8 là $\tfrac{5}{36}$. Một người nhìn trộm và nói: "xúc xắc thứ nhất ra mặt chẵn". Thông tin này **loại bỏ** 18 kết quả có mặt thứ nhất lẻ. Thế giới các khả năng thu hẹp từ 36 ô còn 18 ô, trong đó có 3 ô cho tổng 8. Xác suất mới là $\tfrac{3}{18} = \tfrac16$, lớn hơn trước.
+
+Đó là toàn bộ ý tưởng của xác suất có điều kiện: **biết $B$ đã xảy ra thì $B$ trở thành không gian mẫu mới**, và ta đo phần của $A$ nằm trong $B$.
+
+Nếu thông tin về $B$ không làm thay đổi xác suất của $A$ thì $A$ và $B$ **độc lập**: biết cái này chẳng nói gì thêm về cái kia.
+
+## Minh hoạ tương tác
+
+Chọn biến cố $A$ và điều kiện $B$. Các ô ngoài $B$ bị làm mờ; trong phần còn lại, ô sẫm là $AB$. Đọc $P(A\mid B) = |AB|/|B|$ và so với $P(A)$.
+
+- $A$ = "tổng bằng 8", $B$ = "xúc xắc thứ nhất chẵn": $P(A\mid B) = \tfrac{3}{18} \ne \tfrac{5}{36}$, không độc lập.
+- Đổi $A$ thành "tổng bằng 7": $P(A\mid B) = \tfrac{3}{18} = \tfrac16 = P(A)$. Độc lập! Tổng bằng 7 có đúng một cách ứng với **mỗi** mặt của xúc xắc thứ nhất.
+- Thử $A$ = "tổng ≥ 9" với $B$ = "có ít nhất một mặt 6".
+
+<LuoiXucXac client:visible che_do="dieu-kien" a="tong-8" b="dau-chan" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="xác suất có điều kiện">
+
+Cho biến cố $B$ với $P(B) > 0$. **Xác suất của $A$ với điều kiện $B$** là
+$$P(A \mid B) = \frac{P(AB)}{P(B)}.$$
+
+</DinhNghia>
+
+Trong mô hình cổ điển, $P(A\mid B) = \dfrac{|AB|/|\Omega|}{|B|/|\Omega|} = \dfrac{|AB|}{|B|}$, đúng là "đếm trong không gian mẫu mới $B$".
+
+<TinhChat tieu_de="P(· | B) là một độ đo xác suất">
+
+Với $B$ cố định, $P(B) > 0$, hàm $A \mapsto P(A\mid B)$ thoả ba tiên đề Kolmogorov. Do đó mọi tính chất của xác suất vẫn đúng khi thêm điều kiện, chẳng hạn $P(\overline{A}\mid B) = 1 - P(A\mid B)$ và $P(A_1 \cup A_2\mid B) = P(A_1\mid B) + P(A_2\mid B) - P(A_1A_2\mid B)$.
+
+</TinhChat>
+
+<DinhLy tieu_de="công thức nhân xác suất">
+
+- $P(AB) = P(B)\,P(A\mid B) = P(A)\,P(B \mid A)$ (khi các xác suất điều kiện có nghĩa).
+- Tổng quát, nếu $P(A_1A_2\cdots A_{n-1}) > 0$:
+$$P(A_1A_2\cdots A_n) = P(A_1)\,P(A_2\mid A_1)\,P(A_3\mid A_1A_2)\cdots P(A_n\mid A_1\cdots A_{n-1}).$$
+
+</DinhLy>
+
+Công thức nhân đặc biệt tiện cho các phép thử **nhiều giai đoạn** (bốc lần lượt không hoàn lại, thử chìa khoá…): xác suất của một đường đi bằng tích các xác suất trên từng nhánh.
+
+<DinhNghia tieu_de="độc lập">
+
+- Hai biến cố $A$, $B$ **độc lập** nếu $P(AB) = P(A)\,P(B)$. Khi $P(B) > 0$, điều này tương đương $P(A \mid B) = P(A)$.
+- Các biến cố $A_1, \dots, A_n$ **độc lập (toàn phần)** nếu với mọi tập chỉ số $1 \le i_1 < i_2 < \dots < i_k \le n$, $k \ge 2$:
+$$P(A_{i_1}A_{i_2}\cdots A_{i_k}) = P(A_{i_1})P(A_{i_2})\cdots P(A_{i_k}).$$
+- Chúng **độc lập từng đôi** nếu điều kiện trên chỉ được yêu cầu với $k = 2$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="tính chất của độc lập">
+
+1. Nếu $A$, $B$ độc lập thì các cặp $(A, \overline{B})$, $(\overline{A}, B)$, $(\overline{A}, \overline{B})$ cũng độc lập.
+2. Nếu $A_1, \dots, A_n$ độc lập thì
+$$P(A_1\cup\dots\cup A_n) = 1 - P(\overline{A_1})\cdots P(\overline{A_n}).$$
+3. Độc lập toàn phần kéo theo độc lập từng đôi; chiều ngược lại **sai** (Ví dụ 4).
+
+</TinhChat>
+
+Chứng minh tính chất 1 cho cặp $(A, \overline B)$: $P(A\overline{B}) = P(A) - P(AB) = P(A) - P(A)P(B) = P(A)\big(1 - P(B)\big) = P(A)P(\overline{B})$. Tính chất 2 suy ra từ De Morgan $\overline{\bigcup A_i} = \bigcap \overline{A_i}$ và tính độc lập của các $\overline{A_i}$.
+
+## Ví dụ
+
+<ViDu tieu_de="công thức nhân – rút bài không hoàn lại">
+
+Rút lần lượt 2 lá từ bộ bài 52 lá (không hoàn lại). Tính xác suất cả hai lá đều là Át.
+
+**Lời giải.** Gọi $A_i$: "lá thứ $i$ là Át". $P(A_1) = \dfrac{4}{52}$. Biết lá thứ nhất là Át, còn 51 lá với 3 Át, nên $P(A_2 \mid A_1) = \dfrac{3}{51}$.
+$$P(A_1A_2) = \frac{4}{52}\cdot\frac{3}{51} = \frac{1}{221} \approx 0{,}0045.$$
+Kiểm tra bằng đếm: $\dfrac{C_4^2}{C_{52}^2} = \dfrac{6}{1326} = \dfrac{1}{221}$.
+
+</ViDu>
+
+<ViDu tieu_de="điều kiện thay đổi xác suất – bài toán hai đứa trẻ">
+
+Một gia đình có hai con; giả sử mỗi con là trai hay gái đồng khả năng và độc lập. Biết gia đình có ít nhất một con trai. Tính xác suất cả hai đều là con trai.
+
+**Lời giải.** $\Omega = \{TT, TG, GT, GG\}$ (theo thứ tự sinh), đồng khả năng. $B$ = "ít nhất một trai" $= \{TT, TG, GT\}$, $A$ = "hai trai" $= \{TT\}$, và $AB = A$.
+$$P(A\mid B) = \frac{|AB|}{|B|} = \frac{1}{3}.$$
+Không phải $\tfrac12$: điều kiện "ít nhất một trai" không chỉ rõ đứa nào, nên loại đi chỉ một kết quả $GG$.
+
+</ViDu>
+
+<ViDu tieu_de="các biến cố độc lập – ít nhất một lần thành công">
+
+Ba xạ thủ bắn độc lập vào một bia, xác suất trúng lần lượt $0{,}9$; $0{,}8$; $0{,}7$. Tính xác suất bia bị trúng ít nhất một viên.
+
+**Lời giải.** Gọi $A_i$: "người $i$ bắn trúng". Các $A_i$ độc lập, nên các $\overline{A_i}$ cũng độc lập.
+$$P(A_1\cup A_2\cup A_3) = 1 - P(\overline{A_1})P(\overline{A_2})P(\overline{A_3}) = 1 - 0{,}1\cdot0{,}2\cdot0{,}3 = 0{,}994.$$
+
+</ViDu>
+
+<ViDu tieu_de="độc lập từng đôi nhưng không độc lập toàn phần (Bernstein)">
+
+Một tứ diện đều có ba mặt sơn lần lượt màu đỏ, xanh, vàng; mặt thứ tư sơn cả ba màu. Gieo tứ diện, gọi $\text{Đ}$, $X$, $V$ là biến cố mặt úp xuống có màu đỏ, xanh, vàng.
+
+**Lời giải.** Mỗi màu có trên 2 trong 4 mặt: $P(\text{Đ}) = P(X) = P(V) = \tfrac12$. Mỗi cặp màu chỉ cùng có trên mặt thứ tư: $P(\text{Đ}X) = P(\text{Đ}V) = P(XV) = \tfrac14 = \tfrac12\cdot\tfrac12$. Vậy ba biến cố độc lập từng đôi. Nhưng $P(\text{Đ}XV) = \tfrac14 \ne \tfrac18 = P(\text{Đ})P(X)P(V)$, nên chúng không độc lập toàn phần.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $P(A) = 0{,}5$, $P(B) = 0{,}4$, $P(AB) = 0{,}2$. Tính $P(A\mid B)$. Hai biến cố có độc lập không?
+
+<DapSo gia_tri="0.5" />
+
+<LoiGiai>
+
+**Bước 1.** $P(A\mid B) = \dfrac{P(AB)}{P(B)} = \dfrac{0{,}2}{0{,}4} = 0{,}5$.
+
+**Bước 2.** $P(A\mid B) = 0{,}5 = P(A)$ (tương đương $P(AB) = 0{,}2 = 0{,}5\cdot0{,}4$), nên $A$ và $B$ độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+$A$ và $B$ độc lập, $P(A) = 0{,}3$, $P(B) = 0{,}6$. Khi đó $P(A \cup B)$ bằng
+
+<TracNghiem lua_chon={["0,9", "0,18", "0,72", "0,82"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Do độc lập: $P(AB) = P(A)P(B) = 0{,}3\cdot0{,}6 = 0{,}18$.
+
+**Bước 2.** $P(A\cup B) = 0{,}3 + 0{,}6 - 0{,}18 = 0{,}72$. Chọn C. (Phương án A quên trừ phần giao; B là $P(AB)$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Một hộp có 5 bi đỏ và 3 bi xanh. Lấy lần lượt 2 bi, không hoàn lại. Tính (a) xác suất bi thứ hai đỏ biết bi thứ nhất xanh; (b) xác suất cả hai bi đều đỏ.
+
+<DapSo gia_tri="5/14" />
+
+(Ô đáp số dành cho câu b.)
+
+<LoiGiai>
+
+Gọi $\text{Đ}_i$, $X_i$: "bi thứ $i$ đỏ / xanh".
+
+**(a)** Biết bi thứ nhất xanh, hộp còn 7 bi gồm 5 đỏ, 2 xanh: $P(\text{Đ}_2 \mid X_1) = \dfrac{5}{7}$.
+
+**(b)** Công thức nhân: $P(\text{Đ}_1\text{Đ}_2) = P(\text{Đ}_1)P(\text{Đ}_2\mid \text{Đ}_1) = \dfrac58\cdot\dfrac47 = \dfrac{20}{56} = \dfrac{5}{14} \approx 0{,}3571$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tung một xúc xắc cân đối 4 lần. Tính xác suất có ít nhất một lần ra mặt 6 (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0.5177" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $A_i$: "lần thứ $i$ ra mặt 6". Các lần tung độc lập, $P(\overline{A_i}) = \tfrac56$.
+
+**Bước 2.** $P(\text{ít nhất một lần 6}) = 1 - P(\overline{A_1}\,\overline{A_2}\,\overline{A_3}\,\overline{A_4}) = 1 - \left(\tfrac56\right)^4 = 1 - \tfrac{625}{1296} \approx 0{,}5177$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một mạch điện gồm hai nhánh mắc song song: nhánh I gồm linh kiện 1 và linh kiện 2 mắc nối tiếp; nhánh II chỉ gồm linh kiện 3. Xác suất hoạt động tốt của các linh kiện lần lượt là $0{,}9$; $0{,}8$; $0{,}7$, các linh kiện hoạt động độc lập. Tính xác suất mạch thông điện.
+
+<DapSo gia_tri="0.916" />
+
+<LoiGiai>
+
+**Bước 1 – nhánh nối tiếp.** Nhánh I thông khi cả hai linh kiện 1, 2 tốt: $P(N_1) = 0{,}9\cdot0{,}8 = 0{,}72$ (độc lập).
+
+**Bước 2 – nhánh II.** $P(N_2) = 0{,}7$. Hai nhánh dùng các linh kiện khác nhau nên $N_1$, $N_2$ độc lập.
+
+**Bước 3 – song song.** Mạch thông khi ít nhất một nhánh thông:
+$$P(N_1\cup N_2) = 1 - (1 - 0{,}72)(1 - 0{,}7) = 1 - 0{,}28\cdot0{,}3 = 0{,}916.$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Một người có 5 chìa khoá trông giống nhau, chỉ đúng 1 chìa mở được cửa. Người đó thử lần lượt từng chìa một cách ngẫu nhiên, chìa nào không mở được thì bỏ ra. Tính xác suất người đó mở được cửa đúng ở lần thử thứ ba.
+
+<DapSo gia_tri="1/5" />
+
+<LoiGiai>
+
+Gọi $S_i$: "lần thử thứ $i$ không mở được". Cần $P(S_1S_2\overline{S_3})$.
+
+**Bước 1.** $P(S_1) = \dfrac45$ (4 chìa sai trong 5).
+
+**Bước 2.** Biết lần 1 sai, còn 4 chìa trong đó 3 sai: $P(S_2\mid S_1) = \dfrac34$.
+
+**Bước 3.** Biết hai lần đầu sai, còn 3 chìa trong đó 1 đúng: $P(\overline{S_3}\mid S_1S_2) = \dfrac13$.
+
+**Bước 4.** Công thức nhân: $\dfrac45\cdot\dfrac34\cdot\dfrac13 = \dfrac15$. (Thú vị là xác suất mở được ở lần thứ $k$ bằng $\tfrac15$ với mọi $k = 1, \dots, 5$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh: nếu $A$ và $B$ độc lập thì $\overline{A}$ và $\overline{B}$ độc lập.
+
+<LoiGiai>
+
+**Bước 1.** Theo De Morgan, $\overline{A}\,\overline{B} = \overline{A \cup B}$, nên
+$$P(\overline{A}\,\overline{B}) = 1 - P(A\cup B) = 1 - P(A) - P(B) + P(AB).$$
+
+**Bước 2.** Thay $P(AB) = P(A)P(B)$:
+$$P(\overline{A}\,\overline{B}) = 1 - P(A) - P(B) + P(A)P(B) = \big(1 - P(A)\big)\big(1 - P(B)\big) = P(\overline{A})P(\overline{B}).$$
+
+**Kết luận.** $\overline{A}$ và $\overline{B}$ độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $P(A) > 0$, $P(B) > 0$. Chứng minh $P(A\mid B) > P(A)$ khi và chỉ khi $P(B\mid A) > P(B)$. Diễn giải kết quả.
+
+<LoiGiai>
+
+**Bước 1.** $P(A\mid B) > P(A) \iff \dfrac{P(AB)}{P(B)} > P(A) \iff P(AB) > P(A)P(B)$ (nhân hai vế với $P(B) > 0$).
+
+**Bước 2.** Tương tự $P(B\mid A) > P(B) \iff \dfrac{P(AB)}{P(A)} > P(B) \iff P(AB) > P(A)P(B)$.
+
+**Bước 3.** Hai điều kiện cùng tương đương với $P(AB) > P(A)P(B)$, nên tương đương nhau.
+
+**Diễn giải.** "Biết $B$ làm $A$ dễ xảy ra hơn" là quan hệ đối xứng: khi đó biết $A$ cũng làm $B$ dễ xảy ra hơn. Ví dụ: nếu người hút thuốc dễ bị bệnh phổi hơn mức chung, thì người bị bệnh phổi có tỉ lệ hút thuốc cao hơn mức chung.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+(a) Chứng minh biến cố $A$ độc lập với chính nó khi và chỉ khi $P(A) \in \{0, 1\}$. (b) Chứng minh một biến cố có xác suất 0 hoặc 1 độc lập với mọi biến cố.
+
+<LoiGiai>
+
+**(a)** $A$ độc lập với $A$ nghĩa là $P(AA) = P(A)P(A)$, tức $P(A) = P(A)^2$, tức $P(A)\big(1 - P(A)\big) = 0$, tức $P(A) = 0$ hoặc $P(A) = 1$.
+
+**(b)** Giả sử $P(C) = 0$ và $B$ là biến cố bất kỳ. Vì $BC \subset C$ nên $0 \le P(BC) \le P(C) = 0$, do đó $P(BC) = 0 = P(B)P(C)$.
+
+Nếu $P(C) = 1$ thì $P(\overline{C}) = 0$, nên theo trên $\overline{C}$ độc lập với $B$, và theo tính chất 1 của độc lập, $C$ độc lập với $B$. (Trực tiếp: $P(B) = P(BC) + P(B\overline{C}) = P(BC) + 0$, nên $P(BC) = P(B) = P(B)P(C)$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm P(A | B) với P(B | A)">
+
+"99% người bệnh có xét nghiệm dương tính" là $P(\text{dương}\mid\text{bệnh})$; điều này **không** nói rằng người có kết quả dương tính bị bệnh với xác suất 99%. Hai đại lượng có thể khác nhau rất xa khi bệnh hiếm; cách chuyển từ cái này sang cái kia là công thức Bayes ở bài sau.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân xác suất khi không có độc lập">
+
+$P(AB) = P(A)P(B)$ chỉ đúng khi $A$, $B$ độc lập. Bốc không hoàn lại thì các lần bốc **không** độc lập; phải dùng $P(A_1A_2) = P(A_1)P(A_2\mid A_1)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra độc lập của ba biến cố chỉ bằng từng cặp">
+
+Muốn khẳng định $A, B, C$ độc lập phải kiểm tra cả bốn đẳng thức: ba đẳng thức cho từng cặp và $P(ABC) = P(A)P(B)P(C)$. Ví dụ tứ diện Bernstein cho thấy ba cặp đều độc lập mà bộ ba vẫn không độc lập.
+
+</SaiLam>
