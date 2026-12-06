@@ -145,7 +145,10 @@ Các tiêu chuẩn so sánh chỉ dùng cho hàm **không âm**. Với hàm đ�
 
 <ViDu tieu_de="hàm mũ: tổng xác suất và kỳ vọng">
 
-Tính $\displaystyle\int_0^{+\infty}e^{-x}\,dx$ và $\displaystyle\int_0^{+\infty}xe^{-x}\,dx$.
+Tính:
+
+- $\displaystyle\int_0^{+\infty}e^{-x}\,dx$
+- $\displaystyle\int_0^{+\infty}xe^{-x}\,dx$
 
 **Lời giải.** $\int_0^b e^{-x}\,dx = 1 - e^{-b} \to 1$. Từng phần: $\int_0^b xe^{-x}\,dx = -xe^{-x}\Big|_0^b + \int_0^b e^{-x}\,dx = -be^{-b} + 1 - e^{-b} \to 1$ (vì $be^{-b} \to 0$). Cả hai hội tụ và bằng $1$.
 
@@ -155,7 +158,8 @@ Tính $\displaystyle\int_0^{+\infty}e^{-x}\,dx$ và $\displaystyle\int_0^{+\inft
 
 <ViDu tieu_de="trên cả trục số: phải xét hai nửa riêng">
 
-Tính $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{1 + x^2}$. Tích phân $\displaystyle\int_{-\infty}^{+\infty}x\,dx$ có hội tụ không?
+- Tính $\displaystyle\int_{-\infty}^{+\infty}\frac{dx}{1 + x^2}$.
+- Tích phân $\displaystyle\int_{-\infty}^{+\infty}x\,dx$ có hội tụ không?
 
 **Lời giải.** $\int_0^b\frac{dx}{1 + x^2} = \arctan b \to \frac\pi2$, và tương tự $\int_{-\infty}^0 = \frac\pi2$. Cả hai nửa hội tụ, nên tích phân bằng $\pi$.
 
@@ -165,7 +169,11 @@ Với $\int_{-\infty}^{+\infty}x\,dx$: nửa phải $\int_0^b x\,dx = \frac{b^2}
 
 <ViDu tieu_de="dùng so sánh và so sánh giới hạn">
 
-Xét sự hội tụ của (a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2 + \sqrt x}$, (b) $\displaystyle\int_2^{+\infty}\frac{dx}{\ln x}$, (c) $\displaystyle\int_1^{+\infty}\frac{\sqrt x\,dx}{x^2 + 3x + 1}$.
+Xét sự hội tụ của:
+
+- (a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2 + \sqrt x}$;
+- (b) $\displaystyle\int_2^{+\infty}\frac{dx}{\ln x}$;
+- (c) $\displaystyle\int_1^{+\infty}\frac{\sqrt x\,dx}{x^2 + 3x + 1}$.
 
 **Lời giải.** (a) $0 < \frac{1}{x^2 + \sqrt x} \le \frac{1}{x^2}$ và $\int_1^{+\infty}\frac{dx}{x^2}$ hội tụ: hội tụ.
 
@@ -177,7 +185,10 @@ Xét sự hội tụ của (a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2 + \sq
 
 <ViDu tieu_de="loại 2: tính trực tiếp và so sánh">
 
-(a) Tính $\displaystyle\int_0^1\ln x\,dx$ và $\displaystyle\int_0^1\frac{dx}{\sqrt{1 - x^2}}$. (b) Xét sự hội tụ của $\displaystyle\int_0^1\frac{dx}{\sin x}$.
+- (a) Tính:
+  - $\displaystyle\int_0^1\ln x\,dx$;
+  - $\displaystyle\int_0^1\frac{dx}{\sqrt{1 - x^2}}$.
+- (b) Xét sự hội tụ của $\displaystyle\int_0^1\frac{dx}{\sin x}$.
 
 **Lời giải.** (a) $\ln x \to -\infty$ khi $x \to 0^+$: điểm bất thường $0$. $\int_\varepsilon^1\ln x\,dx = (x\ln x - x)\Big|_\varepsilon^1 = -1 - \varepsilon\ln\varepsilon + \varepsilon \to -1$ (vì $\varepsilon\ln\varepsilon \to 0$). Hội tụ, bằng $-1$.
 
@@ -189,7 +200,10 @@ Xét sự hội tụ của (a) $\displaystyle\int_1^{+\infty}\frac{dx}{x^2 + \sq
 
 <ViDu tieu_de="điểm bất thường nằm bên trong đoạn">
 
-Xét $\displaystyle\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}$ và $\displaystyle\int_{-1}^{1}\frac{dx}{x^2}$.
+Xét:
+
+- $\displaystyle\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}$
+- $\displaystyle\int_{-1}^{1}\frac{dx}{x^2}$
 
 **Lời giải.** Cả hai có điểm bất thường $0$ bên trong, phải tách tại $0$.
 
@@ -311,7 +325,10 @@ Tính $\displaystyle\int_e^{+\infty}\frac{dx}{x\ln^2 x}$.
 
 <BaiTap id="bt-7" muc="van-dung">
 
-Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{\sin^2 x}{x^2}\,dx$ và $\displaystyle\int_1^{+\infty}\frac{2 + \cos x}{\sqrt x}\,dx$.
+Xét sự hội tụ của:
+
+- $\displaystyle\int_1^{+\infty}\frac{\sin^2 x}{x^2}\,dx$
+- $\displaystyle\int_1^{+\infty}\frac{2 + \cos x}{\sqrt x}\,dx$
 
 <LoiGiai>
 
@@ -327,11 +344,14 @@ Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{\sin^2 x}{x^2}\,d
 
 <BaiTap id="bt-8" muc="van-dung">
 
-Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{x + 2}{x^3 + x + 1}\,dx$ và $\displaystyle\int_1^{+\infty}\frac{x^2\,dx}{x^3 + 1}$.
+Xét sự hội tụ của:
+
+- $\displaystyle\int_1^{+\infty}\frac{x + 2}{x^3 + x + 1}\,dx$
+- $\displaystyle\int_1^{+\infty}\frac{x^2\,dx}{x^3 + 1}$
 
 <LoiGiai>
 
-**Bước 1.** Cả hai hàm dương trên $[1; +\infty)$. Khi $x \to +\infty$: $\dfrac{x + 2}{x^3 + x + 1} \sim \dfrac{x}{x^3} = \dfrac{1}{x^2}$ (tỉ số $\dfrac{(x + 2)x^2}{x^3 + x + 1} \to 1$).
+**Bước 1.** Cả hai hàm dương trên $[1; +\infty)$. Khi $x \to +\infty$: $\frac{x + 2}{x^3 + x + 1} \sim \frac{x}{x^3} = \frac{1}{x^2}$ (tỉ số $\frac{(x + 2)x^2}{x^3 + x + 1} \to 1$).
 
 **Bước 2.** $\int_1^{+\infty}\frac{dx}{x^2}$ hội tụ, nên tích phân thứ nhất **hội tụ**.
 
@@ -343,7 +363,10 @@ Xét sự hội tụ của $\displaystyle\int_1^{+\infty}\frac{x + 2}{x^3 + x + 
 
 <BaiTap id="bt-9" muc="van-dung">
 
-Xét sự hội tụ của $\displaystyle\int_0^1\frac{dx}{e^x - 1}$ và $\displaystyle\int_0^1\frac{dx}{\sqrt{\sin x}}$.
+Xét sự hội tụ của:
+
+- $\displaystyle\int_0^1\frac{dx}{e^x - 1}$
+- $\displaystyle\int_0^1\frac{dx}{\sqrt{\sin x}}$
 
 <LoiGiai>
 

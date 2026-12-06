@@ -52,7 +52,7 @@ $$f(x) = P_n(x) + \frac{f^{(n+1)}(c)}{(n+1)!}(x - x_0)^{n+1} .$$
 
 *Ý chứng minh.*
 
-- **Peano.** Đặt $R(x) = f(x) - P_n(x)$. Vì $P_n^{(k)}(x_0) = f^{(k)}(x_0)$ nên $R(x_0) = R'(x_0) = \dots = R^{(n)}(x_0) = 0$. Áp dụng L'Hôpital $n - 1$ lần cho $\dfrac{R(x)}{(x - x_0)^n}$ (mỗi lần đều là dạng $\frac00$), được $\dfrac{R^{(n-1)}(x)}{n!\,(x - x_0)}$. Theo định nghĩa đạo hàm, biểu thức này tiến về $\dfrac{R^{(n)}(x_0)}{n!} = 0$. Bước cuối không dùng L'Hôpital, vì $R^{(n)}$ chỉ được giả thiết tồn tại tại $x_0$.
+- **Peano.** Đặt $R(x) = f(x) - P_n(x)$. Vì $P_n^{(k)}(x_0) = f^{(k)}(x_0)$ nên $R(x_0) = R'(x_0) = \dots = R^{(n)}(x_0) = 0$. Áp dụng L'Hôpital $n - 1$ lần cho $\frac{R(x)}{(x - x_0)^n}$ (mỗi lần đều là dạng $\frac00$), được $\frac{R^{(n-1)}(x)}{n!\,(x - x_0)}$. Theo định nghĩa đạo hàm, biểu thức này tiến về $\frac{R^{(n)}(x_0)}{n!} = 0$. Bước cuối không dùng L'Hôpital, vì $R^{(n)}$ chỉ được giả thiết tồn tại tại $x_0$.
 - **Lagrange.** Cố định $x \ne x_0$, chọn hằng số $K$ sao cho $\varphi(t) = f(x) - \sum_{k=0}^{n}\frac{f^{(k)}(t)}{k!}(x - t)^k - K(x - t)^{n+1}$ có $\varphi(x_0) = 0$. Hiển nhiên $\varphi(x) = 0$. Rolle cho $c$ nằm giữa $x_0$ và $x$ với $\varphi'(c) = 0$. Tính đạo hàm, các số hạng triệt tiêu từng cặp, còn $\varphi'(t) = -\frac{f^{(n+1)}(t)}{n!}(x - t)^n + K(n+1)(x - t)^n$. Từ $\varphi'(c) = 0$ suy ra $K = \frac{f^{(n+1)}(c)}{(n+1)!}$.
 
 Phần dư Peano chỉ nói sai số **nhỏ hơn** $(x - x_0)^n$ khi $x \to x_0$: dùng để tính giới hạn. Phần dư Lagrange cho **công thức** của sai số: dùng để đánh giá sai số tại một $x$ cụ thể. Với $n = 0$, công thức Lagrange chính là định lý giá trị trung bình.
@@ -178,7 +178,7 @@ Viết đa thức Taylor bậc $2$ của $f(x) = \sqrt x$ tại $x_0 = 4$. Cho b
 
 <LoiGiai>
 
-**Bước 1.** $f(4) = 2$; $f'(x) = \dfrac{1}{2}x^{-1/2}$ nên $f'(4) = \dfrac14$; $f''(x) = -\dfrac14x^{-3/2}$ nên $f''(4) = -\dfrac14\cdot\dfrac18 = -\dfrac{1}{32}$.
+**Bước 1.** $f(4) = 2$; $f'(x) = \frac{1}{2}x^{-1/2}$ nên $f'(4) = \frac14$; $f''(x) = -\frac14x^{-3/2}$ nên $f''(4) = -\frac14\cdot\frac18 = -\frac{1}{32}$.
 
 **Bước 2.** $P_2(x) = 2 + \dfrac14(x - 4) - \dfrac{1}{32\cdot 2}(x - 4)^2 = 2 + \dfrac{x - 4}{4} - \dfrac{(x-4)^2}{64}$.
 
@@ -194,11 +194,11 @@ Khai triển Maclaurin $\dfrac{1}{1 + x^2}$ tới cấp $4$, rồi suy ra khai t
 
 <LoiGiai>
 
-**Bước 1.** $\dfrac{1}{1 - u} = 1 + u + u^2 + o(u^2)$ với $u = -x^2$: $\dfrac{1}{1 + x^2} = 1 - x^2 + x^4 + o(x^4)$.
+**Bước 1.** $\frac{1}{1 - u} = 1 + u + u^2 + o(u^2)$ với $u = -x^2$: $\frac{1}{1 + x^2} = 1 - x^2 + x^4 + o(x^4)$.
 
 **Bước 2.** $(\arctan x)' = \dfrac{1}{1 + x^2}$ và $\arctan 0 = 0$. Hệ số Taylor của $\arctan$ ở bậc $k + 1$ bằng hệ số của $(\arctan)'$ ở bậc $k$ chia $k + 1$.
 
-**Kết luận.** $\arctan x = x - \dfrac{x^3}{3} + \dfrac{x^5}{5} + o(x^5)$. Từ đây $\dfrac{\arctan x - x}{x^3} \to -\dfrac13$ (câu Thực chiến).
+**Kết luận.** $\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} + o(x^5)$. Từ đây $\frac{\arctan x - x}{x^3} \to -\frac13$ (câu Thực chiến).
 
 </LoiGiai>
 
@@ -214,7 +214,7 @@ Tính $\displaystyle\lim_{x\to0}\frac{\cos x - e^{-x^2/2}}{x^4}$.
 
 **Bước 1.** Mẫu bậc $4$ nên khai triển tử tới cấp $4$. $\cos x = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{24} + o(x^4)$.
 
-**Bước 2.** $e^u = 1 + u + \dfrac{u^2}{2} + o(u^2)$ với $u = -\dfrac{x^2}{2}$: $e^{-x^2/2} = 1 - \dfrac{x^2}{2} + \dfrac{x^4}{8} + o(x^4)$.
+**Bước 2.** $e^u = 1 + u + \frac{u^2}{2} + o(u^2)$ với $u = -\frac{x^2}{2}$: $e^{-x^2/2} = 1 - \frac{x^2}{2} + \frac{x^4}{8} + o(x^4)$.
 
 **Bước 3.** Tử $= \left(\dfrac1{24} - \dfrac18\right)x^4 + o(x^4) = -\dfrac{x^4}{12} + o(x^4)$.
 
@@ -252,7 +252,7 @@ Dùng khai triển cấp $2$ của $\sqrt{1 + x}$, tính gần đúng $\sqrt{1{,
 
 **Bước 1.** $\sqrt{1 + x} \approx 1 + \dfrac x2 - \dfrac{x^2}{8}$; với $x = 0{,}1$: $1 + 0{,}05 - 0{,}00125 = 1{,}04875$.
 
-**Bước 2 (phần dư).** $f(x) = (1 + x)^{1/2}$ có $f'''(x) = \dfrac38(1 + x)^{-5/2}$. Phần dư $R_2 = \dfrac{f'''(c)}{3!}x^3$ với $c \in (0; 0{,}1)$, và $0 < f'''(c) \le \dfrac38$.
+**Bước 2 (phần dư).** $f(x) = (1 + x)^{1/2}$ có $f'''(x) = \frac38(1 + x)^{-5/2}$. Phần dư $R_2 = \frac{f'''(c)}{3!}x^3$ với $c \in (0; 0{,}1)$, và $0 < f'''(c) \le \frac38$.
 
 **Bước 3.** $0 < R_2 \le \dfrac{3/8}{6}\cdot 0{,}001 = 6{,}25\cdot 10^{-5}$.
 
@@ -274,9 +274,9 @@ Tìm khai triển Maclaurin của $\tan x$ tới cấp $3$. Cho biết hệ số
 
 **Bước 2.** Từ $\tan x\cdot\cos x = \sin x$: $\left(ax + bx^3\right)\left(1 - \dfrac{x^2}{2}\right) = x - \dfrac{x^3}{6} + o(x^3)$.
 
-**Bước 3 (so sánh hệ số).** Bậc 1: $a = 1$. Bậc 3: $b - \dfrac a2 = -\dfrac16$, nên $b = \dfrac12 - \dfrac16 = \dfrac13$.
+**Bước 3 (so sánh hệ số).** Bậc 1: $a = 1$. Bậc 3: $b - \frac a2 = -\frac16$, nên $b = \frac12 - \frac16 = \frac13$.
 
-**Kết luận.** $\tan x = x + \dfrac{x^3}{3} + o(x^3)$. Hệ quả: $\tan x - \sin x = \dfrac{x^3}{2} + o(x^3)$, khớp với kết quả bằng vô cùng bé tương đương ở bài *Các giới hạn cơ bản và vô cùng bé tương đương*.
+**Kết luận.** $\tan x = x + \frac{x^3}{3} + o(x^3)$. Hệ quả: $\tan x - \sin x = \frac{x^3}{2} + o(x^3)$, khớp với kết quả bằng vô cùng bé tương đương ở bài *Các giới hạn cơ bản và vô cùng bé tương đương*.
 
 </LoiGiai>
 
@@ -290,15 +290,15 @@ Tìm $a$, $b$ để $\displaystyle\lim_{x\to0}\frac{x - (a + b\cos x)\sin x}{x^5
 
 <LoiGiai>
 
-**Bước 1.** $\sin x = x - \dfrac{x^3}{6} + \dfrac{x^5}{120} + o(x^5)$ và $\cos x\sin x = \dfrac{\sin 2x}{2} = x - \dfrac{2x^3}{3} + \dfrac{2x^5}{15} + o(x^5)$.
+**Bước 1.** $\sin x = x - \frac{x^3}{6} + \frac{x^5}{120} + o(x^5)$ và $\cos x\sin x = \frac{\sin 2x}{2} = x - \frac{2x^3}{3} + \frac{2x^5}{15} + o(x^5)$.
 
 **Bước 2.** $(a + b\cos x)\sin x = (a + b)x - \left(\dfrac a6 + \dfrac{2b}{3}\right)x^3 + \left(\dfrac{a}{120} + \dfrac{2b}{15}\right)x^5 + o(x^5)$.
 
-**Bước 3.** Để tử là $O(x^5)$, các hệ số bậc 1 và bậc 3 của tử phải bằng $0$: $a + b = 1$ và $\dfrac a6 + \dfrac{2b}3 = 0$. Giải được $a = \dfrac43$, $b = -\dfrac13$.
+**Bước 3.** Để tử là $O(x^5)$, các hệ số bậc 1 và bậc 3 của tử phải bằng $0$: $a + b = 1$ và $\frac a6 + \frac{2b}3 = 0$. Giải được $a = \frac43$, $b = -\frac13$.
 
-**Bước 4.** Hệ số bậc 5 của $(a + b\cos x)\sin x$: $\dfrac{4/3}{120} - \dfrac{2}{45} = \dfrac{1}{90} - \dfrac{4}{90} = -\dfrac{1}{30}$. Tử $= \dfrac{x^5}{30} + o(x^5)$.
+**Bước 4.** Hệ số bậc 5 của $(a + b\cos x)\sin x$: $\frac{4/3}{120} - \frac{2}{45} = \frac{1}{90} - \frac{4}{90} = -\frac{1}{30}$. Tử $= \frac{x^5}{30} + o(x^5)$.
 
-**Kết luận.** $a = \dfrac43$, $b = -\dfrac13$ và giới hạn bằng $\dfrac{1}{30}$.
+**Kết luận.** $a = \frac43$, $b = -\frac13$ và giới hạn bằng $\frac{1}{30}$.
 
 </LoiGiai>
 

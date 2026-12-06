@@ -75,13 +75,14 @@ hạn một phía cùng bằng $e$.
 
 Khi $x \to 0$:
 
-$$
-\frac{\ln(1+x)}{x} \to 1, \qquad \frac{e^x - 1}{x} \to 1, \qquad \frac{a^x - 1}{x} \to \ln a\ (a > 0), \qquad \frac{(1+x)^\mu - 1}{x} \to \mu\ (\mu \in \mathbb R),
-$$
-
-$$
-\frac{\tan x}{x} \to 1, \qquad \frac{\arcsin x}{x} \to 1, \qquad \frac{\arctan x}{x} \to 1, \qquad \frac{1 - \cos x}{x^2} \to \frac12 .
-$$
+- $\dfrac{\ln(1+x)}{x} \to 1$
+- $\dfrac{e^x - 1}{x} \to 1$
+- $\dfrac{a^x - 1}{x} \to \ln a$, với $a > 0$
+- $\dfrac{(1+x)^\mu - 1}{x} \to \mu$, với $\mu \in \mathbb R$
+- $\dfrac{\tan x}{x} \to 1$
+- $\dfrac{\arcsin x}{x} \to 1$
+- $\dfrac{\arctan x}{x} \to 1$
+- $\dfrac{1 - \cos x}{x^2} \to \dfrac12$
 
 </HeQua>
 
@@ -199,7 +200,7 @@ $$\sqrt{x^2+x} - x = \frac{x}{\sqrt{x^2+x} + x} = \frac{1}{\sqrt{1 + \frac1x} + 
 Tính $\displaystyle\lim_{x\to0}\frac{\tan x - \sin x}{x^3}$.
 
 Nếu thay $\tan x \sim x$ và $\sin x \sim x$ **trong hiệu** sẽ được tử bằng $0$ và kết luận sai rằng giới hạn bằng $0$.
-Cách đúng: biến hiệu thành tích, $\tan x - \sin x = \tan x\,(1 - \cos x) \sim x\cdot\dfrac{x^2}{2}$. Vậy giới hạn bằng $\dfrac12$.
+Cách đúng: biến hiệu thành tích, $\tan x - \sin x = \tan x\,(1 - \cos x) \sim x\cdot\frac{x^2}{2}$. Vậy giới hạn bằng $\frac12$.
 Trong minh hoạ, chọn cặp $\tan x - \sin x$ để thấy tỉ số với $\frac{x^3}{2}$ dồn về $1$.
 
 </ViDu>
@@ -232,7 +233,7 @@ Khi $x \to 0$, khẳng định nào **đúng**?
 
 <LoiGiai>
 
-**Bước 1.** Từ $\dfrac{1 - \cos x}{x^2} \to \dfrac12$ suy ra $\dfrac{1-\cos x}{x^2/2} \to 1$, tức $1 - \cos x \sim \dfrac{x^2}{2}$. Khẳng định thứ hai đúng, khẳng định thứ nhất sai (tỉ số về $\frac12$, chỉ cùng bậc).
+**Bước 1.** Từ $\frac{1 - \cos x}{x^2} \to \frac12$ suy ra $\frac{1-\cos x}{x^2/2} \to 1$, tức $1 - \cos x \sim \frac{x^2}{2}$. Khẳng định thứ hai đúng, khẳng định thứ nhất sai (tỉ số về $\frac12$, chỉ cùng bậc).
 
 **Bước 2.** $\ln(1 + 2x) \sim 2x$, không tương đương với $x$ (tỉ số về $2$). Tương tự $e^{3x} - 1 \sim 3x$.
 
@@ -290,7 +291,7 @@ Tính $\displaystyle\lim_{x\to0}\frac{\sqrt{1+x} - 1}{\sin 2x}$.
 
 **Bước 2.** $\sin 2x \sim 2x$.
 
-**Bước 3.** Giới hạn bằng $\lim\dfrac{x/2}{2x} = \dfrac14$. Kiểm tra bằng cách nhân liên hợp: $\dfrac{\sqrt{1+x}-1}{\sin 2x} = \dfrac{x}{(\sqrt{1+x}+1)\sin 2x} \to \dfrac{1}{2\cdot 2}$.
+**Bước 3.** Giới hạn bằng $\lim\frac{x/2}{2x} = \frac14$. Kiểm tra bằng cách nhân liên hợp: $\frac{\sqrt{1+x}-1}{\sin 2x} = \frac{x}{(\sqrt{1+x}+1)\sin 2x} \to \frac{1}{2\cdot 2}$.
 
 </LoiGiai>
 
@@ -397,11 +398,11 @@ Tính $\displaystyle\lim_{x\to0}\left(\frac{2^x + 3^x}{2}\right)^{1/x}$.
 
 <LoiGiai>
 
-**Bước 1 (nhận dạng).** $u = \dfrac{2^x + 3^x}{2} \to \dfrac{1 + 1}{2} = 1$ và $v = \dfrac1x \to \pm\infty$: dạng $1^\infty$.
+**Bước 1 (nhận dạng).** $u = \frac{2^x + 3^x}{2} \to \frac{1 + 1}{2} = 1$ và $v = \frac1x \to \pm\infty$: dạng $1^\infty$.
 
 **Bước 2.** $v(u - 1) = \dfrac{1}{x}\cdot\dfrac{(2^x - 1) + (3^x - 1)}{2} = \dfrac12\left(\dfrac{2^x-1}{x} + \dfrac{3^x-1}{x}\right)$.
 
-**Bước 3.** Dùng $\dfrac{a^x - 1}{x} \to \ln a$: số mũ tiến về $\dfrac{\ln 2 + \ln 3}{2} = \ln\sqrt6$. Giới hạn này giống nhau khi $x \to 0^+$ và $x \to 0^-$.
+**Bước 3.** Dùng $\frac{a^x - 1}{x} \to \ln a$: số mũ tiến về $\frac{\ln 2 + \ln 3}{2} = \ln\sqrt6$. Giới hạn này giống nhau khi $x \to 0^+$ và $x \to 0^-$.
 
 **Kết luận.** Giới hạn bằng $e^{\ln\sqrt6} = \sqrt6$, tức trung bình nhân của $2$ và $3$.
 
