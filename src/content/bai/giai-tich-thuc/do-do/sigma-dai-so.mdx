@@ -1,0 +1,369 @@
+---
+mo_ta: Họ các tập "đo được" (σ-đại số), σ-đại số sinh bởi một họ, σ-đại số Borel, độ đo và tính cộng tính đếm được, liên tục của độ đo, "hầu khắp nơi"; xác suất là một độ đo.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 11, mục Set Functions và Measurable Spaces (11.1–11.14)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương về độ đo (chưa đối chiếu)"
+cap_nhat: 2026-12-06
+---
+
+import SinhSigmaDaiSo from '../../../../components/tuong-tac/giai-tich-thuc/SinhSigmaDaiSo.astro';
+
+## Trực giác
+
+Ở <LienKetBai id="xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat" />, xác suất là một hàm gán cho mỗi biến cố một số
+trong $[0; 1]$, cộng được trên các biến cố xung khắc. Độ dài trên $\mathbb{R}$, diện tích trên $\mathbb{R}^2$, số phần tử
+của một tập hữu hạn cũng có đúng dáng dấp đó: một hàm **tập** không âm, cộng được trên các mảnh rời nhau. Lý thuyết độ đo
+gom tất cả vào một khái niệm: **độ đo**.
+
+Hai câu hỏi tự nhiên dẫn tới định nghĩa chính xác:
+
+- **Cộng bao nhiêu mảnh?** Chỉ cộng hữu hạn thì không đủ để qua giới hạn ("xác suất tung đồng xu tới khi ra mặt sấp" là
+  tổng vô hạn $\tfrac12 + \tfrac14 + \dots$). Ta đòi **cộng tính đếm được**. Không đòi cộng được với họ không đếm được:
+  đoạn $[0; 1]$ là hợp của không đếm được các điểm độ dài $0$, mà độ dài của nó bằng $1$.
+- **Đo những tập nào?** Có thể chứng minh (dùng tiên đề chọn) rằng không có cách gán "độ dài" cho **mọi** tập con của
+  $\mathbb{R}$ mà vừa cộng tính đếm được vừa bất biến khi tịnh tiến. Vì vậy ta chỉ đo trên một họ tập được chọn,
+  đủ giàu để đóng với phần bù và hợp đếm được: một **σ-đại số**. Trong xác suất, σ-đại số còn có nghĩa "thông tin": các
+  biến cố mà ta trả lời được "xảy ra hay không" với những gì quan sát được.
+
+## Minh hoạ tương tác
+
+Trên tập bốn điểm $X = \{a, b, c, d\}$, chọn một họ sinh $F$. Minh hoạ chia $X$ thành các **nguyên tử**: những nhóm điểm mà
+không tập nào của $F$ tách được. Mọi tập của $\sigma(F)$ là hợp của một số nguyên tử. Bật tắt các điểm để chọn tập $B$ và xem
+$B$ có đo được theo $\sigma(F)$ không:
+
+- với $F = \{\{a, b\}\}$, tập $\{c, d\}$ đo được nhưng $\{b, c\}$ thì không;
+- thêm tập sinh làm nguyên tử vỡ nhỏ ra, σ-đại số lớn lên (tối đa $2^4 = 16$ tập khi mọi điểm tách rời).
+
+<SinhSigmaDaiSo />
+
+## Định nghĩa
+
+### σ-đại số và tập Borel
+
+<DinhNghia tieu_de="σ-đại số, không gian đo được">
+
+Cho tập $X \ne \varnothing$. Họ $\mathcal{M}$ các tập con của $X$ là một **σ-đại số** nếu
+
+1. $X \in \mathcal{M}$;
+2. $A \in \mathcal{M} \Rightarrow X \setminus A \in \mathcal{M}$;
+3. $A_1, A_2, \dots \in \mathcal{M} \Rightarrow \bigcup_{n=1}^\infty A_n \in \mathcal{M}$.
+
+Cặp $(X, \mathcal{M})$ gọi là **không gian đo được**; các tập thuộc $\mathcal{M}$ gọi là **tập đo được**. Nếu chỉ đòi điều 3
+cho hợp hữu hạn thì $\mathcal{M}$ là một **đại số**.
+
+</DinhNghia>
+
+<TinhChat tieu_de="hệ quả trực tiếp">
+
+Nếu $\mathcal{M}$ là σ-đại số thì $\varnothing \in \mathcal{M}$; $\mathcal{M}$ đóng với hợp hữu hạn, giao hữu hạn và giao đếm được, hiệu $A \setminus B$.
+
+</TinhChat>
+
+**Chứng minh.** $\varnothing = X \setminus X$. Hợp hữu hạn: thêm $A_{m+1} = A_{m+2} = \dots = \varnothing$. Giao đếm được
+(De Morgan): $\bigcap A_n = X \setminus \bigcup (X \setminus A_n)$. Hiệu: $A \setminus B = A \cap (X \setminus B)$.
+
+<DinhLy tieu_de="σ-đại số sinh bởi một họ">
+
+Giao của một họ tuỳ ý các σ-đại số trên $X$ là một σ-đại số. Do đó với mọi họ $F$ các tập con của $X$ có một σ-đại số
+**nhỏ nhất** chứa $F$, ký hiệu $\sigma(F)$: giao của mọi σ-đại số chứa $F$ (có ít nhất một, là họ mọi tập con $\mathcal{P}(X)$).
+
+</DinhLy>
+
+**Chứng minh.** Cho $\mathcal{M}_i$, $i \in I$, là các σ-đại số và $\mathcal{M} = \bigcap_i \mathcal{M}_i$. $X$ thuộc mọi $\mathcal{M}_i$
+nên thuộc $\mathcal{M}$. Nếu $A \in \mathcal{M}$ thì $A \in \mathcal{M}_i$ với mọi $i$, nên $X \setminus A \in \mathcal{M}_i$ với mọi $i$. Tương tự với hợp đếm được.
+$\sigma(F)$ chứa $F$, là σ-đại số, và nằm trong mọi σ-đại số chứa $F$.
+
+**Trên tập hữu hạn**, $\sigma(F)$ được mô tả cụ thể: hai điểm thuộc cùng một **nguyên tử** nếu mọi tập của $F$ chứa cả hai hoặc
+không chứa cả hai. Các nguyên tử phân hoạch $X$, và $\sigma(F)$ gồm đúng mọi hợp của nguyên tử; $k$ nguyên tử cho $2^k$ tập.
+
+<DinhNghia tieu_de="σ-đại số Borel">
+
+σ-đại số **Borel** $\mathcal{B}(\mathbb{R})$ là σ-đại số sinh bởi họ các tập mở của $\mathbb{R}$. Tập thuộc $\mathcal{B}(\mathbb{R})$ gọi là
+**tập Borel**. Tương tự $\mathcal{B}(\mathbb{R}^n)$, và $\mathcal{B}(X)$ cho mọi không gian metric $X$.
+
+</DinhNghia>
+
+Tập Borel gồm mọi tập "gặp trong thực hành": tập mở, tập đóng (phần bù), điểm $\{a\} = \bigcap_n \left(a - \tfrac1n; a + \tfrac1n\right)$,
+nửa khoảng $(a; b] = \bigcap_n \left(a; b + \tfrac1n\right)$, tập đếm được (hợp đếm được các điểm) như $\mathbb{Q}$, phần bù của chúng như tập số vô tỷ.
+$\mathcal{B}(\mathbb{R})$ cũng được sinh bởi họ các nửa đường $(-\infty; a]$, $a \in \mathbb{R}$; đó là lý do hàm phân phối $F(a) = P(X \le a)$ xác định cả
+phân phối của biến ngẫu nhiên.
+
+### Độ đo và các tính chất
+
+<DinhNghia tieu_de="độ đo, không gian đo">
+
+Cho $(X, \mathcal{M})$ là không gian đo được. Hàm $\mu: \mathcal{M} \to [0; +\infty]$ là một **độ đo** nếu
+
+1. $\mu(\varnothing) = 0$;
+2. (**σ-cộng tính**) với mọi dãy $A_1, A_2, \dots \in \mathcal{M}$ đôi một rời nhau: $\mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty \mu(A_n)$.
+
+Bộ ba $(X, \mathcal{M}, \mu)$ là một **không gian đo**. Nếu $\mu(X) = 1$ thì $\mu$ là **độ đo xác suất**, thường viết $(\Omega, \mathcal{F}, P)$.
+
+</DinhNghia>
+
+<CongThuc tieu_de="các độ đo cơ bản">
+
+- độ đo đếm: $\mu(A)$ = số phần tử của $A$ (bằng $+\infty$ nếu $A$ vô hạn), trên $\mathcal{P}(X)$
+- độ đo Dirac tại $x_0$: $\delta_{x_0}(A) = 1$ nếu $x_0 \in A$, bằng $0$ nếu $x_0 \notin A$
+- độ đo rời rạc: $\mu = \sum_k p_k \delta_{x_k}$, tức $\mu(A) = \sum_{k : x_k \in A} p_k$, với $p_k \ge 0$ (là độ đo xác suất khi $\sum_k p_k = 1$)
+- tổ hợp: $a\mu_1 + b\mu_2$ với $a, b \ge 0$ là độ đo
+- độ đo Lebesgue $\lambda$ trên $\mathcal{B}(\mathbb{R})$: $\lambda((a; b]) = b - a$ (dựng ở bài sau)
+
+</CongThuc>
+
+<DinhLy tieu_de="tính chất cơ bản của độ đo">
+
+Cho $(X, \mathcal{M}, \mu)$ và các tập đo được.
+
+1. (Cộng tính hữu hạn) $A \cap B = \varnothing \Rightarrow \mu(A \cup B) = \mu(A) + \mu(B)$.
+2. (Đơn điệu) $A \subset B \Rightarrow \mu(A) \le \mu(B)$; nếu thêm $\mu(A) < \infty$ thì $\mu(B \setminus A) = \mu(B) - \mu(A)$.
+3. $\mu(A \cup B) + \mu(A \cap B) = \mu(A) + \mu(B)$.
+4. (Cộng tính dưới đếm được) $\mu\left(\bigcup_n A_n\right) \le \sum_n \mu(A_n)$ với mọi dãy (không cần rời nhau).
+
+</DinhLy>
+
+**Chứng minh.** (1) Áp σ-cộng tính cho $A, B, \varnothing, \varnothing, \dots$ và $\mu(\varnothing) = 0$. (2) $B = A \cup (B \setminus A)$ rời nhau nên
+$\mu(B) = \mu(A) + \mu(B \setminus A) \ge \mu(A)$; trừ được khi $\mu(A)$ hữu hạn. (3) $A \cup B = A \cup (B \setminus A)$ và $B = (A \cap B) \cup (B \setminus A)$, cả hai rời nhau;
+cộng: $\mu(A \cup B) + \mu(A \cap B) = \mu(A) + \mu(B \setminus A) + \mu(A \cap B) = \mu(A) + \mu(B)$. (4) Đặt $B_1 = A_1$, $B_n = A_n \setminus (A_1 \cup \dots \cup A_{n-1})$:
+các $B_n$ rời nhau, $B_n \subset A_n$, $\bigcup B_n = \bigcup A_n$, nên $\mu\left(\bigcup A_n\right) = \sum \mu(B_n) \le \sum \mu(A_n)$.
+
+<DinhLy tieu_de="liên tục của độ đo">
+
+1. (Dãy tăng) Nếu $A_1 \subset A_2 \subset \dots$ thì $\mu\left(\bigcup_n A_n\right) = \lim_{n \to \infty} \mu(A_n)$.
+2. (Dãy giảm) Nếu $A_1 \supset A_2 \supset \dots$ **và** $\mu(A_1) < \infty$ thì $\mu\left(\bigcap_n A_n\right) = \lim_{n \to \infty} \mu(A_n)$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Đặt $B_1 = A_1$, $B_k = A_k \setminus A_{k-1}$. Các $B_k$ rời nhau, $A_n = B_1 \cup \dots \cup B_n$ và $\bigcup A_n = \bigcup B_k$. Do đó
+$\mu\left(\bigcup A_n\right) = \sum_{k=1}^\infty \mu(B_k) = \lim_n \sum_{k=1}^n \mu(B_k) = \lim_n \mu(A_n)$.
+
+(2) Dãy $C_n = A_1 \setminus A_n$ tăng, $\bigcup C_n = A_1 \setminus \bigcap A_n$. Theo (1) và vì mọi số hạng hữu hạn:
+$\mu(A_1) - \mu\left(\bigcap A_n\right) = \lim_n \left(\mu(A_1) - \mu(A_n)\right)$, rút gọn $\mu(A_1)$ hai vế.
+
+Điều kiện $\mu(A_1) < \infty$ là cần: với độ đo đếm trên $\mathbb{N}$, $A_n = \{n, n + 1, \dots\}$ giảm về $\varnothing$ nhưng $\mu(A_n) = +\infty$ với mọi $n$.
+
+### Hầu khắp nơi
+
+<DinhNghia tieu_de="tập không đáng kể, hầu khắp nơi">
+
+Trong không gian đo $(X, \mathcal{M}, \mu)$, tập $N \in \mathcal{M}$ với $\mu(N) = 0$ gọi là **tập không đáng kể**. Một tính chất $P(x)$ đúng **hầu khắp nơi**
+(viết tắt h.k.n.) nếu tập các điểm mà nó sai nằm trong một tập không đáng kể. Trong xác suất nói "hầu chắc chắn" (h.c.c.). Đặc biệt
+$f = g$ h.k.n. nếu $\{x : f(x) \ne g(x)\}$ nằm trong một tập độ đo $0$.
+
+</DinhNghia>
+
+Hợp của hữu hạn hay đếm được tập không đáng kể vẫn không đáng kể (cộng tính dưới). Vì vậy "đúng h.k.n." đóng với việc ghép đếm được điều kiện:
+nếu $P_1, P_2, \dots$ đều đúng h.k.n. thì "mọi $P_n$ cùng đúng" cũng đúng h.k.n.
+
+## Ví dụ
+
+<ViDu tieu_de="thông tin từ một lần tung xúc xắc">
+
+$X = \{1, 2, \dots, 6\}$. Một người chỉ cho biết kết quả có **chẵn** không và có **lớn hơn 4** không. Mô tả $\sigma(F)$ với
+$F = \{\{2, 4, 6\}, \{5, 6\}\}$. Biến cố "ra mặt 6" và "ra mặt 2" có đo được không?
+
+**Lời giải.**
+
+1. Chữ ký (chẵn?, lớn hơn 4?) của từng mặt: $1, 3$: (không, không); $2, 4$: (có, không); $5$: (không, có); $6$: (có, có).
+2. Nguyên tử: $\{1, 3\}$, $\{2, 4\}$, $\{5\}$, $\{6\}$. $\sigma(F)$ có $2^4 = 16$ tập, là mọi hợp của bốn nguyên tử.
+3. $\{6\}$ là nguyên tử nên đo được: ta biết chắc mặt 6 xảy ra khi "chẵn và lớn hơn 4". $\{2\}$ cắt nguyên tử $\{2, 4\}$ mà không chứa trọn nó, nên không
+   đo được: với thông tin đã có, không phân biệt được mặt 2 với mặt 4.
+
+</ViDu>
+
+<ViDu tieu_de="độ đo rời rạc hình học">
+
+Trên $X = \{1, 2, 3, \dots\}$ với σ-đại số mọi tập con, đặt $\mu(A) = \sum_{k \in A} 2^{-k}$. Chứng minh $\mu$ là độ đo xác suất và tính $\mu(\text{số chẵn})$.
+
+**Lời giải.**
+
+1. $\mu(\varnothing) = 0$ (tổng rỗng). Với $A_n$ rời nhau, $\mu\left(\bigcup A_n\right) = \sum_{k \in \bigcup A_n} 2^{-k} = \sum_n \sum_{k \in A_n} 2^{-k}$: chuỗi số dương được phép
+   nhóm số hạng tuỳ ý (xem <LienKetBai id="giai-tich-1/chuoi/chuoi-duong" />).
+2. $\mu(X) = \sum_{k \ge 1} 2^{-k} = 1$: độ đo xác suất (số lần tung đồng xu tới khi ra sấp lần đầu).
+3. $\mu(\{2, 4, 6, \dots\}) = \sum_{j \ge 1} 4^{-j} = \frac{1/4}{1 - 1/4} = \frac13$.
+
+</ViDu>
+
+<ViDu tieu_de="bước nhảy của hàm phân phối">
+
+Cho $\mu$ là độ đo xác suất trên $\mathcal{B}(\mathbb{R})$ và $F(t) = \mu((-\infty; t])$. Chứng minh $\mu(\{a\}) = F(a) - \lim_{t \to a^-} F(t)$, và $F$ liên tục phải.
+
+**Lời giải.**
+
+1. Dãy $A_n = \left(a - \tfrac1n; a\right]$ giảm, $\bigcap A_n = \{a\}$, $\mu(A_1) \le 1 < \infty$. Theo tính liên tục dãy giảm:
+   $\mu(\{a\}) = \lim_n \mu(A_n) = \lim_n \left(F(a) - F\left(a - \tfrac1n\right)\right)$.
+2. $F$ tăng nên giới hạn trái $F(a^-)$ tồn tại và bằng $\lim_n F\left(a - \tfrac1n\right)$. Vậy $\mu(\{a\}) = F(a) - F(a^-)$: xác suất tại một điểm bằng bước nhảy của hàm phân phối.
+3. Liên tục phải: $\left(-\infty; a + \tfrac1n\right]$ giảm về $(-\infty; a]$, nên $F\left(a + \tfrac1n\right) \to F(a)$; vì $F$ tăng, điều đó kéo theo $F(t) \to F(a)$ khi $t \to a^+$.
+
+Biến ngẫu nhiên liên tục ($F$ liên tục) vì vậy có $P(X = a) = 0$ với mọi $a$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trên $X = \{1, 2, 3\}$, họ nào sau đây là một σ-đại số?
+
+<TracNghiem lua_chon={["{∅, {1}, {2, 3}, X}", "{∅, {1}, X}", "{∅, {1}, {2}, X}", "{{1}, {2, 3}}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\{\varnothing, \{1\}, \{2, 3\}, X\}$: chứa $X$, phần bù của mỗi tập vẫn trong họ ($\{1\} \leftrightarrow \{2, 3\}$, $\varnothing \leftrightarrow X$), hợp của hai tập bất kỳ vẫn trong họ. Đây là σ-đại số (trên tập hữu hạn, hợp đếm được chỉ là hợp hữu hạn).
+
+**Bước 2.** $\{\varnothing, \{1\}, X\}$ thiếu phần bù $\{2, 3\}$. $\{\varnothing, \{1\}, \{2\}, X\}$ thiếu $\{1\} \cup \{2\} = \{1, 2\}$. $\{\{1\}, \{2, 3\}\}$ thiếu $X$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $\mu = 2\delta_0 + 3\delta_1 + \delta_5$ trên $\mathcal{B}(\mathbb{R})$. Tính $\mu([0; 1])$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $\mu(A) = 2\delta_0(A) + 3\delta_1(A) + \delta_5(A)$, mỗi $\delta_x(A)$ bằng $1$ khi $x \in A$.
+
+**Bước 2.** $[0; 1]$ chứa $0$ và $1$, không chứa $5$: $\mu([0; 1]) = 2 + 3 + 0 = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho độ đo xác suất $P$ với $P(A) = 0{,}5$, $P(B) = 0{,}4$, $P(A \cup B) = 0{,}7$. Tính $P(A \setminus B)$.
+
+<DapSo gia_tri="0,3" />
+
+<LoiGiai>
+
+**Bước 1.** Theo tính chất 3: $P(A \cap B) = P(A) + P(B) - P(A \cup B) = 0{,}5 + 0{,}4 - 0{,}7 = 0{,}2$.
+
+**Bước 2.** $A = (A \setminus B) \cup (A \cap B)$ rời nhau, nên $P(A \setminus B) = P(A) - P(A \cap B) = 0{,}5 - 0{,}2 = 0{,}3$.
+
+**Kiểm tra.** $P(A \cup B) = P(A \setminus B) + P(B) = 0{,}3 + 0{,}4 = 0{,}7$, khớp đề.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với độ đo $\mu(\{k\}) = 2^{-k}$ trên $\{1, 2, \dots\}$ (ví dụ 2), tính $\mu(\{k : k \ge 4\})$.
+
+<DapSo gia_tri="1/8" />
+
+<LoiGiai>
+
+**Cách 1 (phần bù).** $\mu(\{1, 2, 3\}) = \tfrac12 + \tfrac14 + \tfrac18 = \tfrac78$, nên $\mu(\{k \ge 4\}) = 1 - \tfrac78 = \tfrac18$.
+
+**Cách 2 (cộng trực tiếp).** $\sum_{k \ge 4} 2^{-k} = \frac{2^{-4}}{1 - 1/2} = \tfrac18$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh giao của hai σ-đại số trên $X$ là σ-đại số, nhưng hợp của hai σ-đại số có thể không là σ-đại số.
+
+<LoiGiai>
+
+**Bước 1 (giao).** Đã chứng minh tổng quát ở mục Định nghĩa: mỗi điều kiện (chứa $X$, đóng phần bù, đóng hợp đếm được) đúng trong từng σ-đại số nên đúng trong giao.
+
+**Bước 2 (hợp, phản ví dụ).** Trên $X = \{1, 2, 3\}$: $\mathcal{M}_1 = \{\varnothing, \{1\}, \{2, 3\}, X\}$, $\mathcal{M}_2 = \{\varnothing, \{2\}, \{1, 3\}, X\}$ là σ-đại số. Hợp $\mathcal{M}_1 \cup \mathcal{M}_2$ chứa $\{1\}$ và $\{2\}$ nhưng không chứa $\{1, 2\}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh các tập sau là tập Borel: (a) $[a; b]$; (b) $\mathbb{Q}$; (c) tập số vô tỷ trong $[0; 1]$; (d) $\{x : \sin x > 0\}$.
+
+<LoiGiai>
+
+**(a)** $[a; b]$ là phần bù của tập mở $(-\infty; a) \cup (b; +\infty)$.
+
+**(b)** Mỗi điểm $\{q\} = \bigcap_n \left(q - \tfrac1n; q + \tfrac1n\right)$ là giao đếm được các tập mở, nên Borel; $\mathbb{Q}$ đếm được nên $\mathbb{Q} = \bigcup_{q \in \mathbb{Q}} \{q\}$ là hợp đếm được các tập Borel.
+
+**(c)** $[0; 1] \setminus \mathbb{Q} = [0; 1] \cap (\mathbb{R} \setminus \mathbb{Q})$: giao của hai tập Borel.
+
+**(d)** $\sin$ liên tục nên $\{\sin x > 0\} = \sin^{-1}\big((0; +\infty)\big)$ là tập mở (tiêu chuẩn nghịch ảnh), do đó Borel.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $\mu$ là độ đo xác suất trên $\mathcal{B}(\mathbb{R})$ có hàm phân phối $F(t) = 0$ khi $t < 0$ và $F(t) = 1 - \tfrac12 e^{-t}$ khi $t \ge 0$. Tính $\mu(\{0\})$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Theo ví dụ 3, $\mu(\{0\}) = F(0) - F(0^-)$.
+
+**Bước 2.** $F(0) = 1 - \tfrac12 = \tfrac12$; với $t < 0$, $F(t) = 0$ nên $F(0^-) = 0$.
+
+**Kết luận.** $\mu(\{0\}) = \tfrac12$. Đây là phân phối "hỗn hợp": với xác suất $\tfrac12$ biến bằng đúng $0$ (chẳng hạn thời gian chờ khi có xác suất $\tfrac12$ không phải chờ), còn lại có mật độ $\tfrac12 e^{-t}$ trên $(0; +\infty)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+(Bổ đề Borel–Cantelli) Cho $(A_n)$ là dãy tập đo được với $\sum_n \mu(A_n) < \infty$. Đặt $A = \bigcap_{m=1}^\infty \bigcup_{n \ge m} A_n$ (tập các điểm thuộc **vô số** $A_n$). Chứng minh $\mu(A) = 0$.
+
+<LoiGiai>
+
+**Bước 1.** $x \in A \iff$ với mọi $m$ có $n \ge m$ với $x \in A_n$ $\iff$ $x$ thuộc vô số $A_n$. $A$ đo được (giao đếm được của hợp đếm được).
+
+**Bước 2.** Với mỗi $m$: $A \subset \bigcup_{n \ge m} A_n$. Theo đơn điệu và cộng tính dưới: $\mu(A) \le \sum_{n \ge m} \mu(A_n)$.
+
+**Bước 3.** Vế phải là phần dư của một chuỗi hội tụ, tiến về $0$ khi $m \to \infty$. Vậy $\mu(A) \le 0$, tức $\mu(A) = 0$.
+
+**Ý nghĩa.** Trong xác suất: nếu tổng xác suất các biến cố hữu hạn thì hầu chắc chắn chỉ có hữu hạn biến cố xảy ra. Đây là công cụ chuẩn để chứng minh hội tụ hầu chắc chắn (chẳng hạn luật mạnh số lớn).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng liên tục dãy giảm khi độ đo vô hạn">
+
+$\mu\left(\bigcap A_n\right) = \lim \mu(A_n)$ cho dãy giảm cần $\mu(A_1) < \infty$. Với độ đo Lebesgue, $A_n = [n; +\infty)$ giảm về $\varnothing$ nhưng $\lambda(A_n) = +\infty$.
+
+</SaiLam>
+
+<SaiLam tieu_de="trừ hai vế khi có vô cùng">
+
+$\mu(B \setminus A) = \mu(B) - \mu(A)$ chỉ khi $\mu(A) < \infty$; biểu thức $\infty - \infty$ không có nghĩa. Với độ đo vô hạn, hãy viết dạng cộng $\mu(B) = \mu(A) + \mu(B \setminus A)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng độ đo trên họ không đếm được">
+
+$[0; 1] = \bigcup_{x \in [0; 1]} \{x\}$, mỗi điểm có độ dài $0$, nhưng $\lambda([0; 1]) = 1 \ne 0$. σ-cộng tính chỉ áp dụng cho dãy (họ đếm được) tập rời nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ mọi họ chứa F đều là σ(F)">
+
+$\sigma(F)$ là σ-đại số **nhỏ nhất** chứa $F$. $\mathcal{P}(X)$ chứa $F$ nhưng thường lớn hơn nhiều. Khi liệt kê $\sigma(F)$ trên tập hữu hạn, đi qua các nguyên tử thay vì đoán.
+
+</SaiLam>
