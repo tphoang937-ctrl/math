@@ -63,12 +63,13 @@ describe('BienDangLuoi', () => {
 });
 
 describe('ChuanHoaGauss', () => {
-  it('R = 1: hình tròn π(1 − e⁻¹) ≈ 1,986, hình vuông ≈ 2,231 kẹp giữa', () => {
+  it('R = 1: hình tròn π(1 − e⁻¹) ≈ 1,9859, hình vuông ≈ 2,231 kẹp giữa', () => {
     const { container } = render(<ChuanHoaGauss R={1} />);
-    expect(readout(container)).toMatch(/hình tròn bán kính R: ≈ 1,986/);
+    expect(readout(container)).toMatch(/hình tròn bán kính R: ≈ 1,9859/);
     expect(readout(container)).toMatch(/hình vuông \[−R; R\]²: ≈ 2,231/);
     setSlider(/^R/, 4);
-    expect(readout(container)).toMatch(/≈ 3,1416/);
+    expect(readout(container)).toMatch(/hình tròn bán kính R: ≈ 3,1416/);
+    expect(readout(container)).toMatch(/hình vuông \[−R; R\]²: ≈ 3,1416/);
   });
 });
 
