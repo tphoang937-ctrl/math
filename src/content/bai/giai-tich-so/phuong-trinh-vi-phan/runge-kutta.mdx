@@ -275,7 +275,7 @@ $k_2 = f(0{,}15;\, 0{,}7) = -2(0{,}7) + 0{,}15 = -1{,}25$.
 
 <BaiTap id="bt-6" muc="van-dung">
 
-Giải gần đúng $y' = \cos t - y$, $y(0) = 0$ tại $t = 1$ bằng RK4 với hai bước lưới $h = 0{,}5$ và $h = 0{,}25$, biết nghiệm đúng là $y(1) = \frac{1}{2}(\sin 1 + \cos 1 - e^{-1}) \approx 0{,}5369316$. Nếu $h = 0{,}5$ cho sai số toàn cục $4{,}58 \cdot 10^{-4}$, hãy dự đoán và kiểm tra sai số khi $h = 0{,}25$.
+Giải gần đúng $y' = \cos t - y$, $y(0) = 0$ tại $t = 1$ bằng RK4 với hai bước lưới $h = 0{,}5$ và $h = 0{,}25$, biết nghiệm đúng là $y(1) = \frac{1}{2}(\sin 1 + \cos 1 - e^{-1}) \approx 0{,}5069469$. Nếu $h = 0{,}5$ cho sai số toàn cục $4{,}58 \cdot 10^{-4}$, hãy dự đoán và kiểm tra sai số khi $h = 0{,}25$.
 
 <LoiGiai>
 
@@ -286,10 +286,10 @@ $$
 
 **Bước 2 (tính kiểm chứng bằng RK4 với $h = 0{,}5$).**
 - Bước $0 \to 0{,}5$: $k_1 = 1$, $k_2 = \cos(0{,}25) - 0{,}25 \approx 0{,}718912$, $k_3 = \cos(0{,}25) - 0{,}179728 \approx 0{,}789184$, $k_4 = \cos(0{,}5) - 0{,}394592 \approx 0{,}482990$.
-  Suy ra $y_1 \approx 0{,}408265$.
-- Bước $0{,}5 \to 1$: tính tương tự cho $y_2 \approx 0{,}5373895$, sai số thật $4{,}58 \cdot 10^{-4}$.
+  Suy ra $y_1 = \frac{0{,}5}{6}(1 + 2 \cdot 0{,}718912 + 2 \cdot 0{,}789184 + 0{,}482990) \approx 0{,}374932$.
+- Bước $0{,}5 \to 1$: tính tương tự cho $y_2 \approx 0{,}5064890$, sai số thật $|0{,}5064890 - 0{,}5069469| \approx 4{,}58 \cdot 10^{-4}$.
 
-**Bước 3.** Làm 4 bước với $h = 0{,}25$ thu được $y_4 \approx 0{,}5369564$, sai số thật là $2{,}48 \cdot 10^{-5}$, tỉ số giảm sai số là $4{,}58 \cdot 10^{-4} / 2{,}48 \cdot 10^{-5} \approx 18{,}5 \approx 2^4$, khớp đúng quy luật bậc 4.
+**Bước 3.** Làm 4 bước với $h = 0{,}25$ thu được $y_4 \approx 0{,}5069222$, sai số thật là $|0{,}5069222 - 0{,}5069469| \approx 2{,}48 \cdot 10^{-5}$, tỉ số giảm sai số là $4{,}58 \cdot 10^{-4} / 2{,}48 \cdot 10^{-5} \approx 18{,}5 \approx 2^4$, khớp đúng quy luật bậc 4.
 
 </LoiGiai>
 

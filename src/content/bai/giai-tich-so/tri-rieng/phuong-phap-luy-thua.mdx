@@ -17,7 +17,7 @@ import LuyThua2D from '../../../../components/tuong-tac/giai-tich-so/LuyThua2D.t
 
 Trên giấy, ta tìm trị riêng bằng cách giải phương trình đặc trưng $\det(A - \lambda I) = 0$. Nhưng với ma trận cỡ lớn — chẳng hạn ma trận liên kết hàng tỷ trang web của công cụ tìm kiếm hay ma trận hiệp phương sai hàng chục nghìn chiều trong học máy — việc tính định thức là bất khả thi. Hơn nữa, theo định lý Abel–Ruffini, từ bậc $5$ trở lên thậm chí không có công thức nghiệm tổng quát cho đa thức đặc trưng.
 
-**Phương pháp luỹ thừa** đi bằng một con đường cực kỳ mộc mạc: lấy đại một vectơ $\mathbf{x}^{(0)}$ rồi **nhân lặp đi lặp lại với $A$**: $\mathbf{x}^{(1)}, A\mathbf{x}^{(1)}, A^2\mathbf{x}^{(1)}, \dots$ Vì bất kỳ vectơ nào cũng phân tích được thành tổng các vectơ riêng $\mathbf{x}^{(0)} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_n \mathbf{v}_n$, sau $k$ lần nhân, thành phần dọc theo từng vectơ riêng bị phóng đại lên $\lambda_j^k$ lần.
+**Phương pháp luỹ thừa** đi bằng một con đường cực kỳ mộc mạc: lấy đại một vectơ $\mathbf{x}^{(0)}$ rồi **nhân lặp đi lặp lại với $A$**: $\mathbf{x}^{(0)}, A\mathbf{x}^{(0)}, A^2\mathbf{x}^{(0)}, \dots$ Khi $A$ chéo hoá được (có $n$ vectơ riêng độc lập tuyến tính), mọi vectơ đều phân tích được thành tổng các vectơ riêng $\mathbf{x}^{(0)} = c_1 \mathbf{v}_1 + c_2 \mathbf{v}_2 + \dots + c_n \mathbf{v}_n$, sau $k$ lần nhân, thành phần dọc theo từng vectơ riêng bị phóng đại lên $\lambda_j^k$ lần.
 
 Nếu có một trị riêng **trội** có môđun lớn hơn hẳn các trị riêng còn lại ($|\lambda_1| > |\lambda_2|$), thành phần dọc theo $\mathbf{v}_1$ sẽ tăng nhanh vượt trội và áp đảo hoàn toàn mọi hướng khác! Để số khỏi tràn (hoặc tiến về $0$), sau mỗi lần nhân ta chỉ việc **chuẩn hoá** vectơ lại về độ dài $1$. Toàn bộ thuật toán chỉ dùng đúng một phép toán: **nhân ma trận với vectơ**.
 
@@ -114,7 +114,7 @@ Lập bảng đến $k = 5$ (làm tròn 5 chữ số thập phân):
 | 4 | $(1;\ 0{,}96209)^T$ | $(4{,}96209;\ 4{,}88626)^T$ | 4,96209 | 5,01820 |
 | 5 | $(1;\ 0{,}98472)^T$ | $(4{,}98472;\ 4{,}95415)^T$ | 4,98472 | 5,00752 |
 
-Giá trị đúng là $\lambda_1 = 5, \mathbf{v}_1 = (1; 1)^T$ (và $\lambda_2 = 2$, nên tỷ số hội tụ là $2/5 = 0{,}4$: chú ý sai lệch $|5 - s_{k+1}|$ giảm $1 \to 0{,}5 \to 0{,}222 \to 0{,}093 \to 0{,}038 \to 0{,}015$, đúng tỉ lệ $0{,}4$ mỗi bước).
+Giá trị đúng là $\lambda_1 = 5, \mathbf{v}_1 = (1; 1)^T$ (và $\lambda_2 = 2$, nên tỷ số hội tụ là $2/5 = 0{,}4$: chú ý sai lệch $|5 - s_{k+1}|$ giảm $1 \to 0{,}5 \to 0{,}222 \to 0{,}093 \to 0{,}038 \to 0{,}015$, tỉ số giữa hai lần liên tiếp dần tới $0{,}4$).
 
 </ViDu>
 
@@ -240,7 +240,7 @@ Ma trận $A$ có các trị riêng là $\lambda_1 = 10$, $\lambda_2 = 9$, $\lam
 
 **Bước 2.** Cần $0{,}9^k < 10^{-3}$, lấy logarit hai vế:
 $$
-k > \frac{-3}{\ln(0{,}9)} \approx \frac{-3\ln 10}{\ln(0{,}9)} \approx \frac{-6{,}9078}{-0{,}10536} \approx 65{,}56 .
+k > \frac{\ln 10^{-3}}{\ln 0{,}9} = \frac{-3\ln 10}{\ln 0{,}9} \approx \frac{-6{,}9078}{-0{,}10536} \approx 65{,}56 .
 $$
 Vậy cần ít nhất $k = 66$ bước (chậm vì $|\lambda_2/\lambda_1| = 0{,}9$ gần $1$).
 
@@ -336,6 +336,6 @@ Nếu $\lambda_1 < 0$ mà bạn lại chia cho $\|A\mathbf{x}^{(k)}\|_\infty > 0
 
 <SaiLam tieu_de="chọn x⁽⁰⁾ trực giao với v₁ hoặc áp dụng khi không có trị riêng trội">
 
-Nếu $\mathbf{x}^{(0)}$ vô tình vuông góc với $\mathbf{v}_1$ (trong tính toán chính xác $c_1 = 0$), dãy sẽ hội tụ về $\lambda_2$; thực tế sai số làm tròn thường đánh thức thành phần $\mathbf{v}_1$ sau vài bước nhưng chậm hơn hẳn. Ngoài ra, nếu $A$ chỉ có cặp trị riêng phức liên hợp lớn nhất hoặc hai trị riêng $\pm \lambda_1$ cùng môđun, phương pháp luỹ thừa cơ bản sẽ **không hội tụ**.
+Nếu $\mathbf{x}^{(0)}$ vô tình không có thành phần theo $\mathbf{v}_1$ ($c_1 = 0$; với $A$ đối xứng, điều này nghĩa là $\mathbf{x}^{(0)} \perp \mathbf{v}_1$), thì trong tính toán chính xác dãy sẽ hội tụ về $\lambda_2$ (khi $|\lambda_2| > |\lambda_3|$); thực tế sai số làm tròn thường đánh thức thành phần $\mathbf{v}_1$ sau vài bước nhưng chậm hơn hẳn. Ngoài ra, nếu $A$ chỉ có cặp trị riêng phức liên hợp lớn nhất hoặc hai trị riêng $\pm \lambda_1$ cùng môđun, phương pháp luỹ thừa cơ bản sẽ **không hội tụ**.
 
 </SaiLam>
