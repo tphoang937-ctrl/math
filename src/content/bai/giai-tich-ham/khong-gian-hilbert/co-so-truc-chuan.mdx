@@ -1,0 +1,406 @@
+---
+mo_ta: Hệ trực chuẩn trong không gian Hilbert, hệ số Fourier tổng quát, bất đẳng thức Bessel, chuỗi theo hệ trực chuẩn và định lý Riesz–Fischer, hệ đầy đủ và đẳng thức Parseval; chuỗi Fourier lượng giác là khai triển theo một cơ sở trực chuẩn của L², hội tụ theo chuẩn L² và hiện tượng Gibbs; liên hệ với nén tín hiệu và PCA.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 3, mục 3.4–3.6 (hệ trực chuẩn, Bessel, chuỗi liên quan, hệ trực chuẩn toàn vẹn, Parseval), 3.7 (đa thức Legendre, Hermite)"
+cap_nhat: 2026-12-07
+---
+
+import TongRiengFourier from '../../../../components/tuong-tac/giai-tich-ham/TongRiengFourier.astro';
+
+## Trực giác
+
+Trong $\mathbb{R}^n$ với một cơ sở trực chuẩn $e_1, \ldots, e_n$, toạ độ của $x$ đọc ra bằng tích vô hướng, $x = \sum\langle x, e_k\rangle e_k$, và $\|x\|^2 = \sum\langle x, e_k\rangle^2$ (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa" />). Bài này đưa hai công thức đó sang không gian Hilbert vô hạn chiều. Tổng hữu hạn thành **chuỗi**, và câu hỏi mới xuất hiện: chuỗi có hội tụ không, hội tụ về đâu, khi nào thì hệ đã "đủ" để khôi phục mọi $x$?
+
+Ví dụ quan trọng nhất là **chuỗi Fourier**: một tín hiệu (âm thanh, chuỗi thời gian, một dòng điểm ảnh) phân tích thành tổng các dao động $\cos kx$, $\sin kx$. Trong ngôn ngữ của bài trước:
+
+- các hàm $1, \cos kx, \sin kx$ trực giao nhau trong $L^2[-\pi, \pi]$;
+- tổng riêng $S_N$ là **hình chiếu trực giao** của $f$ lên không gian các đa thức lượng giác bậc $\le N$, nên là xấp xỉ bình phương tối thiểu tốt nhất;
+- năng lượng $\int f^2$ chia đúng thành tổng năng lượng các tần số (Parseval).
+
+Nén dữ liệu theo kiểu "giữ các hệ số lớn, bỏ các hệ số nhỏ" (JPEG với cơ sở cosin, nén sóng nhỏ) dựa trên đúng các đẳng thức này: sai số bình phương bằng tổng bình phương các hệ số bị bỏ. PCA cũng thế, chỉ khác là cơ sở trực chuẩn được **học từ dữ liệu** thay vì cho sẵn.
+
+### Nhắc lại cần dùng
+
+Không gian Hilbert, Pythagore, phép chiếu trực giao lên không gian con đóng, $M^\perp = \{0\} \iff M$ trù mật (<LienKetBai id="giai-tich-ham/khong-gian-hilbert/khong-gian-hilbert" />). Không gian $L^2$ và các định lý qua giới hạn dưới dấu tích phân (<LienKetBai id="giai-tich-thuc/tich-phan-lebesgue/dinh-ly-hoi-tu" />): ở đây chỉ dùng sự kiện $L^2[a, b]$ đầy đủ và tích phân của hàm liên tục từng khúc tính như thường lệ.
+
+## Minh hoạ tương tác
+
+Chọn một hàm và kéo **N**: đường nhạt là tổng riêng Fourier $S_N$. Đọc các hệ số $a_k, b_k$, sai số $\|f - S_N\|$ trong $L^2$, và bất đẳng thức Bessel: tổng năng lượng các hệ số luôn không vượt $\|f\|^2$, phần thiếu đúng bằng $\|f - S_N\|^2$. Với sóng vuông, sai số L² về 0 nhưng chỗ vọt lố gần điểm nhảy vẫn cao khoảng 9% bước nhảy: hội tụ theo chuẩn L² không phải hội tụ đều.
+
+<TongRiengFourier ham="vuong" N={5} />
+
+## Định nghĩa
+
+Trong cả bài, $H$ là không gian Hilbert thực.
+
+### Hệ trực chuẩn
+
+<DinhNghia tieu_de="hệ trực chuẩn, hệ số Fourier">
+
+Họ $(e_k)_{k \in I}$ trong $H$ là **hệ trực chuẩn** nếu $\langle e_j, e_k\rangle = 0$ khi $j \ne k$ và $\|e_k\| = 1$. Với $x \in H$, các số $\langle x, e_k\rangle$ gọi là **hệ số Fourier** của $x$ theo hệ đó.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hệ lượng giác trực giao">
+
+Trong $L^2[-\pi, \pi]$, các hàm $1, \cos x, \sin x, \cos 2x, \sin 2x, \ldots$ trực giao từng đôi, với $\|1\|^2 = 2\pi$ và $\|\cos kx\|^2 = \|\sin kx\|^2 = \pi$ ($k \ge 1$). Do đó
+
+$$
+\frac{1}{\sqrt{2\pi}},\quad \frac{\cos kx}{\sqrt\pi},\quad \frac{\sin kx}{\sqrt\pi} \qquad (k = 1, 2, \ldots)
+$$
+
+là một hệ trực chuẩn.
+
+</DinhLy>
+
+**Chứng minh.** Với $j, k \ge 0$ nguyên, công thức biến tích thành tổng:
+
+$$
+\cos jx\cos kx = \tfrac12\big[\cos(j - k)x + \cos(j + k)x\big], \quad \sin jx\sin kx = \tfrac12\big[\cos(j - k)x - \cos(j + k)x\big],
+$$
+
+và $\sin jx\cos kx = \frac12[\sin(j + k)x + \sin(j - k)x]$. Mà $\int_{-\pi}^{\pi}\cos mx\,dx = 0$ với $m \ne 0$ nguyên, $\int_{-\pi}^{\pi}\sin mx\,dx = 0$ với mọi $m$. Vậy mọi tích hai hàm khác nhau trong hệ có tích phân 0; với $j = k \ge 1$, $\int\cos^2kx = \int\sin^2kx = \frac12 \cdot 2\pi = \pi$. $\blacksquare$
+
+Các ví dụ khác: $e_k = (0, \ldots, 0, 1, 0, \ldots)$ trong $\ell^2$; đa thức Legendre chuẩn hoá $\sqrt{\frac{2k+1}{2}}P_k$ trong $L^2[-1, 1]$ (bài trước); các vectơ kỳ dị phải của ma trận dữ liệu trong PCA.
+
+### Bất đẳng thức Bessel
+
+<DinhLy tieu_de="chiếu lên hệ hữu hạn và bất đẳng thức Bessel">
+
+Cho $e_1, \ldots, e_n$ trực chuẩn, $M_n = \operatorname{span}\{e_1, \ldots, e_n\}$. Với mọi $x \in H$:
+
+1. $P_{M_n}x = \sum_{k=1}^n\langle x, e_k\rangle e_k$ và $\|x\|^2 = \sum_{k=1}^n\langle x, e_k\rangle^2 + \big\|x - \sum_{k=1}^n\langle x, e_k\rangle e_k\big\|^2$.
+2. (**Bessel**) Với hệ trực chuẩn đếm được $(e_k)_{k \ge 1}$: $\sum_{k=1}^\infty\langle x, e_k\rangle^2 \le \|x\|^2$. Đặc biệt $\langle x, e_k\rangle \to 0$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Đặt $y = \sum\langle x, e_k\rangle e_k \in M_n$. Với mỗi $j$: $\langle x - y, e_j\rangle = \langle x, e_j\rangle - \langle x, e_j\rangle = 0$, nên $x - y \perp M_n$ và $y = P_{M_n}x$. Pythagore cho $\|x\|^2 = \|y\|^2 + \|x - y\|^2$, và $\|y\|^2 = \sum\langle x, e_k\rangle^2$ (Pythagore cho các vectơ trực giao $\langle x, e_k\rangle e_k$).
+
+(2) Từ (1), mọi tổng riêng $\sum_{k=1}^n\langle x, e_k\rangle^2 \le \|x\|^2$; chuỗi số dương có tổng riêng bị chặn thì hội tụ, và tổng $\le \|x\|^2$. Số hạng tổng quát của chuỗi hội tụ tiến về 0. $\blacksquare$
+
+### Chuỗi theo hệ trực chuẩn
+
+<DinhLy tieu_de="khi nào chuỗi Σcₖeₖ hội tụ">
+
+Cho $(e_k)$ trực chuẩn trong $H$ và dãy số $(c_k)$. Chuỗi $\sum_k c_ke_k$ hội tụ trong $H$ khi và chỉ khi $\sum_k c_k^2 < \infty$. Khi đó, với $x = \sum_k c_ke_k$: $\ c_k = \langle x, e_k\rangle$ và $\|x\|^2 = \sum_k c_k^2$.
+
+</DinhLy>
+
+**Chứng minh.** Đặt $s_n = \sum_{k=1}^n c_ke_k$, $\sigma_n = \sum_{k=1}^n c_k^2$. Với $n > m$, Pythagore: $\|s_n - s_m\|^2 = \sum_{k=m+1}^n c_k^2 = \sigma_n - \sigma_m$. Vậy $(s_n)$ Cauchy trong $H$ khi và chỉ khi $(\sigma_n)$ Cauchy trong $\mathbb{R}$; $H$ và $\mathbb{R}$ đều đầy đủ, nên hai chuỗi cùng hội tụ hoặc cùng phân kỳ. Khi hội tụ: $\langle s_n, e_j\rangle = c_j$ với $n \ge j$, và tích vô hướng liên tục nên $\langle x, e_j\rangle = c_j$; $\|s_n\|^2 = \sigma_n$ và chuẩn liên tục nên $\|x\|^2 = \sum c_k^2$. $\blacksquare$
+
+Kết hợp với Bessel: với **mọi** $x \in H$, chuỗi $\sum\langle x, e_k\rangle e_k$ hội tụ (vì $\sum\langle x, e_k\rangle^2 < \infty$). Câu hỏi còn lại: nó có hội tụ về chính $x$ không?
+
+### Hệ trực chuẩn đầy đủ và đẳng thức Parseval
+
+<DinhLy tieu_de="các điều kiện tương đương">
+
+Với hệ trực chuẩn đếm được $(e_k)$ trong $H$, các điều sau tương đương:
+
+1. Bao đóng của $\operatorname{span}\{e_k\}$ (tổ hợp tuyến tính hữu hạn) là $H$.
+2. Nếu $\langle x, e_k\rangle = 0$ với mọi $k$ thì $x = 0$.
+3. Với mọi $x \in H$: $x = \sum_k\langle x, e_k\rangle e_k$ (hội tụ theo chuẩn).
+4. (**Parseval**) Với mọi $x \in H$: $\|x\|^2 = \sum_k\langle x, e_k\rangle^2$.
+
+Hệ thoả các điều trên gọi là **hệ trực chuẩn đầy đủ** hay **cơ sở trực chuẩn** của $H$.
+
+</DinhLy>
+
+**Chứng minh.** (1) ⇒ (2). Nếu $x \perp e_k$ với mọi $k$ thì $x \perp \operatorname{span}\{e_k\}$, và do tích vô hướng liên tục, $x \perp$ bao đóng của nó, tức $x \perp H$; lấy chính $x$: $\|x\|^2 = 0$.
+
+(2) ⇒ (3). Đặt $y = \sum\langle x, e_k\rangle e_k$ (hội tụ theo định lý trên). Khi đó $\langle y, e_j\rangle = \langle x, e_j\rangle$, nên $\langle x - y, e_j\rangle = 0$ với mọi $j$; theo (2), $x = y$.
+
+(3) ⇒ (4). Theo định lý chuỗi, $\|x\|^2 = \sum\langle x, e_k\rangle^2$.
+
+(4) ⇒ (1). Theo Bessel (1), $\|x - \sum_{k \le n}\langle x, e_k\rangle e_k\|^2 = \|x\|^2 - \sum_{k \le n}\langle x, e_k\rangle^2 \to 0$, nên $x$ là giới hạn của các phần tử trong $\operatorname{span}\{e_k\}$. $\blacksquare$
+
+<LuuY tieu_de="cơ sở trực chuẩn khác cơ sở đại số">
+
+Cơ sở trực chuẩn biểu diễn $x$ bằng **chuỗi** vô hạn, không phải tổ hợp hữu hạn; một không gian Hilbert vô hạn chiều không thể có cơ sở đại số đếm được (bài Ba nguyên lý, Bài tập 9). Mọi không gian Hilbert khả li vô hạn chiều có một cơ sở trực chuẩn đếm được (Gram–Schmidt trên một dãy trù mật, bỏ các vectơ phụ thuộc), và ánh xạ $x \mapsto (\langle x, e_k\rangle)_k$ là một song ánh tuyến tính bảo toàn tích vô hướng từ $H$ lên $\ell^2$ (Bài tập 9). Nói gọn: về mặt cấu trúc, mọi không gian Hilbert khả li vô hạn chiều "là" $\ell^2$.
+
+</LuuY>
+
+### Chuỗi Fourier lượng giác
+
+<DinhNghia tieu_de="hệ số Fourier lượng giác">
+
+Với $f \in L^2[-\pi, \pi]$:
+
+$$
+a_k = \frac1\pi\int_{-\pi}^{\pi}f(x)\cos kx\,dx \ \ (k \ge 0), \qquad b_k = \frac1\pi\int_{-\pi}^{\pi}f(x)\sin kx\,dx \ \ (k \ge 1),
+$$
+
+và tổng riêng $S_N(x) = \frac{a_0}{2} + \sum_{k=1}^N(a_k\cos kx + b_k\sin kx)$.
+
+</DinhNghia>
+
+Theo Bessel (1), $S_N$ chính là $\sum\langle f, e\rangle e$ trên các phần tử của hệ trực chuẩn lượng giác bậc $\le N$ (hệ số $\frac1\pi$ và $\frac{a_0}{2}$ đến từ việc chuẩn hoá: ví dụ $\langle f, \frac{\cos kx}{\sqrt\pi}\rangle\frac{\cos kx}{\sqrt\pi} = a_k\cos kx$). Vậy $S_N$ là **hình chiếu trực giao** của $f$ lên đa thức lượng giác bậc $\le N$, và Bessel viết thành
+
+$$
+\frac{a_0^2}{2} + \sum_{k=1}^\infty(a_k^2 + b_k^2) \le \frac1\pi\int_{-\pi}^{\pi}f^2 .
+$$
+
+<DinhLy tieu_de="hệ lượng giác đầy đủ">
+
+Hệ lượng giác chuẩn hoá là cơ sở trực chuẩn của $L^2[-\pi, \pi]$. Do đó với mọi $f \in L^2[-\pi, \pi]$: $\|f - S_N\|_{L^2} \to 0$, và đẳng thức Parseval
+
+$$
+\frac1\pi\int_{-\pi}^{\pi}f(x)^2\,dx = \frac{a_0^2}{2} + \sum_{k=1}^\infty(a_k^2 + b_k^2).
+$$
+
+</DinhLy>
+
+**Về chứng minh.** Theo định lý các điều kiện tương đương, chỉ cần chứng minh đa thức lượng giác trù mật trong $L^2[-\pi, \pi]$. Hai bước: (a) hàm liên tục $g$ với $g(-\pi) = g(\pi)$ trù mật trong $L^2[-\pi, \pi]$ (dùng lý thuyết tích phân Lebesgue); (b) mỗi hàm như vậy là giới hạn **đều** của các đa thức lượng giác (định lý Fejér hoặc Stone–Weierstrass), và hội tụ đều kéo theo hội tụ L² vì $\|h\|_2 \le \sqrt{2\pi}\,\|h\|_\infty$. Chi tiết nằm ngoài phạm vi bài; xem sách tham khảo.
+
+<LuuY tieu_de="hội tụ theo chuẩn L² không phải hội tụ từng điểm">
+
+$\|f - S_N\|_2 \to 0$ không bảo đảm $S_N(x) \to f(x)$ tại mọi $x$. Tại điểm nhảy của hàm liên tục từng khúc, $S_N$ hội tụ về **trung bình** hai giới hạn một phía; gần điểm nhảy, $S_N$ vọt lố khoảng 9% độ lớn bước nhảy với mọi $N$ (hiện tượng Gibbs, thấy rõ trên minh hoạ). Với hàm trơn và tuần hoàn, hệ số giảm nhanh và hội tụ là đều.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="chuỗi Fourier của f(x) = x và tổng Σ1/k²">
+
+Tìm chuỗi Fourier của $f(x) = x$ trên $[-\pi, \pi]$, rồi dùng Parseval tính $\sum_{k \ge 1}\frac1{k^2}$.
+
+**Bước 1 ($a_k$).** $x\cos kx$ là hàm lẻ nên $a_k = 0$ với mọi $k \ge 0$.
+
+**Bước 2 ($b_k$).** Tích phân từng phần: $\int_{-\pi}^{\pi}x\sin kx\,dx = \Big[-\frac{x\cos kx}{k}\Big]_{-\pi}^{\pi} + \frac1k\int_{-\pi}^{\pi}\cos kx\,dx = -\frac{2\pi\cos k\pi}{k} = \frac{2\pi(-1)^{k+1}}{k}$. Vậy $b_k = \frac{2(-1)^{k+1}}{k}$, và
+
+$$
+x = 2\Big(\sin x - \frac{\sin 2x}{2} + \frac{\sin 3x}{3} - \cdots\Big) \quad\text{(theo chuẩn L²)}.
+$$
+
+**Bước 3 (Parseval).** $\frac1\pi\int_{-\pi}^{\pi}x^2\,dx = \frac1\pi\cdot\frac{2\pi^3}{3} = \frac{2\pi^2}{3}$, còn $\sum b_k^2 = \sum\frac{4}{k^2}$. Vậy $\sum_{k=1}^\infty\frac1{k^2} = \frac{\pi^2}{6}$.
+
+**Kiểm tra trên minh hoạ.** Chọn răng cưa: $b_1 = 2$, $b_2 = -1$, $b_3 \approx 0{,}667$.
+
+</ViDu>
+
+<ViDu tieu_de="sóng vuông và sai số của một số hạng">
+
+Với $f(x) = \operatorname{sign}(x)$ trên $[-\pi, \pi]$, tìm các hệ số và tính $\|f - S_1\|_2^2$.
+
+**Bước 1.** $f$ lẻ nên $a_k = 0$. $b_k = \frac2\pi\int_0^\pi\sin kx\,dx = \frac{2}{\pi k}(1 - \cos k\pi)$: bằng $\frac{4}{\pi k}$ khi $k$ lẻ, $0$ khi $k$ chẵn.
+
+**Bước 2.** $\|f\|^2 = \int_{-\pi}^{\pi}1\,dx = 2\pi$; $\|S_1\|^2 = b_1^2\|\sin x\|^2 = \frac{16}{\pi^2}\cdot\pi = \frac{16}{\pi}$.
+
+**Bước 3.** Theo Pythagore, $\|f - S_1\|^2 = 2\pi - \frac{16}{\pi} \approx 6{,}283 - 5{,}093 = 1{,}190$: chỉ một số hạng đã giữ được khoảng 81% năng lượng.
+
+**Bước 4 (Parseval).** $2 = \frac1\pi\cdot 2\pi = \sum_{k \text{ lẻ}}\frac{16}{\pi^2k^2}$, suy ra $\sum_{k \text{ lẻ}}\frac1{k^2} = \frac{\pi^2}{8}$ (khớp với Ví dụ 1: tổng các số hạng chẵn là $\frac14\cdot\frac{\pi^2}{6}$, và $\frac{\pi^2}{6} - \frac{\pi^2}{24} = \frac{\pi^2}{8}$).
+
+</ViDu>
+
+<ViDu tieu_de="hệ trực chuẩn chưa đầy đủ">
+
+Trong $L^2[-\pi, \pi]$, hệ $\frac{\sin kx}{\sqrt\pi}$, $k \ge 1$, là trực chuẩn. Chứng tỏ nó không đầy đủ.
+
+**Bước 1.** $\cos x \ne 0$ nhưng $\langle\cos x, \sin kx\rangle = 0$ với mọi $k$ (bảng trực giao ở trên). Điều kiện (2) sai.
+
+**Bước 2 (Parseval hỏng).** Với $f = \cos x$: $\sum\langle f, e_k\rangle^2 = 0 < \|f\|^2 = \pi$. Chỉ có Bessel (bất đẳng thức), không có Parseval.
+
+**Bước 3 (chuỗi hội tụ về đâu).** Với $f$ bất kỳ, $\sum\langle f, e_k\rangle e_k = \sum b_k\sin kx$ hội tụ về hình chiếu của $f$ lên bao đóng của $\operatorname{span}\{\sin kx\}$, tức (hoá ra) **phần lẻ** $\frac{f(x) - f(-x)}{2}$. Hệ sin chỉ đầy đủ trong không gian các hàm lẻ.
+
+</ViDu>
+
+<ViDu tieu_de="khai triển Legendre của |x|">
+
+Theo bài trước, hình chiếu của $|x|$ lên đa thức bậc $\le 2$ trong $L^2[-1, 1]$ là $\frac12P_0 + \frac58P_2$. Kiểm tra Bessel và tính phần năng lượng còn thiếu.
+
+**Bước 1.** $\|P_k\|^2 = \frac{2}{2k+1}$: $\|P_0\|^2 = 2$, $\|P_2\|^2 = \frac25$.
+
+**Bước 2.** Năng lượng của hình chiếu: $\big(\frac12\big)^2\cdot 2 + \big(\frac58\big)^2\cdot\frac25 = \frac12 + \frac{5}{32} = \frac{21}{32} = 0{,}65625$.
+
+**Bước 3.** $\|\,|x|\,\|^2 = \int_{-1}^1x^2\,dx = \frac23 \approx 0{,}66667 \ge 0{,}65625$ (Bessel). Phần thiếu $\frac23 - \frac{21}{32} = \frac{1}{96} \approx 0{,}0104$ là bình phương sai số của xấp xỉ bậc 2; đa thức Legendre cũng đầy đủ trong $L^2[-1, 1]$, nên phần thiếu về 0 khi bậc tăng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính hệ số Fourier $b_1$ của $f(x) = x$ trên $[-\pi, \pi]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $b_1 = \frac1\pi\int_{-\pi}^{\pi}x\sin x\,dx = \frac2\pi\int_0^\pi x\sin x\,dx$ (hàm chẵn).
+
+**Bước 2.** $\int_0^\pi x\sin x\,dx = [-x\cos x + \sin x]_0^\pi = \pi$. Vậy $b_1 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\|\cos 3x\|^2$ trong $L^2[-\pi, \pi]$.
+
+<DapSo gia_tri="pi" />
+
+<LoiGiai>
+
+**Bước 1.** $\cos^23x = \frac{1 + \cos 6x}{2}$.
+
+**Bước 2.** $\int_{-\pi}^{\pi}\frac{1 + \cos 6x}{2}\,dx = \pi + 0 = \pi$. Vì thế hàm chuẩn hoá là $\frac{\cos 3x}{\sqrt\pi}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $a_0$ của $f(x) = |x|$ trên $[-\pi, \pi]$.
+
+<DapSo gia_tri="pi" />
+
+<LoiGiai>
+
+**Bước 1.** $a_0 = \frac1\pi\int_{-\pi}^{\pi}|x|\,dx = \frac2\pi\int_0^\pi x\,dx = \frac2\pi\cdot\frac{\pi^2}{2} = \pi$.
+
+**Bước 2 (ý nghĩa).** Số hạng hằng của chuỗi là $\frac{a_0}{2} = \frac\pi2$, đúng bằng giá trị trung bình của $|x|$ trên $[-\pi, \pi]$: hình chiếu lên hằng số là trung bình.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $a_1$ của $f(x) = |x|$ trên $[-\pi, \pi]$.
+
+<DapSo gia_tri="-4/pi" />
+
+<LoiGiai>
+
+**Bước 1.** $|x|\cos kx$ chẵn: $a_k = \frac2\pi\int_0^\pi x\cos kx\,dx$.
+
+**Bước 2.** Từng phần: $\int_0^\pi x\cos kx\,dx = \Big[\frac{x\sin kx}{k}\Big]_0^\pi + \Big[\frac{\cos kx}{k^2}\Big]_0^\pi = \frac{(-1)^k - 1}{k^2}$.
+
+**Bước 3.** $a_k = \frac{2((-1)^k - 1)}{\pi k^2}$: bằng $-\frac{4}{\pi k^2}$ khi $k$ lẻ, $0$ khi $k$ chẵn ($k \ge 1$). Với $k = 1$: $a_1 = -\frac4\pi \approx -1{,}273$. ($b_k = 0$ vì $f$ chẵn.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Dùng chuỗi Fourier của $|x|$ (Bài tập 3, 4) và đẳng thức Parseval, tính $\sum_{k \text{ lẻ}}\frac{1}{k^4} = 1 + \frac1{3^4} + \frac1{5^4} + \cdots$.
+
+<DapSo gia_tri="pi^4/96" />
+
+<LoiGiai>
+
+**Bước 1 (vế trái Parseval).** $\frac1\pi\int_{-\pi}^{\pi}x^2\,dx = \frac{2\pi^2}{3}$.
+
+**Bước 2 (vế phải).** $\frac{a_0^2}{2} = \frac{\pi^2}{2}$, $a_k^2 = \frac{16}{\pi^2k^4}$ với $k$ lẻ, các hệ số khác bằng 0.
+
+**Bước 3.** $\frac{2\pi^2}{3} = \frac{\pi^2}{2} + \frac{16}{\pi^2}\sum_{k \text{ lẻ}}\frac1{k^4}$, nên $\sum_{k \text{ lẻ}}\frac1{k^4} = \frac{\pi^2}{16}\Big(\frac{2\pi^2}{3} - \frac{\pi^2}{2}\Big) = \frac{\pi^2}{16}\cdot\frac{\pi^2}{6} = \frac{\pi^4}{96}$.
+
+**Kiểm tra bằng số.** $\frac{\pi^4}{96} \approx 1{,}01468$; $1 + \frac1{81} + \frac1{625} + \frac1{2401} \approx 1{,}01436$, phần còn lại rất nhỏ. (Suy ra thêm $\sum_{k \ge 1}\frac1{k^4} = \frac{16}{15}\cdot\frac{\pi^4}{96} = \frac{\pi^4}{90}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh trong mọi không gian Hilbert vô hạn chiều, hình cầu đơn vị đóng không compact: có dãy trong hình cầu không có dãy con hội tụ.
+
+<LoiGiai>
+
+**Bước 1 (một hệ trực chuẩn vô hạn).** $H$ vô hạn chiều nên có dãy vectơ độc lập tuyến tính $v_1, v_2, \ldots$; Gram–Schmidt cho hệ trực chuẩn $e_1, e_2, \ldots$ (mỗi bước chỉ dùng hữu hạn vectơ).
+
+**Bước 2.** Với $j \ne k$: $\|e_j - e_k\|^2 = \|e_j\|^2 + \|e_k\|^2 = 2$ (Pythagore), nên $\|e_j - e_k\| = \sqrt2$.
+
+**Bước 3.** Mọi dãy con của $(e_k)$ có hai số hạng bất kỳ cách nhau $\sqrt2$, không là dãy Cauchy, nên không hội tụ. Vậy hình cầu đơn vị không compact (dù đóng và bị chặn).
+
+**Nhận xét.** Theo Bessel $\langle x, e_k\rangle \to 0$ với mọi $x$: dãy $(e_k)$ "hội tụ yếu" về 0 mà không hội tụ theo chuẩn. Đây là khác biệt cốt lõi giữa hữu hạn và vô hạn chiều, và là lý do các bài toán tối ưu trong không gian hàm cần thêm giả thiết (lồi, điều chuẩn) để có nghiệm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f \in L^2[-\pi, \pi]$ và $T$ là đa thức lượng giác bậc $\le N$ bất kỳ. Chứng minh $\|f - T\|^2 = \|f - S_N\|^2 + \|S_N - T\|^2$, và suy ra $S_N$ là xấp xỉ tốt nhất.
+
+<LoiGiai>
+
+**Bước 1.** Gọi $M_N$ là không gian các đa thức lượng giác bậc $\le N$ (hữu hạn chiều, đóng). $S_N = P_{M_N}f$ theo nhận xét sau định nghĩa hệ số Fourier, nên $f - S_N \perp M_N$.
+
+**Bước 2.** $f - T = (f - S_N) + (S_N - T)$ với $S_N - T \in M_N$, nên hai số hạng trực giao. Pythagore cho đẳng thức cần chứng minh.
+
+**Bước 3.** Do đó $\|f - T\| \ge \|f - S_N\|$, dấu bằng khi và chỉ khi $T = S_N$. Các hệ số Fourier không phụ thuộc $N$: thêm tần số mới không làm thay đổi các hệ số cũ, khác với bình phương tối thiểu theo cơ sở không trực giao.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $(e_k)$ trực chuẩn trong $H$. Chứng minh với mọi $x, y \in H$: $\sum_k|\langle x, e_k\rangle\langle y, e_k\rangle| \le \|x\|\,\|y\|$, và nếu hệ đầy đủ thì $\langle x, y\rangle = \sum_k\langle x, e_k\rangle\langle y, e_k\rangle$.
+
+<LoiGiai>
+
+**Bước 1 (bất đẳng thức).** Cauchy–Schwarz cho chuỗi số rồi Bessel: $\sum|\langle x, e_k\rangle\langle y, e_k\rangle| \le \big(\sum\langle x, e_k\rangle^2\big)^{1/2}\big(\sum\langle y, e_k\rangle^2\big)^{1/2} \le \|x\|\,\|y\|$.
+
+**Bước 2 (đẳng thức khi đầy đủ).** Đặt $x_n = \sum_{k \le n}\langle x, e_k\rangle e_k$, $y_n$ tương tự. Theo điều kiện (3), $x_n \to x$, $y_n \to y$. Tính trực tiếp nhờ trực chuẩn: $\langle x_n, y_n\rangle = \sum_{k \le n}\langle x, e_k\rangle\langle y, e_k\rangle$.
+
+**Bước 3.** Tích vô hướng liên tục, cho $n \to \infty$: $\langle x, y\rangle = \sum_k\langle x, e_k\rangle\langle y, e_k\rangle$ (chuỗi hội tụ tuyệt đối theo Bước 1). Đây là Parseval dạng tích vô hướng; với $x = y$ trở về Parseval.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $(e_k)_{k \ge 1}$ là cơ sở trực chuẩn của $H$. Chứng minh ánh xạ $U : H \to \ell^2$, $Ux = (\langle x, e_k\rangle)_{k \ge 1}$, là song ánh tuyến tính và bảo toàn tích vô hướng.
+
+<LoiGiai>
+
+**Bước 1 (xác định, tuyến tính).** Theo Bessel, $\sum\langle x, e_k\rangle^2 \le \|x\|^2 < \infty$, nên $Ux \in \ell^2$. Tích vô hướng tuyến tính theo $x$, nên $U$ tuyến tính.
+
+**Bước 2 (bảo toàn tích vô hướng).** Theo Bài tập 8, $\langle Ux, Uy\rangle_{\ell^2} = \sum\langle x, e_k\rangle\langle y, e_k\rangle = \langle x, y\rangle$. Đặc biệt $\|Ux\| = \|x\|$.
+
+**Bước 3 (đơn ánh).** $Ux = 0 \Rightarrow \|x\| = \|Ux\| = 0$.
+
+**Bước 4 (toàn ánh: Riesz–Fischer).** Cho $c = (c_k) \in \ell^2$. Theo định lý về chuỗi theo hệ trực chuẩn, $\sum c_ke_k$ hội tụ tới một $x \in H$ với $\langle x, e_k\rangle = c_k$, tức $Ux = c$.
+
+**Kết luận.** $U$ là đẳng cấu Hilbert. Trong thực hành, đó là lý do làm việc với "vectơ hệ số" thay cho hàm: tích vô hướng, khoảng cách, phép chiếu đều tính trên dãy hệ số như trong $\mathbb{R}^n$, chỉ là vô hạn toạ độ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hệ số chuẩn hoá">
+
+Hệ $1, \cos kx, \sin kx$ trực giao nhưng **không** trực chuẩn: $\|\cos kx\|^2 = \pi$, $\|1\|^2 = 2\pi$. Vì vậy công thức có $\frac1\pi$ trong $a_k, b_k$ và $\frac{a_0}{2}$ (không phải $a_0$) trong $S_N$. Dùng công thức $\sum\langle f, e_k\rangle e_k$ với các hàm chưa chuẩn hoá sẽ sai hệ số.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm Bessel với Parseval">
+
+Bessel ($\le$) đúng với **mọi** hệ trực chuẩn; Parseval ($=$) chỉ đúng khi hệ **đầy đủ**. Hệ $\{\sin kx\}$ trên $[-\pi, \pi]$ cho $\cos x$ có tổng hệ số bằng 0 (Ví dụ 3).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ chuỗi Fourier hội tụ tại mọi điểm về f">
+
+Định lý ở đây là hội tụ theo chuẩn L². Tại điểm nhảy, $S_N(x)$ tiến về trung bình hai giới hạn một phía; gần điểm nhảy có vọt lố Gibbs không mất đi. Muốn hội tụ đều cần $f$ đủ trơn và tuần hoàn.
+
+</SaiLam>
+
+<SaiLam tieu_de="đổi cơ sở trực chuẩn mà giữ hệ số cũ">
+
+Hệ số Fourier phụ thuộc hệ trực chuẩn. Ưu điểm "thêm phần tử không làm đổi hệ số cũ" chỉ có khi các phần tử thêm vào trực giao với các phần tử cũ; với cơ sở không trực giao (như $1, x, x^2$) phải giải lại phương trình chuẩn.
+
+</SaiLam>

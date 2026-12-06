@@ -1,0 +1,32 @@
+---
+bai: [giai-tich-ham/khong-gian-hilbert/khong-gian-hilbert]
+muc: thong-hieu
+diem: 2.5
+nguon_noi_bo: giai-tich-ham-de-ck-1
+---
+
+Trong không gian Hilbert $L^2\big([0, \frac\pi2], \mathbb{R}\big)$, cho $f(x) = \sin x$ và $g(x) = \cos x$, $0 \le x \le \frac\pi2$.
+
+(a) Tính $\|f\|_{L^2}$, $\|g\|_{L^2}$, $\langle f, g\rangle_{L^2}$, $P_{\langle g\rangle}f$.
+
+(b) Tìm một hàm $h \ne 0$, $h \in L^2\big([0, \frac\pi2], \mathbb{R}\big)$ sao cho $h \perp g$.
+
+<LoiGiai>
+
+Tích vô hướng $\langle u, v\rangle = \int_0^{\pi/2} u(x)v(x)\,dx$; $P_{\langle g\rangle}$ là phép chiếu trực giao lên không gian con $\operatorname{span}\{g\}$.
+
+**(a) Bước 1.** $\|f\|^2 = \int_0^{\pi/2}\sin^2x\,dx = \int_0^{\pi/2}\frac{1 - \cos 2x}{2}\,dx = \frac\pi4$, nên $\|f\| = \frac{\sqrt\pi}{2}$.
+
+**Bước 2.** $\|g\|^2 = \int_0^{\pi/2}\cos^2x\,dx = \int_0^{\pi/2}\frac{1 + \cos 2x}{2}\,dx = \frac\pi4$, nên $\|g\| = \frac{\sqrt\pi}{2}$.
+
+**Bước 3.** $\langle f, g\rangle = \int_0^{\pi/2}\sin x\cos x\,dx = \Big[\frac{\sin^2x}{2}\Big]_0^{\pi/2} = \frac12$.
+
+**Bước 4 (hình chiếu lên đường thẳng).** $P_{\langle g\rangle}f = \frac{\langle f, g\rangle}{\|g\|^2}\,g = \frac{1/2}{\pi/4}\cos x = \frac2\pi\cos x$.
+
+**(b) Bước 5.** Lấy phần dư $h = f - P_{\langle g\rangle}f$, tức $h(x) = \sin x - \frac2\pi\cos x$. Theo định lý chiếu $h \perp g$; kiểm tra trực tiếp: $\langle h, g\rangle = \frac12 - \frac2\pi \cdot \frac\pi4 = 0$.
+
+**Bước 6 ($h \ne 0$).** $h(\frac\pi2) = 1 \ne 0$ và $h$ liên tục, nên $h$ khác 0 trên một khoảng, khác phần tử không của $L^2$.
+
+**Nhận xét.** Câu b) có nhiều đáp án: mọi hàm khác 0 trong phần bù trực giao của $g$, chẳng hạn $h(x) = \sin x - \frac2\pi\cos x$ ở trên, hay $h(x) = x - c$ với $c = \frac{\int_0^{\pi/2} x\cos x\,dx}{\int_0^{\pi/2}\cos x\,dx} = \frac\pi2 - 1$. Lấy phần dư của phép chiếu luôn cho một đáp án và tận dụng câu a).
+
+</LoiGiai>
