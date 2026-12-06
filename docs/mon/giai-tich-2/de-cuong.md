@@ -47,10 +47,10 @@ Thành phần tương tác riêng của môn: `src/components/tuong-tac/giai-tic
 
 | Bài (id) | Khái niệm | Phụ thuộc | Minh hoạ tương tác |
 |---|---|---|---|
-| `tich-phan-kep` Tích phân kép và định lý Fubini | tổng Riemann hai chiều, hàm khả tích, tính chất, miền loại 1/loại 2, Fubini, đổi thứ tự lấy tích phân | gt1 định lý cơ bản | `TongRiemann2D`: các cột hộp dưới mặt, tăng độ mịn lưới, so tổng với giá trị đúng; quét lát dọc/ngang để đọc cận |
-| `doi-bien-tich-phan-boi` Đổi biến trong tích phân kép và toạ độ cực | phép đổi biến, Jacobian, $dx\,dy = \lvert J\rvert\,du\,dv$, toạ độ cực, đổi biến kiểu $u = y/x$, $v = x/y^2$ | tích phân kép, hàm hợp, định thức | `BienDangLuoi`: lưới chữ nhật $(u,v)$ biến dạng qua phép đổi biến, diện tích ô ≈ $\lvert J\rvert \Delta u \Delta v$ |
-| `tich-phan-boi-ba` Tích phân bội ba, toạ độ trụ và toạ độ cầu | tích phân bội ba, Fubini, toạ độ trụ (Jacobian $r$), toạ độ cầu (Jacobian $\rho^2\sin\theta$) | đổi biến | `LatCatVatThe`: cắt vật thể giữa hai mặt theo $z$, cộng dồn thể tích |
-| `ung-dung-tich-phan-boi` Ứng dụng | diện tích, thể tích, khối lượng, trọng tâm, mômen quán tính, giá trị trung bình (mật độ dân số trung bình) | bội ba, gt1 ứng dụng tích phân | dùng lại `TongRiemann2D` với hàm mật độ |
+| `tich-phan-kep` Tích phân kép và định lý Fubini | tổng Riemann hai chiều, hàm khả tích, tính chất, miền loại 1/loại 2, Fubini, đổi thứ tự lấy tích phân | gt1 định lý cơ bản | `TongRiemann2D`: các cột hộp dưới mặt, tăng độ mịn lưới, so tổng với giá trị đúng; `ThuTuTichPhan`: quét lát dọc/ngang để đọc cận, đồ thị diện tích lát $A(t)$ |
+| `doi-bien-tich-phan-boi` Đổi biến trong tích phân kép và toạ độ cực | phép đổi biến, Jacobian, $dx\,dy = \lvert J\rvert\,du\,dv$, toạ độ cực, đổi biến kiểu $u = y/x$, $v = x/y^2$ | tích phân kép, hàm hợp, định thức | `BienDangLuoi`: lưới chữ nhật $(u,v)$ biến dạng qua phép đổi biến, diện tích ô ≈ $\lvert J\rvert \Delta u \Delta v$; `ChuanHoaGauss`: kẹp hình vuông giữa hai hình tròn để tính $\int e^{-x^2}dx = \sqrt\pi$ |
+| `tich-phan-boi-ba` Tích phân bội ba, toạ độ trụ và toạ độ cầu | tích phân bội ba, Fubini, toạ độ trụ (Jacobian $r$), toạ độ cầu (Jacobian $\rho^2\sin\theta$) | đổi biến | `LatCatVatThe`: cắt vật thể giữa hai mặt theo lát ngang $z$ hoặc ống trụ $r$, cộng dồn khối lượng |
+| `ung-dung-tich-phan-boi` Ứng dụng | diện tích, thể tích, khối lượng, trọng tâm, mômen quán tính, giá trị trung bình (mật độ dân số trung bình) | bội ba, gt1 ứng dụng tích phân | dùng lại `TongRiemann2D` (`che_do="khoi-luong"`): khối lượng và trọng tâm bản phẳng |
 
 ## Chương 5. Trường vectơ, tích phân đường và tích phân mặt (độ khó 3)
 

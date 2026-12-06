@@ -98,7 +98,7 @@ export default function BienDangLuoi({
           </p>
           <p>
             {Number.isNaN(tiSo)
-              ? 'Tại đây J = 0: phép đổi biến "ép bẹp" ô (như r = 0 trong toạ độ cực); một tập có diện tích 0 như vậy không ảnh hưởng tới tích phân.'
+              ? `Tại góc ô J = 0: cạnh ${P.tenU} = 0 của ô bị ép thành một điểm (ảnh của ô vẫn có diện tích dương), nên không so được với |J| tại góc; dời ô ra xa ${P.tenU} = 0 để thấy tỉ số. Tập J = 0 có diện tích 0, không ảnh hưởng tới tích phân.`
               : Math.abs(tiSo - 1) < 0.01
                 ? 'Tỉ số gần 1: với ô nhỏ, dx dy ≈ |J| du dv.'
                 : 'Thu nhỏ h: tỉ số tiến về 1, đó là nội dung của công thức dx dy = |J| du dv.'}

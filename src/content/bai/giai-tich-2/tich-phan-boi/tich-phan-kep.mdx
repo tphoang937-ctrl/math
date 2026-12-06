@@ -68,7 +68,7 @@ Cho $D$ bị chặn, nằm trong một hình chữ nhật $R$, và $f$ xác đ�
 
 </DinhLy>
 
-*Ý chính của 1.* Hàm liên tục trên tập compact thì liên tục đều: với $\varepsilon > 0$ có $\delta$ để hai điểm cách nhau dưới $\delta$ thì giá trị lệch dưới $\varepsilon$. Khi $\lambda \lt \delta$, trên mỗi ô $\sup f - \inf f \le \varepsilon$, nên tổng trên và tổng dưới Darboux lệch nhau không quá $\varepsilon \cdot \text{diện tích}(R)$, giống hệt chứng minh ở một biến.
+*Ý chính của 1.* Hàm liên tục trên tập compact thì liên tục đều: với $\varepsilon > 0$ có $\delta$ để hai điểm cách nhau dưới $\delta$ thì giá trị lệch dưới $\varepsilon$. Khi $\lambda \lt \delta$, trên mỗi ô $\sup f - \inf f \le \varepsilon$, nên tổng trên và tổng dưới Darboux lệch nhau không quá $\varepsilon \cdot S(R)$ ($S(R)$ là diện tích của $R$), giống hệt chứng minh ở một biến.
 
 <TinhChat tieu_de="của tích phân kép">
 
@@ -121,9 +121,16 @@ $$
 
 Cho $f$ liên tục trên $D$.
 
+Nếu $D$ là miền loại 1 thì
+
 $$
-D \text{ loại 1: } \iint_D f\,dA = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y)\,dy \right) dx, \qquad
-D \text{ loại 2: } \iint_D f\,dA = \int_c^d \left( \int_{\psi_1(y)}^{\psi_2(y)} f(x, y)\,dx \right) dy.
+\iint_D f\,dA = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y)\,dy \right) dx.
+$$
+
+Nếu $D$ là miền loại 2 thì
+
+$$
+\iint_D f\,dA = \int_c^d \left( \int_{\psi_1(y)}^{\psi_2(y)} f(x, y)\,dx \right) dy.
 $$
 
 </DinhLy>
