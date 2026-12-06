@@ -44,5 +44,8 @@
   },
   "engines": {
     "node": ">=22.18"
+  },
+  "overrides": {
+    "katex": "$katex"
   }
 }
