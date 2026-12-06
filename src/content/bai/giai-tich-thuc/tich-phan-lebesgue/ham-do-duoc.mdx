@@ -1,0 +1,339 @@
+---
+mo_ta: Hàm đo được (nghịch ảnh của nửa đường là tập đo được), các phép toán và giới hạn của hàm đo được, hàm đơn giản và định lý xấp xỉ bằng dãy hàm đơn giản tăng; biến ngẫu nhiên là hàm đo được.
+thoi_luong: 80
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 11, mục Measurable Functions và Simple Functions (11.13–11.20)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương về hàm đo được (chưa đối chiếu)"
+cap_nhat: 2026-12-07
+---
+
+import XapXiDonGian from '../../../../components/tuong-tac/giai-tich-thuc/XapXiDonGian.astro';
+
+## Trực giác
+
+Muốn tích phân một hàm $f$ theo độ đo $\mu$, Lebesgue đề nghị **chia trục tung**: với mỗi mức $y$, đo "độ lớn" của tập
+$\{x : f(x) > y\}$ rồi cộng lại. Cách đó chỉ chạy được nếu các tập $\{f > y\}$ **đo được**. Hàm có tính chất này gọi là
+**hàm đo được**. Đó là toàn bộ ý nghĩa của định nghĩa: không đòi liên tục, không đòi trơn, chỉ đòi các tập mức nằm trong
+σ-đại số.
+
+Trong xác suất, một **biến ngẫu nhiên** $X$ trên $(\Omega, \mathcal{F}, P)$ chính là một hàm đo được $\Omega \to \mathbb{R}$:
+điều kiện đo được bảo đảm mọi câu hỏi kiểu "$P(X \le a)$ bằng bao nhiêu" đều có nghĩa (xem
+<LienKetBai id="xac-suat/bien-ngau-nhien-roi-rac/bien-ngau-nhien-roi-rac" />). Một mô hình học máy $h_\theta(x)$ ghép với dữ liệu
+ngẫu nhiên cho hàm mất mát $\ell(h_\theta(X), Y)$; nó là biến ngẫu nhiên vì hợp của hàm liên tục với hàm đo được là đo được.
+
+## Minh hoạ tương tác
+
+Chọn hàm và tăng độ mịn $n$. Đường đậm là hàm đơn giản $\varphi_n$: mỗi điểm $x$ được hạ xuống mức gần nhất **dưới** $f(x)$ trên
+lưới mức cách nhau $1/2^n$ (các vạch ngang mờ). Quan sát: $\varphi_n$ chỉ có hữu hạn giá trị, luôn nằm dưới $f$, tăng dần theo $n$, và bám sát $f$
+với sai số không quá $1/2^n$.
+
+<XapXiDonGian />
+
+## Định nghĩa
+
+### Hàm đo được
+
+<DinhNghia tieu_de="hàm đo được">
+
+Cho không gian đo được $(X, \mathcal{M})$. Hàm $f: X \to \overline{\mathbb{R}} = [-\infty; +\infty]$ là **đo được** (theo $\mathcal{M}$) nếu
+$\{x \in X : f(x) > a\} \in \mathcal{M}$ với mọi $a \in \mathbb{R}$. Khi $X = \mathbb{R}$, $\mathcal{M} = \mathcal{B}(\mathbb{R})$ ta nói **đo được Borel**;
+với $\mathcal{M} = \mathcal{L}$, **đo được Lebesgue**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các điều kiện tương đương">
+
+Với $f: X \to \mathbb{R}$, các điều sau tương đương:
+
+1. $\{f > a\} \in \mathcal{M}$ với mọi $a$;
+2. $\{f \ge a\} \in \mathcal{M}$ với mọi $a$;
+3. $\{f < a\} \in \mathcal{M}$ với mọi $a$;
+4. $\{f \le a\} \in \mathcal{M}$ với mọi $a$;
+5. $f^{-1}(B) \in \mathcal{M}$ với mọi tập Borel $B \subset \mathbb{R}$.
+
+</DinhLy>
+
+**Chứng minh.** (1 ⇒ 2) $\{f \ge a\} = \bigcap_{n} \left\{f > a - \tfrac1n\right\}$. (2 ⇒ 3) $\{f < a\} = X \setminus \{f \ge a\}$.
+(3 ⇒ 4) $\{f \le a\} = \bigcap_n \left\{f < a + \tfrac1n\right\}$. (4 ⇒ 1) $\{f > a\} = X \setminus \{f \le a\}$.
+
+(1 ⇒ 5) Họ $\mathcal{A} = \{B \subset \mathbb{R} : f^{-1}(B) \in \mathcal{M}\}$ là σ-đại số, vì nghịch ảnh giữ phần bù và hợp:
+$f^{-1}(\mathbb{R} \setminus B) = X \setminus f^{-1}(B)$, $f^{-1}\left(\bigcup B_n\right) = \bigcup f^{-1}(B_n)$. Theo (1)–(4), $\mathcal{A}$ chứa mọi
+$(a; +\infty)$, $(-\infty; b)$, do đó mọi khoảng mở $(a; b)$, rồi mọi tập mở (hợp đếm được các khoảng mở có đầu mút hữu tỷ). Vậy $\mathcal{A} \supset \mathcal{B}(\mathbb{R})$.
+(5 ⇒ 1) $(a; +\infty)$ là tập Borel.
+
+<CongThuc tieu_de="hàm đo được hay gặp">
+
+- hàm chỉ thị $\mathbf{1}_A$ (bằng $1$ trên $A$, $0$ ngoài $A$): đo được khi và chỉ khi $A \in \mathcal{M}$
+- hàm liên tục $f: \mathbb{R} \to \mathbb{R}$: đo được Borel (vì $\{f > a\}$ mở)
+- hàm đơn điệu trên $\mathbb{R}$: đo được Borel (vì $\{f > a\}$ là một nửa đường)
+- hàm bằng hàm đo được hầu khắp nơi, với độ đo đủ như Lebesgue: đo được
+
+</CongThuc>
+
+### Phép toán và giới hạn
+
+<DinhLy tieu_de="phép toán trên hàm đo được">
+
+Nếu $f, g: X \to \mathbb{R}$ đo được và $c \in \mathbb{R}$ thì $cf$, $f + g$, $fg$, $\max(f, g)$, $\min(f, g)$, $|f|$ đo được. Nếu $\varphi: \mathbb{R} \to \mathbb{R}$
+liên tục thì $\varphi \circ f$ đo được.
+
+</DinhLy>
+
+**Chứng minh.** *Tổng.* $f(x) + g(x) > a \iff f(x) > a - g(x) \iff$ có số hữu tỷ $q$ với $f(x) > q > a - g(x)$ (vì $\mathbb{Q}$ trù mật). Vậy
+$\{f + g > a\} = \bigcup_{q \in \mathbb{Q}} \big(\{f > q\} \cap \{g > a - q\}\big)$, hợp **đếm được** các tập đo được.
+*Hợp với hàm liên tục.* $(\varphi \circ f)^{-1}((a; +\infty)) = f^{-1}\big(\varphi^{-1}((a; +\infty))\big)$, trong đó $\varphi^{-1}((a; +\infty))$ mở nên Borel; dùng điều kiện 5.
+*Tích.* $fg = \tfrac14\left((f + g)^2 - (f - g)^2\right)$, dùng tổng và $\varphi(t) = t^2$. *Max, min:* $\{\max(f, g) > a\} = \{f > a\} \cup \{g > a\}$,
+$\min(f, g) = -\max(-f, -g)$. $|f| = \varphi \circ f$ với $\varphi(t) = |t|$.
+
+<DinhLy tieu_de="giới hạn của dãy hàm đo được">
+
+Nếu $f_n: X \to \overline{\mathbb{R}}$ đo được với mọi $n$ thì $\sup_n f_n$, $\inf_n f_n$, $\limsup_n f_n$, $\liminf_n f_n$ đo được. Đặc biệt nếu
+$f_n(x) \to f(x)$ tại mọi $x$ thì $f$ đo được.
+
+</DinhLy>
+
+**Chứng minh.** $\sup_n f_n(x) > a \iff$ có $n$ với $f_n(x) > a$, nên $\left\{\sup_n f_n > a\right\} = \bigcup_n \{f_n > a\}$. $\inf_n f_n = -\sup_n(-f_n)$.
+$\limsup f_n = \inf_{m} \sup_{n \ge m} f_n$, $\liminf f_n = \sup_m \inf_{n \ge m} f_n$. Khi dãy hội tụ, $f = \limsup f_n$.
+
+Đây là điểm mạnh so với hàm liên tục: giới hạn từng điểm của dãy hàm liên tục có thể không liên tục ($x^n$ trên $[0; 1]$), nhưng luôn đo được.
+
+### Hàm đơn giản và định lý xấp xỉ
+
+<DinhNghia tieu_de="hàm đơn giản">
+
+Hàm $s: X \to \mathbb{R}$ đo được và chỉ nhận **hữu hạn** giá trị gọi là **hàm đơn giản**. Nếu các giá trị khác nhau là $c_1, \dots, c_m$ và
+$A_i = \{s = c_i\}$ thì các $A_i \in \mathcal{M}$ rời nhau, phủ $X$, và $s = \sum_{i=1}^m c_i \mathbf{1}_{A_i}$ (dạng chính tắc).
+
+</DinhNghia>
+
+<DinhLy tieu_de="xấp xỉ bằng hàm đơn giản">
+
+Cho $f: X \to [0; +\infty]$ đo được. Đặt
+
+$$
+\varphi_n = \min\left(n,\ \frac{\lfloor 2^n f \rfloor}{2^n}\right) \quad (\varphi_n = n \text{ tại nơi } f = +\infty) .
+$$
+
+Khi đó mỗi $\varphi_n$ là hàm đơn giản, $0 \le \varphi_1 \le \varphi_2 \le \dots \le f$, và $\varphi_n(x) \to f(x)$ tại mọi $x$. Nếu $f$ bị chặn thì hội tụ đều.
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. *Đơn giản.* $\varphi_n$ nhận các giá trị $k/2^n$, $0 \le k \le n2^n$. Với $k < n2^n$: $\{\varphi_n = k/2^n\} = f^{-1}\left(\left[\tfrac{k}{2^n}; \tfrac{k+1}{2^n}\right)\right)$; còn $\{\varphi_n = n\} = \{f \ge n\}$. Các tập này đo được.
+2. *Tăng.* Với $t \ge 0$: $\lfloor 2^{n+1} t \rfloor \ge 2\lfloor 2^n t \rfloor$, nên $\frac{\lfloor 2^{n+1} t\rfloor}{2^{n+1}} \ge \frac{\lfloor 2^n t\rfloor}{2^n}$; kết hợp $n + 1 > n$ và tính đơn điệu của $\min$.
+3. *Hội tụ.* Nếu $f(x) < \infty$, với $n \ge f(x)$: $0 \le f(x) - \varphi_n(x) < 2^{-n} \to 0$. Nếu $f(x) = +\infty$ thì $\varphi_n(x) = n \to +\infty$. Nếu $f \le M$ thì với mọi $n \ge M$, sai số $< 2^{-n}$ đều theo $x$.
+
+Định lý này là cầu nối: mọi khẳng định về tích phân sẽ được chứng minh trước cho hàm đơn giản, rồi chuyển sang hàm đo được qua giới hạn.
+
+### Biến ngẫu nhiên và phân phối
+
+<DinhNghia tieu_de="biến ngẫu nhiên, phân phối">
+
+Trên không gian xác suất $(\Omega, \mathcal{F}, P)$, **biến ngẫu nhiên** là hàm đo được $X: \Omega \to \mathbb{R}$. **Phân phối** của $X$ là
+$P_X(B) = P\big(X^{-1}(B)\big) = P(X \in B)$ với $B \in \mathcal{B}(\mathbb{R})$; đó là một độ đo xác suất trên $\mathcal{B}(\mathbb{R})$ (σ-cộng tính vì nghịch ảnh giữ hợp rời nhau).
+Hàm phân phối $F_X(t) = P_X((-\infty; t])$.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="hàm Dirichlet đo được Borel">
+
+Chứng minh $D = \mathbf{1}_{\mathbb{Q}}$ (bằng $1$ tại số hữu tỷ, $0$ tại số vô tỷ) đo được Borel, dù không liên tục tại điểm nào.
+
+**Lời giải.** Với $a$ bất kỳ:
+
+- $a < 0$: $\{D > a\} = \mathbb{R}$;
+- $0 \le a < 1$: $\{D > a\} = \mathbb{Q}$, tập Borel (hợp đếm được các điểm);
+- $a \ge 1$: $\{D > a\} = \varnothing$.
+
+Cả ba đều là tập Borel nên $D$ đo được Borel. Tổng quát, $\mathbf{1}_A$ đo được khi và chỉ khi $A$ đo được.
+
+</ViDu>
+
+<ViDu tieu_de="hàm cho theo từng khúc">
+
+Cho $f(x) = x^2$ khi $x < 1$, $f(x) = 3$ khi $x \ge 1$. Mô tả $\{f > a\}$ và kết luận $f$ đo được Borel.
+
+**Lời giải.** Viết $f = x^2 \mathbf{1}_{(-\infty; 1)} + 3\cdot\mathbf{1}_{[1; +\infty)}$: tổng, tích của hàm liên tục và hàm chỉ thị của tập Borel, nên đo được. Kiểm tra trực tiếp:
+
+- $a < 0$: $\{f > a\} = \mathbb{R}$;
+- $0 \le a < 1$: $\{f > a\} = (-\infty; -\sqrt a) \cup (\sqrt a; 1) \cup [1; +\infty) = (-\infty; -\sqrt a) \cup (\sqrt a; +\infty)$;
+- $1 \le a < 3$: $\{f > a\} = (-\infty; -\sqrt a) \cup [1; +\infty)$;
+- $a \ge 3$: $\{f > a\} = (-\infty; -\sqrt a)$.
+
+Mọi trường hợp đều là hợp hữu hạn khoảng, nên là tập Borel.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối của một biến ngẫu nhiên">
+
+Tung hai đồng xu: $\Omega = \{SS, SN, NS, NN\}$, $P$ đều, $X$ = số mặt sấp. Tìm phân phối $P_X$ và $P_X([0{,}5; 3])$.
+
+**Lời giải.** $X(SS) = 2$, $X(SN) = X(NS) = 1$, $X(NN) = 0$. Do đó $P_X = \tfrac14\delta_0 + \tfrac12\delta_1 + \tfrac14\delta_2$ trên $\mathcal{B}(\mathbb{R})$.
+$P_X([0{,}5; 3]) = P(X \in \{1, 2\}) = \tfrac12 + \tfrac14 = \tfrac34$. Mọi biến ngẫu nhiên rời rạc đều có phân phối là một độ đo rời rạc như vậy.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f = 2\cdot\mathbf{1}_{[0; 1]} + 5\cdot\mathbf{1}_{(1; 3]}$ trên $\mathbb{R}$. Tập $\{f > 3\}$ là:
+
+<TracNghiem lua_chon={["(1; 3]", "[0; 3]", "[0; 1]", "∅"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f = 2$ trên $[0; 1]$, $f = 5$ trên $(1; 3]$, $f = 0$ ở chỗ khác.
+
+**Bước 2.** $f > 3$ chỉ khi $f = 5$, tức $x \in (1; 3]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $\varphi_n = \min\left(n, \lfloor 2^n f \rfloor / 2^n\right)$, tính $\varphi_3(x)$ tại điểm có $f(x) = 0{,}7$.
+
+<DapSo gia_tri="0,625" />
+
+<LoiGiai>
+
+**Bước 1.** $2^3 \cdot 0{,}7 = 5{,}6$, $\lfloor 5{,}6 \rfloor = 5$.
+
+**Bước 2.** $\varphi_3 = \min\left(3, \tfrac58\right) = 0{,}625$. Sai số $0{,}7 - 0{,}625 = 0{,}075 < \tfrac18$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $(X, \mathcal{M})$ và $A \subset X$. Chứng minh $\mathbf{1}_A$ đo được khi và chỉ khi $A \in \mathcal{M}$.
+
+<LoiGiai>
+
+**Bước 1.** $\{\mathbf{1}_A > a\}$ bằng $X$ khi $a < 0$, bằng $A$ khi $0 \le a < 1$, bằng $\varnothing$ khi $a \ge 1$.
+
+**Bước 2.** $X, \varnothing$ luôn thuộc $\mathcal{M}$. Vậy mọi tập $\{\mathbf{1}_A > a\}$ đo được khi và chỉ khi $A \in \mathcal{M}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh $f(x) = \lfloor x \rfloor$ (phần nguyên) đo được Borel bằng hai cách.
+
+<LoiGiai>
+
+**Cách 1 (đơn điệu).** $\lfloor x \rfloor$ tăng, nên $\{f > a\}$ là nửa đường: $f(x) > a \iff \lfloor x \rfloor \ge \lfloor a \rfloor + 1 \iff x \ge \lfloor a \rfloor + 1$. Vậy $\{f > a\} = [\lfloor a \rfloor + 1; +\infty)$, tập Borel.
+
+**Cách 2 (chuỗi hàm đơn giản).** $f = \sum_{k \in \mathbb{Z}} k\,\mathbf{1}_{[k; k+1)}$; tại mỗi $x$ chỉ một số hạng khác $0$. Đó là giới hạn từng điểm của các tổng hữu hạn $\sum_{|k| \le n} k\,\mathbf{1}_{[k; k+1)}$, mỗi tổng đo được; giới hạn của dãy hàm đo được là đo được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f, g$ đo được trên $(X, \mathcal{M})$. Chứng minh $\{f < g\}$ và $\{f = g\}$ là tập đo được.
+
+<LoiGiai>
+
+**Bước 1.** $f(x) < g(x) \iff$ có $q \in \mathbb{Q}$ với $f(x) < q < g(x)$. Vậy $\{f < g\} = \bigcup_{q \in \mathbb{Q}} \big(\{f < q\} \cap \{g > q\}\big)$, hợp đếm được các tập đo được.
+
+**Bước 2.** $\{f = g\} = X \setminus \big(\{f < g\} \cup \{g < f\}\big)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $(f_n)$ là dãy hàm đo được trên $(X, \mathcal{M})$. Chứng minh tập $C = \{x : \lim_n f_n(x) \text{ tồn tại và hữu hạn}\}$ đo được.
+
+<LoiGiai>
+
+**Bước 1 (tiêu chuẩn Cauchy).** $x \in C \iff (f_n(x))$ là dãy Cauchy $\iff \forall k\ \exists N\ \forall m, n \ge N: |f_m(x) - f_n(x)| < \tfrac1k$.
+
+**Bước 2 (dịch lượng từ sang phép toán tập).** "Với mọi $k$" thành giao đếm được, "tồn tại $N$" thành hợp đếm được, "với mọi $m, n \ge N$" thành giao đếm được:
+
+$$
+C = \bigcap_{k \ge 1} \bigcup_{N \ge 1} \bigcap_{m, n \ge N} \left\{|f_m - f_n| < \tfrac1k\right\} .
+$$
+
+**Bước 3.** Mỗi $|f_m - f_n|$ đo được, nên $\left\{|f_m - f_n| < \tfrac1k\right\}$ đo được; σ-đại số đóng với giao và hợp đếm được, nên $C$ đo được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $X$ là biến ngẫu nhiên và $Y = X^2$. Biểu diễn $P(Y \le t)$ qua hàm phân phối $F_X$ khi $t \ge 0$, và giải thích vì sao $Y$ là biến ngẫu nhiên.
+
+<LoiGiai>
+
+**Bước 1.** $Y = \varphi \circ X$ với $\varphi(u) = u^2$ liên tục, nên $Y$ đo được: là biến ngẫu nhiên.
+
+**Bước 2.** Với $t \ge 0$: $\{Y \le t\} = \{-\sqrt t \le X \le \sqrt t\}$, nên $P(Y \le t) = P(X \le \sqrt t) - P(X < -\sqrt t) = F_X(\sqrt t) - F_X\left((-\sqrt t)^-\right)$.
+
+**Bước 3.** Nếu $F_X$ liên tục (ví dụ $X$ có mật độ), $P(Y \le t) = F_X(\sqrt t) - F_X(-\sqrt t)$. Với $t < 0$: $P(Y \le t) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $f: \mathbb{R} \to \mathbb{R}$ khả vi tại mọi điểm. Chứng minh đạo hàm $f'$ đo được Borel (dù $f'$ có thể không liên tục).
+
+<LoiGiai>
+
+**Bước 1.** $f$ khả vi nên liên tục, do đó đo được Borel. Với mỗi $n$, $g_n(x) = n\left(f\left(x + \tfrac1n\right) - f(x)\right)$ là hiệu và tích của các hàm liên tục, nên đo được (liên tục).
+
+**Bước 2.** Tại mọi $x$: $g_n(x) = \dfrac{f(x + h_n) - f(x)}{h_n}$ với $h_n = \tfrac1n \to 0$, nên $g_n(x) \to f'(x)$ theo định nghĩa đạo hàm (giới hạn theo dãy).
+
+**Bước 3.** $f'$ là giới hạn từng điểm của dãy hàm đo được, nên đo được Borel.
+
+Ví dụ $f(x) = x^2 \sin\tfrac1x$ ($f(0) = 0$) có $f'$ không liên tục tại $0$ nhưng vẫn đo được.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nghĩ hàm đo được phải gần liên tục">
+
+Hàm Dirichlet gián đoạn tại mọi điểm nhưng đo được Borel. Đo được là điều kiện về các tập mức, không về độ trơn.
+
+</SaiLam>
+
+<SaiLam tieu_de="chứng minh tổng đo được bằng hợp không đếm được">
+
+$\{f + g > a\} = \bigcup_{t \in \mathbb{R}} \{f > t\} \cap \{g > a - t\}$ đúng nhưng là hợp **không đếm được**, không suy ra được đo được. Phải thay $t$ bằng $q \in \mathbb{Q}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra {f > a} chỉ với vài giá trị a">
+
+Định nghĩa đòi $\{f > a\}$ đo được với **mọi** $a \in \mathbb{R}$ (hoặc mọi $a$ hữu tỷ, cũng đủ). Hãy chia trường hợp theo $a$ cho hết trục số như ví dụ 2.
+
+</SaiLam>
+
+<SaiLam tieu_de="lẫn nghịch ảnh với ảnh">
+
+Điều kiện là **nghịch ảnh** $f^{-1}(B)$ đo được. Ảnh $f(A)$ của tập đo được không cần đo được, và điều đó không liên quan tới tính đo được của $f$.
+
+</SaiLam>
