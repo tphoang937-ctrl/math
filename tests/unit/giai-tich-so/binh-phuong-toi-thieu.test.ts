@@ -11,11 +11,11 @@ describe('hệ phương trình chuẩn', () => {
     expect(A).toEqual([[4, 6], [6, 14]]);
     expect(b).toEqual([12, 23]);
   });
-  it('nghiệm y = 1,5 + x, tổng bình phương sai lệch 1,5', () => {
+  it('nghiệm y = 1,5 + x, tổng bình phương sai lệch 1', () => {
     const c = bptt([0, 1, 2, 3], [1, 3, 4, 4], [mot, x1]);
     expect(c[0]).toBeCloseTo(1.5, 12);
     expect(c[1]).toBeCloseTo(1, 12);
-    expect(tongBinhPhuong([0, 1, 2, 3], [1, 3, 4, 4], (x) => 1.5 + x)).toBeCloseTo(1.5, 12);
+    expect(tongBinhPhuong([0, 1, 2, 3], [1, 3, 4, 4], (x) => 1.5 + x)).toBeCloseTo(1, 12);
   });
   it('dữ liệu nằm đúng trên parabol thì khớp lại đúng parabol', () => {
     const xs = [-2, -1, 0, 1, 2, 3];
