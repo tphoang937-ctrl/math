@@ -1,0 +1,363 @@
+---
+mo_ta: Quy tắc dây chuyền cho hàm nhiều biến, dạng sơ đồ cây và dạng nhân ma trận Jacobi; tính bất biến của vi phân cấp một; hàm thuần nhất và định lý Euler.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2 (đạo hàm và vi phân của hàm hợp)"
+  - tai_lieu: giai-tich-2-deep-learning
+    vi_tri: "Mục 6.5 (lan truyền ngược là quy tắc dây chuyền), đối chiếu ý nghĩa ứng dụng"
+cap_nhat: 2026-12-06
+---
+
+import DayChuyen from '../../../../components/tuong-tac/giai-tich-2/DayChuyen.astro';
+
+## Trực giác
+
+Đi dọc một con đường $t \mapsto (x(t), y(t))$ trên bản đồ địa hình $z = f(x, y)$: độ cao bạn cảm nhận là $z(t) = f(x(t), y(t))$. Nó thay đổi nhanh cỡ nào? Trong một khoảng thời gian ngắn $\Delta t$, bạn dịch $\Delta x \approx x'\Delta t$ theo phương Đông và $\Delta y \approx y'\Delta t$ theo phương Bắc. Mỗi phần dịch chuyển đóng góp vào độ cao theo đạo hàm riêng tương ứng, và (vì $f$ khả vi, gần như tuyến tính) các đóng góp **cộng lại**:
+
+$$
+\Delta z \approx f_x\,\Delta x + f_y\,\Delta y \quad\Longrightarrow\quad \frac{dz}{dt} = f_x\,x'(t) + f_y\,y'(t).
+$$
+
+Đó là quy tắc dây chuyền: **mỗi con đường từ biến cuối tới biến đầu đóng góp một tích các đạo hàm, rồi cộng tất cả các con đường**. Viết gọn bằng ma trận: Jacobi của hàm hợp bằng tích các ma trận Jacobi. Lan truyền ngược trong mạng nơ-ron chính là áp dụng quy tắc này, nhân các ma trận từ cuối về đầu.
+
+## Minh hoạ tương tác
+
+Kéo thanh $t$ để di chuyển điểm trên đường cong (màu xanh) vẽ trên bản đồ đường mức. Bảng kết quả so sánh $dz/dt$ tính bằng sai phân của $z(t)$ với $f_x x' + f_y y'$, và tách riêng hai đóng góp. Để ý: khi đường cong tiếp xúc với một đường mức, $dz/dt = 0$, tức vận tốc $r'(t)$ vuông góc với $\nabla f$.
+
+<DayChuyen preset="xy-tron" />
+
+## Định nghĩa
+
+<DinhLy tieu_de="quy tắc dây chuyền: một biến trung gian là đường cong">
+
+Nếu $x(t), y(t)$ khả vi tại $t$ và $f$ khả vi tại $(x(t), y(t))$ thì $z(t) = f(x(t), y(t))$ khả vi tại $t$ và
+
+$$
+\frac{dz}{dt} = \frac{\partial f}{\partial x}\frac{dx}{dt} + \frac{\partial f}{\partial y}\frac{dy}{dt} = \nabla f\big(r(t)\big)\cdot r'(t), \qquad r(t) = (x(t), y(t)).
+$$
+
+</DinhLy>
+
+<DinhLy tieu_de="quy tắc dây chuyền: hai biến độc lập">
+
+Nếu $x = x(u, v)$, $y = y(u, v)$ có đạo hàm riêng (khả vi) tại $(u, v)$ và $f$ khả vi tại $(x, y)$ tương ứng thì $z = f(x(u, v), y(u, v))$ có
+
+$$
+\frac{\partial z}{\partial u} = f_x\,x_u + f_y\,y_u, \qquad \frac{\partial z}{\partial v} = f_x\,x_v + f_y\,y_v .
+$$
+
+</DinhLy>
+
+<DinhLy tieu_de="dạng ma trận">
+
+Nếu $g : \mathbb R^n \to \mathbb R^m$ khả vi tại $a$ và $f : \mathbb R^m \to \mathbb R^p$ khả vi tại $g(a)$ thì $f\circ g$ khả vi tại $a$ và
+
+$$
+J_{f\circ g}(a) = J_f\big(g(a)\big)\; J_g(a) \qquad (\text{ma trận } p\times m \text{ nhân } m\times n).
+$$
+
+</DinhLy>
+
+Hai định lý trước là các trường hợp riêng: với $p = 1$, $m = 2$, $n = 2$, hàng $(z_u, z_v) = (f_x, f_y)\begin{bmatrix} x_u & x_v \\ y_u & y_v\end{bmatrix}$.
+
+<TinhChat tieu_de="bất biến của vi phân cấp một">
+
+Với $z = f(x, y)$, dù $x, y$ là biến độc lập hay là hàm khả vi của các biến khác, vi phân toàn phần vẫn có dạng
+
+$$
+dz = f_x\,dx + f_y\,dy .
+$$
+
+</TinhChat>
+
+*Lý do.* Nếu $x = x(u, v)$, $y = y(u, v)$: $dz = z_u\,du + z_v\,dv = f_x(x_u\,du + x_v\,dv) + f_y(y_u\,du + y_v\,dv) = f_x\,dx + f_y\,dy$.
+
+<DinhNghia tieu_de="hàm thuần nhất">
+
+Hàm $f$ gọi là **thuần nhất bậc $k$** nếu $f(tx, ty) = t^k f(x, y)$ với mọi $t > 0$ và mọi $(x, y)$ trong miền xác định (miền ổn định với phép nhân $t > 0$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="Euler">
+
+Nếu $f$ khả vi và thuần nhất bậc $k$ thì $x f_x + y f_y = k f$.
+
+</DinhLy>
+
+Chứng minh là bài tập 9.
+
+## Ví dụ
+
+<ViDu tieu_de="dọc đường tròn">
+
+Cho $z = x^2 y$, $x = \cos t$, $y = \sin t$. Tính $\dfrac{dz}{dt}$ tại $t = \dfrac\pi4$.
+
+**Lời giải.** $\dfrac{dz}{dt} = 2xy\cdot(-\sin t) + x^2\cdot\cos t$. Tại $t = \frac\pi4$: $x = y = \frac{\sqrt2}{2}$, nên
+
+$$
+\frac{dz}{dt} = 2\cdot\frac12\cdot\left(-\frac{\sqrt2}{2}\right) + \frac12\cdot\frac{\sqrt2}{2} = -\frac{\sqrt2}{2} + \frac{\sqrt2}{4} = -\frac{\sqrt2}{4}.
+$$
+
+**Kiểm tra bằng cách thế trực tiếp.** $z = \cos^2 t\sin t$, $z' = -2\cos t\sin^2 t + \cos^3 t$; tại $\frac\pi4$ được $-2\left(\frac{\sqrt2}{2}\right)^3 + \left(\frac{\sqrt2}{2}\right)^3 = -\left(\frac{\sqrt2}{2}\right)^3 = -\frac{\sqrt2}{4}$.
+
+</ViDu>
+
+<ViDu tieu_de="hai biến độc lập">
+
+Cho $z = e^{xy}$, $x = u + v$, $y = uv$. Tính $z_u$, $z_v$.
+
+**Lời giải.** $f_x = y e^{xy}$, $f_y = x e^{xy}$; $x_u = x_v = 1$; $y_u = v$, $y_v = u$. Do đó
+
+$$
+z_u = e^{xy}(y + xv) = e^{(u+v)uv}\big(uv + (u + v)v\big), \qquad z_v = e^{(u+v)uv}\big(uv + (u + v)u\big).
+$$
+
+</ViDu>
+
+<ViDu tieu_de="hàm hợp với hàm chưa biết">
+
+Cho $z = f(x^2 - y^2,\ xy)$ với $f(u, v)$ khả vi. Tính $z_x$, $z_y$.
+
+**Lời giải.** Đặt $u = x^2 - y^2$, $v = xy$. Ký hiệu $f_1' = f_u$, $f_2' = f_v$ (tính tại $(u, v)$). Theo sơ đồ cây:
+
+$$
+z_x = f_1'\cdot 2x + f_2'\cdot y, \qquad z_y = f_1'\cdot(-2y) + f_2'\cdot x .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="dạng ma trận Jacobi">
+
+Cho $g(u, v) = (u^2 - v^2,\ 2uv)$ và $f(x, y) = (x + y,\ xy)$. Tính $J_{f\circ g}(1, 1)$.
+
+**Lời giải.** $g(1, 1) = (0, 2)$.
+
+$$
+J_g = \begin{bmatrix} 2u & -2v \\ 2v & 2u\end{bmatrix} = \begin{bmatrix} 2 & -2 \\ 2 & 2\end{bmatrix}, \quad J_f = \begin{bmatrix} 1 & 1 \\ y & x\end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 2 & 0\end{bmatrix} \text{ tại } (0, 2).
+$$
+
+$$
+J_{f\circ g}(1, 1) = \begin{bmatrix} 1 & 1 \\ 2 & 0\end{bmatrix}\begin{bmatrix} 2 & -2 \\ 2 & 2\end{bmatrix} = \begin{bmatrix} 4 & 0 \\ 4 & -4\end{bmatrix}.
+$$
+
+**Kiểm tra.** $f\circ g = (u^2 - v^2 + 2uv,\ 2u^3 v - 2uv^3)$. Hàng một: $(2u + 2v,\ 2u - 2v) = (4, 0)$; hàng hai: $(6u^2 v - 2v^3,\ 2u^3 - 6uv^2) = (4, -4)$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $z = x^2 + y^2$, $x = t$, $y = t^2$. Tính $\dfrac{dz}{dt}$ tại $t = 1$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{dz}{dt} = 2x\cdot1 + 2y\cdot2t$.
+
+**Bước 2.** Tại $t = 1$: $x = 1$, $y = 1$, nên $\dfrac{dz}{dt} = 2 + 4 = 6$.
+
+**Kiểm tra.** $z = t^2 + t^4$, $z' = 2t + 4t^3 = 6$ tại $t = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $z = xy$, $x = u + v$, $y = u - v$. Tính $z_u$ tại $(u, v) = (2, 1)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $z_u = f_x x_u + f_y y_u = y\cdot1 + x\cdot1 = x + y = 2u$.
+
+**Bước 2.** Tại $u = 2$: $z_u = 4$. (Kiểm tra: $z = u^2 - v^2$, $z_u = 2u$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $z = \ln(x^2 + y^2)$, $x = e^t$, $y = e^{-t}$. Tính $\dfrac{dz}{dt}$ tại $t = 0$.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{dz}{dt} = \dfrac{2x}{x^2 + y^2}\,x' + \dfrac{2y}{x^2 + y^2}\,y'$, với $x' = e^t$, $y' = -e^{-t}$.
+
+**Bước 2.** Tại $t = 0$: $x = y = 1$, $x' = 1$, $y' = -1$: $\dfrac{dz}{dt} = \dfrac{2\cdot1 - 2\cdot1}{2} = 0$.
+
+**Kiểm tra.** $z = \ln(e^{2t} + e^{-2t})$ là hàm chẵn của $t$, nên đạo hàm tại 0 bằng 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $w = xyz$, $x = t$, $y = t^2$, $z = t^3$. Tính $\dfrac{dw}{dt}$ tại $t = 1$ bằng quy tắc dây chuyền.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{dw}{dt} = yz\cdot1 + xz\cdot2t + xy\cdot3t^2$.
+
+**Bước 2.** Tại $t = 1$ ($x = y = z = 1$): $1 + 2 + 3 = 6$.
+
+**Kiểm tra.** $w = t^6$, $w' = 6t^5 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $z = f(u, v)$ khả vi, $u = x + y$, $v = x - y$. Biểu thức $z_x\, z_y$ bằng
+
+<TracNghiem lua_chon={["f_u² − f_v²", "f_u² + f_v²", "2 f_u f_v", "f_u f_v"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $z_x = f_u\cdot1 + f_v\cdot1 = f_u + f_v$.
+
+**Bước 2.** $z_y = f_u\cdot1 + f_v\cdot(-1) = f_u - f_v$.
+
+**Bước 3.** $z_x z_y = (f_u + f_v)(f_u - f_v) = f_u^2 - f_v^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $z = \varphi(x^2 - y^2)$ với $\varphi$ là hàm một biến khả vi. Chứng minh $y\,z_x + x\,z_y = 0$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $s = x^2 - y^2$. Khi đó $z_x = \varphi'(s)\cdot2x$, $z_y = \varphi'(s)\cdot(-2y)$.
+
+**Bước 2.** $y\,z_x + x\,z_y = 2xy\,\varphi'(s) - 2xy\,\varphi'(s) = 0$.
+
+**Ý nghĩa hình học.** $z$ không đổi trên các hyperbol $x^2 - y^2 = c$, nên $\nabla z$ vuông góc với tiếp tuyến $(y, x)$ của các hyperbol đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chiều dài $a$ của một hình chữ nhật tăng với tốc độ $2$ cm/s, chiều rộng $b$ giảm với tốc độ $1$ cm/s. Tại thời điểm $a = 10$ cm, $b = 6$ cm, đường chéo thay đổi với tốc độ bao nhiêu (cm/s)?
+
+<DapSo gia_tri="7/sqrt(34)" />
+
+<LoiGiai>
+
+**Bước 1.** $d = \sqrt{a^2 + b^2}$, $\dfrac{dd}{dt} = \dfrac{a}{d}\,a' + \dfrac{b}{d}\,b'$.
+
+**Bước 2.** $d = \sqrt{136} = 2\sqrt{34}$, $a' = 2$, $b' = -1$: $\dfrac{dd}{dt} = \dfrac{10\cdot2 + 6\cdot(-1)}{2\sqrt{34}} = \dfrac{14}{2\sqrt{34}} = \dfrac{7}{\sqrt{34}} \approx 1{,}20$ cm/s.
+
+**Kết luận.** Đường chéo đang dài ra, khoảng $1{,}2$ cm/s.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $z = f(x, y)$ khả vi và $x = r\cos\varphi$, $y = r\sin\varphi$. Chứng minh
+
+$$
+f_x^2 + f_y^2 = z_r^2 + \frac{1}{r^2}\,z_\varphi^2 \qquad (r > 0).
+$$
+
+<LoiGiai>
+
+**Bước 1.** $z_r = f_x\cos\varphi + f_y\sin\varphi$, $z_\varphi = -f_x\,r\sin\varphi + f_y\,r\cos\varphi$.
+
+**Bước 2.** $\dfrac{1}{r}z_\varphi = -f_x\sin\varphi + f_y\cos\varphi$.
+
+**Bước 3.** Bình phương rồi cộng:
+$z_r^2 + \frac{1}{r^2}z_\varphi^2 = f_x^2(\cos^2\varphi + \sin^2\varphi) + f_y^2(\sin^2\varphi + \cos^2\varphi) + 2f_xf_y(\cos\varphi\sin\varphi - \sin\varphi\cos\varphi) = f_x^2 + f_y^2$.
+
+**Ý nghĩa.** Độ dài gradient không phụ thuộc hệ toạ độ; trong toạ độ cực, $(z_r, \frac1r z_\varphi)$ là toạ độ của gradient theo hai hướng vuông góc $e_r$, $e_\varphi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh định lý Euler: nếu $f$ khả vi và thuần nhất bậc $k$ thì $x f_x + y f_y = k f$. Kiểm tra lại với $f(x, y) = \dfrac{x^3 + y^3}{x - y}$.
+
+<LoiGiai>
+
+**Bước 1.** Cố định $(x, y)$, đặt $g(t) = f(tx, ty)$, $t > 0$. Theo giả thiết $g(t) = t^k f(x, y)$.
+
+**Bước 2.** Đạo hàm hai vế theo $t$. Vế trái theo quy tắc dây chuyền: $g'(t) = f_x(tx, ty)\,x + f_y(tx, ty)\,y$. Vế phải: $k t^{k-1} f(x, y)$.
+
+**Bước 3.** Cho $t = 1$: $x f_x(x, y) + y f_y(x, y) = k f(x, y)$.
+
+**Bước 4. Kiểm tra.** $f(tx, ty) = \frac{t^3(x^3 + y^3)}{t(x - y)} = t^2 f$, nên $k = 2$. Tính: $f_x = \dfrac{3x^2(x - y) - (x^3 + y^3)}{(x - y)^2}$, $f_y = \dfrac{3y^2(x - y) + (x^3 + y^3)}{(x - y)^2}$. Khi đó
+
+$$
+x f_x + y f_y = \frac{(x - y)(3x^3 + 3y^3) - (x - y)(x^3 + y^3)}{(x - y)^2} = \frac{2(x^3 + y^3)}{x - y} = 2f .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $u = f(x - y,\ y - z,\ z - x)$ với $f$ khả vi. Chứng minh $u_x + u_y + u_z = 0$ và giải thích ý nghĩa.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $p = x - y$, $q = y - z$, $s = z - x$; ký hiệu $f_1', f_2', f_3'$ là đạo hàm riêng của $f$ theo ba biến.
+
+**Bước 2.** $u_x = f_1'\cdot1 + f_2'\cdot0 + f_3'\cdot(-1)$; $u_y = f_1'\cdot(-1) + f_2'\cdot1 + f_3'\cdot0$; $u_z = f_1'\cdot0 + f_2'\cdot(-1) + f_3'\cdot1$.
+
+**Bước 3.** Cộng lại: mỗi $f_i'$ xuất hiện một lần với hệ số $+1$ và một lần với $-1$, nên $u_x + u_y + u_z = 0$.
+
+**Ý nghĩa.** Đó là đạo hàm của $u$ theo hướng $(1, 1, 1)$ (nhân với $\sqrt3$). Dịch cả ba biến cùng một lượng thì $p, q, s$ không đổi, nên $u$ không đổi theo hướng đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="bỏ sót một nhánh của sơ đồ cây">
+
+Mỗi biến trung gian phụ thuộc vào biến đang đạo hàm đều đóng góp một số hạng. Trước khi viết công thức, vẽ sơ đồ $z \to (x, y) \to (u, v)$ và đếm số đường đi từ $z$ xuống $u$. Với $z = f(x, y, t)$, $x = x(t)$, $y = y(t)$, có ba nhánh: $\dfrac{dz}{dt} = f_x x' + f_y y' + f_t$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lẫn đạo hàm toàn phần với đạo hàm riêng">
+
+Ở ví dụ vừa nêu, $\dfrac{\partial f}{\partial t}$ là đạo hàm riêng của $f$ khi giữ $x, y$ cố định, còn $\dfrac{dz}{dt}$ là đạo hàm toàn phần khi $x, y$ cũng thay đổi theo $t$. Viết chung một ký hiệu cho hai thứ này là nguồn của nhiều lời giải sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính đạo hàm riêng của f tại sai điểm">
+
+Trong $\dfrac{dz}{dt} = f_x x' + f_y y'$, các đạo hàm riêng $f_x, f_y$ được tính tại điểm $(x(t), y(t))$, không phải tại $(t, t)$ hay tại giá trị tham số. Với hàm chưa biết $f(u, v)$, ký hiệu $f_1'$ hiểu là $f_u$ tính tại $(u(x, y), v(x, y))$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân ma trận Jacobi sai thứ tự">
+
+$J_{f\circ g} = J_f(g(a))\,J_g(a)$: ma trận của hàm **ngoài** đứng trước, tính tại điểm **ảnh** $g(a)$. Đổi thứ tự thường cho kích thước không khớp, hoặc khớp kích thước nhưng sai kết quả.
+
+</SaiLam>
