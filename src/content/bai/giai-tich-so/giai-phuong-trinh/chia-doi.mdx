@@ -1,0 +1,409 @@
+---
+mo_ta: Nghiệm và khoảng cách ly nghiệm; định lý giá trị trung gian và tính duy nhất; phương pháp chia đôi, đánh giá sai số, số bước cần thiết; đánh giá sai số tổng quát |x̄ − x*| ≤ |f(x̄)|/m₁.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 3, mục 3.1 Nghiệm và khoảng phân li nghiệm, 3.2 Phương pháp chia đôi (tr. 27–30)"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 2, mục 2.1 Bisection (tr. 41–49)"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Root finding, bài Bisection method"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 2 Methods for Solving Nonlinear Problems, mục bisection"
+cap_nhat: 2026-12-06
+---
+
+import ChiaDoi from '../../../../components/tuong-tac/giai-tich-so/ChiaDoi.tsx';
+
+## Trực giác
+
+Phần lớn phương trình gặp trong thực tế không giải được bằng công thức: $x = \cos x$, $e^x = 3x^2$,
+$x^5 - x - 1 = 0$ (định lý Abel nói không có công thức căn thức cho mọi phương trình bậc 5). Nhưng ta
+không cần công thức; ta cần **một số đủ gần nghiệm** và **biết nó gần tới mức nào**.
+
+Ý tưởng đơn giản nhất là trò chơi "đoán số": nếu $f(1) < 0$ và $f(2) > 0$ và đồ thị liền nét, thì đồ
+thị phải cắt trục hoành ở đâu đó giữa $1$ và $2$. Thử điểm giữa $1{,}5$: nếu $f(1{,}5) > 0$ thì nghiệm
+nằm trong $[1; 1{,}5]$, ta đã thu hẹp khoảng một nửa. Lặp lại: mỗi bước "khoá" nghiệm vào một khoảng
+ngắn bằng nửa khoảng trước. Sau 10 bước khoảng ngắn đi $2^{10} \approx 1000$ lần, sau 20 bước khoảng
+một triệu lần.
+
+Chia đôi chậm (mỗi bước chỉ thêm khoảng $0{,}3$ chữ số đúng) nhưng **không bao giờ thất bại** khi điều
+kiện đổi dấu được thoả, và cho sẵn đánh giá sai số. Vì vậy nó là "lưới an toàn": nhiều thư viện (ví dụ
+`scipy.optimize.brentq`) kết hợp chia đôi với các phương pháp nhanh hơn.
+
+Trước khi chạy bất cứ phương pháp nào, phải làm bước **cách ly nghiệm**: tìm các khoảng mà mỗi khoảng
+chứa **đúng một** nghiệm.
+
+## Minh hoạ tương tác
+
+Bấm "Bước tiếp" để chạy từng bước. Dải màu là khoảng $[a_n; b_n]$ đang chứa nghiệm, chấm đỏ là trung
+điểm $c_n$, vòng tròn xanh là nghiệm đúng.
+
+- Quan sát cột $(b_n - a_n)/2$ trong bảng: mỗi hàng bằng đúng một nửa hàng trên.
+- So "cận sai số" với "sai số thật": sai số thật luôn nhỏ hơn hoặc bằng cận, nhưng **không giảm đều**,
+  có bước $c_n$ còn xa nghiệm hơn bước trước.
+- Đổi sang $\cos x - x$: số bước cần cho cùng độ chính xác có đổi không? (Không: chỉ phụ thuộc độ dài
+  khoảng ban đầu.)
+
+<ChiaDoi client:visible preset="x3-x-1" buoc={3} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="nghiệm, khoảng cách ly nghiệm">
+
+Cho $f$ xác định trên $[a; b]$. Số $x^*$ là **nghiệm** của phương trình $f(x) = 0$ nếu $f(x^*) = 0$.
+Đoạn $[a; b]$ gọi là **khoảng cách ly nghiệm** (khoảng phân li nghiệm) nếu nó chứa **đúng một**
+nghiệm của phương trình.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ cho khoảng cách ly nghiệm">
+
+1. (Tồn tại) Nếu $f$ liên tục trên $[a; b]$ và $f(a) \cdot f(b) < 0$ thì phương trình $f(x) = 0$ có
+   ít nhất một nghiệm trong $(a; b)$.
+2. (Duy nhất) Nếu thêm $f$ khả vi trên $(a; b)$ và $f'(x)$ **không đổi dấu** trên $(a; b)$ (tức $f$
+   đơn điệu ngặt, cho phép $f'$ bằng $0$ tại hữu hạn điểm) thì nghiệm đó là duy nhất, và $[a; b]$ là
+   khoảng cách ly nghiệm.
+
+</DinhLy>
+
+Phần 1 là định lý giá trị trung gian (môn Giải tích 1). Phần 2 đúng vì hàm đơn điệu ngặt cắt mỗi giá
+trị nhiều nhất một lần. Điều kiện 1 là **đủ, không cần**: $f(x) = (x-1)^2$ có nghiệm $x = 1$ nhưng
+không đổi dấu; phương pháp chia đôi không bắt được nghiệm như vậy.
+
+**Cách tìm khoảng cách ly nghiệm.** (a) Lập bảng biến thiên của $f$ (giải $f'(x) = 0$), mỗi khoảng
+đơn điệu mà $f$ đổi dấu ở hai đầu chứa đúng một nghiệm. (b) Phương pháp đồ thị: viết $f(x) = 0$ thành
+$g(x) = h(x)$ với $g, h$ dễ vẽ, đếm giao điểm. (c) Lập bảng giá trị $f$ tại các điểm cách đều và tìm
+chỗ đổi dấu (cẩn thận: bước quá thô có thể bỏ sót hai nghiệm gần nhau).
+
+<DinhNghia tieu_de="phương pháp chia đôi">
+
+Giả sử $f$ liên tục trên $[a; b]$, $f(a)f(b) < 0$. Đặt $a_0 = a$, $b_0 = b$. Với $n = 0, 1, 2, \ldots$:
+
+1. $c_n = \dfrac{a_n + b_n}{2}$. Nếu $f(c_n) = 0$ thì dừng: $c_n$ là nghiệm.
+2. Nếu $f(a_n) f(c_n) < 0$ thì $a_{n+1} = a_n$, $b_{n+1} = c_n$; ngược lại $a_{n+1} = c_n$,
+   $b_{n+1} = b_n$.
+
+Mỗi khoảng $[a_n; b_n]$ chứa một nghiệm $x^*$ và $b_n - a_n = \dfrac{b - a}{2^n}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="sai số của phương pháp chia đôi">
+
+Với giả thiết trên, dãy $(c_n)$ hội tụ tới một nghiệm $x^* \in [a; b]$ và
+$$
+|c_n - x^*| \le \frac{b_n - a_n}{2} = \frac{b - a}{2^{n+1}}, \qquad n = 0, 1, 2, \ldots
+$$
+Để sai số không vượt quá $\varepsilon$, chỉ cần $n \ge \log_2\dfrac{b - a}{\varepsilon} - 1$.
+
+</DinhLy>
+
+(Nếu lấy đầu mút $a_n$ hoặc $b_n$ làm nghiệm gần đúng thay cho trung điểm, sai số chỉ còn bị chặn bởi
+$b_n - a_n = (b-a)/2^n$; một số giáo trình dùng quy ước này, nên đọc kỹ đề.)
+
+<DinhLy tieu_de="đánh giá sai số qua giá trị của hàm">
+
+Giả sử $f$ khả vi trên $[a; b]$, $x^*, \bar x \in [a; b]$, $f(x^*) = 0$ và $|f'(x)| \ge m_1 > 0$ với mọi
+$x \in [a; b]$. Khi đó
+$$
+|\bar x - x^*| \le \frac{|f(\bar x)|}{m_1} .
+$$
+
+</DinhLy>
+
+Chứng minh: theo định lý Lagrange, $f(\bar x) = f(\bar x) - f(x^*) = f'(\xi)(\bar x - x^*)$ với $\xi$ nằm
+giữa, nên $|f(\bar x)| \ge m_1 |\bar x - x^*|$. Đánh giá này dùng được cho **mọi** phương pháp (chia đôi,
+lặp, Newton…), chỉ cần tính $f$ tại nghiệm gần đúng. Lưu ý: $|f(\bar x)|$ nhỏ **chưa chắc** là $\bar x$ gần
+nghiệm nếu $m_1$ cũng nhỏ (hàm rất thoải).
+
+## Ví dụ
+
+<ViDu tieu_de="tách nghiệm của x³ − 3x + 1 = 0">
+
+**Lời giải.** $f(x) = x^3 - 3x + 1$, $f'(x) = 3x^2 - 3 = 0 \iff x = \pm 1$. Bảng biến thiên: $f$ tăng
+trên $(-\infty; -1]$, giảm trên $[-1; 1]$, tăng trên $[1; +\infty)$, với $f(-1) = 3 > 0$ và $f(1) = -1 < 0$.
+Do đó có đúng ba nghiệm, mỗi khoảng đơn điệu một nghiệm. Thu hẹp bằng bảng giá trị:
+
+| $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ |
+|---|---|---|---|---|---|
+| $f(x)$ | $-1$ | $3$ | $1$ | $-1$ | $3$ |
+
+Ba khoảng cách ly nghiệm: $[-2; -1]$, $[0; 1]$, $[1; 2]$ (trên mỗi khoảng $f$ đổi dấu và đơn điệu).
+
+</ViDu>
+
+<ViDu tieu_de="bảng chia đôi cho x³ − x − 1 = 0 trên [1; 2]">
+
+$f(1) = -1 < 0$, $f(2) = 5 > 0$, $f'(x) = 3x^2 - 1 > 0$ trên $[1; 2]$ nên $[1; 2]$ là khoảng cách ly
+nghiệm. Bảng lặp (dấu $-$, $+$ là dấu của $f$):
+
+| $n$ | $a_n$ | $b_n$ | $c_n$ | $f(c_n)$ | $(b_n - a_n)/2$ |
+|---|---|---|---|---|---|
+| 0 | 1 ($-$) | 2 ($+$) | 1,5 | 0,875 | 0,5 |
+| 1 | 1 | 1,5 | 1,25 | $-0{,}296875$ | 0,25 |
+| 2 | 1,25 | 1,5 | 1,375 | 0,224609 | 0,125 |
+| 3 | 1,25 | 1,375 | 1,3125 | $-0{,}051514$ | 0,0625 |
+| 4 | 1,3125 | 1,375 | 1,34375 | 0,082611 | 0,03125 |
+| 5 | 1,3125 | 1,34375 | 1,328125 | 0,014576 | 0,015625 |
+| 6 | 1,3125 | 1,328125 | 1,3203125 | $-0{,}018711$ | 0,0078125 |
+
+Vậy $x^* \approx 1{,}3203$ với sai số không quá $0{,}0079$. (Nghiệm đúng $1{,}3247\ldots$, sai số thật
+$0{,}0044$.) Để ý hàng 5: $c_5 = 1{,}3281$ gần nghiệm hơn $c_6$, nhưng cận sai số của $c_6$ nhỏ hơn.
+
+</ViDu>
+
+<ViDu tieu_de="cần bao nhiêu bước, và đánh giá lại bằng |f(x̄)|/m₁">
+
+a) Với phương trình ở ví dụ 2 trên $[1; 2]$, cần bao nhiêu bước chia đôi để sai số $\le 10^{-4}$?
+
+b) Một người cho nghiệm gần đúng $\bar x = 1{,}3247$. Đánh giá sai số của $\bar x$.
+
+**Lời giải.**
+
+a) Cần $\dfrac{1}{2^{n+1}} \le 10^{-4} \iff 2^{n+1} \ge 10^4 \iff n + 1 \ge \log_2 10^4 \approx 13{,}29$. Vậy
+$n = 13$: trung điểm $c_{13}$ (trung điểm thứ 14 tính từ $c_0$) đạt yêu cầu.
+
+b) $f(1{,}3247) \approx -0{,}0000766$. Nghiệm nằm trong $[1{,}3; 1{,}4]$ (vì $f(1{,}3) < 0 < f(1{,}4)$) và
+trên đó $f'(x) = 3x^2 - 1 \ge 3 \cdot 1{,}3^2 - 1 = 4{,}07 = m_1$. Do đó
+$|\bar x - x^*| \le \dfrac{0{,}0000766}{4{,}07} \approx 1{,}9 \cdot 10^{-5}$. Chỉ một phép tính $f$, ta đã biết
+$\bar x$ có 5 chữ số chắc.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Phương trình $x^3 + x - 1 = 0$ chắc chắn có nghiệm trong khoảng nào dưới đây (dựa vào dấu của $f$ ở hai
+đầu)?
+
+<TracNghiem lua_chon={['[−1; 0]', '[0; 1]', '[1; 2]', '[2; 3]']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = x^3 + x - 1$: $f(-1) = -3$, $f(0) = -1$, $f(1) = 1$, $f(2) = 9$, $f(3) = 29$.
+
+**Bước 2.** Chỉ có $[0; 1]$ là $f$ đổi dấu ($f(0) < 0 < f(1)$). $f$ liên tục nên có nghiệm trong
+$(0; 1)$; hơn nữa $f'(x) = 3x^2 + 1 > 0$ nên đó là nghiệm duy nhất trên cả $\mathbb{R}$. Chọn **B**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Chạy chia đôi trên $[0; 1]$. Cận sai số của trung điểm $c_4$ là bao nhiêu?
+
+<DapSo gia_tri="0,03125" />
+
+<LoiGiai>
+
+**Bước 1.** Công thức $|c_n - x^*| \le \dfrac{b - a}{2^{n+1}}$.
+
+**Bước 2.** $n = 4$, $b - a = 1$: cận sai số $= \dfrac{1}{2^5} = \dfrac{1}{32} = 0{,}03125$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Phương trình có khoảng cách ly nghiệm $[2; 3]$. Chỉ số $n$ nhỏ nhất bằng bao nhiêu để trung điểm $c_n$
+của phương pháp chia đôi chắc chắn có sai số không quá $10^{-3}$?
+
+<DapSo gia_tri="9" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $\dfrac{3 - 2}{2^{n+1}} \le 10^{-3} \iff 2^{n+1} \ge 1000$.
+
+**Bước 2.** $2^9 = 512 < 1000 \le 1024 = 2^{10}$, nên $n + 1 \ge 10$, tức $n \ge 9$.
+
+**Kết luận.** $n = 9$: cần tính 10 trung điểm $c_0, c_1, \ldots, c_9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải $e^x + x - 3 = 0$ bằng chia đôi trên $[0; 1]$. Tính $c_3$.
+
+<DapSo gia_tri="0,8125" />
+
+<LoiGiai>
+
+**Bước 1.** $f(0) = -2 < 0$, $f(1) = e - 2 \approx 0{,}718 > 0$; $f'(x) = e^x + 1 > 0$: $[0; 1]$ là khoảng
+cách ly nghiệm.
+
+**Bước 2.** Bảng lặp:
+
+| $n$ | $a_n$ | $b_n$ | $c_n$ | $f(c_n)$ |
+|---|---|---|---|---|
+| 0 | 0 | 1 | 0,5 | $-0{,}8513$ |
+| 1 | 0,5 | 1 | 0,75 | $-0{,}1330$ |
+| 2 | 0,75 | 1 | 0,875 | $0{,}2739$ |
+| 3 | 0,75 | 0,875 | 0,8125 | $0{,}0660$ |
+
+**Kết luận.** $c_3 = 0{,}8125$, sai số không quá $1/16 = 0{,}0625$ (nghiệm đúng $\approx 0{,}7921$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Phương trình $x^4 - 4x - 1 = 0$ có bao nhiêu nghiệm thực? Chỉ ra các khoảng cách ly nghiệm có độ dài 1.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 4x^3 - 4 = 0 \iff x = 1$. $f$ giảm trên $(-\infty; 1]$, tăng trên $[1; +\infty)$,
+$f(1) = -4 < 0$, $f(x) \to +\infty$ khi $x \to \pm\infty$. Vậy có đúng **2** nghiệm, mỗi bên $x = 1$ một
+nghiệm.
+
+**Bước 2.** $f(-1) = 4 > 0$, $f(0) = -1 < 0$: nghiệm thứ nhất trong $[-1; 0]$ (thuộc khoảng giảm).
+$f(1) = -4$, $f(2) = 7 > 0$: nghiệm thứ hai trong $[1; 2]$ (thuộc khoảng tăng).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $x^3 + 2x - 5 = 0$ có đúng một nghiệm thực và chỉ ra một khoảng cách ly nghiệm độ dài 1.
+Dùng chia đôi tìm nghiệm với sai số không quá $0{,}05$ (lập bảng). Nhập nghiệm gần đúng.
+
+<DapSo gia_tri="1,34375" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = 3x^2 + 2 > 0$ nên $f$ tăng ngặt trên $\mathbb{R}$: có nhiều nhất một nghiệm.
+$f(1) = -2 < 0$, $f(2) = 7 > 0$: có nghiệm trong $(1; 2)$. Vậy $[1; 2]$ là khoảng cách ly nghiệm.
+
+**Bước 2.** Số bước: $\dfrac{1}{2^{n+1}} \le 0{,}05 \iff 2^{n+1} \ge 20 \iff n \ge 4$.
+
+**Bước 3.** Bảng:
+
+| $n$ | $a_n$ | $b_n$ | $c_n$ | $f(c_n)$ | cận sai số |
+|---|---|---|---|---|---|
+| 0 | 1 | 2 | 1,5 | 1,375 | 0,5 |
+| 1 | 1 | 1,5 | 1,25 | $-0{,}5469$ | 0,25 |
+| 2 | 1,25 | 1,5 | 1,375 | 0,3496 | 0,125 |
+| 3 | 1,25 | 1,375 | 1,3125 | $-0{,}1140$ | 0,0625 |
+| 4 | 1,3125 | 1,375 | 1,34375 | 0,1139 | 0,03125 |
+
+**Kết luận.** $x^* \approx 1{,}34375$ với sai số không quá $0{,}03125 \le 0{,}05$. (Nghiệm đúng
+$\approx 1{,}32827$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Với phương trình $x^3 + 2x - 5 = 0$ ở bài trước, dùng định lý $|\bar x - x^*| \le |f(\bar x)|/m_1$ để đánh
+giá lại sai số của $\bar x = 1{,}34375$ trên khoảng $[1{,}3; 1{,}4]$. Kết quả có tốt hơn cận $0{,}03125$ không?
+(Nhập cận sai số mới, làm tròn lên 4 chữ số thập phân.)
+
+<DapSo gia_tri="0,0162" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm tra nghiệm thuộc $[1{,}3; 1{,}4]$: $f(1{,}3) = 2{,}197 + 2{,}6 - 5 = -0{,}203 < 0$,
+$f(1{,}4) = 2{,}744 + 2{,}8 - 5 = 0{,}544 > 0$; và $\bar x = 1{,}34375$ cũng thuộc đoạn này.
+
+**Bước 2.** $f'(x) = 3x^2 + 2$ tăng trên $[1{,}3; 1{,}4]$ nên $m_1 = f'(1{,}3) = 7{,}07$.
+
+**Bước 3.** $f(1{,}34375) \approx 0{,}11386$, nên $|\bar x - x^*| \le \dfrac{0{,}11386}{7{,}07} \approx 0{,}01611
+\le 0{,}0162$.
+
+**Kết luận.** Cận mới $\approx 0{,}0162$, tốt gấp đôi cận của chia đôi (sai số thật $0{,}0155$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh định lý sai số của phương pháp chia đôi: dãy $(c_n)$ hội tụ tới một nghiệm $x^*$ và
+$|c_n - x^*| \le (b - a)/2^{n+1}$.
+
+<LoiGiai>
+
+**Bước 1. Bất biến.** Bằng quy nạp: $f(a_n) f(b_n) < 0$ (nếu thuật toán chưa dừng) và
+$b_n - a_n = (b - a)/2^n$. Đúng với $n = 0$. Nếu đúng với $n$ và $f(c_n) \ne 0$ thì hoặc $f(a_n)f(c_n) < 0$
+(chọn $[a_n; c_n]$), hoặc $f(a_n)f(c_n) > 0$, khi đó $f(c_n)$ cùng dấu $f(a_n)$ nên trái dấu $f(b_n)$
+(chọn $[c_n; b_n]$). Cả hai trường hợp khoảng mới đổi dấu ở hai đầu và dài bằng nửa khoảng cũ.
+
+**Bước 2. Hội tụ.** $(a_n)$ tăng, $(b_n)$ giảm, $a_n \le b_n \le b$ nên cả hai hội tụ; vì
+$b_n - a_n \to 0$ nên chúng có chung giới hạn $x^*$. Do $f$ liên tục,
+$f(x^*)^2 = \lim f(a_n) f(b_n) \le 0$, suy ra $f(x^*) = 0$.
+
+**Bước 3. Sai số.** $a_n \le x^* \le b_n$ (vì $a_n \uparrow x^*$, $b_n \downarrow x^*$), mà $c_n$ là trung
+điểm của $[a_n; b_n]$, nên $|c_n - x^*| \le \dfrac{b_n - a_n}{2} = \dfrac{b - a}{2^{n+1}}$; và
+$c_n \to x^*$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Phương trình $f(x) = (x - 1)^2(x + 2) = 0$ có hai nghiệm $1$ và $-2$. Giải thích vì sao chia đôi trên
+$[0; 3]$ không dùng được, còn trên $[-3; 0]$ thì được. Nêu cách tìm nghiệm $x = 1$ bằng một phương trình
+khác có nghiệm đơn tại $1$.
+
+<LoiGiai>
+
+**Bước 1.** Trên $[0; 3]$: $f(0) = 2 > 0$, $f(3) = 20 > 0$, và $f(x) \ge 0$ với mọi $x \ge -2$. Hàm không
+đổi dấu quanh nghiệm bội chẵn $x = 1$, nên điều kiện $f(a)f(b) < 0$ không bao giờ thoả; chia đôi không
+"nhìn thấy" nghiệm này.
+
+**Bước 2.** Trên $[-3; 0]$: $f(-3) = -16 < 0$, $f(0) = 2 > 0$, và $-2$ là nghiệm đơn ($f$ đổi dấu qua nó),
+nên chia đôi hội tụ về $-2$.
+
+**Bước 3.** Nghiệm bội của $f$ là nghiệm của $f'$: $f'(x) = 2(x-1)(x+2) + (x-1)^2 = (x - 1)(3x + 3)$, có
+nghiệm đơn $x = 1$ ($f'$ đổi dấu qua $1$: $f'(0) = -3 < 0$, $f'(2) = 9 > 0$). Chạy chia đôi cho $f'$ trên
+$[0; 2]$ sẽ ra $x = 1$, sau đó kiểm tra lại $f(1) = 0$. Cách tổng quát: tìm nghiệm của $f/f'$ hoặc của
+$\gcd(f, f')$ với đa thức.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chỉ kiểm tra đổi dấu mà quên tính duy nhất">
+
+$f(a)f(b) < 0$ chỉ cho biết có **ít nhất** một nghiệm (có thể ba, năm…). Đề hỏi "chứng minh $[a; b]$ là
+khoảng cách ly (phân li) nghiệm" thì phải thêm lập luận $f'$ không đổi dấu trên $[a; b]$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lệch một bước khi đếm số lần chia">
+
+Phải nói rõ quy ước: trung điểm $c_n$ có sai số $\le (b - a)/2^{n+1}$; đầu mút sau $n$ lần chia đôi có
+sai số $\le (b - a)/2^n$. Viết bảng có cột "cận sai số" giúp tránh nhầm.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng |f(c)| nhỏ là c gần nghiệm">
+
+Với $f(x) = 10^{-6}(x - 5)$, $|f(0)| = 5 \cdot 10^{-6}$ rất nhỏ nhưng $0$ cách nghiệm $5$ đơn vị. Luôn chia cho
+$m_1 = \min|f'|$ như định lý đánh giá sai số.
+
+</SaiLam>
+
+<SaiLam tieu_de="bảng giá trị quá thưa bỏ sót nghiệm">
+
+Lập bảng $f$ tại $0, 1, 2, \ldots$ có thể không thấy đổi dấu khi hai nghiệm nằm cùng trong một khoảng
+(ví dụ $f(x) = (x - 0{,}4)(x - 0{,}6)$ dương tại $0$ và $1$). Hãy dùng bảng biến thiên để biết số nghiệm
+trước.
+
+</SaiLam>
