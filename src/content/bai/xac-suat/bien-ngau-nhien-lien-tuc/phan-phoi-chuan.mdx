@@ -50,6 +50,8 @@ Nếu $X \sim N(\mu; \sigma^2)$ thì
 
 </DinhLy>
 
+*Chứng minh.* Mật độ có tích phân bằng 1 nhờ tích phân Gauss $\int_{-\infty}^{+\infty} e^{-z^2/2}\, dz = \sqrt{2\pi}$ (bình phương tích phân rồi đổi sang toạ độ cực, xem tích phân kép ở Giải tích 2) và phép đổi biến $z = \frac{x - \mu}{\sigma}$. Với $Z \sim N(0; 1)$: $E(Z) = 0$ vì $z\varphi_0(z)$ là hàm lẻ và tích phân hội tụ tuyệt đối; tích phân từng phần với $u = z$, $dv = z e^{-z^2/2} dz$ cho $E(Z^2) = \frac{1}{\sqrt{2\pi}}\int z^2 e^{-z^2/2} dz = \frac{1}{\sqrt{2\pi}}\int e^{-z^2/2} dz = 1$. Với $a > 0$, $P(aX + b \le y) = P\big(X \le \frac{y - b}{a}\big)$; đạo hàm theo $y$ cho $\frac1a f\big(\frac{y - b}{a}\big)$, đúng là mật độ của $N(a\mu + b; a^2\sigma^2)$ (với $a < 0$ làm tương tự, chiều bất đẳng thức đổi). Lấy $a = \frac1\sigma$, $b = -\frac\mu\sigma$ được 2; từ đó $X = \mu + \sigma Z$ nên $E(X) = \mu$, $D(X) = \sigma^2$.
+
 <DinhNghia tieu_de="hàm Laplace">
 
 Nhiều giáo trình và đề thi ở Việt Nam dùng **hàm Laplace**
@@ -64,7 +66,7 @@ $\varphi$ là hàm lẻ: $\varphi(-x) = -\varphi(x)$; $\varphi(x) \approx 0{,}5$
 
 <LuuY tieu_de="ký hiệu không thống nhất">
 
-Ký hiệu $\varphi$ (hoặc $\Phi_0$) cho hàm Laplace là quy ước của đề thi trong bộ đề của môn này; nhiều sách tiếng Anh dùng $\varphi$ cho **mật độ** chuẩn tắc. Trước khi tra bảng, xem bảng cho $\Phi(x)$ (bắt đầu từ $0{,}5$ tại $x = 0$) hay $\varphi(x) = \Phi(x) - 0{,}5$ (bắt đầu từ $0$).
+Ký hiệu $\varphi$ (hoặc $\Phi_0$) cho hàm Laplace là quy ước của nhiều giáo trình tiếng Việt và của các câu Thực chiến trong môn này; nhiều sách tiếng Anh dùng $\varphi$ cho **mật độ** chuẩn tắc. Trước khi tra bảng, xem bảng cho $\Phi(x)$ (bắt đầu từ $0{,}5$ tại $x = 0$) hay $\varphi(x) = \Phi(x) - 0{,}5$ (bắt đầu từ $0$).
 
 </LuuY>
 
@@ -90,6 +92,8 @@ X_1 + X_2 \sim N(\mu_1 + \mu_2;\ \sigma_1^2 + \sigma_2^2), \qquad X_1 - X_2 \sim
 $$
 
 </DinhLy>
+
+Kỳ vọng và phương sai của tổng có ngay từ tính chất của kỳ vọng, phương sai; điều mới là tổng **vẫn có phân phối chuẩn**. Điều này được chứng minh ở bài Hàm đặc trưng (chương 6); dạng hiệu suy ra vì $-X_2 \sim N(-\mu_2; \sigma_2^2)$.
 
 <DinhNghia tieu_de="phân vị chuẩn">
 

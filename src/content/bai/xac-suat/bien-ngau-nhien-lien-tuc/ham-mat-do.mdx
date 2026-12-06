@@ -129,7 +129,7 @@ $$
 F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = (\sqrt y)^2 = y .
 $$
 
-Vậy $Y$ có mật độ $f_Y(y) = 1$ trên $[0; 1]$: $Y$ có phân phối đều. Đây là ý tưởng của **phương pháp biến đổi ngược** để sinh số ngẫu nhiên: nếu $X$ có hàm phân phối $F$ liên tục, tăng ngặt thì $F(X)$ có phân phối đều trên $[0; 1]$.
+Vậy $Y$ có mật độ $f_Y(y) = 1$ trên $[0; 1]$: $Y$ có phân phối đều. Ở đây $Y = X^2 = F_X(X)$, và kết quả đúng tổng quát: nếu $X$ có hàm phân phối $F$ liên tục, tăng ngặt thì $F(X)$ có phân phối đều trên $[0; 1]$, vì $P\big(F(X) \le u\big) = P\big(X \le F^{-1}(u)\big) = u$. Đi theo chiều ngược lại, nếu $U$ đều trên $[0; 1]$ thì $F^{-1}(U)$ có hàm phân phối $F$: đó là **phương pháp biến đổi ngược** để sinh số ngẫu nhiên theo một phân phối cho trước.
 
 </ViDu>
 
@@ -185,7 +185,7 @@ $X$ có mật độ $f(x) = 3x^2$ trên $[0; 1]$. Tính $E(X)$.
 
 <BaiTap id="bt-4" muc="thong-hieu">
 
-Với $X$ ở bài 3, tính $D(X)$.
+$X$ có mật độ $f(x) = 3x^2$ trên $[0; 1]$ (như bài tập tính $E(X) = \tfrac34$). Tính $D(X)$.
 
 <DapSo gia_tri="0.0375" />
 
