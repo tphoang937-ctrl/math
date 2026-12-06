@@ -1,0 +1,489 @@
+---
+mo_ta: Cộng vô hạn số hạng được hiểu là giới hạn của dãy tổng riêng. Chuỗi hình học, chuỗi lồng nhau, chuỗi điều hoà; điều kiện cần aₙ → 0; tính chất tuyến tính, phần dư và tiêu chuẩn Cauchy cho chuỗi.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 3, §1 Chuỗi hội tụ, mục 1.1–1.5 (tr. 86–90)"
+cap_nhat: 2026-12-06
+---
+
+import TongRieng from '../../../../components/tuong-tac/giai-tich-1/TongRieng.astro';
+
+## Trực giác
+
+Đi từ $0$ tới $1$: bước thứ nhất đi nửa quãng, bước thứ hai đi nửa quãng còn lại, cứ thế mãi. Có vô hạn bước, nhưng ta biết chắc mình không bao giờ vượt quá $1$ và đến gần $1$ tuỳ ý. Vì vậy hợp lý khi viết
+
+$$
+\frac12 + \frac14 + \frac18 + \cdots = 1 .
+$$
+
+Ý tưởng ở đây là: **không cộng vô hạn số hạng một lúc** (điều đó không có nghĩa), mà cộng $n$ số hạng đầu, được **tổng riêng** $S_n$, rồi hỏi dãy $S_1, S_2, S_3, \dots$ có giới hạn không. Vậy chuỗi số chỉ là một cách khác để nói về giới hạn của dãy (<LienKetBai id="giai-tich-1/day-so/tieu-chuan-hoi-tu" />), và mọi công cụ về dãy đều dùng được.
+
+Hai bất ngờ cần chuẩn bị tinh thần:
+
+- Số hạng **phải** dần về $0$ thì mới có hy vọng hội tụ, nhưng dần về $0$ **chưa đủ**: $1 + \frac12 + \frac13 + \cdots$ lớn tuỳ ý, dù rất chậm.
+- Thứ tự và cách nhóm số hạng có thể quan trọng: $1 - 1 + 1 - 1 + \cdots$ nhóm kiểu $(1 - 1) + (1 - 1) + \cdots$ cho $0$, nhóm kiểu $1 + (-1 + 1) + \cdots$ cho $1$. Chuỗi này không có tổng.
+
+Trong học máy tăng cường, phần thưởng tích luỹ có chiết khấu $G = r_0 + \gamma r_1 + \gamma^2 r_2 + \cdots$ với $0 < \gamma < 1$ là một chuỗi; nó hữu hạn chính nhờ chuỗi hình học hội tụ khi $|\gamma| < 1$.
+
+## Minh hoạ tương tác
+
+Chọn một chuỗi và kéo "Số số hạng N". Cột nhạt là số hạng $a_n$, chấm đậm là tổng riêng $S_n$, đường nét đứt là tổng (nếu có). Với chuỗi hình học và chuỗi lồng nhau, các chấm dính sát đường nét đứt rất nhanh; với $\sum 1/n^2$ chúng tiến lại chậm hơn. Với chuỗi điều hoà và $\sum\ln(1 + 1/n)$, cột số hạng co về $0$ nhưng các chấm vẫn đi lên mãi. Với $\sum(-1)^n$ các chấm nhảy giữa $1$ và $0$.
+
+<TongRieng preset="hinh-hoc" />
+
+## Định nghĩa
+
+### Chuỗi, tổng riêng, tổng
+
+<DinhNghia tieu_de="chuỗi số hội tụ">
+
+Cho dãy số $(a_n)_{n \ge 1}$. Biểu thức hình thức $\displaystyle\sum_{n=1}^{\infty}a_n = a_1 + a_2 + \cdots$ gọi là một **chuỗi số**, $a_n$ là **số hạng tổng quát**. Số
+
+$$
+S_n = a_1 + a_2 + \cdots + a_n = \sum_{k=1}^{n}a_k
+$$
+
+gọi là **tổng riêng** thứ $n$. Nếu dãy $(S_n)$ có giới hạn hữu hạn $S$, ta nói chuỗi **hội tụ** và có **tổng** $S$, viết $\sum_{n=1}^{\infty}a_n = S$. Ngược lại, chuỗi **phân kỳ**.
+
+Khi chuỗi hội tụ, $r_n = S - S_n = \sum_{k=n+1}^{\infty}a_k$ gọi là **phần dư** thứ $n$; $r_n \to 0$.
+
+</DinhNghia>
+
+Chuỗi có thể bắt đầu từ $n = 0$ hay từ $n = n_0$ bất kỳ; định nghĩa không đổi.
+
+### Chuỗi hình học
+
+<DinhLy tieu_de="chuỗi hình học">
+
+$$
+\sum_{n=0}^{\infty}q^n = 1 + q + q^2 + \cdots\ \text{ hội tụ} \iff |q| < 1, \qquad\text{và khi đó}\quad \sum_{n=0}^{\infty}q^n = \frac{1}{1 - q} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Với $q \ne 1$, nhân $S_n = 1 + q + \cdots + q^{n-1}$ với $q$ rồi trừ: $S_n - qS_n = 1 - q^n$, nên $S_n = \dfrac{1 - q^n}{1 - q}$.
+
+- $|q| < 1$: $q^n \to 0$, nên $S_n \to \dfrac{1}{1 - q}$.
+- $|q| > 1$: $|q^n| \to +\infty$, $S_n$ không có giới hạn hữu hạn.
+- $q = 1$: $S_n = n \to +\infty$. $q = -1$: $S_n$ lần lượt bằng $1, 0, 1, 0, \dots$, không có giới hạn. $\square$
+
+Dạng hay dùng: $\displaystyle\sum_{n=k}^{\infty}aq^n = \frac{aq^k}{1 - q}$ ("số hạng đầu chia cho $1$ trừ công bội").
+
+### Điều kiện cần
+
+<DinhLy tieu_de="điều kiện cần của sự hội tụ">
+
+Nếu $\sum a_n$ hội tụ thì $\lim\limits_{n\to\infty}a_n = 0$. Tương đương: nếu $a_n \not\to 0$ (giới hạn khác $0$ hoặc không tồn tại) thì $\sum a_n$ **phân kỳ**.
+
+</DinhLy>
+
+**Chứng minh.** $a_n = S_n - S_{n-1}$, và cả $S_n$ lẫn $S_{n-1}$ cùng tiến về $S$, nên $a_n \to S - S = 0$. $\square$
+
+<LuuY tieu_de="chiều ngược lại sai">
+
+$a_n \to 0$ **không** suy ra hội tụ. Điều kiện cần chỉ dùng để chứng minh **phân kỳ**.
+
+</LuuY>
+
+### Chuỗi lồng nhau
+
+<TinhChat tieu_de="chuỗi lồng nhau">
+
+Nếu $a_n = b_n - b_{n+1}$ thì $S_n = b_1 - b_{n+1}$. Do đó $\sum_{n=1}^{\infty}a_n$ hội tụ khi và chỉ khi dãy $(b_n)$ có giới hạn hữu hạn $L$, và khi đó tổng bằng $b_1 - L$.
+
+</TinhChat>
+
+Ví dụ: $\dfrac{1}{n(n + 1)} = \dfrac1n - \dfrac{1}{n + 1}$ cho $S_n = 1 - \dfrac{1}{n + 1} \to 1$; còn $\ln\!\left(1 + \dfrac1n\right) = \ln(n + 1) - \ln n$ cho $S_n = \ln(n + 1) \to +\infty$.
+
+### Tính chất
+
+<TinhChat tieu_de="tuyến tính và thay đổi hữu hạn số hạng">
+
+1. Nếu $\sum a_n = A$ và $\sum b_n = B$ hội tụ thì $\sum(a_n + b_n) = A + B$ và $\sum ca_n = cA$ với mọi hằng số $c$.
+2. Nếu $\sum a_n$ hội tụ còn $\sum b_n$ phân kỳ thì $\sum(a_n + b_n)$ phân kỳ.
+3. Thêm, bớt hay sửa **hữu hạn** số hạng không làm thay đổi tính hội tụ (chỉ làm thay đổi tổng).
+
+</TinhChat>
+
+**Chứng minh.** (1) Tổng riêng của $\sum(a_n + b_n)$ là $A_n + B_n \to A + B$. (2) Nếu $\sum(a_n + b_n)$ hội tụ thì $\sum b_n = \sum(a_n + b_n) - \sum a_n$ hội tụ theo (1), mâu thuẫn. (3) Nếu hai chuỗi chỉ khác nhau ở các số hạng có chỉ số $\le m$ thì với $n > m$, tổng riêng của chúng chênh nhau một hằng số. $\square$
+
+<LuuY tieu_de="tổng của hai chuỗi phân kỳ">
+
+Tổng của hai chuỗi phân kỳ có thể hội tụ: $\sum 1$ và $\sum(-1)$ đều phân kỳ, nhưng $\sum(1 - 1) = 0$.
+
+</LuuY>
+
+### Tiêu chuẩn Cauchy và chuỗi điều hoà
+
+Áp dụng tiêu chuẩn Cauchy cho dãy $(S_n)$ (dãy số thực hội tụ khi và chỉ khi là dãy Cauchy):
+
+<DinhLy tieu_de="tiêu chuẩn Cauchy cho chuỗi">
+
+$\sum a_n$ hội tụ khi và chỉ khi với mọi $\varepsilon > 0$, tồn tại $n_0$ sao cho
+
+$$
+|a_{n+1} + a_{n+2} + \cdots + a_{n+p}| < \varepsilon \qquad\text{với mọi } n \ge n_0,\ p \ge 1 .
+$$
+
+</DinhLy>
+
+Nói cách khác: một "khúc đuôi" bất kỳ nằm đủ xa phải có tổng nhỏ tuỳ ý.
+
+<DinhLy tieu_de="chuỗi điều hoà phân kỳ">
+
+$$
+\sum_{n=1}^{\infty}\frac1n = 1 + \frac12 + \frac13 + \cdots = +\infty .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Khúc từ $n + 1$ tới $2n$ có $n$ số hạng, mỗi số hạng $\ge \frac{1}{2n}$:
+
+$$
+S_{2n} - S_n = \frac{1}{n + 1} + \cdots + \frac{1}{2n} \ge n\cdot\frac{1}{2n} = \frac12 .
+$$
+
+Với $\varepsilon = \frac12$ không có $n_0$ nào thoả tiêu chuẩn Cauchy, nên chuỗi phân kỳ. Vì $S_n$ tăng nên $S_n \to +\infty$. Cụ thể $S_{2^k} \ge 1 + \frac k2$. $\square$
+
+Chuỗi điều hoà là ví dụ chuẩn của chuỗi có số hạng dần về $0$ mà vẫn phân kỳ. Tổng riêng tăng như $\ln n$: phải cộng khoảng $12\,000$ số hạng mới vượt $10$.
+
+## Ví dụ
+
+<ViDu tieu_de="chuỗi lồng nhau qua phân tích phân thức">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2 + 3n + 2}$.
+
+**Lời giải.** $n^2 + 3n + 2 = (n + 1)(n + 2)$ và $\dfrac{1}{(n + 1)(n + 2)} = \dfrac{1}{n + 1} - \dfrac{1}{n + 2}$. Đây là chuỗi lồng nhau với $b_n = \frac{1}{n + 1}$:
+
+$$
+S_n = \left(\frac12 - \frac13\right) + \left(\frac13 - \frac14\right) + \cdots + \left(\frac{1}{n + 1} - \frac{1}{n + 2}\right) = \frac12 - \frac{1}{n + 2} \to \frac12 .
+$$
+
+Tổng bằng $\frac12$.
+
+</ViDu>
+
+<ViDu tieu_de="số thập phân tuần hoàn là chuỗi hình học">
+
+Viết $0{,}272727\ldots$ thành phân số.
+
+**Lời giải.**
+
+$$
+0{,}2727\ldots = \frac{27}{100} + \frac{27}{100^2} + \frac{27}{100^3} + \cdots = \frac{27/100}{1 - 1/100} = \frac{27}{99} = \frac{3}{11} .
+$$
+
+Chuỗi hình học công bội $q = \frac{1}{100}$, $|q| < 1$, số hạng đầu $\frac{27}{100}$.
+
+</ViDu>
+
+<ViDu tieu_de="phân kỳ vì số hạng không về 0">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\frac{n}{3n + 1}$ và $\displaystyle\sum_{n=1}^{\infty}\left(1 + \frac1n\right)^n$.
+
+**Lời giải.** $\dfrac{n}{3n + 1} \to \dfrac13 \ne 0$ và $\left(1 + \frac1n\right)^n \to e \ne 0$. Theo điều kiện cần, cả hai chuỗi phân kỳ. Không cần tính gì thêm.
+
+</ViDu>
+
+<ViDu tieu_de="số hạng về 0 nhưng phân kỳ">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\ln\frac{n + 1}{n}$.
+
+**Lời giải.** $a_n = \ln\left(1 + \frac1n\right) \to 0$, điều kiện cần thoả nhưng không kết luận được gì. Ta có $a_n = \ln(n + 1) - \ln n$, nên
+
+$$
+S_n = (\ln 2 - \ln 1) + (\ln 3 - \ln 2) + \cdots + (\ln(n + 1) - \ln n) = \ln(n + 1) \to +\infty .
+$$
+
+Chuỗi phân kỳ.
+
+</ViDu>
+
+<ViDu tieu_de="dùng tính tuyến tính">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\left(\frac{2}{3^n} + \frac{5}{n(n + 1)}\right)$.
+
+**Lời giải.** Hai chuỗi thành phần đều hội tụ: $\sum_{n=1}^{\infty}\frac{1}{3^n} = \frac{1/3}{1 - 1/3} = \frac12$ và $\sum_{n=1}^{\infty}\frac{1}{n(n + 1)} = 1$. Theo tính tuyến tính, tổng bằng $2\cdot\frac12 + 5\cdot 1 = 6$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính tổng $\displaystyle\sum_{n=0}^{\infty}\frac{1}{3^n}$.
+
+<DapSo gia_tri="3/2" />
+
+<LoiGiai>
+
+**Bước 1.** Đây là chuỗi hình học bắt đầu từ $n = 0$, công bội $q = \frac13$, $|q| < 1$ nên hội tụ.
+
+**Bước 2.** Tổng bằng $\dfrac{1}{1 - q} = \dfrac{1}{1 - 1/3} = \dfrac32$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Chuỗi nào dưới đây phân kỳ, và điều đó suy ra ngay từ điều kiện cần?
+
+<TracNghiem lua_chon={["Σ n/(2n + 1)", "Σ 1/2ⁿ", "Σ 1/(n(n + 1))", "Σ 1/n²"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{n}{2n + 1} \to \dfrac12 \ne 0$, nên $\sum\frac{n}{2n + 1}$ phân kỳ theo điều kiện cần.
+
+**Bước 2.** Ba chuỗi còn lại có số hạng dần về $0$, nên điều kiện cần không cho kết luận; thực ra cả ba đều hội tụ ($\sum\frac{1}{2^n} = 1$, $\sum\frac{1}{n(n + 1)} = 1$, $\sum\frac{1}{n^2} = \frac{\pi^2}{6}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Chuỗi $\sum_{n=1}^{\infty}a_n$ có tổng riêng $S_n = \dfrac{2n}{n + 1}$. Tìm $a_1$, công thức của $a_n$ với $n \ge 2$, và tổng của chuỗi.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $a_1 = S_1 = \frac{2}{2} = 1$.
+
+**Bước 2.** Với $n \ge 2$: $a_n = S_n - S_{n-1} = \dfrac{2n}{n + 1} - \dfrac{2(n - 1)}{n} = \dfrac{2n^2 - 2(n^2 - 1)}{n(n + 1)} = \dfrac{2}{n(n + 1)}$ (công thức này cũng đúng với $n = 1$).
+
+**Bước 3.** Tổng là $\lim S_n = \lim\dfrac{2n}{n + 1} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{1}{(2n - 1)(2n + 1)}$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 (tách phân thức).** $\dfrac{1}{(2n - 1)(2n + 1)} = \dfrac12\left(\dfrac{1}{2n - 1} - \dfrac{1}{2n + 1}\right)$ (kiểm tra: quy đồng được $\frac12\cdot\frac{2}{(2n - 1)(2n + 1)}$).
+
+**Bước 2 (lồng nhau).** Với $b_n = \frac{1}{2n - 1}$ thì $b_{n+1} = \frac{1}{2n + 1}$, nên
+
+$$
+S_n = \frac12\left(1 - \frac{1}{2n + 1}\right) \to \frac12 .
+$$
+
+**Kết luận.** Tổng bằng $\frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{2^n + 3^n}{6^n}$.
+
+<DapSo gia_tri="3/2" />
+
+<LoiGiai>
+
+**Bước 1 (tách).** $\dfrac{2^n + 3^n}{6^n} = \left(\dfrac13\right)^n + \left(\dfrac12\right)^n$.
+
+**Bước 2 (hai chuỗi hình học bắt đầu từ $n = 1$).** $\sum_{n=1}^{\infty}\left(\frac13\right)^n = \dfrac{1/3}{1 - 1/3} = \dfrac12$, $\sum_{n=1}^{\infty}\left(\frac12\right)^n = \dfrac{1/2}{1 - 1/2} = 1$.
+
+**Bước 3 (tuyến tính).** Cả hai hội tụ nên tổng bằng $\frac12 + 1 = \frac32$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Viết số thập phân vô hạn tuần hoàn $0{,}363636\ldots$ thành phân số tối giản (nhập dạng $p/q$).
+
+<DapSo gia_tri="4/11" />
+
+<LoiGiai>
+
+**Bước 1.** $0{,}3636\ldots = \dfrac{36}{100} + \dfrac{36}{100^2} + \cdots$, chuỗi hình học số hạng đầu $\frac{36}{100}$, công bội $\frac{1}{100}$.
+
+**Bước 2.** Tổng bằng $\dfrac{36/100}{1 - 1/100} = \dfrac{36}{99} = \dfrac{4}{11}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một quả bóng rơi từ độ cao $10$ m, mỗi lần chạm đất lại nảy lên bằng $\frac34$ độ cao trước đó. Tính tổng quãng đường (mét) bóng đi được cho tới khi dừng hẳn (coi như nảy vô hạn lần).
+
+<DapSo gia_tri="70" don_vi="m" />
+
+<LoiGiai>
+
+**Bước 1 (mô hình).** Lần rơi đầu tiên: $10$ m. Sau lần chạm đất thứ $k$ ($k \ge 1$), bóng nảy lên $10\left(\frac34\right)^k$ m rồi rơi xuống đúng quãng đó.
+
+**Bước 2 (chuỗi).** Tổng quãng đường
+
+$$
+D = 10 + 2\sum_{k=1}^{\infty}10\left(\frac34\right)^k = 10 + 20\cdot\frac{3/4}{1 - 3/4} = 10 + 20\cdot 3 = 70 .
+$$
+
+**Kết luận.** $70$ m.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\ln\frac{n(n + 2)}{(n + 1)^2}$.
+
+<DapSo gia_tri="-ln(2)" />
+
+<LoiGiai>
+
+**Bước 1 (viết thành hiệu).** $\dfrac{n(n + 2)}{(n + 1)^2} = \dfrac{n}{n + 1}\cdot\dfrac{n + 2}{n + 1}$, nên với $b_n = \ln\dfrac{n}{n + 1}$:
+
+$$
+a_n = \ln\frac{n}{n + 1} - \ln\frac{n + 1}{n + 2} = b_n - b_{n+1} .
+$$
+
+**Bước 2 (lồng nhau).** $S_n = b_1 - b_{n+1} = \ln\dfrac12 - \ln\dfrac{n + 1}{n + 2}$.
+
+**Bước 3 (giới hạn).** $\dfrac{n + 1}{n + 2} \to 1$ nên $\ln\dfrac{n + 1}{n + 2} \to 0$, và $S_n \to \ln\frac12 = -\ln 2$.
+
+**Kết luận.** Tổng bằng $-\ln 2 \approx -0{,}6931$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tìm mọi $x$ để chuỗi $\displaystyle\sum_{n=0}^{\infty}\left(\frac{x - 1}{2}\right)^n$ hội tụ, và tính tổng theo $x$.
+
+<LoiGiai>
+
+**Bước 1.** Đây là chuỗi hình học công bội $q = \frac{x - 1}{2}$. Nó hội tụ khi và chỉ khi $|q| < 1$, tức $|x - 1| < 2$, hay $-1 < x < 3$.
+
+**Bước 2.** Khi đó tổng bằng $\dfrac{1}{1 - q} = \dfrac{1}{1 - \frac{x - 1}{2}} = \dfrac{2}{3 - x}$.
+
+**Bước 3 (đầu mút).** Tại $x = 3$ thì $q = 1$, tại $x = -1$ thì $q = -1$: số hạng không dần về $0$, phân kỳ.
+
+**Kết luận.** Hội tụ khi và chỉ khi $x \in (-1; 3)$, tổng $\dfrac{2}{3 - x}$. Ví dụ $x = 1$ cho tổng $1$ (chỉ có số hạng $n = 0$ khác $0$), khớp công thức.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n(n + 1)(n + 2)}$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1 (tách).** Kiểm tra được
+
+$$
+\frac{1}{n(n + 1)(n + 2)} = \frac12\left(\frac{1}{n(n + 1)} - \frac{1}{(n + 1)(n + 2)}\right),
+$$
+
+vì hiệu trong ngoặc bằng $\dfrac{(n + 2) - n}{n(n + 1)(n + 2)} = \dfrac{2}{n(n + 1)(n + 2)}$.
+
+**Bước 2 (lồng nhau).** Với $b_n = \frac{1}{n(n + 1)}$: $S_n = \frac12(b_1 - b_{n+1}) = \frac12\left(\frac12 - \frac{1}{(n + 1)(n + 2)}\right)$.
+
+**Bước 3.** $b_{n+1} \to 0$ nên $S_n \to \frac14$.
+
+**Kiểm tra bằng số.** $S_3 = \frac16 + \frac1{24} + \frac1{60} = 0{,}2250$, $S_{10} \approx 0{,}2462$, tiến dần về $0{,}25$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Dùng tiêu chuẩn Cauchy chứng minh $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}$ hội tụ. (Gợi ý: $\frac{1}{k^2} < \frac{1}{k - 1} - \frac1k$ với $k \ge 2$.)
+
+<LoiGiai>
+
+**Bước 1 (đánh giá số hạng).** Với $k \ge 2$: $\dfrac{1}{k^2} < \dfrac{1}{k(k - 1)} = \dfrac{1}{k - 1} - \dfrac1k$.
+
+**Bước 2 (đánh giá khúc đuôi).** Với $n \ge 1$, $p \ge 1$:
+
+$$
+0 < \frac{1}{(n + 1)^2} + \cdots + \frac{1}{(n + p)^2} < \left(\frac1n - \frac{1}{n + 1}\right) + \cdots + \left(\frac{1}{n + p - 1} - \frac{1}{n + p}\right) = \frac1n - \frac{1}{n + p} < \frac1n .
+$$
+
+**Bước 3 (chọn $n_0$).** Cho $\varepsilon > 0$, chọn $n_0 > \frac1\varepsilon$. Với mọi $n \ge n_0$ và $p \ge 1$, khúc đuôi nhỏ hơn $\frac1n \le \frac{1}{n_0} < \varepsilon$.
+
+**Kết luận.** Tiêu chuẩn Cauchy thoả, chuỗi hội tụ. Bước 2 với $n = 1$ còn cho $S_N < 1 + 1 = 2$ với mọi $N$, tức tổng không vượt quá $2$ (thực tế là $\frac{\pi^2}{6} \approx 1{,}645$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{n}{2^n}$ bằng cách xét $S_N - \frac12 S_N$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $S_N = \dfrac12 + \dfrac{2}{4} + \dfrac{3}{8} + \cdots + \dfrac{N}{2^N}$ và $\dfrac12 S_N = \dfrac14 + \dfrac{2}{8} + \cdots + \dfrac{N - 1}{2^N} + \dfrac{N}{2^{N+1}}$.
+
+**Bước 2 (trừ theo cột cùng mẫu).** Các số hạng có cùng mẫu $2^k$ chênh nhau đúng $\frac{1}{2^k}$:
+
+$$
+\frac12 S_N = \frac12 + \frac14 + \cdots + \frac{1}{2^N} - \frac{N}{2^{N+1}} = 1 - \frac{1}{2^N} - \frac{N}{2^{N+1}} .
+$$
+
+**Bước 3 (giới hạn).** $\frac{1}{2^N} \to 0$ và $\frac{N}{2^{N+1}} \to 0$ (hàm mũ áp đảo hàm luỹ thừa), nên $\frac12 S_N \to 1$, tức $S_N \to 2$.
+
+**Kiểm tra bằng số.** $S_{10} = 2 - \frac{12}{1024} \approx 1{,}9883$ (từ bước 2: $S_N = 2 - \frac{N + 2}{2^N}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="số hạng dần về 0 thì chuỗi hội tụ">
+
+$\frac1n \to 0$ nhưng $\sum\frac1n$ phân kỳ. Điều kiện $a_n \to 0$ là **cần**, không **đủ**. Chỉ dùng nó theo chiều: $a_n \not\to 0$ thì phân kỳ.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên chỉ số bắt đầu của chuỗi hình học">
+
+$\sum_{n=0}^{\infty}q^n = \frac{1}{1 - q}$ nhưng $\sum_{n=1}^{\infty}q^n = \frac{q}{1 - q}$. Cách nhớ an toàn: tổng = (số hạng đầu tiên) / $(1 - q)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức khi |q| ≥ 1">
+
+"$1 + 2 + 4 + \cdots = \frac{1}{1 - 2} = -1$" là sai: công thức $\frac{1}{1 - q}$ chỉ đúng khi $|q| < 1$. Với $|q| \ge 1$ chuỗi phân kỳ.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhóm số hạng tuỳ ý">
+
+Nhóm số hạng của một chuỗi **phân kỳ** có thể cho chuỗi mới hội tụ ($1 - 1 + 1 - \cdots$). Trước khi biến đổi, phải biết chuỗi hội tụ. Với chuỗi lồng nhau, hãy viết tổng riêng hữu hạn $S_n$ rồi mới lấy giới hạn, đừng triệt tiêu trên "tổng vô hạn".
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng hai chuỗi khi chưa biết chúng hội tụ">
+
+Tách $\sum(a_n + b_n) = \sum a_n + \sum b_n$ chỉ đúng khi cả hai chuỗi bên phải hội tụ. Ví dụ $\sum\left(\frac1n - \frac{1}{n + 1}\right)$ hội tụ về $1$, nhưng tách thành $\sum\frac1n - \sum\frac{1}{n + 1}$ là "$\infty - \infty$".
+
+</SaiLam>

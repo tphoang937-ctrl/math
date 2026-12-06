@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-1/chuoi/chuoi-duong]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 7
+nguon_noi_bo: giai-tich-1-de-ck-2024-2025
+---
+
+Xét sự hội tụ của chuỗi số $\displaystyle\sum_{n=1}^{+\infty}\frac{n^2}{5^n}$.
+
+<LoiGiai>
+
+**Bước 1.** Đây là chuỗi số dương với $a_n = \dfrac{n^2}{5^n}$. Số hạng chứa luỹ thừa $5^n$ nên dùng tiêu chuẩn d'Alembert.
+
+**Bước 2.** Tỉ số hai số hạng liên tiếp:
+
+$$
+\frac{a_{n+1}}{a_n} = \frac{(n + 1)^2}{5^{n+1}}\cdot\frac{5^n}{n^2} = \frac{1}{5}\left(1 + \frac1n\right)^2 \xrightarrow[n\to\infty]{} \frac{1}{5} .
+$$
+
+**Bước 3.** Giới hạn $\dfrac{1}{5} < 1$, nên theo tiêu chuẩn d'Alembert chuỗi **hội tụ**.
+
+**Cách khác (Cauchy).** $\sqrt[n]{a_n} = \dfrac{\left(\sqrt[n]{n}\right)^2}{5} \to \dfrac{1}{5} < 1$ vì $\sqrt[n]{n} \to 1$: cùng kết luận.
+
+</LoiGiai>

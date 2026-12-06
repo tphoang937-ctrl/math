@@ -11,3 +11,4 @@ chuong:
     bai:
       - { id: bai-mau, ten: Bài mẫu, do_kho: 1 }
       - { id: bai-tab, ten: Bài mẫu chia tab, do_kho: 1 }
+      - { id: bai-chua-viet, ten: Bài chưa viết, do_kho: 1 }

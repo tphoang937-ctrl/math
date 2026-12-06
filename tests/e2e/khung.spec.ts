@@ -169,7 +169,7 @@ test('bộ luyện không có thời gian: đồng hồ đếm xuôi, tự đặ
 });
 
 test('bài chưa viết hiển thị trang khung', async ({ page }) => {
-  await page.goto('bai/giai-tich-1/chuoi/chuoi-so/');
+  await page.goto('bai/e2e-mau/chuong-mau/bai-chua-viet/');
   await expect(page.getByText(/chưa có nội dung/i).first()).toBeVisible();
 });
 

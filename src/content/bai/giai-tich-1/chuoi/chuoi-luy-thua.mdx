@@ -1,0 +1,574 @@
+---
+mo_ta: Chuỗi hàm và miền hội tụ; chuỗi luỹ thừa, bổ đề Abel, bán kính hội tụ (d'Alembert, Cauchy–Hadamard), xét đầu mút; đạo hàm và tích phân từng số hạng; chuỗi Taylor, Maclaurin và các khai triển cơ bản.
+thoi_luong: 130
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 4, §1 Sự hội tụ điểm (mục 1.1, tr. 112–113) và §3 Chuỗi luỹ thừa, mục 3.1–3.3 (tr. 119–123)"
+cap_nhat: 2026-12-06
+---
+
+import MienHoiTu from '../../../../components/tuong-tac/giai-tich-1/MienHoiTu.astro';
+
+## Trực giác
+
+Ở bài <LienKetBai id="giai-tich-1/dao-ham/khai-trien-taylor" />, ta xấp xỉ $e^x$ bằng đa thức Taylor $1 + x + \frac{x^2}{2!} + \cdots + \frac{x^n}{n!}$, càng nhiều số hạng càng tốt. Câu hỏi tự nhiên: cho $n \to \infty$ thì sao? Ta được một "đa thức bậc vô hạn", gọi là **chuỗi luỹ thừa**:
+
+$$
+e^x = \sum_{n=0}^{\infty}\frac{x^n}{n!} .
+$$
+
+Với mỗi $x$ cố định, vế phải là một chuỗi số, và câu hỏi là nó có hội tụ không. Điều đẹp đẽ là tập các $x$ làm chuỗi luỹ thừa hội tụ luôn có hình dạng đơn giản: một **khoảng** đối xứng quanh tâm, bán kính $R$ (có thể $0$ hoặc $+\infty$). Bên trong khoảng, chuỗi hội tụ và ta được phép đạo hàm, tích phân từng số hạng như với đa thức. Bên ngoài, chuỗi phân kỳ. Chỉ hai đầu mút là phải xét riêng.
+
+Có một bất ngờ: bán kính có thể **nhỏ hơn** miền xác định của hàm. $\frac{1}{1 - x}$ xác định mọi $x \ne 1$, nhưng $1 + x + x^2 + \cdots$ chỉ hội tụ khi $|x| < 1$. $\arctan x$ trơn trên cả $\mathbb{R}$, nhưng chuỗi Maclaurin của nó chỉ hội tụ trên $[-1; 1]$.
+
+Liên hệ với tính toán: thư viện số không lưu bảng giá trị $e^x$, $\ln x$, $\sin x$; chúng đưa đối số về một khoảng nhỏ quanh $0$ rồi dùng một đa thức xấp xỉ, ý tưởng gốc là chuỗi luỹ thừa. Trong xác suất, **hàm sinh** $G(s) = \sum p_k s^k$ của biến rời rạc là một chuỗi luỹ thừa: đạo hàm tại $s = 1$ cho kỳ vọng.
+
+## Minh hoạ tương tác
+
+Chọn chuỗi, kéo "Số số hạng N" và "Điểm x". Dải tô là khoảng hội tụ; chấm ở chân dải cho biết đầu mút thuộc (xanh) hay không thuộc (đỏ) miền hội tụ. Đường nét đứt là hàm tổng, đường đậm là tổng riêng $S_N(x)$. Tăng $N$: bên trong dải, đường đậm dính vào nét đứt; ra ngoài dải nó bung lên xuống ngày càng dữ, kể cả khi hàm tổng vẫn xác định ở đó (thử $\ln(1 + x)$ với $x > 1$ hay $\arctan x$ với $|x| > 1$). Hai mẫu đánh dấu "Thực chiến" là chuỗi trong câu Thực chiến cuối bài.
+
+<MienHoiTu preset="tc-3" />
+
+## Định nghĩa
+
+### Chuỗi hàm và miền hội tụ
+
+<DinhNghia tieu_de="chuỗi hàm, miền hội tụ">
+
+Cho các hàm $u_n(x)$ cùng xác định trên tập $D$. Chuỗi $\sum_{n=1}^{\infty}u_n(x)$ gọi là **chuỗi hàm**. Tập các $x \in D$ mà chuỗi số $\sum u_n(x)$ hội tụ gọi là **miền hội tụ**; trên đó chuỗi xác định **hàm tổng** $S(x) = \sum_{n=1}^{\infty}u_n(x)$.
+
+</DinhNghia>
+
+Muốn tìm miền hội tụ, với mỗi $x$ ta xét một chuỗi số bằng các tiêu chuẩn đã học, thường là tiêu chuẩn tỉ số hoặc căn áp dụng cho $\sum|u_n(x)|$.
+
+### Chuỗi luỹ thừa và bán kính hội tụ
+
+<DinhNghia tieu_de="chuỗi luỹ thừa">
+
+Chuỗi luỹ thừa tâm $x_0$ là chuỗi hàm dạng
+
+$$
+\sum_{n=0}^{\infty}a_n(x - x_0)^n = a_0 + a_1(x - x_0) + a_2(x - x_0)^2 + \cdots
+$$
+
+Đặt $t = x - x_0$ luôn đưa được về chuỗi tâm $0$: $\sum a_n t^n$.
+
+</DinhNghia>
+
+Chuỗi luỹ thừa luôn hội tụ tại tâm ($t = 0$). Câu hỏi là nó hội tụ xa tới đâu.
+
+<DinhLy tieu_de="bổ đề Abel">
+
+Nếu $\sum a_n t^n$ hội tụ tại $t_1 \ne 0$ thì nó hội tụ **tuyệt đối** tại mọi $t$ với $|t| < |t_1|$. Tương đương: nếu nó phân kỳ tại $t_2$ thì phân kỳ tại mọi $t$ với $|t| > |t_2|$.
+
+</DinhLy>
+
+**Chứng minh.** Chuỗi $\sum a_n t_1^n$ hội tụ nên $a_n t_1^n \to 0$; một dãy hội tụ thì bị chặn: $|a_n t_1^n| \le M$ với mọi $n$. Với $|t| < |t_1|$, đặt $q = \left|\frac{t}{t_1}\right| < 1$:
+
+$$
+|a_n t^n| = |a_n t_1^n|\cdot\left|\frac{t}{t_1}\right|^n \le M q^n .
+$$
+
+Chuỗi hình học $\sum Mq^n$ hội tụ, nên $\sum|a_n t^n|$ hội tụ theo tiêu chuẩn so sánh. Phần còn lại là phản đảo. $\square$
+
+Hệ quả của bổ đề: gọi $R$ là cận trên đúng của các $|t|$ mà chuỗi hội tụ ($R \in [0; +\infty]$). Khi đó chuỗi hội tụ tuyệt đối khi $|t| < R$ và phân kỳ khi $|t| > R$.
+
+<DinhNghia tieu_de="bán kính, khoảng hội tụ">
+
+Số $R$ ở trên gọi là **bán kính hội tụ**; khoảng $(x_0 - R; x_0 + R)$ là **khoảng hội tụ**. Miền hội tụ bằng khoảng hội tụ cộng thêm những đầu mút $x_0 \pm R$ mà tại đó chuỗi số hội tụ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính bán kính hội tụ (d'Alembert, Cauchy–Hadamard)">
+
+Nếu $\displaystyle\rho = \lim_{n\to\infty}\left|\frac{a_{n+1}}{a_n}\right|$ hoặc $\displaystyle\rho = \lim_{n\to\infty}\sqrt[n]{|a_n|}$ tồn tại (hữu hạn hoặc $+\infty$) thì
+
+$$
+R = \frac1\rho \qquad\left(\text{quy ước } \tfrac10 = +\infty,\ \tfrac{1}{+\infty} = 0\right).
+$$
+
+Tổng quát (Cauchy–Hadamard): $R = \dfrac{1}{\limsup\sqrt[n]{|a_n|}}$, luôn đúng.
+
+</DinhLy>
+
+**Chứng minh (dạng tỉ số).** Với $t \ne 0$, xét chuỗi $\sum|a_n t^n|$:
+
+$$
+\frac{|a_{n+1}t^{n+1}|}{|a_n t^n|} = \left|\frac{a_{n+1}}{a_n}\right|\cdot|t| \to \rho|t| .
+$$
+
+Theo tiêu chuẩn tỉ số (bài <LienKetBai id="giai-tich-1/chuoi/chuoi-dan-dau" />): $\rho|t| < 1$, tức $|t| < \frac1\rho$, thì hội tụ tuyệt đối; $\rho|t| > 1$ thì phân kỳ. Vậy $R = \frac1\rho$. Dạng căn chứng minh y hệt với tiêu chuẩn căn. $\square$
+
+<LuuY tieu_de="đầu mút và chuỗi khuyết">
+
+- Tại $t = \pm R$, tỉ số luôn tiến về $1$: tiêu chuẩn tỉ số **không** giúp được. Thay $x$ cụ thể vào và xét chuỗi số thu được (Riemann, so sánh, Leibniz…).
+- Chuỗi chỉ có luỹ thừa chẵn hoặc lẻ như $\sum\frac{x^{2n}}{4^n}$ có $a_n = 0$ xen kẽ, công thức $\left|\frac{a_{n+1}}{a_n}\right|$ không dùng được. Áp dụng tiêu chuẩn tỉ số trực tiếp cho **số hạng** $u_n(x)$, hoặc đặt $y = x^2$.
+
+</LuuY>
+
+### Đạo hàm và tích phân từng số hạng
+
+<DinhLy tieu_de="tính chất của hàm tổng">
+
+Cho $S(x) = \sum_{n=0}^{\infty}a_n(x - x_0)^n$ với bán kính hội tụ $R > 0$. Trên khoảng hội tụ $(x_0 - R; x_0 + R)$:
+
+1. $S$ liên tục.
+2. $S$ khả vi và $S'(x) = \sum_{n=1}^{\infty}n a_n(x - x_0)^{n-1}$ (đạo hàm từng số hạng).
+3. $\displaystyle\int_{x_0}^{x}S(u)\,du = \sum_{n=0}^{\infty}\frac{a_n}{n + 1}(x - x_0)^{n+1}$ (tích phân từng số hạng).
+
+Hai chuỗi ở (2), (3) có **cùng bán kính** $R$ (nhưng có thể khác nhau ở đầu mút).
+
+</DinhLy>
+
+*Về chứng minh.* Bán kính không đổi vì $\sqrt[n]{n} \to 1$ và $\sqrt[n]{1/(n + 1)} \to 1$, nên nhân $a_n$ với $n$ hay chia cho $n + 1$ không làm đổi $\limsup\sqrt[n]{|a_n|}$. Việc được phép đạo hàm, tích phân từng số hạng cần khái niệm **hội tụ đều** (giáo trình, Chương 4, §1–§2), nằm ngoài phạm vi bài này. Ta dùng kết quả đó như một công cụ.
+
+<DinhLy tieu_de="định lý Abel về đầu mút">
+
+Nếu chuỗi luỹ thừa hội tụ tại đầu mút $x_0 + R$ thì hàm tổng liên tục một phía tại đó: $\displaystyle\sum a_n R^n = \lim_{x\to(x_0+R)^-}S(x)$. Tương tự với đầu mút trái.
+
+</DinhLy>
+
+Định lý này cho phép "đi tới" đầu mút để tính tổng của chuỗi số, như $\ln 2$ và $\frac\pi4$ trong ví dụ dưới.
+
+### Chuỗi Taylor và Maclaurin
+
+<DinhLy tieu_de="hệ số của chuỗi luỹ thừa là hệ số Taylor">
+
+Nếu $f(x) = \sum_{n=0}^{\infty}a_n(x - x_0)^n$ trên một khoảng $(x_0 - R; x_0 + R)$, $R > 0$, thì
+
+$$
+a_n = \frac{f^{(n)}(x_0)}{n!}\qquad\text{với mọi } n .
+$$
+
+Nói riêng, khai triển thành chuỗi luỹ thừa (nếu có) là **duy nhất**.
+
+</DinhLy>
+
+**Chứng minh.** Đạo hàm từng số hạng $k$ lần:
+
+$$
+f^{(k)}(x) = \sum_{n=k}^{\infty}n(n - 1)\cdots(n - k + 1)\,a_n(x - x_0)^{n-k} .
+$$
+
+Thay $x = x_0$: mọi số hạng với $n > k$ triệt tiêu, còn lại $f^{(k)}(x_0) = k!\,a_k$. $\square$
+
+<DinhNghia tieu_de="chuỗi Taylor, chuỗi Maclaurin">
+
+Cho $f$ khả vi vô hạn lần tại $x_0$. Chuỗi $\displaystyle\sum_{n=0}^{\infty}\frac{f^{(n)}(x_0)}{n!}(x - x_0)^n$ gọi là **chuỗi Taylor** của $f$ tại $x_0$; khi $x_0 = 0$ gọi là **chuỗi Maclaurin**.
+
+</DinhNghia>
+
+Chuỗi Taylor hội tụ về $f(x)$ khi và chỉ khi phần dư của công thức Taylor $R_n(x) = f(x) - P_n(x) \to 0$. Dùng phần dư Lagrange $R_n(x) = \frac{f^{(n+1)}(c)}{(n + 1)!}(x - x_0)^{n+1}$: nếu mọi đạo hàm bị chặn chung bởi $M$ trên khoảng đang xét thì $|R_n(x)| \le M\frac{|x - x_0|^{n+1}}{(n + 1)!} \to 0$.
+
+<LuuY tieu_de="chuỗi Taylor có thể không hội tụ về hàm">
+
+$f(x) = e^{-1/x^2}$ ($x \ne 0$), $f(0) = 0$ có mọi đạo hàm tại $0$ bằng $0$. Chuỗi Maclaurin của nó là chuỗi $0$, hội tụ khắp nơi nhưng chỉ bằng $f$ tại $x = 0$. Vì vậy luôn phải kiểm tra phần dư, hoặc suy khai triển từ những khai triển đã biết.
+
+</LuuY>
+
+### Bảng khai triển Maclaurin cơ bản
+
+| Hàm | Chuỗi | Miền hội tụ về hàm |
+|---|---|---|
+| $\dfrac{1}{1 - x}$ | $\displaystyle\sum_{n=0}^{\infty}x^n$ | $(-1; 1)$ |
+| $e^x$ | $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}$ | $\mathbb{R}$ |
+| $\sin x$ | $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{(2n + 1)!}$ | $\mathbb{R}$ |
+| $\cos x$ | $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{(2n)!}$ | $\mathbb{R}$ |
+| $\ln(1 + x)$ | $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}x^n}{n}$ | $(-1; 1]$ |
+| $\arctan x$ | $\displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n x^{2n+1}}{2n + 1}$ | $[-1; 1]$ |
+| $(1 + x)^\alpha$ | $\displaystyle\sum_{n=0}^{\infty}\binom{\alpha}{n}x^n$, $\binom{\alpha}{n} = \frac{\alpha(\alpha - 1)\cdots(\alpha - n + 1)}{n!}$ | ít nhất $(-1; 1)$ |
+
+**Chứng minh cho $e^x$.** Mọi đạo hàm là $e^x$; trên $[-A; A]$ chúng bị chặn bởi $e^A$, nên $|R_n(x)| \le e^A\frac{A^{n+1}}{(n + 1)!} \to 0$ (giai thừa áp đảo luỹ thừa). $\sin$, $\cos$ tương tự với $M = 1$. $\ln(1 + x)$ và $\arctan x$ có được bằng cách tích phân từng số hạng chuỗi hình học (ví dụ 4), cộng định lý Abel ở đầu mút.
+
+## Ví dụ
+
+<ViDu tieu_de="miền hội tụ: bán kính rồi hai đầu mút">
+
+Tìm miền hội tụ của $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n\,2^n}$.
+
+**Lời giải.** $a_n = \frac{1}{n2^n}$, $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n}{2(n + 1)} \to \dfrac12$, nên $R = 2$.
+
+- $x = 2$: $\sum\frac{2^n}{n2^n} = \sum\frac1n$, phân kỳ.
+- $x = -2$: $\sum\frac{(-1)^n}{n}$, hội tụ theo Leibniz.
+
+Miền hội tụ: $[-2; 2)$.
+
+</ViDu>
+
+<ViDu tieu_de="hai thái cực: R = 0 và R = +∞">
+
+Tìm bán kính hội tụ của $\sum n!\,x^n$ và $\sum\frac{x^n}{n!}$.
+
+**Lời giải.** Với $\sum n!\,x^n$: $\frac{(n + 1)!}{n!} = n + 1 \to +\infty$, nên $\rho = +\infty$, $R = 0$; chuỗi chỉ hội tụ tại $x = 0$. Với $\sum\frac{x^n}{n!}$: $\frac{n!}{(n + 1)!} = \frac{1}{n + 1} \to 0$, nên $R = +\infty$; chuỗi hội tụ trên cả $\mathbb{R}$.
+
+</ViDu>
+
+<ViDu tieu_de="chuỗi khuyết: chỉ có luỹ thừa chẵn">
+
+Tìm miền hội tụ và tổng của $\displaystyle\sum_{n=0}^{\infty}\frac{x^{2n}}{4^n}$.
+
+**Lời giải.** Viết $\frac{x^{2n}}{4^n} = \left(\frac{x^2}{4}\right)^n$: chuỗi hình học công bội $q = \frac{x^2}{4}$. Hội tụ khi và chỉ khi $\frac{x^2}{4} < 1$, tức $|x| < 2$. Tại $x = \pm 2$ được $\sum 1$, phân kỳ. Miền hội tụ $(-2; 2)$, tổng $\dfrac{1}{1 - x^2/4} = \dfrac{4}{4 - x^2}$.
+
+Nếu máy móc dùng $\left|\frac{a_{n+1}}{a_n}\right|$ với $a_n$ là hệ số của $x^n$ thì gặp $\frac00$, vì mọi hệ số lẻ bằng $0$.
+
+</ViDu>
+
+<ViDu tieu_de="tích phân từng số hạng: ln(1 + x), ln 2 và π/4">
+
+**Lời giải.** Với $|t| < 1$: $\dfrac{1}{1 + t} = \sum_{n=0}^{\infty}(-1)^n t^n$. Tích phân từ $0$ tới $x$ ($|x| < 1$):
+
+$$
+\ln(1 + x) = \sum_{n=0}^{\infty}\frac{(-1)^n x^{n+1}}{n + 1} = x - \frac{x^2}{2} + \frac{x^3}{3} - \cdots
+$$
+
+Tại $x = 1$ chuỗi $1 - \frac12 + \frac13 - \cdots$ hội tụ (Leibniz), nên theo định lý Abel nó bằng $\lim_{x\to1^-}\ln(1 + x) = \ln 2$.
+
+Tương tự, $\dfrac{1}{1 + t^2} = \sum(-1)^n t^{2n}$, tích phân được $\arctan x = x - \frac{x^3}{3} + \frac{x^5}{5} - \cdots$, và tại $x = 1$: $1 - \frac13 + \frac15 - \cdots = \frac\pi4$.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm từng số hạng: tính tổng Σ n xⁿ">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}n x^n$ với $|x| < 1$, rồi suy ra $\displaystyle\sum_{n=1}^{\infty}\frac{n}{2^n}$.
+
+**Lời giải.** Đạo hàm $\frac{1}{1 - x} = \sum_{n=0}^{\infty}x^n$ từng số hạng trên $(-1; 1)$: $\dfrac{1}{(1 - x)^2} = \sum_{n=1}^{\infty}n x^{n-1}$. Nhân với $x$:
+
+$$
+\sum_{n=1}^{\infty}n x^n = \frac{x}{(1 - x)^2} .
+$$
+
+Với $x = \frac12$: $\sum\frac{n}{2^n} = \frac{1/2}{1/4} = 2$, khớp với cách tính ở bài Chuỗi số.
+
+</ViDu>
+
+<ViDu tieu_de="khai triển quanh một tâm khác 0">
+
+Khai triển $f(x) = \dfrac1x$ thành chuỗi luỹ thừa của $(x - 1)$ và tìm miền hội tụ.
+
+**Lời giải.** Đặt $t = x - 1$: $\dfrac1x = \dfrac{1}{1 + t} = \sum_{n=0}^{\infty}(-1)^n t^n$ khi $|t| < 1$. Vậy
+
+$$
+\frac1x = \sum_{n=0}^{\infty}(-1)^n(x - 1)^n,\qquad |x - 1| < 1 .
+$$
+
+Tại $t = \pm 1$ số hạng không về $0$, nên miền hội tụ là $(0; 2)$. Khoảng này dừng đúng ở điểm kỳ dị $x = 0$ của hàm, cách tâm $1$ một khoảng bằng $R$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tìm bán kính hội tụ của $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{3^n}$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $a_n = \frac{1}{3^n}$, $\sqrt[n]{|a_n|} = \frac13$, nên $\rho = \frac13$.
+
+**Bước 2.** $R = \frac1\rho = 3$. (Đây là chuỗi hình học công bội $\frac x3$, hội tụ khi $|x| < 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm bán kính hội tụ của $\displaystyle\sum_{n=1}^{\infty}\frac{n^2x^n}{4^n}$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $a_n = \frac{n^2}{4^n}$, $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{(n + 1)^2}{4n^2} \to \dfrac14$.
+
+**Bước 2.** $R = 4$. Thừa số đa thức $n^2$ không ảnh hưởng tới bán kính.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Tìm hệ số của $x^5$ trong khai triển Maclaurin của $\sin x$.
+
+<DapSo gia_tri="1/120" />
+
+<LoiGiai>
+
+**Bước 1.** $\sin x = x - \frac{x^3}{3!} + \frac{x^5}{5!} - \cdots$
+
+**Bước 2.** Hệ số của $x^5$ là $\frac{1}{5!} = \frac{1}{120}$. (Kiểm tra: $\sin^{(5)}(0) = \cos 0 = 1$, chia $5!$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Miền hội tụ của $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n^2}$ là
+
+<TracNghiem lua_chon={["(−1; 1)", "[−1; 1)", "(−1; 1]", "[−1; 1]"]} dung={3} />
+
+<LoiGiai>
+
+**Bước 1 (bán kính).** $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{n^2}{(n + 1)^2} \to 1$, $R = 1$.
+
+**Bước 2 ($x = 1$).** $\sum\frac{1}{n^2}$ hội tụ.
+
+**Bước 3 ($x = -1$).** $\sum\frac{(-1)^n}{n^2}$ hội tụ tuyệt đối.
+
+**Kết luận.** Miền hội tụ $[-1; 1]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Miền hội tụ của $\displaystyle\sum_{n=1}^{\infty}\frac{(x - 2)^n}{\sqrt n\,3^n}$ là
+
+<TracNghiem lua_chon={["(−1; 5)", "[−1; 5)", "(−1; 5]", "[−1; 5]"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (đổi biến).** $t = x - 2$, $a_n = \frac{1}{\sqrt n\,3^n}$, $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{\sqrt n}{3\sqrt{n + 1}} \to \dfrac13$: $R = 3$, khoảng hội tụ $|x - 2| < 3$, tức $(-1; 5)$.
+
+**Bước 2 ($x = 5$, $t = 3$).** $\sum\frac{1}{\sqrt n}$, Riemann $p = \frac12$: phân kỳ.
+
+**Bước 3 ($x = -1$, $t = -3$).** $\sum\frac{(-1)^n}{\sqrt n}$: Leibniz, hội tụ.
+
+**Kết luận.** $[-1; 5)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tìm hệ số của $x^6$ trong khai triển Maclaurin của $e^{-x^2}$.
+
+<DapSo gia_tri="-1/6" />
+
+<LoiGiai>
+
+**Bước 1 (thay vào khai triển đã biết).** $e^u = \sum\frac{u^n}{n!}$ với mọi $u$; thay $u = -x^2$:
+
+$$
+e^{-x^2} = \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{n!} = 1 - x^2 + \frac{x^4}{2} - \frac{x^6}{6} + \cdots
+$$
+
+**Bước 2.** $x^6$ ứng với $n = 3$: hệ số $\frac{(-1)^3}{3!} = -\frac16$. Theo tính duy nhất, đây chính là chuỗi Maclaurin của $e^{-x^2}$, không cần tính đạo hàm cấp $6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm bán kính hội tụ của $\displaystyle\sum_{n=1}^{\infty}\frac{n!}{n^n}x^n$.
+
+<DapSo gia_tri="e" />
+
+<LoiGiai>
+
+**Bước 1.**
+
+$$
+\left|\frac{a_{n+1}}{a_n}\right| = \frac{(n + 1)!}{(n + 1)^{n+1}}\cdot\frac{n^n}{n!} = \left(\frac{n}{n + 1}\right)^n = \frac{1}{\left(1 + \frac1n\right)^n} \to \frac1e .
+$$
+
+**Bước 2.** $R = \frac{1}{1/e} = e$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính tổng $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n\,2^n}$ bằng cách tìm hàm tổng của $\sum_{n=1}^{\infty}\frac{x^n}{n}$.
+
+<DapSo gia_tri="ln(2)" />
+
+<LoiGiai>
+
+**Bước 1 (hàm tổng).** Với $|x| < 1$, $S(x) = \sum_{n=1}^{\infty}\frac{x^n}{n}$ có $S'(x) = \sum_{n=1}^{\infty}x^{n-1} = \frac{1}{1 - x}$ và $S(0) = 0$.
+
+**Bước 2 (tích phân).** $S(x) = \int_0^x\frac{du}{1 - u} = -\ln(1 - x)$.
+
+**Bước 3.** $x = \frac12$ nằm trong khoảng hội tụ: $\sum\frac{1}{n2^n} = -\ln\frac12 = \ln 2 \approx 0{,}6931$.
+
+**Kiểm tra bằng số.** $\frac12 + \frac18 + \frac1{24} + \frac1{64} + \frac1{160} \approx 0{,}6885$, tiến dần về $0{,}6931$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\displaystyle\sum_{n=1}^{\infty}\frac{n^2}{2^n}$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Từ ví dụ, $\sum_{n=1}^{\infty}n x^n = \dfrac{x}{(1 - x)^2}$ trên $(-1; 1)$.
+
+**Bước 2 (đạo hàm rồi nhân $x$).** Đạo hàm hai vế:
+
+$$
+\sum_{n=1}^{\infty}n^2x^{n-1} = \frac{(1 - x)^2 + 2x(1 - x)}{(1 - x)^4} = \frac{1 + x}{(1 - x)^3} ,
+$$
+
+nên $\sum_{n=1}^{\infty}n^2x^n = \dfrac{x(1 + x)}{(1 - x)^3}$.
+
+**Bước 3.** $x = \frac12$: $\dfrac{\frac12\cdot\frac32}{\frac18} = 6$.
+
+**Kiểm tra bằng số.** $S_{20} = \sum_{n\le20}\frac{n^2}{2^n} \approx 5{,}9995$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Khai triển $f(x) = \dfrac{1}{1 - 3x + 2x^2}$ thành chuỗi Maclaurin. Cho biết hệ số của $x^4$ và bán kính hội tụ.
+
+<DapSo gia_tri="31" />
+
+<LoiGiai>
+
+**Bước 1 (tách phân thức).** $1 - 3x + 2x^2 = (1 - x)(1 - 2x)$. Tìm $A, B$ với $\dfrac{1}{(1 - x)(1 - 2x)} = \dfrac{A}{1 - x} + \dfrac{B}{1 - 2x}$: $1 = A(1 - 2x) + B(1 - x)$. Cho $x = 1$: $A = -1$; cho $x = \frac12$: $B = 2$.
+
+**Bước 2 (hai chuỗi hình học).** $\dfrac{2}{1 - 2x} = \sum 2^{n+1}x^n$ khi $|x| < \frac12$; $\dfrac{1}{1 - x} = \sum x^n$ khi $|x| < 1$.
+
+**Bước 3.** Trên $|x| < \frac12$ cả hai cùng hội tụ:
+
+$$
+f(x) = \sum_{n=0}^{\infty}\left(2^{n+1} - 1\right)x^n .
+$$
+
+**Bước 4.** Hệ số của $x^4$: $2^5 - 1 = 31$. Bán kính $R = \frac12$ (vì $\sqrt[n]{2^{n+1} - 1} \to 2$), đúng bằng khoảng cách từ $0$ tới nghiệm gần nhất của mẫu.
+
+**Kiểm tra.** Nhân $(1 - 3x + 2x^2)(1 + 3x + 7x^2 + 15x^3 + 31x^4 + \cdots)$: hệ số $x^4$ là $31 - 45 + 14 = 0$, đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Tính $\displaystyle\int_0^1e^{-x^2}\,dx$ với sai số nhỏ hơn $10^{-3}$ (hàm này không có nguyên hàm sơ cấp).
+
+<DapSo gia_tri="0,747" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1 (khai triển).** $e^{-x^2} = \sum_{n=0}^{\infty}\frac{(-1)^n x^{2n}}{n!}$ với mọi $x$, bán kính $+\infty$.
+
+**Bước 2 (tích phân từng số hạng trên $[0; 1]$).**
+
+$$
+\int_0^1e^{-x^2}dx = \sum_{n=0}^{\infty}\frac{(-1)^n}{n!\,(2n + 1)} = 1 - \frac13 + \frac1{10} - \frac1{42} + \frac1{216} - \frac1{1320} + \cdots
+$$
+
+**Bước 3 (Leibniz).** Chuỗi đan dấu, $b_n = \frac{1}{n!(2n + 1)}$ giảm về $0$. $b_5 = \frac{1}{1320} \approx 0{,}00076 < 10^{-3}$, nên cộng tới $n = 4$ là đủ:
+
+$$
+1 - 0{,}333333 + 0{,}1 - 0{,}023810 + 0{,}004630 \approx 0{,}74749 .
+$$
+
+**Kết luận.** $\int_0^1e^{-x^2}dx \approx 0{,}747$ (giá trị đúng $0{,}746824\ldots$). Tích phân này xuất hiện trong hàm phân phối của luật chuẩn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Tìm miền hội tụ và hàm tổng của $\displaystyle\sum_{n=1}^{\infty}\frac{x^{2n-1}}{2n - 1}$, rồi tính $\displaystyle\sum_{n=1}^{\infty}\frac{1}{(2n - 1)\,3^{2n-1}}$.
+
+<DapSo gia_tri="ln(2)/2" />
+
+<LoiGiai>
+
+**Bước 1 (miền hội tụ, chuỗi khuyết).** Với $u_n = \frac{x^{2n-1}}{2n - 1}$, $x \ne 0$: $\left|\dfrac{u_{n+1}}{u_n}\right| = \dfrac{2n - 1}{2n + 1}x^2 \to x^2$. Hội tụ tuyệt đối khi $|x| < 1$, phân kỳ khi $|x| > 1$. Tại $x = 1$: $\sum\frac{1}{2n - 1}$ phân kỳ (so sánh với $\frac1n$); tại $x = -1$: chuỗi đối của nó, phân kỳ. Miền $(-1; 1)$.
+
+**Bước 2 (hàm tổng).** $S'(x) = \sum_{n=1}^{\infty}x^{2n-2} = \dfrac{1}{1 - x^2}$, $S(0) = 0$, nên
+
+$$
+S(x) = \int_0^x\frac{du}{1 - u^2} = \frac12\ln\frac{1 + x}{1 - x} .
+$$
+
+**Bước 3.** Với $x = \frac13$: $\sum\frac{1}{(2n - 1)3^{2n-1}} = \frac12\ln\dfrac{4/3}{2/3} = \frac12\ln 2 \approx 0{,}3466$.
+
+**Kiểm tra bằng số.** $\frac13 + \frac{1}{81} + \frac{1}{1215} \approx 0{,}34650$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Chứng minh chuỗi Maclaurin của $\cos x$ hội tụ về $\cos x$ với mọi $x \in \mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1 (đạo hàm).** $\cos^{(k)}x$ là một trong $\pm\cos x$, $\pm\sin x$, nên $|\cos^{(k)}x| \le 1$ với mọi $k$, $x$. Tại $0$ chúng lần lượt bằng $1, 0, -1, 0, \dots$, cho chuỗi $\sum\frac{(-1)^n x^{2n}}{(2n)!}$.
+
+**Bước 2 (phần dư Lagrange).** Với $x$ cố định, có $c$ giữa $0$ và $x$ sao cho
+
+$$
+|R_n(x)| = \left|\frac{\cos^{(n+1)}(c)}{(n + 1)!}x^{n+1}\right| \le \frac{|x|^{n+1}}{(n + 1)!} .
+$$
+
+**Bước 3 (giới hạn).** $\frac{|x|^{n+1}}{(n + 1)!} \to 0$: đó là số hạng tổng quát của chuỗi $\sum\frac{|x|^m}{m!}$, hội tụ theo tiêu chuẩn tỉ số (tỉ số $\frac{|x|}{m + 1} \to 0$), nên số hạng dần về $0$.
+
+**Kết luận.** $R_n(x) \to 0$, tức đa thức Taylor $P_n(x) \to \cos x$ với mọi $x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên xét đầu mút">
+
+Tìm được $R$ mới chỉ biết khoảng **mở**. Hai đầu mút phải thay vào và xét riêng; kết quả có thể là cả bốn khả năng $(a; b)$, $[a; b)$, $(a; b]$, $[a; b]$.
+
+</SaiLam>
+
+<SaiLam tieu_de="xét đầu mút bằng tiêu chuẩn tỉ số">
+
+Tại $|x - x_0| = R$, tỉ số luôn tiến về $1$, nên d'Alembert không kết luận được. Dùng chuỗi Riemann, so sánh, Leibniz.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên tâm khi viết miền hội tụ">
+
+Với $\sum\frac{(x + 1)^n}{3^nn}$, bán kính $3$ cho $|x + 1| < 3$, tức $-4 < x < 2$, **không** phải $-3 < x < 3$. Đặt $t = x - x_0$ rõ ràng rồi đổi lại ở cuối.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức hệ số cho chuỗi khuyết">
+
+Với $\sum\frac{x^{2n}}{4^n}$, các hệ số lẻ bằng $0$, $\frac{a_{n+1}}{a_n}$ vô nghĩa. Áp dụng tỉ số cho cả số hạng $u_n(x)$, hoặc đặt $y = x^2$. (Nhầm hệ số của $x^{2n}$ là $a_n$ thì được $R = 4$, sai; đúng là $R = 2$.)
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng đạo hàm, tích phân giữ nguyên miền hội tụ">
+
+Bán kính không đổi, nhưng đầu mút có thể đổi: $\sum\frac{x^n}{n^2}$ hội tụ tại $x = 1$, còn chuỗi đạo hàm $\sum\frac{x^{n-1}}{n}$ phân kỳ tại đó. Xét lại đầu mút sau mỗi phép biến đổi.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ chuỗi Taylor luôn bằng hàm">
+
+Chuỗi Taylor có thể hội tụ mà không về $f$ ($e^{-1/x^2}$), hoặc chỉ về $f$ trên một khoảng nhỏ hơn miền xác định ($\frac{1}{1 + x^2}$ trên $(-1; 1)$). Phải kiểm tra phần dư hoặc suy từ khai triển đã biết.
+
+</SaiLam>

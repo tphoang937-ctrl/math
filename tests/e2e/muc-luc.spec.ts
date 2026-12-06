@@ -144,7 +144,7 @@ test.describe('máy tính để bàn (1280px)', () => {
   });
 
   test('bài chưa viết không có thanh mục lục', async ({ page }) => {
-    await page.goto('bai/giai-tich-1/chuoi/chuoi-so/');
+    await page.goto('bai/e2e-mau/chuong-mau/bai-chua-viet/');
     await expect(mucLuc(page)).toHaveCount(0);
   });
 });
