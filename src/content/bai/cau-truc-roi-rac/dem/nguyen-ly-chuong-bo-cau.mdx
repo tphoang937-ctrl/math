@@ -1,0 +1,300 @@
+---
+mo_ta: Nhiều chim hơn chuồng thì có chuồng chứa ít nhất hai chim – dạng cơ bản, dạng tổng quát ⌈N/k⌉, cách chọn "chuồng" khéo léo; ứng dụng vào số học, hình học, dãy số và va chạm băm.
+thoi_luong: 70
+nguon:
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đếm, mục Nguyên lý chuồng bồ câu"
+  - tai_lieu: cau-truc-roi-rac-sach-toan-roi-rac
+    vi_tri: "Chương Bài toán đếm, mục Nguyên lý Dirichlet"
+cap_nhat: 2026-12-06
+---
+
+import ChuongBoCau from '../../../../components/tuong-tac/cau-truc-roi-rac/ChuongBoCau.astro';
+
+## Trực giác
+
+Nếu nhốt 13 con chim bồ câu vào 12 cái chuồng thì chắc chắn có chuồng chứa ít nhất 2 con. Hiển nhiên đến mức buồn cười, nhưng câu này giải được những bài thoạt nhìn không biết bắt đầu từ đâu: trong 13 người có hai người sinh cùng tháng; trong 5 điểm bất kỳ trong một tam giác đều cạnh 2 có hai điểm cách nhau không quá 1.
+
+Điểm khác biệt với các bài trước: nguyên lý Dirichlet **không đếm** số cách, nó **khẳng định sự tồn tại** của một cấu hình mà không chỉ ra cấu hình đó ở đâu. Cách lập luận là nghĩ theo **trường hợp xấu nhất**: kẻ đối địch cố xếp chim thật đều để tránh dồn chim, nhưng dù xếp đều đến đâu cũng phải có một chuồng chứa ít nhất $\lceil N/k \rceil$ con.
+
+Phần khó của mọi bài toán Dirichlet là **chọn chuồng**: phân các đối tượng thành ít nhóm sao cho hai đối tượng cùng nhóm thì thoả điều cần chứng minh. Trong khoa học máy tính, đây chính là lý do **va chạm băm** là không tránh khỏi: băm $N$ khoá vào $k < N$ ô thì có ô chứa ít nhất hai khoá, dù hàm băm tốt đến đâu.
+
+## Minh hoạ tương tác
+
+Chọn số vật $N$ và số hộp $k$. Thử tự thả từng vật (nút "Thả vào hộp…") sao cho hộp đông nhất chứa càng ít càng tốt: bạn sẽ không bao giờ xuống dưới vạch đỏ $\lceil N/k \rceil$. Bấm "Xếp đều nhất" để thấy vạch đó đạt được, tức là không thể khẳng định một số lớn hơn. Thử $N = k$ và $N = k + 1$ để thấy bước nhảy từ 1 lên 2.
+
+<ChuongBoCau N={7} k={3} />
+
+## Định nghĩa
+
+Ký hiệu $\lceil x \rceil$ (phần nguyên trên) là số nguyên nhỏ nhất không nhỏ hơn $x$: $\lceil 7/3 \rceil = 3$, $\lceil 6/3 \rceil = 2$.
+
+### Dạng cơ bản
+
+<DinhLy tieu_de="nguyên lý Dirichlet (dạng cơ bản)">
+
+Nếu xếp $N$ đồ vật vào $k$ hộp và $N > k$ thì có ít nhất một hộp chứa từ hai đồ vật trở lên.
+
+Phát biểu bằng ánh xạ: nếu $A, B$ là tập hữu hạn và $|A| > |B|$ thì **không có** đơn ánh từ $A$ vào $B$; nói cách khác, mọi ánh xạ $f : A \to B$ đều có $a \ne a'$ với $f(a) = f(a')$.
+
+</DinhLy>
+
+**Chứng minh.** Phản chứng: nếu mọi hộp chứa không quá một vật thì tổng số vật không quá $k \cdot 1 = k < N$, mâu thuẫn. $\square$
+
+### Dạng tổng quát
+
+<DinhLy tieu_de="nguyên lý Dirichlet (dạng tổng quát)">
+
+Nếu xếp $N$ đồ vật vào $k$ hộp ($k \ge 1$) thì có ít nhất một hộp chứa ít nhất $\lceil N/k \rceil$ đồ vật. Hơn nữa, số $\lceil N/k \rceil$ là tốt nhất: tồn tại cách xếp mà mọi hộp chứa không quá $\lceil N/k \rceil$ vật.
+
+</DinhLy>
+
+**Chứng minh.** Gọi $r = \lceil N/k \rceil$. Theo định nghĩa phần nguyên trên, $r - 1 < N/k$. Nếu mọi hộp chứa không quá $r - 1$ vật thì tổng số vật không quá $k(r - 1) < k \cdot \frac{N}{k} = N$, mâu thuẫn. Để thấy $r$ không thể thay bằng số lớn hơn: viết $N = qk + s$ với $0 \le s < k$, cho $s$ hộp đầu mỗi hộp $q + 1$ vật và $k - s$ hộp còn lại mỗi hộp $q$ vật; hộp đông nhất có $q + 1 = r$ vật nếu $s > 0$, và $q = r$ vật nếu $s = 0$. $\square$
+
+<HeQua tieu_de="cần bao nhiêu vật">
+
+Để **chắc chắn** có một hộp chứa ít nhất $r$ vật khi có $k$ hộp, cần và đủ $N = k(r - 1) + 1$ vật. (Với $k(r-1)$ vật, xếp mỗi hộp đúng $r - 1$ vật là phản ví dụ.)
+
+</HeQua>
+
+<TinhChat tieu_de="dạng trung bình">
+
+Nếu $a_1, \dots, a_k$ là các số thực có tổng $S$ thì có chỉ số $i$ với $a_i \ge S/k$ (và có chỉ số $j$ với $a_j \le S/k$). Nếu thêm $a_i$ là số nguyên thì $a_i \ge \lceil S/k \rceil$.
+
+</TinhChat>
+
+**Chứng minh.** Nếu mọi $a_i < S/k$ thì $S = \sum a_i < k \cdot S/k = S$, mâu thuẫn; vế còn lại tương tự. Khi $a_i$ nguyên, $a_i \ge S/k$ kéo theo $a_i \ge \lceil S/k \rceil$. $\square$
+
+### Cách dùng nguyên lý
+
+<LuuY tieu_de="ba câu hỏi khi gặp bài Dirichlet">
+
+1. **Vật** là gì? Thường là các đối tượng đề cho (người, số, điểm, tổng tiền tố…).
+2. **Hộp** là gì? Một cách phân các vật thành nhóm sao cho **hai vật cùng nhóm thì thoả kết luận** (cùng số dư, cùng nửa của một cặp, cùng một hình nhỏ…). Số hộp phải ít hơn số vật.
+3. Kết luận từ "hai vật cùng hộp" ra điều cần chứng minh, và kiểm tra các vật nằm trên biên (điểm nằm trên cạnh chung, số dư 0…) đã được gán vào một hộp.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="cùng tháng sinh">
+
+Trong một nhóm 100 người, chứng minh có ít nhất 9 người sinh cùng một tháng. Có thể khẳng định 10 người không?
+
+**Lời giải.** Vật: 100 người; hộp: 12 tháng. Theo dạng tổng quát có tháng chứa ít nhất $\lceil 100/12 \rceil = \lceil 8{,}33 \rceil = 9$ người. Không khẳng định được 10: $100 = 8 \cdot 12 + 4$, xếp 4 tháng mỗi tháng 9 người và 8 tháng mỗi tháng 8 người là một nhóm hợp lệ không có tháng nào đủ 10 người.
+
+</ViDu>
+
+<ViDu tieu_de="chọn chuồng bằng các cặp">
+
+Chọn 6 số bất kỳ (khác nhau) từ tập $\{1, 2, \dots, 10\}$. Chứng minh có hai số được chọn có tổng bằng 11.
+
+**Lời giải.** Hộp: 5 cặp $\{1, 10\}, \{2, 9\}, \{3, 8\}, \{4, 7\}, \{5, 6\}$; mỗi số từ 1 đến 10 thuộc đúng một cặp, và hai số trong cùng một cặp có tổng 11. Vật: 6 số được chọn. Vì $6 > 5$, có hai số được chọn cùng một cặp; chúng khác nhau nên chính là hai số của cặp đó, tổng bằng 11. Số 6 là tối thiểu: chọn $\{1, 2, 3, 4, 5\}$ thì không có hai số nào tổng 11.
+
+</ViDu>
+
+<ViDu tieu_de="số dư">
+
+Chứng minh trong $n + 1$ số nguyên bất kỳ có hai số có hiệu chia hết cho $n$.
+
+**Lời giải.** Hộp: $n$ số dư có thể khi chia cho $n$: $0, 1, \dots, n - 1$. Vật: $n + 1$ số. Có hai số $a \ne b$ (khác vị trí) cùng số dư $r$: $a = qn + r$, $b = q'n + r$, nên $a - b = (q - q')n$ chia hết cho $n$.
+
+</ViDu>
+
+<ViDu tieu_de="tổng tiền tố – một đoạn có tổng chia hết cho n">
+
+Cho $n$ số nguyên $a_1, a_2, \dots, a_n$ (không nhất thiết khác nhau). Chứng minh có một đoạn liên tiếp $a_{i+1} + a_{i+2} + \dots + a_j$ ($0 \le i < j \le n$) có tổng chia hết cho $n$.
+
+**Lời giải.** Đặt các **tổng tiền tố** $S_0 = 0$, $S_j = a_1 + \dots + a_j$ ($1 \le j \le n$): có $n + 1$ số. Theo Ví dụ 3, có $i < j$ với $S_j - S_i$ chia hết cho $n$, và $S_j - S_i = a_{i+1} + \dots + a_j$. Ở đây vật không phải là các $a_i$ mà là các tổng tiền tố: chọn đúng vật là nửa lời giải.
+
+</ViDu>
+
+<ViDu tieu_de="hình học – điểm trong hình vuông">
+
+Đặt 5 điểm trong một hình vuông cạnh 1 (kể cả biên). Chứng minh có hai điểm cách nhau không quá $\frac{\sqrt 2}{2}$.
+
+**Lời giải.** Chia hình vuông bằng hai đường trung bình thành 4 hình vuông nhỏ cạnh $\frac12$ (tính cả biên; điểm trên biên chung gán cho một hình tuỳ ý). 5 điểm vào 4 hình nên có hình chứa hai điểm. Hai điểm trong một hình vuông cạnh $\frac12$ cách nhau không quá đường chéo $\frac{\sqrt 2}{2}$ (khoảng cách lớn nhất giữa hai điểm của một đa giác lồi đạt tại hai đỉnh). Câu Thực chiến của bài dùng đúng ý tưởng này cho tam giác đều.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ngăn kéo có 10 chiếc tất đỏ và 10 chiếc tất xanh để lẫn lộn. Phải lấy ra ít nhất bao nhiêu chiếc (không nhìn) để chắc chắn có hai chiếc cùng màu?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Hộp: 2 màu. Theo dạng cơ bản, 3 chiếc vào 2 hộp thì có hộp chứa 2 chiếc, tức hai chiếc cùng màu.
+
+**Bước 2.** 2 chiếc chưa đủ: có thể lấy được một đỏ, một xanh.
+
+**Kết luận.** Cần ít nhất 3 chiếc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Một lớp có 50 sinh viên. Số lớn nhất $r$ sao cho **luôn** khẳng định được "có ít nhất $r$ bạn sinh cùng một tháng" là bao nhiêu?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Theo dạng tổng quát (50 vật, 12 hộp): có tháng chứa ít nhất $\lceil 50/12 \rceil = \lceil 4{,}17 \rceil = 5$ bạn.
+
+**Bước 2.** Không khẳng định được 6: $50 = 4 \cdot 12 + 2$, xếp 2 tháng mỗi tháng 5 bạn, 10 tháng mỗi tháng 4 bạn là có thể.
+
+**Kết luận.** $r = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Điểm thi là số nguyên từ 0 đến 10. Cần ít nhất bao nhiêu sinh viên dự thi để chắc chắn có 4 bạn cùng điểm?
+
+<DapSo gia_tri="34" />
+
+<LoiGiai>
+
+**Bước 1.** Có $k = 11$ mức điểm (hộp), cần một hộp chứa ít nhất $r = 4$ bạn.
+
+**Bước 2.** Theo hệ quả: cần và đủ $N = k(r - 1) + 1 = 11 \cdot 3 + 1 = 34$.
+
+**Bước 3 (vì sao 33 chưa đủ).** 33 bạn có thể chia đều mỗi mức điểm đúng 3 bạn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh rằng trong 5 số nguyên bất kỳ luôn có hai số có hiệu chia hết cho 4.
+
+<LoiGiai>
+
+**Bước 1.** Hộp: 4 số dư khi chia cho 4 là $0, 1, 2, 3$.
+
+**Bước 2.** 5 số vào 4 hộp nên có hai số $a, b$ cùng số dư $r$.
+
+**Bước 3.** Viết $a = 4q + r$, $b = 4q' + r$, ta có $a - b = 4(q - q')$ chia hết cho 4.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Phải chọn ít nhất bao nhiêu số khác nhau từ tập $\{1, 2, \dots, 20\}$ để chắc chắn có hai số được chọn có tổng bằng 21?
+
+<DapSo gia_tri="11" />
+
+<LoiGiai>
+
+**Bước 1.** Ghép thành 10 cặp có tổng 21: $\{1, 20\}, \{2, 19\}, \dots, \{10, 11\}$; mỗi số thuộc đúng một cặp.
+
+**Bước 2.** Chọn 11 số thì theo Dirichlet có hai số thuộc cùng một cặp, tổng bằng 21.
+
+**Bước 3.** 10 số chưa đủ: chọn $\{1, 2, \dots, 10\}$ thì tổng hai số bất kỳ không quá $19$.
+
+**Kết luận.** Cần ít nhất 11 số.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Một bảng băm có 64 ô. Đưa vào 1000 khoá. Số lớn nhất $r$ sao cho **dù hàm băm là gì** vẫn khẳng định được có một ô chứa ít nhất $r$ khoá là bao nhiêu? Nếu muốn mỗi ô chứa không quá 1 khoá thì bảng cần ít nhất bao nhiêu ô?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** 1000 vật, 64 hộp: có ô chứa ít nhất $\lceil 1000/64 \rceil = \lceil 15{,}625 \rceil = 16$ khoá.
+
+**Bước 2.** Không khẳng định được 17: $1000 = 15 \cdot 64 + 40$, hàm băm có thể đưa 40 ô mỗi ô 16 khoá, 24 ô mỗi ô 15 khoá.
+
+**Bước 3.** Mỗi ô không quá một khoá nghĩa là hàm băm là đơn ánh từ tập 1000 khoá vào tập ô; theo dạng cơ bản cần ít nhất 1000 ô.
+
+**Kết luận.** $r = 16$; cần ít nhất 1000 ô.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh rằng trong 7 số nguyên bất kỳ luôn có hai số mà **tổng hoặc hiệu** của chúng chia hết cho 10.
+
+<LoiGiai>
+
+**Bước 1 (chọn hộp).** Xét số dư khi chia cho 10 và ghép thành 6 hộp: $\{0\}$, $\{5\}$, $\{1, 9\}$, $\{2, 8\}$, $\{3, 7\}$, $\{4, 6\}$. Mỗi số dư thuộc đúng một hộp.
+
+**Bước 2.** 7 số vào 6 hộp nên có hai số $a, b$ (khác vị trí) cùng hộp.
+
+**Bước 3.** Nếu $a, b$ cùng số dư thì $a - b$ chia hết cho 10. Nếu không, chúng ở cùng một hộp hai phần tử $\{r, 10 - r\}$ với số dư khác nhau, nên số dư của $a + b$ là $r + (10 - r) = 10 \equiv 0$, tức $a + b$ chia hết cho 10. (Hộp $\{0\}$ và $\{5\}$ chỉ có một số dư, rơi vào trường hợp đầu.)
+
+**Ghi chú.** Không thay 7 bằng 6 được: $\{0, 1, 2, 3, 4, 5\}$ không có cặp nào có tổng hoặc hiệu chia hết cho 10.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+(Erdős–Szekeres) Chứng minh rằng mọi dãy gồm $n^2 + 1$ số thực đôi một khác nhau đều có một dãy con **tăng** hoặc một dãy con **giảm** độ dài $n + 1$. Áp dụng: dãy 10 số khác nhau luôn có dãy con đơn điệu dài bao nhiêu (số lớn nhất khẳng định được theo định lý)?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 (gán nhãn).** Cho dãy $a_1, \dots, a_{n^2+1}$. Với mỗi vị trí $k$, gọi $t_k$ là độ dài dãy con tăng dài nhất **bắt đầu** tại $a_k$, và $g_k$ là độ dài dãy con giảm dài nhất bắt đầu tại $a_k$. Luôn có $t_k, g_k \ge 1$.
+
+**Bước 2 (phản chứng).** Giả sử không có dãy con đơn điệu nào dài $n + 1$. Khi đó $1 \le t_k, g_k \le n$, nên cặp $(t_k, g_k)$ chỉ nhận tối đa $n \cdot n = n^2$ giá trị (hộp).
+
+**Bước 3 (Dirichlet).** Có $n^2 + 1$ vị trí (vật) nên có hai vị trí $i < j$ với $(t_i, g_i) = (t_j, g_j)$.
+
+**Bước 4 (mâu thuẫn).** Vì các số khác nhau, hoặc $a_i < a_j$ hoặc $a_i > a_j$. Nếu $a_i < a_j$: đặt $a_i$ trước một dãy con tăng dài nhất bắt đầu tại $a_j$ được dãy tăng dài $t_j + 1$ bắt đầu tại $a_i$, nên $t_i \ge t_j + 1$, mâu thuẫn với $t_i = t_j$. Nếu $a_i > a_j$: tương tự $g_i \ge g_j + 1$, mâu thuẫn.
+
+**Bước 5 (áp dụng).** $10 = 3^2 + 1$ nên có dãy con đơn điệu dài $4$. Không khẳng định được 5: dãy $3, 2, 1, 6, 5, 4, 9, 8, 7$ (9 số) chỉ có dãy con tăng dài 3 và giảm dài 3; thêm số 10 vào cuối được dãy 10 số có dãy tăng dài nhất 4, giảm dài nhất 3, nên không dãy con đơn điệu nào dài 5.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng N/k thay cho phần nguyên trên">
+
+"100 người, 12 tháng, vậy có tháng chứa $100/12 \approx 8{,}33$, tức ít nhất 8 người" là sai cả hai chỗ: số người phải nguyên và phải **làm tròn lên**: $\lceil 100/12 \rceil = 9$. Ngược lại, khi $k$ chia hết $N$ thì không cộng thêm 1: 24 người, 12 tháng chỉ khẳng định được 2 người cùng tháng.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận nhiều hơn những gì nguyên lý cho">
+
+Nguyên lý chỉ cho **sự tồn tại** của một hộp đông, không cho biết hộp nào, cũng không nói "mọi hộp" hay "trung bình". Từ 13 người, không suy ra được "có hai người sinh tháng Một".
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn hộp mà hai vật cùng hộp không thoả kết luận">
+
+Muốn chứng minh có hai số có **tổng** chia hết cho 10 mà lấy hộp là 10 số dư thì hai số cùng hộp chỉ cho **hiệu** chia hết cho 10. Hãy kiểm tra: hai vật bất kỳ trong cùng một hộp có thoả điều cần chứng minh không? Nếu không, hãy gộp hoặc ghép hộp lại (Bài tập 7).
+
+</SaiLam>
+
+<SaiLam tieu_de="bỏ quên vật nằm trên biên hoặc hộp không phủ hết">
+
+Trong bài hình học, các hình nhỏ phải **phủ kín** hình lớn (tính cả biên), và điểm nằm trên biên chung phải được gán vào một hình. Nếu chia hình vuông thành các hình vuông nhỏ **mở** thì điểm nằm trên đường chia không thuộc hộp nào và lập luận hỏng.
+
+</SaiLam>
