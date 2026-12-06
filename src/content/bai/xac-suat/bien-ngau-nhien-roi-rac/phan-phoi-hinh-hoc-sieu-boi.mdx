@@ -52,21 +52,24 @@ $$
 
 </DinhLy>
 
-$P(X > k) = q^k$ vì $X > k$ khi và chỉ khi $k$ lần đầu đều thất bại. Kỳ vọng: $E(X) = \sum_{k \ge 1} k q^{k-1} p = \frac{p}{(1 - q)^2} = \frac1p$, dùng đạo hàm của chuỗi hình học $\sum_{k \ge 0} q^k = \frac{1}{1 - q}$.
+$P(X > k) = q^k$ vì $X > k$ khi và chỉ khi $k$ lần đầu đều thất bại. Kỳ vọng: $E(X) = \sum_{k \ge 1} k q^{k-1} p = \frac{p}{(1 - q)^2} = \frac1p$, dùng đạo hàm của chuỗi hình học $\sum_{k \ge 0} q^k = \frac{1}{1 - q}$ (chuỗi luỹ thừa đạo hàm được từng số hạng khi $|q| < 1$). Đạo hàm lần nữa, $\sum_{k \ge 2} k(k-1) q^{k-2} = \frac{2}{(1-q)^3}$, nên $E\big(X(X-1)\big) = pq \cdot \frac{2}{p^3} = \frac{2q}{p^2}$ và
+$$D(X) = E\big(X(X-1)\big) + E(X) - \big(E X\big)^2 = \frac{2q}{p^2} + \frac1p - \frac1{p^2} = \frac{2q + p - 1}{p^2} = \frac{q}{p^2}.$$
 
 <DinhLy tieu_de="tính không nhớ">
 
-Với mọi số nguyên $m, k \ge 0$:
+Cho $X \sim G(p)$ với $0 < p < 1$ (để $P(X > m) > 0$). Với mọi số nguyên $m, k \ge 0$:
 
 $$
 P(X > m + k \mid X > m) = P(X > k) .
 $$
 
-Ngược lại, phân phối hình học là phân phối duy nhất trên $\{1, 2, \dots\}$ có tính chất này.
+Ngược lại, nếu $X$ nhận giá trị trong $\{1, 2, \dots\}$, $P(X > m) > 0$ với mọi $m$ và $X$ có tính chất trên thì $X$ có phân phối hình học.
 
 </DinhLy>
 
 **Chứng minh.** $\{X > m + k\} \subset \{X > m\}$ nên $P(X > m + k \mid X > m) = \dfrac{q^{m+k}}{q^m} = q^k$.
+
+*Chiều ngược lại.* Đặt $g(k) = P(X > k)$, $g(0) = 1$. Tính chất trên viết lại là $g(m + k) = g(m)\,g(k)$, nên $g(k) = g(1)^k$. Đặt $q = g(1)$: $q > 0$ theo giả thiết, và $q < 1$ vì nếu $q = 1$ thì $P(X > k) = 1$ với mọi $k$, trái với $P(X > k) \to 0$ (tính liên tục của xác suất, $X$ luôn hữu hạn). Khi đó $P(X = k) = g(k-1) - g(k) = q^{k-1}(1 - q)$: đúng là $G(1 - q)$.
 
 <LuuY tieu_de="hai quy ước của phân phối hình học">
 

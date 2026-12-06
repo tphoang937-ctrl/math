@@ -9,8 +9,8 @@ type Mau = 'tu-chinh' | 'du-an-x' | 'du-an-y' | 'xuc-xac';
 
 const MAU: { value: Mau; label: string }[] = [
   { value: 'tu-chinh', label: 'Tự chỉnh trọng số trên 0, 1, …, 5' },
-  { value: 'du-an-x', label: 'Lãi dự án X (triệu đồng)' },
-  { value: 'du-an-y', label: 'Lãi dự án Y (triệu đồng)' },
+  { value: 'du-an-x', label: 'Lãi dự án X (nghìn đồng trên 1 triệu đồng vốn)' },
+  { value: 'du-an-y', label: 'Lãi dự án Y (nghìn đồng trên 1 triệu đồng vốn)' },
   { value: 'xuc-xac', label: 'Số chấm của một con xúc xắc' },
 ];
 
@@ -37,7 +37,7 @@ export default function DiemCanBang({ mau = 'tu-chinh' }: { mau?: Mau }) {
   const rong = Math.min(...b.x.slice(1).map((v, i) => v - b.x[i])) * 0.7;
   const yMax = Math.max(...b.p) * 1.25;
   const tam = yMax * 0.12;
-  const dv = m.startsWith('du-an') ? ' triệu' : '';
+  const dv = m.startsWith('du-an') ? ' nghìn' : '';
 
   return (
     <Demo

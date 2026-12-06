@@ -2,8 +2,8 @@
 mo_ta: Phân phối nhị thức B(n, p) – số lần thành công trong n phép thử Bernoulli độc lập, công thức xác suất, kỳ vọng, phương sai và số có khả năng nhất.
 thoi_luong: 45
 nguon:
-  - tai_lieu: giu-cho-xac-suat
-    vi_tri: "Chương Biến ngẫu nhiên rời rạc – mục Phân phối nhị thức (chờ đối chiếu danh mục Drive)"
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 2, mục 2.2 Geometric, Binomial and Multinomial, tr. 33–37"
 cap_nhat: 2026-12-06
 ---
 
@@ -42,6 +42,8 @@ Ta nói $X$ có phân phối nhị thức, ký hiệu $X \sim B(n, p)$.
 
 </DinhNghia>
 
+*Vì sao.* Biến cố $\{X = k\}$ là hợp của $C_n^k$ biến cố xung khắc, mỗi biến cố ứng với một cách chọn $k$ vị trí thành công trong $n$ phép thử. Theo tính độc lập, mỗi biến cố đó có xác suất $p^k q^{n-k}$ (tích của $k$ thừa số $p$ và $n - k$ thừa số $q$). Cộng lại được công thức trên.
+
 Theo công thức nhị thức Newton, $\sum_{k=0}^n C_n^k p^k q^{n-k} = (p + q)^n = 1$: đúng là một phân phối xác suất.
 
 <DinhLy tieu_de="các số đặc trưng">
@@ -52,9 +54,13 @@ $$
 E(X) = np,\qquad D(X) = npq = np(1-p).
 $$
 
-**Số có khả năng nhất** $m_0$ (giá trị $k$ làm $P(X=k)$ lớn nhất) thoả $np - q \le m_0 \le np + p$. Nếu $(n+1)p$ không nguyên thì $m_0 = \lfloor (n+1)p\rfloor$ duy nhất; nếu $(n+1)p$ nguyên thì có hai giá trị $(n+1)p - 1$ và $(n+1)p$.
+Với $0 < p < 1$, **số có khả năng nhất** $m_0$ (giá trị $k$ làm $P(X=k)$ lớn nhất) thoả $np - q \le m_0 \le np + p$. Nếu $(n+1)p$ không nguyên thì $m_0 = \lfloor (n+1)p\rfloor$ duy nhất; nếu $(n+1)p$ nguyên thì có hai giá trị $(n+1)p - 1$ và $(n+1)p$.
 
 </DinhLy>
+
+Kỳ vọng và phương sai được chứng minh ở bài tập cuối (viết $X$ thành tổng biến chỉ báo). *Chứng minh phần số có khả năng nhất.* Với $0 < p < 1$ mọi $P(X = k) > 0$, và với $0 \le k \le n - 1$,
+$$\frac{P(X = k+1)}{P(X = k)} = \frac{n - k}{k + 1}\cdot\frac{p}{q},$$
+tỉ số này lớn hơn 1, bằng 1, nhỏ hơn 1 tuỳ theo $(n-k)p$ lớn hơn, bằng, nhỏ hơn $(k+1)q$, tức tuỳ theo $k$ nhỏ hơn, bằng, lớn hơn $(n+1)p - 1$. Vậy $P(X = k+1) > P(X = k)$ khi $k + 1 < (n+1)p$, hai xác suất bằng nhau khi $k + 1 = (n+1)p$, và $P(X = k+1) < P(X = k)$ khi $k + 1 > (n+1)p$: dãy tăng rồi giảm. Nếu $(n+1)p$ không nguyên, giá trị lớn nhất đạt tại duy nhất $k = \lfloor (n+1)p \rfloor$; nếu $(n+1)p$ nguyên thì hai giá trị $(n+1)p - 1$ và $(n+1)p$ có xác suất bằng nhau và lớn nhất. Trong mọi trường hợp $(n+1)p - 1 \le m_0 \le (n+1)p$, tức $np - q \le m_0 \le np + p$. (Khi $p = 1$ thì $X = n$ chắc chắn, công thức "hai giá trị $n$ và $n + 1$" là sai, nên cần giả thiết $p < 1$.)
 
 ## Ví dụ
 
@@ -73,6 +79,14 @@ Tỉ lệ phế phẩm $30\%$, lấy độc lập 10 sản phẩm. $X\sim B(10; 
 - $E(X) = 3$, $D(X) = 10\cdot0{,}3\cdot0{,}7 = 2{,}1$.
 
 Minh hoạ với $a = 2$, $b = 4$ cho $P(2\le X\le4) \approx 0{,}70042$.
+
+</ViDu>
+
+<ViDu tieu_de="hai số có khả năng nhất">
+
+Tung đồng xu cân đối 9 lần, $X \sim B(9; \tfrac12)$. Ở đây $(n+1)p = 10 \cdot \tfrac12 = 5$ là số nguyên, nên có hai số có khả năng nhất là $4$ và $5$:
+$$P(X = 4) = P(X = 5) = \frac{C_9^4}{2^9} = \frac{126}{512} \approx 0{,}2461,$$
+lớn hơn $P(X = 3) = P(X = 6) = \tfrac{84}{512}$. Còn với 10 lần tung, $(n+1)p = 5{,}5$ không nguyên và chỉ có một số có khả năng nhất $\lfloor 5{,}5 \rfloor = 5$, với $P(X = 5) = \tfrac{252}{1024} \approx 0{,}2461$.
 
 </ViDu>
 
@@ -203,6 +217,30 @@ Chứng minh $E(X) = np$ và $D(X) = np(1-p)$ với $X\sim B(n,p)$, bằng cách
 **Bước 3.** $X_i^2 = X_i$ nên $E(X_i^2) = p$ và $D(X_i) = E(X_i^2) - (E X_i)^2 = p - p^2 = pq$.
 
 **Bước 4.** Các $X_i$ độc lập nên phương sai của tổng bằng tổng các phương sai: $D(X) = \sum D(X_i) = npq = np(1-p)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $X \sim B(n, p)$. Chứng minh xác suất để $X$ là số chẵn bằng $\dfrac{1 + (1 - 2p)^n}{2}$. Áp dụng: tính $P(X \text{ chẵn})$ với $n = 10$, $p = 0{,}3$ (làm tròn 6 chữ số thập phân).
+
+<DapSo gia_tri="0.500052" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1 – hai khai triển Newton.** Với $q = 1 - p$:
+$$(q + p)^n = \sum_{k=0}^n C_n^k p^k q^{n-k}, \qquad (q - p)^n = \sum_{k=0}^n C_n^k (-p)^k q^{n-k} = \sum_{k=0}^n (-1)^k C_n^k p^k q^{n-k}.$$
+
+**Bước 2 – cộng hai đẳng thức.** Các số hạng với $k$ lẻ triệt tiêu, các số hạng với $k$ chẵn được nhân đôi:
+$$1 + (q - p)^n = 2\sum_{k \text{ chẵn}} C_n^k p^k q^{n-k} = 2\,P(X \text{ chẵn}).$$
+
+**Bước 3.** $q - p = 1 - 2p$, nên $P(X \text{ chẵn}) = \dfrac{1 + (1 - 2p)^n}{2}$.
+
+**Bước 4 – áp dụng.** $n = 10$, $p = 0{,}3$: $1 - 2p = 0{,}4$, $0{,}4^{10} = 0{,}0001048576$, nên $P(X \text{ chẵn}) = \dfrac{1{,}0001048576}{2} \approx 0{,}500052$.
+
+**Nhận xét.** Khi $n$ lớn, $(1 - 2p)^n \to 0$ (nếu $0 < p < 1$) nên số lần thành công chẵn hay lẻ gần như đồng khả năng, bất kể $p$.
 
 </LoiGiai>
 
