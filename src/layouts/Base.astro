@@ -3,6 +3,10 @@ import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import { href } from '../lib/url';
 import ChonMon from '../components/lo-trinh/ChonMon.astro';
+import ChonGiaoDien from '../components/khung/ChonGiaoDien.astro';
+import { apDungGiaoDienSom } from '../lib/giao-dien';
+// áp dụng giao diện người học đã chọn trước khi vẽ trang (không nháy sai màu); chèn nguyên văn hàm đã test
+const scriptGiaoDien = `(${apDungGiaoDienSom.toString()})(window, document)`;
 interface Props {
   title: string;
   description?: string;
@@ -23,6 +27,7 @@ const here = Astro.url.pathname;
 <html lang="vi">
   <head>
     <meta charset="utf-8" />
+    <script is:inline set:html={scriptGiaoDien} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <link rel="icon" href={href('favicon.svg')} type="image/svg+xml" />
@@ -38,6 +43,7 @@ const here = Astro.url.pathname;
           <a href={href(p)} aria-current={here === href(p) ? 'page' : undefined}>{t}</a>
         ))}
       </nav>
+      <ChonGiaoDien />
     </header>
     <main id="noi-dung" class={wide ? 'rong' : ''}>
       <slot />
