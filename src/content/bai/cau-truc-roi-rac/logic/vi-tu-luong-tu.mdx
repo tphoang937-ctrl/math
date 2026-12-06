@@ -235,8 +235,10 @@ Viết bằng ký hiệu và phủ định câu: "Mọi số thực dương đ�
 **Bước 1 (ký hiệu).** "$x$ có căn bậc hai thực" nghĩa là $\exists y \in \mathbb{R},\ y^2 = x$. Câu đã cho:
 
 $$
-\forall x \in \mathbb{R},\ \big(x > 0 \to \exists y \in \mathbb{R},\ y^2 = x\big), \quad\text{viết gọn: } \forall x > 0\ \exists y \in \mathbb{R},\ y^2 = x .
+\forall x \in \mathbb{R},\ \big(x > 0 \to \exists y \in \mathbb{R},\ y^2 = x\big),
 $$
+
+viết gọn là $\forall x > 0\ \exists y \in \mathbb{R},\ y^2 = x$.
 
 **Bước 2 (phủ định).** Giữ điều kiện $x > 0$, đổi lượng từ và phủ định phần chính:
 
@@ -281,7 +283,7 @@ Lấy $x$ tuỳ ý. Chọn $y = y_0$ thì $P(x, y)$ đúng. Vậy với mọi $x
 
 **Phản ví dụ cho chiều ngược.** Trên $\mathbb{N}$, xét $P(x, y)$: "$y > x$".
 $\forall x\, \exists y,\ y > x$ đúng (chọn $y = x + 1$). Nhưng $\exists y\, \forall x,\ y > x$ sai: nếu có $y$ như vậy thì lấy $x = y$ được $y > y$, vô lý.
-Đây chính là câu "không tồn tại số tự nhiên lớn nhất" trong bài giảng.
+Đây chính là câu "không tồn tại số tự nhiên lớn nhất".
 
 </LoiGiai>
 
@@ -336,13 +338,13 @@ Phủ định của $\forall x > 0,\ P(x)$ là $\exists x > 0,\ \neg P(x)$, **kh
 
 <SaiLam tieu_de="tự ý đổi thứ tự ∀ và ∃">
 
-$\forall x\, \exists y$ cho phép $y$ **phụ thuộc** $x$; $\exists y\, \forall x$ đòi một $y$ dùng chung. Đổi chỗ có thể biến mệnh đề đúng thành sai (Ví dụ 1, câu c và e).
+$\forall x\, \exists y$ cho phép $y$ **phụ thuộc** $x$; $\exists y\, \forall x$ đòi một $y$ dùng chung. Đổi chỗ có thể biến mệnh đề đúng thành sai (ví dụ "xác định chân trị", câu c và e).
 
 </SaiLam>
 
 <SaiLam tieu_de="chứng minh mệnh đề ∀ bằng vài ví dụ">
 
-Kiểm tra $P(1), P(2), \dots, P(100)$ đều đúng không chứng minh được $\forall n,\ P(n)$ (xem $n^2 + n + 41$ ở bài <LienKetBai id="cau-truc-roi-rac/logic/quy-nap" />).
+Kiểm tra $P(1), P(2), \dots, P(39)$ đều đúng không chứng minh được $\forall n,\ P(n)$ (với $P(n)$: "$n^2 + n + 41$ là số nguyên tố", đúng khi $n = 1, \dots, 39$ nhưng sai ở $n = 40$; xem bài <LienKetBai id="cau-truc-roi-rac/logic/quy-nap" />).
 Ngược lại, **một** phản ví dụ đủ bác bỏ mệnh đề $\forall$, và **một** nhân chứng đủ chứng minh mệnh đề $\exists$.
 
 </SaiLam>

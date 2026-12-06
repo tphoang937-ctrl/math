@@ -61,6 +61,15 @@ describe('KiemTraSuyLuan', () => {
     expect(screen.getByRole('alert')).toBeTruthy();
   });
 
+  it('tiền đề mâu thuẫn: nói rõ không có dòng nào các tiền đề cùng đúng', () => {
+    render(<KiemTraSuyLuan tien_de={['p', '¬p']} ket_luan="q" />);
+    const t = screen.getByTestId('ket-qua-suy-luan').textContent ?? '';
+    expect(t).toMatch(/hợp lệ/);
+    expect(t).not.toMatch(/không hợp lệ/);
+    expect(t).toMatch(/không có dòng nào/i);
+    expect(t).not.toMatch(/tô xanh/);
+  });
+
   it('có thể chỉ hiện các dòng mà mọi tiền đề cùng đúng', () => {
     const { container } = render(<KiemTraSuyLuan tien_de={['p → q', 'p']} ket_luan="q" />);
     expect(container.querySelectorAll('tbody tr').length).toBe(4);

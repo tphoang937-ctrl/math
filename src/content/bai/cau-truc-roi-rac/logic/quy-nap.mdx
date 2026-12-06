@@ -6,8 +6,6 @@ nguon:
     vi_tri: "Chương 2, §2.3 Chứng minh qui nạp (Định lý 3.1, các Ví dụ 3.1–3.6), slide 24–32"
   - tai_lieu: cau-truc-roi-rac-sach-rosen
     vi_tri: "Mục Quy nạp toán học và Quy nạp mạnh"
-  - tai_lieu: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
-    vi_tri: "Câu 3a (dùng trong mục Thực chiến)"
 cap_nhat: 2026-12-06
 ---
 
@@ -61,7 +59,7 @@ Nếu $P(n_0)$ đúng, và với mọi $k \ge n_0$: từ "$P(n_0), P(n_0 + 1), \
 </DinhLy>
 
 Quy nạp mạnh tiện khi $P(k+1)$ phụ thuộc vào một giá trị nhỏ hơn bất kỳ (không chỉ $P(k)$), chẳng hạn phân tích thừa số nguyên tố hay dãy truy hồi cấp 2
-(khi đó bước cơ sở có thể phải kiểm tra hai giá trị đầu).
+(khi đó bước cơ sở có thể phải kiểm tra hai giá trị đầu). Tổng quát: nếu đã kiểm tra $P(n_0), P(n_0 + 1), \dots, P(n_0 + j)$ thì bước quy nạp chỉ cần làm với $k \ge n_0 + j$ (các $P(k+1)$ với $k < n_0 + j$ đã nằm trong bước cơ sở).
 
 <TinhChat tieu_de="khuôn trình bày một chứng minh quy nạp">
 
@@ -349,7 +347,7 @@ Cơ sở: $h_1 = 1 = 2^1 - 1$. Quy nạp: nếu $h_k = 2^k - 1$ thì $h_{k+1} = 
 
 <SaiLam tieu_de="bỏ qua bước cơ sở">
 
-Bước quy nạp đúng chưa đủ (Bài tập 5). Luôn tính riêng hai vế tại $n_0$; nếu đề cho "$n \ge 5$" thì cơ sở là $n = 5$, không phải $n = 1$.
+Bước quy nạp đúng chưa đủ (xem [Bài tập 5](#bt-5)). Luôn tính riêng hai vế tại $n_0$; nếu đề cho "$n \ge 5$" thì cơ sở là $n = 5$, không phải $n = 1$.
 
 </SaiLam>
 
@@ -367,6 +365,6 @@ Không được viết $P(k+1)$ rồi biến đổi hai vế "cho tới khi đư
 
 <SaiLam tieu_de="bước quy nạp không đúng với k nhỏ nhất">
 
-Lập luận ở bước quy nạp phải đúng với **mọi** $k \ge n_0$ (Bài tập 9). Thử lập luận với $k = n_0$ trước khi kết luận.
+Lập luận ở bước quy nạp phải đúng với **mọi** $k \ge n_0$ (xem [Bài tập 9](#bt-9)). Thử lập luận với $k = n_0$ trước khi kết luận.
 
 </SaiLam>

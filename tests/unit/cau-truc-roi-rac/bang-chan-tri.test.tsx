@@ -44,6 +44,11 @@ describe('BangChanTri', () => {
     expect(screen.getByRole('alert').textContent).toMatch(/tối đa 5 biến/i);
   });
 
+  it('chế độ so sánh: hai vế cộng lại quá 5 biến thì cũng báo lỗi (không im lặng mất bảng)', () => {
+    render(<BangChanTri bieu_thuc="p ∧ q ∧ r" so_sanh="s ∨ t ∨ u" />);
+    expect(screen.getByRole('alert').textContent).toMatch(/tối đa 5 biến/i);
+  });
+
   it('chế độ so sánh: tô các dòng khác nhau và kết luận', () => {
     const { container } = render(<BangChanTri bieu_thuc="p → q" so_sanh="q → p" />);
     const diff = container.querySelectorAll('tbody tr.khac');
