@@ -16,6 +16,7 @@ import MaTranQuanHe from '../../src/components/tuong-tac/co-so-toan/MaTranQuanHe
 import BieuDoHasse from '../../src/components/tuong-tac/co-so-toan/BieuDoHasse';
 import TrucSoKhoang from '../../src/components/tuong-tac/co-so-toan/TrucSoKhoang';
 import SoThucHuuTi from '../../src/components/tuong-tac/co-so-toan/SoThucHuuTi';
+import HasseThuTu from '../../src/components/tuong-tac/cau-truc-roi-rac/HasseThuTu';
 import ChuSoChac from '../../src/components/tuong-tac/giai-tich-so/ChuSoChac';
 
 afterEach(() => cleanup());
@@ -110,6 +111,11 @@ describe('Cơ sở toán: điều kiện tự nhập', () => {
     kiemGiuHinh(container, 'table.cst-ma-tran-qh', () => go('a R b khi', 'a <='), /Không đọc được/);
     fireEvent.input(screen.getByLabelText('Số phần tử n'), { target: { value: '4' } });
     expect(container.querySelectorAll('table.cst-ma-tran-qh tbody tr')).toHaveLength(4);
+  });
+  it('HasseThuTu: biểu đồ cũ giữ lại khi gõ dở tập A', () => {
+    const { container } = render(<HasseThuTu thu_tu="chia-het" phan_tu="4, 6, 8, 12" />);
+    kiemGiuHinh(container, 'svg.ctrr-hasse', () => go(/Tập A/, '4, 6, 8, 12, x'), /số nguyên dương/);
+    expect(container.querySelectorAll('[data-nut]')).toHaveLength(4);
   });
   it('BieuDoHasse: biểu đồ cũ giữ lại khi gõ dở danh sách', () => {
     const { container } = render(<BieuDoHasse tap="tu-nhap" ds={[2, 3, 6]} />);
