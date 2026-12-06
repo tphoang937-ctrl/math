@@ -1,0 +1,62 @@
+// @vitest-environment jsdom
+/** Test cho minh hoạ chương 4 (nội suy), viết trước mã. */
+import { describe, expect, it, afterEach } from 'vitest';
+import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
+import NoiSuyLagrange from '../../../src/components/tuong-tac/giai-tich-so/NoiSuyLagrange';
+import BangTySaiPhan from '../../../src/components/tuong-tac/giai-tich-so/BangTySaiPhan';
+import HienTuongRunge from '../../../src/components/tuong-tac/giai-tich-so/HienTuongRunge';
+
+afterEach(() => cleanup());
+const q = (c: Element, k: string) => c.querySelector(`[data-ket-qua="${k}"]`)!.textContent!;
+const so = (s: string) => Number(s.replace('−', '-').replace(',', '.'));
+
+describe('NoiSuyLagrange', () => {
+  it('ba mốc (−1; 0), (0; 2), (1; 0): P(x) = 2 − 2x²', () => {
+    const { container } = render(<NoiSuyLagrange preset="parabol" />);
+    expect(q(container, 'da-thuc')).toBe('P(x) = 2 − 2x²');
+    expect(q(container, 'bac')).toBe('2');
+  });
+  it('mỗi mốc có một điểm kéo được (bàn phím) và kéo làm đổi đa thức', () => {
+    const { container } = render(<NoiSuyLagrange preset="parabol" />);
+    const diem = container.querySelectorAll('.tt-drag');
+    expect(diem).toHaveLength(3);
+    fireEvent.keyDown(diem[1]!, { key: 'ArrowUp', shiftKey: true });
+    expect(q(container, 'da-thuc')).not.toBe('P(x) = 2 − 2x²');
+  });
+  it('bật "hiện yᵢ·ℓᵢ(x)" vẽ thêm một đường cho mỗi mốc', () => {
+    const { container } = render(<NoiSuyLagrange preset="bon-moc" />);
+    const truoc = container.querySelectorAll('[data-co-so]').length;
+    fireEvent.click(screen.getByLabelText(/hiện từng số hạng/i));
+    expect(truoc).toBe(0);
+    expect(container.querySelectorAll('[data-co-so]')).toHaveLength(4);
+  });
+});
+
+describe('BangTySaiPhan', () => {
+  it('f = x⁴ − 3x² + 2 tại −1, 0, 1, 2: hệ số Newton 0, 2, −2, 2', () => {
+    const { container } = render(<BangTySaiPhan preset="umd" buoc={4} />);
+    expect(q(container, 'he-so')).toBe('0; 2; −2; 2');
+    const hang = container.querySelectorAll('tbody tr[data-hang]');
+    expect(hang).toHaveLength(4);
+    expect(hang[3]!.textContent).toContain('6');
+  });
+  it('mỗi bước thêm một mốc và một số hạng Newton (không tính lại các hệ số cũ)', () => {
+    const { container } = render(<BangTySaiPhan preset="umd" buoc={2} />);
+    expect(q(container, 'he-so')).toBe('0; 2');
+    fireEvent.click(screen.getByRole('button', { name: /bước tiếp/i }));
+    expect(q(container, 'he-so')).toBe('0; 2; −2');
+  });
+});
+
+describe('HienTuongRunge', () => {
+  it('n = 10: sai số cực đại mốc đều ≈ 1,916, mốc Chebyshev ≈ 0,109', () => {
+    const { container } = render(<HienTuongRunge n={10} />);
+    expect(so(q(container, 'sai-so-deu'))).toBeCloseTo(1.916, 2);
+    expect(so(q(container, 'sai-so-cheb'))).toBeCloseTo(0.109, 2);
+  });
+  it('hàm trơn sin(πx): cả hai loại mốc đều tốt', () => {
+    const { container } = render(<HienTuongRunge ham="sin" n={10} />);
+    expect(so(q(container, 'sai-so-deu'))).toBeLessThan(1e-4);
+    expect(so(q(container, 'sai-so-cheb'))).toBeLessThan(1e-4);
+  });
+});

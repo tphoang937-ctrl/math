@@ -144,3 +144,14 @@ describe('hiện tượng Runge', () => {
     expect(saiSoCucDai(runge, (x) => lagrange(c, c.map(runge), x), -1, 1, 20000)).toBeCloseTo(0.01533, 3);
   });
 });
+
+describe('viết đa thức thành chữ', () => {
+  it('bỏ hệ số 0, hệ số ±1, dấu trừ dài, số mũ chỉ số trên', async () => {
+    const { vietDaThuc } = await import('../../../src/components/tuong-tac/giai-tich-so/lib/noi-suy');
+    expect(vietDaThuc([2, 0, -2])).toBe('2 − 2x²');
+    expect(vietDaThuc([2, -2, -2, 2])).toBe('2 − 2x − 2x² + 2x³');
+    expect(vietDaThuc([0, 1, 0, 0, -0.5])).toBe('x − 0,5x⁴');
+    expect(vietDaThuc([0, 0, 0])).toBe('0');
+    expect(vietDaThuc([1e-13, -1])).toBe('−x');
+  });
+});
