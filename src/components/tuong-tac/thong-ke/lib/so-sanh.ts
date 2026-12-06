@@ -102,7 +102,7 @@ const simpson = (f: (x: number) => number, a: number, b: number, n: number) => {
 function pRange(w: number, k: number): number {
   if (w <= 0) return 0;
   const phi = (z: number) => Math.exp(-z * z / 2) / Math.sqrt(2 * Math.PI);
-  return k * simpson((z) => phi(z) * Math.max(0, normalCdf(z) - normalCdf(z - w)) ** (k - 1), -8, 8, 160);
+  return k * simpson((z) => phi(z) * Math.max(0, normalCdf(z) - normalCdf(z - w)) ** (k - 1), -8, 8, 96);
 }
 
 /** Hàm phân phối của khoảng biến thiên chuẩn hoá Q(k, ν) (dùng cho Tukey HSD). */
@@ -114,19 +114,41 @@ export function ptukey(q: number, k: number, df: number): number {
   const w = 9 / Math.sqrt(2 * df);
   const a = Math.max(0, 1 - w);
   const b = 1 + w + (df < 10 ? 4 : 0);
-  return Math.min(1, simpson((s) => g(s) * pRange(q * s, k), a, b, 120));
+  return Math.min(1, simpson((s) => g(s) * pRange(q * s, k), a, b, 72));
 }
 
-/** Phân vị của Q(k, ν): tìm q để ptukey(q) = p bằng chia đôi. */
+const boNhoQ = new Map<string, number>();
+
+/** Phân vị của Q(k, ν): giải ptukey(q) = p bằng dây cung có chặn (Illinois), có bộ nhớ đệm. */
 export function qtukey(p: number, k: number, df: number): number {
-  let lo = 0;
-  let hi = 20;
+  const khoa = `${p}|${k}|${df}`;
+  const daCo = boNhoQ.get(khoa);
+  if (daCo !== undefined) return daCo;
+  let a = 0.5;
+  let b = 12;
+  let fa = ptukey(a, k, df) - p;
+  let fb = ptukey(b, k, df) - p;
+  let x = b;
+  let ben = 0;
   for (let i = 0; i < 40; i++) {
-    const m = (lo + hi) / 2;
-    if (ptukey(m, k, df) < p) lo = m;
-    else hi = m;
+    x = (a * fb - b * fa) / (fb - fa);
+    const fx = ptukey(x, k, df) - p;
+    if (Math.abs(fx) < 1e-9 || Math.abs(b - a) < 1e-7) break;
+    if (fx * fb < 0) {
+      a = b;
+      fa = fb;
+      b = x;
+      fb = fx;
+      ben = 0;
+    } else {
+      b = x;
+      fb = fx;
+      if (ben === -1) fa /= 2;
+      ben = -1;
+    }
   }
-  return (lo + hi) / 2;
+  boNhoQ.set(khoa, x);
+  return x;
 }
 
 export interface CapTukey {
