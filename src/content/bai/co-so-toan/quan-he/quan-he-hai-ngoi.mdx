@@ -1,0 +1,303 @@
+---
+mo_ta: Quan hệ hai ngôi là tập con của X × X; cách cho bằng liệt kê, tính chất đặc trưng, ma trận, đồ thị có hướng; bốn tính chất phản xạ, đối xứng, phản xứng, bắc cầu; chứng minh một tính chất và bác bỏ bằng phản ví dụ.
+thoi_luong: 60
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 3: quan hệ hai ngôi và các tính chất, tr. 17–18"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "3_Quan hệ thứ tự / Lý thuyết.md, mục 1.1–1.2"
+cap_nhat: 2026-12-06
+---
+
+import MaTranQuanHe from '../../../../components/tuong-tac/co-so-toan/MaTranQuanHe.tsx';
+
+## Trực giác
+
+"Là ước của", "nhỏ hơn hoặc bằng", "cùng khối lớp", "là bạn của" đều là những **quan hệ** giữa hai đối tượng cùng loại. Cách gọn nhất để ghi lại một quan hệ là ghi **mọi cặp** $(a, b)$ có quan hệ với nhau: một quan hệ trên $X$ chỉ là một tập con của $X \times X$.
+
+Trên một tập nhỏ, quan hệ là một **bảng 0–1** (ma trận) hoặc một **đồ thị** có mũi tên $a \to b$. Bốn tính chất quan trọng nhất đọc được ngay trên hình:
+
+- **phản xạ**: mọi đỉnh có vòng (đường chéo của ma trận toàn số 1);
+- **đối xứng**: có mũi tên đi thì có mũi tên về (ma trận đối xứng qua đường chéo);
+- **phản xứng**: giữa hai đỉnh **khác nhau** không bao giờ có mũi tên hai chiều;
+- **bắc cầu**: đi hai bước $a \to b \to c$ thì có sẵn "đường tắt" $a \to c$.
+
+Mỗi tính chất là một mệnh đề $\forall$: muốn khẳng định phải lập luận cho phần tử tuỳ ý, muốn bác bỏ chỉ cần **một** phản ví dụ.
+
+## Minh hoạ tương tác
+
+Chọn một quy tắc để sinh quan hệ trên $X = \{1, \ldots, n\}$, rồi bấm từng ô của ma trận để thêm hoặc bỏ cặp. Bốn tính chất được kiểm lại sau mỗi lần bấm; tính chất nào sai thì kèm phản ví dụ, các ô tạo nên phản ví dụ được viền đỏ. Thử: với "$a \le b$", bấm ô $(2, 1)$ và xem tính chất nào mất; với "$|a - b| \le 1$", tìm xem phải thêm những cặp nào cho quan hệ bắc cầu.
+
+<MaTranQuanHe client:visible n={4} quy_tac="nho-hon-bang" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="quan hệ hai ngôi">
+
+Một **quan hệ hai ngôi** trên tập $X$ là một tập con $\mathcal R \subset X \times X$. Khi $(a, b) \in \mathcal R$ ta viết $a \mathcal R b$ và nói $a$ có quan hệ $\mathcal R$ với $b$; khi $(a, b) \notin \mathcal R$ ta viết $a \not\!\mathcal R\, b$.
+
+</DinhNghia>
+
+Quan hệ thường được cho bằng **tính chất đặc trưng**: "$\forall a, b \in X : a \mathcal R b \iff P(a, b)$", trong đó $P(a, b)$ là hàm mệnh đề hai biến; khi đó $\mathcal R$ chính là miền đúng của $P$ trong $X \times X$. Với $X$ hữu hạn còn có thể **liệt kê** các cặp, lập **ma trận** $M$ với $M_{ab} = 1$ khi $a \mathcal R b$, hoặc vẽ **đồ thị có hướng**.
+
+<DinhNghia tieu_de="bốn tính chất">
+
+Cho $\mathcal R$ là quan hệ hai ngôi trên $X$. $\mathcal R$ có tính
+
+1. **phản xạ** nếu $\forall x \in X : x \mathcal R x$;
+2. **đối xứng** nếu $\forall x, y \in X : x \mathcal R y \Rightarrow y \mathcal R x$;
+3. **phản xứng** (phản đối xứng) nếu $\forall x, y \in X : (x \mathcal R y \text{ và } y \mathcal R x) \Rightarrow x = y$;
+4. **bắc cầu** nếu $\forall x, y, z \in X : (x \mathcal R y \text{ và } y \mathcal R z) \Rightarrow x \mathcal R z$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="cách bác bỏ (phủ định từng tính chất)">
+
+Lấy phủ định của các mệnh đề $\forall$ ở trên:
+
+- **không phản xạ**: $\exists a \in X$ mà $a \not\!\mathcal R\, a$;
+- **không đối xứng**: $\exists a, b \in X$ mà $a \mathcal R b$ nhưng $b \not\!\mathcal R\, a$;
+- **không phản xứng**: $\exists a, b \in X$ mà $a \mathcal R b$, $b \mathcal R a$ và $a \ne b$;
+- **không bắc cầu**: $\exists a, b, c \in X$ mà $a \mathcal R b$, $b \mathcal R c$ nhưng $a \not\!\mathcal R\, c$.
+
+</TinhChat>
+
+<LuuY tieu_de="phản xứng không phải là “không đối xứng”">
+
+Hai tính chất không loại trừ nhau và cũng không bù nhau. Quan hệ bằng nhau "$a = b$" vừa đối xứng vừa phản xứng. Quan hệ $\{(1, 2), (2, 1), (1, 3)\}$ trên $\{1, 2, 3\}$ không đối xứng (có $1 \mathcal R 3$, không có $3 \mathcal R 1$) mà cũng không phản xứng ($1 \mathcal R 2$, $2 \mathcal R 1$, $1 \ne 2$).
+
+</LuuY>
+
+<CacBuoc>
+
+<Buoc>**Chứng minh một tính chất**: viết lượng từ "Với mọi $a, b \in X$, giả sử $a \mathcal R b$…", dịch giả thiết theo định nghĩa của $\mathcal R$ (một đẳng thức, một bất đẳng thức, một số nguyên $q$…), biến đổi tới kết luận rồi dịch ngược lại thành $b \mathcal R a$, $a = b$ hay $a \mathcal R c$.</Buoc>
+
+<Buoc>**Khi giả thiết có "tồn tại"** (ví dụ $a - b = 4q$ với $q \in \mathbb Z$), mỗi giả thiết dùng một tên riêng ($q_1$, $q_2$) và chỉ ra số mới vẫn thuộc đúng tập ($-q$, $q_1 + q_2 \in \mathbb Z$).</Buoc>
+
+<Buoc>**Bác bỏ một tính chất**: đưa ra phần tử cụ thể và kiểm tra bằng số.</Buoc>
+
+</CacBuoc>
+
+## Ví dụ
+
+<ViDu tieu_de="quan hệ chia hết trên một tập nhỏ">
+
+Trên $X = \{1, 2, 3, 4\}$ cho $a \mathcal R b \iff a$ là ước của $b$. Liệt kê $\mathcal R$ và xét bốn tính chất.
+
+**Lời giải.**
+$$\mathcal R = \{(1, 1), (1, 2), (1, 3), (1, 4), (2, 2), (2, 4), (3, 3), (4, 4)\}.$$
+
+- Phản xạ: có đủ $(1, 1), (2, 2), (3, 3), (4, 4)$.
+- Không đối xứng: $1 \mathcal R 2$ nhưng $2$ không là ước của $1$.
+- Phản xứng: các cặp $(a, b)$ với $a \ne b$ là $(1, 2), (1, 3), (1, 4), (2, 4)$, không cặp ngược nào của chúng có mặt.
+- Bắc cầu: các đường hai bước với $a \ne b \ne c$ chỉ có $1 \to 2 \to 4$, và $(1, 4) \in \mathcal R$; các đường có một bước là vòng thì hiển nhiên.
+
+Kiểm lại trên minh hoạ với quy tắc "a là ước của b", $n = 4$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh ba tính chất">
+
+Trên $\mathbb R$ cho $a \mathcal R b \iff a - b \in \mathbb Z$. Chứng minh $\mathcal R$ phản xạ, đối xứng, bắc cầu.
+
+**Phản xạ.** $a - a = 0 \in \mathbb Z$ nên $a \mathcal R a$ với mọi $a \in \mathbb R$.
+
+**Đối xứng.** Nếu $a \mathcal R b$ thì $k = a - b \in \mathbb Z$, nên $b - a = -k \in \mathbb Z$, tức $b \mathcal R a$.
+
+**Bắc cầu.** Nếu $a \mathcal R b$ và $b \mathcal R c$ thì $k_1 = a - b \in \mathbb Z$, $k_2 = b - c \in \mathbb Z$, nên $a - c = k_1 + k_2 \in \mathbb Z$, tức $a \mathcal R c$.
+
+(Hai số có quan hệ khi và chỉ khi chúng có cùng phần thập phân: $0{,}3 \mathcal R 5{,}3$.)
+
+</ViDu>
+
+<ViDu tieu_de="cùng một quy tắc, khác tập nền">
+
+Quan hệ "$a$ là ước của $b$" trên $\mathbb N^*$ có phản xứng không? Trên $\mathbb Z \setminus \{0\}$ thì sao?
+
+**Trên $\mathbb N^*$.** Giả sử $a \mid b$ và $b \mid a$: $b = ka$, $a = \ell b$ với $k, \ell \in \mathbb N^*$. Khi đó $a = \ell k a$, mà $a \ne 0$ nên $\ell k = 1$, suy ra $k = \ell = 1$ và $a = b$. Vậy phản xứng.
+
+**Trên $\mathbb Z \setminus \{0\}$.** Không phản xứng: $1 \mid -1$ và $-1 \mid 1$ nhưng $1 \ne -1$. Chứng minh ở trên gãy đúng chỗ $k\ell = 1$ còn cho phép $k = \ell = -1$.
+
+</ViDu>
+
+<ViDu tieu_de="bác bỏ tính bắc cầu">
+
+Trên $\mathbb Z$ cho $a \mathcal R b \iff |a - b| \le 1$. Xét bốn tính chất.
+
+**Lời giải.** Phản xạ: $|a - a| = 0 \le 1$. Đối xứng: $|b - a| = |a - b|$. Không phản xứng: $0 \mathcal R 1$, $1 \mathcal R 0$, $0 \ne 1$. Không bắc cầu: $0 \mathcal R 1$ và $1 \mathcal R 2$ nhưng $|0 - 2| = 2 > 1$.
+
+Quan hệ "gần nhau" kiểu này hay gặp trong thực tế (hai số đo sai lệch không quá $1$) và **không** dùng để phân nhóm được: chuỗi $0, 1, 2, 3, \ldots$ nối liền nhau từng bước nhưng hai đầu cách xa tuỳ ý.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trên $X = \{1, 2, 3\}$ cho $\mathcal R = \{(1, 1), (2, 2), (3, 3), (1, 2)\}$. $\mathcal R$ **không** có tính chất nào?
+
+<TracNghiem lua_chon={["Phản xạ", "Đối xứng", "Phản xứng", "Bắc cầu"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Phản xạ: có đủ ba cặp $(x, x)$.
+
+**Bước 2.** Đối xứng: $1 \mathcal R 2$ nhưng $(2, 1) \notin \mathcal R$: **không** đối xứng.
+
+**Bước 3.** Phản xứng: cặp duy nhất với hai thành phần khác nhau là $(1, 2)$, cặp ngược không có. Bắc cầu: mọi đường hai bước đều đi qua một vòng, ví dụ $1 \to 1 \to 2$ cho $(1, 2) \in \mathcal R$. Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Quan hệ "$a < b$" trên $X = \{1, 2, 3, 4, 5\}$ gồm bao nhiêu cặp?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cặp $(a, b)$ với $a < b$ ứng với đúng một tập con hai phần tử $\{a, b\}$ của $X$ (xếp phần tử nhỏ trước).
+
+**Bước 2.** Số tập con hai phần tử của tập $5$ phần tử là $C_5^2 = 10$. Liệt kê theo $a$: $4 + 3 + 2 + 1 = 10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trên $X = \{1, 2, 3, 4\}$ cho $\mathcal R = \{(1, 2), (2, 3)\}$. Phải thêm ít nhất bao nhiêu cặp để được một quan hệ phản xạ và bắc cầu chứa $\mathcal R$?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** Bắt buộc có $(1, 1), (2, 2), (3, 3), (4, 4)$: thêm $4$ cặp.
+
+**Bước 2 (bắc cầu).** Có $1 \mathcal R 2$ và $2 \mathcal R 3$ nên bắt buộc có $(1, 3)$: thêm $1$ cặp.
+
+**Bước 3 (kiểm tra đủ).** Quan hệ $\{(1,1), (2,2), (3,3), (4,4), (1,2), (2,3), (1,3)\}$ là "$a \le b$ trên $\{1, 2, 3\}$" cộng thêm $(4, 4)$, nên bắc cầu. Vậy ít nhất $5$ cặp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $\mathbb Z$ cho $a \mathcal R b \iff ab \ge 0$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["Phản xạ, đối xứng, không bắc cầu", "Phản xạ, đối xứng, bắc cầu", "Phản xạ, phản xứng, bắc cầu", "Đối xứng, không phản xạ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Phản xạ: $a \cdot a = a^2 \ge 0$. Đối xứng: $ba = ab$.
+
+**Bước 2.** Không bắc cầu: $(-1) \cdot 0 = 0 \ge 0$ và $0 \cdot 1 = 0 \ge 0$, nhưng $(-1) \cdot 1 = -1 < 0$. Số $0$ "nối" được hai số trái dấu.
+
+**Bước 3.** Không phản xứng: $1 \mathcal R 2$, $2 \mathcal R 1$, $1 \ne 2$. Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên một tập $3$ phần tử có bao nhiêu quan hệ hai ngôi?
+
+<DapSo gia_tri="512" />
+
+<LoiGiai>
+
+**Bước 1.** Quan hệ hai ngôi trên $X$ là tập con của $X \times X$, và $|X \times X| = 3 \cdot 3 = 9$.
+
+**Bước 2.** Số tập con của tập $9$ phần tử là $2^9 = 512$. (Tương đương: mỗi ô của ma trận $3 \times 3$ chọn $0$ hoặc $1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trên $\mathbb R$ cho $a \mathcal R b \iff a \le b + 1$. Xét bốn tính chất của $\mathcal R$, có chứng minh hoặc phản ví dụ.
+
+<LoiGiai>
+
+**Phản xạ: có.** Với mọi $a$: $a \le a + 1$.
+
+**Đối xứng: không.** $0 \mathcal R 5$ (vì $0 \le 6$) nhưng $5 \not\!\mathcal R\, 0$ (vì $5 > 1$).
+
+**Phản xứng: không.** $0 \mathcal R \tfrac12$ (vì $0 \le \tfrac32$) và $\tfrac12 \mathcal R 0$ (vì $\tfrac12 \le 1$), nhưng $0 \ne \tfrac12$.
+
+**Bắc cầu: không.** Lấy $a = 2$, $b = 1{,}2$, $c = 0{,}5$: $2 \le 2{,}2$ nên $a \mathcal R b$; $1{,}2 \le 1{,}5$ nên $b \mathcal R c$; nhưng $2 > 1{,}5$ nên $a \not\!\mathcal R\, c$. Hai lần "cho phép lệch $1$" cộng lại thành lệch gần $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên tập $X = \{1, 2, 3\}$ có bao nhiêu quan hệ vừa phản xạ vừa đối xứng?
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** Phản xạ: ba ô đường chéo bắt buộc là $1$, không có lựa chọn.
+
+**Bước 2.** Đối xứng: ô $(a, b)$ và ô $(b, a)$ phải cùng giá trị, nên mỗi tập $\{a, b\}$ với $a \ne b$ cho đúng một lựa chọn có/không. Có $C_3^2 = 3$ tập như vậy: $\{1, 2\}, \{1, 3\}, \{2, 3\}$.
+
+**Bước 3.** Theo quy tắc nhân có $2^3 = 8$ quan hệ. (Tổng quát, trên tập $n$ phần tử có $2^{n(n-1)/2}$ quan hệ phản xạ và đối xứng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $\mathcal R$ là quan hệ vừa đối xứng vừa phản xứng trên $X$. Chứng minh $\mathcal R \subset \Delta_X = \{(x, x) \mid x \in X\}$. Từ đó chỉ ra rằng một quan hệ như vậy có thể không phản xạ.
+
+<LoiGiai>
+
+**Bước 1.** Lấy tuỳ ý $(a, b) \in \mathcal R$, tức $a \mathcal R b$.
+
+**Bước 2.** Vì $\mathcal R$ đối xứng nên $b \mathcal R a$.
+
+**Bước 3.** Có $a \mathcal R b$ và $b \mathcal R a$, mà $\mathcal R$ phản xứng, nên $a = b$. Vậy $(a, b) = (a, a) \in \Delta_X$, tức $\mathcal R \subset \Delta_X$.
+
+**Bước 4 (không nhất thiết phản xạ).** Ngược lại mọi tập con của $\Delta_X$ đều đối xứng và phản xứng. Chẳng hạn trên $X = \{1, 2\}$, quan hệ $\mathcal R = \{(1, 1)\}$ đối xứng, phản xứng nhưng không phản xạ vì thiếu $(2, 2)$; quan hệ rỗng cũng vậy. Quan hệ vừa đối xứng, vừa phản xứng, vừa phản xạ thì phải đúng bằng $\Delta_X$, tức quan hệ bằng nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kiểm tra vài trường hợp rồi kết luận tính chất đúng">
+
+"$1 \mathcal R 1$, $2 \mathcal R 2$ nên $\mathcal R$ phản xạ" chưa phải chứng minh khi $X$ vô hạn. Phải viết "với mọi $a \in X$" và lập luận cho $a$ tuỳ ý. Ngược lại, để bác bỏ thì một phản ví dụ cụ thể là đủ, không cần lập luận tổng quát.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết “đối xứng” thay cho “phản xứng”">
+
+Quan hệ thứ tự cần **phản xứng**: $(a \mathcal R b \wedge b \mathcal R a) \Rightarrow a = b$. Viết nhầm thành "đối xứng" là sai tính chất (và quan hệ $\le$ không đối xứng).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng chung một chữ cho hai giả thiết có lượng từ tồn tại">
+
+Từ $a - b = 4q$ và $b - c = 4q$ không được cộng thành $a - c = 8q$: hai số nguyên ở hai giả thiết nói chung khác nhau. Viết $a - b = 4q_1$, $b - c = 4q_2$ rồi $a - c = 4(q_1 + q_2)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên rằng tính chất phụ thuộc tập nền">
+
+"Là ước của" phản xứng trên $\mathbb N^*$ nhưng không phản xứng trên $\mathbb Z \setminus \{0\}$; "$ab \ge 0$" bắc cầu trên $\mathbb N$ nhưng không bắc cầu trên $\mathbb Z$. Luôn đọc kĩ quan hệ được xét trên tập nào.
+
+</SaiLam>

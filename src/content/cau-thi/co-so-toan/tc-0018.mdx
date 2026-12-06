@@ -1,0 +1,34 @@
+---
+bai: [co-so-toan/quan-he/quan-he-thu-tu, co-so-toan/quan-he/quan-he-hai-ngoi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-001
+thu_tu: 3
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Trên tập hợp các số thực $\mathbb R$ cho quan hệ hai ngôi $P$ sau:
+$$\forall a, b \in \mathbb R : a P b \iff 5^a \le 5^b.$$
+
+a. Chứng minh $P$ là quan hệ thứ tự.
+
+b. $P$ là quan hệ thứ tự toàn phần hay bộ phận?
+
+<LoiGiai>
+
+Ta dùng tính chất: hàm $x \mapsto 5^x$ đồng biến nghiêm ngặt trên $\mathbb R$ (cơ số $5 > 1$), nên $5^a = 5^b \Rightarrow a = b$.
+
+**a. Phản xạ.** Với mọi $a \in \mathbb R$: $5^a \le 5^a$, nên $a P a$.
+
+**Phản xứng.** Với mọi $a, b \in \mathbb R$, giả sử $a P b$ và $b P a$, tức $5^a \le 5^b$ và $5^b \le 5^a$. Suy ra $5^a = 5^b$, do đó $a = b$.
+
+**Bắc cầu.** Với mọi $a, b, c \in \mathbb R$, giả sử $a P b$ và $b P c$, tức $5^a \le 5^b$ và $5^b \le 5^c$. Theo tính bắc cầu của $\le$ trên $\mathbb R$: $5^a \le 5^c$, tức $a P c$.
+
+Vậy $P$ phản xạ, phản xứng, bắc cầu: $P$ là quan hệ thứ tự trên $\mathbb R$.
+
+**b.** Với hai số thực tuỳ ý $a$, $b$, hai số thực $5^a$, $5^b$ luôn so sánh được: $5^a \le 5^b$ hoặc $5^b \le 5^a$, tức $a P b$ hoặc $b P a$. Vậy $P$ là quan hệ thứ tự **toàn phần**.
+
+Nhận xét: $5^a \le 5^b \iff a \le b$, nên $P$ chính là thứ tự thông thường trên $\mathbb R$; nhưng bài vẫn phải chứng minh đủ ba tính chất.
+
+</LoiGiai>

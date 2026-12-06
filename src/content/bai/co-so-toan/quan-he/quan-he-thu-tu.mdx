@@ -1,0 +1,310 @@
+---
+mo_ta: Quan hệ thứ tự, tập sắp thứ tự; thứ tự toàn phần và bộ phận; biểu đồ Hasse; phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu; chặn trên, chặn dưới, cận trên đúng, cận dưới đúng.
+thoi_luong: 75
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 3: quan hệ thứ tự, thứ tự toàn phần và bộ phận, các phần tử đặc biệt, tr. 21–23; bài tập tr. 24–25"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "3_Quan hệ thứ tự / Lý thuyết.md, README.md"
+cap_nhat: 2026-12-06
+---
+
+import BieuDoHasse from '../../../../components/tuong-tac/co-so-toan/BieuDoHasse.tsx';
+
+## Trực giác
+
+Một **quan hệ thứ tự** cho biết cái nào "đứng trước" cái nào. Với số thực, hai số bất kì luôn so sánh được. Nhưng với quan hệ "là ước của" thì $2$ và $3$ **không so sánh được**: không số nào là ước của số kia. Cũng vậy với bao hàm giữa các tập, hay với hai phương án khi so theo **nhiều tiêu chí** cùng lúc (rẻ hơn **và** nhanh hơn): phương án $A$ rẻ hơn nhưng chậm hơn $B$ thì không nói được cái nào tốt hơn.
+
+Thứ tự kiểu sau gọi là **bộ phận**, và vì thế khái niệm "lớn nhất" tách làm hai:
+
+- **lớn nhất**: đứng trên **mọi** phần tử khác;
+- **tối đại**: **không có** phần tử nào đứng trên nó.
+
+Trong khoa học dữ liệu, tập các phương án tối đại khi so theo nhiều tiêu chí chính là **biên Pareto**: không phương án nào bị phương án khác vượt ở mọi tiêu chí, nhưng cũng không có phương án nào tốt nhất.
+
+**Biểu đồ Hasse** vẽ một tập sắp thứ tự hữu hạn gọn nhất có thể: chỉ nối $x$ lên $y$ khi $y$ đứng **ngay** trên $x$; mọi so sánh khác đọc bằng cách đi dần lên theo các cạnh.
+
+## Minh hoạ tương tác
+
+Biểu đồ Hasse của tập ước của $n$ với quan hệ chia hết: đọc $x$ là ước của $y$ khi đi được từ $x$ lên $y$ theo các cạnh. Bấm các đỉnh để chọn một tập con $A$: phần dưới cho biết phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu của $A$, các chặn trên (viền xanh), chặn dưới (viền cam), cận trên đúng và cận dưới đúng. Thử $A = \{2, 3\}$, rồi $A = \{4, 6\}$; đổi $n$ thành $30$ hoặc $36$.
+
+<BieuDoHasse client:visible tap="uoc" n={12} />
+
+Chuyển sang "$\mathcal P(X)$, quan hệ bao hàm" để thấy biểu đồ hình lập phương, hoặc nhập một tập số tuỳ ý (ví dụ $2, 3, 4, 6, 8, 9, 12$) để thấy một tập có nhiều phần tử tối đại mà không có phần tử lớn nhất.
+
+<BieuDoHasse client:visible tap="tu-nhap" ds={[2, 3, 4, 6, 8, 9, 12]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="quan hệ thứ tự, tập sắp thứ tự">
+
+Quan hệ hai ngôi $\mathcal R$ trên $X$ là **quan hệ thứ tự** nếu nó **phản xạ, phản xứng và bắc cầu**. Khi đó thường kí hiệu $\le$ (hay $\preceq$) và gọi $(X, \le)$ là một **tập sắp thứ tự**; viết $x < y$ khi $x \le y$ và $x \ne y$.
+
+- $\le$ là thứ tự **toàn phần** nếu hai phần tử bất kì đều so sánh được: $\forall x, y \in X : x \le y$ hoặc $y \le x$. Khi đó $X$ gọi là tập **sắp thứ tự tuyến tính**.
+- Thứ tự không toàn phần gọi là thứ tự **bộ phận**.
+
+</DinhNghia>
+
+Ví dụ chuẩn: $\le$ trên $\mathbb R$ (toàn phần); "là ước của" trên $\mathbb N^*$ (bộ phận); $\subset$ trên $\mathcal P(X)$ (bộ phận khi $X$ có ít nhất hai phần tử).
+
+<DinhNghia tieu_de="biểu đồ Hasse">
+
+Cho $(X, \le)$ hữu hạn. Ta nói $y$ **phủ** $x$ nếu $x < y$ và không có $z$ nào với $x < z < y$. Biểu đồ Hasse vẽ mỗi phần tử một điểm, đặt $y$ cao hơn $x$ khi $x < y$, và nối $x$ với $y$ khi $y$ phủ $x$. Khi đó $x \le y$ khi và chỉ khi $x = y$ hoặc có đường đi **lên** từ $x$ tới $y$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="các phần tử đặc biệt">
+
+Cho $(X, \le)$ và $A \subset X$.
+
+| Khái niệm | Định nghĩa | Phải thuộc |
+|:---|:---|:---:|
+| Phần tử **lớn nhất** của $A$ | $a \in A$ và $x \le a$ với mọi $x \in A$ | $A$ |
+| Phần tử **nhỏ nhất** của $A$ | $a \in A$ và $a \le x$ với mọi $x \in A$ | $A$ |
+| Phần tử **tối đại** của $A$ | $c \in A$ và không có $x \in A$ với $c < x$ | $A$ |
+| Phần tử **tối tiểu** của $A$ | $c \in A$ và không có $x \in A$ với $x < c$ | $A$ |
+| **Chặn trên** của $A$ | $b \in X$ và $x \le b$ với mọi $x \in A$ | $X$ |
+| **Chặn dưới** của $A$ | $b \in X$ và $b \le x$ với mọi $x \in A$ | $X$ |
+| **Cận trên đúng** $\sup A$ | phần tử nhỏ nhất của tập các chặn trên | $X$ |
+| **Cận dưới đúng** $\inf A$ | phần tử lớn nhất của tập các chặn dưới | $X$ |
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính duy nhất và quan hệ giữa các khái niệm">
+
+Cho $(X, \le)$ và $A \subset X$.
+
+1. Phần tử lớn nhất (nhỏ nhất) của $A$, nếu có, là duy nhất. Do đó $\sup A$, $\inf A$, nếu có, là duy nhất.
+2. Nếu $a$ là phần tử lớn nhất của $A$ thì $a$ là phần tử tối đại **duy nhất** của $A$, và $a = \sup A$.
+3. Với thứ tự toàn phần, tối đại và lớn nhất trùng nhau.
+
+**Chứng minh.** (1) Nếu $a$, $a'$ đều lớn nhất thì $a' \le a$ (vì $a$ lớn nhất, $a' \in A$) và $a \le a'$; phản xứng cho $a = a'$.
+
+(2) Không có $x \in A$ với $a < x$, vì $x \le a$ và $a < x$ kéo theo $a = x$ (phản xứng), mâu thuẫn. Nếu $c$ là một phần tử tối đại khác thì $c \le a$, mà $c$ tối đại nên không thể $c < a$, vậy $c = a$. Cuối cùng $a$ là một chặn trên thuộc $A$, và mọi chặn trên $b$ thoả $a \le b$ (vì $a \in A$), nên $a$ là chặn trên nhỏ nhất.
+
+(3) Nếu $c$ tối đại và $x \in A$ tuỳ ý thì $x$, $c$ so sánh được; không thể $c < x$, nên $x \le c$: $c$ lớn nhất.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="chia hết là thứ tự bộ phận">
+
+Chứng minh quan hệ "$a$ là ước của $b$" ($a \mid b$) trên $\mathbb N^*$ là quan hệ thứ tự bộ phận.
+
+**Phản xạ.** $a = 1 \cdot a$ nên $a \mid a$.
+
+**Phản xứng.** Nếu $b = ka$ và $a = \ell b$ với $k, \ell \in \mathbb N^*$ thì $a = k\ell a$, mà $a \ne 0$ nên $k\ell = 1$, suy ra $k = \ell = 1$ và $a = b$.
+
+**Bắc cầu.** Nếu $b = ka$ và $c = \ell b$ thì $c = (\ell k) a$ với $\ell k \in \mathbb N^*$, nên $a \mid c$.
+
+**Bộ phận.** $2 \nmid 3$ và $3 \nmid 2$: $2$, $3$ không so sánh được.
+
+</ViDu>
+
+<ViDu tieu_de="vẽ biểu đồ Hasse">
+
+Vẽ biểu đồ Hasse của tập ước của $18$ với quan hệ chia hết.
+
+**Lời giải.** Các ước: $1, 2, 3, 6, 9, 18$. Quan hệ phủ (đi lên đúng một thừa số nguyên tố): $1 \to 2$, $1 \to 3$, $2 \to 6$, $3 \to 6$, $3 \to 9$, $6 \to 18$, $9 \to 18$, tổng cộng $7$ cạnh. Xếp theo tầng: tầng $0$: $1$; tầng $1$: $2, 3$; tầng $2$: $6, 9$; tầng $3$: $18$. Không vẽ cạnh $1 \to 6$ vì nó suy ra được từ $1 \to 2 \to 6$. Kiểm tra bằng minh hoạ với $n = 18$.
+
+</ViDu>
+
+<ViDu tieu_de="phần tử đặc biệt trong (ℕ*, |)">
+
+Trong $(\mathbb N^*, \mid)$ cho $A = \{4, 6, 10\}$. Tìm các phần tử đặc biệt của $A$.
+
+**Lời giải.**
+- Ba số đôi một không chia hết cho nhau, nên mỗi số vừa tối đại vừa tối tiểu; $A$ không có phần tử lớn nhất, không có phần tử nhỏ nhất.
+- Chặn trên: các bội chung của $4, 6, 10$, tức các bội của $60$. Phần tử nhỏ nhất của tập này theo quan hệ chia hết là $60$, nên $\sup A = 60$ (bội chung nhỏ nhất).
+- Chặn dưới: các ước chung dương, tức $1$ và $2$; $1 \mid 2$ nên lớn nhất là $2$: $\inf A = 2$ (ước chung lớn nhất).
+
+Tổng quát, trong $(\mathbb N^*, \mid)$: $\sup\{a, b\} = \mathrm{BCNN}(a, b)$ và $\inf\{a, b\} = \mathrm{UCLN}(a, b)$.
+
+</ViDu>
+
+<ViDu tieu_de="có chặn trên nhưng không có cận trên đúng">
+
+Trong $X = \{1, 2, 3, 12, 18\}$ với quan hệ chia hết, xét $A = \{2, 3\}$.
+
+**Lời giải.** Chặn trên của $A$ (thuộc $X$, chia hết cho cả $2$ và $3$): $12$ và $18$. Nhưng $12 \nmid 18$ và $18 \nmid 12$, nên tập chặn trên không có phần tử nhỏ nhất: $A$ **không có** $\sup$ trong $X$. Còn $\inf A = 1$. Nhập $1, 2, 3, 12, 18$ vào minh hoạ thứ hai để xem.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh theo nhiều tiêu chí (biên Pareto)">
+
+Trên $\mathbb R^2$ cho $(a, b) \preceq (c, d) \iff a \le c$ và $b \le d$. Đây là quan hệ thứ tự (phản xạ, phản xứng, bắc cầu kiểm từng thành phần) và là thứ tự **bộ phận**: $(1, 2)$ và $(2, 1)$ không so sánh được.
+
+Với $A = \{(1, 5), (2, 4), (3, 1), (2, 2), (1, 1)\}$ (mỗi điểm là điểm số của một mô hình theo hai tiêu chí, càng lớn càng tốt), phần tử tối đại là $(1, 5)$, $(2, 4)$, $(3, 1)$: không điểm nào trong $A$ vượt chúng ở cả hai tiêu chí; $(2, 2) \prec (2, 4)$ và $(1, 1) \prec (2, 2)$ bị loại. $A$ không có phần tử lớn nhất; $\sup A = (3, 5)$, không thuộc $A$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Quan hệ nào là quan hệ thứ tự **toàn phần**?
+
+<TracNghiem lua_chon={["a | b trên ℕ*", "A ⊂ B trên P({1, 2})", "a ≤ b trên ℤ", "a < b trên ℝ"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** "$a < b$" không phản xạ nên không là quan hệ thứ tự.
+
+**Bước 2.** Chia hết và bao hàm là thứ tự bộ phận: $2, 3$ không so sánh được; $\{1\}, \{2\}$ không so sánh được.
+
+**Bước 3.** "$\le$" trên $\mathbb Z$ phản xạ, phản xứng, bắc cầu và hai số nguyên bất kì so sánh được. Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong $(\mathbb N^*, \mid)$, phần tử nhỏ nhất của $\mathbb N^*$ là số nào?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $a \in \mathbb N^*$ với $a \mid x$ cho mọi $x \in \mathbb N^*$.
+
+**Bước 2.** $1 \mid x$ với mọi $x$, nên $1$ là phần tử nhỏ nhất (và duy nhất theo định lí). Lưu ý $\mathbb N^*$ không có phần tử lớn nhất, cũng không có phần tử tối đại: $x \mid 2x$ và $x \ne 2x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Biểu đồ Hasse của tập ước của $30$ với quan hệ chia hết có bao nhiêu cạnh?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1.** $30 = 2 \cdot 3 \cdot 5$; các ước ứng với các tập con của $\{2, 3, 5\}$: $1, 2, 3, 5, 6, 10, 15, 30$.
+
+**Bước 2.** $y$ phủ $x$ khi $y = px$ với $p$ nguyên tố và $y \mid 30$. Mỗi ước có $k$ thừa số nguyên tố được phủ bởi $3 - k$ ước.
+
+**Bước 3.** Đếm: $1$ có $3$ cạnh đi lên; ba ước $2, 3, 5$ mỗi ước $2$ cạnh; ba ước $6, 10, 15$ mỗi ước $1$ cạnh; $30$ không có. Tổng $3 + 6 + 3 = 12$ (đúng là số cạnh của hình lập phương).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong $(\mathbb N^*, \mid)$, tìm $\sup\{6, 8\}$.
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Chặn trên của $\{6, 8\}$ là các số chia hết cho cả $6$ và $8$, tức các bội của $\mathrm{BCNN}(6, 8) = 24$.
+
+**Bước 2.** $24$ là một chặn trên và $24$ là ước của mọi chặn trên khác, nên $24$ là chặn trên nhỏ nhất: $\sup\{6, 8\} = 24$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $X = \{2, 3, 4, 6, 8, 12, 16\}$ với quan hệ chia hết. $X$ có bao nhiêu phần tử tối đại?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $x$ tối đại khi không có bội thực sự của $x$ trong $X$.
+
+**Bước 2.** $2 \mid 4$, $3 \mid 6$, $4 \mid 8$, $6 \mid 12$, $8 \mid 16$: các số $2, 3, 4, 6, 8$ không tối đại.
+
+**Bước 3.** $12$: bội thực sự nhỏ nhất là $24 \notin X$; $16$: $32 \notin X$. Vậy có $2$ phần tử tối đại là $12$ và $16$, nên $X$ không có phần tử lớn nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trên $\mathbb R^2$ cho $(a, b) \preceq (c, d) \iff a \le c$ và $b \le d$. Chứng minh $\preceq$ là quan hệ thứ tự và là thứ tự bộ phận.
+
+<LoiGiai>
+
+**Phản xạ.** $a \le a$ và $b \le b$, nên $(a, b) \preceq (a, b)$.
+
+**Phản xứng.** Nếu $(a, b) \preceq (c, d)$ và $(c, d) \preceq (a, b)$ thì $a \le c \le a$ và $b \le d \le b$, nên $a = c$, $b = d$, tức $(a, b) = (c, d)$ (hai cặp bằng nhau khi các thành phần bằng nhau).
+
+**Bắc cầu.** Nếu $(a, b) \preceq (c, d)$ và $(c, d) \preceq (e, f)$ thì $a \le c \le e$ và $b \le d \le f$, nên $(a, b) \preceq (e, f)$.
+
+**Bộ phận.** $(0, 1)$ và $(1, 0)$: $0 \le 1$ nhưng $1 > 0$, nên không cặp nào $\preceq$ cặp kia.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $(X, \le)$ có phần tử lớn nhất $M$. Chứng minh $M$ là phần tử tối đại duy nhất của $X$. Điều ngược lại ("có đúng một phần tử tối đại thì nó lớn nhất") có đúng với tập vô hạn không?
+
+<LoiGiai>
+
+**Bước 1 ($M$ tối đại).** Giả sử có $x$ với $M < x$. Vì $M$ lớn nhất nên $x \le M$; cùng với $M \le x$ và phản xứng suy ra $x = M$, trái với $M < x$.
+
+**Bước 2 (duy nhất).** Cho $c$ tối đại. Ta có $c \le M$. Nếu $c \ne M$ thì $c < M$, trái với $c$ tối đại. Vậy $c = M$.
+
+**Bước 3 (điều ngược lại sai).** Lấy $X = \{a\} \cup \mathbb N$ với thứ tự: trên $\mathbb N$ là $\le$ thông thường, còn $a$ không so sánh được với số nào (chỉ có $a \le a$). Đây là quan hệ thứ tự. $a$ là phần tử tối đại duy nhất ($\mathbb N$ không có phần tử tối đại vì $n < n + 1$), nhưng $a$ không lớn nhất vì $0 \not\le a$. (Với $X$ hữu hạn thì điều ngược lại đúng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho tập $X$ và hai tập con $A$, $B$ của $X$. Trong $(\mathcal P(X), \subset)$, chứng minh $\sup\{A, B\} = A \cup B$ và $\inf\{A, B\} = A \cap B$.
+
+<LoiGiai>
+
+**Bước 1 ($A \cup B$ là chặn trên).** $A \subset A \cup B$ và $B \subset A \cup B$, và $A \cup B \in \mathcal P(X)$.
+
+**Bước 2 (nhỏ nhất trong các chặn trên).** Cho $C \in \mathcal P(X)$ là một chặn trên: $A \subset C$, $B \subset C$. Lấy $x \in A \cup B$: $x \in A \subset C$ hoặc $x \in B \subset C$, nên $x \in C$. Vậy $A \cup B \subset C$. Do đó $A \cup B$ là phần tử nhỏ nhất của tập chặn trên: $\sup\{A, B\} = A \cup B$.
+
+**Bước 3 ($A \cap B$ là chặn dưới lớn nhất).** $A \cap B \subset A$, $A \cap B \subset B$. Nếu $D \subset A$ và $D \subset B$ thì mọi $x \in D$ thuộc cả $A$ và $B$, nên $D \subset A \cap B$. Vậy $\inf\{A, B\} = A \cap B$.
+
+**Nhận xét.** $\{A, B\}$ có phần tử lớn nhất chỉ khi $A \subset B$ hoặc $B \subset A$; còn $\sup$ thì luôn tồn tại. Đây là ví dụ cho thấy $\sup$ không nhất thiết thuộc tập đang xét.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đồng nhất “tối đại” với “lớn nhất”">
+
+Trong $\{2, 3, 4, 6, 8, 9, 12\}$ với quan hệ chia hết, $8$, $9$, $12$ đều tối đại nhưng không số nào lớn nhất. Tối đại chỉ nói "không ai vượt nó"; lớn nhất nói "nó vượt tất cả". Hai khái niệm trùng nhau với thứ tự toàn phần.
+
+</SaiLam>
+
+<SaiLam tieu_de="bắt chặn trên phải thuộc A">
+
+Chặn trên, chặn dưới, $\sup$, $\inf$ lấy trong cả $X$; chỉ phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu mới phải thuộc $A$. Trong $(\mathbb N^*, \mid)$, $\sup\{4, 6\} = 12 \notin \{4, 6\}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="vẽ thừa cạnh trên biểu đồ Hasse">
+
+Không nối $1$ với $4$ khi đã có $1 - 2 - 4$: cạnh suy ra bằng bắc cầu bị bỏ, và cũng không vẽ vòng tại mỗi đỉnh. Biểu đồ có cạnh thừa vẫn "đúng quan hệ" nhưng sai quy ước, khó đọc.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận “toàn phần” vì quan hệ trông giống ≤">
+
+$a \mathcal P b \iff a^3 \le b^3$ đúng là toàn phần, nhưng phải lập luận: hai số thực $a^3$, $b^3$ luôn so sánh được. Ngược lại $a \mid b$ trên $\mathbb N^*$ trông "giống thứ tự" mà là bộ phận; chỉ cần một cặp không so sánh được để kết luận bộ phận.
+
+</SaiLam>

@@ -1,0 +1,36 @@
+---
+bai: [co-so-toan/quan-he/quan-he-tuong-duong]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 3
+bo_de: bo-004
+thu_tu: 3
+nguon_noi_bo: co-so-toan-de-2023-2024
+---
+
+Quan hệ hai ngôi $\mathcal R$ trên tập số nguyên $\mathbb Z$ được định nghĩa như sau:
+$$\forall a, b \in \mathbb Z; \quad a \mathcal R b \iff a^2 + a = b^2 + b.$$
+
+(a). Chứng minh $\mathcal R$ là quan hệ tương đương trên $\mathbb Z$.
+
+(b). Với $0$ là một phần tử của $\mathbb Z$, hãy tìm $[0]$.
+
+<LoiGiai>
+
+Đặt $f(x) = x^2 + x$. Khi đó $a \mathcal R b \iff f(a) = f(b)$.
+
+**(a). Phản xạ.** Với mọi $a \in \mathbb Z$: $f(a) = f(a)$, nên $a \mathcal R a$.
+
+**Đối xứng.** Nếu $a \mathcal R b$ thì $f(a) = f(b)$, do đó $f(b) = f(a)$, tức $b \mathcal R a$.
+
+**Bắc cầu.** Nếu $a \mathcal R b$ và $b \mathcal R c$ thì $f(a) = f(b)$ và $f(b) = f(c)$, nên $f(a) = f(c)$, tức $a \mathcal R c$.
+
+Vậy $\mathcal R$ là quan hệ tương đương trên $\mathbb Z$.
+
+**(b).** Theo định nghĩa lớp tương đương,
+$$[0] = \{b \in \mathbb Z \mid b \mathcal R 0\} = \{b \in \mathbb Z \mid b^2 + b = 0^2 + 0\} = \{b \in \mathbb Z \mid b(b + 1) = 0\}.$$
+$b(b + 1) = 0 \iff b = 0$ hoặc $b = -1$, cả hai đều là số nguyên. Vậy
+$$[0] = \{-1, 0\}.$$
+Kiểm tra: $(-1)^2 + (-1) = 0 = 0^2 + 0$; và $[0]$ chứa $0$ như mọi lớp chứa đại diện của nó.
+
+</LoiGiai>

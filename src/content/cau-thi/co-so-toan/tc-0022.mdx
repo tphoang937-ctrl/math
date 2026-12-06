@@ -1,0 +1,40 @@
+---
+bai: [co-so-toan/quan-he/quan-he-tuong-duong]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 3
+bo_de: bo-005
+thu_tu: 3
+nguon_noi_bo: co-so-toan-de-2024-2025
+---
+
+Trên tập hợp các số thực $\mathbb R$ cho quan hệ hai ngôi $\mathcal R$ như sau:
+$$\forall a, b \in \mathbb R : a \mathcal R b \iff a^3 - b^3 = a - b.$$
+
+a) Chứng minh $\mathcal R$ là quan hệ tương đương trên $\mathbb R$.
+
+b) Tìm lớp tương đương $\overline{1}$, $\overline{2}$.
+
+<LoiGiai>
+
+**Biến đổi.** $a^3 - b^3 = a - b \iff a^3 - a = b^3 - b$. Đặt $f(x) = x^3 - x$, ta có $a \mathcal R b \iff f(a) = f(b)$.
+
+**a. Phản xạ.** $f(a) = f(a)$ với mọi $a \in \mathbb R$, nên $a \mathcal R a$.
+
+**Đối xứng.** $a \mathcal R b \Rightarrow f(a) = f(b) \Rightarrow f(b) = f(a) \Rightarrow b \mathcal R a$.
+
+**Bắc cầu.** $a \mathcal R b$ và $b \mathcal R c$ $\Rightarrow f(a) = f(b) = f(c) \Rightarrow a \mathcal R c$.
+
+Vậy $\mathcal R$ là quan hệ tương đương trên $\mathbb R$.
+
+**b. Lớp của $1$.** $f(1) = 1 - 1 = 0$, nên
+$$\overline{1} = \{x \in \mathbb R \mid x^3 - x = 0\} = \{x \mid x(x - 1)(x + 1) = 0\} = \{-1, 0, 1\}.$$
+
+**Lớp của $2$.** $f(2) = 8 - 2 = 6$, nên $\overline{2} = \{x \in \mathbb R \mid x^3 - x - 6 = 0\}$. Vì $x = 2$ là một nghiệm, chia đa thức:
+$$x^3 - x - 6 = (x - 2)(x^2 + 2x + 3).$$
+Tam thức $x^2 + 2x + 3 = (x + 1)^2 + 2 > 0$ với mọi $x$, nên vô nghiệm. Vậy
+$$\overline{2} = \{2\}.$$
+
+Kiểm tra: mỗi lớp chứa đại diện của nó ($1 \in \overline{1}$, $2 \in \overline{2}$); khai triển $(x - 2)(x^2 + 2x + 3) = x^3 + 2x^2 + 3x - 2x^2 - 4x - 6 = x^3 - x - 6$.
+
+</LoiGiai>

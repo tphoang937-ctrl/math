@@ -70,7 +70,7 @@ export const MENH_DE_HAI_BIEN: Preset2[] = [
 ];
 
 /** Viết lại mod(a, b) thành a - b*floor(a/b) để dùng bộ phân tích biểu thức chung. */
-function expandMod(src: string): string {
+export function expandMod(src: string): string {
   const i = src.indexOf('mod(');
   if (i < 0) return src;
   let depth = 0;

@@ -1,0 +1,308 @@
+---
+mo_ta: Quan hệ tương đương; lớp tương đương và định lí "trùng nhau hoặc rời nhau"; sự phân lớp (phân hoạch) và tương ứng một–một với quan hệ tương đương; tập thương; đồng dư modulo m; quan hệ dạng f(a) = f(b).
+thoi_luong: 75
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 1, Bài 3: quan hệ tương đương, sự phân lớp, lớp tương đương, tập thương, tr. 19–21; bài tập tr. 24–25"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "4_Quan hệ tương đương / Lý thuyết.md, README.md"
+cap_nhat: 2026-12-06
+---
+
+import PhanHoach from '../../../../components/tuong-tac/co-so-toan/PhanHoach.tsx';
+
+## Trực giác
+
+Khi chỉ quan tâm tới **một khía cạnh** của các đối tượng, ta coi hai đối tượng là "như nhau" nếu chúng giống nhau ở khía cạnh đó: hai số nguyên có cùng số dư khi chia cho $12$ chỉ cùng một giờ trên mặt đồng hồ; hai phân số $\tfrac12$ và $\tfrac24$ chỉ cùng một số hữu tỉ; hai sinh viên cùng khối lớp.
+
+"Như nhau" kiểu này luôn có ba tính chất: ai cũng như chính mình (phản xạ), $a$ như $b$ thì $b$ như $a$ (đối xứng), $a$ như $b$ và $b$ như $c$ thì $a$ như $c$ (bắc cầu). Quan hệ có đủ ba tính chất gọi là **quan hệ tương đương**, và điều quan trọng nhất là nó **chia tập hợp thành các nhóm rời nhau**: mỗi phần tử nằm trong đúng một nhóm, gồm mọi thứ "như nó". Tập các nhóm, mỗi nhóm coi là một đối tượng mới, gọi là **tập thương**.
+
+Trong khoa học dữ liệu, gom các bản ghi theo một khoá (cùng mã khách hàng, cùng nhãn) chính là chia theo một quan hệ tương đương.
+
+## Minh hoạ tương tác
+
+Chọn một quy tắc trên một đoạn số nguyên: nếu quy tắc là quan hệ tương đương, các phần tử tự gom thành những cụm màu (các lớp tương đương); bấm một phần tử để tô lớp của nó. Đổi $m$ trong "đồng dư mod $m$" để thấy số lớp bằng $m$; chọn "$|a - b| \le 1$" để thấy một quan hệ không bắc cầu thì không chia lớp được.
+
+<PhanHoach client:visible quy_tac="dong-du" m={3} tu={-6} den={11} />
+
+Một quy tắc dạng $f(a) = f(b)$: thử "Tự nhập…" với `a^2 - 3*a == b^2 - 3*b` trên đoạn $-4$ đến $7$ và quan sát mỗi lớp có dạng $\{a, 3 - a\}$.
+
+<PhanHoach client:visible quy_tac="binh-phuong" tu={-5} den={5} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="quan hệ tương đương, lớp tương đương">
+
+Quan hệ hai ngôi $\mathcal R$ trên $X$ là **quan hệ tương đương** nếu nó phản xạ, đối xứng và bắc cầu. Khi đó thường viết $a \sim b$ thay cho $a \mathcal R b$.
+
+Với $a \in X$, **lớp tương đương** của $a$ là
+$$[a] = \{x \in X \mid x \mathcal R a\}$$
+(cũng viết $\overline{a}$ hay $C(a)$). Mỗi phần tử của $[a]$ gọi là một **đại diện** của lớp.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các lớp tương đương trùng nhau hoặc rời nhau">
+
+Cho $\mathcal R$ là quan hệ tương đương trên $X$. Với mọi $a, b \in X$:
+
+1. $a \in [a]$; do đó mọi lớp khác rỗng và hợp của mọi lớp bằng $X$.
+2. $a \mathcal R b \iff [a] = [b]$.
+3. Hoặc $[a] = [b]$, hoặc $[a] \cap [b] = \varnothing$.
+
+**Chứng minh.** (1) $a \mathcal R a$ do phản xạ.
+
+(2) Giả sử $a \mathcal R b$. Lấy $x \in [a]$: $x \mathcal R a$ và $a \mathcal R b$ nên $x \mathcal R b$ (bắc cầu), tức $x \in [b]$; vậy $[a] \subset [b]$. Do đối xứng, $b \mathcal R a$, và lập luận tương tự cho $[b] \subset [a]$. Ngược lại, nếu $[a] = [b]$ thì $a \in [a] = [b]$, tức $a \mathcal R b$.
+
+(3) Giả sử $[a] \cap [b] \ne \varnothing$, lấy $c$ thuộc cả hai: $c \mathcal R a$ và $c \mathcal R b$. Do đối xứng $a \mathcal R c$, do bắc cầu $a \mathcal R b$, và theo (2) $[a] = [b]$.
+
+</DinhLy>
+
+<DinhNghia tieu_de="sự phân lớp (phân hoạch), tập thương">
+
+Một họ các tập con $\{X_i\}_{i \in I}$ của $X$ là một **sự phân lớp** (phân hoạch) của $X$ nếu: mỗi $X_i \ne \varnothing$; $X_i \cap X_j = \varnothing$ khi $X_i \ne X_j$; và $\bigcup_{i \in I} X_i = X$.
+
+Tập các lớp tương đương của quan hệ tương đương $\mathcal R$ trên $X$ gọi là **tập thương** của $X$ theo $\mathcal R$:
+$$X/\mathcal R = \{[a] \mid a \in X\}.$$
+
+</DinhNghia>
+
+<HeQua tieu_de="quan hệ tương đương và phân hoạch là hai mặt của một khái niệm">
+
+- Các lớp tương đương của một quan hệ tương đương lập thành một phân hoạch của $X$ (định lí trên).
+- Ngược lại, cho một phân hoạch $\{X_i\}$ của $X$, quan hệ "$a \sim b \iff a$ và $b$ nằm trong cùng một khối $X_i$" là quan hệ tương đương, và các lớp của nó đúng là các khối $X_i$.
+
+</HeQua>
+
+<TinhChat tieu_de="hai họ quan hệ tương đương hay gặp">
+
+1. **Đồng dư modulo $m$** ($m \in \mathbb N^*$): $a \equiv b \pmod m \iff m \mid (a - b)$. Tập thương $\mathbb Z/m\mathbb Z = \{[0], [1], \ldots, [m - 1]\}$ có đúng $m$ phần tử, với $[r] = \{mq + r \mid q \in \mathbb Z\}$.
+2. **Quan hệ "cùng giá trị"**: với một quy tắc $f$ gán mỗi $x \in X$ một giá trị $f(x)$, quan hệ $a \sim b \iff f(a) = f(b)$ luôn là quan hệ tương đương (ba tính chất thừa hưởng từ dấu $=$), và $[a] = \{x \in X \mid f(x) = f(a)\}$.
+
+</TinhChat>
+
+Nhiều đề bài cho quan hệ ở dạng $a^2 + a = b^2 + b$ hay $a^3 - b^3 = a - b$: chuyển vế để đưa về dạng $f(a) = f(b)$ là chứng minh xong phần "tương đương", còn tìm lớp $[a]$ là giải phương trình $f(x) = f(a)$.
+
+## Ví dụ
+
+<ViDu tieu_de="đồng dư modulo 5">
+
+Chứng minh $a \equiv b \pmod 5$ là quan hệ tương đương trên $\mathbb Z$ và tìm $\mathbb Z/5\mathbb Z$.
+
+**Ba tính chất.** $a - a = 5 \cdot 0$. Nếu $a - b = 5q$ ($q \in \mathbb Z$) thì $b - a = 5(-q)$. Nếu $a - b = 5q_1$, $b - c = 5q_2$ thì $a - c = 5(q_1 + q_2)$.
+
+**Tập thương.** Chia có dư: mọi $a$ viết duy nhất $a = 5q + r$, $r \in \{0, 1, 2, 3, 4\}$, và $a - r = 5q$ nên $a \in [r]$. Năm lớp $[0], \ldots, [4]$ phân biệt vì hiệu hai số khác nhau trong $\{0, \ldots, 4\}$ không chia hết cho $5$. Vậy $\mathbb Z/5\mathbb Z = \{[0], [1], [2], [3], [4]\}$, chẳng hạn $[2] = \{\ldots, -8, -3, 2, 7, 12, \ldots\}$.
+
+</ViDu>
+
+<ViDu tieu_de="quan hệ dạng f(a) = f(b) và các lớp hai phần tử">
+
+Trên $\mathbb R$ cho $a \mathcal R b \iff a^2 - 3a = b^2 - 3b$. Chứng minh $\mathcal R$ tương đương, tìm $[1]$, $\left[\tfrac32\right]$ và lớp $[a]$ tổng quát.
+
+**Tương đương.** Với $f(x) = x^2 - 3x$, $a \mathcal R b \iff f(a) = f(b)$, nên $\mathcal R$ phản xạ, đối xứng, bắc cầu.
+
+**Lớp tổng quát.** $x \in [a] \iff x^2 - 3x = a^2 - 3a \iff (x - a)(x + a - 3) = 0 \iff x = a$ hoặc $x = 3 - a$. Vậy $[a] = \{a, 3 - a\}$.
+
+**Cụ thể.** $[1] = \{1, 2\}$; $\left[\tfrac32\right] = \left\{\tfrac32\right\}$ (hai nghiệm trùng nhau). Mỗi lớp là một cặp điểm đối xứng qua $\tfrac32$, đỉnh của parabol $y = x^2 - 3x$.
+
+</ViDu>
+
+<ViDu tieu_de="từ phân hoạch sang quan hệ">
+
+Cho phân hoạch $\{\{1, 4\}, \{2, 5, 6\}, \{3\}\}$ của $X = \{1, \ldots, 6\}$. Quan hệ tương đương tương ứng có bao nhiêu cặp?
+
+**Lời giải.** Hai phần tử có quan hệ khi và chỉ khi cùng khối. Mỗi khối $k$ phần tử cho $k \cdot k$ cặp (kể cả $(a, a)$), nên số cặp là $2^2 + 3^2 + 1^2 = 14$. Chẳng hạn khối $\{1, 4\}$ cho $(1, 1), (1, 4), (4, 1), (4, 4)$.
+
+</ViDu>
+
+<ViDu tieu_de="phân số là lớp tương đương">
+
+Trên $X = \mathbb Z \times \mathbb N^*$ cho $(a, b) \sim (c, d) \iff ad = bc$. Chứng minh $\sim$ là quan hệ tương đương.
+
+**Phản xạ, đối xứng.** $ab = ba$; nếu $ad = bc$ thì $cb = da$.
+
+**Bắc cầu.** Giả sử $ad = bc$ và $cf = de$. Nhân: $ad \cdot f = bc \cdot f = b \cdot (cf) = b \cdot de$, tức $d(af) = d(be)$. Vì $d \ne 0$ (do $d \in \mathbb N^*$) nên $af = be$, tức $(a, b) \sim (e, f)$.
+
+Lớp của $(1, 2)$ là $\{(k, 2k) \mid k \in \mathbb N^*\} = \{(1, 2), (2, 4), (3, 6), \ldots\}$. Mỗi lớp là **một số hữu tỉ**: tập thương $X/\sim$ chính là $\mathbb Q$, và "$\tfrac12 = \tfrac24$" là đẳng thức giữa hai lớp.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập thương $\mathbb Z/7\mathbb Z$ của quan hệ đồng dư modulo $7$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi số nguyên có đúng một số dư $r \in \{0, 1, \ldots, 6\}$ khi chia cho $7$, và hai số cùng lớp khi và chỉ khi cùng số dư.
+
+**Bước 2.** Vậy $\mathbb Z/7\mathbb Z = \{[0], [1], \ldots, [6]\}$ có $7$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Họ nào là một phân hoạch của $X = \{1, 2, 3, 4, 5\}$?
+
+<TracNghiem lua_chon={["{1, 2}, {3, 4}", "{1, 2, 3}, {3, 4, 5}", "{1, 5}, {2, 3}, {4}", "∅, {1, 2, 3, 4, 5}"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Phương án 1 không phủ $X$: thiếu $5$.
+
+**Bước 2.** Phương án 2 có hai khối giao nhau tại $3$.
+
+**Bước 3.** Phương án 4 chứa khối rỗng, trái định nghĩa.
+
+**Bước 4.** Phương án 3: ba khối khác rỗng, rời nhau từng đôi, hợp lại bằng $X$. Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với quan hệ đồng dư modulo $4$ trên $\mathbb Z$, lớp $[7]$ có bao nhiêu phần tử nằm trong đoạn $[-10, 10]$?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $7 = 4 \cdot 1 + 3$ nên $[7] = [3] = \{4q + 3 \mid q \in \mathbb Z\}$.
+
+**Bước 2.** $-10 \le 4q + 3 \le 10 \iff -13 \le 4q \le 7 \iff -3{,}25 \le q \le 1{,}75$, tức $q \in \{-3, -2, -1, 0, 1\}$.
+
+**Bước 3.** Các phần tử: $-9, -5, -1, 3, 7$: có $5$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $\mathbb Z$ cho $a \mathcal R b \iff a^2 = b^2$. Lớp $[-3]$ là:
+
+<TracNghiem lua_chon={["{−3}", "{3}", "{−3, 3}", "{−9, 9}"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $[-3] = \{x \in \mathbb Z \mid x^2 = (-3)^2 = 9\}$.
+
+**Bước 2.** $x^2 = 9 \iff x = 3$ hoặc $x = -3$. Vậy $[-3] = \{-3, 3\}$; lớp luôn chứa đại diện $-3$ của nó. Chọn phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên tập $X = \{1, 2, 3\}$ có bao nhiêu quan hệ tương đương?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Quan hệ tương đương trên $X$ tương ứng một–một với phân hoạch của $X$, nên ta đếm phân hoạch.
+
+**Bước 2.** Theo số khối:
+- $1$ khối: $\{1, 2, 3\}$ ($1$ cách);
+- $2$ khối: một khối $2$ phần tử và một khối $1$ phần tử: $\{1, 2\}\{3\}$, $\{1, 3\}\{2\}$, $\{2, 3\}\{1\}$ ($3$ cách);
+- $3$ khối: $\{1\}\{2\}\{3\}$ ($1$ cách).
+
+**Bước 3.** Tổng $1 + 3 + 1 = 5$ quan hệ tương đương.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trên $\mathbb R$ cho $a \mathcal R b \iff a^2 + 2a = b^2 + 2b$. Chứng minh $\mathcal R$ là quan hệ tương đương và tìm $[a]$ với $a$ tuỳ ý. Lớp $[1]$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (tương đương).** Đặt $f(x) = x^2 + 2x$; $a \mathcal R b \iff f(a) = f(b)$. Phản xạ: $f(a) = f(a)$. Đối xứng: $f(a) = f(b) \Rightarrow f(b) = f(a)$. Bắc cầu: $f(a) = f(b)$ và $f(b) = f(c)$ suy ra $f(a) = f(c)$.
+
+**Bước 2 (lớp tổng quát).** $x \in [a] \iff x^2 + 2x = a^2 + 2a \iff (x - a)(x + a) + 2(x - a) = 0 \iff (x - a)(x + a + 2) = 0$. Vậy $[a] = \{a, -2 - a\}$.
+
+**Bước 3.** $[1] = \{1, -3\}$: $2$ phần tử. Kiểm tra: $f(1) = 3 = 9 - 6 = f(-3)$. (Riêng $[-1] = \{-1\}$ chỉ có một phần tử vì $-2 - (-1) = -1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $\mathbb Z$ cho $a \mathcal R b \iff 4 \mid (a + 3b)$. Chứng minh $\mathcal R$ là quan hệ tương đương. Tập thương $\mathbb Z/\mathcal R$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** $a + 3a = 4a$ chia hết cho $4$.
+
+**Bước 2 (đối xứng).** Giả sử $a + 3b = 4k$ ($k \in \mathbb Z$). Khi đó $b + 3a = 3(a + 3b) - 8b = 4(3k - 2b)$, chia hết cho $4$.
+
+**Bước 3 (bắc cầu).** Giả sử $a + 3b = 4k$ và $b + 3c = 4\ell$. Cộng lại: $a + 4b + 3c = 4(k + \ell)$, nên $a + 3c = 4(k + \ell - b)$.
+
+**Bước 4 (tập thương).** $a + 3b = (a - b) + 4b$, nên $4 \mid (a + 3b) \iff 4 \mid (a - b)$. Vậy $\mathcal R$ chính là đồng dư modulo $4$, tập thương là $\{[0], [1], [2], [3]\}$: $4$ phần tử.
+
+(Nhận xét: bước 4 cho ngay cả ba tính chất; các bước 1–3 là cách làm trực tiếp từ định nghĩa.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $\mathcal R$ là quan hệ phản xạ trên $X$ thoả mãn: với mọi $a, b, c \in X$, nếu $a \mathcal R b$ và $a \mathcal R c$ thì $b \mathcal R c$. Chứng minh $\mathcal R$ là quan hệ tương đương.
+
+<LoiGiai>
+
+Đặt (E) là tính chất đã cho: $a \mathcal R b \wedge a \mathcal R c \Rightarrow b \mathcal R c$.
+
+**Bước 1 (đối xứng).** Giả sử $a \mathcal R b$. Do phản xạ, $a \mathcal R a$. Áp dụng (E) với bộ $(a, b, a)$: từ $a \mathcal R b$ và $a \mathcal R a$ suy ra $b \mathcal R a$.
+
+**Bước 2 (bắc cầu).** Giả sử $a \mathcal R b$ và $b \mathcal R c$. Theo bước 1, $b \mathcal R a$. Áp dụng (E) với bộ $(b, a, c)$: từ $b \mathcal R a$ và $b \mathcal R c$ suy ra $a \mathcal R c$.
+
+**Kết luận.** $\mathcal R$ phản xạ (giả thiết), đối xứng, bắc cầu nên là quan hệ tương đương. Chú ý giả thiết phản xạ là cần thiết: quan hệ rỗng trên $\{1\}$ thoả (E) (không có cặp nào để kiểm) nhưng không phản xạ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="viết tập thương mà không chứng minh đủ và phân biệt">
+
+Ghi "$\mathbb Z/\mathcal R = \{[0], [1], [2], [3]\}$" cần hai lí do: mọi số nguyên rơi vào một trong bốn lớp (chia có dư), và bốn lớp khác nhau từng đôi. Thiếu một trong hai là thiếu chứng minh.
+
+</SaiLam>
+
+<SaiLam tieu_de="lớp tương đương không chứa đại diện của nó">
+
+Mọi lớp $[a]$ đều chứa $a$ (phản xạ). Nếu tính ra $[0] = \{-1\}$ hay $\overline{2} = \varnothing$ thì chắc chắn đã giải sai phương trình. Dùng điều này để tự kiểm tra kết quả.
+
+</SaiLam>
+
+<SaiLam tieu_de="liệt kê cùng một lớp nhiều lần">
+
+Với đồng dư modulo $4$, $[1]$, $[5]$, $[-3]$ là **một** lớp. Tập thương có $4$ phần tử chứ không vô hạn, dù mỗi lớp có vô số đại diện.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm quan hệ “gần nhau” với quan hệ tương đương">
+
+"$|a - b| \le 1$" phản xạ và đối xứng nhưng không bắc cầu, nên không chia lớp được. Thiếu một trong ba tính chất là đủ để kết luận "không phải quan hệ tương đương".
+
+</SaiLam>
