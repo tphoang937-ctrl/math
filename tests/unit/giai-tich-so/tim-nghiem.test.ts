@@ -52,7 +52,7 @@ describe('chia đôi', () => {
 
 describe('lặp đơn', () => {
   it('x = cos x hội tụ về 0,7390851332', () => {
-    const r = lapDon(Math.cos, 1, { soBuoc: 60 });
+    const r = lapDon(Math.cos, 1, { soBuoc: 100 }); // tỷ số hội tụ ≈ 0,67 nên cần khoảng 70 bước cho 12 chữ số
     expect(r.x.at(-1)).toBeCloseTo(0.7390851332151607, 12);
     expect(r.x[0]).toBe(1);
     expect(r.x[1]).toBeCloseTo(Math.cos(1), 15);
