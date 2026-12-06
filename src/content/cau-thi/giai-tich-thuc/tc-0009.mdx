@@ -1,0 +1,25 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/khong-gian-metric]
+muc: van-dung
+nguon_noi_bo: giai-tich-thuc-de-metric-2
+---
+
+Cho không gian mêtric $(X, d)$ và $A$ là tập con của $X$. Ta xét các tập $B(x, r) = \{y \in X \mid d(x, y) < r\}$ với $x \in X$, $r > 0$ và
+
+$$
+A^0 = \{y \in X \mid \exists \varepsilon > 0 \text{ sao cho } B(y, \varepsilon) \subset A\} .
+$$
+
+Chứng minh rằng $A^0$ là tập mở trong $X$ và là tập mở lớn nhất chứa trong $A$.
+
+<LoiGiai>
+
+**Bước 1 ($A^0 \subset A$).** Nếu $y \in A^0$ thì $y \in B(y, \varepsilon) \subset A$.
+
+**Bước 2 ($A^0$ mở).** Lấy $y \in A^0$ với $B(y, \varepsilon) \subset A$. Ta chứng minh $B(y, \varepsilon) \subset A^0$. Với $z \in B(y, \varepsilon)$, đặt $\varepsilon' = \varepsilon - d(y, z) > 0$. Nếu $w \in B(z, \varepsilon')$ thì $d(y, w) \le d(y, z) + d(z, w) < \varepsilon$, nên $B(z, \varepsilon') \subset B(y, \varepsilon) \subset A$, tức $z \in A^0$. Vậy mỗi $y \in A^0$ có hình cầu $B(y, \varepsilon) \subset A^0$: $A^0$ mở.
+
+**Bước 3 (lớn nhất).** Cho $U$ là tập mở bất kỳ với $U \subset A$. Với $u \in U$, vì $U$ mở có $\varepsilon > 0$ với $B(u, \varepsilon) \subset U \subset A$, nên $u \in A^0$. Vậy $U \subset A^0$.
+
+**Kết luận.** $A^0$ là tập mở, chứa trong $A$, và chứa mọi tập mở nằm trong $A$: đó là tập mở lớn nhất chứa trong $A$. Hệ quả: $A$ mở $\iff A = A^0$.
+
+</LoiGiai>

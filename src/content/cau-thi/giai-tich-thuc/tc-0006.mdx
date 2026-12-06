@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/day-du-compact]
+muc: van-dung
+bo_de: bo-001
+thu_tu: 6
+diem: 1
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho $(X, d)$ là không gian mêtric thỏa điều kiện mọi quả cầu đóng đều compắc. Chứng minh rằng $(X, d)$ là không gian mêtric đầy đủ.
+
+<LoiGiai>
+
+**Bước 1 (dãy Cauchy nằm trong một quả cầu đóng).** Cho $(x_n)$ là dãy Cauchy. Với $\varepsilon = 1$ có $N$ sao cho $d(x_n, x_N) < 1$ khi $n \ge N$. Đặt $R = 1 + \max\{d(x_k, x_N) : k < N\}$ (đặt $R = 1$ nếu $N = 1$). Khi đó mọi $x_n \in B'(x_N, R)$.
+
+**Bước 2 (dãy con hội tụ).** Theo giả thiết $B'(x_N, R)$ compắc, nên $(x_n)$ có dãy con $x_{n_k} \to x \in B'(x_N, R) \subset X$.
+
+**Bước 3 (cả dãy hội tụ).** Cho $\varepsilon > 0$. Chọn $M$ với $d(x_m, x_n) < \tfrac\varepsilon2$ khi $m, n \ge M$, rồi chọn $k$ với $n_k \ge M$ và $d(x_{n_k}, x) < \tfrac\varepsilon2$. Với mọi $n \ge M$:
+
+$$
+d(x_n, x) \le d(x_n, x_{n_k}) + d(x_{n_k}, x) < \varepsilon .
+$$
+
+**Kết luận.** Mọi dãy Cauchy trong $X$ hội tụ về một điểm của $X$: $(X, d)$ đầy đủ. (Ví dụ: $\mathbb{R}^n$ đầy đủ vì mọi quả cầu đóng compact theo Heine–Borel.)
+
+</LoiGiai>

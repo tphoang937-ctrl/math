@@ -1,0 +1,442 @@
+---
+mo_ta: Dãy Cauchy và không gian đầy đủ, nguyên lý ánh xạ co Banach (nền của mọi thuật toán lặp), tập compact, định lý Heine–Borel và sự tồn tại giá trị lớn nhất, nhỏ nhất.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 2, mục Compact Sets (2.31–2.42); chương 3, mục Cauchy Sequences (3.8–3.14)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương 1–2 (chưa đối chiếu)"
+cap_nhat: 2026-12-06
+---
+
+import AnhXaCo from '../../../../components/tuong-tac/giai-tich-thuc/AnhXaCo.astro';
+
+## Trực giác
+
+Ở <LienKetBai id="giai-tich-1/day-so/tieu-chuan-hoi-tu" /> ta biết: một dãy số thực hội tụ khi và chỉ khi các số hạng
+ở xa **sát nhau dần** (dãy Cauchy). Điều này dựa vào việc $\mathbb{R}$ "không có lỗ". Trong $\mathbb{Q}$ thì không: các
+xấp xỉ thập phân $1;\ 1{,}4;\ 1{,}41; \dots$ của $\sqrt2$ sát nhau dần nhưng không có giới hạn **trong** $\mathbb{Q}$.
+Không gian metric mà mọi dãy Cauchy đều hội tụ gọi là **đầy đủ**: không có lỗ để dãy rơi vào.
+
+Vì sao người làm học máy cần điều này? Mọi thuật toán lặp $x_{n+1} = T(x_n)$ (lặp điểm bất động, lặp giá trị
+Bellman trong học tăng cường, PageRank, giải hệ tuyến tính bằng lặp Jacobi) đều cần trả lời ba câu hỏi: dãy có hội tụ
+không, giới hạn có duy nhất không, sau $n$ bước sai số bao nhiêu. **Nguyên lý ánh xạ co** trả lời cả ba: nếu $T$ co mọi
+khoảng cách lại ít nhất một tỉ lệ $q < 1$ trên một không gian đầy đủ, thì từ **bất kỳ** điểm xuất phát nào, dãy lặp hội tụ
+về điểm bất động duy nhất, sai số giảm như $q^n$.
+
+Ý thứ hai của bài là **compact**: tập mà mọi dãy trong nó đều có dãy con hội tụ về một điểm của tập. Compact là thứ
+"hữu hạn hoá" cái vô hạn; nhờ nó một hàm mất mát liên tục chắc chắn **đạt** giá trị nhỏ nhất, chứ không chỉ tiến sát mà
+không bao giờ chạm.
+
+## Minh hoạ tương tác
+
+Ánh xạ $T(x) = q\,R_\theta\,x + b$ trên $(\mathbb{R}^2, d_2)$: co mọi vectơ theo tỉ lệ $q$, quay góc $\theta$, rồi tịnh tiến.
+Kéo hai điểm xuất phát $x_0, y_0$ và quan sát:
+
+- hai quỹ đạo xoắn về cùng một điểm bất động $x^*$ (vòng tròn rỗng), dù xuất phát ở đâu;
+- khoảng cách giữa hai quỹ đạo sau $n$ bước đúng bằng $q^n\,d(x_0, y_0)$, và sai số thật luôn nằm dưới đánh giá tiên nghiệm;
+- kéo $q$ lên $1$: phép biến đổi giữ khoảng cách, không còn là ánh xạ co, quỹ đạo quay vòng mãi.
+
+<AnhXaCo />
+
+## Định nghĩa
+
+### Dãy Cauchy và không gian đầy đủ
+
+<DinhNghia tieu_de="dãy Cauchy, không gian đầy đủ">
+
+Dãy $(x_n)$ trong $(X, d)$ là **dãy Cauchy** nếu
+$\forall \varepsilon > 0\ \exists N\ \forall m, n \ge N: d(x_m, x_n) < \varepsilon$.
+Không gian $(X, d)$ là **đầy đủ** nếu mọi dãy Cauchy trong $X$ đều hội tụ về một điểm **của** $X$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="dãy Cauchy">
+
+1. Dãy hội tụ là dãy Cauchy.
+2. Dãy Cauchy bị chặn: có $x_0$ và $R$ với mọi $x_n \in B(x_0, R)$.
+3. Dãy Cauchy có một dãy con hội tụ về $x$ thì cả dãy hội tụ về $x$.
+
+</TinhChat>
+
+**Chứng minh.** (1) Nếu $x_n \to x$: $d(x_m, x_n) \le d(x_m, x) + d(x, x_n) < \varepsilon$ khi $m, n$ lớn. (2) Với
+$\varepsilon = 1$ có $N$: $d(x_n, x_N) < 1$ khi $n \ge N$; lấy $R = 1 + \max_{k < N} d(x_k, x_N)$ và $x_0 = x_N$. (3) Cho
+$\varepsilon > 0$, chọn $N$ để $d(x_m, x_n) < \tfrac\varepsilon2$ khi $m, n \ge N$, rồi chọn $k$ với $n_k \ge N$ và
+$d(x_{n_k}, x) < \tfrac\varepsilon2$. Với $n \ge N$: $d(x_n, x) \le d(x_n, x_{n_k}) + d(x_{n_k}, x) < \varepsilon$.
+
+<DinhLy tieu_de="các không gian đầy đủ cơ bản">
+
+1. $\mathbb{R}^n$ với $d_1$, $d_2$ hoặc $d_\infty$ là đầy đủ.
+2. $C[a, b]$ với metric đều $d_\infty$ là đầy đủ.
+3. Cho $(X, d)$ đầy đủ và $F \subset X$. Khi đó $(F, d)$ đầy đủ khi và chỉ khi $F$ đóng trong $X$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Vì $|x_i - y_i| \le d_\infty(x, y)$, mỗi dãy toạ độ $(x_{n,i})_n$ của một dãy $d_\infty$-Cauchy là dãy Cauchy
+số thực, nên hội tụ về một $a_i$ (tiêu chuẩn Cauchy trong $\mathbb{R}$). Đặt $a = (a_1, \dots, a_n)$:
+$d_\infty(x_n, a) = \max_i |x_{n,i} - a_i| \to 0$ (max của hữu hạn dãy tiến về $0$). Ba metric tương đương mạnh nên có cùng dãy Cauchy và dãy hội tụ.
+
+(2) Cho $(f_n)$ là dãy Cauchy theo $d_\infty$. Với mỗi $t$, $|f_m(t) - f_n(t)| \le d_\infty(f_m, f_n)$ nên $(f_n(t))$ là dãy
+Cauchy số thực, hội tụ về một số $f(t)$. Cho $\varepsilon > 0$, chọn $N$ với $|f_m(t) - f_n(t)| < \varepsilon$ cho mọi $t$ và mọi
+$m, n \ge N$; cho $m \to \infty$: $|f(t) - f_n(t)| \le \varepsilon$ với mọi $t$, mọi $n \ge N$. Vậy $f_n \to f$ **đều**. Còn phải chứng
+minh $f$ liên tục: cố định $t_0$ và $n \ge N$; do $f_n$ liên tục có $\delta$ với $|f_n(t) - f_n(t_0)| < \varepsilon$ khi $|t - t_0| < \delta$, và
+$|f(t) - f(t_0)| \le |f(t) - f_n(t)| + |f_n(t) - f_n(t_0)| + |f_n(t_0) - f(t_0)| < 3\varepsilon$.
+Vậy $f \in C[a, b]$ và $d_\infty(f_n, f) \le \varepsilon$ khi $n \ge N$.
+
+(3) *(⇐)* Dãy Cauchy trong $F$ là dãy Cauchy trong $X$, hội tụ về $x \in X$; $F$ đóng nên $x \in F$. *(⇒)* Nếu $x_n \in F$,
+$x_n \to x \in X$ thì $(x_n)$ là dãy Cauchy trong $F$, hội tụ về một $y \in F$; giới hạn duy nhất nên $x = y \in F$. Vậy $F$ đóng.
+
+Ví dụ không đầy đủ: $\mathbb{Q}$; $(0; 1)$ với metric thường (dãy $\tfrac1n$ là Cauchy, "giới hạn" $0$ ở ngoài);
+$(C[0, 1], d_1)$ với $d_1(f, g) = \int_0^1 |f - g|$ (có dãy hàm liên tục $d_1$-Cauchy tiến về hàm bậc thang). Việc lấp các lỗ
+của $(C[0, 1], d_1)$ dẫn tới không gian $L^1$ của tích phân Lebesgue ở chương 3.
+
+### Nguyên lý ánh xạ co
+
+<DinhNghia tieu_de="ánh xạ co">
+
+Ánh xạ $T: X \to X$ là **ánh xạ co** nếu có hằng số $q \in [0; 1)$ với
+$d(Tx, Ty) \le q\, d(x, y)$ với mọi $x, y \in X$. Điểm $x^*$ với $Tx^* = x^*$ là **điểm bất động** của $T$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="nguyên lý ánh xạ co Banach">
+
+Cho $(X, d)$ là không gian metric **đầy đủ** và $T: X \to X$ là ánh xạ co với hệ số $q$. Khi đó:
+
+1. $T$ có **duy nhất** một điểm bất động $x^*$;
+2. với mọi $x_0 \in X$, dãy lặp $x_{n+1} = Tx_n$ hội tụ về $x^*$;
+3. đánh giá sai số, với mọi $n \ge 1$: tiên nghiệm và hậu nghiệm
+
+$$
+d(x_n, x^*) \le \frac{q^n}{1 - q}\, d(x_0, x_1), \qquad d(x_n, x^*) \le \frac{q}{1 - q}\, d(x_{n-1}, x_n) .
+$$
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. *Bước liên tiếp co dần.* Quy nạp: $d(x_{k+1}, x_k) = d(Tx_k, Tx_{k-1}) \le q\, d(x_k, x_{k-1}) \le \dots \le q^k d(x_1, x_0)$.
+2. *Dãy Cauchy.* Với $m > n$, bất đẳng thức tam giác và tổng cấp số nhân cho
+   $d(x_m, x_n) \le \sum_{k=n}^{m-1} d(x_{k+1}, x_k) \le d(x_1, x_0) \sum_{k=n}^{\infty} q^k = \frac{q^n}{1 - q}\, d(x_1, x_0)$.
+   Vế phải $\to 0$ khi $n \to \infty$ (vì $0 \le q < 1$), nên $(x_n)$ là dãy Cauchy.
+3. *Tồn tại.* $X$ đầy đủ nên $x_n \to x^*$ với một $x^* \in X$. Ánh xạ co liên tục (lấy $\delta = \varepsilon$), nên
+   $x^* = \lim x_{n+1} = \lim Tx_n = Tx^*$.
+4. *Duy nhất.* Nếu $Tx^* = x^*$ và $Ty^* = y^*$ thì $d(x^*, y^*) = d(Tx^*, Ty^*) \le q\, d(x^*, y^*)$, tức $(1 - q)\,d(x^*, y^*) \le 0$, nên $x^* = y^*$.
+5. *Đánh giá.* Trong bước 2 cho $m \to \infty$ (khoảng cách liên tục theo từng biến: $|d(x_m, x_n) - d(x^*, x_n)| \le d(x_m, x^*)$) được đánh giá
+   tiên nghiệm. Áp dụng nó với $n = 1$ cho dãy xuất phát từ $x_{n-1}$ được đánh giá hậu nghiệm.
+
+Hai giả thiết đều cần: bỏ "đầy đủ" thì $T(x) = \tfrac{x}{2}$ trên $(0; 1]$ là ánh xạ co không có điểm bất động; thay $q < 1$ bằng
+$d(Tx, Ty) < d(x, y)$ thì cũng hỏng (bài tập 6).
+
+<TinhChat tieu_de="tiêu chuẩn đạo hàm cho hàm một biến">
+
+Cho $f: [a; b] \to [a; b]$ khả vi và $|f'(x)| \le q < 1$ với mọi $x$. Theo định lý Lagrange,
+$|f(x) - f(y)| = |f'(c)|\,|x - y| \le q\,|x - y|$, nên $f$ là ánh xạ co trên không gian đầy đủ $[a; b]$ (tập đóng của $\mathbb{R}$).
+Phải kiểm tra **cả** $f([a; b]) \subset [a; b]$.
+
+</TinhChat>
+
+### Tập compact
+
+<DinhNghia tieu_de="tập compact">
+
+Tập $K \subset X$ là **compact** nếu mọi dãy trong $K$ đều có một dãy con hội tụ về một điểm **thuộc** $K$.
+(Trong không gian metric, điều này tương đương với định nghĩa qua phủ mở: mọi họ tập mở phủ $K$ đều có một họ con hữu hạn
+phủ $K$. Ta dùng định nghĩa bằng dãy, không chứng minh sự tương đương.)
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất của tập compact">
+
+1. Tập compact thì đóng và bị chặn.
+2. Tập con đóng của một tập compact là compact.
+3. Không gian metric compact thì đầy đủ.
+4. (Heine–Borel) Trong $\mathbb{R}^n$ với $d_2$ (hoặc $d_1$, $d_\infty$): $K$ compact khi và chỉ khi $K$ đóng và bị chặn.
+
+</DinhLy>
+
+**Chứng minh.** (1) *Đóng:* nếu $x_n \in K$, $x_n \to x$, mọi dãy con cũng tiến về $x$, mà có dãy con tiến về một điểm của $K$; giới hạn duy
+nhất nên $x \in K$. *Bị chặn:* nếu không, cố định $a$ và chọn $x_n \in K$ với $d(x_n, a) > n$; một dãy con hội tụ thì bị chặn, mâu thuẫn.
+
+(2) Cho $F \subset K$ đóng, $(x_n) \subset F$. Có dãy con $x_{n_k} \to x \in K$; vì $F$ đóng nên $x \in F$.
+
+(3) Dãy Cauchy trong không gian compact có dãy con hội tụ, nên theo tính chất 3 của dãy Cauchy, cả dãy hội tụ.
+
+(4) Chiều ⇒ là (1). Chiều ⇐: cho $(x_n) \subset K$, $K$ bị chặn nên mọi toạ độ bị chặn. Theo Bolzano–Weierstrass, lấy dãy con mà toạ độ thứ
+nhất hội tụ, rồi từ đó lấy tiếp dãy con mà toạ độ thứ hai hội tụ, …, sau $n$ lần được dãy con hội tụ theo mọi toạ độ, tức hội tụ trong $\mathbb{R}^n$;
+$K$ đóng nên giới hạn thuộc $K$.
+
+<DinhLy tieu_de="ảnh liên tục của tập compact">
+
+Nếu $f: X \to Y$ liên tục và $K \subset X$ compact thì $f(K)$ compact. Đặc biệt hàm $f: K \to \mathbb{R}$ liên tục trên tập compact
+khác rỗng thì bị chặn và **đạt** giá trị lớn nhất, nhỏ nhất.
+
+</DinhLy>
+
+**Chứng minh.** Cho $y_n = f(x_n) \in f(K)$. Dãy $(x_n) \subset K$ có dãy con $x_{n_k} \to x \in K$; $f$ liên tục nên $y_{n_k} = f(x_{n_k}) \to f(x) \in f(K)$.
+Với $f$ thực: $f(K) \subset \mathbb{R}$ compact nên đóng, bị chặn; $s = \sup f(K)$ là giới hạn của một dãy trong $f(K)$ (đặc trưng của sup), $f(K)$ đóng
+nên $s \in f(K)$: $s$ là giá trị lớn nhất. Tương tự cho giá trị nhỏ nhất.
+
+<LuuY tieu_de="ngoài Rⁿ, đóng và bị chặn chưa đủ">
+
+Trong $(C[0, 1], d_\infty)$, hình cầu đóng $B'(0, 1)$ đóng và bị chặn nhưng **không** compact. Dãy $f_n(t) = t^n$ nằm trong nó; nếu có dãy
+con $f_{n_k} \to f$ theo $d_\infty$ thì $f_{n_k}(t) \to f(t)$ với mọi $t$, buộc $f(t) = 0$ trên $[0; 1)$ và $f(1) = 1$, không liên tục. Heine–Borel
+là đặc sản của không gian hữu hạn chiều; môn Giải tích hàm sẽ quay lại hiện tượng này.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="đầy đủ hay không">
+
+Xét tính đầy đủ của: (a) $[0; 1]$ và $(0; 1]$ với metric thường; (b) $\mathbb{N}$ với metric thường; (c) $\mathbb{R}$ với $\rho(x, y) = |\arctan x - \arctan y|$.
+
+**Lời giải.**
+
+- (a) $[0; 1]$ đóng trong $\mathbb{R}$ đầy đủ nên đầy đủ. $(0; 1]$ không đóng: dãy $\tfrac1n$ là Cauchy, hội tụ về $0 \notin (0; 1]$, không đầy đủ.
+- (b) Với $m \ne n$ thì $|m - n| \ge 1$, nên dãy Cauchy (lấy $\varepsilon = \tfrac12$) phải dừng từ một chỉ số nào đó, do đó hội tụ: $\mathbb{N}$ đầy đủ.
+- (c) $\rho$ là metric (vì $\arctan$ đơn ánh). Dãy $x_n = n$: $\rho(m, n) = |\arctan m - \arctan n| \to 0$ khi $m, n \to \infty$ (cả hai $\to \tfrac\pi2$), nên là dãy
+  Cauchy. Nếu $n \to x$ theo $\rho$ thì $\arctan n \to \arctan x$, tức $\arctan x = \tfrac\pi2$, vô nghiệm. Không đầy đủ, dù $\rho$ cho **cùng các dãy hội tụ**
+  như metric thường. Tính đầy đủ không phải là tính chất tôpô: nó đổi theo metric, chỉ được bảo toàn qua metric tương đương mạnh.
+
+</ViDu>
+
+<ViDu tieu_de="giải phương trình x = (cos x)/2 bằng lặp">
+
+Chứng minh phương trình $x = \tfrac12\cos x$ có nghiệm duy nhất trên $\mathbb{R}$; tính xấp xỉ bằng lặp từ $x_0 = 0$ và cho biết cần bao nhiêu bước để sai số
+$\le 10^{-6}$ theo đánh giá tiên nghiệm.
+
+**Lời giải.**
+
+1. $T(x) = \tfrac12\cos x$ khả vi, $|T'(x)| = \tfrac12|\sin x| \le \tfrac12$. Theo định lý Lagrange, $|Tx - Ty| \le \tfrac12|x - y|$: $T$ là ánh xạ co trên $\mathbb{R}$ đầy đủ,
+   $q = \tfrac12$. Theo Banach có duy nhất nghiệm $x^*$.
+2. Lặp: $x_1 = 0{,}5$; $x_2 \approx 0{,}438791$; $x_3 \approx 0{,}452633$; $x_4 \approx 0{,}449649$; $x_5 \approx 0{,}450300$; … $\to x^* \approx 0{,}450184$.
+3. Tiên nghiệm với $d(x_0, x_1) = 0{,}5$: $\frac{(1/2)^n}{1/2} \cdot 0{,}5 = 2^{-n} \le 10^{-6} \iff 2^n \ge 10^6$, nên $n = 20$ ($2^{20} = 1\,048\,576$).
+4. Hậu nghiệm sau 5 bước: $d(x_5, x^*) \le \frac{1/2}{1/2}|x_5 - x_4| \approx 0{,}00065$; thực tế $|x_5 - x^*| \approx 0{,}00012$. Đánh giá tiên nghiệm thường bi quan.
+
+</ViDu>
+
+<ViDu tieu_de="lặp Jacobi là một ánh xạ co theo d∞">
+
+Giải hệ $x = \tfrac12 y + 1$, $y = \tfrac14 x + \tfrac12$ bằng lặp từ $(0, 0)$, giải thích vì sao hội tụ.
+
+**Lời giải.**
+
+1. Đặt $T(x, y) = \left(\tfrac12 y + 1,\ \tfrac14 x + \tfrac12\right)$ trên $(\mathbb{R}^2, d_\infty)$ đầy đủ. Với hai điểm $u, u'$:
+   $|T_1 u - T_1 u'| = \tfrac12|y - y'| \le \tfrac12 d_\infty(u, u')$ và $|T_2 u - T_2 u'| = \tfrac14|x - x'| \le \tfrac14 d_\infty(u, u')$. Vậy
+   $d_\infty(Tu, Tu') \le \tfrac12 d_\infty(u, u')$: ánh xạ co với $q = \tfrac12$ (hệ số chính là tổng trị tuyệt đối lớn nhất trên một hàng của ma trận hệ số).
+2. Lặp: $(1;\ 0{,}5)$, $(1{,}25;\ 0{,}75)$, $(1{,}375;\ 0{,}8125)$, $(1{,}40625;\ 0{,}84375)$, …
+3. Nghiệm đúng: thế $y$ vào phương trình đầu, $x = \tfrac18 x + \tfrac54$, $x = \tfrac{10}{7} \approx 1{,}4286$, $y = \tfrac67 \approx 0{,}8571$. Dãy lặp tiến đúng về đó.
+
+Việc chọn metric quan trọng: cùng một ánh xạ có thể co theo $d_\infty$ mà không co theo $d_2$; chỉ cần **một** metric đầy đủ làm $T$ co là đủ.
+
+</ViDu>
+
+<ViDu tieu_de="tồn tại cực trị nhờ compact">
+
+Cho $K = \{(x, y) : x^2 + y^2 \le 1,\ y \ge 0\}$ và $f(x, y) = x e^{y}$. Vì sao $f$ đạt giá trị lớn nhất trên $K$? Vì sao $g(x) = \tfrac1x$ không đạt giá trị lớn nhất trên $(0; 1]$?
+
+**Lời giải.**
+
+1. $K$ là giao của hai tập đóng $\{x^2 + y^2 \le 1\}$, $\{y \ge 0\}$ (nghịch ảnh của tập đóng qua hàm liên tục), nên đóng; $K$ nằm trong hình tròn bán kính $1$
+   nên bị chặn. Theo Heine–Borel $K$ compact; $f$ liên tục nên đạt giá trị lớn nhất trên $K$.
+2. $(0; 1]$ bị chặn nhưng không đóng, nên không compact; $g$ liên tục nhưng không bị chặn trên, không có giá trị lớn nhất. Định lý chỉ cho **sự tồn tại**; tìm điểm cực trị cụ thể là việc của bài
+   <LienKetBai id="giai-tich-2/toi-uu/gtln-gtnn" />.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với metric thường của $\mathbb{R}$ (hoặc cảm sinh từ nó), không gian nào sau đây là **đầy đủ**?
+
+<TracNghiem lua_chon={["[0; 1]", "(0; 1)", "Q", "R \\ {0}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $[0; 1]$ đóng trong $\mathbb{R}$ đầy đủ, nên đầy đủ.
+
+**Bước 2.** Các tập còn lại không đóng nên không đầy đủ: $\tfrac1n$ là dãy Cauchy trong $(0; 1)$ và trong $\mathbb{R} \setminus \{0\}$ với giới hạn $0$ nằm ngoài; các xấp xỉ thập phân của $\sqrt2$ là dãy Cauchy trong $\mathbb{Q}$ không có giới hạn hữu tỷ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Ánh xạ $T(x) = \tfrac{x}{3} + 2$ trên $\mathbb{R}$ là ánh xạ co. Tìm điểm bất động của $T$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $|Tx - Ty| = \tfrac13|x - y|$: ánh xạ co với $q = \tfrac13$ trên $\mathbb{R}$ đầy đủ, có duy nhất điểm bất động.
+
+**Bước 2.** Giải $x = \tfrac{x}{3} + 2 \iff \tfrac{2x}{3} = 2 \iff x = 3$. Kiểm tra: $T(3) = 1 + 2 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $T(x) = \dfrac{x^2 + 1}{3}$ trên $[0; 1]$. Chứng minh $T$ là ánh xạ co của $[0; 1]$ vào chính nó và tìm điểm bất động (làm tròn 3 chữ số thập phân).
+
+<DapSo gia_tri="0,382" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1 (ảnh nằm trong [0; 1]).** Với $0 \le x \le 1$: $\tfrac13 \le T(x) \le \tfrac23$, nên $T([0; 1]) \subset [0; 1]$.
+
+**Bước 2 (co).** $T'(x) = \tfrac{2x}{3}$, $|T'(x)| \le \tfrac23 < 1$. Theo định lý Lagrange $|Tx - Ty| \le \tfrac23|x - y|$. $[0; 1]$ đóng nên đầy đủ; theo Banach có duy nhất điểm bất động.
+
+**Bước 3 (tìm).** $x = \tfrac{x^2 + 1}{3} \iff x^2 - 3x + 1 = 0 \iff x = \tfrac{3 \pm \sqrt5}{2}$. Chỉ $x = \tfrac{3 - \sqrt5}{2} \approx 0{,}382$ thuộc $[0; 1]$.
+
+**Kiểm tra bằng lặp.** Từ $x_0 = 0$: $0{,}3333$; $0{,}3704$; $0{,}3791$; $0{,}3812$; … tiến về $0{,}382$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một ánh xạ co có hệ số $q = \tfrac12$ và bước đầu $d(x_0, x_1) = 1$. Theo đánh giá tiên nghiệm, số bước $n$ nhỏ nhất bảo đảm $d(x_n, x^*) \le 10^{-3}$ là bao nhiêu?
+
+<DapSo gia_tri="11" />
+
+<LoiGiai>
+
+**Bước 1.** Đánh giá tiên nghiệm: $d(x_n, x^*) \le \frac{q^n}{1 - q}\, d(x_0, x_1) = \frac{2^{-n}}{1/2} = 2^{1 - n}$.
+
+**Bước 2.** Cần $2^{1 - n} \le 10^{-3} \iff 2^{n - 1} \ge 1000$. Vì $2^9 = 512 < 1000 \le 1024 = 2^{10}$, cần $n - 1 \ge 10$, tức $n \ge 11$.
+
+**Kết luận.** $n = 11$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Trên $X = (0; +\infty)$ xét $\rho(x, y) = |\ln x - \ln y|$. Chứng minh $\rho$ là metric, $(X, \rho)$ đầy đủ, trong khi $X$ với metric thường không đầy đủ.
+
+<LoiGiai>
+
+**Bước 1 (metric).** $\ln$ đơn ánh nên $\rho(x, y) = 0 \iff \ln x = \ln y \iff x = y$; đối xứng và tam giác thừa hưởng từ $|\cdot|$ trên $\mathbb{R}$: $|\ln x - \ln z| \le |\ln x - \ln y| + |\ln y - \ln z|$.
+
+**Bước 2 (đầy đủ).** Cho $(x_n)$ là $\rho$-Cauchy. Khi đó $u_n = \ln x_n$ là dãy Cauchy trong $\mathbb{R}$, hội tụ về $u \in \mathbb{R}$. Đặt $x = e^u \in X$: $\rho(x_n, x) = |u_n - u| \to 0$.
+
+**Bước 3 (metric thường không đầy đủ).** $x_n = \tfrac1n$ là Cauchy theo $|x - y|$ nhưng giới hạn $0 \notin X$. (Theo $\rho$, dãy này không Cauchy: $\rho\left(\tfrac1n, \tfrac1{2n}\right) = \ln 2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $T(x) = x + \dfrac1x$ trên $X = [1; +\infty)$ với metric thường. Chứng minh $T(X) \subset X$, $|Tx - Ty| < |x - y|$ với mọi $x \ne y$, nhưng $T$ không có điểm bất động. Vì sao không mâu thuẫn với nguyên lý Banach?
+
+<LoiGiai>
+
+**Bước 1.** Với $x \ge 1$: $T(x) = x + \tfrac1x > x \ge 1$, nên $T(X) \subset X$.
+
+**Bước 2.** Với $x \ne y$ trong $X$: $Tx - Ty = (x - y)\left(1 - \tfrac{1}{xy}\right)$. Vì $xy \ge 1$ nên $0 \le 1 - \tfrac1{xy} < 1$, do đó $|Tx - Ty| < |x - y|$.
+
+**Bước 3.** $T(x) = x \iff \tfrac1x = 0$, vô nghiệm.
+
+**Bước 4.** $X$ đóng trong $\mathbb{R}$ nên đầy đủ; cái thiếu là một hệ số $q < 1$ **chung** cho mọi cặp điểm: tỉ số $\frac{|Tx - Ty|}{|x - y|} = 1 - \frac1{xy} \to 1$ khi $x, y \to \infty$. Bất đẳng thức "co ngặt từng cặp" không đủ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Giá trị lớn nhất của $f(x, y) = x + 2y$ trên hình tròn đóng $K = \{x^2 + y^2 \le 4\}$ tồn tại vì sao? Tính giá trị đó (làm tròn 3 chữ số thập phân).
+
+<DapSo gia_tri="4,472" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1 (tồn tại).** $K$ đóng (nghịch ảnh của $(-\infty; 4]$ qua hàm liên tục $x^2 + y^2$) và bị chặn, nên compact theo Heine–Borel; $f$ liên tục nên đạt giá trị lớn nhất.
+
+**Bước 2 (chặn trên).** Theo bất đẳng thức Cauchy–Schwarz: $x + 2y \le \sqrt{1^2 + 2^2}\sqrt{x^2 + y^2} \le \sqrt5 \cdot 2 = 2\sqrt5$.
+
+**Bước 3 (đạt).** Dấu bằng khi $(x, y)$ cùng hướng $(1, 2)$ và nằm trên biên: $(x, y) = \tfrac{2}{\sqrt5}(1, 2)$, cho $f = \tfrac{2}{\sqrt5} + \tfrac{8}{\sqrt5} = \tfrac{10}{\sqrt5} = 2\sqrt5 \approx 4{,}472$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+(Định lý Cantor) Cho $K_1 \supset K_2 \supset \dots$ là dãy tập compact khác rỗng trong không gian metric $X$. Chứng minh $\bigcap_{n} K_n \ne \varnothing$. Kết luận có còn đúng nếu chỉ giả thiết $K_n$ đóng, khác rỗng trong $\mathbb{R}$ không?
+
+<LoiGiai>
+
+**Bước 1.** Chọn $x_n \in K_n$. Mọi $x_n \in K_1$ (vì $K_n \subset K_1$), $K_1$ compact nên có dãy con $x_{n_k} \to x \in K_1$.
+
+**Bước 2.** Cố định $m$. Với $k$ đủ lớn để $n_k \ge m$: $x_{n_k} \in K_{n_k} \subset K_m$. Dãy $(x_{n_k})_{n_k \ge m}$ nằm trong $K_m$ và hội tụ về $x$; $K_m$ compact nên đóng, do đó $x \in K_m$.
+
+**Bước 3.** $m$ tuỳ ý nên $x \in \bigcap_m K_m$.
+
+**Bước 4 (phản ví dụ).** $K_n = [n; +\infty)$ đóng, khác rỗng, lồng nhau trong $\mathbb{R}$ nhưng $\bigcap_n K_n = \varnothing$: thiếu tính bị chặn nên không compact.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $(X, d)$ đầy đủ và $T: X \to X$ sao cho $T^2 = T \circ T$ là ánh xạ co (bản thân $T$ chưa chắc co). Chứng minh $T$ có duy nhất điểm bất động.
+
+<LoiGiai>
+
+**Bước 1.** Theo Banach, $T^2$ có duy nhất điểm bất động $x^*$: $T^2 x^* = x^*$.
+
+**Bước 2.** Áp $T$ hai vế: $T^2(Tx^*) = T(T^2 x^*) = Tx^*$. Vậy $Tx^*$ cũng là điểm bất động của $T^2$; do tính duy nhất, $Tx^* = x^*$. Vậy $x^*$ là điểm bất động của $T$.
+
+**Bước 3 (duy nhất).** Nếu $Ty = y$ thì $T^2 y = T(Ty) = Ty = y$, nên $y$ là điểm bất động của $T^2$, do đó $y = x^*$.
+
+Ví dụ áp dụng: $T(x) = \cos x$ trên $\mathbb{R}$ không co trên cả $\mathbb{R}$ (vì $|T'| = |\sin x|$ đạt $1$), nhưng $T^2$ là ánh xạ co: $|(\cos \circ \cos)'(x)| = |\sin(\cos x)|\,|\sin x| \le \sin 1 < 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên kiểm tra T biến X vào X">
+
+Nguyên lý Banach cần $T: X \to X$. $T(x) = \tfrac{x}{2} + 1$ co trên $[0; 1]$ nhưng $T(1) = 1{,}5 \notin [0; 1]$: phải làm việc trên tập khác (như $[0; 2]$). Luôn kiểm tra ảnh trước khi kiểm tra hệ số co.
+
+</SaiLam>
+
+<SaiLam tieu_de="co ngặt từng cặp không phải là co">
+
+$d(Tx, Ty) < d(x, y)$ với mọi $x \ne y$ chưa đủ; cần một $q < 1$ **dùng chung** cho mọi cặp (bài tập 6).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ đầy đủ là tính chất của tập">
+
+Đầy đủ phụ thuộc metric: $\mathbb{R}$ với $|\arctan x - \arctan y|$ không đầy đủ dù có cùng các dãy hội tụ như metric thường (ví dụ 1). Khi nói "đầy đủ" luôn ghi rõ metric.
+
+</SaiLam>
+
+<SaiLam tieu_de="đóng và bị chặn thì compact ở mọi nơi">
+
+Heine–Borel chỉ đúng trong $\mathbb{R}^n$. Hình cầu đóng của $(C[0, 1], d_\infty)$ đóng, bị chặn mà không compact.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng đánh giá sai số mà không kiểm tra hệ số q">
+
+Đánh giá $\frac{q^n}{1 - q}d(x_0, x_1)$ chỉ đúng với $q$ là hệ số co **thật**. Lấy $q$ nhỏ hơn thực tế (ví dụ ước lượng $|f'|$ tại một điểm thay vì trên cả đoạn) sẽ cho số bước quá ít.
+
+</SaiLam>

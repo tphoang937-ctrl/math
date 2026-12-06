@@ -1,0 +1,34 @@
+# Danh mục nguồn của môn Giải tích hàm biến thực (id có tiền tố "giai-tich-thuc-").
+# Chỉ ghi tên file và thư mục dạng chữ; không ghi liên kết, không đưa file vào repo.
+# Drive của chủ dự án chưa có giáo trình cho môn này: chỉ có ảnh đề thi trong thư viện chia sẻ
+# (thư mục "METRIC TOPO" và "ĐỘ ĐO TÍCH PHÂN"). Bài học là lời văn tự soạn, đối chiếu với sách in bên dưới.
+
+# ---------- Sách tham khảo (sách in, vị trí chưa đối chiếu với bản cụ thể) ----------
+- id: giai-tich-thuc-rudin-pma
+  ten: "W. Rudin, Principles of Mathematical Analysis, 3rd ed., McGraw-Hill, 1976"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: "Chương 2 (tôpô của không gian metric, compact), chương 3 (dãy Cauchy, không gian đầy đủ), chương 11 (lý thuyết Lebesgue). Không có trong Drive; vị trí ghi theo mục lục của ấn bản 3."
+- id: giai-tich-thuc-giu-cho-giao-trinh
+  ten: "(giữ chỗ) Giáo trình Độ đo – tích phân / Mêtric – Tôpô của học phần (chờ chủ dự án bổ sung)"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: giu-cho
+  ghi_chu: Drive chưa có giáo trình; khi có, đối chiếu lại vi_tri của mọi bài.
+
+# ---------- Đề thi (thư viện chia sẻ, chỉ ghi tên file) ----------
+- id: giai-tich-thuc-de-metric-1
+  ten: "267620247_2747524328884521_889091745582210179_n.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / METRIC TOPO"
+  trang_thai: da-xac-minh
+  ghi_chu: Đề đánh máy 5 câu (metric Euclid, quả cầu mở, ánh xạ co, quả cầu đóng lồng nhau, compact và đầy đủ).
+- id: giai-tich-thuc-de-metric-2
+  ten: "metric.jpg"
+  loai: de-thi
+  so_huu: chia-se
+  duong_dan_drive: "Thư viện chia sẻ / ĐỀ THI CÁC MÔN / METRIC TOPO"
+  trang_thai: da-xac-minh
+  ghi_chu: Câu toán tử tích phân trên C[0,1] để cho môn Giải tích hàm; câu tôpô không thuộc lộ trình.

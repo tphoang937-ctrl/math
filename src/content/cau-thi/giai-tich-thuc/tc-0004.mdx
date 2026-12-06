@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/day-du-compact]
+muc: thong-hieu
+bo_de: bo-001
+thu_tu: 4
+diem: 2.5
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho ánh xạ $f: [0, 1] \to [0, 1]$ sao cho $f(x) = cx^3$, $\forall x \in [0, 1]$, trong đó $c \in \left(0, \frac13\right)$ và $d(x, y) = |x - y|$, $x, y$ thuộc $[0, 1]$ là mêtric trên $[0, 1]$.
+
+Chứng minh rằng $f$ là ánh xạ co và tìm điểm bất động của $f$.
+
+<LoiGiai>
+
+**Bước 1 (f biến [0, 1] vào [0, 1]).** Với $0 \le x \le 1$: $0 \le cx^3 \le c < \tfrac13$, nên $f(x) \in [0, 1]$.
+
+**Bước 2 (hệ số co).** Với $x, y \in [0, 1]$:
+
+$$
+|f(x) - f(y)| = c\,|x^3 - y^3| = c\,|x - y|\,(x^2 + xy + y^2) \le 3c\,|x - y| ,
+$$
+
+vì $x^2 + xy + y^2 \le 3$ trên $[0, 1]$. Đặt $q = 3c$; do $0 < c < \tfrac13$ nên $0 < q < 1$. Vậy $f$ là ánh xạ co. (Cách khác: $|f'(x)| = 3cx^2 \le 3c$ và định lý Lagrange.)
+
+**Bước 3 (điểm bất động).** $[0, 1]$ đóng trong $\mathbb{R}$ nên đầy đủ; theo nguyên lý ánh xạ co, $f$ có duy nhất điểm bất động. Giải $cx^3 = x \iff x(cx^2 - 1) = 0 \iff x = 0$ hoặc $x^2 = \tfrac1c$. Vì $\tfrac1c > 3$ nên $x = \pm\tfrac{1}{\sqrt c}$ có $|x| > \sqrt3 > 1$, không thuộc $[0, 1]$.
+
+**Kết luận.** $f$ là ánh xạ co với hệ số $3c$, điểm bất động duy nhất là $x = 0$.
+
+</LoiGiai>
