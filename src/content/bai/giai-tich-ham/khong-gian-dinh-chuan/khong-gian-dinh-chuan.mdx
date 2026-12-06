@@ -1,0 +1,504 @@
+---
+mo_ta: Chuẩn là cách đo "độ lớn" của vectơ và của hàm. Chuẩn p trên Rⁿ (L1, L2, L∞) và hình cầu đơn vị, bất đẳng thức Hölder và Minkowski, chuẩn sup và chuẩn tích phân trên C[a, b], hội tụ theo chuẩn, chuẩn tương đương; liên hệ với sai số và điều chuẩn trong học máy.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 2, mục 2.2 (không gian định chuẩn), 2.4 (không gian hữu hạn chiều, chuẩn tương đương); Chương 1, mục 1.2 (bất đẳng thức Hölder, Minkowski)"
+cap_nhat: 2026-12-06
+---
+
+import HinhCauChuanP from '../../../../components/tuong-tac/giai-tich-ham/HinhCauChuanP.astro';
+
+## Trực giác
+
+Một mô hình dự đoán bốn giá trị và sai lệch so với thực tế là vectơ $e = (3, -4, 0, 1)$. "Sai bao nhiêu?" có nhiều câu trả lời hợp lý:
+
+- cộng độ lớn các sai lệch: $|3| + |-4| + 0 + |1| = 8$ (gốc của sai số tuyệt đối trung bình, MAE);
+- lấy căn của tổng bình phương: $\sqrt{9 + 16 + 0 + 1} = \sqrt{26}$ (gốc của RMSE, cũng là độ dài Euclid quen thuộc);
+- lấy sai lệch tệ nhất: $\max = 4$ (sai số lớn nhất, điều kỹ sư quan tâm khi cần bảo đảm).
+
+Ba con số khác nhau, nhưng cả ba đều là một **chuẩn**: một cách gán cho mỗi vectơ một "độ dài" sao cho vectơ không có độ dài 0, phóng to $k$ lần thì độ dài nhân $|k|$, và đi đường vòng không ngắn hơn đi thẳng (bất đẳng thức tam giác). Giải tích hàm bắt đầu từ quan sát: chỉ cần ba tính chất đó là đủ để nói về khoảng cách, hội tụ, liên tục, xấp xỉ, kể cả khi "vectơ" là một **hàm số**. Khi đó "sai số giữa hai hàm" cũng có nhiều cách đo: sai lệch lớn nhất trên cả đoạn, hay diện tích phần chênh lệch.
+
+Mỗi chuẩn có một **hình cầu đơn vị** $\{x : \|x\| \le 1\}$. Trong mặt phẳng: chuẩn L1 cho hình thoi, L2 cho hình tròn, L∞ cho hình vuông. Hình dạng này quyết định nhiều điều; ví dụ nó giải thích vì sao điều chuẩn L1 (lasso) cho nghiệm **thưa** còn L2 (ridge) thì không (Ví dụ 5).
+
+### Nhắc lại cần dùng
+
+Bài này dùng các khái niệm của không gian metric (<LienKetBai id="giai-tich-thuc/khong-gian-metric/khong-gian-metric" />): metric $d$, dãy hội tụ $d(x_n, x) \to 0$, hình cầu mở $B(a, r) = \{x : d(x, a) < r\}$, tập mở (mọi điểm có một hình cầu nằm trọn trong tập), tập đóng (chứa giới hạn của mọi dãy hội tụ gồm các phần tử của nó). Từ <LienKetBai id="dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu" />: cơ sở và toạ độ trong không gian hữu hạn chiều. Từ Giải tích 2 (<LienKetBai id="giai-tich-2/khong-gian-rn/khong-gian-rn" />): mọi dãy bị chặn trong $\mathbb{R}^n$ có dãy con hội tụ, hàm liên tục trên tập đóng bị chặn của $\mathbb{R}^n$ đạt giá trị nhỏ nhất.
+
+## Minh hoạ tương tác
+
+Kéo thanh **p** từ 1 lên 8 để thấy hình cầu đơn vị phồng dần từ hình thoi qua hình tròn ($p = 2$) tới gần hình vuông; bật **p = ∞** để có đúng hình vuông. Kéo điểm $P$ và đọc ba chuẩn của nó: luôn có $\|P\|_\infty \le \|P\|_2 \le \|P\|_1$. Thử $p$ nhỏ hơn 1: hình "cầu" lõm vào, và đó là lý do công thức không còn là chuẩn.
+
+<HinhCauChuanP p={1.5} diem={[0.8, 0.5]} />
+
+## Định nghĩa
+
+Trong cả bài, $\mathbb{K}$ là $\mathbb{R}$ hoặc $\mathbb{C}$ (ví dụ và bài tập dùng $\mathbb{R}$), $X$ là một không gian vectơ trên $\mathbb{K}$.
+
+### Chuẩn và metric sinh bởi chuẩn
+
+<DinhNghia tieu_de="chuẩn, không gian định chuẩn">
+
+Một **chuẩn** trên $X$ là hàm $\|\cdot\| : X \to \mathbb{R}$ thoả mãn với mọi $x, y \in X$, $\lambda \in \mathbb{K}$:
+
+- (N1) $\|x\| \ge 0$, và $\|x\| = 0 \iff x = 0$;
+- (N2) $\|\lambda x\| = |\lambda|\,\|x\|$;
+- (N3) $\|x + y\| \le \|x\| + \|y\|$ (bất đẳng thức tam giác).
+
+Cặp $(X, \|\cdot\|)$ gọi là **không gian định chuẩn**. Hàm chỉ thoả (N2), (N3) và $\|x\| \ge 0$ (có thể bằng 0 khi $x \ne 0$) gọi là **nửa chuẩn**.
+
+</DinhNghia>
+
+<TinhChat tieu_de="hệ quả trực tiếp">
+
+1. $\big|\,\|x\| - \|y\|\,\big| \le \|x - y\|$ với mọi $x, y$.
+2. $d(x, y) = \|x - y\|$ là một metric trên $X$ (**metric sinh bởi chuẩn**). Metric này bất biến qua phép tịnh tiến, $d(x + z, y + z) = d(x, y)$, và thuần nhất, $d(\lambda x, \lambda y) = |\lambda|\,d(x, y)$.
+
+</TinhChat>
+
+**Chứng minh.** (1) Theo (N3), $\|x\| = \|(x - y) + y\| \le \|x - y\| + \|y\|$, nên $\|x\| - \|y\| \le \|x - y\|$. Đổi vai $x, y$ và dùng $\|y - x\| = \|(-1)(x - y)\| = \|x - y\|$ (N2) được $\|y\| - \|x\| \le \|x - y\|$.
+
+(2) $d(x, y) \ge 0$ và bằng 0 khi và chỉ khi $x - y = 0$ (N1); $d(y, x) = \|-(x - y)\| = d(x, y)$ (N2); $d(x, z) = \|(x - y) + (y - z)\| \le d(x, y) + d(y, z)$ (N3). Tịnh tiến và thuần nhất: $(x + z) - (y + z) = x - y$ và $\lambda x - \lambda y = \lambda(x - y)$. $\blacksquare$
+
+Như vậy mọi khái niệm của không gian metric (dãy hội tụ, dãy Cauchy, tập mở, tập đóng, liên tục) dùng được ngay trong không gian định chuẩn. Ngược lại, không phải metric nào cũng sinh bởi một chuẩn: metric rời rạc ($d(x, y) = 1$ khi $x \ne y$) không thuần nhất.
+
+### Chuẩn p trên Rⁿ
+
+<DinhNghia tieu_de="chuẩn p">
+
+Với $x = (x_1, \ldots, x_n) \in \mathbb{R}^n$ và $1 \le p < \infty$:
+
+$$
+\|x\|_p = \Big(\sum_{i=1}^{n} |x_i|^p\Big)^{1/p}, \qquad \|x\|_\infty = \max_{1 \le i \le n} |x_i| .
+$$
+
+Ba trường hợp hay dùng: $\|x\|_1 = \sum |x_i|$ (chuẩn L1, "taxi"), $\|x\|_2 = \sqrt{\sum x_i^2}$ (chuẩn Euclid), $\|x\|_\infty$ (chuẩn max).
+
+</DinhNghia>
+
+(N1), (N2) hiển nhiên. Với $p = 1$ và $p = \infty$, (N3) suy từ $|x_i + y_i| \le |x_i| + |y_i|$. Với $1 < p < \infty$ cần một công cụ: bất đẳng thức Hölder. Gọi $q$ là **số mũ liên hợp** của $p$, tức $\frac1p + \frac1q = 1$ (với $p = 2$ thì $q = 2$).
+
+<DinhLy tieu_de="bất đẳng thức Young">
+
+Với $a, b \ge 0$ và $p, q > 1$, $\frac1p + \frac1q = 1$: $\quad ab \le \dfrac{a^p}{p} + \dfrac{b^q}{q}$.
+
+</DinhLy>
+
+**Chứng minh.** Nếu $a = 0$ hoặc $b = 0$ thì hiển nhiên. Nếu $a, b > 0$: hàm $\ln$ lõm trên $(0, \infty)$, nên với trọng số $\frac1p + \frac1q = 1$,
+
+$$
+\ln\Big(\frac{a^p}{p} + \frac{b^q}{q}\Big) \ge \frac1p \ln a^p + \frac1q \ln b^q = \ln a + \ln b = \ln(ab).
+$$
+
+Vì $\ln$ đồng biến, suy ra điều cần chứng minh. $\blacksquare$
+
+<DinhLy tieu_de="bất đẳng thức Hölder">
+
+Với $1 < p < \infty$, $\frac1p + \frac1q = 1$ và mọi $x, y \in \mathbb{R}^n$: $\quad \displaystyle\sum_{i=1}^n |x_i y_i| \le \|x\|_p\,\|y\|_q$.
+
+Trường hợp $p = q = 2$ chính là bất đẳng thức Cauchy–Schwarz.
+
+</DinhLy>
+
+**Chứng minh.** Nếu $x = 0$ hoặc $y = 0$ thì hai vế bằng 0. Ngược lại đặt $a_i = |x_i| / \|x\|_p$, $b_i = |y_i| / \|y\|_q$, khi đó $\sum a_i^p = 1$, $\sum b_i^q = 1$. Theo Young, $a_ib_i \le \frac{a_i^p}{p} + \frac{b_i^q}{q}$; cộng theo $i$:
+
+$$
+\frac{\sum |x_iy_i|}{\|x\|_p\|y\|_q} = \sum a_ib_i \le \frac1p + \frac1q = 1. \qquad \blacksquare
+$$
+
+<DinhLy tieu_de="bất đẳng thức Minkowski">
+
+Với $1 \le p \le \infty$: $\|x + y\|_p \le \|x\|_p + \|y\|_p$. Do đó $\|\cdot\|_p$ là một chuẩn trên $\mathbb{R}^n$.
+
+</DinhLy>
+
+**Chứng minh.** Trường hợp $p = 1, \infty$ đã nói ở trên. Với $1 < p < \infty$, đặt $S = \sum |x_i + y_i|^p$; nếu $S = 0$ thì xong. Ta có
+
+$$
+S = \sum |x_i + y_i|\,|x_i + y_i|^{p-1} \le \sum |x_i|\,|x_i + y_i|^{p-1} + \sum |y_i|\,|x_i + y_i|^{p-1}.
+$$
+
+Áp dụng Hölder cho từng tổng, chú ý $(p - 1)q = p$:
+
+$$
+\sum |x_i|\,|x_i + y_i|^{p-1} \le \|x\|_p \Big(\sum |x_i + y_i|^{(p-1)q}\Big)^{1/q} = \|x\|_p\, S^{1/q},
+$$
+
+tương tự cho $y$. Vậy $S \le (\|x\|_p + \|y\|_p)\,S^{1/q}$. Chia hai vế cho $S^{1/q} > 0$ và dùng $1 - \frac1q = \frac1p$: $S^{1/p} = \|x + y\|_p \le \|x\|_p + \|y\|_p$. $\blacksquare$
+
+<TinhChat tieu_de="hình cầu đơn vị của mọi chuẩn là tập lồi">
+
+Với mọi chuẩn, $B = \{x : \|x\| \le 1\}$ là tập lồi, đối xứng qua gốc ($x \in B \Rightarrow -x \in B$).
+
+</TinhChat>
+
+**Chứng minh.** Nếu $x, y \in B$ và $t \in [0, 1]$ thì $\|tx + (1 - t)y\| \le t\|x\| + (1 - t)\|y\| \le 1$ theo (N3), (N2). Đối xứng do $\|-x\| = \|x\|$. $\blacksquare$
+
+Đây là lý do công thức $\big(\sum|x_i|^p\big)^{1/p}$ với $0 &lt; p &lt; 1$ **không** là chuẩn: "hình cầu" của nó lõm (xem minh hoạ). Cụ thể với $p = \frac12$: $x = (1, 0)$, $y = (0, 1)$ có "độ dài" 1, nhưng $x + y = (1, 1)$ có $(1 + 1)^2 = 4 > 1 + 1$. Bài tập 9 chứng minh chiều ngược lại: (N1), (N2) cộng với hình cầu lồi kéo theo (N3).
+
+### Chuẩn trên không gian hàm
+
+$C[a, b]$ là không gian vectơ các hàm thực liên tục trên $[a, b]$ (cộng và nhân với số theo từng điểm).
+
+<DinhNghia tieu_de="chuẩn sup và chuẩn tích phân trên C[a, b]">
+
+$$
+\|x\|_\infty = \max_{t \in [a, b]} |x(t)|, \qquad \|x\|_1 = \int_a^b |x(t)|\,dt, \qquad \|x\|_2 = \Big(\int_a^b x(t)^2\,dt\Big)^{1/2}.
+$$
+
+$\|x\|_\infty$ là sai lệch lớn nhất, $\|x\|_1$ là diện tích giữa đồ thị $|x|$ và trục hoành.
+
+</DinhNghia>
+
+<DinhLy tieu_de="đó là các chuẩn">
+
+$\|\cdot\|_\infty$ và $\|\cdot\|_1$ là chuẩn trên $C[a, b]$. ($\|\cdot\|_2$ cũng là chuẩn; bất đẳng thức tam giác của nó suy từ Cauchy–Schwarz, chứng minh ở bài Không gian Hilbert.)
+
+</DinhLy>
+
+**Chứng minh.** *Chuẩn sup.* Max tồn tại vì $|x|$ liên tục trên đoạn đóng. (N1): $\max|x(t)| = 0$ thì $x(t) = 0$ với mọi $t$. (N2): $\max|\lambda x(t)| = |\lambda| \max|x(t)|$. (N3): với mọi $t$, $|x(t) + y(t)| \le |x(t)| + |y(t)| \le \|x\|_\infty + \|y\|_\infty$; lấy max theo $t$ ở vế trái.
+
+*Chuẩn tích phân.* (N2), (N3) suy từ tính tuyến tính và đơn điệu của tích phân: $\int|x + y| \le \int(|x| + |y|)$. Phần khó là (N1): giả sử $\int_a^b |x(t)|\,dt = 0$ mà có $t_0$ với $|x(t_0)| = c > 0$. Do $|x|$ **liên tục**, có đoạn $[\alpha, \beta] \ni t_0$ dài $\ell > 0$ trong $[a, b]$ trên đó $|x(t)| \ge c/2$. Khi đó $\int_a^b |x| \ge \int_\alpha^\beta |x| \ge \ell c / 2 > 0$, mâu thuẫn. $\blacksquare$
+
+Tính liên tục là then chốt: trên tập hàm khả tích Riemann, hàm bằng 1 tại một điểm và 0 ở chỗ khác có tích phân 0, nên $\|\cdot\|_1$ chỉ còn là nửa chuẩn.
+
+<DinhNghia tieu_de="một chuẩn trên C¹[a, b]">
+
+$C^1[a, b]$ là không gian các hàm có đạo hàm liên tục trên $[a, b]$. Hàm $\|x\|_{C^1} = \max_{[a,b]}|x(t)| + \max_{[a,b]}|x'(t)|$ là một chuẩn trên đó: đo cả độ lớn của hàm lẫn độ dốc của nó.
+
+</DinhNghia>
+
+Kiểm tra giống chuẩn sup: (N1) vì số hạng đầu đã bằng 0 chỉ khi $x = 0$; (N2), (N3) cho từng số hạng rồi cộng lại.
+
+### Hội tụ, tập mở, tập đóng
+
+<DinhNghia tieu_de="hội tụ theo chuẩn">
+
+Dãy $(x_n)$ trong $X$ **hội tụ** về $x \in X$ nếu $\|x_n - x\| \to 0$. Hình cầu mở, tập mở, tập đóng hiểu theo metric $d(x, y) = \|x - y\|$.
+
+</DinhNghia>
+
+- Trong $\mathbb{R}^n$ với chuẩn nào trong ba chuẩn $1, 2, \infty$, hội tụ theo chuẩn đều là hội tụ từng toạ độ (mục chuẩn tương đương bên dưới).
+- Trong $C[a, b]$, $\|x_n - x\|_\infty \to 0$ nghĩa là $\max_t |x_n(t) - x(t)| \to 0$: **hội tụ đều**. Còn $\|x_n - x\|_1 \to 0$ (hội tụ trung bình) yếu hơn nhiều.
+
+<TinhChat tieu_de="các phép toán liên tục">
+
+Nếu $x_n \to x$, $y_n \to y$ trong $X$ và $\lambda_n \to \lambda$ trong $\mathbb{K}$ thì $\|x_n\| \to \|x\|$, $x_n + y_n \to x + y$, $\lambda_n x_n \to \lambda x$.
+
+</TinhChat>
+
+**Chứng minh.** $\big|\|x_n\| - \|x\|\big| \le \|x_n - x\| \to 0$. $\|(x_n + y_n) - (x + y)\| \le \|x_n - x\| + \|y_n - y\| \to 0$. $\|\lambda_n x_n - \lambda x\| \le |\lambda_n|\,\|x_n - x\| + |\lambda_n - \lambda|\,\|x\| \to 0$ vì $(\lambda_n)$ bị chặn. $\blacksquare$
+
+Hệ quả hay dùng: hình cầu đóng $\{x : \|x - a\| \le r\}$ là tập đóng, hình cầu mở là tập mở; không gian con là tập đóng khi chứa giới hạn của mọi dãy hội tụ gồm phần tử của nó.
+
+### Chuẩn tương đương
+
+<DinhNghia tieu_de="chuẩn tương đương">
+
+Hai chuẩn $\|\cdot\|_a$, $\|\cdot\|_b$ trên cùng $X$ **tương đương** nếu có hai hằng số $c, C > 0$ sao cho
+
+$$
+c\,\|x\|_a \le \|x\|_b \le C\,\|x\|_a \qquad \text{với mọi } x \in X.
+$$
+
+</DinhNghia>
+
+Hai chuẩn tương đương cho cùng các dãy hội tụ, cùng các dãy Cauchy, cùng các tập mở và tập đóng: hình cầu của chuẩn này luôn kẹp giữa hai hình cầu (co giãn) của chuẩn kia. Trong $\mathbb{R}^n$:
+
+$$
+\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le \sqrt n\,\|x\|_2 \le n\,\|x\|_\infty .
+$$
+
+(Bất đẳng thức $\|x\|_1 \le \sqrt n\|x\|_2$ là Cauchy–Schwarz cho $(|x_1|, \ldots, |x_n|)$ và $(1, \ldots, 1)$; các bất đẳng thức còn lại kiểm tra trực tiếp.)
+
+<DinhLy tieu_de="mọi chuẩn trên không gian hữu hạn chiều đều tương đương">
+
+Nếu $\dim X = n < \infty$ thì mọi hai chuẩn trên $X$ tương đương.
+
+</DinhLy>
+
+**Chứng minh.** Chọn cơ sở $e_1, \ldots, e_n$; mỗi $x$ viết duy nhất $x = \sum \xi_i e_i$. Đặt $\|x\|_* = \sum |\xi_i|$ (đây là một chuẩn, vì toạ độ phụ thuộc tuyến tính vào $x$). Vì "tương đương" có tính bắc cầu, chỉ cần chứng minh mọi chuẩn $\|\cdot\|$ tương đương với $\|\cdot\|_*$.
+
+*Chặn trên.* $\|x\| \le \sum |\xi_i|\,\|e_i\| \le C\|x\|_*$ với $C = \max_i \|e_i\|$.
+
+*Chặn dưới.* Xét $f(\xi) = \big\|\sum \xi_i e_i\big\|$ trên $\mathbb{R}^n$. Theo chặn trên, $|f(\xi) - f(\eta)| \le \big\|\sum(\xi_i - \eta_i)e_i\big\| \le C\sum|\xi_i - \eta_i|$, nên $f$ liên tục. Tập $S = \{\xi \in \mathbb{R}^n : \sum|\xi_i| = 1\}$ đóng và bị chặn trong $\mathbb{R}^n$, nên $f$ đạt giá trị nhỏ nhất $c$ tại một $\xi^0 \in S$. Do $\xi^0 \ne 0$ và các $e_i$ độc lập, $\sum \xi^0_i e_i \ne 0$, nên $c > 0$. Với $x \ne 0$, vectơ toạ độ của $x / \|x\|_*$ nằm trên $S$, nên $\|x\| / \|x\|_* \ge c$, tức $\|x\| \ge c\|x\|_*$. $\blacksquare$
+
+Trong không gian vô hạn chiều điều này **sai**: trên $C[0, 1]$, $\|x\|_1 \le \|x\|_\infty$ nhưng không có $C$ nào để $\|x\|_\infty \le C\|x\|_1$ (Ví dụ 4). Vì thế trong giải tích hàm, câu "dãy hội tụ" luôn phải đi kèm "theo chuẩn nào".
+
+<LuuY tieu_de="vì sao người làm dữ liệu cần điều này">
+
+Trong $\mathbb{R}^n$ với $n$ cố định, chọn chuẩn nào để chứng minh hội tụ cũng được. Nhưng hằng số $\sqrt n$, $n$ lớn dần theo số chiều: với $n = 10^6$ đặc trưng, $\|x\|_1$ có thể lớn gấp $1000$ lần $\|x\|_2$. Các đánh giá "theo chuẩn nào" trong học máy chiều cao vì thế không đổi chỗ cho nhau được, giống như trong không gian vô hạn chiều.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="ba thước đo sai số">
+
+Sai số dự đoán $e = (3, -4, 0, 1)$. Tính $\|e\|_1$, $\|e\|_2$, $\|e\|_\infty$ và liên hệ với MAE, RMSE.
+
+**Bước 1.** $\|e\|_1 = 3 + 4 + 0 + 1 = 8$; $\|e\|_2 = \sqrt{9 + 16 + 0 + 1} = \sqrt{26} \approx 5{,}10$; $\|e\|_\infty = 4$.
+
+**Bước 2.** Với $n = 4$ quan sát: $\mathrm{MAE} = \frac{\|e\|_1}{n} = 2$, $\mathrm{RMSE} = \frac{\|e\|_2}{\sqrt n} = \frac{\sqrt{26}}{2} \approx 2{,}55$.
+
+**Kiểm tra chuỗi bất đẳng thức.** $4 \le 5{,}10 \le 8 \le \sqrt4 \cdot 5{,}10 = 10{,}2 \le 4 \cdot 4 = 16$. Đúng. RMSE luôn $\ge$ MAE (vì $\|e\|_1 \le \sqrt n\|e\|_2$), và RMSE "phạt nặng" sai lệch lớn hơn MAE.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra một hàm có phải chuẩn">
+
+Trên $\mathbb{R}^2$, xét $N_1(x) = |x_1| + 2|x_2|$ và $N_2(x) = |x_1 - x_2|$. Hàm nào là chuẩn?
+
+**$N_1$.** (N1): $N_1(x) \ge 0$; bằng 0 thì $|x_1| = |x_2| = 0$. (N2): $N_1(\lambda x) = |\lambda|(|x_1| + 2|x_2|)$. (N3): $|x_1 + y_1| + 2|x_2 + y_2| \le (|x_1| + 2|x_2|) + (|y_1| + 2|y_2|)$. Vậy $N_1$ là chuẩn (chuẩn L1 có trọng số); hình cầu đơn vị là hình thoi đỉnh $(\pm1, 0)$, $(0, \pm\frac12)$.
+
+**$N_2$.** (N2), (N3) đúng, nhưng $N_2(1, 1) = 0$ dù $(1, 1) \ne 0$: vi phạm (N1). $N_2$ chỉ là nửa chuẩn: nó "không nhìn thấy" hướng $(1, 1)$.
+
+</ViDu>
+
+<ViDu tieu_de="ba chuẩn của một hàm">
+
+Tính $\|x\|_\infty$, $\|x\|_1$, $\|x\|_2$ của $x(t) = t^2 - t$ trong $C[0, 1]$.
+
+**Bước 1 (sup).** $x'(t) = 2t - 1 = 0$ tại $t = \frac12$, $x(\frac12) = -\frac14$, $x(0) = x(1) = 0$. Vậy $\|x\|_\infty = \frac14$.
+
+**Bước 2 (tích phân).** Trên $[0, 1]$, $t^2 - t \le 0$ nên $|x(t)| = t - t^2$ và $\|x\|_1 = \int_0^1 (t - t^2)\,dt = \frac12 - \frac13 = \frac16$.
+
+**Bước 3 (L2).** $\int_0^1 (t^2 - t)^2\,dt = \int_0^1 (t^4 - 2t^3 + t^2)\,dt = \frac15 - \frac12 + \frac13 = \frac{1}{30}$, nên $\|x\|_2 = \frac{1}{\sqrt{30}} \approx 0{,}183$.
+
+**Nhận xét.** $\frac16 \le \frac1{\sqrt{30}} \le \frac14$: trên đoạn dài 1 luôn có $\|x\|_1 \le \|x\|_2 \le \|x\|_\infty$ (bất đẳng thức đầu là Cauchy–Schwarz với hàm 1), ngược chiều với $\mathbb{R}^n$.
+
+</ViDu>
+
+<ViDu tieu_de="chuẩn sup và chuẩn tích phân không tương đương">
+
+Xét $x_n(t) = t^n$ trong $C[0, 1]$.
+
+**Bước 1.** $\|x_n\|_\infty = 1$ với mọi $n$, còn $\|x_n\|_1 = \int_0^1 t^n\,dt = \frac{1}{n + 1} \to 0$.
+
+**Bước 2.** Nếu có $C$ với $\|x\|_\infty \le C\|x\|_1$ cho mọi $x$ thì $1 \le \frac{C}{n + 1}$ với mọi $n$, vô lý. Vậy hai chuẩn không tương đương.
+
+**Bước 3 (ý nghĩa).** $x_n \to 0$ theo chuẩn tích phân nhưng không hội tụ về $0$ theo chuẩn sup. Có thể hội tụ về hàm khác theo chuẩn sup không? Nếu $\|x_n - x\|_\infty \to 0$ thì $x_n(t) \to x(t)$ với mọi $t$, mà $t^n \to 0$ khi $t &lt; 1$, $1^n = 1$: giới hạn từng điểm gián đoạn tại 1, không thuộc $C[0, 1]$. Dãy này không hội tụ trong $(C[0,1], \|\cdot\|_\infty)$.
+
+</ViDu>
+
+<ViDu tieu_de="vì sao điều chuẩn L1 cho nghiệm thưa">
+
+Trong các vectơ $w \in \mathbb{R}^2$ thoả $w_1 + 2w_2 = 2$, tìm vectơ có $\|w\|_1$ nhỏ nhất và vectơ có $\|w\|_2$ nhỏ nhất.
+
+**Bước 1 (L2).** Vectơ có $\|w\|_2$ nhỏ nhất trên đường thẳng là hình chiếu của gốc: $w = \frac{2}{1^2 + 2^2}(1, 2) = (0{,}4;\ 0{,}8)$, $\|w\|_2 = \frac{2}{\sqrt5}$. Cả hai toạ độ khác 0.
+
+**Bước 2 (L1).** Thay $w_1 = 2 - 2w_2$: $g(w_2) = |2 - 2w_2| + |w_2|$. Hàm lồi, tuyến tính từng khúc, đổi khúc tại $w_2 = 0$ và $w_2 = 1$: $g(0) = 2$, $g(1) = 1$; với $w_2 > 1$, $g = 3w_2 - 2 > 1$; với $w_2 &lt; 0$, $g = 2 - 3w_2 > 2$. Nhỏ nhất tại $w_2 = 1$: $w = (0, 1)$, $\|w\|_1 = 1$. Toạ độ đầu **bằng 0**.
+
+**Hình học.** Thổi phồng hình cầu đơn vị cho tới khi chạm đường thẳng: hình tròn chạm tại một điểm "chung chung", hình thoi chạm tại **đỉnh** nằm trên trục, nơi một toạ độ bằng 0. Đó là cơ chế của lasso: phạt $\lambda\|w\|_1$ đẩy nhiều hệ số về đúng 0, tự chọn đặc trưng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\|x\|_2$ với $x = (1, -2, 2) \in \mathbb{R}^3$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $\|x\|_2 = \sqrt{1^2 + (-2)^2 + 2^2} = \sqrt9 = 3$.
+
+**Bước 2 (đối chiếu).** $\|x\|_1 = 5$, $\|x\|_\infty = 2$, và đúng là $2 \le 3 \le 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm nào sau đây là một chuẩn trên $\mathbb{R}^2$?
+
+<TracNghiem lua_chon={["N(x) = |x₁| + x₂²", "N(x) = max(|x₁|, 2|x₂|)", "N(x) = |x₁x₂|", "N(x) = (√|x₁| + √|x₂|)²"]} dung={1} />
+
+<LoiGiai>
+
+**Phương án 1.** Vi phạm (N2): $N(2 \cdot (0, 1)) = 4 \ne 2N(0, 1) = 2$.
+
+**Phương án 2.** Là chuẩn: (N1) $\max = 0$ khi cả hai toạ độ bằng 0; (N2) đưa $|\lambda|$ ra ngoài max; (N3) $|x_1 + y_1| \le |x_1| + |y_1| \le N(x) + N(y)$, tương tự $2|x_2 + y_2| \le N(x) + N(y)$, lấy max. Hình cầu đơn vị là hình chữ nhật $[-1, 1] \times [-\frac12, \frac12]$.
+
+**Phương án 3.** $N(1, 0) = 0$: vi phạm (N1).
+
+**Phương án 4.** Đây là "chuẩn" $p = \frac12$: $N(1, 0) + N(0, 1) = 2 &lt; N(1, 1) = 4$, vi phạm (N3).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\|x\|_1 = \int_0^1 |x(t)|\,dt$ với $x(t) = 1 - 2t$ trong $C[0, 1]$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $1 - 2t \ge 0$ khi $t \le \frac12$, âm khi $t > \frac12$. Tách tích phân:
+
+$$
+\|x\|_1 = \int_0^{1/2}(1 - 2t)\,dt + \int_{1/2}^1 (2t - 1)\,dt = \frac14 + \frac14 = \frac12 .
+$$
+
+**Kiểm tra bằng hình.** Đồ thị $|1 - 2t|$ là hai tam giác vuông, mỗi tam giác đáy $\frac12$, cao 1, diện tích $\frac14$. Tổng $\frac12$. (Lưu ý $\int_0^1 (1 - 2t)\,dt = 0$: quên trị tuyệt đối thì sai.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong $\mathbb{R}^4$, tìm hằng số $C$ nhỏ nhất sao cho $\|x\|_2 \le C\|x\|_\infty$ với mọi $x$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (chặn trên).** $\|x\|_2^2 = \sum_{i=1}^4 x_i^2 \le 4\max_i x_i^2 = 4\|x\|_\infty^2$, nên $\|x\|_2 \le 2\|x\|_\infty$.
+
+**Bước 2 (không giảm được).** Với $x = (1, 1, 1, 1)$: $\|x\|_2 = 2$, $\|x\|_\infty = 1$, dấu bằng xảy ra. Nên $C = 2$ là nhỏ nhất (tổng quát: $\sqrt n$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trong $\mathbb{R}^2$, hình cầu đơn vị theo chuẩn $\|x\| = \max(|x_1|, 2|x_2|)$ có diện tích bằng bao nhiêu?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\max(|x_1|, 2|x_2|) \le 1 \iff |x_1| \le 1$ và $|x_2| \le \frac12$.
+
+**Bước 2.** Đó là hình chữ nhật $[-1, 1] \times [-\frac12, \frac12]$, diện tích $2 \cdot 1 = 2$.
+
+**Nhận xét.** Hình cầu đơn vị của chuẩn $\|\cdot\|_\infty$ là hình vuông diện tích 4; nhân trọng số 2 cho toạ độ thứ hai làm hình cầu co một nửa theo phương đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong $(C[0, 1], \|\cdot\|_\infty)$, tìm khoảng cách từ hàm $x(t) = t$ tới tập các hàm hằng, tức $\inf_{c \in \mathbb{R}} \|x - c\|_\infty$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Với hằng $c$: $\|t - c\|_\infty = \max_{t \in [0,1]}|t - c| = \max(|c|, |1 - c|)$ (hàm $|t - c|$ lồi, max đạt ở đầu mút).
+
+**Bước 2.** $\max(|c|, |1 - c|) \ge \frac{|c| + |1 - c|}{2} \ge \frac{|c + (1 - c)|}{2} = \frac12$, dấu bằng khi $c = \frac12$.
+
+**Kết luận.** Khoảng cách bằng $\frac12$, đạt tại $c = \frac12$ (hằng số "ở giữa" giá trị lớn nhất và nhỏ nhất).
+
+**So sánh.** Theo chuẩn $\|\cdot\|_2$, hằng tốt nhất là trung bình $\int_0^1 t\,dt = \frac12$ (cùng $c$, tình cờ), còn theo $\|\cdot\|_1$ là trung vị; nói chung ba chuẩn cho ba "hằng số tốt nhất" khác nhau, giống trung bình và trung vị trong thống kê.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $p(x) = |x(0)| + \int_0^1 |x'(t)|\,dt$ là một chuẩn trên $C^1[0, 1]$, và $\max_{[0,1]}|x(t)| \le p(x)$.
+
+<LoiGiai>
+
+**Bước 1 (N2, N3).** $p(\lambda x) = |\lambda|\,|x(0)| + \int_0^1 |\lambda|\,|x'| = |\lambda|\,p(x)$. Với $x, y$: $|x(0) + y(0)| \le |x(0)| + |y(0)|$ và $\int|x' + y'| \le \int|x'| + \int|y'|$; cộng lại được $p(x + y) \le p(x) + p(y)$.
+
+**Bước 2 (bất đẳng thức phụ).** Theo công thức Newton–Leibniz, $x(t) = x(0) + \int_0^t x'(s)\,ds$, nên với mọi $t \in [0, 1]$:
+
+$$
+|x(t)| \le |x(0)| + \int_0^t |x'(s)|\,ds \le |x(0)| + \int_0^1 |x'(s)|\,ds = p(x).
+$$
+
+**Bước 3 (N1).** $p(x) \ge 0$ hiển nhiên. Nếu $p(x) = 0$ thì theo Bước 2, $|x(t)| \le 0$ với mọi $t$, tức $x = 0$. Vậy $p$ là chuẩn.
+
+**Nhận xét.** Bỏ số hạng $|x(0)|$ thì $\int|x'|$ chỉ là nửa chuẩn: mọi hàm hằng khác 0 có giá trị 0.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh với mọi $x \in \mathbb{R}^n$: $\lim_{p \to \infty} \|x\|_p = \|x\|_\infty$. (Đây là lý do ký hiệu $\infty$.)
+
+<LoiGiai>
+
+**Bước 1.** Nếu $x = 0$ thì hiển nhiên. Giả sử $M = \|x\|_\infty > 0$ và có $k \ge 1$ chỉ số đạt $|x_i| = M$.
+
+**Bước 2 (kẹp).** Vì mỗi $|x_i|^p \le M^p$ và có ít nhất một số hạng bằng $M^p$:
+
+$$
+M^p \le \sum_{i=1}^n |x_i|^p \le nM^p \quad\Longrightarrow\quad M \le \|x\|_p \le n^{1/p} M .
+$$
+
+**Bước 3.** $n^{1/p} = e^{(\ln n)/p} \to 1$ khi $p \to \infty$. Theo nguyên lý kẹp, $\|x\|_p \to M$.
+
+**Nhận xét.** Đồng thời thấy $\|x\|_p$ giảm theo $p$ không? Đúng, nhưng chứng minh cần thêm một bước; minh hoạ cho thấy hình cầu đơn vị phồng dần khi $p$ tăng, tức $\|x\|_p$ giảm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $N : \mathbb{R}^n \to [0, \infty)$ thoả (N1), (N2) và tập $B = \{x : N(x) \le 1\}$ lồi. Chứng minh $N$ thoả bất đẳng thức tam giác, tức là $N$ là một chuẩn.
+
+<LoiGiai>
+
+**Bước 1 (trường hợp tầm thường).** Nếu $x = 0$ hoặc $y = 0$ thì (N3) hiển nhiên. Giả sử $a = N(x) > 0$, $b = N(y) > 0$ (theo (N1)).
+
+**Bước 2 (đưa về hình cầu).** Theo (N2), $N(x/a) = 1$ và $N(y/b) = 1$, nên $x/a$, $y/b \in B$.
+
+**Bước 3 (dùng lồi).** Với $t = \frac{a}{a + b} \in (0, 1)$:
+
+$$
+t\,\frac{x}{a} + (1 - t)\frac{y}{b} = \frac{x}{a + b} + \frac{y}{a + b} = \frac{x + y}{a + b} \in B .
+$$
+
+**Bước 4.** Vậy $N\big(\frac{x + y}{a + b}\big) \le 1$, và theo (N2), $N(x + y) \le a + b = N(x) + N(y)$. $\blacksquare$
+
+**Ý nghĩa.** Một chuẩn được xác định hoàn toàn bởi hình cầu đơn vị của nó; "tập lồi, đối xứng, chứa gốc ở bên trong, bị chặn" nào cũng là hình cầu đơn vị của một chuẩn (hàm cỡ Minkowski).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên trị tuyệt đối trong chuẩn tích phân">
+
+$\|x\|_1 = \int_a^b |x(t)|\,dt$, không phải $\int_a^b x(t)\,dt$. Với $x(t) = 1 - 2t$ trên $[0, 1]$, tích phân không có trị tuyệt đối bằng 0 dù $x \ne 0$ (Bài tập 3).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng mọi chuẩn đều tương đương">
+
+Chỉ đúng trong không gian **hữu hạn chiều**. Trên $C[0, 1]$, dãy $t^n$ hội tụ về 0 theo chuẩn tích phân nhưng không hội tụ theo chuẩn sup. Khi viết "$x_n \to x$" trong không gian hàm phải nói rõ theo chuẩn nào.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng (Σ|xᵢ|ᵖ)^(1/p) với p nhỏ hơn 1 như một chuẩn">
+
+Với $0 &lt; p &lt; 1$ bất đẳng thức tam giác sai ($p = \frac12$: $N(1, 0) + N(0, 1) = 2 &lt; N(1, 1) = 4$). Các bài báo về nén cảm biến vẫn dùng "$\ell^p$ với $p &lt; 1$" như hàm phạt thưa hơn L1, nhưng đó không phải chuẩn và bài toán tối ưu không còn lồi.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ kiểm tra (N1) theo chiều dễ">
+
+(N1) có hai chiều: $\|0\| = 0$ (thường hiển nhiên) và $\|x\| = 0 \Rightarrow x = 0$ (phần cần chứng minh). Với chuẩn tích phân, chiều thứ hai **cần tính liên tục** của hàm; với $\int_0^1 |x'|$ trên $C^1$ thì chiều thứ hai sai (hàm hằng).
+
+</SaiLam>
