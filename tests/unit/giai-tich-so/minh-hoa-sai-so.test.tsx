@@ -51,3 +51,18 @@ describe('MatChuSo', () => {
     expect(Number(q(container, 'truc-tiep').replace(',', '.'))).toBeCloseTo(0.5, 2);
   });
 });
+
+describe('sửa lỗi hiển thị minh hoạ chương 1', () => {
+  it('ChuSoChac: nhãn trên hình ghi đủ chữ số của a − Δa và a + Δa (không dùng vạch trục làm tròn 3 chữ số)', () => {
+    const { container } = render(<ChuSoChac a="3.1416" delta={0.0005} />);
+    const svgText = container.querySelector('svg[role="img"]')!.textContent!;
+    expect(svgText).toContain('3,1411');
+    expect(svgText).toContain('3,1421');
+    expect(svgText).not.toMatch(/3,14\s*3,14/);
+  });
+  it('MatChuSo: sai số vẽ thành các điểm mẫu rời (không nối thành đường đứt đoạn)', () => {
+    const { container } = render(<MatChuSo vi_du="1-cos" t={4} x={0.01} />);
+    expect(container.querySelectorAll('[data-mau="truc-tiep"]').length).toBeGreaterThanOrEqual(100);
+    expect(container.querySelectorAll('[data-mau="bien-doi"]').length).toBeGreaterThanOrEqual(100);
+  });
+});
