@@ -1,0 +1,355 @@
+---
+mo_ta: Suy luận hợp lệ, tiền đề và kết luận; các quy tắc khẳng định (modus ponens), phủ định (modus tollens), tam đoạn luận, tam đoạn luận tuyển, rút gọn, hội; kiểm tra suy luận bằng bảng chân trị và bằng chuỗi suy diễn; ngụy biện thường gặp.
+thoi_luong: 75
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c1
+    vi_tri: "Chương 1, §1.2 Qui tắc kết luận (quan hệ nhân quả, các qui tắc kết luận dạng I–IV), slide 15–18"
+  - tai_lieu: cau-truc-roi-rac-bg-c2
+    vi_tri: "Chương 2, §2.2.1 Dạng chuẩn của một chứng minh, slide 5"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 1, mục Các quy tắc suy diễn"
+cap_nhat: 2026-12-06
+---
+
+import KiemTraSuyLuan from '../../../../components/tuong-tac/cau-truc-roi-rac/KiemTraSuyLuan.astro';
+
+## Trực giác
+
+Một **suy luận** gồm vài câu ta chấp nhận là đúng (các **tiền đề**) và một câu ta rút ra (**kết luận**).
+Suy luận **hợp lệ** khi *không thể* có chuyện mọi tiền đề đúng mà kết luận sai — bất kể nội dung các câu là gì.
+Tính hợp lệ chỉ phụ thuộc **hình thức**:
+
+> Nếu trời mưa thì đường ướt. Trời mưa. Vậy đường ướt.
+>
+> Nếu $n$ chia hết cho 4 thì $n$ chẵn. $n = 12$ chia hết cho 4. Vậy $n$ chẵn.
+
+Hai suy luận có cùng khuôn "$p \to q$, $p$, vậy $q$". Khuôn đó hợp lệ, nên mọi suy luận theo khuôn đó đều hợp lệ.
+Ngược lại, khuôn "$p \to q$, $q$, vậy $p$" (đường ướt, vậy trời mưa) **không** hợp lệ: đường có thể ướt vì xe tưới nước.
+
+Cách kiểm tra máy móc: lập bảng chân trị, tìm dòng nào **mọi tiền đề đều đúng mà kết luận sai**. Có một dòng như vậy là suy luận hỏng (dòng đó là phản ví dụ);
+không có thì suy luận hợp lệ. Khi số biến lớn, ta dùng **chuỗi suy diễn**: áp dụng lần lượt các quy tắc đã biết là hợp lệ, như ghép các mảnh Lego.
+
+## Minh hoạ tương tác
+
+Nhập các tiền đề (mỗi dòng một tiền đề) và kết luận. Dòng tô xanh: mọi tiền đề cùng đúng và kết luận đúng; dòng tô đỏ: phản ví dụ.
+Bật "Chỉ hiện các dòng mọi tiền đề cùng đúng" để chỉ nhìn những dòng quan trọng. Thử đổi kết luận `q` thành `p` và tiền đề `p` thành `q` để thấy ngụy biện khẳng định hậu kiện.
+
+<KiemTraSuyLuan tien_de={['p → q', 'p']} ket_luan="q" />
+
+<KiemTraSuyLuan tien_de={['p ∨ s', 'p → (q → r)', 't → q', '¬s']} ket_luan="¬r → ¬t" tieu_de="Một suy luận 5 biến trong đề giữa kỳ" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="suy luận hợp lệ">
+
+Một **suy luận** với các tiền đề $H_1, H_2, \dots, H_n$ và kết luận $C$, viết
+
+$$
+\begin{array}{l}
+H_1\\ H_2\\ \vdots\\ H_n\\ \hline \therefore\ C
+\end{array}
+$$
+
+gọi là **hợp lệ** (đúng đắn) nếu mệnh đề $(H_1 \land H_2 \land \dots \land H_n) \to C$ là hằng đúng; nói cách khác, ở mọi dòng của bảng chân trị
+làm tất cả $H_i$ đúng thì $C$ cũng đúng. Một dòng làm mọi $H_i$ đúng mà $C$ sai gọi là **phản ví dụ** của suy luận.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các quy tắc suy luận cơ bản">
+
+Các suy luận sau đều hợp lệ (kiểm tra từng cái bằng minh hoạ):
+
+| Tên | Tiền đề | Kết luận | Hằng đúng tương ứng |
+|:--|:--|:--|:--|
+| Khẳng định (modus ponens) | $p \to q$, $p$ | $q$ | $[(p \to q) \land p] \to q$ |
+| Phủ định (modus tollens) | $p \to q$, $\neg q$ | $\neg p$ | $[(p \to q) \land \neg q] \to \neg p$ |
+| Tam đoạn luận (bắc cầu) | $p \to q$, $q \to r$ | $p \to r$ | $[(p \to q) \land (q \to r)] \to (p \to r)$ |
+| Tam đoạn luận tuyển | $p \lor q$, $\neg p$ | $q$ | $[(p \lor q) \land \neg p] \to q$ |
+| Rút gọn | $p \land q$ | $p$ | $(p \land q) \to p$ |
+| Cộng | $p$ | $p \lor q$ | $p \to (p \lor q)$ |
+| Hội | $p$, $q$ | $p \land q$ | $(p \land q) \to (p \land q)$ |
+| Chia trường hợp | $p \to r$, $q \to r$ | $(p \lor q) \to r$ | $[(p \to r) \land (q \to r)] \to ((p \lor q) \to r)$ |
+| Phân giải | $p \lor q$, $\neg p \lor r$ | $q \lor r$ | $[(p \lor q) \land (\neg p \lor r)] \to (q \lor r)$ |
+
+</DinhLy>
+
+Bốn quy tắc đầu là "dạng I – IV" trong bài giảng. Trong một chuỗi suy diễn, ta còn được **thay** một mệnh đề bằng mệnh đề tương đương logic với nó
+(luật phản đảo, De Morgan, luật kéo theo…), vì thay như vậy không đổi chân trị.
+
+<DinhNghia tieu_de="chuỗi suy diễn (chứng minh hình thức)">
+
+Một **chuỗi suy diễn** kết luận $C$ từ các tiền đề $H_1, \dots, H_n$ là dãy mệnh đề $S_1, S_2, \dots, S_m = C$, trong đó mỗi $S_k$ hoặc là một tiền đề,
+hoặc tương đương logic với một $S_j$ trước nó, hoặc suy ra từ các $S_j$ trước nó bằng một quy tắc suy luận hợp lệ. Nếu có chuỗi như vậy thì suy luận hợp lệ.
+
+</DinhNghia>
+
+<TinhChat tieu_de="chứng minh có điều kiện">
+
+Để kết luận một mệnh đề dạng $A \to B$ từ các tiền đề $H_1, \dots, H_n$, chỉ cần thêm $A$ làm tiền đề và suy ra $B$. Lý do:
+$(H \land A) \to B \equiv H \to (A \to B)$ (luật xuất khẩu ở bài <LienKetBai id="cau-truc-roi-rac/logic/tuong-duong-logic" />).
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="kiểm tra bằng bảng chân trị">
+
+Suy luận "$p \to q$, $\neg p$, vậy $\neg q$" có hợp lệ không?
+
+**Lời giải.** Tìm dòng làm hai tiền đề đúng: $\neg p = 1$ nên $p = 0$, khi đó $p \to q = 1$ với mọi $q$. Hai dòng: $(p, q) = (0, 1)$ và $(0, 0)$.
+Ở dòng $(0, 1)$ kết luận $\neg q = 0$ sai. Vậy suy luận **không hợp lệ**, phản ví dụ $p = 0, q = 1$ (ngụy biện **phủ định tiền kiện**).
+Ví dụ đời thường: "Nếu là mèo thì có bốn chân. Con chó không phải mèo. Vậy con chó không có bốn chân."
+
+</ViDu>
+
+<ViDu tieu_de="chuỗi suy diễn">
+
+Chứng minh suy luận sau hợp lệ: $\neg p \land q$, $\;r \to p$, $\;\neg r \to s$, $\;s \to t$; vậy $t$.
+
+**Lời giải.**
+
+| Bước | Mệnh đề | Lý do |
+|:-:|:-:|:--|
+| 1 | $\neg p \land q$ | tiền đề |
+| 2 | $\neg p$ | rút gọn từ 1 |
+| 3 | $r \to p$ | tiền đề |
+| 4 | $\neg r$ | modus tollens từ 3, 2 |
+| 5 | $\neg r \to s$ | tiền đề |
+| 6 | $s$ | modus ponens từ 5, 4 |
+| 7 | $s \to t$ | tiền đề |
+| 8 | $t$ | modus ponens từ 7, 6 |
+
+</ViDu>
+
+<ViDu tieu_de="mô hình hoá một suy luận bằng lời">
+
+"Nếu mô hình bị quá khớp thì sai số trên tập kiểm tra lớn. Nếu sai số trên tập kiểm tra lớn thì ta cần thêm dữ liệu hoặc điều chuẩn hoá.
+Ta không thêm dữ liệu và không điều chuẩn hoá. Vậy mô hình không bị quá khớp." Suy luận có hợp lệ không?
+
+**Lời giải.** Đặt $p$: quá khớp, $q$: sai số kiểm tra lớn, $r$: thêm dữ liệu, $s$: điều chuẩn hoá. Tiền đề: $p \to q$, $q \to (r \lor s)$, $\neg r \land \neg s$. Kết luận: $\neg p$.
+
+1. $p \to q$ và $q \to (r \lor s)$ cho $p \to (r \lor s)$ (tam đoạn luận).
+2. $\neg r \land \neg s \equiv \neg(r \lor s)$ (De Morgan).
+3. Modus tollens từ 1 và 2: $\neg p$.
+
+Suy luận hợp lệ. (Hợp lệ không có nghĩa là kết luận đúng ngoài đời: nếu một tiền đề sai, kết luận có thể sai.)
+
+</ViDu>
+
+<ViDu tieu_de="dùng chứng minh có điều kiện">
+
+Chứng minh: từ $p \to (q \to r)$ và $q$ suy ra $p \to r$.
+
+**Lời giải.** Thêm giả thiết $p$. Từ $p$ và $p \to (q \to r)$ được $q \to r$ (modus ponens); từ $q$ và $q \to r$ được $r$ (modus ponens).
+Vậy từ các tiền đề và $p$ suy ra $r$, nên các tiền đề suy ra $p \to r$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Suy luận "Nếu $x > 2$ thì $x^2 > 4$. Ta có $x^2 \le 4$. Vậy $x \le 2$." dùng quy tắc nào?
+
+<TracNghiem lua_chon={['Khẳng định (modus ponens)', 'Phủ định (modus tollens)', 'Tam đoạn luận', 'Tam đoạn luận tuyển']} dung={1} />
+
+<LoiGiai>
+
+Đặt $p$: "$x > 2$", $q$: "$x^2 > 4$". Tiền đề $p \to q$ và $\neg q$ ("$x^2 \le 4$"); kết luận $\neg p$ ("$x \le 2$").
+Đây là khuôn "$p \to q$, $\neg q$, vậy $\neg p$": quy tắc phủ định (modus tollens). Đáp án: B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Suy luận nào **không** hợp lệ?
+
+<TracNghiem lua_chon={['p ∨ q, ¬q ∴ p', 'p → q, q → r ∴ p → r', 'p → q, q ∴ p', 'p ∧ q ∴ q']} dung={2} />
+
+<LoiGiai>
+
+A là tam đoạn luận tuyển, B là tam đoạn luận, D là rút gọn: đều hợp lệ.
+
+C ("khẳng định hậu kiện"): dòng $p = 0, q = 1$ làm $p \to q = 1$ và $q = 1$ (hai tiền đề đúng) nhưng kết luận $p = 0$ sai. Đây là phản ví dụ nên C không hợp lệ. Đáp án: C.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Suy luận "$p \to q$, $\neg p$ $\therefore \neg q$" có bao nhiêu dòng phản ví dụ trong bảng chân trị?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Các dòng làm cả hai tiền đề đúng: $\neg p = 1$ buộc $p = 0$; khi đó $p \to q = 1$. Có hai dòng $(0, 1)$ và $(0, 0)$.
+
+**Bước 2.** Kết luận $\neg q$ sai khi $q = 1$: chỉ dòng $(0, 1)$.
+
+Có $1$ dòng phản ví dụ, nên suy luận không hợp lệ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng chuỗi suy diễn chứng minh suy luận hợp lệ: $p \to q$, $\;\neg q \lor r$, $\;p$; vậy $r$.
+
+<LoiGiai>
+
+| Bước | Mệnh đề | Lý do |
+|:-:|:-:|:--|
+| 1 | $p$ | tiền đề |
+| 2 | $p \to q$ | tiền đề |
+| 3 | $q$ | modus ponens (1, 2) |
+| 4 | $\neg q \lor r$ | tiền đề |
+| 5 | $r$ | tam đoạn luận tuyển (4, 3): $\neg q$ sai nên $r$ đúng |
+
+Kết luận $r$ suy ra được, suy luận hợp lệ. (Có thể thay bước 5: $\neg q \lor r \equiv q \to r$ rồi dùng modus ponens.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Kiểm tra suy luận: $p \lor q$, $\;p \to r$, $\;q \to r$; vậy $r$. Nếu hợp lệ, chỉ ra quy tắc dùng.
+
+<TracNghiem lua_chon={['Hợp lệ, theo quy tắc chia trường hợp', 'Không hợp lệ, phản ví dụ p = 1, q = 0, r = 0', 'Không hợp lệ, phản ví dụ p = 0, q = 0, r = 0', 'Hợp lệ, theo tam đoạn luận tuyển']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Từ $p \to r$ và $q \to r$ suy ra $(p \lor q) \to r$ (chia trường hợp).
+
+**Bước 2.** Cùng với $p \lor q$, modus ponens cho $r$.
+
+Kiểm tra các "phản ví dụ" ở B, C: với $(1, 0, 0)$ tiền đề $p \to r = 0$ sai; với $(0, 0, 0)$ tiền đề $p \lor q = 0$ sai — nên chúng không phải phản ví dụ. Đáp án: A.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Mô hình hoá và kiểm tra suy luận: "Nếu dữ liệu sạch và mô hình phù hợp thì dự báo chính xác. Dự báo không chính xác. Dữ liệu sạch. Vậy mô hình không phù hợp."
+
+<LoiGiai>
+
+**Mô hình hoá.** $p$: dữ liệu sạch, $q$: mô hình phù hợp, $r$: dự báo chính xác. Tiền đề: $(p \land q) \to r$, $\neg r$, $p$. Kết luận: $\neg q$.
+
+**Chuỗi suy diễn.**
+
+1. $(p \land q) \to r$ và $\neg r$: modus tollens cho $\neg(p \land q)$.
+2. De Morgan: $\neg(p \land q) \equiv \neg p \lor \neg q$.
+3. $\neg p \lor \neg q$ và $p$ (tức $\neg p$ sai): tam đoạn luận tuyển cho $\neg q$.
+
+Suy luận **hợp lệ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Suy luận sau có hợp lệ không? Nếu không, chỉ ra một phản ví dụ.
+$p \to (q \lor r)$, $\;\neg q$, $\;r \to s$; vậy $p \to s$.
+
+<LoiGiai>
+
+**Hợp lệ.** Dùng chứng minh có điều kiện: giả sử thêm $p$.
+
+1. $p$ và $p \to (q \lor r)$: modus ponens cho $q \lor r$.
+2. $q \lor r$ và $\neg q$: tam đoạn luận tuyển cho $r$.
+3. $r$ và $r \to s$: modus ponens cho $s$.
+
+Vậy từ các tiền đề và $p$ suy ra $s$; do đó các tiền đề suy ra $p \to s$.
+
+**Kiểm tra ngược.** Phản ví dụ phải có $p = 1$, $s = 0$ (kết luận sai) và $q = 0$. Khi đó $r \to s$ buộc $r = 0$, nhưng $p \to (q \lor r) = 1 \to 0 = 0$: tiền đề sai. Không có phản ví dụ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Suy luận sau có hợp lệ không? $p \to q$, $\;r \to q$, $\;q$; vậy $p \lor r$. Nếu không, có bao nhiêu dòng phản ví dụ?
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Kết luận $p \lor r$ sai khi $p = 0, r = 0$.
+
+**Bước 2.** Với $p = r = 0$: $p \to q = 1$, $r \to q = 1$ với mọi $q$; tiền đề $q$ đúng khi $q = 1$.
+
+**Bước 3.** Vậy dòng $(p, q, r) = (0, 1, 0)$ làm mọi tiền đề đúng mà kết luận sai. Đó là dòng phản ví dụ duy nhất (vì phải có $p = r = 0$ và $q = 1$).
+
+Suy luận **không hợp lệ**, có $1$ dòng phản ví dụ. Đây là ngụy biện khẳng định hậu kiện ở dạng "hai nguyên nhân".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Một hệ thống có ba máy chủ $A, B, C$. Kỹ sư biết: (1) Nếu $A$ lỗi thì $B$ hoặc $C$ lỗi. (2) $B$ và $C$ không cùng lỗi. (3) Nếu $C$ lỗi thì $A$ lỗi. (4) Có ít nhất một máy lỗi.
+Hỏi máy nào chắc chắn lỗi, máy nào chắc chắn không lỗi? Trình bày bằng chuỗi suy diễn hoặc bảng chân trị.
+
+<LoiGiai>
+
+Đặt $a, b, c$: "máy $A$, $B$, $C$ lỗi". Tiền đề: $H_1: a \to (b \lor c)$, $H_2: \neg(b \land c)$, $H_3: c \to a$, $H_4: a \lor b \lor c$.
+
+**Bước 1 (liệt kê).** Xét 8 dòng, loại các dòng vi phạm:
+
+- $(a,b,c) = (0,0,0)$ vi phạm $H_4$.
+- $(1,0,0)$ vi phạm $H_1$.
+- $(0,0,1)$ và $(0,1,1)$ vi phạm $H_3$ ($c = 1$ mà $a = 0$).
+- $(1,1,1)$ và $(0,1,1)$ vi phạm $H_2$.
+- Còn lại: $(1,1,0)$, $(1,0,1)$, $(0,1,0)$. Kiểm tra: cả ba đều thoả $H_1$–$H_4$.
+
+**Bước 2 (kết luận).** Trong ba khả năng còn lại, mỗi máy đều có lúc lỗi, có lúc không:
+$A$ lỗi ở $(1,1,0), (1,0,1)$ nhưng không lỗi ở $(0,1,0)$; tương tự với $B$, $C$. Vậy **không máy nào chắc chắn lỗi hay chắc chắn không lỗi**.
+Điều chắc chắn suy ra được là "$A$ lỗi hoặc $B$ lỗi" ($a \lor b$ đúng ở cả ba dòng) và "$C$ lỗi thì $B$ không lỗi" (từ $H_2$).
+
+**Bài học.** Một suy luận chỉ cho phép kết luận những gì đúng ở **mọi** dòng thoả tiền đề; khi có nhiều dòng như vậy, kết luận chỉ là phần chung của chúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="khẳng định hậu kiện">
+
+"$p \to q$, $q$, vậy $p$" không hợp lệ (Bài tập 2). "Nếu là thủ khoa thì đậu. An đậu. Vậy An là thủ khoa" — sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="phủ định tiền kiện">
+
+"$p \to q$, $\neg p$, vậy $\neg q$" không hợp lệ (Ví dụ 1). Từ $\neg p$ không rút ra được gì về $q$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hợp lệ với đúng">
+
+Hợp lệ là nói về **hình thức**: tiền đề đúng thì kết luận đúng. Nếu một tiền đề sai, suy luận hợp lệ vẫn có thể cho kết luận sai.
+Ngược lại, kết luận đúng không chứng tỏ suy luận hợp lệ.
+
+</SaiLam>
+
+<SaiLam tieu_de="chuỗi suy diễn thiếu lý do">
+
+Mỗi bước phải ghi rõ nó là tiền đề, là tương đương logic của bước nào, hay suy ra từ bước nào bằng quy tắc nào.
+Viết "từ (1), (2) suy ra $r$" mà không nói quy tắc thường bị trừ điểm.
+
+</SaiLam>

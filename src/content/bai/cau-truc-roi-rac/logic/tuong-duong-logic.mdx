@@ -1,0 +1,383 @@
+---
+mo_ta: Hằng đúng, hằng sai, tương đương logic; các luật logic (De Morgan, phân phối, hấp thụ, kéo theo, phản đảo); chứng minh tương đương bằng bảng chân trị và bằng biến đổi; phủ định mệnh đề kéo theo.
+thoi_luong: 75
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c1
+    vi_tri: "Chương 1, §1.3 Qui tắc phủ định (phủ định của hội, tuyển, mệnh đề suy dẫn, qui tắc De Morgan) và §1.4 Logic hình thức và các tính chất (Định lý 4.1), slide 19–23, 28"
+  - tai_lieu: cau-truc-roi-rac-bg-c2
+    vi_tri: "Chương 2, §2.2.2 Gọi tên các mệnh đề (thuận, đảo, phản, phản đảo), slide 6–7"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 1, mục Tương đương mệnh đề"
+cap_nhat: 2026-12-06
+---
+
+import BangChanTri from '../../../../components/tuong-tac/cau-truc-roi-rac/BangChanTri.astro';
+
+## Trực giác
+
+Hai câu "Nếu trời mưa thì đường ướt" và "Nếu đường không ướt thì trời không mưa" nghe khác nhau nhưng **luôn cùng đúng hoặc cùng sai**:
+câu thứ nhất chỉ bị bác bỏ khi "mưa mà đường khô", và câu thứ hai cũng chỉ bị bác bỏ trong đúng tình huống đó.
+Hai mệnh đề phức hợp như vậy gọi là **tương đương logic**: chúng có thể thay thế nhau ở bất cứ đâu.
+
+Trong lập trình, đây là lý do ta có thể viết `not (a and b)` thành `(not a) or (not b)` để điều kiện dễ đọc hơn, hay rút gọn
+một chuỗi `if` lồng nhau. Trong toán, tương đương logic là nền của mọi phép chứng minh "biến đổi tương đương" và của kỹ thuật
+chứng minh phản đảo, phản chứng ở các bài sau.
+
+Có hai cách kiểm tra hai mệnh đề tương đương:
+
+1. **Bảng chân trị**: so hai cột kết quả, chắc chắn đúng nhưng dài khi có nhiều biến ($2^n$ dòng).
+2. **Biến đổi bằng các luật logic**: như rút gọn biểu thức đại số, ngắn gọn và cho thấy *vì sao* chúng bằng nhau.
+
+## Minh hoạ tương tác
+
+Nhập hai biểu thức. Bảng tô đỏ những dòng hai biểu thức **khác** chân trị; không có dòng đỏ nào nghĩa là chúng tương đương logic.
+Thử kiểm tra các luật trong mục Định nghĩa, rồi thử một "luật" sai như `¬(p ∧ q)` với `¬p ∧ ¬q` để thấy dòng phản ví dụ.
+
+<BangChanTri bieu_thuc="¬(p ∧ q)" so_sanh="¬p ∨ ¬q" />
+
+<BangChanTri bieu_thuc="p → q" so_sanh="q → p" tieu_de="Mệnh đề đảo có tương đương với mệnh đề gốc không?" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hằng đúng, hằng sai, thoả được">
+
+Một mệnh đề phức hợp gọi là
+
+- **hằng đúng** (tautology) nếu nó đúng ở mọi dòng của bảng chân trị, ký hiệu chung là $1$ (hoặc $\top$);
+- **hằng sai** (mâu thuẫn) nếu nó sai ở mọi dòng, ký hiệu $0$ (hoặc $\bot$);
+- **thoả được** nếu có ít nhất một dòng làm nó đúng.
+
+Ví dụ: $p \lor \neg p$ là hằng đúng, $p \land \neg p$ là hằng sai, $p \to q$ thoả được nhưng không hằng đúng.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="tương đương logic">
+
+Hai mệnh đề phức hợp $A$ và $B$ gọi là **tương đương logic**, viết $A \equiv B$ (hoặc $A \Leftrightarrow B$), nếu $A \leftrightarrow B$ là hằng đúng,
+tức là $A$ và $B$ có cùng chân trị ở **mọi** cách gán chân trị cho các biến.
+
+Mệnh đề $A$ **kéo theo logic** $B$, viết $A \Rightarrow B$, nếu $A \to B$ là hằng đúng (mọi dòng làm $A$ đúng đều làm $B$ đúng).
+
+</DinhNghia>
+
+Lưu ý ký hiệu: $\leftrightarrow$ là một **phép toán** tạo ra mệnh đề mới; $\equiv$ là một **quan hệ** giữa hai mệnh đề ("luôn cùng chân trị").
+Nhiều giáo trình (kể cả bài giảng của học phần) dùng $\Leftrightarrow$ cho cả hai nghĩa; ngữ cảnh sẽ cho biết đang nói nghĩa nào.
+
+<DinhLy tieu_de="các luật logic cơ bản">
+
+Với mọi mệnh đề $p, q, r$:
+
+| Tên luật | Dạng |
+|:--|:--|
+| Phủ định kép | $\neg\neg p \equiv p$ |
+| Giao hoán | $p \land q \equiv q \land p$, $\quad p \lor q \equiv q \lor p$ |
+| Kết hợp | $(p \land q) \land r \equiv p \land (q \land r)$, $\quad (p \lor q) \lor r \equiv p \lor (q \lor r)$ |
+| Phân phối | $p \land (q \lor r) \equiv (p \land q) \lor (p \land r)$, $\quad p \lor (q \land r) \equiv (p \lor q) \land (p \lor r)$ |
+| De Morgan | $\neg(p \land q) \equiv \neg p \lor \neg q$, $\quad \neg(p \lor q) \equiv \neg p \land \neg q$ |
+| Lũy đẳng | $p \land p \equiv p$, $\quad p \lor p \equiv p$ |
+| Đồng nhất | $p \land 1 \equiv p$, $\quad p \lor 0 \equiv p$ |
+| Thống trị | $p \lor 1 \equiv 1$, $\quad p \land 0 \equiv 0$ |
+| Bù | $p \lor \neg p \equiv 1$, $\quad p \land \neg p \equiv 0$ |
+| Hấp thụ | $p \lor (p \land q) \equiv p$, $\quad p \land (p \lor q) \equiv p$ |
+| Kéo theo | $p \to q \equiv \neg p \lor q$ |
+| Phủ định của kéo theo | $\neg(p \to q) \equiv p \land \neg q$ |
+| Phản đảo | $p \to q \equiv \neg q \to \neg p$ |
+| Tương đương | $p \leftrightarrow q \equiv (p \to q) \land (q \to p) \equiv (p \land q) \lor (\neg p \land \neg q)$ |
+
+</DinhLy>
+
+Mỗi luật được kiểm bằng bảng chân trị (hãy thử vài luật với minh hoạ). Có các luật này, ta chứng minh tương đương mới bằng cách biến đổi
+một vế thành vế kia, ghi tên luật ở mỗi bước.
+
+<DinhNghia tieu_de="thuận, đảo, phản, phản đảo">
+
+Với mệnh đề $p \to q$ (mệnh đề **thuận**), ta gọi:
+$q \to p$ là mệnh đề **đảo**; $\neg p \to \neg q$ là mệnh đề **phản**; $\neg q \to \neg p$ là mệnh đề **phản đảo**.
+
+</DinhNghia>
+
+<HeQua>
+
+Mệnh đề thuận tương đương với phản đảo; mệnh đề đảo tương đương với phản. Nhưng mệnh đề thuận **không** tương đương với mệnh đề đảo
+(chúng khác nhau ở hai dòng $p \ne q$, xem minh hoạ thứ hai).
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh bằng bảng chân trị">
+
+Chứng minh $p \to (q \to r) \equiv (p \land q) \to r$.
+
+**Lời giải.** Vế trái sai khi $p = 1$ và $q \to r = 0$, tức $p = 1, q = 1, r = 0$. Vế phải sai khi $p \land q = 1$ và $r = 0$, tức cũng đúng
+dòng $p = 1, q = 1, r = 0$. Hai mệnh đề cùng sai ở đúng một dòng và cùng đúng ở 7 dòng còn lại, nên tương đương.
+(Gõ hai vế vào minh hoạ: không có dòng đỏ nào.) Luật này gọi là **luật xuất khẩu**: "nếu $p$ thì (nếu $q$ thì $r$)" giống "nếu $p$ và $q$ thì $r$".
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh bằng biến đổi">
+
+Chứng minh $\neg(p \lor (\neg p \land q)) \equiv \neg p \land \neg q$.
+
+**Lời giải.**
+
+$$
+\begin{aligned}
+\neg(p \lor (\neg p \land q)) &\equiv \neg p \land \neg(\neg p \land q) &&\text{(De Morgan)}\\
+&\equiv \neg p \land (\neg\neg p \lor \neg q) &&\text{(De Morgan)}\\
+&\equiv \neg p \land (p \lor \neg q) &&\text{(phủ định kép)}\\
+&\equiv (\neg p \land p) \lor (\neg p \land \neg q) &&\text{(phân phối)}\\
+&\equiv 0 \lor (\neg p \land \neg q) &&\text{(bù)}\\
+&\equiv \neg p \land \neg q &&\text{(đồng nhất).}
+\end{aligned}
+$$
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh hằng đúng bằng biến đổi">
+
+Chứng minh $(p \land q) \to (p \lor q)$ là hằng đúng.
+
+**Lời giải.**
+
+$$
+(p \land q) \to (p \lor q) \equiv \neg(p \land q) \lor (p \lor q) \equiv (\neg p \lor \neg q) \lor (p \lor q) \equiv (\neg p \lor p) \lor (\neg q \lor q) \equiv 1 \lor 1 \equiv 1 .
+$$
+
+Các bước: luật kéo theo; De Morgan; giao hoán và kết hợp; luật bù; thống trị.
+
+</ViDu>
+
+<ViDu tieu_de="phủ định một câu có kéo theo">
+
+Viết phủ định (không dùng chữ "không phải") của câu: "Nếu một dãy số bị chặn và đơn điệu thì nó hội tụ."
+
+**Lời giải.** Câu có dạng $(p \land q) \to r$. Theo luật phủ định của kéo theo: $\neg((p \land q) \to r) \equiv (p \land q) \land \neg r$.
+Phủ định là: "Có dãy số bị chặn, đơn điệu **mà** không hội tụ." (Lưu ý: phủ định của "nếu … thì" **không** phải là một câu "nếu … thì".)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Mệnh đề nào tương đương logic với $\neg(p \lor q)$?
+
+<TracNghiem lua_chon={['¬p ∨ ¬q', '¬p ∧ ¬q', '¬p ∨ q', 'p ∧ ¬q']} dung={1} />
+
+<LoiGiai>
+
+Theo luật De Morgan, phủ định của tuyển là hội của các phủ định: $\neg(p \lor q) \equiv \neg p \land \neg q$.
+
+Phương án A ($\neg p \lor \neg q$) là phủ định của $p \land q$, khác $\neg(p \lor q)$ ở hai dòng $(p, q) = (1, 0)$ và $(0, 1)$. Đáp án: B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Mệnh đề phản đảo của "Nếu $n$ chia hết cho $6$ thì $n$ chia hết cho $3$" là gì?
+
+<TracNghiem lua_chon={['Nếu n chia hết cho 3 thì n chia hết cho 6', 'Nếu n không chia hết cho 6 thì n không chia hết cho 3', 'Nếu n không chia hết cho 3 thì n không chia hết cho 6', 'n chia hết cho 6 và n không chia hết cho 3']} dung={2} />
+
+<LoiGiai>
+
+Với $p$: "$n$ chia hết cho 6", $q$: "$n$ chia hết cho 3", mệnh đề phản đảo của $p \to q$ là $\neg q \to \neg p$:
+"Nếu $n$ không chia hết cho 3 thì $n$ không chia hết cho 6". Đáp án: C.
+
+A là mệnh đề đảo, B là mệnh đề phản, D là phủ định. Chỉ C tương đương với mệnh đề gốc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Trong các mệnh đề $p \lor \neg p$, $\;p \to p$, $\;p \land \neg p$, $\;(p \to q) \lor (q \to p)$, $\;p \to \neg p$, có bao nhiêu hằng đúng?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+- $p \lor \neg p$: hằng đúng (luật bù).
+- $p \to p \equiv \neg p \lor p \equiv 1$: hằng đúng.
+- $p \land \neg p$: hằng sai.
+- $(p \to q) \lor (q \to p) \equiv \neg p \lor q \lor \neg q \lor p \equiv 1$: hằng đúng.
+- $p \to \neg p \equiv \neg p \lor \neg p \equiv \neg p$: sai khi $p = 1$, không hằng đúng.
+
+Có $3$ hằng đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh bằng biến đổi: $p \to q \equiv \neg q \to \neg p$.
+
+<LoiGiai>
+
+**Bước 1.** Áp dụng luật kéo theo cho vế phải với giả thiết $\neg q$ và kết luận $\neg p$:
+$\neg q \to \neg p \equiv \neg(\neg q) \lor \neg p$.
+
+**Bước 2.** Phủ định kép: $\neg\neg q \equiv q$, nên vế phải $\equiv q \lor \neg p$.
+
+**Bước 3.** Giao hoán: $q \lor \neg p \equiv \neg p \lor q$, và theo luật kéo theo $\neg p \lor q \equiv p \to q$.
+
+**Kết luận.** $\neg q \to \neg p \equiv p \to q$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Rút gọn $(p \land q) \lor (p \land \neg q)$. Mệnh đề thu được là gì?
+
+<TracNghiem lua_chon={['q', 'p', 'p ∧ q', '1 (hằng đúng)']} dung={1} />
+
+<LoiGiai>
+
+$$
+(p \land q) \lor (p \land \neg q) \equiv p \land (q \lor \neg q) \equiv p \land 1 \equiv p .
+$$
+
+Các bước: phân phối (đặt $p$ làm nhân tử chung), luật bù, luật đồng nhất. Đáp án: B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Hai mệnh đề $(p \to q) \to r$ và $p \to (q \to r)$ khác chân trị ở bao nhiêu dòng? Từ đó cho biết phép $\to$ có tính kết hợp không.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $p \to (q \to r)$ sai đúng ở dòng $(1, 1, 0)$.
+
+**Bước 2.** $(p \to q) \to r$ sai khi $r = 0$ và $p \to q = 1$: các dòng $(1,1,0), (0,1,0), (0,0,0)$.
+
+**Bước 3.** Hai mệnh đề khác nhau ở dòng $(0, 1, 0)$ và $(0, 0, 0)$: $2$ dòng.
+
+**Kết luận.** $(p \to q) \to r \not\equiv p \to (q \to r)$, nên phép kéo theo **không** có tính kết hợp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh bằng biến đổi rằng $[(p \to q) \land (q \to r)] \to (p \to r)$ là hằng đúng (luật bắc cầu).
+
+<LoiGiai>
+
+**Cách 1 (biến đổi).** Đặt $A = (p \to q) \land (q \to r)$. Ta có $A \to (p \to r) \equiv \neg A \lor \neg p \lor r$.
+
+$$
+\neg A \equiv \neg(\neg p \lor q) \lor \neg(\neg q \lor r) \equiv (p \land \neg q) \lor (q \land \neg r).
+$$
+
+Vậy cần chứng minh $X = (p \land \neg q) \lor (q \land \neg r) \lor \neg p \lor r \equiv 1$.
+
+- $(p \land \neg q) \lor \neg p \equiv (p \lor \neg p) \land (\neg q \lor \neg p) \equiv \neg q \lor \neg p$ (phân phối, bù, đồng nhất).
+- $(q \land \neg r) \lor r \equiv (q \lor r) \land (\neg r \lor r) \equiv q \lor r$.
+
+Do đó $X \equiv \neg q \lor \neg p \lor q \lor r \equiv (\neg q \lor q) \lor \neg p \lor r \equiv 1$.
+
+**Cách 2 (phản chứng trên bảng).** Muốn mệnh đề sai cần $p \to r = 0$, tức $p = 1, r = 0$, và $A = 1$. Từ $p \to q = 1$ với $p = 1$ suy ra $q = 1$;
+khi đó $q \to r = 1 \to 0 = 0$, mâu thuẫn với $A = 1$. Vậy không có dòng nào làm mệnh đề sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh $(p \to r) \land (q \to r) \equiv (p \lor q) \to r$ bằng biến đổi. Diễn giải ý nghĩa của luật này khi chứng minh.
+
+<LoiGiai>
+
+**Biến đổi.**
+
+$$
+\begin{aligned}
+(p \to r) \land (q \to r) &\equiv (\neg p \lor r) \land (\neg q \lor r) &&\text{(kéo theo)}\\
+&\equiv (\neg p \land \neg q) \lor r &&\text{(phân phối, đặt } r \text{ chung)}\\
+&\equiv \neg(p \lor q) \lor r &&\text{(De Morgan)}\\
+&\equiv (p \lor q) \to r &&\text{(kéo theo).}
+\end{aligned}
+$$
+
+**Ý nghĩa.** Để chứng minh "nếu $p$ hoặc $q$ thì $r$", ta chứng minh riêng hai trường hợp "nếu $p$ thì $r$" và "nếu $q$ thì $r$". Đó là
+phương pháp **chứng minh theo trường hợp** ở bài <LienKetBai id="cau-truc-roi-rac/logic/phuong-phap-chung-minh" />.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh rằng mọi mệnh đề phức hợp đều tương đương logic với một mệnh đề **chỉ dùng hai phép toán** $\neg$ và $\lor$.
+Áp dụng: viết $p \leftrightarrow q$ chỉ dùng $\neg$ và $\lor$.
+
+<LoiGiai>
+
+**Bước 1 (khử các phép khác).** Ta có:
+
+- $p \land q \equiv \neg(\neg p \lor \neg q)$ (De Morgan và phủ định kép);
+- $p \to q \equiv \neg p \lor q$;
+- $p \oplus q \equiv \neg(p \leftrightarrow q)$ và $p \leftrightarrow q \equiv (p \to q) \land (q \to p)$.
+
+**Bước 2 (quy nạp theo cấu trúc công thức).** Một công thức hoặc là một biến, hoặc có dạng $\neg A$, $A \land B$, $A \lor B$, $A \to B$, $A \leftrightarrow B$, $A \oplus B$
+với $A, B$ là công thức ngắn hơn. Giả sử $A \equiv A'$, $B \equiv B'$ với $A', B'$ chỉ dùng $\neg, \lor$. Thay vào các đẳng thức ở bước 1 (thay $p, q$ bởi $A', B'$)
+ta được công thức tương đương chỉ dùng $\neg, \lor$. Vì thay thế một biểu thức con bằng một biểu thức tương đương thì giữ nguyên chân trị, kết luận đúng cho mọi công thức.
+
+**Áp dụng.**
+
+$$
+p \leftrightarrow q \equiv (\neg p \lor q) \land (\neg q \lor p) \equiv \neg\big(\neg(\neg p \lor q) \lor \neg(\neg q \lor p)\big).
+$$
+
+Kiểm tra bằng minh hoạ: gõ `p <-> q` và `!(!(!p | q) | !(!q | p))`, không có dòng đỏ. Tập $\{\neg, \lor\}$ gọi là một **hệ đầy đủ** các phép toán.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="phủ định De Morgan mà quên đổi phép toán">
+
+Viết $\neg(p \land q) \equiv \neg p \land \neg q$ là sai. Phủ định "cả hai đúng" là "**ít nhất một** sai", nên phép $\land$ phải đổi thành $\lor$.
+Kiểm tra nhanh: với $p = 1, q = 0$, vế trái $= 1$ nhưng $\neg p \land \neg q = 0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết phủ định của kéo theo thành một kéo theo">
+
+$\neg(p \to q)$ **không** phải $\neg p \to \neg q$ hay $p \to \neg q$. Đúng là $\neg(p \to q) \equiv p \land \neg q$: một **hội**.
+Phủ định "nếu học thì đậu" là "có học mà không đậu".
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng mệnh đề đảo thay cho mệnh đề gốc">
+
+"Nếu $n$ chia hết cho 4 thì $n$ chẵn" đúng, nhưng mệnh đề đảo "nếu $n$ chẵn thì $n$ chia hết cho 4" sai ($n = 2$).
+Chỉ phản đảo mới tương đương với mệnh đề gốc.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận tương đương chỉ sau khi thử vài dòng">
+
+Hai mệnh đề trùng nhau ở 3 dòng chưa đủ: phải trùng ở **tất cả** $2^n$ dòng, hoặc biến đổi được vế này thành vế kia bằng các luật.
+Ngược lại, để bác bỏ tương đương chỉ cần **một** dòng khác nhau.
+
+</SaiLam>

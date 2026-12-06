@@ -1,0 +1,366 @@
+---
+mo_ta: Mệnh đề và chân trị; các phép toán phủ định, hội, tuyển, tuyển loại trừ, kéo theo, tương đương; thứ tự ưu tiên và cách lập bảng chân trị của một mệnh đề phức hợp.
+thoi_luong: 60
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c1
+    vi_tri: "Chương 1, §1.1 Các phép toán mệnh đề (hội, tuyển, mệnh đề suy dẫn, phủ định), slide 6–14"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 1, mục Logic mệnh đề"
+  - tai_lieu: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+    vi_tri: "Câu 1a (dùng trong mục Thực chiến)"
+cap_nhat: 2026-12-06
+---
+
+import BangChanTri from '../../../../components/tuong-tac/cau-truc-roi-rac/BangChanTri.astro';
+
+## Trực giác
+
+Toán học, lập trình và cả khoa học dữ liệu đều được xây trên những câu **khẳng định có thể kiểm tra đúng hay sai**:
+"$7$ là số nguyên tố", "giá trị `x` lớn hơn $0$", "khách hàng này đã mua hàng trong 30 ngày qua".
+Logic mệnh đề nghiên cứu cách ghép những câu như vậy bằng các từ nối **không**, **và**, **hoặc**, **nếu … thì**, **khi và chỉ khi**,
+và cách tính chân trị của câu ghép **chỉ từ chân trị của các câu thành phần**, không cần hiểu nội dung của chúng.
+
+Hãy nghĩ tới một câu lệnh lọc dữ liệu: `tuoi >= 18 and (thanh_pho == "HCM" or da_mua)`.
+Máy không cần biết "tuổi" là gì; nó chỉ cần biết mỗi điều kiện con đúng hay sai, rồi áp dụng quy tắc của `and`, `or`.
+Bảng chân trị là cách liệt kê **mọi khả năng** của các điều kiện con để thấy câu ghép đúng khi nào.
+Có $n$ mệnh đề thành phần thì có $2^n$ khả năng, nên bảng có $2^n$ dòng.
+
+Điều ít tự nhiên nhất là phép **kéo theo** $p \to q$: nó chỉ sai trong đúng một trường hợp, khi $p$ đúng mà $q$ sai.
+Hãy nghĩ tới một lời hứa: "Nếu em đạt 8 điểm thì anh thưởng". Lời hứa chỉ bị **phá** khi em đạt 8 điểm mà không được thưởng;
+nếu em không đạt 8 điểm thì dù thưởng hay không, lời hứa vẫn không bị phá.
+
+## Minh hoạ tương tác
+
+Gõ một biểu thức logic (hoặc bấm gợi ý). Bảng chân trị tự sinh, có cột trung gian cho từng biểu thức con.
+Hãy thử: (1) tìm dòng duy nhất làm $p \to q$ sai; (2) gõ `p | !p` rồi `p & !p` để thấy hằng đúng và hằng sai;
+(3) gõ một mệnh đề ba biến và đếm số dòng.
+
+<BangChanTri bieu_thuc="(p ∧ q) ∨ ¬r" goi_y={['p → q', 'p ↔ q', 'p ⊕ q', 'p ∨ ¬p', '(p → q) ∧ (q → r)', '(s ∧ r) → ((p → q) → q)']} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="mệnh đề, chân trị">
+
+**Mệnh đề** là một khẳng định có giá trị chân lý xác định: hoặc **đúng** (ký hiệu $1$, Đ, T), hoặc **sai** ($0$, S, F), không thể vừa đúng vừa sai.
+Giá trị đó gọi là **chân trị** của mệnh đề. Mệnh đề được ký hiệu bằng các chữ $p, q, r, \dots$ (gọi là **biến mệnh đề**).
+
+Câu hỏi, câu cảm thán, mệnh lệnh không phải mệnh đề. Câu chứa biến chưa xác định như "$x + 1 > 0$" cũng **chưa** là mệnh đề
+(nó là một *vị từ*, học ở bài <LienKetBai id="cau-truc-roi-rac/logic/vi-tu-luong-tu" />); khi thay $x$ bằng một số cụ thể thì nó thành mệnh đề.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="các phép toán logic">
+
+Cho các mệnh đề $p, q$. Các mệnh đề mới sau đây được định nghĩa bởi bảng chân trị:
+
+| $p$ | $q$ | $\neg p$ | $p \land q$ | $p \lor q$ | $p \oplus q$ | $p \to q$ | $p \leftrightarrow q$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 0 | 1 | 1 | 0 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 | 1 | 0 |
+| 0 | 0 | 1 | 0 | 0 | 0 | 1 | 1 |
+
+- **Phủ định** $\neg p$ (còn viết $\bar p$): "không $p$", đúng khi và chỉ khi $p$ sai.
+- **Hội** $p \land q$: "$p$ và $q$", đúng khi và chỉ khi **cả hai** đúng.
+- **Tuyển** $p \lor q$: "$p$ hoặc $q$", sai khi và chỉ khi **cả hai** sai (hoặc *bao hàm*: cả hai đúng vẫn được).
+- **Tuyển loại trừ** $p \oplus q$: "hoặc $p$ hoặc $q$ nhưng không cả hai", đúng khi và chỉ khi $p, q$ khác chân trị.
+- **Kéo theo** (mệnh đề suy dẫn) $p \to q$, còn viết $p \Rightarrow q$: "nếu $p$ thì $q$", sai khi và chỉ khi $p$ đúng và $q$ sai.
+  $p$ gọi là **giả thiết**, $q$ là **kết luận**.
+- **Tương đương** $p \leftrightarrow q$, còn viết $p \Leftrightarrow q$: "$p$ khi và chỉ khi $q$", đúng khi và chỉ khi $p, q$ cùng chân trị.
+  Ta có $p \leftrightarrow q$ cùng chân trị với $(p \to q) \land (q \to p)$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="thứ tự ưu tiên">
+
+Để bớt ngoặc, quy ước thứ tự thực hiện từ cao xuống thấp: $\neg$, rồi $\land$, rồi $\lor$ và $\oplus$, rồi $\to$, cuối cùng $\leftrightarrow$.
+Ví dụ $\neg p \lor q \land r$ nghĩa là $(\neg p) \lor (q \land r)$, và $p \lor q \to r$ nghĩa là $(p \lor q) \to r$.
+Khi phép $\to$ lồng nhau, luôn ghi ngoặc: $p \to (q \to r)$ khác $(p \to q) \to r$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="mệnh đề phức hợp và bảng chân trị">
+
+Mệnh đề tạo từ các biến mệnh đề bằng hữu hạn lần dùng các phép toán trên gọi là **mệnh đề phức hợp** (công thức).
+Nếu công thức có $n$ biến thì mỗi cách gán chân trị cho các biến là một dòng; có tất cả $2^n$ dòng.
+**Bảng chân trị** liệt kê chân trị của công thức ở mọi dòng. Quy ước liệt kê trong môn này: dòng đầu là $11\ldots1$,
+giảm dần tới $00\ldots0$ (biến đầu đổi chậm nhất).
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="nhận biết mệnh đề và chân trị">
+
+Câu nào là mệnh đề? Nếu là mệnh đề, cho biết chân trị.
+
+1. "$\sqrt 2$ là số vô tỉ." 2. "Hôm nay trời đẹp quá!" 3. "$x^2 \ge 0$ với mọi số thực $x$." 4. "$x + 1 = 3$." 5. "$2 + 2 = 5$."
+
+**Lời giải.**
+
+1. Là mệnh đề, đúng.
+2. Câu cảm thán, không phải mệnh đề (không có tiêu chí đúng/sai xác định).
+3. Là mệnh đề (biến $x$ đã bị lượng từ "với mọi" ràng buộc), đúng.
+4. Chưa là mệnh đề: chân trị phụ thuộc $x$ (đúng khi $x = 2$, sai khi $x \ne 2$).
+5. Là mệnh đề, sai. Một mệnh đề sai vẫn là mệnh đề.
+
+</ViDu>
+
+<ViDu tieu_de="lập bảng chân trị có cột trung gian">
+
+Lập bảng chân trị của $(p \to q) \land \neg(p \leftrightarrow q)$.
+
+**Lời giải.** Hai biến nên 4 dòng. Tính lần lượt các biểu thức con:
+
+| $p$ | $q$ | $p \to q$ | $p \leftrightarrow q$ | $\neg(p \leftrightarrow q)$ | Kết quả |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 0 | 0 |
+
+Mệnh đề chỉ đúng khi $p = 0, q = 1$, nên nó có cùng chân trị với $\neg p \land q$. Kiểm lại bằng minh hoạ ở trên.
+
+</ViDu>
+
+<ViDu tieu_de="suy ngược chân trị các biến">
+
+Biết $(p \lor q) \to (r \land \neg s)$ sai và $q$ sai. Tìm chân trị của $p, r, s$ (nếu xác định được).
+
+**Lời giải.**
+
+- Mệnh đề kéo theo sai nên $p \lor q = 1$ và $r \land \neg s = 0$.
+- $q = 0$ nên $p \lor q = 1$ buộc $p = 1$.
+- $r \land \neg s = 0$ chỉ cho biết **không** đồng thời $r = 1$ và $s = 0$. Có ba khả năng $(r, s) \in \{(1,1), (0,1), (0,0)\}$.
+
+Vậy $p = 1$, còn $r, s$ không xác định duy nhất. Kỹ thuật "bắt đầu từ phép toán ngoài cùng" này dùng nhiều trong đề thi (xem mục Thực chiến).
+
+</ViDu>
+
+<ViDu tieu_de="dịch câu tiếng Việt sang ký hiệu">
+
+Đặt $p$: "Lan học Python", $q$: "Lan học R", $r$: "Lan qua môn Phân tích dữ liệu". Viết bằng ký hiệu:
+
+(a) "Lan học Python nhưng không học R." (b) "Nếu Lan không học Python cũng không học R thì Lan không qua môn." (c) "Lan qua môn khi và chỉ khi Lan học ít nhất một trong hai ngôn ngữ."
+
+**Lời giải.** (a) Từ "nhưng" mang nghĩa logic của "và": $p \land \neg q$. (b) $(\neg p \land \neg q) \to \neg r$. (c) $r \leftrightarrow (p \lor q)$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Một mệnh đề phức hợp có 4 biến mệnh đề $p, q, r, s$. Bảng chân trị của nó có bao nhiêu dòng?
+
+<DapSo gia_tri="16" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi biến nhận một trong 2 chân trị, các biến chọn độc lập với nhau.
+
+**Bước 2.** Theo quy tắc nhân, số cách gán là $2 \cdot 2 \cdot 2 \cdot 2 = 2^4 = 16$. Vậy bảng có $16$ dòng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $p$ đúng, $q$ sai, $r$ đúng, mệnh đề nào dưới đây **sai**?
+
+<TracNghiem lua_chon={['p ∨ q', '¬q → r', 'p → q', 'q → r']} dung={2} />
+
+<LoiGiai>
+
+Thay $p = 1, q = 0, r = 1$:
+
+- $p \lor q = 1 \lor 0 = 1$ (đúng).
+- $\neg q \to r = 1 \to 1 = 1$ (đúng).
+- $p \to q = 1 \to 0 = 0$ (sai): giả thiết đúng, kết luận sai.
+- $q \to r = 0 \to 1 = 1$ (đúng): giả thiết sai thì kéo theo luôn đúng.
+
+Đáp án: C.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $p$: "$6$ chia hết cho $4$", $q$: "$6$ chia hết cho $3$". Mệnh đề $p \oplus q$ đúng hay sai? (Nhập 1 nếu đúng, 0 nếu sai.)
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $p$ sai vì $6 = 4 \cdot 1 + 2$; $q$ đúng vì $6 = 3 \cdot 2$.
+
+**Bước 2.** $p \oplus q$ đúng khi và chỉ khi $p, q$ khác chân trị. Ở đây $p = 0, q = 1$ khác nhau, nên $p \oplus q = 1$ (đúng).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Lập bảng chân trị của $(p \lor q) \land \neg r$. Mệnh đề đúng ở bao nhiêu dòng?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $\neg r = 1$ chỉ khi $r = 0$, nên mọi dòng có $r = 1$ đều cho kết quả $0$.
+
+**Bước 2.** Với $r = 0$, kết quả bằng $p \lor q$:
+
+| $p$ | $q$ | $r$ | $p \lor q$ | $\neg r$ | $(p \lor q) \land \neg r$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 1 | 0 | 0 |
+| 1 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 1 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 1 | 1 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 0 | 1 | 0 |
+
+**Bước 3.** Mệnh đề đúng ở $3$ dòng: $(p,q,r) = (1,1,0), (1,0,0), (0,1,0)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Mệnh đề "Nếu $2 + 2 = 5$ thì Trái Đất là hình vuông" đúng hay sai? Giải thích. (Nhập 1 nếu đúng, 0 nếu sai.)
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Giả thiết $p$: "$2 + 2 = 5$" sai; kết luận $q$: "Trái Đất là hình vuông" sai.
+
+**Bước 2.** $p \to q = 0 \to 0 = 1$. Mệnh đề kéo theo chỉ sai khi giả thiết đúng mà kết luận sai; ở đây giả thiết sai nên mệnh đề **đúng**
+(ta nói nó "đúng một cách hiển nhiên"). Logic mệnh đề không đòi hỏi quan hệ nhân quả giữa $p$ và $q$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+So sánh bảng chân trị của $p \to (q \to r)$ và $(p \to q) \to r$. Hai mệnh đề khác chân trị ở bao nhiêu dòng?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $p \to (q \to r)$ chỉ sai khi $p = 1$ và $q \to r = 0$, tức $p = 1, q = 1, r = 0$. Vậy nó sai ở đúng dòng $110$.
+
+**Bước 2.** $(p \to q) \to r$ sai khi $p \to q = 1$ và $r = 0$. Với $r = 0$: $p \to q = 1$ ở các dòng $(p, q) = (1,1), (0,1), (0,0)$. Vậy nó sai ở ba dòng $110, 010, 000$.
+
+**Bước 3.** Dòng $110$: cả hai sai. Dòng $010$ và $000$: mệnh đề thứ nhất đúng, thứ hai sai. Các dòng còn lại cả hai đúng.
+Vậy hai mệnh đề khác nhau ở $2$ dòng ($010$ và $000$). Đây là lý do phép $\to$ lồng nhau **phải** ghi ngoặc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Biết mệnh đề $(p \to q) \to (\neg r \land s)$ có chân trị $0$ và $s$ đúng. Có bao nhiêu bộ chân trị $(p, q, r)$ thoả mãn?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Mệnh đề kéo theo sai nên $p \to q = 1$ và $\neg r \land s = 0$.
+
+**Bước 2.** $s = 1$ nên $\neg r \land s = \neg r$. Điều kiện $\neg r = 0$ cho $r = 1$.
+
+**Bước 3.** $p \to q = 1$ ở ba bộ $(p, q) \in \{(1,1), (0,1), (0,0)\}$.
+
+**Kết luận.** $r = 1$ cố định, còn $(p, q)$ có 3 khả năng: tổng cộng $3$ bộ $(p, q, r)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một hệ thống cảnh báo gian lận gắn cờ giao dịch khi: "số tiền lớn **và** (giao dịch ở nước ngoài **hoặc** ban đêm), **nhưng không** gắn cờ nếu khách hàng đã xác thực hai lớp".
+Đặt $a$: số tiền lớn, $b$: ở nước ngoài, $c$: ban đêm, $d$: đã xác thực hai lớp.
+Viết công thức $F(a, b, c, d)$ cho "giao dịch bị gắn cờ" và tính số dòng của bảng chân trị làm $F$ đúng.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1 (mô hình hoá).** "nhưng không … nếu $d$" nghĩa là bị gắn cờ thì phải chưa xác thực hai lớp. Vậy
+
+$$
+F = a \land (b \lor c) \land \neg d .
+$$
+
+**Bước 2 (đếm).** $F = 1$ đòi hỏi $a = 1$, $d = 0$ và $b \lor c = 1$. Có 3 cặp $(b, c)$ làm $b \lor c = 1$: $(1,1), (1,0), (0,1)$.
+
+**Kết luận.** $F$ đúng ở $1 \cdot 3 \cdot 1 = 3$ trong $16$ dòng. Có thể gõ `a & (b | c) & !d` vào minh hoạ để kiểm tra.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Có bao nhiêu mệnh đề phức hợp **khác nhau về bảng chân trị** chỉ dùng hai biến $p, q$? Trong số đó có bao nhiêu mệnh đề sai ở **đúng một** dòng? (Ô đáp số chấm câu hỏi thứ hai.)
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Bảng chân trị hai biến có 4 dòng. Một "bảng chân trị" chính là một cách điền $0$ hoặc $1$ vào cột kết quả ở 4 dòng, nên có $2^4 = 16$ bảng khác nhau.
+
+**Bước 2.** Mỗi bảng đều thực hiện được bằng một công thức: chẳng hạn dùng dạng tuyển chính tắc (bài <LienKetBai id="cau-truc-roi-rac/dai-so-bool/dai-so-bool" />) hoặc hằng sai $p \land \neg p$. Vậy có đúng **16** mệnh đề khác nhau về chân trị.
+
+**Bước 3.** Mệnh đề sai ở đúng một dòng: chọn dòng sai trong 4 dòng, có **4** cách. Bốn mệnh đề đó là
+$\neg p \lor \neg q$ (sai ở $11$), $\neg p \lor q = p \to q$ (sai ở $10$), $p \lor \neg q = q \to p$ (sai ở $01$), $p \lor q$ (sai ở $00$).
+
+**Kết luận.** Có $16$ mệnh đề khác nhau về chân trị, trong đó $4$ mệnh đề sai ở đúng một dòng.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cho rằng p → q sai khi p sai">
+
+Nhiều bạn nghĩ "giả thiết sai thì cả câu vô nghĩa, nên sai". Theo định nghĩa, $0 \to q$ **luôn đúng**.
+Cách nhớ: $p \to q$ chỉ bị bác bỏ bởi một tình huống cụ thể "$p$ xảy ra mà $q$ không xảy ra".
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tuyển với tuyển loại trừ">
+
+Trong đời thường "hoặc" thường mang nghĩa loại trừ ("trà hoặc cà phê"), nhưng ký hiệu $\lor$ là tuyển **bao hàm**: $1 \lor 1 = 1$.
+Khi đề bài muốn loại trừ, nó sẽ nói rõ "hoặc … hoặc … nhưng không cả hai", ký hiệu $\oplus$.
+
+</SaiLam>
+
+<SaiLam tieu_de="bỏ ngoặc tuỳ tiện">
+
+$\neg p \land q$ là $(\neg p) \land q$, không phải $\neg(p \land q)$; $p \to q \to r$ không có nghĩa rõ ràng. Khi viết bài, ghi đủ ngoặc cho các phép $\to, \leftrightarrow$
+và trước phủ định một biểu thức. Bài tập 6 cho thấy hai cách đặt ngoặc khác nhau cho kết quả khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="lập bảng thiếu dòng hoặc trùng dòng">
+
+Với $n$ biến phải có đủ $2^n$ dòng. Cách liệt kê an toàn: biến cuối đổi luân phiên $1, 0, 1, 0, \dots$, biến kế đổi theo cặp $1,1,0,0,\dots$, biến đầu đổi theo khối $2^{n-1}$ dòng.
+
+</SaiLam>

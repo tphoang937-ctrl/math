@@ -1,0 +1,34 @@
+---
+de_thi: cau-truc-roi-rac/gk-2023-2024
+so_cau: 2
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/phuong-phap-chung-minh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Chứng minh rằng nếu $a$ là số chẵn thì $a^2$ là số chẵn:
+
+- Bằng lập luận suy diễn.
+- Bằng lập luận phản chứng.
+
+<LoiGiai>
+
+Ở đây $a$ là số nguyên. Số nguyên $m$ chẵn nghĩa là tồn tại số nguyên $k$ với $m = 2k$; số lẻ nghĩa là $m = 2k + 1$.
+
+**Cách 1: suy diễn (chứng minh trực tiếp).**
+
+1. Giả sử $a$ chẵn. Khi đó có số nguyên $k$ sao cho $a = 2k$.
+2. Bình phương: $a^2 = 4k^2 = 2(2k^2)$.
+3. Vì $2k^2$ là số nguyên nên $a^2$ có dạng $2 \cdot (\text{số nguyên})$, tức $a^2$ chẵn.
+
+**Cách 2: phản chứng.**
+
+1. Giả sử ngược lại: $a$ chẵn **và** $a^2$ không chẵn, tức $a^2$ lẻ.
+2. Vì $a$ chẵn nên $a = 2k$ với $k$ nguyên, suy ra $a^2 = 2(2k^2)$ là số chẵn.
+3. Vậy $a^2$ vừa lẻ vừa chẵn: mâu thuẫn (một số nguyên không thể chia 2 vừa dư 0 vừa dư 1).
+4. Do đó giả sử sai, nghĩa là nếu $a$ chẵn thì $a^2$ chẵn.
+
+**Kết luận.** Mệnh đề được chứng minh bằng cả hai cách.
+
+</LoiGiai>

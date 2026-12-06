@@ -1,0 +1,33 @@
+---
+de_thi: cau-truc-roi-rac/ck-2024-2025-hk2-02
+so_cau: 1
+y: "(ii)"
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/quy-nap]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Bằng phương pháp chứng minh quy nạp, hãy chứng minh công thức sau đây:
+
+$$
+\sum_{i=1}^{n} i(i+1) = \frac{n(n+1)(n+2)}{3}.
+$$
+
+<LoiGiai>
+
+Gọi $P(n)$: $\sum_{i=1}^{n} i(i+1) = \dfrac{n(n+1)(n+2)}{3}$, $n \ge 1$.
+
+**Bước cơ sở.** $n = 1$: vế trái $= 1 \cdot 2 = 2$; vế phải $= \dfrac{1 \cdot 2 \cdot 3}{3} = 2$. $P(1)$ đúng.
+
+**Bước quy nạp.** Giả sử $P(k)$ đúng ($k \ge 1$). Khi đó
+
+$$
+\sum_{i=1}^{k+1} i(i+1) = \frac{k(k+1)(k+2)}{3} + (k+1)(k+2) = (k+1)(k+2)\left(\frac{k}{3} + 1\right) = \frac{(k+1)(k+2)(k+3)}{3},
+$$
+
+đây đúng là vế phải của $P(k+1)$.
+
+**Kết luận.** Theo nguyên lý quy nạp, công thức đúng với mọi $n \ge 1$. (Thử $n = 3$: $2 + 6 + 12 = 20 = \frac{3 \cdot 4 \cdot 5}{3}$.)
+
+</LoiGiai>

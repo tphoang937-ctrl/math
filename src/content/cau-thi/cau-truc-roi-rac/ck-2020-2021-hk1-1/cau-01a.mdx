@@ -1,0 +1,28 @@
+---
+de_thi: cau-truc-roi-rac/ck-2020-2021-hk1-1
+so_cau: 1
+y: a
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/menh-de]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho $p, q, r$ và $s$ là các mệnh đề. Xác định chân trị của $p, q, r$ và $s$ nếu biết mệnh đề $(s \land r) \to ((p \to q) \to q)$ có chân trị bằng 0.
+
+<LoiGiai>
+
+**Bước 1.** Một mệnh đề kéo theo $A \to B$ có chân trị 0 khi và chỉ khi $A = 1$ và $B = 0$. Với $A = s \land r$, $B = (p \to q) \to q$:
+
+- $s \land r = 1$, nên $s = 1$ và $r = 1$;
+- $(p \to q) \to q = 0$.
+
+**Bước 2.** Lại áp dụng quy tắc trên cho $(p \to q) \to q = 0$: phải có $p \to q = 1$ và $q = 0$.
+
+**Bước 3.** Với $q = 0$, điều kiện $p \to q = p \to 0 = 1$ chỉ xảy ra khi $p = 0$ (vì $1 \to 0 = 0$).
+
+**Kết luận.** $p = 0$, $q = 0$, $r = 1$, $s = 1$, và đây là bộ giá trị duy nhất.
+
+**Thử lại.** $s \land r = 1$; $p \to q = 0 \to 0 = 1$; $(p \to q) \to q = 1 \to 0 = 0$; cả mệnh đề $= 1 \to 0 = 0$. Đúng.
+
+</LoiGiai>

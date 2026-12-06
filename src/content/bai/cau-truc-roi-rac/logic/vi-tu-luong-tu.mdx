@@ -1,0 +1,348 @@
+---
+mo_ta: Vị từ và miền xác định; lượng từ với mọi và tồn tại; mệnh đề có nhiều lượng từ và vai trò của thứ tự lượng từ; phủ định mệnh đề có lượng từ; lượng từ có điều kiện.
+thoi_luong: 70
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c1
+    vi_tri: "Chương 1, §1.5 Lượng từ ∃ và ∀ trong cấu trúc mệnh đề (thứ tự lượng từ, phủ định mệnh đề có lượng từ, phủ định một dạng định lý), slide 29–35"
+  - tai_lieu: cau-truc-roi-rac-bg-c2
+    vi_tri: "Chương 2, Định lý 2.1 (∀x φ(x) ⇒ ∃x φ(x); ∃y∀x ⇒ ∀x∃y), slide 10"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 1, mục Vị từ và lượng từ"
+cap_nhat: 2026-12-06
+---
+
+import LuongTuLuoi from '../../../../components/tuong-tac/cau-truc-roi-rac/LuongTuLuoi.astro';
+
+## Trực giác
+
+Câu "$x > 3$" chưa đúng cũng chưa sai: nó là một **khuôn** chờ điền $x$. Điền $x = 5$ được mệnh đề đúng, điền $x = 1$ được mệnh đề sai.
+Khuôn như vậy gọi là **vị từ**. Trong dữ liệu, một vị từ giống một cột điều kiện `df["tuoi"] > 18`: với mỗi dòng (mỗi giá trị $x$) ta được True hoặc False.
+
+Có hai cách biến một vị từ thành mệnh đề mà không phải chọn một $x$ cụ thể:
+
+- **với mọi** $x$: "mọi dòng đều thoả điều kiện" — giống `(df.tuoi > 18).all()`;
+- **tồn tại** $x$: "có ít nhất một dòng thoả" — giống `(df.tuoi > 18).any()`.
+
+Khi có hai biến, **thứ tự** lượng từ đổi nghĩa câu. "Mọi người đều có một người mà họ ngưỡng mộ" ($\forall x\, \exists y$) khác hẳn
+"Có một người mà mọi người đều ngưỡng mộ" ($\exists y\, \forall x$). Câu thứ hai mạnh hơn nhiều: nó đòi **cùng một** $y$ cho tất cả.
+
+## Minh hoạ tương tác
+
+Bảng dưới đây biểu diễn vị từ $P(x, y)$ trên miền hữu hạn: ô ở hàng $x$, cột $y$ bằng 1 khi $P(x, y)$ đúng.
+Đọc sáu mệnh đề bên dưới bằng hình ảnh: "$\forall x \exists y$" là *hàng nào cũng có ô 1*, "$\exists y \forall x$" là *có một cột toàn 1*.
+Bấm một mệnh đề để tô nhân chứng (xanh) hoặc phản ví dụ (đỏ); bấm ô để đổi $P$. Thử tìm một bảng làm $\forall x \exists y$ đúng mà $\exists y \forall x$ sai.
+
+<LuongTuLuoi preset="tong-bang-4" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="vị từ">
+
+Cho tập hợp $D \neq \varnothing$. Một **vị từ** (hàm mệnh đề) trên $D$ là một khẳng định $P(x)$ chứa biến $x$ sao cho với mỗi $a \in D$, $P(a)$ là một mệnh đề.
+$D$ gọi là **miền xác định** (không gian) của vị từ. Tương tự, vị từ hai biến $P(x, y)$ trên $D_1 \times D_2$ cho mệnh đề $P(a, b)$ với mỗi $a \in D_1$, $b \in D_2$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="lượng từ">
+
+Cho vị từ $P(x)$ trên $D$.
+
+- Mệnh đề $\forall x \in D,\ P(x)$ ("với mọi $x$ thuộc $D$, $P(x)$") đúng khi $P(a)$ đúng với **mọi** $a \in D$, và sai khi có **ít nhất một** $a \in D$ làm $P(a)$ sai (một **phản ví dụ**).
+- Mệnh đề $\exists x \in D,\ P(x)$ ("tồn tại $x$ thuộc $D$ sao cho $P(x)$") đúng khi có **ít nhất một** $a \in D$ làm $P(a)$ đúng (một **nhân chứng**), và sai khi $P(a)$ sai với mọi $a \in D$.
+
+Ký hiệu $\exists!\, x,\ P(x)$ nghĩa là "tồn tại **duy nhất** $x$ sao cho $P(x)$".
+Biến đã bị lượng từ ràng buộc gọi là **biến buộc**; mệnh đề chỉ có biến buộc là một mệnh đề thật sự (có chân trị).
+
+</DinhNghia>
+
+Khi $D = \{a_1, \dots, a_n\}$ hữu hạn: $\forall x\, P(x) \equiv P(a_1) \land \dots \land P(a_n)$ và $\exists x\, P(x) \equiv P(a_1) \lor \dots \lor P(a_n)$.
+Lượng từ là "hội/tuyển kéo dài trên cả miền".
+
+<DinhLy tieu_de="phủ định mệnh đề có lượng từ">
+
+$$
+\neg\big(\forall x,\ P(x)\big) \equiv \exists x,\ \neg P(x), \qquad \neg\big(\exists x,\ P(x)\big) \equiv \forall x,\ \neg P(x).
+$$
+
+Với nhiều lượng từ, áp dụng liên tiếp từ trái sang phải: đổi mỗi $\forall$ thành $\exists$, mỗi $\exists$ thành $\forall$, rồi phủ định phần mệnh đề chính.
+Chẳng hạn $\neg\big(\forall x\, \exists y\, P(x, y)\big) \equiv \exists x\, \forall y\, \neg P(x, y)$.
+
+</DinhLy>
+
+<TinhChat tieu_de="thứ tự lượng từ">
+
+1. Hai lượng từ **cùng loại** đổi chỗ được: $\forall x\, \forall y\, P \equiv \forall y\, \forall x\, P$ và $\exists x\, \exists y\, P \equiv \exists y\, \exists x\, P$.
+2. Hai lượng từ **khác loại** nói chung không đổi chỗ được, nhưng luôn có
+   $\exists y\, \forall x\, P(x, y) \Rightarrow \forall x\, \exists y\, P(x, y)$ (chiều ngược lại có thể sai).
+3. Với miền khác rỗng: $\forall x\, P(x) \Rightarrow \exists x\, P(x)$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="lượng từ có điều kiện">
+
+Câu "mọi $x$ có tính chất $A$ đều thoả $P$" viết là $\forall x\, \big(A(x) \to P(x)\big)$; câu "có $x$ có tính chất $A$ thoả $P$" viết là $\exists x\, \big(A(x) \land P(x)\big)$.
+Phủ định: $\neg \forall x\, (A(x) \to P(x)) \equiv \exists x\, (A(x) \land \neg P(x))$ — điều kiện $A$ **giữ nguyên**, chỉ phần kết luận bị phủ định.
+Cách viết gọn $\forall x > 0,\ P(x)$ có phủ định là $\exists x > 0,\ \neg P(x)$.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="xác định chân trị">
+
+Trên $\mathbb{Z}$, xét chân trị: (a) $\forall x,\ x^2 \ge x$; (b) $\exists x,\ x^2 = 2$; (c) $\forall x\, \exists y,\ x + y = 0$; (d) $\exists y\, \forall x,\ x + y = x$; (e) $\exists x\, \forall y,\ x + y = 0$.
+
+**Lời giải.**
+
+- (a) Đúng. Với $x \le 0$: $x^2 \ge 0 \ge x$; với $x \ge 1$: $x^2 = x \cdot x \ge x$.
+- (b) Sai: không có số nguyên nào bình phương bằng 2 (vì $1^2 < 2 < 2^2$ và bình phương của số âm bằng bình phương của số đối).
+- (c) Đúng: với mỗi $x$ chọn $y = -x$ (nhân chứng phụ thuộc $x$).
+- (d) Đúng: $y = 0$ dùng chung cho mọi $x$.
+- (e) Sai: nếu có $x$ như vậy thì với $y = 0$ được $x = 0$, còn với $y = 1$ được $x = -1$, mâu thuẫn.
+
+So sánh (c) và (e): cùng vị từ $x + y = 0$, đổi thứ tự lượng từ thì chân trị đổi.
+
+</ViDu>
+
+<ViDu tieu_de="phủ định định nghĩa giới hạn">
+
+Dãy $(a_n)$ có giới hạn $a$ nếu $\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \in \mathbb{N}:\ n > N \to |a_n - a| < \varepsilon$. Viết mệnh đề "$(a_n)$ không có giới hạn $a$".
+
+**Lời giải.** Đổi lần lượt từng lượng từ, giữ nguyên các điều kiện $\varepsilon > 0$, $N \in \mathbb{N}$, $n \in \mathbb{N}$, rồi phủ định phần chính:
+
+$$
+\exists \varepsilon > 0\ \forall N \in \mathbb{N}\ \exists n \in \mathbb{N}:\ n > N \land |a_n - a| \ge \varepsilon .
+$$
+
+Bằng lời: có một khoảng sai số $\varepsilon$ mà dù đi xa tới đâu cũng còn số hạng nằm ngoài khoảng đó.
+
+</ViDu>
+
+<ViDu tieu_de="lượng từ có điều kiện">
+
+Trên tập số tự nhiên, xét mệnh đề "Mọi số nguyên tố đều lẻ". Viết bằng ký hiệu, xét chân trị và viết phủ định.
+
+**Lời giải.** Với $\varphi(x)$: "$x$ nguyên tố", $\psi(x)$: "$x$ lẻ": $\forall x \in \mathbb{N},\ \varphi(x) \to \psi(x)$.
+Mệnh đề sai vì $x = 2$ là phản ví dụ: $\varphi(2)$ đúng, $\psi(2)$ sai. Phủ định: $\exists x \in \mathbb{N},\ \varphi(x) \land \neg\psi(x)$ — "có một số nguyên tố chẵn", đúng.
+Sửa thành mệnh đề đúng: "Mọi số nguyên tố lớn hơn 2 đều lẻ".
+
+</ViDu>
+
+<ViDu tieu_de="dịch câu có nhiều lượng từ">
+
+Gọi $D$ là tập sinh viên, $T$ là tập môn học, $H(x, m)$: "$x$ đã học môn $m$". Viết: (a) Có môn mà mọi sinh viên đều đã học. (b) Sinh viên nào cũng đã học ít nhất một môn. (c) Không có sinh viên nào học hết mọi môn.
+
+**Lời giải.** (a) $\exists m \in T\ \forall x \in D,\ H(x, m)$. (b) $\forall x \in D\ \exists m \in T,\ H(x, m)$.
+(c) $\neg \exists x \in D\ \forall m \in T,\ H(x, m) \equiv \forall x \in D\ \exists m \in T,\ \neg H(x, m)$: mỗi sinh viên đều còn một môn chưa học.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trên miền $D = \{1, 2, 3, 4\}$, mệnh đề nào **đúng**?
+
+<TracNghiem lua_chon={['∀x, x² < 10', '∃x, x² = 8', '∀x, x là số chẵn', '∃x, x + 1 = 5']} dung={3} />
+
+<LoiGiai>
+
+- $\forall x,\ x^2 < 10$: sai, phản ví dụ $x = 4$ ($16 \ge 10$).
+- $\exists x,\ x^2 = 8$: sai, $x^2 \in \{1, 4, 9, 16\}$.
+- $\forall x$, $x$ chẵn: sai, phản ví dụ $x = 1$.
+- $\exists x,\ x + 1 = 5$: đúng, nhân chứng $x = 4$.
+
+Đáp án: D.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Phủ định của "$\forall x \in \mathbb{R},\ x^2 + 1 > 0$" là gì?
+
+<TracNghiem lua_chon={['∀x ∈ ℝ, x² + 1 < 0', '∃x ∈ ℝ, x² + 1 ≤ 0', '∃x ∈ ℝ, x² + 1 > 0', '∀x ∈ ℝ, x² + 1 ≤ 0']} dung={1} />
+
+<LoiGiai>
+
+Đổi $\forall$ thành $\exists$ và phủ định phần chính: $\neg(x^2 + 1 > 0)$ là $x^2 + 1 \le 0$ (không phải $< 0$: phải tính cả dấu bằng).
+Phủ định là $\exists x \in \mathbb{R},\ x^2 + 1 \le 0$ (mệnh đề này sai, vì mệnh đề gốc đúng). Đáp án: B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $P(x, y)$: "$x < y$" trên $D = \{1, 2, 3\}$. Có bao nhiêu cặp $(x, y) \in D \times D$ làm $P(x, y)$ đúng? Mệnh đề $\forall x\, \exists y\, P(x, y)$ đúng hay sai?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Các cặp $x < y$: $(1,2), (1,3), (2,3)$ — có $3$ cặp.
+
+**Bước 2.** $\forall x\, \exists y,\ x < y$ đòi hỏi mỗi $x$ có một $y$ lớn hơn trong $D$. Với $x = 3$ không có $y \in D$ nào lớn hơn, nên mệnh đề **sai** ($x = 3$ là phản ví dụ).
+Kiểm tra bằng minh hoạ với vị từ "x &lt; y".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $\mathbb{R}$, trong bốn mệnh đề sau có bao nhiêu mệnh đề đúng?
+(1) $\forall x\, \exists y,\ y = x^2$; (2) $\exists y\, \forall x,\ y = x^2$; (3) $\forall y\, \exists x,\ y = x^2$; (4) $\exists x\, \forall y,\ xy = 0$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+- (1) Đúng: với mỗi $x$, chọn $y = x^2$.
+- (2) Sai: nếu có $y$ như vậy thì $y = 0^2 = 0$ và $y = 1^2 = 1$, mâu thuẫn.
+- (3) Sai: với $y = -1$ không có $x$ thực nào thoả $x^2 = -1$.
+- (4) Đúng: $x = 0$ cho $0 \cdot y = 0$ với mọi $y$.
+
+Có $2$ mệnh đề đúng: (1) và (4).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Viết phủ định (đưa dấu phủ định vào trong cùng) của: $\forall x\, \exists y\, \big(x + y > 0 \land xy \le 1\big)$.
+
+<LoiGiai>
+
+**Bước 1.** Đổi lượng từ: $\neg \forall x\, \exists y\, Q \equiv \exists x\, \neg \exists y\, Q \equiv \exists x\, \forall y\, \neg Q$.
+
+**Bước 2.** Phủ định phần chính bằng De Morgan: $\neg(x + y > 0 \land xy \le 1) \equiv x + y \le 0 \lor xy > 1$.
+
+**Kết luận.** $\exists x\, \forall y\, \big(x + y \le 0 \lor xy > 1\big)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Viết bằng ký hiệu và phủ định câu: "Mọi số thực dương đều có căn bậc hai thực". (Gợi ý: dùng lượng từ có điều kiện.)
+
+<LoiGiai>
+
+**Bước 1 (ký hiệu).** "$x$ có căn bậc hai thực" nghĩa là $\exists y \in \mathbb{R},\ y^2 = x$. Câu đã cho:
+
+$$
+\forall x \in \mathbb{R},\ \big(x > 0 \to \exists y \in \mathbb{R},\ y^2 = x\big), \quad\text{viết gọn: } \forall x > 0\ \exists y \in \mathbb{R},\ y^2 = x .
+$$
+
+**Bước 2 (phủ định).** Giữ điều kiện $x > 0$, đổi lượng từ và phủ định phần chính:
+
+$$
+\exists x > 0\ \forall y \in \mathbb{R},\ y^2 \ne x .
+$$
+
+Bằng lời: "Có một số thực dương không có căn bậc hai thực." (Mệnh đề gốc đúng nên phủ định sai.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $D = \{1, 2, 3\}$, có bao nhiêu vị từ $P(x, y)$ (tức bao nhiêu cách điền bảng $3 \times 3$ gồm 0 và 1) làm $\exists y\, \forall x\, P(x, y)$ **sai**?
+
+<DapSo gia_tri="343" />
+
+<LoiGiai>
+
+**Bước 1.** $\exists y\, \forall x\, P(x, y)$ sai nghĩa là **không cột nào** toàn 1.
+
+**Bước 2.** Mỗi cột có 3 ô, có $2^3 = 8$ cách điền, trong đó $1$ cách là toàn 1. Vậy mỗi cột có $7$ cách "không toàn 1".
+
+**Bước 3.** Ba cột điền độc lập: $7^3 = 343$ cách.
+
+**Kiểm tra.** Tổng số bảng là $2^9 = 512$; số bảng có ít nhất một cột toàn 1 là $512 - 343 = 169$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh rằng với mọi vị từ $P(x, y)$: nếu $\exists y\, \forall x\, P(x, y)$ đúng thì $\forall x\, \exists y\, P(x, y)$ đúng. Cho một ví dụ trên $\mathbb{N}$ để thấy chiều ngược lại sai.
+
+<LoiGiai>
+
+**Chứng minh.** Giả sử $\exists y\, \forall x\, P(x, y)$ đúng: có $y_0$ sao cho $P(x, y_0)$ đúng với mọi $x$.
+Lấy $x$ tuỳ ý. Chọn $y = y_0$ thì $P(x, y)$ đúng. Vậy với mọi $x$ đều có $y$ (chính là $y_0$) làm $P(x, y)$ đúng, tức $\forall x\, \exists y\, P(x, y)$.
+
+**Phản ví dụ cho chiều ngược.** Trên $\mathbb{N}$, xét $P(x, y)$: "$y > x$".
+$\forall x\, \exists y,\ y > x$ đúng (chọn $y = x + 1$). Nhưng $\exists y\, \forall x,\ y > x$ sai: nếu có $y$ như vậy thì lấy $x = y$ được $y > y$, vô lý.
+Đây chính là câu "không tồn tại số tự nhiên lớn nhất" trong bài giảng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Hàm $f: \mathbb{R} \to \mathbb{R}$ **liên tục đều** nếu $\forall \varepsilon > 0\ \exists \delta > 0\ \forall x\ \forall y:\ |x - y| < \delta \to |f(x) - f(y)| < \varepsilon$.
+Viết phủ định, rồi chứng minh $f(x) = x^2$ **không** liên tục đều trên $\mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1 (phủ định).** Đổi từng lượng từ, giữ điều kiện $\varepsilon > 0$, $\delta > 0$, phủ định kéo theo $A \to B$ thành $A \land \neg B$:
+
+$$
+\exists \varepsilon > 0\ \forall \delta > 0\ \exists x\ \exists y:\ |x - y| < \delta \land |f(x) - f(y)| \ge \varepsilon .
+$$
+
+**Bước 2 (chọn $\varepsilon$).** Chọn $\varepsilon = 1$. Cần chỉ ra: với mọi $\delta > 0$, có $x, y$ gần nhau hơn $\delta$ mà $|x^2 - y^2| \ge 1$.
+
+**Bước 3 (chọn $x, y$ theo $\delta$).** Cho $\delta > 0$ tuỳ ý. Đặt $y = x + \dfrac{\delta}{2}$ với $x = \dfrac{1}{\delta}$. Khi đó $|x - y| = \dfrac{\delta}{2} < \delta$ và
+
+$$
+|y^2 - x^2| = (y - x)(y + x) = \frac{\delta}{2}\left(\frac{2}{\delta} + \frac{\delta}{2}\right) = 1 + \frac{\delta^2}{4} \ge 1 .
+$$
+
+**Kết luận.** Mệnh đề phủ định đúng với $\varepsilon = 1$, nên $x^2$ không liên tục đều trên $\mathbb{R}$. Ý nghĩa: đồ thị càng xa gốc càng dốc,
+không có một $\delta$ nào dùng chung cho mọi vị trí — đúng như sự khác biệt giữa $\forall x\, \exists \delta$ (liên tục) và $\exists \delta\, \forall x$ (liên tục đều).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="phủ định lượng từ mà không phủ định phần chính">
+
+"$\neg \forall x,\ x > 0$" là $\exists x,\ x \le 0$, không phải $\exists x,\ x > 0$. Hai bước luôn đi cùng nhau: đổi lượng từ **và** phủ định mệnh đề bên trong.
+
+</SaiLam>
+
+<SaiLam tieu_de="phủ định cả điều kiện của lượng từ">
+
+Phủ định của $\forall x > 0,\ P(x)$ là $\exists x > 0,\ \neg P(x)$, **không** phải $\exists x \le 0,\ \neg P(x)$. Điều kiện "$x > 0$" chỉ khoanh miền xét, không bị phủ định
+(vì $\forall x\,(x > 0 \to P(x))$ có phủ định $\exists x\,(x > 0 \land \neg P(x))$).
+
+</SaiLam>
+
+<SaiLam tieu_de="tự ý đổi thứ tự ∀ và ∃">
+
+$\forall x\, \exists y$ cho phép $y$ **phụ thuộc** $x$; $\exists y\, \forall x$ đòi một $y$ dùng chung. Đổi chỗ có thể biến mệnh đề đúng thành sai (Ví dụ 1, câu c và e).
+
+</SaiLam>
+
+<SaiLam tieu_de="chứng minh mệnh đề ∀ bằng vài ví dụ">
+
+Kiểm tra $P(1), P(2), \dots, P(100)$ đều đúng không chứng minh được $\forall n,\ P(n)$ (xem $n^2 + n + 41$ ở bài <LienKetBai id="cau-truc-roi-rac/logic/quy-nap" />).
+Ngược lại, **một** phản ví dụ đủ bác bỏ mệnh đề $\forall$, và **một** nhân chứng đủ chứng minh mệnh đề $\exists$.
+
+</SaiLam>
