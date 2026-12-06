@@ -1,0 +1,340 @@
+---
+mo_ta: Hàm liên tục tại một điểm, liên tục một phía, trên khoảng và đoạn; phép toán và hàm hợp; tính liên tục của hàm sơ cấp; phân loại điểm gián đoạn; tìm tham số để hàm ghép liên tục.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương III, §2 Hàm số liên tục (tr. 108–110)"
+cap_nhat: 2026-12-06
+---
+
+import HamGhepThamSo from '../../../../components/tuong-tac/giai-tich-1/HamGhepThamSo.astro';
+
+## Trực giác
+
+Một hàm liên tục là hàm mà ta vẽ được đồ thị **không nhấc bút**. Nói chặt chẽ hơn về một điểm $x_0$: khi $x$ tiến
+tới $x_0$, giá trị $f(x)$ phải tiến tới **đúng** giá trị $f(x_0)$. Không có lỗ hổng, không có bước nhảy, không dao động.
+
+Bài trước, giới hạn cố tình **bỏ qua** giá trị $f(x_0)$. Liên tục là lúc ta ghép hai thứ lại: giới hạn tồn tại, giá trị
+tồn tại, và hai số đó bằng nhau. Đề thi của học phần hay hỏi dạng: hàm được cho bằng hai biểu thức ghép tại một điểm,
+có chứa tham số $m$; tìm $m$ để hàm liên tục (rồi khả vi, ở chương sau) tại điểm nối.
+
+## Minh hoạ tương tác
+
+Chọn một hàm ghép lấy từ đề thi, rồi kéo thanh $m$. Hai chấm rỗng là giới hạn trái và giới hạn phải tại điểm nối,
+chấm đặc là $f(x_0)$. Hàm liên tục khi cả ba chấm trùng nhau; nút "Đặt m làm f liên tục" đưa $m$ về giá trị đúng.
+Bật "Xét đạo hàm một phía" để xem trước nội dung chương 4: hai đoạn màu là hệ số góc từ hai phía.
+
+<HamGhepThamSo preset="ck23" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="liên tục tại một điểm">
+
+Cho $f$ xác định trên một khoảng chứa $x_0$. Hàm $f$ **liên tục tại** $x_0$ nếu
+$$\lim_{x\to x_0} f(x) = f(x_0).$$
+Viết bằng ngôn ngữ $\varepsilon$–$\delta$: $\forall\varepsilon > 0\ \exists\delta > 0:\ |x - x_0| < \delta \Rightarrow |f(x) - f(x_0)| < \varepsilon$.
+Nếu $f$ không liên tục tại $x_0$ thì ta nói $f$ **gián đoạn** tại $x_0$.
+
+</DinhNghia>
+
+Định nghĩa gói ba điều kiện: (1) $f(x_0)$ xác định; (2) $\lim_{x\to x_0} f(x)$ tồn tại hữu hạn; (3) hai số đó bằng nhau.
+So với định nghĩa giới hạn, ở đây không còn điều kiện $x \ne x_0$, vì tại $x = x_0$ bất đẳng thức hiển nhiên đúng.
+
+<DinhNghia tieu_de="liên tục một phía, trên khoảng, trên đoạn">
+
+- $f$ **liên tục bên phải** tại $x_0$ nếu $\lim_{x\to x_0^+} f(x) = f(x_0)$; **bên trái** nếu $\lim_{x\to x_0^-} f(x) = f(x_0)$.
+- $f$ liên tục **trên khoảng** $(a; b)$ nếu liên tục tại mọi điểm của khoảng đó.
+- $f$ liên tục **trên đoạn** $[a; b]$ nếu liên tục trên $(a; b)$, liên tục bên phải tại $a$ và bên trái tại $b$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="liên tục bằng hai phía">
+
+$f$ liên tục tại $x_0$ khi và chỉ khi
+$$\lim_{x\to x_0^-} f(x) = \lim_{x\to x_0^+} f(x) = f(x_0).$$
+Đây là công cụ chính để xét hàm ghép tại điểm nối.
+
+</TinhChat>
+
+<DinhLy tieu_de="phép toán và hàm hợp">
+
+- Nếu $f$, $g$ liên tục tại $x_0$ thì $f \pm g$, $fg$, $kf$ liên tục tại $x_0$, và $\frac fg$ liên tục tại $x_0$ khi $g(x_0) \ne 0$.
+- Nếu $f$ liên tục tại $x_0$ và $g$ liên tục tại $f(x_0)$ thì $g \circ f$ liên tục tại $x_0$. Hệ quả: $\lim_{x\to x_0} g(f(x)) = g\big(\lim_{x\to x_0} f(x)\big)$, tức được "đưa giới hạn vào trong" một hàm liên tục.
+
+</DinhLy>
+
+<DinhLy tieu_de="hàm sơ cấp">
+
+Các hàm sơ cấp cơ bản (đa thức, luỹ thừa, mũ, logarit, lượng giác, lượng giác ngược) liên tục **trên tập xác định** của chúng.
+Do đó mọi hàm sơ cấp (tạo từ chúng bằng phép toán và phép hợp) liên tục tại mọi điểm thuộc tập xác định.
+
+</DinhLy>
+
+<DinhNghia tieu_de="phân loại điểm gián đoạn">
+
+Giả sử $f$ gián đoạn tại $x_0$ (hoặc không xác định tại $x_0$ nhưng xác định hai bên).
+
+- **Gián đoạn khử được**: $\lim_{x\to x_0} f(x)$ tồn tại hữu hạn nhưng khác $f(x_0)$ hoặc $f(x_0)$ không xác định. Định nghĩa lại $f(x_0)$ bằng giới hạn đó thì hàm thành liên tục.
+- **Gián đoạn loại một**: hai giới hạn một phía đều tồn tại hữu hạn nhưng khác nhau. Hiệu của chúng là **bước nhảy**.
+- **Gián đoạn loại hai**: ít nhất một giới hạn một phía không tồn tại hoặc bằng vô cực.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="khử một lỗ hổng">
+
+Cho $f(x) = \dfrac{x^2 - 9}{x - 3}$ với $x \ne 3$ và $f(3) = k$. Tìm $k$ để $f$ liên tục tại $3$.
+
+Với $x \ne 3$, $f(x) = x + 3$, nên $\lim_{x\to3} f(x) = 6$. Hàm liên tục tại $3$ khi và chỉ khi $k = 6$.
+Với $k \ne 6$, $x = 3$ là điểm gián đoạn khử được.
+
+</ViDu>
+
+<ViDu tieu_de="bước nhảy">
+
+Hàm dấu $\operatorname{sgn} x$ ($-1$ khi $x < 0$, $0$ khi $x = 0$, $1$ khi $x > 0$) có giới hạn trái $-1$ và giới hạn phải $1$ tại $0$.
+Đây là gián đoạn loại một, bước nhảy bằng $2$. Dù đặt $\operatorname{sgn} 0$ bằng số nào, hàm vẫn gián đoạn.
+
+</ViDu>
+
+<ViDu tieu_de="gián đoạn loại hai">
+
+- $f(x) = \dfrac1x$ (với $f(0)$ tuỳ ý): $\lim_{x\to0^+} f(x) = +\infty$, nên $0$ là điểm gián đoạn loại hai.
+- $f(x) = \sin\dfrac1x$: hai giới hạn một phía tại $0$ đều không tồn tại (bài 3.1), gián đoạn loại hai.
+- Ngược lại, $g(x) = x\sin\dfrac1x$ với $g(0) = 0$ liên tục tại $0$, vì $|g(x)| \le |x| \to 0 = g(0)$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm ghép có tham số, theo đề thi">
+
+Cho $f(x) = (x-3)^2$ khi $x \ge 3$ và $f(x) = 2m + 1$ khi $x < 3$. Tìm $m$ để $f$ liên tục tại $3$.
+
+Ta có $f(3) = 0$, $\lim_{x\to3^+} f(x) = 0$, $\lim_{x\to3^-} f(x) = 2m + 1$. Liên tục khi $2m + 1 = 0$, tức $m = -\frac12$.
+Đây là câu 4a đề cuối kỳ 2023–2024, cũng là hàm mặc định trong minh hoạ.
+
+</ViDu>
+
+<ViDu tieu_de="dùng tính liên tục để tính giới hạn">
+
+$\displaystyle\lim_{x\to0} e^{\frac{\sin x}{x}}$: hàm mũ liên tục nên giới hạn bằng $e^{\lim \frac{\sin x}{x}} = e^1 = e$.
+Tương tự $\displaystyle\lim_{x\to1}\ln\frac{x^2 - 1}{x - 1} = \ln\lim_{x\to1}(x+1) = \ln 2$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm nào sau đây **liên tục** tại $x = 0$ (mỗi hàm được gán giá trị $0$ tại $x = 0$)?
+
+<TracNghiem lua_chon={["f(x) = |x|/x", "f(x) = x·sin(1/x)", "f(x) = 1/x", "f(x) = sin(1/x)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{|x|}{x}$ có hai giới hạn một phía $-1$ và $1$: gián đoạn loại một.
+
+**Bước 2.** $\frac1x$ tiến ra vô cực, $\sin\frac1x$ dao động: cả hai gián đoạn loại hai.
+
+**Bước 3.** $\left|x\sin\frac1x\right| \le |x| \to 0$, nên theo nguyên lý kẹp $\lim_{x\to0} x\sin\frac1x = 0 = f(0)$: liên tục.
+
+**Kết luận.** Chỉ có $x\sin\frac1x$ liên tục tại $0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f(x) = \dfrac{x^2 - 4}{x - 2}$ khi $x \ne 2$ và $f(2) = k$. Tìm $k$ để $f$ liên tục tại $x = 2$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Với $x \ne 2$: $f(x) = \dfrac{(x-2)(x+2)}{x-2} = x + 2$.
+
+**Bước 2.** $\lim_{x\to2} f(x) = 4$.
+
+**Bước 3.** $f$ liên tục tại $2$ khi $f(2) = \lim_{x\to2} f(x)$, tức $k = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f(x) = \dfrac{\sin 3x}{x}$ khi $x \ne 0$ và $f(0) = a$. Tìm $a$ để $f$ liên tục trên $\mathbb R$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Với $x \ne 0$, $f$ là thương của hai hàm liên tục với mẫu khác $0$, nên liên tục. Chỉ còn phải xét $x = 0$.
+
+**Bước 2.** $\sin 3x \sim 3x$ khi $x \to 0$, nên $\lim_{x\to0}\dfrac{\sin 3x}{x} = 3$.
+
+**Kết luận.** $f$ liên tục trên $\mathbb R$ khi và chỉ khi $a = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Điểm $x = 1$ là điểm gián đoạn loại gì của $f(x) = \dfrac{x^2 - 1}{|x - 1|}$?
+
+<TracNghiem lua_chon={["Khử được", "Loại một (bước nhảy)", "Loại hai"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (bên phải).** Khi $x > 1$: $|x - 1| = x - 1$, nên $f(x) = x + 1 \to 2$.
+
+**Bước 2 (bên trái).** Khi $x < 1$: $|x-1| = 1 - x$, nên $f(x) = -(x + 1) \to -2$.
+
+**Bước 3.** Hai giới hạn một phía hữu hạn và khác nhau: gián đoạn loại một, bước nhảy $2 - (-2) = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm $a$ để hàm $f(x) = x^2 + ax$ (khi $x < 2$), $f(x) = 3x - a$ (khi $x \ge 2$) liên tục trên $\mathbb R$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** Trên $(-\infty; 2)$ và $(2; +\infty)$, $f$ là đa thức nên liên tục. Chỉ xét $x = 2$.
+
+**Bước 2.** $f(2) = 6 - a = \lim_{x\to2^+} f(x)$; $\lim_{x\to2^-} f(x) = 4 + 2a$.
+
+**Bước 3.** Liên tục khi $4 + 2a = 6 - a$, tức $3a = 2$, $a = \dfrac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x) = \dfrac{\ln(1 + 4x)}{2x}$ khi $x \ne 0$ và $f(0) = m^2 + 2$. Tìm $m$ để $f$ liên tục tại $0$. (Đây là bước đầu của câu 4b đề giữa kỳ 2026–2027: muốn khả vi thì trước hết phải liên tục.)
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $\ln(1 + 4x) \sim 4x$ khi $x \to 0$, nên $\lim_{x\to0} f(x) = \lim\dfrac{4x}{2x} = 2$.
+
+**Bước 2.** Liên tục tại $0$ khi $f(0) = 2$, tức $m^2 + 2 = 2$, $m^2 = 0$.
+
+**Kết luận.** $m = 0$. Trong minh hoạ, chọn hàm của đề giữa kỳ 2026–2027 để thấy chỉ $m = 0$ làm chấm đặc trùng hai chấm rỗng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm $a$, $b$ để hàm sau liên tục trên $\mathbb R$:
+$$f(x) = \begin{cases} \dfrac{\sin ax}{x}, & x < 0,\\ 2, & x = 0,\\ b + x^2, & x > 0.\end{cases}$$
+
+<LoiGiai>
+
+**Bước 1.** Với $x \ne 0$, mỗi biểu thức là hàm liên tục (với $x < 0$ mẫu khác $0$). Chỉ xét $x = 0$, nơi $f(0) = 2$.
+
+**Bước 2 (bên phải).** $\lim_{x\to0^+}(b + x^2) = b$. Cần $b = 2$.
+
+**Bước 3 (bên trái).** Nếu $a \ne 0$ thì $\sin ax \sim ax$, nên $\lim_{x\to0^-}\dfrac{\sin ax}{x} = a$; nếu $a = 0$ thì biểu thức bằng $0$. Cần giới hạn này bằng $2$, nên $a = 2$.
+
+**Kết luận.** $a = 2$, $b = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm và phân loại các điểm gián đoạn của $f(x) = \dfrac{x - 1}{x^2 - 3x + 2}$.
+
+<LoiGiai>
+
+**Bước 1.** $x^2 - 3x + 2 = (x-1)(x-2)$, nên $f$ xác định khi $x \ne 1$, $x \ne 2$. Là hàm sơ cấp, $f$ liên tục trên tập xác định; chỉ cần xét $x = 1$ và $x = 2$.
+
+**Bước 2 ($x = 1$).** Với $x \ne 1, 2$: $f(x) = \dfrac{1}{x - 2}$, nên $\lim_{x\to1} f(x) = -1$ hữu hạn. Đây là gián đoạn khử được (đặt $f(1) = -1$).
+
+**Bước 3 ($x = 2$).** $\lim_{x\to2^+}\dfrac{1}{x-2} = +\infty$: gián đoạn loại hai.
+
+**Kết luận.** $x = 1$ khử được, $x = 2$ loại hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f(x) = x$ khi $x$ hữu tỷ và $f(x) = 0$ khi $x$ vô tỷ. Chứng minh $f$ liên tục tại $0$ và gián đoạn tại mọi $x_0 \ne 0$.
+
+<LoiGiai>
+
+**Bước 1 (tại $0$).** Với mọi $x$: $|f(x) - f(0)| = |f(x)| \le |x|$. Cho $\varepsilon > 0$, chọn $\delta = \varepsilon$: khi $|x| < \delta$ thì $|f(x) - 0| < \varepsilon$. Vậy $f$ liên tục tại $0$.
+
+**Bước 2 (tại $x_0 \ne 0$, dãy hữu tỷ).** Vì $\mathbb Q$ trù mật trong $\mathbb R$, có dãy số hữu tỷ $r_n \to x_0$. Khi đó $f(r_n) = r_n \to x_0$.
+
+**Bước 3 (dãy vô tỷ).** Cũng có dãy số vô tỷ $s_n \to x_0$ (ví dụ $s_n = r_n + \frac{\sqrt2}{n}$, với $r_n$ hữu tỷ). Khi đó $f(s_n) = 0 \to 0$.
+
+**Bước 4.** Hai dãy cùng tiến tới $x_0$ nhưng $f$ trên đó tiến tới $x_0 \ne 0$ và $0$. Theo tiêu chuẩn Heine, $\lim_{x\to x_0} f(x)$ không tồn tại, nên $f$ gián đoạn tại $x_0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f(x) = \displaystyle\lim_{n\to\infty}\frac{x^{2n}}{1 + x^{2n}}$. Tìm biểu thức của $f$, rồi tìm và phân loại các điểm gián đoạn.
+
+<LoiGiai>
+
+**Bước 1 ($|x| < 1$).** $x^{2n} = (x^2)^n \to 0$ vì $0 \le x^2 < 1$. Do đó $f(x) = \frac{0}{1+0} = 0$.
+
+**Bước 2 ($|x| = 1$).** $x^{2n} = 1$ với mọi $n$, nên $f(x) = \frac12$.
+
+**Bước 3 ($|x| > 1$).** Chia tử và mẫu cho $x^{2n}$: $\dfrac{1}{x^{-2n} + 1} \to 1$, vì $x^{-2n} = (1/x^2)^n \to 0$.
+
+**Bước 4 (gián đoạn).** $f$ là hằng số trên từng khoảng $(-\infty; -1)$, $(-1; 1)$, $(1; +\infty)$ nên liên tục trên đó. Tại $x = 1$: giới hạn trái $0$, giới hạn phải $1$; tại $x = -1$: giới hạn trái $1$, giới hạn phải $0$.
+
+**Kết luận.** $f$ gián đoạn loại một tại $x = \pm1$ (bước nhảy $1$), liên tục ở mọi điểm khác. Giới hạn của một dãy hàm liên tục có thể không liên tục; chương 6 sẽ trở lại hiện tượng này.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chỉ so hai giới hạn một phía">
+
+Hai giới hạn một phía bằng nhau mới chỉ cho biết **giới hạn tồn tại**. Liên tục còn cần giới hạn đó bằng **$f(x_0)$**. Ví dụ $f(x) = \frac{x^2 - 9}{x - 3}$, $f(3) = 0$ có giới hạn $6$ nhưng không liên tục tại $3$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy nhầm biểu thức tại điểm nối">
+
+Với $f(x) = (x-3)^2$ khi $x \ge 3$ và $2m + 1$ khi $x < 3$, giá trị $f(3)$ lấy theo nhánh có dấu "$\ge$", tức $f(3) = 0$, không phải $2m+1$. Viết rõ $f(x_0)$ trước khi so sánh.
+
+</SaiLam>
+
+<SaiLam tieu_de="hàm sơ cấp liên tục ở mọi nơi">
+
+Hàm sơ cấp chỉ liên tục **trên tập xác định**. $\frac1x$ không liên tục tại $0$ vì không xác định ở đó; $\tan x$ gián đoạn tại $\frac\pi2 + k\pi$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra các nhánh khi xét liên tục trên R">
+
+"Liên tục trên $\mathbb R$" đòi hỏi mỗi nhánh liên tục trên miền của nó **và** liên tục tại mọi điểm nối. Nhánh $\frac{\sin ax}{x}$ chỉ là hàm liên tục khi không chứa điểm $x = 0$.
+
+</SaiLam>

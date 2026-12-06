@@ -1,0 +1,25 @@
+---
+de_thi: giai-tich-1/ck-2023-2024-hk1-01
+so_cau: 4
+y: a
+bai: [giai-tich-1/gioi-han/lien-tuc]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho hàm số
+$$f(x) = \begin{cases} (x - 3)^2, & x \ge 3, \\ 2m + 1, & x < 3. \end{cases}$$
+
+Tìm $m$ sao cho hàm số $f$ liên tục tại $x_0 = 3$.
+
+<LoiGiai>
+
+**Bước 1 (giá trị tại điểm).** $f(3) = (3-3)^2 = 0$.
+
+**Bước 2 (hai giới hạn một phía).** Bên phải: $\lim_{x\to3^+} f(x) = \lim_{x\to3^+}(x-3)^2 = 0$. Bên trái: $f(x) = 2m+1$ là hằng số nên $\lim_{x\to3^-}f(x) = 2m+1$.
+
+**Bước 3.** $f$ liên tục tại $3$ khi và chỉ khi $\lim_{x\to3^-}f(x) = \lim_{x\to3^+}f(x) = f(3)$, tức $2m + 1 = 0$.
+
+**Kết luận.** $m = -\dfrac12$. Với $m \ne -\frac12$, $x = 3$ là điểm gián đoạn loại một (bước nhảy $|2m+1|$).
+
+</LoiGiai>
