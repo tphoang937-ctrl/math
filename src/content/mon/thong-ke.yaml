@@ -1,9 +1,9 @@
-# Lộ trình môn Toán thống kê (do nhánh nội dung Xác suất thống kê sở hữu).
-# Thứ tự trong file là thứ tự học, đi từ dễ tới khó. Giữ nguyên các id đã có
+# Lộ trình môn Toán thống kê. Đề cương chi tiết: src/content/bai/thong-ke/DE-CUONG.md.
+# Thứ tự trong file là thứ tự học, đi từ dễ tới khó. Giữ nguyên các id đang được tham chiếu
 # (toan-cho-ml tham chiếu thong-ke-mo-ta/mau-thong-ke-mo-ta và uoc-luong/hop-ly-cuc-dai).
 ten: Toán thống kê
 ten_ngan: Thống kê
-mo_ta: Mẫu và thống kê mô tả, phân phối mẫu, ước lượng tham số, kiểm định giả thuyết, tương quan và hồi quy tuyến tính đơn.
+mo_ta: Thống kê mô tả, phân phối mẫu, ước lượng, kiểm định giả thuyết (t một mẫu, theo cặp, hai mẫu độc lập, ANOVA, tỉ lệ, khi bình phương, phi tham số), tương quan và hồi quy, đọc bảng kết quả SPSS.
 thu_tu: 6
 nhom: xac-suat-thong-ke
 chuong:
@@ -21,14 +21,33 @@ chuong:
       - { id: khoang-tin-cay, ten: Khoảng tin cậy, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/uoc-luong-diem, xac-suat/dinh-ly-gioi-han/dinh-ly-gioi-han-trung-tam, thong-ke/thong-ke-mo-ta/phan-phoi-mau] }
       - { id: hop-ly-cuc-dai, ten: Ước lượng hợp lý cực đại, do_kho: 3, tien_quyet: [thong-ke/uoc-luong/uoc-luong-diem, giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
   - id: kiem-dinh
-    ten: Kiểm định giả thuyết
+    ten: Kiểm định giả thuyết một mẫu
     do_kho: 2
     bai:
-      - { id: kiem-dinh-gia-thuyet, ten: Kiểm định giả thuyết về trung bình và tỉ lệ, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/khoang-tin-cay] }
-      - { id: so-sanh-hai-mau, ten: So sánh hai trung bình và hai tỉ lệ, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet] }
-      - { id: kiem-dinh-chi-binh-phuong, ten: Kiểm định khi bình phương, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet] }
+      - { id: kiem-dinh-gia-thuyet, ten: Bài toán kiểm định – p-value, sai lầm loại I và loại II, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/khoang-tin-cay] }
+      - { id: kiem-dinh-trung-binh, ten: Kiểm định trung bình một mẫu (One-Sample T Test), do_kho: 2, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet, thong-ke/thong-ke-mo-ta/phan-phoi-mau] }
+      - { id: kiem-dinh-ti-le, ten: Kiểm định tỉ lệ (Binomial Test), do_kho: 2, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet, xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc] }
+  - id: so-sanh-trung-binh
+    ten: So sánh các trung bình
+    do_kho: 3
+    bai:
+      - { id: t-theo-cap, ten: So sánh hai trung bình theo cặp (Paired-Samples T Test), do_kho: 2, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-trung-binh] }
+      - { id: so-sanh-hai-mau, ten: So sánh hai trung bình độc lập – Levene và kiểm định t, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-trung-binh, thong-ke/so-sanh-trung-binh/t-theo-cap] }
+      - { id: anova-mot-nhan-to, ten: Phân tích phương sai một nhân tố (ANOVA) và so sánh bội Tukey, do_kho: 3, tien_quyet: [thong-ke/so-sanh-trung-binh/so-sanh-hai-mau] }
+  - id: dinh-tinh-phi-tham-so
+    ten: Dữ liệu định tính và phương pháp phi tham số
+    do_kho: 3
+    bai:
+      - { id: so-sanh-hai-ti-le, ten: So sánh hai tỉ lệ, do_kho: 2, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-ti-le, thong-ke/so-sanh-trung-binh/so-sanh-hai-mau] }
+      - { id: kiem-dinh-chi-binh-phuong, ten: Kiểm định khi bình phương – bảng chéo và tính độc lập, do_kho: 3, tien_quyet: [thong-ke/dinh-tinh-phi-tham-so/so-sanh-hai-ti-le, thong-ke/thong-ke-mo-ta/phan-phoi-mau] }
+      - { id: kiem-dinh-phi-tham-so, ten: Kiểm định phân phối chuẩn và kiểm định phi tham số, do_kho: 3, tien_quyet: [thong-ke/so-sanh-trung-binh/anova-mot-nhan-to, thong-ke/so-sanh-trung-binh/t-theo-cap] }
   - id: hoi-quy
     ten: Tương quan và hồi quy
     do_kho: 3
     bai:
-      - { id: hoi-quy-tuyen-tinh, ten: Tương quan và hồi quy tuyến tính đơn, do_kho: 2, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-gia-thuyet, xac-suat/vecto-ngau-nhien/hiep-phuong-sai] }
+      - { id: hoi-quy-tuyen-tinh, ten: Tương quan và hồi quy tuyến tính đơn, do_kho: 3, tien_quyet: [thong-ke/kiem-dinh/kiem-dinh-trung-binh, xac-suat/vecto-ngau-nhien/hiep-phuong-sai] }
+  - id: tong-hop-spss
+    ten: Tổng hợp – đọc bảng SPSS và chọn phép kiểm định
+    do_kho: 3
+    bai:
+      - { id: chon-phep-kiem-dinh, ten: Chọn phép kiểm định và trình bày lời giải từ bảng SPSS, do_kho: 3, tien_quyet: [thong-ke/dinh-tinh-phi-tham-so/kiem-dinh-chi-binh-phuong, thong-ke/dinh-tinh-phi-tham-so/kiem-dinh-phi-tham-so, thong-ke/kiem-dinh/kiem-dinh-ti-le] }
