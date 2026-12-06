@@ -45,7 +45,7 @@ export default function DemAnhXa({
 
   const soHang = soHangToanAnh(m, n);
   const ctToan = `${soHang.map((s, i) => (i === 0 ? String(s.giaTri) : `${s.i % 2 ? "−" : "+"} ${Math.abs(s.giaTri)}`)).join(" ")} = ${tk.toan}`;
-  const giaiThua = (k: number) => (k <= 1 ? 1 : k * giaiThua(k - 1));
+  const giaiThua = (k: number): number => (k <= 1 ? 1 : k * giaiThua(k - 1));
 
   const controls = (
     <div class="ctrr-hang">
