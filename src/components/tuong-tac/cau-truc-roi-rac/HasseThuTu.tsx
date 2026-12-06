@@ -55,11 +55,11 @@ export default function HasseThuTu({
   const [src, setSrc] = useState(phan_tu ?? MAU[thu_tu]);
   const inputId = useId();
   const t = THU_TU.find((x) => x.id === id)!;
-  const doc = useMemo(() => docPhanTu(src, t.kieu), [src, t.kieu]);
+  const doc = useMemo(() => docPhanTu(src, t.kieu, t.id), [src, t.kieu, t.id]);
   const oNhap = useRef<HTMLInputElement>(null);
-  // gõ dở tập A: giữ tập hợp lệ gần nhất (biểu đồ không mất, trang không nhảy)
-  const giu = useHopLeGanNhat(doc.ds ? { ds: doc.ds, kieu: t.kieu } : null);
-  const hl = giu.giaTri && giu.giaTri.kieu === t.kieu ? giu.giaTri.ds : null;
+  // gõ dở tập A: giữ tập hợp lệ gần nhất (biểu đồ không mất, trang không nhảy); tập đó phải hợp lệ cho đúng quan hệ đang chọn
+  const giu = useHopLeGanNhat(doc.ds ? { ds: doc.ds, kieu: t.kieu, id: t.id } : null);
+  const hl = giu.giaTri && giu.giaTri.kieu === t.kieu && giu.giaTri.id === t.id ? giu.giaTri.ds : null;
   const dangCho = giu.dangCho;
 
   const doiThuTu = (v: ThuTu["id"]) => {
