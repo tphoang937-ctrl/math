@@ -25,3 +25,13 @@
 .cst-o { width: 26px; height: 26px; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); }
 .cst-o.cst-dung { background: var(--chinh); border-color: var(--chinh); }
 .cst-dau { text-align: center; font-weight: 700; }
+.cst-the { padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-variant-numeric: tabular-nums; border: 1px solid var(--vien); }
+.cst-the.cst-dung { color: var(--tot); border-color: color-mix(in srgb, var(--tot) 40%, transparent); }
+.cst-the.cst-sai { color: #fff; background: var(--xau); border-color: var(--xau); font-weight: 700; }
+.cst-domino-hang { width: 100%; max-width: 560px; display: block; margin: 0 auto; }
+.cst-domino rect { fill: var(--nen-hop); stroke: var(--chu); stroke-width: 1.5; }
+.cst-domino { transition: transform 0.25s ease-in; }
+.cst-domino.cst-do rect { fill: var(--chinh); stroke: var(--chinh); }
+.cst-so { font-size: 11px; fill: var(--chu-nhat); }
+.cst-gay { font-size: 14px; fill: var(--xau); }
+@media (prefers-reduced-motion: reduce) { .cst-domino { transition: none; } }
