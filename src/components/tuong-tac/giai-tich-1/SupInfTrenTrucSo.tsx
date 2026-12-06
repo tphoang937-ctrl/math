@@ -2,7 +2,7 @@ import { useMemo, useState, useEffect } from 'preact/hooks';
 import { Plot, Point, Segment, HBand, Label, DraggablePoint, Slider, Select, Toggle, Demo } from '../core';
 import { compileFn } from '../../../lib/expr';
 import { fmt } from '../../../lib/math/format';
-import { DAY_MAU, soHang, laChanTren, laChanDuoi, phanTuVuot, phanTuDuoi } from './lib/day-so';
+import { DAY_MAU, soHang, timChiSo } from './lib/day-so';
 import { chiSoDuoi } from './lib/hien-thi';
 
 type CheDo = 'tren' | 'duoi';
@@ -33,9 +33,13 @@ export default function SupInfTrenTrucSo({ preset = 'mu-2', presets }: { preset?
   }, [id, mode]);
 
   const tren = mode === 'tren';
-  const laChan = tren ? laChanTren(v, M) : laChanDuoi(v, M);
-  const viPham = tren ? phanTuVuot(v, M) : phanTuDuoi(v, M);
-  const gan = tren ? phanTuVuot(v, M - eps) : phanTuDuoi(v, M + eps);
+  // Kết luận dựa trên sup/inf đúng của dãy (không chỉ trên các số hạng đã vẽ): M là chặn trên ⇔ M ≥ sup A;
+  // có số hạng > M − ε ⇔ M − ε < sup A. Chỉ số minh hoạ được tìm trên chính dãy, có thể nằm ngoài phần đã vẽ.
+  const tol = 1e-12 * Math.max(1, Math.abs(D.sup), Math.abs(D.inf));
+  const laChan = tren ? M >= D.sup - tol : M <= D.inf + tol;
+  const viPham = laChan ? null : timChiSo(a, tren ? (x) => x > M : (x) => x < M);
+  const coGan = laChan && (tren ? M - eps < D.sup : M + eps > D.inf);
+  const gan = coGan ? timChiSo(a, tren ? (x) => x > M - eps : (x) => x < M + eps) : null;
   const ten = tren ? 'chặn trên' : 'chặn dưới';
   const kyHieu = tren ? 'M' : 'm';
 
@@ -63,13 +67,15 @@ export default function SupInfTrenTrucSo({ preset = 'mu-2', presets }: { preset?
         <>
           <p class={laChan ? 'tt-ok' : 'tt-bad'}>
             {laChan
-              ? `${kyHieu} = ${fmt(M, 4)} là một ${ten} của A: mọi số hạng đều ${tren ? '≤' : '≥'} ${kyHieu} (kiểm tra ${N} số hạng đầu).`
-              : `${kyHieu} = ${fmt(M, 4)} không phải ${ten}: a${chiSoDuoi(viPham!)} = ${fmt(v[viPham! - 1]!, 4)} ${tren ? '>' : '<'} ${kyHieu}.`}
+              ? `${kyHieu} = ${fmt(M, 4)} là một ${ten} của A: mọi số hạng đều ${tren ? '≤' : '≥'} ${kyHieu}.`
+              : viPham
+                ? `${kyHieu} = ${fmt(M, 4)} không phải ${ten}: a${chiSoDuoi(viPham)} = ${fmt(a(viPham), 6)} ${tren ? '>' : '<'} ${kyHieu}.`
+                : `${kyHieu} = ${fmt(M, 4)} không phải ${ten}: có số hạng ${tren ? 'vượt' : 'nhỏ hơn'} ${kyHieu}, nhưng ở chỉ số rất lớn (n > 100 000).`}
           </p>
           {laChan && (
-            <p class={gan ? 'tt-ok' : 'tt-bad'}>
-              {gan
-                ? `Với ε = ${fmt(eps)} có a${chiSoDuoi(gan)} = ${fmt(v[gan - 1]!, 4)} ${tren ? '> M − ε' : '< m + ε'} = ${fmt(tren ? M - eps : M + eps, 4)}: không ${tren ? 'hạ M xuống' : 'nâng m lên'} quá ε được.`
+            <p class={coGan ? 'tt-ok' : 'tt-bad'}>
+              {coGan
+                ? `Với ε = ${fmt(eps)} có ${gan ? `a${chiSoDuoi(gan)} = ${fmt(a(gan), 6)}` : 'số hạng (chỉ số n > 100 000)'} ${tren ? '> M − ε' : '< m + ε'} = ${fmt(tren ? M - eps : M + eps, 4)}${gan && gan > N ? ' (ngoài phần đã vẽ)' : ''}: không ${tren ? 'hạ M xuống' : 'nâng m lên'} quá ε được.`
                 : `Không có số hạng nào ${tren ? 'lớn hơn M − ε' : 'nhỏ hơn m + ε'} = ${fmt(tren ? M - eps : M + eps, 4)}: ${kyHieu} chưa phải cận ${tren ? 'trên' : 'dưới'} đúng (còn ${ten} ${tren ? 'nhỏ' : 'lớn'} hơn).`}
             </p>
           )}
@@ -87,7 +93,7 @@ export default function SupInfTrenTrucSo({ preset = 'mu-2', presets }: { preset?
       note={
         show
           ? D.note
-          : `Một số là sup A khi nó là ${tren ? 'chặn trên' : 'chặn dưới'} và với MỌI ε > 0 đều có số hạng ${tren ? 'vượt M − ε' : 'nhỏ hơn m + ε'}. Thử thu nhỏ ε.`
+          : `Một số là ${tren ? 'sup' : 'inf'} A khi nó là ${tren ? 'chặn trên' : 'chặn dưới'} và với MỌI ε > 0 đều có số hạng ${tren ? 'vượt M − ε' : 'nhỏ hơn m + ε'}. Thử thu nhỏ ε.`
       }
     >
       <Plot x={[0, N + 1]} y={[lo, hi]} label={`Các số hạng của dãy ${D.label}`} xLabel="n" yLabel="aₙ">

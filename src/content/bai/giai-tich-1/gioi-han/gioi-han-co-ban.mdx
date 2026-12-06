@@ -55,8 +55,21 @@ $$\lim_{x\to\pm\infty}\left(1 + \frac1x\right)^x = e, \qquad \lim_{t\to0}(1 + t)
 
 </DinhLy>
 
-Công thức đầu mở rộng giới hạn của dãy $\left(1 + \frac1n\right)^n \to e$ ở bài 2.3 cho biến liên tục; công thức thứ hai
-có được bằng cách đặt $t = \frac1x$.
+Công thức đầu mở rộng giới hạn của dãy $e_n = \left(1 + \frac1n\right)^n \to e$ (bài *Dãy đơn điệu, số e, dãy con và tiêu
+chuẩn Cauchy*) cho biến liên tục.
+
+**Chứng minh.** *Khi $x \to +\infty$.* Với $x \ge 1$ đặt $n = \lfloor x \rfloor$, tức $n \le x < n + 1$. Khi đó
+$1 + \frac{1}{n+1} < 1 + \frac1x \le 1 + \frac1n$, và vì các cơ số lớn hơn $1$:
+$$\frac{\left(1 + \frac{1}{n+1}\right)^{n+1}}{1 + \frac{1}{n+1}} = \left(1 + \frac{1}{n+1}\right)^{n} < \left(1 + \frac1x\right)^x < \left(1 + \frac1n\right)^{n+1} = e_n\left(1 + \frac1n\right).$$
+Hai biên là hai dãy (theo $n$) cùng tiến về $e$: cho $\varepsilon > 0$, có $N$ để cả hai cách $e$ dưới $\varepsilon$ khi
+$n \ge N$. Với mọi $x \ge N$ thì $n = \lfloor x \rfloor \ge N$, nên $\left|\left(1 + \frac1x\right)^x - e\right| < \varepsilon$.
+
+*Khi $x \to -\infty$.* Đặt $x = -y$ với $y > 1$, $y \to +\infty$:
+$\left(1 - \frac1y\right)^{-y} = \left(\frac{y}{y-1}\right)^{y} = \left(1 + \frac{1}{y-1}\right)^{y-1}\left(1 + \frac{1}{y-1}\right) \to e \cdot 1$
+theo trường hợp trên (với biến $y - 1 \to +\infty$).
+
+*Công thức thứ hai.* Đặt $t = \frac1x$: $t \to 0^+$ ứng với $x \to +\infty$, $t \to 0^-$ ứng với $x \to -\infty$; hai giới
+hạn một phía cùng bằng $e$.
 
 <HeQua tieu_de="các giới hạn suy ra">
 
@@ -87,6 +100,9 @@ Cho $\alpha$, $\beta$ là hai VCB khi $x \to a$, $\beta(x) \ne 0$ gần $a$, và
 - $k = 0$: $\alpha$ là VCB **bậc cao hơn** $\beta$, viết $\alpha = o(\beta)$.
 - $k \ne 0$ hữu hạn: $\alpha$ và $\beta$ **cùng bậc**.
 - $k = 1$: $\alpha$ và $\beta$ **tương đương**, viết $\alpha \sim \beta$.
+
+Khi $x \to 0$, nếu $\alpha$ cùng bậc với $x^p$ ($p > 0$), tức $\dfrac{\alpha(x)}{x^p} \to c \ne 0$, ta nói $\alpha$ là VCB
+**bậc $p$** (so với $x$); khi đó $\alpha \sim c\,x^p$. Ví dụ $1 - \cos x$ là VCB bậc $2$, $\sin^3 x$ là VCB bậc $3$.
 
 </DinhNghia>
 

@@ -3,7 +3,7 @@
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import SupInfTrenTrucSo from '../../../src/components/tuong-tac/giai-tich-1/SupInfTrenTrucSo';
-import HamNguoc from '../../../src/components/tuong-tac/giai-tich-1/HamNguoc';
+import HamNguoc, { soGiaoDiem } from '../../../src/components/tuong-tac/giai-tich-1/HamNguoc';
 import DonDieuBiChan from '../../../src/components/tuong-tac/giai-tich-1/DonDieuBiChan';
 import MangNhen from '../../../src/components/tuong-tac/giai-tich-1/MangNhen';
 import { chiSoDuoi } from '../../../src/components/tuong-tac/giai-tich-1/lib/hien-thi';
@@ -40,6 +40,30 @@ describe('SupInfTrenTrucSo', () => {
     setSlider(/^ε/, 0.01);
     expect(screen.getByText(/chưa phải cận trên đúng/)).toBeTruthy();
   });
+  it('M = 0,99 không phải chặn trên của n/(n + 1), dù 60 số hạng đã vẽ đều nhỏ hơn: a₁₀₀ vượt M', () => {
+    render(<SupInfTrenTrucSo preset="n-chia-n1" />);
+    setSlider(/chặn trên thử/i, 0.99);
+    expect(screen.getByText(/không phải chặn trên/)).toBeTruthy();
+    expect(screen.getByText(/a₁₀₀/)).toBeTruthy();
+  });
+  it('M = 1 = sup của n/(n + 1), ε = 0,005: số hạng vượt M − ε là a₂₀₀ (ngoài phần đã vẽ)', () => {
+    render(<SupInfTrenTrucSo preset="n-chia-n1" />);
+    setSlider(/chặn trên thử/i, 1);
+    setSlider(/^ε/, 0.005);
+    expect(screen.getByText(/là một chặn trên/)).toBeTruthy();
+    expect(screen.getByText(/a₂₀₀/)).toBeTruthy();
+    expect(screen.queryByText(/chưa phải cận trên đúng/)).toBeNull();
+  });
+  it('chế độ inf: m = −1 = inf của (−1)ⁿ + 1/n, ε = 0,005 có a₂₀₁ < m + ε; ghi chú nói về inf', () => {
+    render(<SupInfTrenTrucSo preset="dan-dau-cong" />);
+    fireEvent.change(screen.getByLabelText('Kiểm tra'), { target: { value: 'duoi' } });
+    setSlider(/chặn dưới thử/i, -1);
+    setSlider(/^ε/, 0.005);
+    expect(screen.getByText(/là một chặn dưới/)).toBeTruthy();
+    expect(screen.getByText(/a₂₀₁/)).toBeTruthy();
+    expect(screen.getByText(/là inf A khi/)).toBeTruthy();
+    expect(screen.queryByText(/là sup A khi/)).toBeNull();
+  });
   it('hiện đáp án sup, inf, max, min', () => {
     render(<SupInfTrenTrucSo preset="dan-dau-cong" />);
     fireEvent.click(screen.getByLabelText('Hiện sup, inf, max, min'));
@@ -54,6 +78,16 @@ describe('HamNguoc', () => {
     expect(screen.getByText(/không đơn ánh/)).toBeTruthy();
     fireEvent.click(screen.getByLabelText('Thu hẹp miền xác định'));
     expect(screen.getByText(/đơn ánh, có hàm ngược/)).toBeTruthy();
+  });
+});
+
+describe('soGiaoDiem', () => {
+  it('đếm đúng giao điểm của đường ngang với sin', () => {
+    expect(soGiaoDiem(Math.sin, 0.5, -2 * Math.PI, 2 * Math.PI)).toBe(4);
+  });
+  it('không đếm điểm gián đoạn (tiệm cận đứng của tan) là giao điểm', () => {
+    const e = 0.005;
+    expect(soGiaoDiem(Math.tan, 0.5, -1.5 * Math.PI + e, 1.5 * Math.PI - e)).toBe(3);
   });
 });
 

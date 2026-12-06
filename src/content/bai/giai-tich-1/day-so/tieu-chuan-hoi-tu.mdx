@@ -79,11 +79,22 @@ $(a_{2k-1})$ các số hạng chỉ số lẻ.
 
 </DinhLy>
 
+**Chứng minh ý 1.** Quy nạp cho $n_k \ge k$: $n_1 \ge 1$, và $n_{k+1} > n_k \ge k$ nên $n_{k+1} \ge k + 1$. Cho
+$\varepsilon > 0$, có $N$ để $|a_n - L| < \varepsilon$ khi $n \ge N$. Với $k \ge N$ thì $n_k \ge k \ge N$, nên
+$|a_{n_k} - L| < \varepsilon$. Ý 2 là phản đảo của ý 1; ý 3 chứng minh trong mục Bài tập.
+
 <DinhLy tieu_de="Bolzano–Weierstrass">
 
 Mọi dãy số thực bị chặn đều có một dãy con hội tụ.
 
 </DinhLy>
+
+**Chứng minh** (chia đôi). Giả sử $a \le a_n \le b$ với mọi $n$. Một trong hai nửa $\left[a; \tfrac{a+b}{2}\right]$,
+$\left[\tfrac{a+b}{2}; b\right]$ chứa $a_n$ với **vô số** chỉ số $n$; gọi nửa đó là $[c_1; d_1]$ và chọn $n_1$ với
+$a_{n_1} \in [c_1; d_1]$. Lặp lại: chia đôi $[c_k; d_k]$, giữ nửa $[c_{k+1}; d_{k+1}]$ chứa vô số số hạng, rồi chọn
+$n_{k+1} > n_k$ với $a_{n_{k+1}} \in [c_{k+1}; d_{k+1}]$ (chọn được vì có vô số chỉ số). Dãy $(c_k)$ tăng, $(d_k)$ giảm,
+cùng bị chặn, và $d_k - c_k = \tfrac{b - a}{2^k} \to 0$; theo định lý Weierstrass chúng hội tụ về cùng một số $L$. Vì
+$c_k \le a_{n_k} \le d_k$, theo nguyên lý kẹp $a_{n_k} \to L$.
 
 <DinhNghia tieu_de="dãy Cauchy">
 
@@ -97,6 +108,22 @@ $$\forall \varepsilon > 0,\ \exists N \in \mathbb{N}:\ \forall m, n \ge N,\quad 
 Một dãy số thực hội tụ khi và chỉ khi nó là dãy Cauchy.
 
 </DinhLy>
+
+**Chứng minh.** *(⇒)* Nếu $a_n \to L$: cho $\varepsilon > 0$, có $N$ để $|a_n - L| < \tfrac\varepsilon2$ khi $n \ge N$; với
+$m, n \ge N$ thì $|a_m - a_n| \le |a_m - L| + |L - a_n| < \varepsilon$.
+
+*(⇐)* Cho $(a_n)$ là dãy Cauchy.
+
+1. *Bị chặn:* với $\varepsilon = 1$ có $N$ để $|a_n - a_N| < 1$ khi $n \ge N$; vậy
+   $|a_n| \le \max\left(|a_1|, \dots, |a_{N-1}|, |a_N| + 1\right)$ với mọi $n$.
+2. *Có dãy con hội tụ:* theo Bolzano–Weierstrass có $a_{n_k} \to L$.
+3. *Cả dãy hội tụ về $L$:* cho $\varepsilon > 0$, chọn $N$ để $|a_m - a_n| < \tfrac\varepsilon2$ khi $m, n \ge N$, và chọn
+   $k$ đủ lớn để $n_k \ge N$ và $|a_{n_k} - L| < \tfrac\varepsilon2$. Với mọi $n \ge N$:
+   $|a_n - L| \le |a_n - a_{n_k}| + |a_{n_k} - L| < \varepsilon$.
+
+Chiều *(⇐)* dùng tiên đề cận trên đúng (qua Bolzano–Weierstrass và Weierstrass), nên không đúng trong $\mathbb{Q}$: dãy
+số hữu tỷ $1;\ 1{,}4;\ 1{,}41;\ 1{,}414; \dots$ (các xấp xỉ thập phân của $\sqrt2$) là dãy Cauchy nhưng không hội tụ
+về số hữu tỷ nào.
 
 <TinhChat tieu_de="cách tìm giới hạn của dãy truy hồi aₙ₊₁ = g(aₙ)">
 
@@ -394,7 +421,7 @@ con hội tụ về $1$ và $-1$.
 
 <SaiLam tieu_de="chọn nghiệm sai của phương trình điểm bất động">
 
-Bài 6 có hai nghiệm $L = 1$ và $L = 2$. Phải dùng các chặn đã chứng minh (ở đây $L \le 1{,}5$) để chọn,
+Bài tập $a_{n+1} = \tfrac{a_n^2 + 2}{3}$ có hai nghiệm $L = 1$ và $L = 2$. Phải dùng các chặn đã chứng minh (ở đây $L \le 1{,}5$) để chọn,
 không chọn tuỳ tiện nghiệm "đẹp" hơn.
 
 </SaiLam>

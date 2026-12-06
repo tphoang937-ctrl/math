@@ -24,6 +24,15 @@ export function phanTuDuoi(v: number[], m: number): number | null {
   return i < 0 ? null : i + 1;
 }
 
+/**
+ * Chỉ số n ≥ 1 đầu tiên mà điều kiện dk(aₙ) đúng, tìm tới nMax; null nếu không có.
+ * Dùng để chỉ ra số hạng vượt một ngưỡng kể cả khi nó nằm ngoài phần đã vẽ.
+ */
+export function timChiSo(a: (n: number) => number, dk: (x: number) => boolean, nMax = 100_000): number | null {
+  for (let n = 1; n <= nMax; n++) if (dk(a(n))) return n;
+  return null;
+}
+
 export type KieuDonDieu = 'tang-ngat' | 'tang' | 'giam-ngat' | 'giam' | 'khong-don-dieu';
 
 /**
@@ -124,7 +133,7 @@ export const DAY_MAU: DayMau[] = [
     note: 'Chia tử và mẫu cho eⁿ: aₙ = 1/(2 + e⁻ⁿ). Mẫu giảm nên dãy tăng, tiến về 1/2 mà không đạt.',
   },
   {
-    id: 'gk26',
+    id: 'e-ln-4mu',
     label: '(eⁿ + ln n)/4ⁿ  (Thực chiến)',
     expr: '(e/4)^n + ln(n)/4^n',
     tex: '\\dfrac{e^n+\\ln n}{4^n}',

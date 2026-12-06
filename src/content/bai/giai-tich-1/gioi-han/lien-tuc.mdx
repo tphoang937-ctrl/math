@@ -15,16 +15,16 @@ Một hàm liên tục là hàm mà ta vẽ được đồ thị **không nhấc
 tới $x_0$, giá trị $f(x)$ phải tiến tới **đúng** giá trị $f(x_0)$. Không có lỗ hổng, không có bước nhảy, không dao động.
 
 Bài trước, giới hạn cố tình **bỏ qua** giá trị $f(x_0)$. Liên tục là lúc ta ghép hai thứ lại: giới hạn tồn tại, giá trị
-tồn tại, và hai số đó bằng nhau. Đề thi của học phần hay hỏi dạng: hàm được cho bằng hai biểu thức ghép tại một điểm,
+tồn tại, và hai số đó bằng nhau. Dạng bài rất hay gặp trong các câu Thực chiến: hàm được cho bằng hai biểu thức ghép tại một điểm,
 có chứa tham số $m$; tìm $m$ để hàm liên tục (rồi khả vi, ở chương sau) tại điểm nối.
 
 ## Minh hoạ tương tác
 
-Chọn một hàm ghép lấy từ đề thi, rồi kéo thanh $m$. Hai chấm rỗng là giới hạn trái và giới hạn phải tại điểm nối,
+Chọn một hàm ghép lấy từ các câu Thực chiến, rồi kéo thanh $m$. Hai chấm rỗng là giới hạn trái và giới hạn phải tại điểm nối,
 chấm đặc là $f(x_0)$. Hàm liên tục khi cả ba chấm trùng nhau; nút "Đặt m làm f liên tục" đưa $m$ về giá trị đúng.
 Bật "Xét đạo hàm một phía" để xem trước nội dung chương 4: hai đoạn màu là hệ số góc từ hai phía.
 
-<HamGhepThamSo preset="ck23" />
+<HamGhepThamSo preset="binh-phuong-3" />
 
 ## Định nghĩa
 
@@ -59,7 +59,10 @@ $$\lim_{x\to x_0^-} f(x) = \lim_{x\to x_0^+} f(x) = f(x_0).$$
 <DinhLy tieu_de="phép toán và hàm hợp">
 
 - Nếu $f$, $g$ liên tục tại $x_0$ thì $f \pm g$, $fg$, $kf$ liên tục tại $x_0$, và $\frac fg$ liên tục tại $x_0$ khi $g(x_0) \ne 0$.
-- Nếu $f$ liên tục tại $x_0$ và $g$ liên tục tại $f(x_0)$ thì $g \circ f$ liên tục tại $x_0$. Hệ quả: $\lim_{x\to x_0} g(f(x)) = g\big(\lim_{x\to x_0} f(x)\big)$, tức được "đưa giới hạn vào trong" một hàm liên tục.
+- Nếu $f$ liên tục tại $x_0$ và $g$ liên tục tại $f(x_0)$ thì $g \circ f$ liên tục tại $x_0$.
+- Tổng quát hơn (đưa giới hạn vào trong hàm liên tục): nếu $\lim_{x\to x_0} f(x) = L$ và $g$ liên tục tại $L$ thì
+  $\lim_{x\to x_0} g(f(x)) = g(L) = g\big(\lim_{x\to x_0} f(x)\big)$. Ở đây $f$ không cần xác định hay liên tục tại $x_0$;
+  điều kiện cần là $g$ liên tục tại **giá trị giới hạn** $L$.
 
 </DinhLy>
 
@@ -79,6 +82,10 @@ Giả sử $f$ gián đoạn tại $x_0$ (hoặc không xác định tại $x_0$
 - **Gián đoạn loại hai**: ít nhất một giới hạn một phía không tồn tại hoặc bằng vô cực.
 
 </DinhNghia>
+
+Lưu ý về cách gọi: nhiều sách gọi chung mọi điểm gián đoạn có **hai giới hạn một phía hữu hạn** là gián đoạn loại một, và
+xem gián đoạn khử được là trường hợp riêng (hai giới hạn một phía bằng nhau). Bài này tách riêng khử được để dễ phân biệt;
+hai cách gọi chỉ khác nhau ở tên, còn cách xét (tính hai giới hạn một phía rồi so với $f(x_0)$) là một.
 
 ## Ví dụ
 
@@ -101,12 +108,12 @@ Hàm dấu $\operatorname{sgn} x$ ($-1$ khi $x < 0$, $0$ khi $x = 0$, $1$ khi $x
 <ViDu tieu_de="gián đoạn loại hai">
 
 - $f(x) = \dfrac1x$ (với $f(0)$ tuỳ ý): $\lim_{x\to0^+} f(x) = +\infty$, nên $0$ là điểm gián đoạn loại hai.
-- $f(x) = \sin\dfrac1x$: hai giới hạn một phía tại $0$ đều không tồn tại (bài 3.1), gián đoạn loại hai.
+- $f(x) = \sin\dfrac1x$: hai giới hạn một phía tại $0$ đều không tồn tại (bài *Giới hạn của hàm số*), gián đoạn loại hai.
 - Ngược lại, $g(x) = x\sin\dfrac1x$ với $g(0) = 0$ liên tục tại $0$, vì $|g(x)| \le |x| \to 0 = g(0)$.
 
 </ViDu>
 
-<ViDu tieu_de="hàm ghép có tham số, theo đề thi">
+<ViDu tieu_de="hàm ghép có tham số">
 
 Cho $f(x) = (x-3)^2$ khi $x \ge 3$ và $f(x) = 2m + 1$ khi $x < 3$. Tìm $m$ để $f$ liên tục tại $3$.
 
@@ -281,9 +288,9 @@ Cho $f(x) = x$ khi $x$ hữu tỷ và $f(x) = 0$ khi $x$ vô tỷ. Chứng minh 
 
 **Bước 2 (tại $x_0 \ne 0$, dãy hữu tỷ).** Vì $\mathbb Q$ trù mật trong $\mathbb R$, có dãy số hữu tỷ $r_n \to x_0$. Khi đó $f(r_n) = r_n \to x_0$.
 
-**Bước 3 (dãy vô tỷ).** Cũng có dãy số vô tỷ $s_n \to x_0$ (ví dụ $s_n = r_n + \frac{\sqrt2}{n}$, với $r_n$ hữu tỷ). Khi đó $f(s_n) = 0 \to 0$.
+**Bước 3 (dãy vô tỷ).** Cũng có dãy số vô tỷ $s_n \to x_0$ (ví dụ $s_n = r_n + \frac{\sqrt2}{n}$: hữu tỷ cộng vô tỷ là vô tỷ). Khi đó $f(s_n) = 0 \to 0$.
 
-**Bước 4.** Hai dãy cùng tiến tới $x_0$ nhưng $f$ trên đó tiến tới $x_0 \ne 0$ và $0$. Theo tiêu chuẩn Heine, $\lim_{x\to x_0} f(x)$ không tồn tại, nên $f$ gián đoạn tại $x_0$.
+**Bước 4.** Nếu $f$ liên tục tại $x_0$ thì với **mọi** dãy $x_n \to x_0$ (kể cả có số hạng bằng $x_0$) đều có $f(x_n) \to f(x_0)$ (định nghĩa liên tục theo ngôn ngữ dãy, suy từ tiêu chuẩn Heine). Áp dụng cho hai dãy trên: $f(x_0) = x_0$ và $f(x_0) = 0$, mâu thuẫn vì $x_0 \ne 0$. Vậy $f$ gián đoạn tại $x_0$.
 
 </LoiGiai>
 

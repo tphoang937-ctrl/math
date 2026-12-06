@@ -7,13 +7,15 @@ thu_tu: 9
 nguon_noi_bo: giai-tich-1-de-gk-2023-2024
 ---
 
-Tìm $\sup A$, $\max A$, $\inf A$, $\min A$ (nếu có) với $A = \{a_n \mid n \in \mathbb{N}\}$.
+Cho dãy $a_n = \dfrac{e^n}{2e^n + 1}$, $n \in \mathbb{N}$. Tìm $\sup A$, $\max A$, $\inf A$, $\min A$ (nếu có) với
+$A = \{a_n \mid n \in \mathbb{N}\}$.
 
-*(Ghi chú của người soạn: $a_n$ là dãy ở câu 4b, $a_n = \dfrac{e^n}{2e^n + 1}$; $\mathbb{N} = \{1, 2, 3, \dots\}$.)*
+*(Ghi chú của người soạn: $\mathbb{N} = \{1, 2, 3, \dots\}$.)*
 
 <LoiGiai>
 
-**Bước 1.** Theo câu 4b, $a_n = \dfrac{1}{2 + e^{-n}}$ tăng ngặt và $a_n < \dfrac12$ với mọi $n$.
+**Bước 1.** Chia tử và mẫu cho $e^n > 0$: $a_n = \dfrac{1}{2 + e^{-n}}$. Vì $e^{-n}$ giảm ngặt và dương nên
+$2 + e^{-n}$ giảm ngặt và dương, do đó $(a_n)$ tăng ngặt; và $2 + e^{-n} > 2$ nên $a_n < \dfrac12$ với mọi $n$.
 
 **Bước 2 (inf, min).** Dãy tăng nên số hạng đầu nhỏ nhất:
 $\min A = \inf A = a_1 = \dfrac{e}{2e + 1}$.
