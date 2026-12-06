@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-1/tich-phan/dinh-ly-co-ban]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 11
+nguon_noi_bo: giai-tich-1-de-gk-2026-2027
+---
+
+Tính tích phân $\displaystyle J = \int_0^{\ln 5} \frac{e^x\,dx}{\sqrt{e^{2x} + 24}}$.
+
+<LoiGiai>
+
+**Bước 1 (đổi biến, đổi cận).** Đặt $u = e^x$, $du = e^x\,dx$. Khi $x = 0$ thì $u = 1$; khi $x = \ln 5$ thì $u = 5$. Hàm $u = e^x$ khả vi liên tục trên $[0; \ln 5]$, nên
+
+$$
+J = \int_1^5 \frac{du}{\sqrt{u^2 + 24}} .
+$$
+
+**Bước 2 (nguyên hàm).** Theo bảng, $\displaystyle\int\frac{du}{\sqrt{u^2 + k}} = \ln\left|u + \sqrt{u^2 + k}\right| + C$ với $k = 24$.
+
+**Bước 3 (Newton–Leibniz).**
+
+$$
+J = \ln\left(u + \sqrt{u^2 + 24}\right)\Big|_1^5 = \ln(5 + 7) - \ln(1 + 5) = \ln 12 - \ln 6 = \ln 2 .
+$$
+
+**Kiểm tra số.** $\ln 2 \approx 0{,}6931$; tính số trực tiếp tích phân ban đầu cũng cho $\approx 0{,}6931$.
+
+</LoiGiai>
