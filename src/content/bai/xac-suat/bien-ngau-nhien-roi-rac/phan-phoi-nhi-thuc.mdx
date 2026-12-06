@@ -1,0 +1,239 @@
+---
+mo_ta: Phân phối nhị thức B(n, p) – số lần thành công trong n phép thử Bernoulli độc lập, công thức xác suất, kỳ vọng, phương sai và số có khả năng nhất.
+thoi_luong: 45
+nguon:
+  - tai_lieu: giu-cho-xac-suat
+    vi_tri: "Chương Biến ngẫu nhiên rời rạc – mục Phân phối nhị thức (chờ đối chiếu danh mục Drive)"
+cap_nhat: 2026-12-06
+---
+
+## Trực giác
+
+Tung một đồng xu méo $n$ lần, mỗi lần ra ngửa với xác suất $p$, các lần tung không ảnh hưởng nhau. Hỏi: xác suất có **đúng $k$ lần ngửa** là bao nhiêu?
+
+- Một dãy kết quả cụ thể có $k$ lần ngửa (ví dụ N N S N S …) có xác suất $p^k(1-p)^{n-k}$, vì các lần tung độc lập.
+- Có $C_n^k$ cách chọn vị trí cho $k$ lần ngửa trong $n$ lần tung.
+
+Nhân lại được công thức nhị thức. Hình dạng phân phối: tập trung quanh $np$, càng nhiều phép thử càng giống hình chuông.
+
+## Minh hoạ tương tác
+
+Chỉnh $n$ và $p$, quan sát các cột $P(X = k)$ và vị trí kỳ vọng $np$ (đường đứt). Chọn $a, b$ để tô miền $P(a \le X \le b)$. Bật so sánh với phân phối chuẩn khi $n$ lớn và $p$ không quá gần $0$ hay $1$.
+
+<PhanPhoiNhiThuc n={10} p={0.3} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="dãy phép thử Bernoulli">
+
+Dãy $n$ phép thử **độc lập**, mỗi phép thử chỉ có hai kết quả "thành công" (xác suất $p$) và "thất bại" (xác suất $q = 1 - p$), với $p$ không đổi qua các phép thử.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="phân phối nhị thức">
+
+Gọi $X$ là số lần thành công trong dãy $n$ phép thử Bernoulli. Khi đó $X$ nhận các giá trị $0, 1, \dots, n$ với
+
+$$
+P(X = k) = C_n^k\, p^k\, q^{\,n-k},\qquad k = 0, 1, \dots, n .
+$$
+
+Ta nói $X$ có phân phối nhị thức, ký hiệu $X \sim B(n, p)$.
+
+</DinhNghia>
+
+Theo công thức nhị thức Newton, $\sum_{k=0}^n C_n^k p^k q^{n-k} = (p + q)^n = 1$: đúng là một phân phối xác suất.
+
+<DinhLy tieu_de="các số đặc trưng">
+
+Nếu $X\sim B(n,p)$ thì
+
+$$
+E(X) = np,\qquad D(X) = npq = np(1-p).
+$$
+
+**Số có khả năng nhất** $m_0$ (giá trị $k$ làm $P(X=k)$ lớn nhất) thoả $np - q \le m_0 \le np + p$. Nếu $(n+1)p$ không nguyên thì $m_0 = \lfloor (n+1)p\rfloor$ duy nhất; nếu $(n+1)p$ nguyên thì có hai giá trị $(n+1)p - 1$ và $(n+1)p$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="tung đồng xu cân đối 3 lần">
+
+$X$ = số mặt ngửa, $X\sim B(3; \frac12)$. $P(X = 2) = C_3^2\left(\frac12\right)^2\left(\frac12\right)^1 = \frac38$. Kiểm tra bằng liệt kê: trong 8 kết quả đồng khả năng có NNS, NSN, SNN là 3 kết quả.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra sản phẩm">
+
+Tỉ lệ phế phẩm $30\%$, lấy độc lập 10 sản phẩm. $X\sim B(10; 0{,}3)$.
+
+- $P(X = 3) = C_{10}^3(0{,}3)^3(0{,}7)^7 = 120\cdot0{,}027\cdot0{,}0823543 \approx 0{,}26683$.
+- $P(X\ge1) = 1 - P(X=0) = 1 - 0{,}7^{10} \approx 1 - 0{,}02825 = 0{,}97175$.
+- $E(X) = 3$, $D(X) = 10\cdot0{,}3\cdot0{,}7 = 2{,}1$.
+
+Minh hoạ với $a = 2$, $b = 4$ cho $P(2\le X\le4) \approx 0{,}70042$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $X \sim B(10;\ 0{,}3)$. Tính $E(X)$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Với phân phối nhị thức, $E(X) = np$.
+
+**Bước 2.** $E(X) = 10\cdot0{,}3 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X \sim B(10;\ 0{,}3)$. Tính phương sai $D(X)$.
+
+<DapSo gia_tri="2.1" />
+
+<LoiGiai>
+
+**Bước 1.** $D(X) = npq$ với $q = 1 - p = 0{,}7$.
+
+**Bước 2.** $D(X) = 10\cdot0{,}3\cdot0{,}7 = 2{,}1$. Độ lệch chuẩn $\sqrt{2{,}1}\approx 1{,}449$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tung một con xúc xắc cân đối 4 lần. Tính xác suất có đúng 2 lần ra mặt 6 chấm.
+
+<DapSo gia_tri="25/216" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi lần tung độc lập, "ra mặt 6" có xác suất $p = \frac16$. Số lần ra mặt 6 là $X\sim B(4; \frac16)$.
+
+**Bước 2.** $P(X=2) = C_4^2\left(\frac16\right)^2\left(\frac56\right)^2 = 6\cdot\frac{1}{36}\cdot\frac{25}{36} = \frac{150}{1296} = \frac{25}{216}\approx 0{,}1157$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tung một con xúc xắc cân đối 4 lần. Tính xác suất có **ít nhất một** lần ra mặt 6.
+
+<DapSo gia_tri="671/1296" />
+
+<LoiGiai>
+
+**Bước 1.** Dùng biến cố đối: "ít nhất một lần" là đối của "không lần nào": $P(X\ge1) = 1 - P(X=0)$.
+
+**Bước 2.** $P(X=0) = \left(\frac56\right)^4 = \frac{625}{1296}$.
+
+**Bước 3.** $P(X\ge1) = 1 - \frac{625}{1296} = \frac{671}{1296}\approx0{,}5177$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một đề trắc nghiệm có 10 câu, mỗi câu có 4 phương án trong đó đúng 1 phương án. Một người chọn ngẫu nhiên mọi câu. Tính xác suất người đó đúng **ít nhất 8 câu**.
+
+<DapSo gia_tri="436/1048576" sai_so={0.000001} />
+
+<LoiGiai>
+
+**Bước 1.** Số câu đúng $X\sim B(10; \frac14)$, $q = \frac34$.
+
+**Bước 2.** $P(X\ge8) = P(X=8)+P(X=9)+P(X=10)$, với mẫu chung $4^{10} = 1\,048\,576$:
+
+- $P(X=8) = C_{10}^8\left(\frac14\right)^8\left(\frac34\right)^2 = \dfrac{45\cdot 9}{4^{10}} = \dfrac{405}{4^{10}}$;
+- $P(X=9) = C_{10}^9\left(\frac14\right)^9\frac34 = \dfrac{10\cdot3}{4^{10}} = \dfrac{30}{4^{10}}$;
+- $P(X=10) = \dfrac{1}{4^{10}}$.
+
+**Bước 3.** Cộng lại: $P(X\ge8) = \dfrac{436}{1\,048\,576}\approx 0{,}000416$. Đoán mò gần như không thể đạt 8 điểm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $X\sim B(20;\ 0{,}3)$. Tìm số có khả năng nhất $m_0$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Xét tỉ số hai xác suất liên tiếp:
+
+$$
+\frac{P(X=k+1)}{P(X=k)} = \frac{C_n^{k+1}}{C_n^k}\cdot\frac pq = \frac{n-k}{k+1}\cdot\frac{p}{q}.
+$$
+
+**Bước 2.** Tỉ số $> 1 \iff (n-k)p > (k+1)q \iff k < (n+1)p - 1 = 21\cdot0{,}3 - 1 = 5{,}3$.
+
+**Bước 3.** Vậy $P(X=k)$ tăng khi $k \le 5$ (tức $P(5) < P(6)$) và giảm khi $k\ge6$. Lớn nhất tại $k = 6 = \lfloor(n+1)p\rfloor = \lfloor 6{,}3\rfloor$.
+
+**Kiểm tra.** $np - q = 6 - 0{,}7 = 5{,}3 \le 6 \le np + p = 6{,}3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Chứng minh $E(X) = np$ và $D(X) = np(1-p)$ với $X\sim B(n,p)$, bằng cách viết $X$ thành tổng các biến chỉ báo.
+
+<LoiGiai>
+
+**Bước 1.** Với phép thử thứ $i$, đặt $X_i = 1$ nếu thành công, $X_i = 0$ nếu thất bại. Khi đó $X = X_1 + X_2 + \dots + X_n$.
+
+**Bước 2.** $E(X_i) = 1\cdot p + 0\cdot q = p$. Do kỳ vọng tuyến tính (không cần độc lập): $E(X) = \sum E(X_i) = np$.
+
+**Bước 3.** $X_i^2 = X_i$ nên $E(X_i^2) = p$ và $D(X_i) = E(X_i^2) - (E X_i)^2 = p - p^2 = pq$.
+
+**Bước 4.** Các $X_i$ độc lập nên phương sai của tổng bằng tổng các phương sai: $D(X) = \sum D(X_i) = npq = np(1-p)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hệ số tổ hợp">
+
+$p^k q^{n-k}$ chỉ là xác suất của **một** dãy kết quả cụ thể. Phải nhân với $C_n^k$ số cách sắp xếp.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng nhị thức khi các phép thử không độc lập">
+
+Lấy **không hoàn lại** từ một lô nhỏ thì xác suất thay đổi qua từng lần lấy: dùng phân phối siêu bội, không phải nhị thức. (Nhị thức chỉ là xấp xỉ khi lô rất lớn so với số lần lấy.)
+
+</SaiLam>
+
+<SaiLam tieu_de="'ít nhất một' tính bằng cách cộng từng trường hợp">
+
+Tính được nhưng dài và dễ sót; dùng biến cố đối $1 - P(X=0)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm phương sai với độ lệch chuẩn">
+
+$D(X) = npq$; độ lệch chuẩn là $\sqrt{npq}$. Với $B(10; 0{,}3)$: $D(X) = 2{,}1$, độ lệch chuẩn $\approx1{,}449$.
+
+</SaiLam>

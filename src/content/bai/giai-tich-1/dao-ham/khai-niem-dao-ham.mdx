@@ -1,0 +1,230 @@
+---
+mo_ta: Đạo hàm là giới hạn của hệ số góc cát tuyến khi h → 0 – hệ số góc tiếp tuyến, vận tốc tức thời, khả vi và liên tục.
+thoi_luong: 50
+nguon:
+  - tai_lieu: giu-cho-giai-tich-1
+    vi_tri: "Chương Đạo hàm và vi phân – mục Khái niệm đạo hàm (chờ đối chiếu danh mục Drive)"
+cap_nhat: 2026-12-06
+---
+
+## Trực giác
+
+Đi xe từ $x_0$ tới $x_0 + h$: tốc độ **trung bình** là quãng đường chia thời gian, $\dfrac{f(x_0+h) - f(x_0)}{h}$. Trên đồ thị, đó là **hệ số góc của cát tuyến** nối hai điểm $(x_0, f(x_0))$ và $(x_0+h, f(x_0+h))$.
+
+Thu nhỏ $h$ dần về $0$: cát tuyến xoay quanh điểm $(x_0, f(x_0))$ và (nếu mọi thứ đủ trơn) dần trùng với một đường thẳng duy nhất, **tiếp tuyến**. Hệ số góc của nó là tốc độ **tức thời** tại $x_0$, gọi là đạo hàm $f'(x_0)$.
+
+## Minh hoạ tương tác
+
+Kéo điểm $x_0 + h$ trên đồ thị lại gần $x_0$, hoặc bấm “Cho h → 0”. Bảng cho thấy hệ số góc cát tuyến dần bằng $f'(x_0)$. Bật "h âm" để tiến từ bên trái. Với $f(x) = |x|$ tại $x_0 = 0$, hai phía cho hai giá trị khác nhau.
+
+<CatTuyenTiepTuyen preset="x2" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="đạo hàm tại một điểm">
+
+Cho $f$ xác định trên một khoảng mở chứa $x_0$. Nếu giới hạn
+
+$$
+f'(x_0) = \lim_{h\to 0}\frac{f(x_0+h) - f(x_0)}{h} \;=\; \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}
+$$
+
+tồn tại và **hữu hạn**, ta nói $f$ **khả vi** (có đạo hàm) tại $x_0$ và gọi số đó là đạo hàm của $f$ tại $x_0$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="đạo hàm một phía">
+
+$f'_-(x_0) = \displaystyle\lim_{h\to0^-}\frac{f(x_0+h)-f(x_0)}{h}$, $\quad f'_+(x_0) = \displaystyle\lim_{h\to0^+}\frac{f(x_0+h)-f(x_0)}{h}$.
+
+$f$ khả vi tại $x_0$ khi và chỉ khi $f'_-(x_0)$ và $f'_+(x_0)$ tồn tại, hữu hạn và bằng nhau.
+
+</DinhNghia>
+
+<TinhChat tieu_de="ý nghĩa hình học">
+
+Nếu $f$ khả vi tại $x_0$, tiếp tuyến của đồ thị tại $(x_0, f(x_0))$ có phương trình
+
+$$
+y = f(x_0) + f'(x_0)\,(x - x_0).
+$$
+
+</TinhChat>
+
+<DinhLy tieu_de="khả vi thì liên tục">
+
+Nếu $f$ khả vi tại $x_0$ thì $f$ liên tục tại $x_0$. Thật vậy, với $x\ne x_0$:
+$f(x) - f(x_0) = \dfrac{f(x)-f(x_0)}{x-x_0}\,(x - x_0) \to f'(x_0)\cdot 0 = 0$.
+
+Chiều ngược lại **sai**: $|x|$ liên tục tại $0$ nhưng không khả vi tại $0$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="đạo hàm của x² theo định nghĩa">
+
+$$
+\frac{(x_0+h)^2 - x_0^2}{h} = \frac{2x_0h + h^2}{h} = 2x_0 + h \xrightarrow[h\to0]{} 2x_0 .
+$$
+
+Vậy $(x^2)' = 2x$. Tại $x_0 = 1$, tiếp tuyến là $y = 1 + 2(x - 1) = 2x - 1$.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm của √x">
+
+Với $x_0 > 0$, nhân liên hợp:
+$\dfrac{\sqrt{x_0+h}-\sqrt{x_0}}{h} = \dfrac{1}{\sqrt{x_0+h}+\sqrt{x_0}} \to \dfrac{1}{2\sqrt{x_0}}$.
+
+Tại $x_0 = 0$: $\dfrac{\sqrt h - 0}{h} = \dfrac1{\sqrt h} \to +\infty$ khi $h\to0^+$: không có đạo hàm (hữu hạn), tiếp tuyến thẳng đứng.
+
+</ViDu>
+
+<ViDu tieu_de="|x| không khả vi tại 0">
+
+$\dfrac{|0+h| - |0|}{h} = \dfrac{|h|}{h}$ bằng $1$ khi $h>0$ và $-1$ khi $h<0$. Vậy $f'_+(0) = 1 \ne -1 = f'_-(0)$: không khả vi tại $0$. Đồ thị có "góc nhọn" tại gốc toạ độ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Dùng định nghĩa, tính $f'(5)$ với $f(x) = 3x + 2$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f(5+h) - f(5) = 3(5+h) + 2 - (3\cdot5 + 2) = 3h$.
+
+**Bước 2.** $\dfrac{f(5+h)-f(5)}{h} = \dfrac{3h}{h} = 3$ với mọi $h \ne 0$, nên giới hạn khi $h\to0$ bằng $3$.
+
+**Kết luận.** $f'(5) = 3$: hàm bậc nhất có đạo hàm bằng hệ số góc ở mọi điểm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="thong-hieu">
+
+Với $f(x) = x^2$, $x_0 = 3$ và $h = 0{,}1$, tính hệ số góc của cát tuyến qua $(x_0, f(x_0))$ và $(x_0+h, f(x_0+h))$. So sánh với $f'(3)$.
+
+<DapSo gia_tri="6.1" />
+
+<LoiGiai>
+
+**Bước 1.** $f(3{,}1) = 9{,}61$ và $f(3) = 9$.
+
+**Bước 2.** Hệ số góc cát tuyến: $\dfrac{9{,}61 - 9}{0{,}1} = 6{,}1$.
+
+**Bước 3.** Theo công thức tổng quát $\frac{f(x_0+h)-f(x_0)}{h} = 2x_0 + h = 6 + 0{,}1$, khớp. Khi $h\to0$ giá trị này tiến về $f'(3) = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dùng định nghĩa, tính $f'(2)$ với $f(x) = \dfrac1x$.
+
+<DapSo gia_tri="-1/4" />
+
+<LoiGiai>
+
+**Bước 1.** $f(2+h) - f(2) = \dfrac{1}{2+h} - \dfrac12 = \dfrac{2 - (2+h)}{2(2+h)} = \dfrac{-h}{2(2+h)}$.
+
+**Bước 2.** Chia cho $h$ ($h\ne0$): $\dfrac{-1}{2(2+h)}$.
+
+**Bước 3.** Cho $h\to0$: $\dfrac{-1}{2\cdot2} = -\dfrac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="van-dung">
+
+Tiếp tuyến của đồ thị $y = x^3$ tại điểm có hoành độ $x_0 = 1$ cắt trục tung tại điểm có tung độ bằng bao nhiêu?
+
+<DapSo gia_tri="-2" />
+
+<LoiGiai>
+
+**Bước 1 (đạo hàm).** $\dfrac{(1+h)^3 - 1}{h} = \dfrac{3h + 3h^2 + h^3}{h} = 3 + 3h + h^2 \to 3$, nên $f'(1) = 3$.
+
+**Bước 2 (tiếp tuyến).** $y = f(1) + f'(1)(x-1) = 1 + 3(x-1) = 3x - 2$.
+
+**Bước 3.** Cho $x = 0$: $y = -2$. Tiếp tuyến cắt trục tung tại $(0, -2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Cho $f(x) = \begin{cases} x^2 & x \le 1\\ 2x - 1 & x > 1.\end{cases}$ Hàm có khả vi tại $x_0 = 1$ không? Nếu có, tính $f'(1)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $f(1) = 1^2 = 1$.
+
+**Bước 2 (bên trái, $h<0$).** $\dfrac{f(1+h)-f(1)}{h} = \dfrac{(1+h)^2 - 1}{h} = 2 + h \to 2$. Vậy $f'_-(1) = 2$.
+
+**Bước 3 (bên phải, $h>0$).** $\dfrac{f(1+h)-f(1)}{h} = \dfrac{2(1+h) - 1 - 1}{h} = \dfrac{2h}{h} = 2$. Vậy $f'_+(1) = 2$.
+
+**Kết luận.** Hai đạo hàm một phía bằng nhau nên $f$ khả vi tại $1$, $f'(1) = 2$. (Lưu ý: phải dùng đúng $f(1) = 1$; nếu nhánh phải không nối liền với nhánh trái thì hàm không liên tục, do đó không khả vi.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung-cao">
+
+Cho $f(x) = x\sin\dfrac1x$ với $x \ne 0$ và $f(0) = 0$. Chứng minh $f$ liên tục tại $0$ nhưng không khả vi tại $0$.
+
+<LoiGiai>
+
+**Bước 1 (liên tục).** $|f(x) - f(0)| = |x|\left|\sin\frac1x\right| \le |x| \to 0$, nên $\lim_{x\to0}f(x) = 0 = f(0)$.
+
+**Bước 2 (tỉ sai phân).** Với $h \ne 0$: $\dfrac{f(h) - f(0)}{h} = \dfrac{h\sin\frac1h}{h} = \sin\dfrac1h$.
+
+**Bước 3.** $\lim_{h\to0}\sin\frac1h$ không tồn tại (dùng hai dãy $h_n = \frac1{n\pi}$ cho giá trị $0$ và $k_n = \frac{1}{\pi/2 + 2n\pi}$ cho giá trị $1$, như trong bài Giới hạn hàm số).
+
+**Kết luận.** $f$ liên tục nhưng không khả vi tại $0$: một ví dụ nữa cho thấy liên tục không kéo theo khả vi.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lấy đạo hàm nhánh để kết luận khả vi tại điểm nối">
+
+Với hàm cho nhiều công thức, tính đạo hàm của từng công thức rồi thay $x_0$ **chưa đủ**: phải kiểm tra hàm liên tục tại điểm nối và tính hai đạo hàm một phía bằng định nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="liên tục thì khả vi">
+
+Sai: $|x|$, $x\sin\frac1x$ liên tục tại $0$ mà không khả vi. Chỉ có chiều khả vi $\Rightarrow$ liên tục.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm cát tuyến với tiếp tuyến">
+
+Với $h$ nhỏ nhưng khác $0$, hệ số góc cát tuyến chỉ **xấp xỉ** $f'(x_0)$. Ví dụ $x^2$ tại $3$ với $h = 0{,}1$ cho $6{,}1$, không phải $6$.
+
+</SaiLam>
+
+<SaiLam tieu_de="tiếp tuyến chỉ cắt đồ thị tại một điểm">
+
+Không đúng: tiếp tuyến của $y = x^3$ tại $x_0 = 1$ là $y = 3x - 2$, còn cắt đồ thị tại $x = -2$ (vì $x^3 - 3x + 2 = (x-1)^2(x+2)$).
+
+</SaiLam>
