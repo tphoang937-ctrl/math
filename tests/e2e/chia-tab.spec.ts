@@ -94,7 +94,8 @@ test('chuyển tab không mất trạng thái: lời giải đang mở, đáp s�
   const k = khung(page, 'bai-tap');
   const bt1 = page.locator('#bt-1');
   await bt1.scrollIntoViewIfNeeded();
-  await expect(bt1.locator('astro-island[ssr]')).toHaveCount(0);
+  // chờ ô đáp số hydrate (đảo tự đánh giá trong lời giải đang đóng thì chưa)
+  await expect(bt1.locator('astro-island:not([ssr]) .dap-so input')).toBeVisible();
   await bt1.locator('input').fill('2');
   await bt1.getByRole('button', { name: 'Kiểm tra' }).click();
   await expect(bt1.getByRole('status')).toContainText('Chính xác');
