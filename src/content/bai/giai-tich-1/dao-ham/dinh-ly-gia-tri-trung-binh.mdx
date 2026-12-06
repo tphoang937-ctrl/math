@@ -1,0 +1,325 @@
+---
+mo_ta: Cực trị địa phương và định lý Fermat; các định lý Rolle, Lagrange (giá trị trung bình), Cauchy; hệ quả về hàm hằng, đơn điệu và bất đẳng thức; chứng minh phương trình có nghiệm và đếm nghiệm bằng Rolle.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương IV, §2 mục 2.1–2.5: cực trị, định lý Fermat, Rolle, Cauchy, Lagrange (tr. 168–174)"
+cap_nhat: 2026-12-06
+---
+
+import GiaTriTrungBinh from '../../../../components/tuong-tac/giai-tich-1/GiaTriTrungBinh.astro';
+
+## Trực giác
+
+Một chuyến xe đi $120$ km trong $2$ giờ thì vận tốc trung bình là $60$ km/h. Dù xe lúc nhanh lúc chậm, chắc chắn có **ít nhất
+một thời điểm** đồng hồ tốc độ chỉ đúng $60$ km/h. Đó là định lý giá trị trung bình (Lagrange): hệ số góc trung bình trên
+$[a; b]$ phải được "đạt" bởi đạo hàm tại một điểm $c$ nào đó bên trong.
+
+Hình học: luôn có một tiếp tuyến **song song với cát tuyến** nối hai đầu đồ thị. Trường hợp riêng khi $f(a) = f(b)$ (cát tuyến
+nằm ngang) là định lý Rolle: đi lên rồi quay về cùng độ cao thì phải có lúc "đứng ngang". Các định lý này là cầu nối
+giữa thông tin cục bộ (đạo hàm tại từng điểm) và thông tin toàn cục (giá trị của hàm trên cả đoạn).
+
+## Minh hoạ tương tác
+
+Kéo hai thanh $a$, $b$ để đổi đoạn. Đường nét đứt là cát tuyến, các đoạn xanh là tiếp tuyến tại các điểm $c$ có $f'(c)$ bằng
+hệ số góc cát tuyến. Thử chọn đoạn sao cho $f(a) = f(b)$ (cát tuyến nằm ngang): các điểm $c$ chính là điểm Rolle, nơi
+tiếp tuyến nằm ngang. Có đoạn cho một điểm $c$, có đoạn cho hai.
+
+<GiaTriTrungBinh f="x^3 - 3*x" a={-1.5} b={2} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="cực trị địa phương">
+
+$f$ đạt **cực đại địa phương** tại $x_0$ nếu có $\delta > 0$ để $f(x) \le f(x_0)$ với mọi $x \in (x_0 - \delta; x_0 + \delta)$; **cực tiểu địa phương** nếu $f(x) \ge f(x_0)$ trên một lân cận như vậy. Cực đại và cực tiểu gọi chung là **cực trị**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="Fermat">
+
+Nếu $f$ đạt cực trị địa phương tại $x_0$ (điểm trong của miền xác định) và $f$ khả vi tại $x_0$ thì $f'(x_0) = 0$.
+
+</DinhLy>
+
+Ý chứng minh với cực đại: khi $h > 0$ nhỏ, $\frac{f(x_0 + h) - f(x_0)}{h} \le 0$ nên $f'_+(x_0) \le 0$; khi $h < 0$ thì tỉ số $\ge 0$ nên $f'_-(x_0) \ge 0$. Hai giới hạn bằng nhau nên bằng $0$.
+
+<DinhLy tieu_de="Rolle">
+
+Nếu $f$ liên tục trên $[a; b]$, khả vi trên $(a; b)$ và $f(a) = f(b)$ thì tồn tại $c \in (a; b)$ với $f'(c) = 0$.
+
+</DinhLy>
+
+Ý chứng minh: theo Weierstrass (bài 3.4), $f$ đạt giá trị lớn nhất $M$ và nhỏ nhất $m$ trên $[a; b]$. Nếu $M = m$ thì $f$ hằng, mọi $c$ đều được. Nếu không, một trong hai giá trị đạt tại điểm trong $c$ (vì $f(a) = f(b)$), và Fermat cho $f'(c) = 0$.
+
+<DinhLy tieu_de="Lagrange (giá trị trung bình)">
+
+Nếu $f$ liên tục trên $[a; b]$ và khả vi trên $(a; b)$ thì tồn tại $c \in (a; b)$ với
+$$f(b) - f(a) = f'(c)\,(b - a).$$
+
+</DinhLy>
+
+<DinhLy tieu_de="Cauchy">
+
+Nếu $f$, $g$ liên tục trên $[a; b]$, khả vi trên $(a; b)$ và $g'(x) \ne 0$ trên $(a; b)$ thì tồn tại $c \in (a; b)$ với
+$$\frac{f(b) - f(a)}{g(b) - g(a)} = \frac{f'(c)}{g'(c)} .$$
+
+</DinhLy>
+
+Lagrange là trường hợp $g(x) = x$. Cả hai được chứng minh bằng cách áp dụng Rolle cho một hàm phụ, chẳng hạn $h(x) = f(x) - \frac{f(b) - f(a)}{b - a}(x - a)$ cho Lagrange: $h(a) = h(b) = f(a)$.
+
+<HeQua tieu_de="hàm hằng và tính đơn điệu">
+
+Cho $f$ khả vi trên khoảng $I$.
+
+- Nếu $f'(x) = 0$ với mọi $x \in I$ thì $f$ là hằng số trên $I$.
+- Nếu $f'(x) > 0$ trên $I$ thì $f$ tăng ngặt; nếu $f'(x) < 0$ thì $f$ giảm ngặt.
+- Nếu $|f'(x)| \le M$ trên $I$ thì $|f(x) - f(y)| \le M|x - y|$ với mọi $x, y \in I$.
+
+</HeQua>
+
+Lý do: với $x < y$ trong $I$, Lagrange cho $f(y) - f(x) = f'(c)(y - x)$ với $c$ nằm giữa, rồi xét dấu hoặc độ lớn của $f'(c)$.
+
+<LuuY tieu_de="dùng Rolle để chứng minh nghiệm và đếm nghiệm">
+
+- Muốn chứng minh $P(x) = 0$ có nghiệm trong $(a; b)$: tìm $F$ với $F' = P$ (hoặc $F'$ bằng $P$ nhân một thừa số khác $0$) và $F(a) = F(b)$.
+- Nếu $f'$ có không quá $k$ nghiệm trên $I$ thì $f$ có không quá $k + 1$ nghiệm trên $I$: giữa hai nghiệm liên tiếp của $f$ luôn có một nghiệm của $f'$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="kiểm tra định lý Rolle">
+
+$f(x) = x^2 - 4x$ trên $[0; 4]$: $f$ là đa thức, $f(0) = f(4) = 0$. $f'(c) = 2c - 4 = 0$ cho $c = 2 \in (0; 4)$, đúng là đỉnh parabol.
+
+</ViDu>
+
+<ViDu tieu_de="tìm điểm Lagrange">
+
+$f(x) = x^3$ trên $[0; 3]$: hệ số góc cát tuyến $\frac{27 - 0}{3} = 9$; $3c^2 = 9$ cho $c = \sqrt3 \approx 1{,}732 \in (0; 3)$ (nghiệm $-\sqrt3$ bị loại). Với hàm $x^3 - 3x$ của minh hoạ, đặt $a = 0$, $b = 3$: hệ số góc cát tuyến là $\frac{18}{3} = 6$ và $3c^2 - 3 = 6$ cũng cho $c = \sqrt3$, vì cộng thêm một hàm bậc nhất không làm đổi điểm $c$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh bất đẳng thức">
+
+Chứng minh $\ln(1 + x) < x$ với mọi $x > 0$.
+
+Áp dụng Lagrange cho $f(t) = \ln(1+t)$ trên $[0; x]$: có $c \in (0; x)$ với $\ln(1 + x) - 0 = \dfrac{1}{1 + c}\,x$. Vì $c > 0$ nên $\dfrac{1}{1+c} < 1$, do đó $\ln(1 + x) < x$.
+
+</ViDu>
+
+<ViDu tieu_de="đẳng thức bằng đạo hàm bằng 0">
+
+Chứng minh $\arctan x + \arctan\dfrac1x = \dfrac\pi2$ với mọi $x > 0$.
+
+Đặt $g(x) = \arctan x + \arctan\frac1x$. Ta có $g'(x) = \dfrac{1}{1+x^2} + \dfrac{1}{1 + 1/x^2}\cdot\left(-\dfrac{1}{x^2}\right) = \dfrac{1}{1+x^2} - \dfrac{1}{x^2 + 1} = 0$ trên $(0; +\infty)$. Vậy $g$ là hằng số trên khoảng đó, và $g(1) = \frac\pi4 + \frac\pi4 = \frac\pi2$.
+
+</ViDu>
+
+<ViDu tieu_de="có đúng một nghiệm">
+
+$f(x) = x^3 + x - 1$ có nghiệm trong $(0; 1)$ (bài 3.4). Nếu có hai nghiệm $x_1 < x_2$ thì theo Rolle có $c$ với $f'(c) = 3c^2 + 1 = 0$, vô lý. Vậy phương trình có **đúng một** nghiệm thực.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm nào thoả **mọi** giả thiết của định lý Rolle trên $[-1; 1]$?
+
+<TracNghiem lua_chon={["f(x) = |x|", "f(x) = x²", "f(x) = x³", "f(x) = 1/x (với f(0) = 0)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $|x|$ có $f(-1) = f(1)$ nhưng không khả vi tại $0 \in (-1; 1)$.
+
+**Bước 2.** $x^3$ khả vi nhưng $f(-1) = -1 \ne 1 = f(1)$. $\frac1x$ không liên tục tại $0$.
+
+**Bước 3.** $x^2$ là đa thức (liên tục, khả vi) và $f(-1) = f(1) = 1$: thoả đủ. Điểm Rolle là $c = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm điểm $c$ trong định lý Rolle cho $f(x) = x^2 - 2x$ trên $[0; 2]$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $f$ là đa thức; $f(0) = 0 = f(2)$. Giả thiết thoả.
+
+**Bước 2.** $f'(c) = 2c - 2 = 0$ cho $c = 1 \in (0; 2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm điểm $c$ trong định lý Lagrange cho $f(x) = x^2$ trên $[1; 3]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Hệ số góc cát tuyến: $\dfrac{f(3) - f(1)}{3 - 1} = \dfrac{9 - 1}{2} = 4$.
+
+**Bước 2.** $f'(c) = 2c = 4$ cho $c = 2 \in (1; 3)$, đúng trung điểm: với parabol, điểm Lagrange luôn là trung điểm đoạn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm điểm $c$ trong định lý Lagrange cho $f(x) = \sqrt x$ trên $[1; 4]$.
+
+<DapSo gia_tri="9/4" />
+
+<LoiGiai>
+
+**Bước 1.** Hệ số góc cát tuyến: $\dfrac{2 - 1}{4 - 1} = \dfrac13$.
+
+**Bước 2.** $f'(c) = \dfrac{1}{2\sqrt c} = \dfrac13$ cho $\sqrt c = \dfrac32$, tức $c = \dfrac94 \in (1; 4)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh $|\sin a - \sin b| \le |a - b|$ với mọi $a, b \in \mathbb R$.
+
+<LoiGiai>
+
+**Bước 1.** Nếu $a = b$ thì hiển nhiên. Giả sử $a < b$ (trường hợp ngược lại đổi vai trò).
+
+**Bước 2 (Lagrange).** $\sin$ khả vi trên $\mathbb R$, nên có $c \in (a; b)$ với $\sin b - \sin a = \cos c\,(b - a)$.
+
+**Bước 3.** $|\cos c| \le 1$, nên $|\sin b - \sin a| \le |b - a|$. Hệ quả: $\sin$ liên tục đều trên $\mathbb R$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $e^x > 1 + x$ với mọi $x \ne 0$.
+
+<LoiGiai>
+
+**Bước 1.** Áp dụng Lagrange cho $e^t$ trên đoạn nối $0$ và $x$: có $c$ nằm giữa $0$ và $x$ với $e^x - 1 = e^c\,x$.
+
+**Bước 2 ($x > 0$).** $c > 0$ nên $e^c > 1$, và $x > 0$, do đó $e^x - 1 = e^c x > x$.
+
+**Bước 3 ($x < 0$).** $c < 0$ nên $0 < e^c < 1$; nhân với $x < 0$ đổi chiều: $e^c x > x$. Vậy $e^x - 1 > x$.
+
+**Kết luận.** $e^x > 1 + x$ với mọi $x \ne 0$: đồ thị $e^x$ nằm trên tiếp tuyến tại $0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh phương trình $2x + \cos x = 0$ có đúng một nghiệm thực.
+
+<LoiGiai>
+
+**Bước 1 (tồn tại).** $f(x) = 2x + \cos x$ liên tục; $f(-1) = -2 + \cos 1 < 0$ (vì $\cos 1 < 1$) và $f(0) = 1 > 0$. Theo định lý giá trị trung gian có nghiệm trong $(-1; 0)$.
+
+**Bước 2 (duy nhất).** $f'(x) = 2 - \sin x \ge 1 > 0$, nên $f$ tăng ngặt trên $\mathbb R$; một hàm tăng ngặt cắt giá trị $0$ nhiều nhất một lần. (Hoặc: hai nghiệm thì Rolle cho $f'(c) = 0$, vô lý.)
+
+**Kết luận.** Phương trình có đúng một nghiệm, nằm trong $(-1; 0)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $f(x) = (x - 1)(x - 2)(x - 3)(x - 4)$. Phương trình $f'(x) = 0$ có bao nhiêu nghiệm thực?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f(1) = f(2) = f(3) = f(4) = 0$. Áp dụng Rolle trên $[1; 2]$, $[2; 3]$, $[3; 4]$: mỗi khoảng $(1; 2)$, $(2; 3)$, $(3; 4)$ chứa ít nhất một nghiệm của $f'$, và các khoảng rời nhau nên $f'$ có ít nhất $3$ nghiệm.
+
+**Bước 2.** $f$ là đa thức bậc $4$ nên $f'$ là đa thức bậc $3$, có không quá $3$ nghiệm.
+
+**Kết luận.** $f'(x) = 0$ có đúng $3$ nghiệm thực.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $a, b, c$ thoả $\dfrac a3 + \dfrac b2 + c = 0$. Chứng minh phương trình $ax^2 + bx + c = 0$ có nghiệm trong $(0; 1)$.
+
+<LoiGiai>
+
+**Bước 1 (hàm phụ).** Tìm $F$ có $F' = ax^2 + bx + c$: $F(x) = \dfrac a3 x^3 + \dfrac b2 x^2 + cx$.
+
+**Bước 2.** $F$ là đa thức; $F(0) = 0$ và $F(1) = \dfrac a3 + \dfrac b2 + c = 0$.
+
+**Bước 3 (Rolle).** Có $\xi \in (0; 1)$ với $F'(\xi) = a\xi^2 + b\xi + c = 0$.
+
+**Kết luận.** $\xi$ là nghiệm cần tìm. Câu 4a đề giữa kỳ 2023–2024 dùng đúng ý này, với hàm phụ bậc 5.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f$ khả vi trên $\mathbb R$, $f'(x) = f(x)$ với mọi $x$ và $f(0) = 1$. Chứng minh $f(x) = e^x$.
+
+<LoiGiai>
+
+**Bước 1 (hàm phụ).** Đặt $g(x) = f(x)e^{-x}$, khả vi trên $\mathbb R$.
+
+**Bước 2.** $g'(x) = f'(x)e^{-x} - f(x)e^{-x} = (f'(x) - f(x))e^{-x} = 0$ với mọi $x$.
+
+**Bước 3.** Theo hệ quả của Lagrange, $g$ là hằng số trên $\mathbb R$: $g(x) = g(0) = f(0) = 1$.
+
+**Kết luận.** $f(x) = e^x$. Đây là lý do $e^x$ là hàm "tự sinh" duy nhất (với giá trị ban đầu 1).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="bỏ qua giả thiết khả vi">
+
+$f(x) = |x|$ trên $[-1; 1]$ có $f(-1) = f(1)$ nhưng không có $c$ nào với $f'(c) = 0$. Rolle cần $f$ khả vi tại **mọi** điểm trong $(a; b)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm kết luận của Rolle">
+
+Rolle cho $f'(c) = 0$, không phải $f(c) = 0$. Muốn có nghiệm của chính $f$ thì dùng định lý giá trị trung gian; muốn có nghiệm của $P$ thì tìm hàm $F$ có $F' = P$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đạo hàm bằng 0 thì có cực trị">
+
+Fermat chỉ là điều kiện **cần**: $x^3$ có đạo hàm bằng $0$ tại $0$ nhưng không có cực trị ở đó.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Lagrange hai lần thay cho Cauchy">
+
+Áp dụng Lagrange riêng cho $f$ và $g$ cho hai điểm $c_1$, $c_2$ có thể khác nhau, nên không suy ra được $\frac{f(b)-f(a)}{g(b)-g(a)} = \frac{f'(c)}{g'(c)}$ với **cùng** $c$. Định lý Cauchy cần chứng minh riêng.
+
+</SaiLam>
