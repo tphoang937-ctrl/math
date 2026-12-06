@@ -1,0 +1,7 @@
+---
+import C, { type SvdHinhHocProps } from './minh-hoa/SvdHinhHoc';
+import './dstt.css';
+type Props = SvdHinhHocProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="SvdHinhHoc"><C client:visible {...props} /></div>

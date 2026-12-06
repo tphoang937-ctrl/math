@@ -1,0 +1,675 @@
+---
+mo_ta: Ma trận đối xứng chéo hoá được bằng một ma trận trực giao (định lý phổ); dạng toàn phương xᵀAx, đưa về dạng chính tắc bằng phép quay trục chính hoặc phương pháp Lagrange, luật quán tính, xác định dương và tiêu chuẩn Sylvester, hình học của elip và hypebol.
+thoi_luong: 90
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 6, §6.4 Symmetric Matrices và §6.5 Positive Definite Matrices"
+  - tai_lieu: dai-so-tuyen-tinh-noi-dung-dai-so
+    vi_tri: "Chương 10. Dạng song tuyến tính. Dạng toàn phương. Không gian Euclide. Đường và mặt bậc hai"
+cap_nhat: 2026-12-06
+---
+
+import DuongMucDangToanPhuong from '../../../../components/tuong-tac/dai-so-tuyen-tinh/DuongMucDangToanPhuong.astro';
+
+## Trực giác
+
+Bài <LienKetBai id="dai-so-tuyen-tinh/tri-rieng/cheo-hoa" /> cho thấy: nếu tìm được cơ sở gồm toàn vectơ riêng thì ma trận trở thành ma trận chéo, $A = PDP^{-1}$. Nhưng các cột của $P$ nói chung xiên nhau, và không phải ma trận nào cũng chéo hoá được.
+
+Với **ma trận đối xứng** ($A^T = A$) mọi chuyện tốt hơn hẳn: luôn chéo hoá được, và các vectơ riêng chọn được **vuông góc từng đôi, độ dài 1**. Khi đó $P$ là một ma trận trực giao $Q$ (một phép quay, có thể kèm phép lật), $P^{-1} = Q^T$, và
+
+$$
+A = Q \Lambda Q^T.
+$$
+
+Đọc từ phải sang trái: quay về hệ trục gồm các vectơ riêng, co giãn dọc từng trục theo trị riêng, rồi quay lại. Không có kéo xiên. Các hướng $q_i$ gọi là **trục chính** của $A$.
+
+Ma trận đối xứng xuất hiện tự nhiên qua **dạng toàn phương**, tức đa thức bậc hai thuần nhất nhiều biến, ví dụ
+
+$$
+Q(x, y) = 2x^2 + 2xy + 2y^2 = \begin{pmatrix} x & y \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}.
+$$
+
+Số hạng chéo $2xy$ làm đường cong $Q = 1$ là một elip **nghiêng**. Nếu đo toạ độ theo hai trục chính thì số hạng chéo biến mất: $Q = 3y_1^2 + y_2^2$, và ta đọc ngay được hình dạng. Dấu của các trị riêng quyết định tất cả: cùng dương thì $Q$ là cái bát ngửa (đường mức là elip), trái dấu thì $Q$ là yên ngựa (đường mức là hypebol).
+
+Trong khoa học dữ liệu, dạng toàn phương có mặt khắp nơi: ma trận hiệp phương sai là ma trận đối xứng nửa xác định dương; hàm mất mát bình phương $\|Xw - y\|^2$ là một dạng toàn phương theo $w$ cộng phần bậc nhất; ma trận Hessian quyết định một điểm dừng là cực tiểu hay yên ngựa; khoảng cách Mahalanobis $\sqrt{(x - \mu)^T S^{-1}(x - \mu)}$ đo bằng một dạng toàn phương. Bài sau, <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />, dựng toàn bộ PCA trên định lý phổ của bài này.
+
+## Minh hoạ tương tác
+
+Bắt đầu với elip nghiêng $2x^2 + 2xy + 2y^2 = 1$. Kéo điểm $x$ và so hai cách tính $Q(x)$: theo toạ độ thường (có số hạng chéo) và theo toạ độ trục chính (chỉ còn $\lambda_1 y_1^2 + \lambda_2 y_2^2$). Bật **Giữ x trên đường tròn đơn vị** rồi kéo $x$ một vòng: $Q(x)$ lớn nhất khi $x$ trùng trục $q_1$, nhỏ nhất khi trùng $q_2$, và luôn nằm giữa hai trị riêng. Sau đó đổi $b$ để thấy elip xoay, chọn ví dụ "Hypebol" và "Suy biến" để thấy dấu trị riêng đổi hình dạng đường mức.
+
+<DuongMucDangToanPhuong a={2} b={1} c={2} />
+
+## Định nghĩa
+
+Trong cả bài, $\mathbb R^n$ có tích vô hướng chính tắc $x \cdot y = x^Ty$ và vectơ viết thành cột (xem <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong" />).
+
+### Ma trận đối xứng, định lý phổ
+
+<DinhNghia tieu_de="ma trận đối xứng, ma trận trực giao">
+
+Ma trận vuông $A$ cấp $n$ gọi là **đối xứng** nếu $A^T = A$, tức $a_{ij} = a_{ji}$ với mọi $i, j$.
+
+Ma trận vuông $Q$ gọi là **trực giao** nếu $Q^TQ = I$, tức $Q^{-1} = Q^T$. Điều này tương đương với: các cột của $Q$ lập thành một hệ trực chuẩn ($q_i \cdot q_j = 0$ khi $i \ne j$, $\|q_i\| = 1$). Phép nhân với $Q$ giữ nguyên tích vô hướng: $(Qx) \cdot (Qy) = x^TQ^TQy = x \cdot y$, nên giữ nguyên độ dài và góc (xem <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa" />).
+
+</DinhNghia>
+
+<TinhChat tieu_de="chuyển ma trận đối xứng sang vế kia của tích vô hướng">
+
+Nếu $A$ đối xứng thì $(Ax) \cdot y = x \cdot (Ay)$ với mọi $x, y \in \mathbb R^n$, vì $(Ax)^Ty = x^TA^Ty = x^TAy$.
+
+</TinhChat>
+
+<DinhLy tieu_de="trị riêng của ma trận đối xứng thực đều là số thực">
+
+Mọi nghiệm (phức) của đa thức đặc trưng của một ma trận đối xứng thực đều là số thực.
+
+</DinhLy>
+
+*Chứng minh.* Giả sử $Av = \lambda v$ với $\lambda \in \mathbb C$, $v \in \mathbb C^n$, $v \ne 0$. Lấy liên hợp phức hai vế (A thực): $A\bar v = \bar\lambda \bar v$. Xét số $s = \bar v^TAv$. Một mặt $s = \bar v^T(\lambda v) = \lambda\, \bar v^Tv$. Mặt khác, vì $A^T = A$,
+
+$$
+s = (A^T\bar v)^Tv = (A\bar v)^Tv = \bar\lambda\, \bar v^Tv.
+$$
+
+Mà $\bar v^Tv = |v_1|^2 + \dots + |v_n|^2 > 0$, nên $\lambda = \bar\lambda$, tức $\lambda$ thực. Khi $\lambda$ thực, hệ $(A - \lambda I)x = 0$ có hệ số thực nên có nghiệm thực khác 0: có vectơ riêng thực. $\square$
+
+<DinhLy tieu_de="vectơ riêng của các trị riêng khác nhau thì vuông góc">
+
+Nếu $A$ đối xứng, $Au = \lambda u$, $Av = \mu v$ và $\lambda \ne \mu$ thì $u \cdot v = 0$.
+
+</DinhLy>
+
+*Chứng minh.* $\lambda (u \cdot v) = (Au) \cdot v = u \cdot (Av) = \mu (u \cdot v)$, nên $(\lambda - \mu)(u \cdot v) = 0$, mà $\lambda \ne \mu$. $\square$
+
+<DinhLy tieu_de="định lý phổ">
+
+Ma trận vuông thực $A$ là ma trận đối xứng **khi và chỉ khi** tồn tại ma trận trực giao $Q$ và ma trận chéo $\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ sao cho
+
+$$
+A = Q\Lambda Q^T \qquad (\iff Q^TAQ = \Lambda).
+$$
+
+Khi đó $\lambda_i$ là các trị riêng của $A$ (kể cả bội) và cột $q_i$ của $Q$ là vectơ riêng đơn vị ứng với $\lambda_i$. Nói cách khác: $\mathbb R^n$ có một cơ sở trực chuẩn gồm toàn vectơ riêng của $A$.
+
+</DinhLy>
+
+*Chứng minh.* Chiều ngược lại dễ: $(Q\Lambda Q^T)^T = Q\Lambda^TQ^T = Q\Lambda Q^T$.
+
+Chiều thuận, quy nạp theo $n$. Với $n = 1$ hiển nhiên. Giả sử đúng cho cấp $n - 1$. Theo định lý về trị riêng thực, $A$ có trị riêng thực $\lambda_1$ với vectơ riêng đơn vị $q_1$. Bổ sung $q_1$ thành cơ sở trực chuẩn $q_1, w_2, \dots, w_n$ của $\mathbb R^n$ (Gram–Schmidt) và đặt $Q_1 = (q_1 \mid W)$ với $W = (w_2 \cdots w_n)$. Ta có $q_1^TAq_1 = \lambda_1$, $W^TAq_1 = \lambda_1 W^Tq_1 = 0$ và $q_1^TAW = (W^TAq_1)^T = 0$, nên
+
+$$
+Q_1^TAQ_1 = \begin{pmatrix} \lambda_1 & 0 \\ 0 & B \end{pmatrix}, \qquad B = W^TAW.
+$$
+
+$B$ đối xứng cấp $n - 1$, nên theo giả thiết quy nạp $B = Q_2\Lambda_2Q_2^T$ với $Q_2$ trực giao. Đặt $Q = Q_1\begin{pmatrix} 1 & 0 \\ 0 & Q_2 \end{pmatrix}$: đây là tích hai ma trận trực giao nên trực giao, và $Q^TAQ = \begin{pmatrix} \lambda_1 & 0 \\ 0 & \Lambda_2 \end{pmatrix}$ là ma trận chéo. $\square$
+
+<HeQua tieu_de="khai triển phổ">
+
+Nếu $A = Q\Lambda Q^T$ với các cột $q_1, \dots, q_n$ thì
+
+$$
+A = \lambda_1 q_1q_1^T + \lambda_2 q_2q_2^T + \dots + \lambda_n q_nq_n^T.
+$$
+
+Mỗi $q_iq_i^T$ là ma trận của phép chiếu vuông góc lên đường thẳng $\operatorname{span}(q_i)$. Vậy một ma trận đối xứng là tổng có trọng số của các phép chiếu lên các trục chính vuông góc nhau. (Nhân khối: $Q\Lambda Q^T = \sum_i \lambda_i q_iq_i^T$.)
+
+</HeQua>
+
+Quy trình **chéo hoá trực giao** một ma trận đối xứng:
+
+<CacBuoc>
+
+<Buoc>
+
+**Tìm trị riêng** từ $\det(A - \lambda I) = 0$ (chắc chắn có đủ $n$ nghiệm thực kể cả bội).
+
+</Buoc>
+
+<Buoc>
+
+**Với mỗi trị riêng**, tìm một cơ sở của không gian riêng $E(\lambda)$ bằng cách giải $(A - \lambda I)x = 0$.
+
+</Buoc>
+
+<Buoc>
+
+**Trực giao hoá trong từng không gian riêng** có số chiều từ 2 trở lên (Gram–Schmidt). Không cần trực giao hoá giữa các không gian riêng khác nhau: chúng tự vuông góc.
+
+</Buoc>
+
+<Buoc>
+
+**Chuẩn hoá** mọi vectơ về độ dài 1, xếp thành cột của $Q$; $\Lambda$ có trị riêng xếp đúng thứ tự cột. Kiểm tra: $Q^TQ = I$ và $AQ = Q\Lambda$.
+
+</Buoc>
+
+</CacBuoc>
+
+### Dạng toàn phương và ma trận
+
+<DinhNghia tieu_de="dạng toàn phương">
+
+Một **dạng toàn phương** trên $\mathbb R^n$ là hàm
+
+$$
+Q(x) = \sum_{i=1}^n \sum_{j=1}^n a_{ij}x_ix_j = x^TAx, \qquad x = (x_1, \dots, x_n)^T,
+$$
+
+trong đó $A = (a_{ij})$ là ma trận **đối xứng**, gọi là ma trận của dạng toàn phương. Cách lập $A$ từ biểu thức: hệ số của $x_i^2$ đặt vào ô $(i, i)$; hệ số của $x_ix_j$ ($i \ne j$) **chia đôi**, đặt vào cả hai ô $(i, j)$ và $(j, i)$.
+
+</DinhNghia>
+
+Ví dụ $Q = 3x_1^2 - x_2^2 + 4x_1x_2 - 6x_2x_3$ có ma trận $\begin{pmatrix} 3 & 2 & 0 \\ 2 & -1 & -3 \\ 0 & -3 & 0 \end{pmatrix}$.
+
+<LuuY tieu_de="vì sao chọn ma trận đối xứng">
+
+Nhiều ma trận cho cùng một hàm: $x^TMx = x^T\frac{M + M^T}{2}x$ vì $x^TMx$ là một số nên bằng chuyển vị của nó $x^TM^Tx$. Trong các ma trận đó có đúng một ma trận đối xứng, và chỉ với ma trận đối xứng ta mới dùng được định lý phổ. Vì vậy quy ước luôn lấy $A$ đối xứng.
+
+</LuuY>
+
+<TinhChat tieu_de="đổi biến tuyến tính">
+
+Đổi biến $x = Py$ với $P$ khả nghịch (đổi cơ sở, cột của $P$ là các vectơ cơ sở mới). Khi đó
+
+$$
+Q = (Py)^TA(Py) = y^T(P^TAP)y,
+$$
+
+nên ma trận của $Q$ theo toạ độ mới là $P^TAP$ (vẫn đối xứng). Chú ý: đây là $P^TAP$, **không phải** $P^{-1}AP$; hai cái trùng nhau khi $P$ trực giao.
+
+</TinhChat>
+
+<DinhNghia tieu_de="dạng chính tắc, dạng chuẩn">
+
+Biểu thức của $Q$ theo toạ độ $y$ gọi là **dạng chính tắc** nếu không có số hạng chéo: $Q = d_1y_1^2 + d_2y_2^2 + \dots + d_ny_n^2$ (ma trận $P^TAP$ là ma trận chéo). Nếu thêm điều kiện mọi $d_i \in \{1, -1, 0\}$ thì gọi là **dạng chuẩn**.
+
+</DinhNghia>
+
+### Đưa về dạng chính tắc
+
+<DinhLy tieu_de="định lý trục chính">
+
+Cho $A$ đối xứng với $A = Q\Lambda Q^T$. Phép đổi biến trực giao $x = Qy$ (tức $y = Q^Tx$, toạ độ của $x$ theo cơ sở trực chuẩn $q_1, \dots, q_n$) đưa dạng toàn phương về dạng chính tắc
+
+$$
+Q(x) = \lambda_1y_1^2 + \lambda_2y_2^2 + \dots + \lambda_ny_n^2.
+$$
+
+</DinhLy>
+
+*Chứng minh.* Ma trận theo toạ độ mới là $Q^TAQ = \Lambda$. $\square$
+
+Phép đổi biến trực giao giữ nguyên độ dài, nên hình dạng của đường mức không bị bóp méo: với $n = 2$, $\lambda_1, \lambda_2 > 0$, đường $Q = 1$ là elip có hai trục theo $q_1, q_2$ và bán trục $1/\sqrt{\lambda_1}$, $1/\sqrt{\lambda_2}$ (trị riêng lớn ứng với bán trục ngắn).
+
+<DinhLy tieu_de="phương pháp Lagrange (gom bình phương)">
+
+Mọi dạng toàn phương đưa được về dạng chính tắc bằng một phép đổi biến khả nghịch (thường là tam giác), theo thuật toán:
+
+1. Nếu có biến, chẳng hạn $x_1$, với hệ số $a_{11} \ne 0$: gom mọi số hạng chứa $x_1$ thành $a_{11}\left(x_1 + \frac{a_{12}}{a_{11}}x_2 + \dots + \frac{a_{1n}}{a_{11}}x_n\right)^2$ cộng một dạng toàn phương chỉ của $x_2, \dots, x_n$. Đặt biến mới cho biểu thức trong ngoặc rồi lặp lại với phần còn lại.
+2. Nếu mọi hệ số bình phương bằng 0 nhưng có $a_{12} \ne 0$: đổi biến $x_1 = y_1 + y_2$, $x_2 = y_1 - y_2$ (các biến khác giữ nguyên). Khi đó $x_1x_2 = y_1^2 - y_2^2$ tạo ra bình phương, quay về bước 1.
+
+</DinhLy>
+
+*Chứng minh.* Mỗi bước là một phép đổi biến khả nghịch (bước 1: ma trận tam giác có đường chéo khác 0; bước 2: định thức $-2$) và giảm số biến còn phải xử lý, nên thuật toán dừng sau tối đa $n$ bước với một dạng chính tắc. $\square$
+
+Các hệ số $d_i$ nhận được bằng Lagrange nói chung **không** phải trị riêng (phép đổi biến không trực giao), và một dạng toàn phương có vô số dạng chính tắc. Điều không đổi là số hệ số dương, số hệ số âm:
+
+<DinhLy tieu_de="luật quán tính Sylvester">
+
+Trong mọi dạng chính tắc của cùng một dạng toàn phương, số hệ số dương $p$ và số hệ số âm $q$ không đổi. $p$, $q$ gọi là **chỉ số quán tính dương**, **chỉ số quán tính âm**; $p + q$ bằng hạng của $A$. Đặc biệt $p$ bằng số trị riêng dương, $q$ bằng số trị riêng âm của $A$ (tính cả bội).
+
+</DinhLy>
+
+*Chứng minh.* Giả sử theo cơ sở $c_1, \dots, c_n$ có $Q = d_1y_1^2 + \dots + d_ny_n^2$ với $d_1, \dots, d_p > 0$, các $d_i$ còn lại $\le 0$; theo cơ sở $c'_1, \dots, c'_n$ có $Q = d'_1z_1^2 + \dots$ với đúng $p'$ hệ số dương $d'_1, \dots, d'_{p'}$. Giả sử $p > p'$. Đặt $U = \operatorname{span}(c_1, \dots, c_p)$ (số chiều $p$) và $W = \operatorname{span}(c'_{p'+1}, \dots, c'_n)$ (số chiều $n - p'$). Vì $p + (n - p') > n$ nên $U \cap W$ chứa một vectơ $u \ne 0$. Do $u \in U$, toạ độ $y$ của $u$ chỉ khác 0 ở $p$ vị trí đầu và không đồng thời bằng 0, nên $Q(u) > 0$. Do $u \in W$, $Q(u) = \sum_{i > p'} d'_iz_i^2 \le 0$. Mâu thuẫn. Vậy $p \le p'$, tương tự $p' \le p$. Áp dụng cho $-Q$ được $q$ không đổi. Số hệ số khác 0 bằng hạng của ma trận chéo $P^TAP$, bằng hạng của $A$ vì $P$ khả nghịch. Dùng dạng chính tắc của định lý trục chính được khẳng định về trị riêng. $\square$
+
+### Xác định dương, tiêu chuẩn Sylvester
+
+<DinhNghia tieu_de="xác định dương, xác định âm, không xác định">
+
+Dạng toàn phương $Q(x) = x^TAx$ (và ma trận đối xứng $A$) gọi là
+
+- **xác định dương** nếu $Q(x) > 0$ với mọi $x \ne 0$;
+- **nửa xác định dương** nếu $Q(x) \ge 0$ với mọi $x$;
+- **xác định âm**, **nửa xác định âm** nếu $-Q$ xác định dương, nửa xác định dương;
+- **không xác định** nếu $Q$ nhận cả giá trị dương lẫn giá trị âm.
+
+</DinhNghia>
+
+<DinhLy tieu_de="xác định dương qua trị riêng">
+
+$A$ đối xứng xác định dương $\iff$ mọi trị riêng của $A$ dương $\iff$ $p = n$. Tương tự: nửa xác định dương $\iff$ mọi trị riêng $\ge 0$; không xác định $\iff$ có trị riêng dương và trị riêng âm.
+
+</DinhLy>
+
+*Chứng minh.* Với $y = Q^Tx$ thì $x \ne 0 \iff y \ne 0$ và $Q(x) = \sum \lambda_iy_i^2$. Nếu mọi $\lambda_i > 0$ thì tổng dương khi $y \ne 0$. Ngược lại, nếu có $\lambda_k \le 0$ thì chọn $x = q_k$: $Q(q_k) = \lambda_k \le 0$. Các khẳng định còn lại chứng minh y hệt. $\square$
+
+<TinhChat tieu_de="thương Rayleigh: cực trị trên mặt cầu đơn vị">
+
+Với $A$ đối xứng có trị riêng $\lambda_1 \ge \dots \ge \lambda_n$:
+
+$$
+\lambda_n\|x\|^2 \le x^TAx \le \lambda_1\|x\|^2 \qquad \forall x \in \mathbb R^n,
+$$
+
+nên $\max_{\|x\| = 1} x^TAx = \lambda_1$, đạt tại $x = \pm q_1$, và $\min_{\|x\| = 1} x^TAx = \lambda_n$, đạt tại $x = \pm q_n$.
+
+</TinhChat>
+
+*Chứng minh.* Với $y = Q^Tx$: $\|y\| = \|x\|$ và $x^TAx = \sum\lambda_iy_i^2 \le \lambda_1\sum y_i^2 = \lambda_1\|x\|^2$; tương tự cho cận dưới. Dấu bằng tại $x = q_1$ vì $q_1^TAq_1 = \lambda_1$. $\square$
+
+Đây chính là ý tưởng của PCA: hướng $w$ ($\|w\| = 1$) làm phương sai $w^TSw$ lớn nhất là vectơ riêng ứng với trị riêng lớn nhất của ma trận hiệp phương sai $S$.
+
+<DinhLy tieu_de="tiêu chuẩn Sylvester">
+
+Gọi $\Delta_k$ là định thức con chính góc trái trên cấp $k$ của $A$ (định thức của ma trận tạo bởi $k$ hàng đầu và $k$ cột đầu), $k = 1, \dots, n$. Với $A$ đối xứng:
+
+- $A$ xác định dương $\iff$ $\Delta_1 > 0, \Delta_2 > 0, \dots, \Delta_n > 0$;
+- $A$ xác định âm $\iff$ $(-1)^k\Delta_k > 0$ với mọi $k$, tức $\Delta_1 < 0, \Delta_2 > 0, \Delta_3 < 0, \dots$
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) Gọi $A_k$ là ma trận góc trái trên cấp $k$. Với $z \in \mathbb R^k$, $z \ne 0$, đặt $x = (z, 0, \dots, 0)$: $z^TA_kz = x^TAx > 0$. Vậy $A_k$ xác định dương, mọi trị riêng của nó dương, nên $\Delta_k = \det A_k$ (tích các trị riêng) dương.
+
+($\Leftarrow$) Quy nạp theo $n$; $n = 1$ hiển nhiên. Giả sử mọi $\Delta_k > 0$. Theo giả thiết quy nạp $A_{n-1}$ xác định dương, nên $x^TAx > 0$ với mọi $x \ne 0$ có $x_n = 0$. Nếu $A$ có hai trị riêng không dương (tính cả bội) với hai vectơ riêng trực chuẩn $u, v$ thì trên mặt phẳng $\operatorname{span}(u, v)$ có $Q \le 0$ (khai triển $Q(au + bv) = \lambda a^2 + \mu b^2$). Mặt phẳng này cắt siêu phẳng $\{x_n = 0\}$ theo một vectơ khác 0 (hai không gian có tổng số chiều $2 + (n - 1) > n$), tại đó vừa $Q > 0$ vừa $Q \le 0$: vô lý. Vậy $A$ có nhiều nhất một trị riêng không dương. Nhưng tích các trị riêng là $\Delta_n > 0$, nên trị riêng đó (nếu có) không thể âm hay bằng 0. Mọi trị riêng dương, $A$ xác định dương.
+
+Khẳng định cho xác định âm suy ra bằng cách áp dụng cho $-A$, có định thức con chính $(-1)^k\Delta_k$. $\square$
+
+<LuuY tieu_de="Sylvester không dùng cho nửa xác định">
+
+$\Delta_k \ge 0$ với mọi $k$ **không** suy ra nửa xác định dương: $A = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$ có $\Delta_1 = \Delta_2 = 0$ nhưng $Q(0, 1) = -1$. Nếu mọi $\Delta_k \ne 0$ nhưng dấu không theo hai mẫu trên thì $A$ không xác định (phương pháp Jacobi: các số $\Delta_1, \Delta_2/\Delta_1, \dots, \Delta_n/\Delta_{n-1}$ là hệ số của một dạng chính tắc). Khi có $\Delta_k = 0$, quay về trị riêng hoặc phương pháp Lagrange.
+
+</LuuY>
+
+<HeQua tieu_de="AᵀA luôn nửa xác định dương">
+
+Với mọi ma trận $M$ cỡ $m \times n$, ma trận $M^TM$ đối xứng và $x^T(M^TM)x = \|Mx\|^2 \ge 0$. Nó xác định dương khi và chỉ khi $Mx = 0$ chỉ có nghiệm $x = 0$, tức các cột của $M$ độc lập tuyến tính. Đây là ma trận của phương trình chuẩn trong <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />, và là điểm xuất phát của SVD.
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="lập ma trận và tính giá trị">
+
+Cho $Q(x_1, x_2, x_3) = x_1^2 + 4x_1x_2 - 2x_2x_3 + 3x_3^2$. Viết ma trận của $Q$ và tính $Q(1, -1, 2)$ bằng hai cách.
+
+**Lời giải.** Đường chéo là hệ số các bình phương: $1, 0, 3$. Hệ số của $x_1x_2$ là $4$, chia đôi được $2$ ở ô $(1, 2)$, $(2, 1)$; hệ số của $x_2x_3$ là $-2$, chia đôi được $-1$; không có $x_1x_3$:
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 0 & -1 \\ 0 & -1 & 3 \end{pmatrix}.
+$$
+
+Thay trực tiếp: $Q = 1 + 4 \cdot (-1) - 2 \cdot (-1) \cdot 2 + 3 \cdot 4 = 1 - 4 + 4 + 12 = 13$. Bằng ma trận: $Ax = (1 - 2,\; 2 - 2,\; 1 + 6)^T = (-1, 0, 7)^T$, $x^TAx = -1 + 0 + 14 = 13$.
+
+</ViDu>
+
+<ViDu tieu_de="quay về trục chính, nhận dạng elip">
+
+Nhận dạng đường cong $5x^2 - 4xy + 2y^2 = 6$ và tìm các trục của nó.
+
+**Lời giải.** Ma trận $A = \begin{pmatrix} 5 & -2 \\ -2 & 2 \end{pmatrix}$, $\operatorname{tr} A = 7$, $\det A = 6$, nên $\lambda^2 - 7\lambda + 6 = 0$: $\lambda_1 = 6$, $\lambda_2 = 1$.
+
+- $\lambda = 6$: $A - 6I = \begin{pmatrix} -1 & -2 \\ -2 & -4 \end{pmatrix}$, vectơ riêng $(2, -1)$, $q_1 = \frac{1}{\sqrt5}(2, -1)$.
+- $\lambda = 1$: vectơ riêng $(1, 2)$, $q_2 = \frac{1}{\sqrt5}(1, 2)$ (tự vuông góc với $q_1$).
+
+Với $Q = (q_1\; q_2)$ và $(x, y)^T = Q(y_1, y_2)^T$, phương trình thành $6y_1^2 + y_2^2 = 6$, tức
+
+$$
+y_1^2 + \frac{y_2^2}{6} = 1.
+$$
+
+Đây là elip có bán trục $1$ theo phương $q_1 = \frac{1}{\sqrt5}(2, -1)$ và bán trục $\sqrt6$ theo phương $q_2 = \frac{1}{\sqrt5}(1, 2)$. Kiểm tra một đỉnh: $\sqrt6\, q_2 = \sqrt{6/5}\,(1, 2)$ cho $5 \cdot \frac65 - 4 \cdot \frac{12}{5} + 2 \cdot \frac{24}{5} = 6 - \frac{48}{5} + \frac{48}{5} = 6$. Đúng.
+
+</ViDu>
+
+<ViDu tieu_de="chéo hoá trực giao 3×3 và khai triển phổ">
+
+Chéo hoá trực giao $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 2 & 1 \\ 1 & 1 & 2 \end{pmatrix}$ và viết khai triển phổ.
+
+**Lời giải.** $A = I + J$ với $J$ là ma trận toàn số 1. Vì $J(1, 1, 1)^T = 3(1, 1, 1)^T$ và $Jx = 0$ khi $x_1 + x_2 + x_3 = 0$, ta có (kiểm lại bằng đa thức đặc trưng $-(\lambda - 1)^2(\lambda - 4)$):
+
+- $\lambda = 4$: $E(4) = \operatorname{span}\{(1, 1, 1)\}$;
+- $\lambda = 1$ (bội 2): $E(1) = \{x_1 + x_2 + x_3 = 0\}$, cơ sở $a_1 = (1, -1, 0)$, $a_2 = (1, 0, -1)$.
+
+Gram–Schmidt trong $E(1)$: $b_2 = a_2 - \frac{a_2 \cdot a_1}{a_1 \cdot a_1}a_1 = (1, 0, -1) - \frac12(1, -1, 0) = \left(\frac12, \frac12, -1\right) \to (1, 1, -2)$. Chuẩn hoá:
+
+$$
+Q = \begin{pmatrix} \frac{1}{\sqrt3} & \frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt3} & -\frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt3} & 0 & -\frac{2}{\sqrt6} \end{pmatrix}, \qquad Q^TAQ = \begin{pmatrix} 4 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+$$
+
+Khai triển phổ: $A = 4q_1q_1^T + 1 \cdot (q_2q_2^T + q_3q_3^T)$. Ở đây $q_1q_1^T = \frac13J$ và $q_2q_2^T + q_3q_3^T = I - \frac13J$ (chiếu lên mặt phẳng $E(1)$), nên tổng là $\frac43J + I - \frac13J = I + J$. Đúng.
+
+</ViDu>
+
+<ViDu tieu_de="Lagrange khi không có số hạng bình phương">
+
+Đưa $Q = x_1x_2 + x_2x_3 + x_1x_3$ về dạng chính tắc và tìm chỉ số quán tính.
+
+**Lời giải.** Không có bình phương, dùng bước 2: $x_1 = y_1 + y_2$, $x_2 = y_1 - y_2$, $x_3 = y_3$:
+
+$$
+Q = (y_1^2 - y_2^2) + (y_1 - y_2)y_3 + (y_1 + y_2)y_3 = y_1^2 - y_2^2 + 2y_1y_3 = (y_1 + y_3)^2 - y_2^2 - y_3^2.
+$$
+
+Đặt $z_1 = y_1 + y_3$, $z_2 = y_2$, $z_3 = y_3$: $Q = z_1^2 - z_2^2 - z_3^2$. Vậy $p = 1$, $q = 2$, $Q$ không xác định.
+
+Kiểm tra bằng trị riêng: ma trận của $Q$ là $\frac12(J - I)$, có trị riêng $\frac12(3 - 1) = 1$ và $\frac12(0 - 1) = -\frac12$ (bội 2): một dương, hai âm. Khớp với luật quán tính, dù hệ số $1, -1, -1$ khác trị riêng.
+
+</ViDu>
+
+<ViDu tieu_de="tham số để xác định dương">
+
+Tìm $m$ để $Q = x_1^2 + 2x_2^2 + 2x_3^2 + 2mx_1x_2 + 2x_1x_3$ xác định dương.
+
+**Lời giải.** $A = \begin{pmatrix} 1 & m & 1 \\ m & 2 & 0 \\ 1 & 0 & 2 \end{pmatrix}$. Các định thức con chính:
+
+$$
+\Delta_1 = 1, \qquad \Delta_2 = 2 - m^2, \qquad \Delta_3 = 1 \cdot 4 - m \cdot 2m + 1 \cdot (0 - 2) = 2 - 2m^2.
+$$
+
+Theo Sylvester, $Q$ xác định dương $\iff 2 - m^2 > 0$ và $2 - 2m^2 > 0 \iff m^2 < 1 \iff -1 < m < 1$.
+
+Tại $m = 1$: $\Delta_3 = 0$, $A$ suy biến; chẳng hạn $x = (2, -1, -1)$ cho $Ax = 0$ nên $Q(x) = 0$ dù $x \ne 0$. Thật vậy, không thể xác định dương.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $Q = 3x_1^2 - x_2^2 + 2x_3^2 + 4x_1x_2 - 6x_2x_3$. Phần tử $a_{23}$ của ma trận đối xứng của $Q$ bằng bao nhiêu?
+
+<DapSo gia_tri="-3" />
+
+<LoiGiai>
+
+**Bước 1.** Hệ số của $x_2x_3$ trong $Q$ là $-6$.
+
+**Bước 2.** Số hạng này được chia đều cho hai ô $(2, 3)$ và $(3, 2)$ vì $a_{23}x_2x_3 + a_{32}x_3x_2 = 2a_{23}x_2x_3$. Vậy $a_{23} = -6/2 = -3$.
+
+Ma trận đầy đủ: $\begin{pmatrix} 3 & 2 & 0 \\ 2 & -1 & -3 \\ 0 & -3 & 2 \end{pmatrix}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Ma trận nào sau đây là ma trận trực giao?
+
+<TracNghiem lua_chon={["(1, 1; −1, 1)", "(1/√2)·(1, 1; −1, 1)", "(1, 2; 2, 1)", "(0, 1; 1, 1)"]} dung={1} />
+
+(Ký hiệu $(a, b; c, d)$ là ma trận có hàng 1 là $a, b$ và hàng 2 là $c, d$.)
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện: các cột trực chuẩn (vuông góc từng đôi và độ dài 1).
+
+**Bước 2.** $(1, 1; -1, 1)$ có hai cột $(1, -1)$, $(1, 1)$ vuông góc nhưng độ dài $\sqrt2$: không trực giao. Nhân với $\frac{1}{\sqrt2}$ thì độ dài thành 1: **trực giao** (đây là phép quay góc $-45^\circ$, vì cột 1 là $(\cos 45^\circ, -\sin 45^\circ)$).
+
+**Bước 3.** $(1, 2; 2, 1)$: cột $(1, 2) \cdot (2, 1) = 4 \ne 0$. $(0, 1; 1, 1)$: cột $(0, 1) \cdot (1, 1) = 1 \ne 0$. Cả hai không trực giao.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Dạng toàn phương $Q = 2x^2 - 4xy + 5y^2$ thuộc loại nào?
+
+<TracNghiem lua_chon={["Xác định dương", "Xác định âm", "Không xác định", "Nửa xác định dương nhưng không xác định dương"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Ma trận $A = \begin{pmatrix} 2 & -2 \\ -2 & 5 \end{pmatrix}$.
+
+**Bước 2 (Sylvester).** $\Delta_1 = 2 > 0$, $\Delta_2 = 10 - 4 = 6 > 0$: xác định dương.
+
+**Kiểm tra bằng trị riêng.** $\lambda^2 - 7\lambda + 6 = 0$ cho $\lambda = 6, 1$, đều dương. Hoặc gom bình phương: $Q = 2(x - y)^2 + 3y^2 > 0$ khi $(x, y) \ne (0, 0)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chéo hoá trực giao $A = \begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix}$. Trị riêng lớn nhất của $A$ bằng bao nhiêu?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{tr} A = 0$, $\det A = -9 - 16 = -25$, nên $\lambda^2 - 25 = 0$: $\lambda_1 = 5$, $\lambda_2 = -5$.
+
+**Bước 2.** $\lambda = 5$: $A - 5I = \begin{pmatrix} -2 & 4 \\ 4 & -8 \end{pmatrix}$, vectơ riêng $(2, 1)$. $\lambda = -5$: $A + 5I = \begin{pmatrix} 8 & 4 \\ 4 & 2 \end{pmatrix}$, vectơ riêng $(1, -2)$. Hai vectơ vuông góc: $2 - 2 = 0$.
+
+**Bước 3.** Chuẩn hoá (độ dài $\sqrt5$):
+
+$$
+Q = \frac{1}{\sqrt5}\begin{pmatrix} 2 & 1 \\ 1 & -2 \end{pmatrix}, \qquad Q^TAQ = \begin{pmatrix} 5 & 0 \\ 0 & -5 \end{pmatrix}.
+$$
+
+Kiểm tra cột 1: $A(2, 1)^T = (10, 5)^T = 5(2, 1)^T$. Trị riêng lớn nhất là $5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Dùng phương pháp Lagrange đưa $Q = x_1^2 + 2x_2^2 + 3x_3^2 - 2x_1x_2 + 4x_2x_3$ về dạng chính tắc. Chỉ số quán tính dương $p$ bằng bao nhiêu?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 (gom $x_1$).** $x_1^2 - 2x_1x_2 = (x_1 - x_2)^2 - x_2^2$, nên $Q = (x_1 - x_2)^2 + x_2^2 + 4x_2x_3 + 3x_3^2$.
+
+**Bước 2 (gom $x_2$).** $x_2^2 + 4x_2x_3 = (x_2 + 2x_3)^2 - 4x_3^2$, nên $Q = (x_1 - x_2)^2 + (x_2 + 2x_3)^2 - x_3^2$.
+
+**Bước 3.** Đặt $y_1 = x_1 - x_2$, $y_2 = x_2 + 2x_3$, $y_3 = x_3$ (ma trận tam giác, định thức 1): $Q = y_1^2 + y_2^2 - y_3^2$.
+
+**Kết luận.** $p = 2$, $q = 1$; $Q$ không xác định. (Kiểm tra: $\Delta_1 = 1$, $\Delta_2 = 1$, $\Delta_3 = \det\begin{pmatrix} 1 & -1 & 0 \\ -1 & 2 & 2 \\ 0 & 2 & 3 \end{pmatrix} = 1 \cdot 2 + 1 \cdot (-3) = -1$; hệ số Jacobi $1, 1, -1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Đường cong $x^2 + 4xy + y^2 = 3$ là đường gì?
+
+<TracNghiem lua_chon={["Elip", "Hypebol", "Parabol", "Cặp đường thẳng song song"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $A = \begin{pmatrix} 1 & 2 \\ 2 & 1 \end{pmatrix}$, $\lambda^2 - 2\lambda - 3 = 0$: $\lambda_1 = 3$ (vectơ riêng $(1, 1)$), $\lambda_2 = -1$ (vectơ riêng $(-1, 1)$).
+
+**Bước 2.** Theo trục chính $q_1 = \frac{1}{\sqrt2}(1, 1)$, $q_2 = \frac{1}{\sqrt2}(-1, 1)$: $3y_1^2 - y_2^2 = 3$, tức $y_1^2 - \frac{y_2^2}{3} = 1$.
+
+**Kết luận.** Hypebol, trục thực theo $q_1$ (đỉnh tại $\pm q_1$), hai tiệm cận $y_2 = \pm\sqrt3\, y_1$. Dạng toàn phương không xác định (trị riêng trái dấu) luôn cho hypebol.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm mọi giá trị $m$ để $Q = 2x_1^2 + x_2^2 + 3x_3^2 + 2mx_1x_2 + 2x_1x_3$ xác định dương.
+
+<LoiGiai>
+
+**Bước 1.** $A = \begin{pmatrix} 2 & m & 1 \\ m & 1 & 0 \\ 1 & 0 & 3 \end{pmatrix}$.
+
+**Bước 2.** $\Delta_1 = 2 > 0$. $\Delta_2 = 2 - m^2$. Khai triển theo hàng 1: $\Delta_3 = 2(3 - 0) - m(3m - 0) + 1(0 - 1) = 5 - 3m^2$.
+
+**Bước 3.** Cần $m^2 < 2$ và $m^2 < \frac53$. Vì $\frac53 < 2$, điều kiện là $m^2 < \frac53$:
+
+$$
+-\frac{\sqrt{15}}{3} < m < \frac{\sqrt{15}}{3}.
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm giá trị lớn nhất và nhỏ nhất của $f(x, y) = 3x^2 + 2xy + 3y^2$ trên đường tròn $x^2 + y^2 = 1$, và các điểm đạt. Nhập giá trị lớn nhất.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $f = x^TAx$ với $A = \begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$, trị riêng $4$ (vectơ riêng $(1, 1)$) và $2$ (vectơ riêng $(-1, 1)$).
+
+**Bước 2 (thương Rayleigh).** Trên đường tròn đơn vị $2 \le f \le 4$; lớn nhất bằng $4$ tại $\pm\frac{1}{\sqrt2}(1, 1)$, nhỏ nhất bằng $2$ tại $\pm\frac{1}{\sqrt2}(-1, 1)$.
+
+**Kiểm tra.** $f\left(\frac{1}{\sqrt2}, \frac{1}{\sqrt2}\right) = \frac32 + 1 + \frac32 = 4$; $f\left(-\frac{1}{\sqrt2}, \frac{1}{\sqrt2}\right) = \frac32 - 1 + \frac32 = 2$. Cách khác: đặt $x = \cos t$, $y = \sin t$ thì $f = 3 + \sin 2t \in [2; 4]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chéo hoá trực giao $A = \begin{pmatrix} 1 & -1 & -1 \\ -1 & 1 & -1 \\ -1 & -1 & 1 \end{pmatrix}$. Trị riêng nhỏ nhất bằng bao nhiêu?
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** $A = 2I - J$ ($J$ toàn số 1). $J$ có trị riêng $3$ với $(1, 1, 1)$ và $0$ (bội 2) trên mặt phẳng $x_1 + x_2 + x_3 = 0$. Suy ra $A$ có trị riêng $2 - 3 = -1$ với $(1, 1, 1)$ và $2$ (bội 2) trên mặt phẳng đó. Kiểm tra vết: $-1 + 2 + 2 = 3 = \operatorname{tr} A$.
+
+**Bước 2.** Cơ sở của $E(2)$: $(1, -1, 0)$, $(1, 0, -1)$. Gram–Schmidt: $(1, 0, -1) - \frac12(1, -1, 0) = \left(\frac12, \frac12, -1\right) \to (1, 1, -2)$.
+
+**Bước 3.** Chuẩn hoá:
+
+$$
+Q = \begin{pmatrix} \frac{1}{\sqrt3} & \frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt3} & -\frac{1}{\sqrt2} & \frac{1}{\sqrt6} \\ \frac{1}{\sqrt3} & 0 & -\frac{2}{\sqrt6} \end{pmatrix}, \qquad Q^TAQ = \operatorname{diag}(-1, 2, 2).
+$$
+
+Kiểm tra: $A(1, 1, 1)^T = (-1, -1, -1)^T$; $A(1, -1, 0)^T = (2, -2, 0)^T$. Trị riêng nhỏ nhất là $-1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Cho ma trận dữ liệu $X$ cỡ $n \times p$ (mỗi hàng là một mẫu) và $X_c$ là ma trận nhận được khi trừ mỗi cột cho trung bình cột. Chứng minh ma trận hiệp phương sai mẫu $S = \frac{1}{n - 1}X_c^TX_c$ là ma trận đối xứng nửa xác định dương, và $w^TSw$ chính là phương sai mẫu của các số $x_1 \cdot w, \dots, x_n \cdot w$ (hình chiếu của các mẫu lên hướng $w$). Khi nào $S$ xác định dương?
+
+<LoiGiai>
+
+**Bước 1 (đối xứng).** $S^T = \frac{1}{n-1}X_c^T(X_c^T)^T = S$.
+
+**Bước 2 (ý nghĩa của $w^TSw$).** $X_cw$ là vectơ có thành phần thứ $i$ bằng $(x_i - \bar x) \cdot w = x_i \cdot w - \bar x \cdot w$, tức độ lệch của số $x_i \cdot w$ khỏi trung bình của chúng (trung bình của các $x_i \cdot w$ là $\bar x \cdot w$). Do đó
+
+$$
+w^TSw = \frac{1}{n - 1}(X_cw)^T(X_cw) = \frac{1}{n - 1}\sum_{i=1}^n (x_i \cdot w - \bar x \cdot w)^2,
+$$
+
+đúng là phương sai mẫu của các hình chiếu.
+
+**Bước 3 (nửa xác định dương).** Từ bước 2, $w^TSw = \frac{1}{n-1}\|X_cw\|^2 \ge 0$ với mọi $w$.
+
+**Bước 4.** $S$ xác định dương $\iff X_cw = 0$ chỉ có nghiệm $w = 0$ $\iff$ các cột của $X_c$ độc lập tuyến tính. Nói cách khác: không có tổ hợp tuyến tính nào của các đặc trưng là hằng số trên mẫu (ví dụ nếu một đặc trưng là tổng hai đặc trưng khác thì $S$ suy biến). Điều này đòi hỏi $n - 1 \ge p$, vì hạng của $X_c$ không vượt quá $n - 1$ (tổng các hàng của $X_c$ bằng 0).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Cho $A$ đối xứng cấp $n$ với trị riêng $\lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_n$ và cơ sở trực chuẩn vectơ riêng tương ứng $q_1, \dots, q_n$. Chứng minh
+
+$$
+\max\{x^TAx : \|x\| = 1,\; x \perp q_1\} = \lambda_2,
+$$
+
+đạt tại $x = q_2$. (Đây là lý do thành phần chính thứ hai trong PCA là vectơ riêng thứ hai.)
+
+<LoiGiai>
+
+**Bước 1 (toạ độ trục chính).** Viết $x = y_1q_1 + \dots + y_nq_n$ với $y_i = q_i \cdot x$. Khi đó $\|x\|^2 = \sum y_i^2$ và $x^TAx = \sum \lambda_iy_i^2$ (định lý trục chính).
+
+**Bước 2 (ràng buộc).** $x \perp q_1 \iff y_1 = 0$. Vậy với $\|x\| = 1$, $x \perp q_1$:
+
+$$
+x^TAx = \sum_{i \ge 2}\lambda_iy_i^2 \le \lambda_2\sum_{i \ge 2}y_i^2 = \lambda_2.
+$$
+
+**Bước 3 (đạt được).** $x = q_2$ thoả ràng buộc ($\|q_2\| = 1$, $q_2 \perp q_1$) và $q_2^TAq_2 = \lambda_2$. Vậy giá trị lớn nhất bằng $\lambda_2$.
+
+**Mở rộng.** Lặp lại lập luận: $\max\{x^TAx : \|x\| = 1, x \perp q_1, \dots, q_{k-1}\} = \lambda_k$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Cho $A$ đối xứng xác định dương cấp $n$.
+
+a) Chứng minh $\langle x, y \rangle_A = x^TAy$ là một tích vô hướng trên $\mathbb R^n$.
+
+b) Chứng minh tồn tại ma trận đối xứng xác định dương $B$ với $B^2 = A$ (căn bậc hai của $A$), và $\langle x, y \rangle_A = (Bx) \cdot (By)$. Tính $B$ khi $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.
+
+<LoiGiai>
+
+**a)** Song tuyến tính: $x^TAy$ tuyến tính theo $x$ khi cố định $y$ và ngược lại. Đối xứng: $y^TAx = (y^TAx)^T = x^TA^Ty = x^TAy$. Xác định dương: $\langle x, x \rangle_A = x^TAx > 0$ khi $x \ne 0$. Đủ ba tiên đề.
+
+**b) Bước 1.** $A = Q\Lambda Q^T$ với mọi $\lambda_i > 0$. Đặt $\Lambda^{1/2} = \operatorname{diag}(\sqrt{\lambda_1}, \dots, \sqrt{\lambda_n})$ và $B = Q\Lambda^{1/2}Q^T$.
+
+**Bước 2.** $B^T = B$, trị riêng của $B$ là $\sqrt{\lambda_i} > 0$ nên $B$ xác định dương, và $B^2 = Q\Lambda^{1/2}Q^TQ\Lambda^{1/2}Q^T = Q\Lambda Q^T = A$.
+
+**Bước 3.** $(Bx) \cdot (By) = x^TB^TBy = x^TB^2y = x^TAy$.
+
+**Bước 4 (tính cụ thể).** $A$ có $\lambda = 3$ với $q_1 = \frac{1}{\sqrt2}(1, 1)$ và $\lambda = 1$ với $q_2 = \frac{1}{\sqrt2}(-1, 1)$. Theo khai triển phổ, $B = \sqrt3\, q_1q_1^T + 1 \cdot q_2q_2^T = \frac{\sqrt3}{2}\begin{pmatrix} 1 & 1 \\ 1 & 1 \end{pmatrix} + \frac12\begin{pmatrix} 1 & -1 \\ -1 & 1 \end{pmatrix}$:
+
+$$
+B = \frac12\begin{pmatrix} \sqrt3 + 1 & \sqrt3 - 1 \\ \sqrt3 - 1 & \sqrt3 + 1 \end{pmatrix}.
+$$
+
+Kiểm tra: phần tử $(1, 1)$ của $B^2$ là $\frac14\left[(\sqrt3 + 1)^2 + (\sqrt3 - 1)^2\right] = \frac14 \cdot 8 = 2$; phần tử $(1, 2)$ là $\frac14 \cdot 2(\sqrt3 + 1)(\sqrt3 - 1) = \frac14 \cdot 4 = 1$. Đúng.
+
+Ý nghĩa: tích vô hướng $\langle \cdot, \cdot \rangle_A$ là tích vô hướng thường sau khi biến đổi bởi $B$. Với $A = S^{-1}$ ($S$ là ma trận hiệp phương sai), $\sqrt{\langle x - \mu, x - \mu \rangle_A}$ là khoảng cách Mahalanobis.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên chia đôi hệ số số hạng chéo">
+
+Với $Q = x^2 + 6xy + y^2$, viết ma trận $\begin{pmatrix} 1 & 6 \\ 6 & 1 \end{pmatrix}$ là sai: ma trận này cho $x^2 + 12xy + y^2$. Đúng là $\begin{pmatrix} 1 & 3 \\ 3 & 1 \end{pmatrix}$. Kiểm tra nhanh: tính $x^TAx$ với $x = (1, 1)$ và so với $Q(1, 1)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="ghép vectơ riêng chưa trực giao, chưa chuẩn hoá vào Q">
+
+Với trị riêng bội 2, hai vectơ cơ sở tìm được từ hệ $(A - \lambda I)x = 0$ thường không vuông góc nhau. Ghép thẳng vào $Q$ thì $Q^TQ \ne I$ và $Q^TAQ$ không chéo. Phải Gram–Schmidt **trong** không gian riêng đó, rồi chuẩn hoá mọi cột. Ngược lại, không cần (và không nên) Gram–Schmidt trộn vectơ của các trị riêng khác nhau: làm vậy có thể ra vectơ không còn là vectơ riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hệ số của dạng chính tắc Lagrange với trị riêng">
+
+Phương pháp Lagrange dùng phép đổi biến không trực giao, ma trận mới là $P^TAP$ chứ không đồng dạng với $A$. Vì vậy hệ số thu được (ví dụ $1, -1, -1$ trong Ví dụ 4) không phải trị riêng (ở đó là $1, -\frac12, -\frac12$). Chỉ **dấu** của chúng (chỉ số quán tính) là trùng. Muốn hệ số bằng trị riêng và giữ nguyên hình dạng hình học (độ dài, bán trục) thì dùng phép quay trục chính.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng tiêu chuẩn Sylvester cho nửa xác định">
+
+"$\Delta_k \ge 0$ với mọi $k$ nên nửa xác định dương" là sai (xem phản ví dụ $\operatorname{diag}(0, -1)$ trong mục Định nghĩa). Tiêu chuẩn Sylvester chỉ dùng cho xác định dương, xác định âm với bất đẳng thức chặt. Để kiểm tra nửa xác định, dùng dấu các trị riêng hoặc gom bình phương.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc ngược chiều phép đổi biến khi tìm cơ sở mới">
+
+Gom bình phương cho $y = Tx$ (toạ độ mới theo toạ độ cũ). Cơ sở mới $C$ là các cột của $P = T^{-1}$ (vì $x = Py$), **không phải** các hàng hay các cột của $T$. Luôn kiểm tra bằng cách tính $Q$ tại từng vectơ của $C$: phải ra đúng hệ số $d_i$.
+
+</SaiLam>
