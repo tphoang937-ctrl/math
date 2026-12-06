@@ -126,6 +126,28 @@ describe('bộ dữ liệu hợp lệ', () => {
   });
 });
 
+describe('đề thi thiếu thông tin', () => {
+  const DE_THIEU = `mon: mon-a\nloai_ky_thi: giua-ky\nnam_hoc: 2023-2024\ntai_lieu: tl-de\n`;
+  const cauCua = (id: string) => cau('').replace('mon-a/ck-2024-2025-hk1-01', `mon-a/${id}`);
+  it('không có hoc_ky, ma_de, thoi_gian và id rút gọn (kèm hậu tố a, b) vẫn hợp lệ', () => {
+    const f = base();
+    for (const id of ['gk-2023-2024', 'gk-2023-2024a', 'gk-2023-2024b']) {
+      f[`src/content/de-thi/mon-a/${id}.yaml`] = DE_THIEU;
+      f[`src/content/cau-thi/mon-a/${id}/cau-01.mdx`] = cauCua(id);
+    }
+    expect(msgs(f)).toEqual([]);
+  });
+  it('vẫn bắt buộc mon, loai_ky_thi, tai_lieu', () => {
+    const f = base();
+    f['src/content/de-thi/mon-a/gk-2023-2024.yaml'] = 'nam_hoc: 2023-2024\n';
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/thiếu mon/);
+    expect(m).toMatch(/thiếu loai_ky_thi/);
+    expect(m).toMatch(/thiếu tai_lieu/);
+    expect(m).not.toMatch(/hoc_ky|ma_de|thoi_gian/);
+  });
+});
+
 describe('lộ trình', () => {
   it('tiên quyết không tồn tại', () => {
     const f = base();
