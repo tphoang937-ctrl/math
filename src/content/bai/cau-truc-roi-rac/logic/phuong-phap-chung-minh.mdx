@@ -1,0 +1,328 @@
+---
+mo_ta: Chứng minh trực tiếp (suy diễn), chứng minh phản đảo, chứng minh phản chứng, chứng minh theo trường hợp, chứng minh tương đương, chứng minh tồn tại và bác bỏ bằng phản ví dụ; cách chọn phương pháp.
+thoi_luong: 80
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c2
+    vi_tri: "Chương 2, §2.2 Chứng minh trong toán học: chứng minh p ⇒ q theo qui tắc suy dẫn, phản chứng, phản đảo, p ⇔ q, dạng ∀x φ(x), ∃x φ(x), (p ∨ q) ⇒ r; slide 5–23"
+  - tai_lieu: cau-truc-roi-rac-bg-c1
+    vi_tri: "Chương 1, §1.3 Điều kiện cần và điều kiện đủ, slide 24–27"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 1, mục Nhập môn chứng minh và Phương pháp chứng minh"
+cap_nhat: 2026-12-06
+---
+
+import MenhDeKeoTheo from '../../../../components/tuong-tac/cau-truc-roi-rac/MenhDeKeoTheo.astro';
+
+## Trực giác
+
+Phần lớn định lý có dạng "**với mọi** $n$, **nếu** $p(n)$ **thì** $q(n)$". Chứng minh nó là chỉ ra **không có phản ví dụ**: không có $n$ nào làm $p(n)$ đúng mà $q(n)$ sai.
+Các phương pháp chứng minh chỉ khác nhau ở *cách* ta loại trừ phản ví dụ:
+
+- **Trực tiếp**: lấy $n$ bất kỳ có $p(n)$, đi từng bước tới $q(n)$.
+- **Phản đảo**: lấy $n$ bất kỳ có $\neg q(n)$, đi tới $\neg p(n)$. Cùng loại trừ đúng những phản ví dụ đó, vì $p \to q \equiv \neg q \to \neg p$.
+- **Phản chứng**: giả sử *có* một phản ví dụ ($p(n)$ đúng, $q(n)$ sai), rồi suy ra điều vô lý.
+- **Chia trường hợp**: tách $p$ thành nhiều khả năng nhỏ, xử lý riêng từng khả năng.
+
+Ngược lại, muốn **bác bỏ** "với mọi $n$, $p(n) \to q(n)$" chỉ cần **một** phản ví dụ cụ thể.
+
+Kỹ năng quan trọng không kém là đọc đúng câu cần chứng minh: phân biệt mệnh đề với mệnh đề **đảo**, điều kiện **cần** với điều kiện **đủ**.
+
+## Minh hoạ tương tác
+
+Chọn hai vị từ $p(n)$, $q(n)$ trên các số $1, \dots, N$. Dải số cho thấy $n$ nào thoả $p$ (viền đậm), $n$ nào thoả $q$ (nền tô), $n$ nào là phản ví dụ của $p \to q$ (đỏ).
+Bảng bên dưới cho bốn dạng thuận, đảo, phản, phản đảo. Quan sát: mệnh đề và phản đảo **luôn** cùng danh sách phản ví dụ; đảo và phản cũng vậy.
+Thử $p$ = "n là số nguyên tố", $q$ = "n lẻ" để thấy phản ví dụ duy nhất trên đoạn đầu.
+
+<MenhDeKeoTheo p="chia-het-4" q="chan" N={30} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="định lý, chứng minh">
+
+Một **định lý** là một mệnh đề đúng được suy ra từ các tiên đề, định nghĩa và định lý đã có. Một **chứng minh** của mệnh đề $S$ là một dãy hữu hạn các khẳng định
+$S_1, S_2, \dots, S_m = S$ mà mỗi khẳng định là tiên đề, định nghĩa, định lý đã biết, giả thiết, hoặc suy ra từ các khẳng định trước bằng quy tắc suy luận hợp lệ.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="điều kiện cần, điều kiện đủ">
+
+Khi $p \to q$ đúng, ta nói $p$ là **điều kiện đủ** để có $q$, và $q$ là **điều kiện cần** để có $p$ ("muốn có $p$ thì cần có $q$").
+Khi $p \leftrightarrow q$ đúng, $p$ là **điều kiện cần và đủ** (ắt có và đủ) của $q$. Chứng minh $p \leftrightarrow q$ gồm hai chiều: $p \to q$ và $q \to p$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="các phương pháp chứng minh mệnh đề p → q">
+
+| Phương pháp | Giả sử | Cần chỉ ra | Cơ sở logic |
+|:--|:--|:--|:--|
+| Trực tiếp (suy diễn) | $p$ | $q$ | định nghĩa của $\to$ |
+| Phản đảo | $\neg q$ | $\neg p$ | $p \to q \equiv \neg q \to \neg p$ |
+| Phản chứng | $p$ và $\neg q$ | một mâu thuẫn $r \land \neg r$ | $p \to q \equiv \neg(p \land \neg q)$ |
+| Chia trường hợp ($p \equiv p_1 \lor \dots \lor p_k$) | từng $p_i$ | $q$ trong mỗi trường hợp | $(p_1 \lor \dots \lor p_k) \to q \equiv (p_1 \to q) \land \dots \land (p_k \to q)$ |
+
+Phản chứng còn dùng cho mệnh đề $S$ bất kỳ (không nhất thiết dạng kéo theo): giả sử $\neg S$, suy ra mâu thuẫn, kết luận $S$.
+
+</TinhChat>
+
+<TinhChat tieu_de="mệnh đề có lượng từ">
+
+- Chứng minh $\forall x \in D,\ P(x)$: lấy $x \in D$ **tuỳ ý** (không thêm giả thiết gì về $x$) và chứng minh $P(x)$.
+- Chứng minh $\exists x \in D,\ P(x)$: chỉ ra **một** $x_0 \in D$ cụ thể với $P(x_0)$ đúng (chứng minh kiến thiết), hoặc chứng minh $\neg \forall x\, \neg P(x)$ (chứng minh không kiến thiết).
+- Bác bỏ $\forall x \in D,\ P(x)$: chỉ ra **một** phản ví dụ $x_0$ với $P(x_0)$ sai.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh trực tiếp">
+
+Chứng minh: tổng của hai số hữu tỉ là số hữu tỉ.
+
+**Lời giải.** Lấy $x, y$ hữu tỉ tuỳ ý. Theo định nghĩa có các số nguyên $a, b, c, d$ với $c, d \ne 0$ sao cho $x = \dfrac ac$, $y = \dfrac bd$.
+Khi đó $x + y = \dfrac{ad + bc}{cd}$, trong đó $ad + bc$ và $cd$ là số nguyên, $cd \neq 0$. Vậy $x + y$ hữu tỉ.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh phản đảo">
+
+Chứng minh: với $n$ nguyên, nếu $n^2$ lẻ thì $n$ lẻ.
+
+**Lời giải.** Chứng minh trực tiếp khó (từ $n^2 = 2k + 1$ không dễ rút ra $n$). Dùng phản đảo: chứng minh "nếu $n$ chẵn thì $n^2$ chẵn".
+Giả sử $n = 2k$, $k \in \mathbb{Z}$. Khi đó $n^2 = 2(2k^2)$ chẵn. Vì mệnh đề phản đảo đúng nên mệnh đề gốc đúng.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh phản chứng: √2 vô tỉ">
+
+Chứng minh $\sqrt 2$ là số vô tỉ.
+
+**Lời giải.** Giả sử ngược lại $\sqrt 2 = \dfrac ab$ với $a, b$ nguyên dương **nguyên tố cùng nhau** (phân số tối giản).
+Bình phương: $a^2 = 2b^2$, nên $a^2$ chẵn, suy ra $a$ chẵn (Ví dụ 2), viết $a = 2c$. Thay vào: $4c^2 = 2b^2$, tức $b^2 = 2c^2$, nên $b$ cũng chẵn.
+Vậy $a, b$ cùng chia hết cho 2, trái với giả thiết tối giản. Mâu thuẫn chứng tỏ $\sqrt 2$ vô tỉ.
+
+</ViDu>
+
+<ViDu tieu_de="chia trường hợp">
+
+Chứng minh: với mọi số nguyên $n$, $n^2 + n$ là số chẵn.
+
+**Lời giải.** Mỗi số nguyên hoặc chẵn hoặc lẻ.
+
+- $n = 2k$: $n^2 + n = 4k^2 + 2k = 2(2k^2 + k)$ chẵn.
+- $n = 2k + 1$: $n^2 + n = (2k + 1)(2k + 2) = 2(2k + 1)(k + 1)$ chẵn.
+
+Cả hai trường hợp đều cho $n^2 + n$ chẵn. (Cách khác: $n^2 + n = n(n + 1)$ là tích hai số nguyên liên tiếp nên có một thừa số chẵn.)
+
+</ViDu>
+
+<ViDu tieu_de="phản ví dụ">
+
+Bác bỏ: "với mọi số nguyên dương $n$, $2^n + 1$ là số nguyên tố".
+
+**Lời giải.** $n = 3$: $2^3 + 1 = 9 = 3 \cdot 3$ không nguyên tố. Một phản ví dụ là đủ. (Với $n = 1, 2, 4$ thì $2^n + 1 = 3, 5, 17$ đều nguyên tố, nên thử vài giá trị đầu dễ bị đánh lừa.)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Muốn chứng minh "nếu $p$ thì $q$" bằng phương pháp phản đảo, ta giả sử điều gì và cần suy ra điều gì?
+
+<TracNghiem lua_chon={['Giả sử p, suy ra q', 'Giả sử ¬q, suy ra ¬p', 'Giả sử q, suy ra p', 'Giả sử p và ¬q, suy ra mâu thuẫn']} dung={1} />
+
+<LoiGiai>
+
+Phản đảo của $p \to q$ là $\neg q \to \neg p$, tương đương logic với $p \to q$. Chứng minh phản đảo là chứng minh trực tiếp mệnh đề $\neg q \to \neg p$:
+giả sử $\neg q$, suy ra $\neg p$. Đáp án: B. (A là trực tiếp, D là phản chứng, C chứng minh mệnh đề đảo — không đủ.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong mệnh đề đúng "Nếu tứ giác là hình vuông thì nó là hình chữ nhật", khẳng định nào đúng?
+
+<TracNghiem lua_chon={['Là hình chữ nhật là điều kiện đủ để là hình vuông', 'Là hình vuông là điều kiện cần để là hình chữ nhật', 'Là hình chữ nhật là điều kiện cần để là hình vuông', 'Là hình vuông là điều kiện cần và đủ để là hình chữ nhật']} dung={2} />
+
+<LoiGiai>
+
+Mệnh đề có dạng $p \to q$ với $p$: "là hình vuông", $q$: "là hình chữ nhật". Khi đó $p$ là điều kiện **đủ** cho $q$, còn $q$ là điều kiện **cần** cho $p$:
+muốn là hình vuông thì cần là hình chữ nhật. Đáp án: C. (Mệnh đề đảo sai, nên D sai.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Tìm số nguyên dương $n$ nhỏ nhất là phản ví dụ cho mệnh đề "với mọi $n \ge 1$, $n^2 - n + 11$ là số nguyên tố".
+
+<DapSo gia_tri="11" />
+
+<LoiGiai>
+
+**Bước 1.** Thử: $n = 1 \to 11$, $2 \to 13$, $3 \to 17$, $4 \to 23$, $5 \to 31$, $6 \to 41$, $7 \to 53$, $8 \to 67$, $9 \to 83$, $10 \to 101$: đều nguyên tố.
+
+**Bước 2.** $n = 11$: $121 - 11 + 11 = 121 = 11^2$, không nguyên tố.
+
+**Bước 3 (vì sao đoán được).** Khi $n = 11$, cả ba số hạng $n^2, n, 11$ đều chia hết cho 11 nên tổng chia hết cho 11 và lớn hơn 11.
+
+Phản ví dụ nhỏ nhất: $n = 11$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh trực tiếp: nếu $a \mid b$ và $b \mid c$ thì $a \mid c$ (với $a, b, c$ nguyên, $a, b \ne 0$; $a \mid b$ nghĩa là có số nguyên $k$ với $b = ka$).
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $a \mid b$ và $b \mid c$. Theo định nghĩa, có số nguyên $k$ với $b = ka$ và số nguyên $l$ với $c = lb$.
+
+**Bước 2.** Thay $b$: $c = l(ka) = (lk)a$.
+
+**Bước 3.** $lk$ là số nguyên nên theo định nghĩa $a \mid c$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh bằng phản đảo: với $x, y$ thực, nếu $x + y \ge 2$ thì $x \ge 1$ hoặc $y \ge 1$.
+
+<LoiGiai>
+
+**Bước 1 (lập phản đảo).** Phủ định kết luận: $\neg(x \ge 1 \lor y \ge 1) \equiv x < 1 \land y < 1$ (De Morgan). Phủ định giả thiết: $x + y < 2$.
+Mệnh đề phản đảo: "nếu $x < 1$ và $y < 1$ thì $x + y < 2$".
+
+**Bước 2 (chứng minh phản đảo).** Cộng hai bất đẳng thức cùng chiều $x < 1$ và $y < 1$: $x + y < 2$.
+
+**Kết luận.** Phản đảo đúng nên mệnh đề gốc đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Chứng minh bằng chia trường hợp: với mọi số thực $x$, $|x| \ge x$.
+
+<LoiGiai>
+
+Theo định nghĩa $|x| = x$ nếu $x \ge 0$, $|x| = -x$ nếu $x < 0$. Mỗi số thực rơi vào đúng một trường hợp.
+
+- **Trường hợp $x \ge 0$:** $|x| = x$ nên $|x| \ge x$ (dấu bằng).
+- **Trường hợp $x < 0$:** $|x| = -x > 0 > x$ nên $|x| > x$.
+
+Cả hai trường hợp đều cho $|x| \ge x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh phản chứng: nếu $x$ hữu tỉ và $y$ vô tỉ thì $x + y$ vô tỉ.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử ngược lại: $x$ hữu tỉ, $y$ vô tỉ, nhưng $x + y$ hữu tỉ.
+
+**Bước 2.** Khi đó $y = (x + y) - x$ là hiệu của hai số hữu tỉ. Viết $x + y = \dfrac cd$, $x = \dfrac ab$ ($b, d \ne 0$) thì $y = \dfrac{cb - ad}{bd}$ hữu tỉ.
+
+**Bước 3.** Điều này trái với giả thiết $y$ vô tỉ. Mâu thuẫn chứng tỏ $x + y$ vô tỉ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh tương đương: với $n$ nguyên, $n$ chia hết cho 3 khi và chỉ khi $n^2$ chia hết cho 3.
+
+<LoiGiai>
+
+**Chiều ($\Rightarrow$).** Nếu $n = 3k$ thì $n^2 = 3(3k^2)$ chia hết cho 3.
+
+**Chiều ($\Leftarrow$), dùng phản đảo.** Chứng minh: nếu $n$ không chia hết cho 3 thì $n^2$ không chia hết cho 3. Chia trường hợp theo số dư:
+
+- $n = 3k + 1$: $n^2 = 9k^2 + 6k + 1 = 3(3k^2 + 2k) + 1$, chia 3 dư 1.
+- $n = 3k + 2$: $n^2 = 9k^2 + 12k + 4 = 3(3k^2 + 4k + 1) + 1$, chia 3 dư 1.
+
+Trong cả hai trường hợp $n^2$ không chia hết cho 3.
+
+**Kết luận.** Hai chiều đều đúng nên $3 \mid n \iff 3 \mid n^2$. (Từ đó, lặp lại Ví dụ 3, chứng minh được $\sqrt 3$ vô tỉ.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Chứng minh tồn tại (kiến thiết): có hai số vô tỉ $a, b$ sao cho $a + b$ là số hữu tỉ. Rồi xét mệnh đề "với mọi số vô tỉ $a, b$, $ab$ vô tỉ": đúng hay sai?
+
+<LoiGiai>
+
+**Phần 1.** Chọn $a = \sqrt 2$, $b = -\sqrt 2$. Cả hai vô tỉ ($-\sqrt 2$ vô tỉ vì nếu $-\sqrt2 = r$ hữu tỉ thì $\sqrt 2 = -r$ hữu tỉ). Tổng $a + b = 0$ hữu tỉ.
+
+**Phần 2.** Mệnh đề sai. Phản ví dụ $a = b = \sqrt 2$: $ab = 2$ hữu tỉ. Một phản ví dụ đủ bác bỏ mệnh đề "với mọi".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh phản chứng: có vô số số nguyên tố. Sau đó giải thích vì sao lập luận **không** cho thấy $p_1 p_2 \cdots p_n + 1$ luôn là số nguyên tố (kiểm tra với 6 số nguyên tố đầu tiên).
+
+<LoiGiai>
+
+**Bước 1 (giả sử phản chứng).** Giả sử chỉ có hữu hạn số nguyên tố $p_1, p_2, \dots, p_n$.
+
+**Bước 2.** Xét $N = p_1 p_2 \cdots p_n + 1 > 1$. Mọi số nguyên lớn hơn 1 đều có ít nhất một ước nguyên tố $p$. Theo giả sử, $p$ là một trong các $p_i$.
+
+**Bước 3.** $p \mid N$ và $p \mid p_1 \cdots p_n$, nên $p \mid N - p_1 \cdots p_n = 1$, vô lý vì $p \ge 2$.
+
+**Bước 4.** Mâu thuẫn chứng tỏ có vô số số nguyên tố.
+
+**Lưu ý.** Lập luận chỉ cho thấy $N$ có một ước nguyên tố **không nằm trong danh sách**, không khẳng định $N$ nguyên tố. Với 6 số nguyên tố đầu:
+$2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031 = 59 \cdot 509$ — hợp số, nhưng các ước $59, 509$ đúng là số nguyên tố mới.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chứng minh mệnh đề đảo thay cho mệnh đề cần chứng minh">
+
+Đề yêu cầu "nếu $a$ chẵn thì $a^2$ chẵn" mà lời giải bắt đầu từ "$a^2$ chẵn" là đang chứng minh mệnh đề đảo. Viết rõ dòng "Giả sử …, cần chứng minh …" trước khi làm.
+
+</SaiLam>
+
+<SaiLam tieu_de="phản chứng mà không phủ định đúng kết luận">
+
+Phản chứng "$p \to q$" phải giả sử $p \land \neg q$, với $\neg q$ được phủ định đúng (De Morgan, đổi lượng từ). Ví dụ phủ định của "$x \ge 1$ hoặc $y \ge 1$" là "$x < 1$ **và** $y < 1$".
+
+</SaiLam>
+
+<SaiLam tieu_de="chứng minh ∀ bằng một ví dụ, hay bác bỏ ∃ bằng một ví dụ">
+
+Một ví dụ chỉ chứng minh được mệnh đề **tồn tại** và chỉ bác bỏ được mệnh đề **với mọi**. Để chứng minh "với mọi", phải lập luận cho $x$ tuỳ ý.
+
+</SaiLam>
+
+<SaiLam tieu_de="chia trường hợp thiếu">
+
+Các trường hợp phải phủ kín giả thiết. Chứng minh cho "$x > 0$" và "$x < 0$" mà quên $x = 0$ là chưa xong.
+
+</SaiLam>

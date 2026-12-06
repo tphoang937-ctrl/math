@@ -1,0 +1,46 @@
+---
+de_thi: cau-truc-roi-rac/gk-2024-2025
+so_cau: 1
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/menh-de]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+---
+
+Trình bày bảng chân trị của các mệnh đề sau:
+
+a) $(p \Rightarrow r) \land (q \Rightarrow r)$; b) $(\neg p) \land (q \Rightarrow r)$.
+
+<LoiGiai>
+
+**Câu a.** Ba biến $p, q, r$ nên có 8 dòng. Nhớ: $u \Rightarrow v$ chỉ sai khi $u = 1, v = 0$.
+
+| $p$ | $q$ | $r$ | $p \Rightarrow r$ | $q \Rightarrow r$ | $(p \Rightarrow r) \land (q \Rightarrow r)$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 1 | 1 | 1 |
+| 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 1 |
+
+Nhận xét: mệnh đề sai đúng khi $r = 0$ và ít nhất một trong $p, q$ đúng, nên nó tương đương với $(p \lor q) \Rightarrow r$.
+
+**Câu b.**
+
+| $p$ | $q$ | $r$ | $\neg p$ | $q \Rightarrow r$ | $(\neg p) \land (q \Rightarrow r)$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 0 | 1 | 0 |
+| 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 1 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 1 | 1 | 1 |
+
+**Kết luận.** Mệnh đề b đúng ở ba dòng: $p = 0$ và $(q, r) \ne (1, 0)$.
+
+</LoiGiai>

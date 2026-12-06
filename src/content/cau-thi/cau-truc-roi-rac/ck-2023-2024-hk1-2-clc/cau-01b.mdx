@@ -1,0 +1,33 @@
+---
+de_thi: cau-truc-roi-rac/ck-2023-2024-hk1-2-clc
+so_cau: 1
+y: b
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/quy-tac-suy-luan]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Áp dụng các quy tắc suy luận logic chứng minh mệnh đề $[q \land (t \to p) \land ((p \land q) \to s)] \to (t \to s)$.
+
+<LoiGiai>
+
+Cần chứng minh: từ ba tiền đề $q$, $t \to p$, $(p \land q) \to s$ suy ra $t \to s$.
+
+**Cách 1 (dùng tam đoạn luận).**
+
+1. $(p \land q) \to s \equiv \neg p \lor \neg q \lor s \equiv q \to (p \to s)$ (luật kéo theo, giao hoán).
+2. Từ $q$ (tiền đề) và $q \to (p \to s)$, modus ponens: $p \to s$.
+3. Từ $t \to p$ (tiền đề) và $p \to s$, tam đoạn luận (bắc cầu): $t \to s$.
+
+**Cách 2 (chứng minh có điều kiện).** Để chứng minh $t \to s$, giả sử thêm $t$:
+
+1. $t$ và $t \to p$ cho $p$ (modus ponens).
+2. $p$ và $q$ cho $p \land q$ (quy tắc hội).
+3. $p \land q$ và $(p \land q) \to s$ cho $s$ (modus ponens).
+
+Vậy từ $t$ suy ra $s$, tức $t \to s$.
+
+**Kết luận.** Mệnh đề đã cho là hằng đúng.
+
+</LoiGiai>

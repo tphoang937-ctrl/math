@@ -1,0 +1,34 @@
+---
+de_thi: cau-truc-roi-rac/gk-2023-2024
+so_cau: 3
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/logic/quy-nap]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Chứng minh công thức
+
+$$
+\sum_{i=1}^{n} i^2 = \frac{n(n+1)(2n+1)}{6}.
+$$
+
+<LoiGiai>
+
+Gọi $P(n)$ là mệnh đề $\sum_{i=1}^{n} i^2 = \dfrac{n(n+1)(2n+1)}{6}$, với $n$ nguyên dương.
+
+**Bước cơ sở.** $n = 1$: vế trái $= 1^2 = 1$, vế phải $= \dfrac{1 \cdot 2 \cdot 3}{6} = 1$. Vậy $P(1)$ đúng.
+
+**Bước quy nạp.** Giả sử $P(k)$ đúng với một $k \ge 1$, tức $\sum_{i=1}^{k} i^2 = \dfrac{k(k+1)(2k+1)}{6}$. Ta chứng minh $P(k+1)$:
+
+$$
+\sum_{i=1}^{k+1} i^2 = \frac{k(k+1)(2k+1)}{6} + (k+1)^2
+= \frac{(k+1)\left[k(2k+1) + 6(k+1)\right]}{6}
+= \frac{(k+1)(2k^2 + 7k + 6)}{6}.
+$$
+
+Vì $2k^2 + 7k + 6 = (k+2)(2k+3)$ nên tổng bằng $\dfrac{(k+1)(k+2)(2(k+1)+1)}{6}$, đúng là vế phải của $P(k+1)$.
+
+**Kết luận.** Theo nguyên lý quy nạp, công thức đúng với mọi $n \ge 1$. (Thử lại: $n = 3$ cho $1 + 4 + 9 = 14 = \frac{3 \cdot 4 \cdot 7}{6}$.)
+
+</LoiGiai>
