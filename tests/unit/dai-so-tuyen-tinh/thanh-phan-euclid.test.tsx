@@ -3,6 +3,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import TichVoHuong from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/TichVoHuong';
 import GramSchmidt3D from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/GramSchmidt3D';
+import HoiQuyBinhPhuong from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/HoiQuyBinhPhuong';
 import ChieuMatPhang3D from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/ChieuMatPhang3D';
 
 afterEach(() => cleanup());
@@ -122,5 +123,52 @@ describe('ChieuMatPhang3D', () => {
   it('hai cột cùng phương: báo không xác định mặt phẳng', () => {
     const { container } = render(<ChieuMatPhang3D a1={[1, 1, 1]} a2={[2, 2, 2]} b={[1, 0, 0]} />);
     expect(container.textContent).toMatch(/cùng phương/);
+  });
+});
+
+describe('HoiQuyBinhPhuong', () => {
+  const ba: [number, number][] = [
+    [0, 6],
+    [1, 0],
+    [2, 0],
+  ];
+  it('đường bình phương tối thiểu, tổng bình phương phần dư và R²', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={ba} />);
+    expect(thuocTinh(container, 'data-a')).toBe('5');
+    expect(thuocTinh(container, 'data-b')).toBe('-3');
+    expect(thuocTinh(container, 'data-sse')).toBe('6');
+    expect(container.textContent).toMatch(/R² = 1 − SSE\/SST = 0,75/);
+  });
+  it('phần dư trực giao với cột 1 và cột x (phương trình chuẩn)', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={ba} />);
+    expect(thuocTinh(container, 'data-tong-du')).toBe('0');
+    expect(thuocTinh(container, 'data-tong-x-du')).toBe('0');
+  });
+  it('kéo một điểm thì đường hồi quy cập nhật', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={ba} />);
+    fireEvent.keyDown(screen.getByRole('slider', { name: /Điểm dữ liệu 3/ }), { key: 'ArrowUp' });
+    expect(thuocTinh(container, 'data-b')).not.toBe('-3');
+    expect(thuocTinh(container, 'data-tong-du')).toBe('0');
+  });
+  it('tự chỉnh đường thẳng: tổng bình phương không nhỏ hơn của đường tối ưu', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={ba} />);
+    fireEvent.click(screen.getByLabelText(/Tự chỉnh đường thẳng/));
+    fireEvent.input(screen.getByRole('slider', { name: /Hệ số góc/ }), { target: { value: '-2' } });
+    const tu = Number(thuocTinh(container, 'data-sse-tu-chinh'));
+    expect(tu).toBeGreaterThan(6);
+    fireEvent.click(screen.getByRole('button', { name: /Đặt về đường tối ưu/ }));
+    expect(thuocTinh(container, 'data-sse-tu-chinh')).toBe('6');
+  });
+  it('mọi điểm cùng hoành độ: đường hồi quy không xác định', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={[[1, 1], [1, 2], [1, 4]]} />);
+    expect(container.textContent).toMatch(/không xác định/);
+  });
+  it('thêm và bớt điểm', () => {
+    const { container } = render(<HoiQuyBinhPhuong diem={ba} />);
+    fireEvent.click(screen.getByRole('button', { name: /Thêm điểm/ }));
+    expect(screen.getAllByRole('slider', { name: /Điểm dữ liệu/ })).toHaveLength(4);
+    fireEvent.click(screen.getByRole('button', { name: /Bớt điểm/ }));
+    expect(screen.getAllByRole('slider', { name: /Điểm dữ liệu/ })).toHaveLength(3);
+    expect(thuocTinh(container, 'data-a')).toBe('5');
   });
 });
