@@ -1,0 +1,334 @@
+---
+mo_ta: Tập số tự nhiên và nguyên lí sắp thứ tự tốt; nguyên lí quy nạp toán học, quy nạp bắt đầu từ n₀, quy nạp mạnh; định nghĩa đệ quy; vì sao thiếu một bước thì lập luận gãy.
+thoi_luong: 60
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 2, Bài 4: phương pháp quy nạp toán học, tr. 61–62"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "8_Quy nạp và suy luận / Lý thuyết.md, mục 2.3 và mục 3"
+cap_nhat: 2026-12-06
+---
+
+import DominoQuyNap from '../../../../components/tuong-tac/co-so-toan/DominoQuyNap.tsx';
+
+## Trực giác
+
+Xếp vô hạn quân domino thành hàng. Để chắc chắn **mọi** quân đều đổ, chỉ cần hai điều:
+
+1. quân đầu tiên bị đẩy đổ;
+2. quân nào đổ thì cũng làm quân **ngay sau nó** đổ.
+
+Không cần theo dõi từng quân: điều 1 làm quân 1 đổ, điều 2 truyền sang quân 2, rồi quân 3, … Không quân nào thoát được. Đó là **quy nạp toán học**: để chứng minh $P(n)$ đúng với mọi số tự nhiên $n$, ta chứng minh $P(1)$ (bước cơ sở) và "$P(k)$ đúng thì $P(k+1)$ đúng" (bước quy nạp).
+
+Cả hai bước đều bắt buộc. Một mệnh đề sai vẫn có thể có bước quy nạp "đúng" (nếu $n = n + 1$ thì $n + 1 = n + 2$), chỉ vì nó không có quân đầu tiên đổ. Ngược lại, kiểm vài trường hợp đầu (bước cơ sở) mà không có bước quy nạp thì không đi xa được, như ta đã thấy với $n^2 + n + 41$.
+
+## Minh hoạ tương tác
+
+Bấm "Đẩy quân đầu" để xem hàng domino đổ. Tắt "Bước cơ sở" để thấy không quân nào đổ; chọn "gãy tại $k = 4$" để thấy lập luận chỉ đi được tới $P(4)$. Phía dưới, chọn một công thức để kiểm vài giá trị $n$ đầu bằng số: bảng này giúp **đoán và kiểm tra**, còn chứng minh thì cần hai bước của quy nạp.
+
+<DominoQuyNap client:visible so_quan={12} cong_thuc="tong-le" />
+
+## Định nghĩa
+
+Trong giáo trình, $\mathbb N = \{0, 1, 2, \ldots\}$ và $\mathbb N^* = \mathbb N \setminus \{0\} = \{1, 2, 3, \ldots\}$.
+
+<TinhChat tieu_de="nguyên lí sắp thứ tự tốt">
+
+Mọi tập con khác rỗng của $\mathbb N$ đều có **phần tử nhỏ nhất**.
+
+</TinhChat>
+
+Đây là một tính chất nền tảng của $\mathbb N$ (được nhận như tiên đề). Nó sai với $\mathbb Z$ (tập $\mathbb Z$ không có phần tử nhỏ nhất) và với $\{x \in \mathbb Q \mid x > 0\}$.
+
+<DinhLy tieu_de="nguyên lí quy nạp toán học">
+
+Cho $n_0 \in \mathbb N$ và hàm mệnh đề $P(n)$ xác định với $n \ge n_0$. Nếu
+
+1. (**bước cơ sở**) $P(n_0)$ đúng, và
+2. (**bước quy nạp**) với mọi $k \ge n_0$: $P(k)$ đúng kéo theo $P(k+1)$ đúng,
+
+thì $P(n)$ đúng với mọi $n \ge n_0$.
+
+**Chứng minh (phản chứng, dùng sắp thứ tự tốt).** Giả sử kết luận sai; khi đó tập $S = \{n \ge n_0 \mid P(n) \text{ sai}\}$ khác rỗng, nên có phần tử nhỏ nhất $m$. Vì $P(n_0)$ đúng nên $m \ne n_0$, tức $m \ge n_0 + 1$, và $k = m - 1 \ge n_0$. Do $k < m$ và $m$ nhỏ nhất trong $S$, $k \notin S$, tức $P(k)$ đúng. Theo bước quy nạp $P(k+1) = P(m)$ đúng, trái với $m \in S$. Vậy $S = \varnothing$.
+
+</DinhLy>
+
+Trong bước quy nạp, mệnh đề "$P(k)$ đúng" gọi là **giả thiết quy nạp**. Ta không giả sử $P(n)$ đúng với mọi $n$ (đó là điều cần chứng minh), mà chỉ giả sử cho **một** $k$ rồi chứng minh cho $k + 1$.
+
+<DinhLy tieu_de="quy nạp mạnh">
+
+Nếu $P(n_0)$ đúng và với mọi $k \ge n_0$: "$P(n_0), P(n_0 + 1), \ldots, P(k)$ cùng đúng" kéo theo $P(k+1)$ đúng, thì $P(n)$ đúng với mọi $n \ge n_0$.
+
+(Chứng minh: áp dụng nguyên lí quy nạp cho $Q(n)$: "$P(n_0), \ldots, P(n)$ cùng đúng".)
+
+</DinhLy>
+
+<DinhNghia tieu_de="định nghĩa đệ quy">
+
+Một dãy hay một phép toán có thể được định nghĩa bằng cách cho giá trị đầu và quy tắc tính giá trị thứ $n + 1$ từ các giá trị trước. Ví dụ: $0! = 1$, $(n+1)! = (n+1) \cdot n!$; hay $S_1 = 1$, $S_{n+1} = S_n + (n+1)$. Nguyên lí quy nạp bảo đảm định nghĩa như vậy xác định giá trị cho mọi $n$, và là công cụ tự nhiên để chứng minh tính chất của các đối tượng định nghĩa đệ quy.
+
+</DinhNghia>
+
+<CacBuoc>
+
+<Buoc>**Phát biểu P(n) và n₀.** Viết rõ mệnh đề $P(n)$ và giá trị bắt đầu $n_0$.</Buoc>
+
+<Buoc>**Bước cơ sở.** Kiểm $P(n_0)$ bằng cách tính cả hai vế.</Buoc>
+
+<Buoc>**Giả thiết quy nạp.** "Giả sử $P(k)$ đúng với một $k \ge n_0$", viết rõ $P(k)$.</Buoc>
+
+<Buoc>**Bước quy nạp.** Viết rõ $P(k+1)$ cần chứng minh, rồi biến đổi sao cho **dùng được** giả thiết quy nạp.</Buoc>
+
+<Buoc>**Kết luận.** "Theo nguyên lí quy nạp, $P(n)$ đúng với mọi $n \ge n_0$."</Buoc>
+
+</CacBuoc>
+
+## Ví dụ
+
+<ViDu tieu_de="công thức tổng">
+
+Chứng minh $1 + 2 + \cdots + n = \dfrac{n(n+1)}{2}$ với mọi $n \in \mathbb N^*$.
+
+**Lời giải.** Gọi $P(n)$ là đẳng thức trên.
+
+- Cơ sở: $n = 1$, vế trái $1$, vế phải $\dfrac{1 \cdot 2}{2} = 1$. $P(1)$ đúng.
+- Giả sử $P(k)$ đúng: $1 + \cdots + k = \dfrac{k(k+1)}{2}$. Khi đó
+$$1 + \cdots + k + (k+1) = \frac{k(k+1)}{2} + (k+1) = \frac{(k+1)(k+2)}{2},$$
+đúng là $P(k+1)$.
+- Theo nguyên lí quy nạp, $P(n)$ đúng với mọi $n \ge 1$.
+
+</ViDu>
+
+<ViDu tieu_de="bất đẳng thức, bắt đầu từ n₀ = 5">
+
+Chứng minh $2^n > n^2$ với mọi số tự nhiên $n \ge 5$.
+
+**Lời giải.** (Bất đẳng thức sai với $n = 2, 3, 4$, xem minh hoạ ở bài trước, nên phải bắt đầu từ $n_0 = 5$.)
+
+- Cơ sở: $2^5 = 32 > 25 = 5^2$.
+- Giả sử $2^k > k^2$ với một $k \ge 5$. Khi đó $2^{k+1} = 2 \cdot 2^k > 2k^2$. Ta cần $2k^2 \ge (k+1)^2$, tức $k^2 - 2k - 1 \ge 0$, tức $(k-1)^2 \ge 2$, đúng vì $k \ge 5$. Vậy $2^{k+1} > 2k^2 \ge (k+1)^2$.
+- Kết luận: $2^n > n^2$ với mọi $n \ge 5$.
+
+</ViDu>
+
+<ViDu tieu_de="chia hết">
+
+Chứng minh $7^n - 1$ chia hết cho $6$ với mọi $n \in \mathbb N$.
+
+**Lời giải.**
+
+- Cơ sở: $n = 0$, $7^0 - 1 = 0$ chia hết cho $6$.
+- Giả sử $7^k - 1 = 6m$ với $m \in \mathbb Z$. Khi đó
+$$7^{k+1} - 1 = 7 \cdot 7^k - 1 = 7(6m + 1) - 1 = 42m + 6 = 6(7m + 1),$$
+chia hết cho $6$.
+- Kết luận: $6 \mid 7^n - 1$ với mọi $n \in \mathbb N$.
+
+</ViDu>
+
+<ViDu tieu_de="quy nạp mạnh: phân tích ra thừa số nguyên tố">
+
+Chứng minh mọi số tự nhiên $n \ge 2$ đều là tích của các số nguyên tố (một số nguyên tố được coi là tích của một thừa số).
+
+**Lời giải.** Gọi $P(n)$: "$n$ là tích của các số nguyên tố".
+
+- Cơ sở: $2$ là số nguyên tố, $P(2)$ đúng.
+- Giả sử $P(2), P(3), \ldots, P(k)$ cùng đúng, xét $k + 1$. Nếu $k + 1$ nguyên tố thì xong. Nếu không, $k + 1 = ab$ với $2 \le a, b \le k$. Theo giả thiết quy nạp, $a$ và $b$ đều là tích các số nguyên tố, nên $k + 1 = ab$ cũng vậy.
+- Theo nguyên lí quy nạp mạnh, $P(n)$ đúng với mọi $n \ge 2$.
+
+Quy nạp thường không đủ ở đây: biết $k$ là tích các số nguyên tố chẳng giúp gì cho $k + 1$; ta cần $P(a)$, $P(b)$ với $a$, $b$ nhỏ hơn hẳn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khi chứng minh $P(n)$ với mọi $n \ge 1$ bằng quy nạp, **giả thiết quy nạp** là
+
+<TracNghiem lua_chon={["P(n) đúng với mọi n ≥ 1", "P(1) đúng", "P(k) đúng với một k ≥ 1 nào đó", "P(k + 1) đúng"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Bước quy nạp chứng minh phép kéo theo $P(k) \Rightarrow P(k+1)$ với $k \ge 1$ tuỳ ý.
+
+**Bước 2.** Để chứng minh phép kéo theo đó, ta giả sử giả thiết $P(k)$ đúng (với một $k$ cố định nhưng tuỳ ý) rồi suy ra $P(k+1)$. Chọn phương án thứ ba.
+
+Phương án thứ nhất là điều cần chứng minh (giả sử nó là vòng luẩn quẩn); phương án thứ hai là bước cơ sở; phương án thứ tư là điều phải suy ra.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Để chứng minh $3^n > 2^n + 5n$ bằng quy nạp, giá trị $n_0$ nhỏ nhất có thể làm bước cơ sở là bao nhiêu? (Xét $n \in \mathbb N$.)
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Thử từng giá trị: $n = 0$: $1 > 1$ sai; $n = 1$: $3 > 7$ sai; $n = 2$: $9 > 14$ sai; $n = 3$: $27 > 8 + 15 = 23$ đúng.
+
+**Bước 2.** Vậy $n_0 = 3$ là giá trị nhỏ nhất làm bất đẳng thức đúng.
+
+**Bước 3 (kiểm thêm bước quy nạp).** Giả sử $3^k > 2^k + 5k$ với $k \ge 3$. Khi đó $3^{k+1} > 3 \cdot 2^k + 15k = 2^{k+1} + 2^k + 15k > 2^{k+1} + 5(k + 1)$ vì $2^k + 15k > 5k + 5$ khi $k \ge 1$. Nên bất đẳng thức đúng với mọi $n \ge 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+"Chứng minh" sau đây cho kết luận sai: *Mọi con ngựa đều cùng màu.* Gọi $P(n)$: "mọi nhóm $n$ con ngựa đều cùng màu". $P(1)$ hiển nhiên đúng. Giả sử $P(k)$ đúng; xét nhóm $k + 1$ con ngựa $h_1, \ldots, h_{k+1}$. Bỏ $h_{k+1}$ được $k$ con cùng màu; bỏ $h_1$ được $k$ con cùng màu; hai nhóm này có chung các con ở giữa nên cả $k + 1$ con cùng màu.
+
+Bước nào sai?
+
+<TracNghiem lua_chon={["Bước cơ sở P(1) sai", "Bước quy nạp sai khi k = 1", "Bước quy nạp sai khi k lớn", "Không có bước nào sai, chỉ là nghịch lí"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $P(1)$ đúng: một nhóm một con thì cùng màu.
+
+**Bước 2.** Lập luận "hai nhóm có chung các con ở giữa" cần ít nhất một con chung. Khi $k + 1 = 2$ (tức $k = 1$): bỏ $h_2$ còn $\{h_1\}$, bỏ $h_1$ còn $\{h_2\}$, hai nhóm **không có con chung**, nên không suy ra $h_1$, $h_2$ cùng màu. Phép kéo theo $P(1) \Rightarrow P(2)$ không được chứng minh.
+
+**Bước 3.** Với $k \ge 2$ lập luận đúng, nhưng hàng domino đã gãy ngay giữa quân 1 và quân 2. Chọn phương án thứ hai. (Thử "gãy tại $k = 1$" trong minh hoạ.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh bằng quy nạp: $1^2 + 2^2 + \cdots + n^2 = \dfrac{n(n+1)(2n+1)}{6}$ với mọi $n \in \mathbb N^*$.
+
+<LoiGiai>
+
+**Bước 1 (cơ sở).** $n = 1$: vế trái $1$, vế phải $\dfrac{1 \cdot 2 \cdot 3}{6} = 1$.
+
+**Bước 2 (giả thiết quy nạp).** Giả sử với một $k \ge 1$: $1^2 + \cdots + k^2 = \dfrac{k(k+1)(2k+1)}{6}$.
+
+**Bước 3 (chứng minh $P(k+1)$).** Cần chứng minh tổng tới $(k+1)^2$ bằng $\dfrac{(k+1)(k+2)(2k+3)}{6}$:
+$$1^2 + \cdots + k^2 + (k+1)^2 = \frac{k(k+1)(2k+1)}{6} + (k+1)^2 = \frac{(k+1)\big[k(2k+1) + 6(k+1)\big]}{6} = \frac{(k+1)(2k^2 + 7k + 6)}{6}.$$
+Vì $2k^2 + 7k + 6 = (k+2)(2k+3)$, ta được đúng vế phải của $P(k+1)$.
+
+**Bước 4 (kết luận).** Theo nguyên lí quy nạp, đẳng thức đúng với mọi $n \ge 1$. (Kiểm: $n = 3$ cho $1 + 4 + 9 = 14 = \frac{3 \cdot 4 \cdot 7}{6}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh bằng quy nạp: $n^3 + 2n$ chia hết cho $3$ với mọi $n \in \mathbb N$.
+
+<LoiGiai>
+
+**Bước 1 (cơ sở).** $n = 0$: $0^3 + 0 = 0$ chia hết cho $3$.
+
+**Bước 2 (giả thiết quy nạp).** Giả sử $k^3 + 2k = 3m$ với một $k \in \mathbb N$ và $m \in \mathbb Z$.
+
+**Bước 3 (chứng minh cho $k + 1$).**
+$$(k+1)^3 + 2(k+1) = k^3 + 3k^2 + 3k + 1 + 2k + 2 = (k^3 + 2k) + 3(k^2 + k + 1) = 3m + 3(k^2 + k + 1),$$
+chia hết cho $3$.
+
+**Bước 4 (kết luận).** Theo nguyên lí quy nạp, $3 \mid n^3 + 2n$ với mọi $n \in \mathbb N$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Dãy $(u_n)$ cho bởi $u_1 = 2$, $u_{n+1} = 2u_n - 1$ với $n \ge 1$. Tính vài số hạng đầu, dự đoán công thức tổng quát của $u_n$ rồi chứng minh bằng quy nạp.
+
+<LoiGiai>
+
+**Bước 1 (tính thử).** $u_1 = 2$, $u_2 = 3$, $u_3 = 5$, $u_4 = 9$, $u_5 = 17$. Các số này bằng $2^{n-1} + 1$: $1 + 1, 2 + 1, 4 + 1, 8 + 1, 16 + 1$.
+
+**Bước 2 (dự đoán).** $P(n)$: $u_n = 2^{n-1} + 1$.
+
+**Bước 3 (cơ sở).** $u_1 = 2 = 2^0 + 1$.
+
+**Bước 4 (bước quy nạp).** Giả sử $u_k = 2^{k-1} + 1$ với một $k \ge 1$. Khi đó
+$$u_{k+1} = 2u_k - 1 = 2\big(2^{k-1} + 1\big) - 1 = 2^k + 1,$$
+đúng là $P(k+1)$.
+
+**Bước 5 (kết luận).** $u_n = 2^{n-1} + 1$ với mọi $n \ge 1$. Bảng số ở bước 1 chỉ giúp đoán; chính bước 3–4 mới là chứng minh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh bất đẳng thức Bernoulli: với $x > -1$ và mọi $n \in \mathbb N$, $(1 + x)^n \ge 1 + nx$.
+
+<LoiGiai>
+
+Cố định $x > -1$; quy nạp theo $n$.
+
+**Bước 1 (cơ sở).** $n = 0$: $(1 + x)^0 = 1 \ge 1 + 0$.
+
+**Bước 2 (giả thiết quy nạp).** Giả sử $(1 + x)^k \ge 1 + kx$ với một $k \in \mathbb N$.
+
+**Bước 3 (bước quy nạp).** Vì $x > -1$ nên $1 + x > 0$; nhân hai vế của giả thiết quy nạp với số dương $1 + x$ giữ nguyên chiều bất đẳng thức:
+$$(1 + x)^{k+1} \ge (1 + kx)(1 + x) = 1 + (k+1)x + kx^2 \ge 1 + (k+1)x,$$
+vì $kx^2 \ge 0$.
+
+**Bước 4 (kết luận).** Bất đẳng thức đúng với mọi $n \in \mathbb N$. Điều kiện $x > -1$ được dùng đúng ở chỗ nhân với $1 + x$; nếu $1 + x < 0$ thì chiều bất đẳng thức đổi và lập luận gãy.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng mọi số tiền nguyên $n \ge 8$ (đồng) đều trả được đúng bằng các tờ $3$ đồng và $5$ đồng, tức là $n = 3a + 5b$ với $a, b \in \mathbb N$.
+
+<LoiGiai>
+
+Dùng quy nạp mạnh với ba trường hợp cơ sở.
+
+**Bước 1 (cơ sở).** $8 = 3 + 5$, $9 = 3 \cdot 3$, $10 = 5 \cdot 2$.
+
+**Bước 2 (giả thiết quy nạp mạnh).** Giả sử với một $k \ge 10$, mọi số $m$ với $8 \le m \le k$ đều viết được dạng $3a + 5b$.
+
+**Bước 3 (bước quy nạp).** Xét $k + 1 \ge 11$. Khi đó $8 \le k - 2 \le k$, nên theo giả thiết $k - 2 = 3a + 5b$. Suy ra $k + 1 = 3(a + 1) + 5b$, với $a + 1, b \in \mathbb N$.
+
+**Bước 4 (kết luận).** Theo nguyên lí quy nạp mạnh, mọi $n \ge 8$ đều viết được dạng $3a + 5b$.
+
+Vì sao cần ba trường hợp cơ sở: bước quy nạp lùi $3$ đơn vị, nên mỗi số $n \ge 11$ dựa vào $n - 3$; ba số liên tiếp $8, 9, 10$ là "ba hàng domino" khởi đầu. Còn $7$ thì không viết được ($7 - 5 = 2$, $7 - 3 = 4$ đều không phải bội của $3$ hay $5$), nên $n_0 = 8$ là nhỏ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="bỏ bước cơ sở">
+
+Bước quy nạp của "$n = n + 1$" là đúng (cộng $1$ hai vế), nhưng mệnh đề sai với mọi $n$: không có quân domino nào được đẩy. Luôn kiểm bước cơ sở bằng cách tính **cả hai vế**.
+
+</SaiLam>
+
+<SaiLam tieu_de="giả sử điều cần chứng minh">
+
+Viết "Giả sử $P(n)$ đúng với mọi $n$" rồi suy ra $P(n+1)$ là vòng luẩn quẩn. Giả thiết quy nạp chỉ dành cho **một** $k$ cố định; điều cần chứng minh là phép kéo theo $P(k) \Rightarrow P(k+1)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="không dùng giả thiết quy nạp">
+
+Nếu chứng minh $P(k+1)$ mà không dùng tới $P(k)$ thì hoặc bài không cần quy nạp, hoặc lập luận có lỗi. Mẹo: viết rõ $P(k+1)$ ra giấy, rồi tách trong đó phần chính là $P(k)$ (như $S_{k+1} = S_k + a_{k+1}$).
+
+</SaiLam>
+
+<SaiLam tieu_de="bước quy nạp không đúng với mọi k ≥ n₀">
+
+Lập luận "con ngựa" đúng với $k \ge 2$ nhưng sai với $k = 1$. Bước quy nạp phải đúng với **mọi** $k \ge n_0$; kiểm cẩn thận các giá trị $k$ nhỏ nhất.
+
+</SaiLam>

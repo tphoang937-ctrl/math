@@ -1,0 +1,318 @@
+---
+mo_ta: Công thức lôgic, hai công thức bằng nhau, hằng đúng (luật), các đẳng thức cơ bản và ba cách chứng minh một luật – bảng chân lí, biến đổi tương đương, giả sử sai.
+thoi_luong: 60
+nguon:
+  - tai_lieu: co-so-toan-giao-trinh
+    vi_tri: "Chương 2, Bài 2: công thức, sự bằng nhau của hai công thức, các đẳng thức cơ bản, luật lôgic, tr. 43–50"
+  - tai_lieu: co-so-toan-on-tap
+    vi_tri: "6_Lôgic mệnh đề / Lý thuyết.md, mục 1.3–1.5 và danh sách 21 đẳng thức"
+cap_nhat: 2026-12-06
+---
+
+import BangChanTri from '../../../../components/tuong-tac/co-so-toan/BangChanTri.tsx';
+
+## Trực giác
+
+Hai câu "Nếu trời mưa thì đường ướt" và "Trời không mưa hoặc đường ướt" nghe khác nhau nhưng **đúng sai trong cùng những hoàn cảnh**. Trong lôgic, hai công thức như vậy được coi là bằng nhau và có thể thay cho nhau ở bất cứ đâu, giống như trong đại số ta thay $(a + b)^2$ bằng $a^2 + 2ab + b^2$.
+
+Có một bảng nhỏ các "hằng đẳng thức lôgic": giao hoán, kết hợp, phân phối, De Morgan, khử phép kéo theo… Với chúng, ta biến đổi công thức từng bước như rút gọn biểu thức đại số, thay vì lập bảng chân lí $2^n$ dòng. Công thức đúng trong **mọi** trường hợp gọi là **luật** (hằng đúng); mọi quy tắc suy luận dùng trong chứng minh đều là luật.
+
+Ba cách để chứng minh một khẳng định lôgic, cách nào cũng phải thành thạo vì đề thi có thể chỉ định cách làm:
+
+1. **Bảng chân lí**: chắc chắn, máy móc, dài khi có nhiều biến.
+2. **Biến đổi tương đương** bằng các đẳng thức cơ bản: ngắn, nhưng phải gọi tên từng luật dùng ở mỗi bước.
+3. **Giả sử sai rồi dẫn tới mâu thuẫn** (với luật dạng kéo theo): giả sử giả thiết đúng, kết luận sai, rồi suy ra điều vô lý.
+
+## Minh hoạ tương tác
+
+Hai công thức $A$, $B$ được đặt cạnh nhau trên cùng các biến. Dòng nào hai cột khác nhau được tô đỏ: mỗi dòng đỏ là một phản ví dụ cho $A \equiv B$. Thử sửa $B$ thành `¬p ∧ ¬q` (một lỗi rất hay gặp) rồi thành `¬p ∨ ¬q`; thử $A$ = `p → q`, $B$ = `q → p`, rồi $B$ = `¬q → ¬p`. Dùng minh hoạ để kiểm tra từng bước biến đổi trong bài tập.
+
+<BangChanTri client:visible cong_thuc="¬(p ∧ q)" so_sanh="¬p ∧ ¬q" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="công thức">
+
+Các **biến mệnh đề** $p, q, r, \ldots$ và hai hằng $0$, $1$ là công thức. Nếu $F$, $G$ là công thức thì $\overline{F}$, $F \wedge G$, $F \vee G$, $F \Rightarrow G$, $F \Leftrightarrow G$ cũng là công thức. Mỗi cách gán giá trị $0/1$ cho các biến cho một giá trị chân lí của công thức.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hai công thức bằng nhau, luật lôgic">
+
+- Hai công thức $F$, $G$ (theo cùng các biến) **bằng nhau**, hay **tương đương lôgic**, ký hiệu $F \equiv G$, nếu chúng có cùng giá trị chân lí với **mọi** cách gán giá trị cho các biến.
+- Công thức $F$ là **hằng đúng** (một **luật** lôgic), ký hiệu $\models F$, nếu $F$ nhận giá trị $1$ với mọi cách gán. $F$ là **hằng sai** nếu luôn nhận giá trị $0$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="liên hệ giữa ≡ và luật">
+
+$F \equiv G$ khi và chỉ khi $\models F \Leftrightarrow G$.
+
+**Chứng minh.** $F \Leftrightarrow G$ nhận giá trị $1$ tại một cách gán đúng khi $F$, $G$ cùng giá trị tại cách gán đó. Vậy $F \Leftrightarrow G$ đúng với mọi cách gán khi và chỉ khi $F$, $G$ cùng giá trị với mọi cách gán, tức $F \equiv G$.
+
+</DinhLy>
+
+<TinhChat tieu_de="các đẳng thức cơ bản (viết hội pq như giáo trình)">
+
+| Nhóm | Đẳng thức |
+|---|---|
+| Phủ định kép | $\overline{\overline{p}} \equiv p$ |
+| Hằng | $p \cdot 0 \equiv 0$, $\ p \cdot 1 \equiv p$, $\ p \vee 0 \equiv p$, $\ p \vee 1 \equiv 1$ |
+| Mâu thuẫn, bài trung | $p\,\overline{p} \equiv 0$, $\ p \vee \overline{p} \equiv 1$ |
+| Luỹ đẳng | $pp \equiv p$, $\ p \vee p \equiv p$ |
+| Giao hoán | $pq \equiv qp$, $\ p \vee q \equiv q \vee p$ |
+| Kết hợp | $(pq)r \equiv p(qr)$, $\ (p \vee q) \vee r \equiv p \vee (q \vee r)$ |
+| Phân phối | $p(q \vee r) \equiv pq \vee pr$, $\ p \vee qr \equiv (p \vee q)(p \vee r)$ |
+| De Morgan | $\overline{pq} \equiv \overline{p} \vee \overline{q}$, $\ \overline{p \vee q} \equiv \overline{p}\,\overline{q}$ |
+| Khử kéo theo | $p \Rightarrow q \equiv \overline{p} \vee q \equiv \overline{p\,\overline{q}}$ |
+| Phản đảo | $p \Rightarrow q \equiv \overline{q} \Rightarrow \overline{p}$ |
+| Khử tương đương | $p \Leftrightarrow q \equiv (p \Rightarrow q)(q \Rightarrow p) \equiv \overline{p} \Leftrightarrow \overline{q}$ |
+| Hấp thu | $p \vee pq \equiv p$, $\ p(p \vee q) \equiv p$ |
+
+Mỗi đẳng thức kiểm được bằng một bảng chân lí $4$ hoặc $8$ dòng. Luật hấp thu không có trong danh sách của giáo trình; khi dùng trong bài thi nên chứng minh nhanh: $p \vee pq \equiv p \cdot 1 \vee pq \equiv p(1 \vee q) \equiv p \cdot 1 \equiv p$.
+
+</TinhChat>
+
+<TinhChat tieu_de="quy tắc thay thế">
+
+Nếu $F \equiv G$ và trong một công thức $H$ ta thay một lần xuất hiện của $F$ bằng $G$ thì được công thức bằng $H$. Nếu thay **mọi** lần xuất hiện của một biến $p$ trong một luật bằng cùng một công thức thì được một luật. Nhờ đó các đẳng thức trên dùng được với $p$, $q$, $r$ là những công thức bất kỳ.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh luật De Morgan bằng bảng chân lí">
+
+Chứng minh $\overline{p \vee q} \equiv \overline{p}\,\overline{q}$.
+
+**Lời giải.**
+
+| $p$ | $q$ | $p \vee q$ | $\overline{p \vee q}$ | $\overline{p}$ | $\overline{q}$ | $\overline{p}\,\overline{q}$ |
+|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
+| 1 | 1 | 1 | 0 | 0 | 0 | 0 |
+| 1 | 0 | 1 | 0 | 0 | 1 | 0 |
+| 0 | 1 | 1 | 0 | 1 | 0 | 0 |
+| 0 | 0 | 0 | 1 | 1 | 1 | 1 |
+
+Cột thứ tư và cột cuối trùng nhau ở cả bốn dòng, vậy $\overline{p \vee q} \equiv \overline{p}\,\overline{q}$.
+
+</ViDu>
+
+<ViDu tieu_de="phủ định của phép kéo theo bằng biến đổi">
+
+Chứng minh $\overline{p \Rightarrow q} \equiv p\,\overline{q}$ và áp dụng để phủ định câu "Nếu $n$ chia hết cho $6$ thì $n$ chia hết cho $4$".
+
+**Lời giải.**
+$$\overline{p \Rightarrow q} \ \overset{\text{khử kéo theo}}{\equiv}\ \overline{\overline{p} \vee q} \ \overset{\text{De Morgan}}{\equiv}\ \overline{\overline{p}}\;\overline{q} \ \overset{\text{phủ định kép}}{\equiv}\ p\,\overline{q}.$$
+
+Phủ định của câu đã cho là: "$n$ chia hết cho $6$ **và** $n$ không chia hết cho $4$" (đúng với $n = 6$). Phủ định của một phép kéo theo **không** phải là một phép kéo theo.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh một luật bằng cách giả sử sai">
+
+Chứng minh $\models \big[(p \Rightarrow q) \wedge p\big] \Rightarrow q$ (quy tắc suy luận *modus ponens*).
+
+**Lời giải.** Giả sử có một cách gán làm công thức sai. Một phép kéo theo chỉ sai khi giả thiết đúng và kết luận sai, nên ở cách gán đó: $G(q) = 0$ và $G\big((p \Rightarrow q) \wedge p\big) = 1$. Từ hội đúng suy ra $G(p) = 1$ và $G(p \Rightarrow q) = 1$. Nhưng $G(p \Rightarrow q) = G(1 \Rightarrow 0) = 0$, mâu thuẫn. Vậy không có cách gán nào làm công thức sai, tức đó là một luật.
+
+Cách làm này chỉ xét **một** trường hợp thay vì $4$ dòng; với công thức nhiều biến nó tiết kiệm hơn hẳn bảng chân lí.
+
+</ViDu>
+
+<ViDu tieu_de="rút gọn công thức">
+
+Rút gọn $F = (p \vee q)\big(\overline{p} \vee q\big)$ và $H = \overline{p \Rightarrow \overline{q}} \vee pq$.
+
+**Lời giải.**
+$$F \overset{\text{phân phối}}{\equiv} q \vee p\,\overline{p} \overset{\text{mâu thuẫn}}{\equiv} q \vee 0 \equiv q.$$
+(Ở bước đầu dùng $q \vee p\overline{p} \equiv (q \vee p)(q \vee \overline{p})$ đọc từ phải sang trái, kèm giao hoán.)
+
+$$H \overset{\text{khử kéo theo}}{\equiv} \overline{\overline{p} \vee \overline{q}} \vee pq \overset{\text{De Morgan}}{\equiv} pq \vee pq \overset{\text{luỹ đẳng}}{\equiv} pq.$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Công thức nào bằng $p \Rightarrow q$?
+
+<TracNghiem lua_chon={["q ⇒ p", "¬p ∨ q", "p ∨ ¬q", "¬p ⇒ ¬q"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Theo luật khử kéo theo, $p \Rightarrow q \equiv \overline{p} \vee q$: cả hai chỉ sai khi $p = 1$, $q = 0$.
+
+**Bước 2.** Các phương án khác: $q \Rightarrow p$ (đảo) và $\overline{p} \Rightarrow \overline{q}$ (phản) cùng sai ở dòng $p = 0$, $q = 1$, nơi $p \Rightarrow q$ đúng; $p \vee \overline{q} \equiv q \Rightarrow p$ cũng vậy. Chọn $\overline{p} \vee q$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Phủ định của $p \Rightarrow q$ là
+
+<TracNghiem lua_chon={["¬p ⇒ ¬q", "p ∧ ¬q", "¬p ∧ q", "¬p ∨ q"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $\overline{p \Rightarrow q} \equiv \overline{\overline{p} \vee q}$ (khử kéo theo).
+
+**Bước 2.** Theo De Morgan và phủ định kép, $\overline{\overline{p} \vee q} \equiv p\,\overline{q}$. Chọn $p \wedge \overline{q}$: "$p$ đúng mà $q$ sai", đúng là trường hợp duy nhất làm $p \Rightarrow q$ sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Công thức $\overline{\overline{p} \vee q} \vee q$ bằng công thức nào?
+
+<TracNghiem lua_chon={["q", "p", "p ∨ q", "p ∧ q"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** De Morgan, phủ định kép: $\overline{\overline{p} \vee q} \equiv p\,\overline{q}$.
+
+**Bước 2.** $p\,\overline{q} \vee q \equiv (p \vee q)(\overline{q} \vee q)$ (phân phối của tuyển đối với hội).
+
+**Bước 3.** $\overline{q} \vee q \equiv 1$ (bài trung) nên biểu thức bằng $(p \vee q) \cdot 1 \equiv p \vee q$.
+
+Kiểm tra: tại $p = 1$, $q = 0$ công thức ban đầu bằng $\overline{0 \vee 0} \vee 0 = 1$, khác $q$ và $pq$; tại $p = 0$, $q = 1$ nó bằng $1$, khác $p$. Chọn $p \vee q$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Công thức nào là hằng đúng?
+
+<TracNghiem lua_chon={["p ⇒ (q ⇒ p)", "(p ⇒ q) ⇒ p", "(p ∨ q) ⇒ (p ∧ q)", "p ∧ ¬p ∨ q"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $p \Rightarrow (q \Rightarrow p) \equiv \overline{p} \vee \overline{q} \vee p \equiv (\overline{p} \vee p) \vee \overline{q} \equiv 1 \vee \overline{q} \equiv 1$. Đây là hằng đúng.
+
+**Bước 2.** Các phương án khác đều có dòng sai:
+- $(p \Rightarrow q) \Rightarrow p$ sai khi $p = 0$, $q = 0$ (giả thiết $0 \Rightarrow 0 = 1$, kết luận $0$).
+- $(p \vee q) \Rightarrow pq$ sai khi $p = 1$, $q = 0$.
+- $p\overline{p} \vee q \equiv q$, sai khi $q = 0$.
+
+Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh bằng biến đổi tương đương: $p \Rightarrow (q \Rightarrow r) \equiv pq \Rightarrow r$.
+
+<LoiGiai>
+
+**Bước 1.** Khử hai phép kéo theo ở vế trái:
+$$p \Rightarrow (q \Rightarrow r) \equiv \overline{p} \vee (q \Rightarrow r) \equiv \overline{p} \vee (\overline{q} \vee r).$$
+
+**Bước 2.** Kết hợp, rồi De Morgan đọc từ phải sang trái:
+$$\overline{p} \vee \overline{q} \vee r \equiv \overline{pq} \vee r.$$
+
+**Bước 3.** Khử kéo theo đọc ngược: $\overline{pq} \vee r \equiv pq \Rightarrow r$. Vậy hai công thức bằng nhau.
+
+Ý nghĩa: "nếu $p$ thì (nếu $q$ thì $r$)" cũng là "nếu $p$ và $q$ thì $r$"; đây là lý do ta hay gộp các giả thiết của một định lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $p \Leftrightarrow q \equiv pq \vee \overline{p}\,\overline{q}$ bằng biến đổi tương đương.
+
+<LoiGiai>
+
+**Bước 1.** Khử tương đương rồi khử kéo theo:
+$$p \Leftrightarrow q \equiv (p \Rightarrow q)(q \Rightarrow p) \equiv (\overline{p} \vee q)(\overline{q} \vee p).$$
+
+**Bước 2.** Phân phối của hội đối với tuyển (nhân phá ngoặc):
+$$(\overline{p} \vee q)(\overline{q} \vee p) \equiv \overline{p}\,\overline{q} \vee \overline{p}p \vee q\overline{q} \vee qp.$$
+
+**Bước 3.** Luật mâu thuẫn: $\overline{p}p \equiv 0$, $q\overline{q} \equiv 0$; và $F \vee 0 \equiv F$:
+$$\equiv \overline{p}\,\overline{q} \vee qp \equiv pq \vee \overline{p}\,\overline{q}$$
+(giao hoán). Đó là điều phải chứng minh: $p \Leftrightarrow q$ đúng khi hai mệnh đề cùng đúng hoặc cùng sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $\models \big[(p \Rightarrow q)(q \Rightarrow r)\big] \Rightarrow (p \Rightarrow r)$ (tam đoạn luận) bằng cách giả sử công thức sai.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử có một cách gán làm công thức sai. Khi đó giả thiết đúng và kết luận sai:
+$$G\big((p \Rightarrow q)(q \Rightarrow r)\big) = 1, \qquad G(p \Rightarrow r) = 0.$$
+
+**Bước 2.** $G(p \Rightarrow r) = 0$ cho $G(p) = 1$, $G(r) = 0$.
+
+**Bước 3.** Hội đúng nên $G(p \Rightarrow q) = 1$; với $G(p) = 1$ suy ra $G(q) = 1$.
+
+**Bước 4.** Cũng từ hội đúng, $G(q \Rightarrow r) = 1$; nhưng $G(q \Rightarrow r) = G(1 \Rightarrow 0) = 0$. Mâu thuẫn.
+
+**Kết luận.** Không có cách gán nào làm công thức sai, nên công thức là hằng đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $F = (p \Rightarrow q)(q \Rightarrow r)(r \Rightarrow p)(p \vee q \vee r)$. Chứng minh $F \equiv pqr$.
+
+<LoiGiai>
+
+**Bước 1. Ba phép kéo theo vòng tròn buộc $p$, $q$, $r$ cùng giá trị.** Xét một cách gán làm $(p \Rightarrow q)(q \Rightarrow r)(r \Rightarrow p)$ đúng.
+- Nếu $G(p) = 1$: từ $p \Rightarrow q$ có $G(q) = 1$, từ $q \Rightarrow r$ có $G(r) = 1$.
+- Nếu $G(p) = 0$: từ $r \Rightarrow p$ (phản đảo $\overline{p} \Rightarrow \overline{r}$) có $G(r) = 0$, rồi từ $q \Rightarrow r$ (phản đảo $\overline{r} \Rightarrow \overline{q}$) có $G(q) = 0$.
+
+Vậy ba nhân tử đầu đúng khi và chỉ khi $p$, $q$, $r$ cùng bằng $1$ hoặc cùng bằng $0$ (chiều ngược lại: khi cả ba cùng giá trị thì mỗi phép kéo theo có dạng $1 \Rightarrow 1$ hoặc $0 \Rightarrow 0$, đều đúng).
+
+**Bước 2. Thêm nhân tử $p \vee q \vee r$.** Trong hai khả năng trên, khả năng "cùng bằng $0$" làm $p \vee q \vee r$ sai. Do đó $F$ đúng khi và chỉ khi $G(p) = G(q) = G(r) = 1$.
+
+**Bước 3. Kết luận.** $pqr$ cũng đúng khi và chỉ khi cả ba bằng $1$. Hai công thức có cùng giá trị ở mọi cách gán, nên $F \equiv pqr$. (Kiểm bằng minh hoạ: $A$ = `(p → q)(q → r)(r → p)(p ∨ q ∨ r)`, $B$ = `pqr`.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="De Morgan sai: phủ định từng hạng tử mà giữ nguyên phép toán">
+
+$\overline{p \vee q}$ **không** bằng $\overline{p} \vee \overline{q}$, và $\overline{pq}$ không bằng $\overline{p}\,\overline{q}$. Khi đưa phủ định vào trong ngoặc phải **đổi** $\wedge$ thành $\vee$ và ngược lại. Minh hoạ phía trên cho thấy hai dòng phản ví dụ của lỗi này.
+
+</SaiLam>
+
+<SaiLam tieu_de="biến đổi mà không ghi tên luật">
+
+Khi đề yêu cầu "chứng minh bằng biến đổi tương đương", mỗi dấu $\equiv$ phải ứng với một đẳng thức cơ bản (ghi tên phía trên dấu hoặc bên cạnh). Lập bảng chân lí trong trường hợp này không đúng yêu cầu đề; ngược lại, một chuỗi biến đổi nhảy cóc không nêu luật dễ bị trừ điểm.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm “bằng nhau” ≡ với phép toán ⇔">
+
+$p \Leftrightarrow q$ là một **công thức** (có thể đúng, có thể sai tuỳ $p$, $q$); $F \equiv G$ là một **khẳng định về hai công thức** (đúng hoặc sai một lần cho tất cả). Mối liên hệ: $F \equiv G$ đúng khi và chỉ khi $F \Leftrightarrow G$ là hằng đúng.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng phủ định của kéo theo là kéo theo">
+
+Phủ định của "nếu $p$ thì $q$" là "$p$ **và** không $q$", không phải "nếu không $p$ thì không $q$". Chẳng hạn phủ định của "nếu học chăm thì đỗ" là "học chăm mà vẫn trượt".
+
+</SaiLam>
