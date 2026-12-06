@@ -174,7 +174,13 @@ $$
 \mathrm{SST} = \sum (y_i - \bar y)^2, \quad \mathrm{SSR} = \sum (\hat y_i - \bar y)^2, \quad \mathrm{SSE} = \sum (y_i - \hat y_i)^2 .
 $$
 
-Khi đó $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$ (đây là định lý Pythagore, chứng minh trong bài tập về SST = SSR + SSE), và khi $\mathrm{SST} > 0$, **hệ số xác định** $R^2 = 1 - \dfrac{\mathrm{SSE}}{\mathrm{SST}} = \dfrac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$ là tỉ lệ biến thiên của $y$ được mô hình giải thích. Với hồi quy đơn, $R^2 = r^2$ ($r$ là hệ số tương quan): $\mathrm{SSR} = b^2S_{xx} = S_{xy}^2/S_{xx}$, nên $R^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}} = r^2$.
+Khi đó $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$ (đây là định lý Pythagore, chứng minh trong bài tập về SST = SSR + SSE), và khi $\mathrm{SST} > 0$, **hệ số xác định**
+
+$$
+R^2 = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}} = \frac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]
+$$
+
+là tỉ lệ biến thiên của $y$ được mô hình giải thích. Với hồi quy đơn, $R^2 = r^2$ ($r$ là hệ số tương quan): $\mathrm{SSR} = b^2S_{xx} = S_{xy}^2/S_{xx}$, nên $R^2 = \frac{S_{xy}^2}{S_{xx}S_{yy}} = r^2$.
 
 </DinhNghia>
 

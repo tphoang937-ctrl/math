@@ -37,9 +37,9 @@ Số liệu tự soạn: số giờ tự học trong tuần trước kỳ thi (x
 
 Với $n$ cặp $(x_i, y_i)$:
 
-$$
-S_{xx} = \sum (x_i - \bar x)^2, \quad S_{yy} = \sum (y_i - \bar y)^2, \quad S_{xy} = \sum (x_i - \bar x)(y_i - \bar y).
-$$
+- $S_{xx} = \sum (x_i - \bar x)^2$
+- $S_{yy} = \sum (y_i - \bar y)^2$
+- $S_{xy} = \sum (x_i - \bar x)(y_i - \bar y)$
 
 Công thức tính nhanh: $S_{xy} = \sum x_iy_i - n\bar x\bar y$, $S_{xx} = \sum x_i^2 - n\bar x^2$.
 
@@ -71,9 +71,9 @@ Bác bỏ $H_0$ khi $\lvert T\rvert > t_{\alpha/2;\,n-2}$. SPSS in Sig. (2-taile
 
 Mô hình $Y = \beta_0 + \beta_1 x + \varepsilon$, $\varepsilon \sim N(0; \sigma^2)$ độc lập. Ước lượng $b_0, b_1$ làm $\sum (y_i - b_0 - b_1x_i)^2$ nhỏ nhất:
 
-$$
-b_1 = \frac{S_{xy}}{S_{xx}}, \qquad b_0 = \bar y - b_1\bar x, \qquad \hat y = b_0 + b_1x.
-$$
+- $b_1 = \dfrac{S_{xy}}{S_{xx}}$
+- $b_0 = \bar y - b_1\bar x$
+- đường hồi quy $\hat y = b_0 + b_1x$
 
 Đường luôn đi qua $(\bar x; \bar y)$. **Phần dư** $e_i = y_i - \hat y_i$ có tổng bằng 0.
 
@@ -93,9 +93,9 @@ $$
 
 <DinhLy tieu_de="suy luận về hệ số góc">
 
-$$
-s_{b_1} = \frac{s}{\sqrt{S_{xx}}}, \qquad T = \frac{b_1}{s_{b_1}} \sim t(n - 2) \text{ khi } \beta_1 = 0, \qquad b_1 \pm t_{\alpha/2;\,n-2}\,s_{b_1}.
-$$
+- sai số chuẩn $s_{b_1} = \dfrac{s}{\sqrt{S_{xx}}}$
+- thống kê kiểm định $T = \dfrac{b_1}{s_{b_1}} \sim t(n - 2)$ khi $\beta_1 = 0$
+- khoảng tin cậy cho $\beta_1$: $b_1 \pm t_{\alpha/2;\,n-2}\,s_{b_1}$
 
 Với một biến độc lập: $T^2 = F$, Sig. của $b_1$ trong *Coefficients* bằng Sig. trong *ANOVA*, và $T$ trùng thống kê kiểm định $\rho = 0$.
 

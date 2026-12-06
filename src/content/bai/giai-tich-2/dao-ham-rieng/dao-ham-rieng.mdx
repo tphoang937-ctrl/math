@@ -104,9 +104,9 @@ b) $\dfrac{g(h, 0) - g(0, 0)}{h} = \dfrac{\lvert h\rvert}{h}$ bằng $1$ khi $h 
 
 <ViDu tieu_de="đạo hàm riêng của hàm mất mát">
 
-Mô hình $\hat y = w x + b$, dữ liệu $(x_i, y_i) = (0, 1), (1, 3), (2, 4)$, hàm mất mát $L(w, b) = \frac12\sum_i (w x_i + b - y_i)^2$. Tính $\dfrac{\partial L}{\partial w}$ và $\dfrac{\partial L}{\partial b}$ tại $w = b = 0$.
+Mô hình $\hat y = w x + b$, dữ liệu $(x_i, y_i) = (0, 1), (1, 3), (2, 4)$, hàm mất mát $L(w, b) = \frac12\sum_i (w x_i + b - y_i)^2$. Tính $\frac{\partial L}{\partial w}$ và $\frac{\partial L}{\partial b}$ tại $w = b = 0$.
 
-**Lời giải.** Lấy đạo hàm từng số hạng (quy tắc hàm hợp một biến): $\dfrac{\partial L}{\partial w} = \sum_i (w x_i + b - y_i)\,x_i$, $\dfrac{\partial L}{\partial b} = \sum_i (w x_i + b - y_i)$. Tại $w = b = 0$, các phần dư là $-1, -3, -4$:
+**Lời giải.** Lấy đạo hàm từng số hạng (quy tắc hàm hợp một biến): $\frac{\partial L}{\partial w} = \sum_i (w x_i + b - y_i)\,x_i$, $\frac{\partial L}{\partial b} = \sum_i (w x_i + b - y_i)$. Tại $w = b = 0$, các phần dư là $-1, -3, -4$:
 
 $$
 \frac{\partial L}{\partial w} = (-1)\cdot0 + (-3)\cdot1 + (-4)\cdot2 = -11, \qquad \frac{\partial L}{\partial b} = -1 - 3 - 4 = -8 .
@@ -302,7 +302,7 @@ Với $f = x^2 y^3$, viết $f_x = 2x\cdot 3y^2$ là áp dụng nhầm quy tắc
 
 <SaiLam tieu_de="nhầm x^y với hàm luỹ thừa hoặc hàm mũ ở cả hai biến">
 
-$\dfrac{\partial}{\partial x} x^y = y x^{y-1}$ (luỹ thừa), $\dfrac{\partial}{\partial y} x^y = x^y \ln x$ (mũ). Dùng một quy tắc cho cả hai là sai.
+$\frac{\partial}{\partial x} x^y = y x^{y-1}$ (luỹ thừa), $\frac{\partial}{\partial y} x^y = x^y \ln x$ (mũ). Dùng một quy tắc cho cả hai là sai.
 
 </SaiLam>
 
