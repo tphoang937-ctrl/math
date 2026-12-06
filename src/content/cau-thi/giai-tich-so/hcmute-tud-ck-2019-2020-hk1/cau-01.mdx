@@ -1,0 +1,49 @@
+---
+de_thi: giai-tich-so/hcmute-tud-ck-2019-2020-hk1
+so_cau: 1
+diem: 1.5
+trang: "tr. 1"
+bai: [giai-tich-so/sai-so/lan-truyen-sai-so]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Kim tự tháp X có hình chóp tứ giác đều, nhưng vì bị ăn mòn và mất trộm phiến đá trên đỉnh nên kim tự
+tháp X không còn chóp như hình vẽ. Đo kích thước X bằng thước đo có sai số tương đối là $3\%$ và thu
+được $a \approx 28\,\mathrm{m}$; $b \approx 195\,\mathrm{m}$; $h \approx 145\,\mathrm{m}$. Tính gần đúng
+tổng diện tích 4 mặt xung quanh và mặt trên của kim tự tháp X thì thu được $S \approx$ (1), với sai số
+tuyệt đối $\Delta S =$ (2). Để sai số tuyệt đối $\Delta S$ không vượt quá $800\,\mathrm{m}^2$ thì cần có
+thước đo có sai số tương đối là (3).
+
+*(Mô tả hình vẽ trong đề: khối chóp cụt tứ giác đều, cạnh đáy trên $a$, cạnh đáy dưới $b$, $h$ là
+chiều cao của một mặt bên hình thang, đo trên mặt bên.)*
+
+<LoiGiai>
+
+**Bước 1. Công thức.** Mỗi mặt bên là hình thang cân có hai đáy $a, b$ và chiều cao $h$, diện tích
+$\frac12(a + b)h$. Mặt trên là hình vuông cạnh $a$. Vậy
+$$
+S = 4 \cdot \tfrac12 (a + b) h + a^2 = 2(a + b)h + a^2 .
+$$
+Thay số: $S = 2 \cdot 223 \cdot 145 + 784 = 64\,670 + 784 = 65\,454\ \mathrm{m}^2$.
+
+**Bước 2. Sai số tuyệt đối của từng số đo** (cùng sai số tương đối $3\%$):
+$\Delta a = 0{,}84$, $\Delta b = 5{,}85$, $\Delta h = 4{,}35$.
+
+**Bước 3. Đạo hàm riêng:** $S'_a = 2h + 2a = 346$, $S'_b = 2h = 290$, $S'_h = 2(a + b) = 446$. Do đó
+$$
+\Delta S = 346 \cdot 0{,}84 + 290 \cdot 5{,}85 + 446 \cdot 4{,}35 = 290{,}64 + 1696{,}5 + 1940{,}1 = 3927{,}24\ \mathrm{m}^2 .
+$$
+
+**Bước 4. Bài toán ngược.** Nếu thước có sai số tương đối $\delta$ thì $\Delta a = 28\delta$,
+$\Delta b = 195\delta$, $\Delta h = 145\delta$ và
+$$
+\Delta S = \delta\,(346 \cdot 28 + 290 \cdot 195 + 446 \cdot 145) = \delta\,(9688 + 56\,550 + 64\,670) = 130\,908\,\delta .
+$$
+Điều kiện $\Delta S \le 800$ cho $\delta \le \dfrac{800}{130\,908} \approx 0{,}0061112$, tức thước cần có sai
+số tương đối không quá khoảng $0{,}611\%$. (Ở đây mọi số đo dùng chung một thước nên cùng một $\delta$;
+không cần nguyên lý ảnh hưởng đều.)
+
+Đáp số: (1) $65\,454$; (2) $3927{,}24$; (3) $\delta \le 0{,}0061$ (khoảng $0{,}61\%$).
+
+</LoiGiai>
