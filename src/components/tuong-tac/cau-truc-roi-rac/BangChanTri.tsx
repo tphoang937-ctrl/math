@@ -72,7 +72,14 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
     return { vars, cols, results, rows };
   }, [p1, p2, cot_trung_gian, compare, order]);
 
-  const err = !p1.ok ? p1.msg : p2 && !p2.ok ? p2.msg : null;
+  const tongBien = p1.ok && p2 && p2.ok ? new Set([...variables(p1.e), ...variables(p2.e)]).size : 0;
+  const err = !p1.ok
+    ? p1.msg
+    : p2 && !p2.ok
+      ? p2.msg
+      : tongBien > MAX_VARS
+        ? `Hai biểu thức có tổng cộng ${tongBien} biến; tối đa 5 biến (bảng có tối đa 32 dòng).`
+        : null;
   const b = (x: boolean) => (x ? '1' : '0');
 
   let readout = null;
