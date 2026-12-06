@@ -133,9 +133,9 @@ Thành phần Preact cần chạy phía trình duyệt thì bọc trong một fi
   - `tai-lieu.yaml` – mục dùng chung / giữ chỗ; phải ghi `mon`.
   - Trùng id giữa các file là lỗi build.
 - Mỗi mục: `id`, `ten` (tên file đúng như trong Drive), `loai` (`giao-trinh` | `bai-giang` | `sach` | `bai-tap` | `de-thi` | `khac`), `so_huu`, `trang_thai` (`da-xac-minh` | `chua-xac-minh` | `giu-cho`), tuỳ chọn `duong_dan_drive` (thư mục trong Drive, dạng chữ), `ghi_chu`.
-- `so_huu: chu-du-an` – file của chính chủ dự án: được ghi `lien_ket` (URL Drive).
+- `so_huu: chu-du-an` – file của chính chủ dự án; `lien_ket` chỉ dùng cho trang công khai không phải Google Drive/Docs.
   `so_huu: chia-se` – thư viện người khác chia sẻ: **chỉ ghi tên file và môn**, không ghi liên kết hay ID thư mục.
-- Liên kết Drive chỉ được xuất hiện trong `src/content/nguon/`.
+- **Không ghi liên kết Google Drive/Docs ở bất kỳ đâu trong repo** (kể cả danh mục nguồn và file của chủ dự án): repo công khai. Truy vết bằng tên file và `duong_dan_drive` dạng chữ.
 - Bài học trích nguồn qua frontmatter: `nguon: [{ tai_lieu: <id>, vi_tri: "Chương 2, §2.1, tr. 35–42" }]`.
 - Danh mục Drive chi tiết (`DANH-MUC-DRIVE.md`) nằm **ngoài repo**, do chủ dự án cung cấp. Khi có: thay các mục `giu-cho-*` trong `tai-lieu.yaml` bằng mục thật trong `<mon>.yaml`, cập nhật `nguon` của bài, và điều chỉnh lộ trình theo mục lục giáo trình.
 
@@ -189,7 +189,7 @@ Lệnh cấp id tuần tự không trùng trong môn (câu `tc-0001`, `tc-0002`�
 
 ### Quy trình tách đề (cho lượt sinh hàng loạt)
 
-1. Lấy đề từ danh mục Drive; nếu cần truy vết, thêm mục nguồn `loai: de-thi` vào `src/content/nguon/<mon>.yaml` (không ghi liên kết nếu không phải file của chủ dự án).
+1. Lấy đề từ danh mục Drive; nếu cần truy vết, thêm mục nguồn `loai: de-thi` vào `src/content/nguon/<mon>.yaml` (không ghi liên kết Drive).
 2. `npm run them-thuc-chien -- <mon> --bo moi --so <số câu> [--thoi-gian <phút nếu đề ghi>]`.
 3. Với từng câu (tách thành nhiều câu nếu các ý kiểm tra bài khác nhau): gõ lại đề nguyên văn, điền `bai`, `muc`, `diem` (nếu đề ghi), `nguon_noi_bo` (tuỳ chọn).
 4. Soạn lời giải đầy đủ từng bước (`tu-soan` là mặc định). Chỉ dùng `chinh-thuc` khi chép đáp án do đơn vị ra đề công bố.
@@ -208,10 +208,12 @@ Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ 
 - Dùng ngay trong MDX, không cần import: `<DoThiHam>`, `<GioiHanHamSo>`, `<EpsilonDelta>`, `<GioiHanDaySo>`, `<CatTuyenTiepTuyen>`, `<TongRiemann>`, `<BienDoiTuyenTinh>`, `<PhanPhoiNhiThuc>`.
 - Hàm số truyền dưới dạng **chuỗi biểu thức** (`"sin(x)/x"`, `"x < 1 ? x : x + 1"`), vì props phải tuần tự hoá được. Cú pháp: `src/lib/expr.ts`.
 - Minh hoạ mới: viết TSX trong `src/components/tuong-tac/demos/` từ các khối lõi (`Plot`, `FunctionGraph`, `DraggablePoint`, `Slider`, `usePlayer`…), viết test trước, bọc `.astro` trong `src/components/mdx/`, đăng ký trong `src/components/mdx/co-ban.ts`.
+- Thành phần riêng của môn (mục 4) nằm trong `src/components/tuong-tac/<mon>/`, import trực tiếp trong MDX, test trong `tests/unit/<mon>/`. Hiện có ở: cau-truc-roi-rac, co-so-toan, dai-so-tuyen-tinh, giai-tich-1, giai-tich-2, giai-tich-so, xac-suat. Trang `/thanh-phan/` chỉ trình diễn thành phần dùng chung; trước khi viết mới, xem thư mục các môn khác để dùng lại (ví dụ nhiều môn đã có `Tex.tsx` dựng KaTeX phía trình duyệt).
+- Công thức dòng dài (≥ 50 ký tự TeX) tự được bọc trong khung cuộn ngang (`src/lib/rehype-cong-thuc-dai.mjs`); bảng trong bài cũng tự cuộn. Không cần chèn thủ công.
 
 ## 8. Tiến độ và ôn tập
 
-- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu Thực chiến `de-thi:<mon>/tc-NNNN`), thẻ ôn tập. `VERSION` 2 đổi khoá câu Thực chiến cũ theo `src/lib/doi-id-thuc-chien.json`.
+- Tiến độ lưu trong `localStorage` khoá `math-tien-do` (`src/lib/progress.ts`): trạng thái bài (`dang-hoc`/`da-hoc`), kết quả từng bài tập (id `mon/chuong/bai#bt-n`, câu Thực chiến `de-thi:<mon>/tc-NNNN`), thẻ ôn tập. `VERSION` 2 đổi khoá câu Thực chiến cũ theo `src/lib/doi-id-thuc-chien.json` (khoá là dạng băm `bamId` của id cũ, để JS của trang không chứa thông tin đề).
 - Ôn tập ngắt quãng: `src/lib/srs.ts` (SM-2). Trang `/on-tap/` mới liệt kê thẻ đến hạn; chế độ ôn theo thẻ là việc sau.
 - Đổi cấu trúc dữ liệu: tăng `VERSION`, viết `migrate()` có test.
 
@@ -220,7 +222,8 @@ Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ 
 Repo công khai. Script kiểm tra báo lỗi nếu có:
 - địa chỉ email của bất kỳ ai;
 - đường dẫn tuyệt đối trên máy (thư mục người dùng của macOS, Linux, Windows);
-- liên kết Drive ngoài danh mục nguồn, hoặc liên kết cho tài liệu không thuộc chủ dự án.
+- liên kết Google Drive/Docs ở bất kỳ đâu;
+- chữ hiển thị (bài học, câu Thực chiến, thành phần `tuong-tac/`) nhắc thông tin đề: năm học, học kỳ, giữa/cuối kỳ kèm năm, mã đề, "câu 3a đề…". Viết "câu Thực chiến" thay vào.
 
 Không ghi tên riêng của người khác (tác giả bài giảng nội bộ, người chia sẻ…) ngoài tên file tài liệu. Nội dung bài học là tự soạn; đề thi thuộc về đơn vị ra đề.
 
@@ -235,3 +238,4 @@ Không ghi tên riêng của người khác (tác giả bài giảng nội bộ,
 - 2026-12-06: (quyết định của chủ dự án) câu từ đề thi chỉ mang mác "Thực chiến", không lưu/hiển thị thông tin đề; id tự sinh bằng `npm run them-thuc-chien` (`cau-thi/<mon>/tc-NNNN.mdx`, `de-thi/<mon>/bo-NNN.yaml`); đề thành bộ luyện ẩn danh "Bộ luyện N". Schema mới: câu chỉ bắt buộc `bai`, `muc` (+ đề, lời giải); bỏ `de_thi`, `so_cau`, `y`, `trang`; bộ luyện bỏ `mon`, `loai_ky_thi`, `nam_hoc`, `hoc_ky`, `ma_de`, `tai_lieu`. Dữ liệu cũ: `npm run chuyen-doi-thuc-chien`. Tiến độ người học v2 (đổi khoá theo bản đồ id).
 - 2026-12-06: test e2e của khung dùng dữ liệu fixture riêng `tests/fixtures/noi-dung` (môn `e2e-mau`, chỉ có khi `NOI_DUNG_THU=1`), không dựa vào nội dung thật; `npm run test:e2e` tự build vào `dist-e2e/`.
 - 2026-12-06: thư mục thành phần riêng của môn thống nhất là `src/components/tuong-tac/<mon>/` (theo cách worker Giải tích 1 đã dùng), thay cho `src/components/mon/<mon>/` ghi trong bản nháp trước.
+- 2026-12-06: (quyết định của chủ dự án) cấm liên kết Google Drive/Docs ở mọi nơi trong repo, kể cả `lien_ket` của file chủ dự án; script kiểm tra báo lỗi. Thêm quy tắc chữ hiển thị không nhắc thông tin đề (mục 9).

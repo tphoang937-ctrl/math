@@ -62,19 +62,35 @@ describe('EPS_DELTA_PRESETS', () => {
   }
 });
 
+/**
+ * Số lần tính a(n) trong một test dãy: giới hạn trên đếm được (không đo thời gian) để test không chập chờn
+ * khi máy tải nặng. Trước đây mỗi test tính ~300 000 số hạng và có lúc vượt thời gian chờ mặc định 5 giây.
+ */
+const MAX_LAN_TINH_DAY = 20_000;
+const counted = (f: (n: number) => number) => {
+  const c = { n: 0 };
+  return { c, a: (n: number) => (c.n++, f(n)) };
+};
+
 describe('SEQUENCE_PRESETS', () => {
   for (const p of SEQUENCE_PRESETS) {
-    it(`${p.id}: giới hạn và N đúng`, () => {
-      const a = compileFn(p.expr, 'n');
-      if (p.L === null) {
-        expect(findN(a, p.Ltry, 0.5, 5000)).toBeNull();
-        return;
-      }
-      expect(Math.abs(a(100000) - p.L)).toBeLessThan(1e-4);
-      if (p.exactN) for (const eps of [0.3, 0.07, 0.013]) expect(findN(a, p.L, eps)).toBe(p.exactN(eps));
+    it(`${p.id}: giới hạn và N đúng (≤ ${MAX_LAN_TINH_DAY} lần tính số hạng)`, () => {
+      const { c, a } = counted(compileFn(p.expr, 'n'));
+      kiemTraDay(p, a);
+      expect(c.n).toBeLessThanOrEqual(MAX_LAN_TINH_DAY);
     });
   }
 });
+
+function kiemTraDay(p: (typeof SEQUENCE_PRESETS)[number], a: (n: number) => number) {
+  if (p.L === null) {
+    expect(findN(a, p.Ltry, 0.5, 5000)).toBeNull();
+    return;
+  }
+  expect(Math.abs(a(100000) - p.L)).toBeLessThan(1e-4);
+  // N chính xác với ε ≥ 0,013 nhỏ hơn vài trăm; 5000 số hạng (findN đòi N ≤ 2500) là đủ bằng chứng
+  if (p.exactN) for (const eps of [0.3, 0.07, 0.013]) expect(findN(a, p.L, eps, 5000)).toBe(p.exactN(eps));
+}
 
 describe('DERIVATIVE_PRESETS', () => {
   for (const p of DERIVATIVE_PRESETS) {

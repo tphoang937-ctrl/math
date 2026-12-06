@@ -18,7 +18,7 @@ const bo = (id: string) => id.split('/').slice(1).join('/');
   <p class="vun-banh"><a href={href('de-thi/')}>Luyện đề</a> / <a href={subjectHref(mon)}>{ten}</a></p>
   <h1>Luyện đề {ten}</h1>
   {sets.length === 0 ? (
-    <p>Chưa có bộ luyện nào. Cách thêm: AGENTS.md, mục 6.</p>
+    <p>Môn này chưa có bộ luyện nào.</p>
   ) : (
     <ul>
       {sets.map((e) => (

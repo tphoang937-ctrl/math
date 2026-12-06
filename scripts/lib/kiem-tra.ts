@@ -74,6 +74,27 @@ function h2s(body: string): { title: string; pos: number }[] {
   return [...s.matchAll(/^## +(.+?)\s*$/gm)].map((m) => ({ title: m[1]!, pos: m.index! }));
 }
 
+/** File chứa chữ hiển thị cho người học: bài học, câu Thực chiến, thành phần minh hoạ của môn. */
+const CHU_HIEN_THI = /^src\/(content\/(bai|cau-thi)\/.*\.mdx|components\/tuong-tac\/.*\.(tsx?|astro))$/;
+
+/** Cụm nhắc thông tin nhận diện đề thi (AGENTS.md mục 6). Trả về cụm đầu tiên tìm thấy. */
+const THONG_TIN_DE = [
+  /(giữa|cuối)\s*k[ỳì]\s*(HK\s*\d\s*)?20\d\d/iu,
+  /đề\s+(thi\s+|kiểm tra\s+)?(giữa|cuối)\s*k[ỳì]\s+(HK|học kỳ|\d)/iu,
+  /năm học\s*20\d\d/iu,
+  /học k[ỳì]\s*([1-3]|I{1,3})(?![\p{L}\d])/iu,
+  /mã đề/iu,
+  /(?<![\p{L}\d])HK\s?[1-3](?![\p{L}\d])/u,
+  /câu\s+\d+\s?[a-zđ]{0,3}\s+(của\s+|trong\s+)?đề(?!\s*(bài|xuất))(?![\p{L}])/iu,
+];
+export function thongTinDe(text: string): string | null {
+  for (const re of THONG_TIN_DE) {
+    const m = re.exec(text);
+    if (m) return m[0];
+  }
+  return null;
+}
+
 export function checkContent(files: Files): Problem[] {
   const out: Problem[] = [];
   const err = (file: string, message: string) => out.push({ file, message, level: 'loi' });
@@ -242,6 +263,14 @@ export function checkContent(files: Files): Problem[] {
     }
     sets.add(`${mon}/${name}`);
     if (d.thoi_gian !== undefined && !(Number.isInteger(d.thoi_gian) && (d.thoi_gian as number) > 0)) err(p, 'thoi_gian phải là số phút nguyên dương');
+    if (d.dieu_kien !== undefined) {
+      if (!Array.isArray(d.dieu_kien) || !d.dieu_kien.every((x) => typeof x === 'string' && x.trim())) {
+        err(p, 'dieu_kien phải là danh sách câu chữ (mỗi dòng một điều kiện làm bài)');
+      } else {
+        const m = thongTinDe((d.dieu_kien as string[]).join('\n'));
+        if (m) err(p, `dieu_kien nhắc thông tin đề thi ("${m}") – chỉ ghi điều kiện làm bài trung tính (tài liệu, bảng giá trị cho sẵn, làm tròn)`);
+      }
+    }
     checkNguon(p, d);
     warnLegacy(p, d);
   }
@@ -288,7 +317,19 @@ export function checkContent(files: Files): Problem[] {
     const s = files[p]!;
     if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(s)) err(p, 'có địa chỉ email – không đưa email của bất kỳ ai vào repo');
     if (/(^|[\s"'`(])(\/Users\/|\/home\/[a-z]|[A-Z]:\\Users\\)/m.test(s)) err(p, 'có đường dẫn tuyệt đối trên máy – dùng đường dẫn tương đối hoặc mô tả');
-    if (!p.startsWith(P_NGUON) && /(drive|docs)\.google\.com/.test(s)) err(p, 'liên kết Drive chỉ được ghi trong danh mục src/content/nguon/ (tai-lieu.yaml hoặc <mon>.yaml), và chỉ cho file của chủ dự án');
+    if (/(drive|docs)\.google\.com/.test(s)) err(p, 'có liên kết Google Drive/Docs – repo công khai, không ghi liên kết Drive ở bất kỳ đâu (kể cả file của chủ dự án)');
+    if (/\.(mdx?|ya?ml)$/.test(p)) {
+      const i = s.search(/[\x00-\x08\x0b\x0c\x0e-\x1f]/);
+      if (i >= 0) {
+        const dong = s.slice(0, i).split('\n').length;
+        const ten = s[i] === '\f' ? 'form feed' : s[i] === '\t' ? 'tab' : `U+${s.charCodeAt(i).toString(16).padStart(4, '0')}`;
+        err(p, `có ký tự điều khiển (${ten}) ở dòng ${dong} – thường do \\frac, \\to… bị hiểu là ký tự thoát khi sao chép; gõ lại dấu \\`);
+      }
+    }
+    if (CHU_HIEN_THI.test(p)) {
+      const m = thongTinDe(p.endsWith('.mdx') ? stripCode(s) : s);
+      if (m) err(p, `nhắc thông tin đề thi ("${m}") – câu từ đề chỉ mang mác "Thực chiến", không ghi năm học, học kỳ, giữa/cuối kỳ, mã đề hay số câu trong đề (AGENTS.md mục 6)`);
+    }
   }
   return out;
 }

@@ -1,2 +1,4 @@
 thoi_gian: 90
 nguon_noi_bo: xac-suat-de-ck-2024-2025
+dieu_kien:
+  - "Cho giá trị hàm Laplace φ(1,64) = 0,45; φ(1,96) = 0,475; φ(2) = 0,4772."

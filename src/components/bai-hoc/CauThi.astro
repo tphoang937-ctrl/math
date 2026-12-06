@@ -3,7 +3,9 @@
  * Một câu Thực chiến: mác "Thực chiến" (hoặc "Câu k" trong bộ luyện), mức độ, đề bài,
  * lời giải bật/tắt (ẩn mặc định). Không hiển thị thông tin đề hay nguồn (nguon_noi_bo chỉ để truy vết).
  */
-import { render, type CollectionEntry } from 'astro:content';
+import { getEntry, render, type CollectionEntry } from 'astro:content';
+import DieuKien from './DieuKien.astro';
+import { anchorCauThi } from '../../lib/on-tap';
 import { loadCurriculum } from '../../lib/curriculum';
 import { lessonHref } from '../../lib/url';
 import { TEN_MUC_DO } from '../../lib/levels';
@@ -19,17 +21,21 @@ interface Props {
   so?: number;
 }
 const { cau, hienBai = false, so } = Astro.props;
+// Điều kiện làm bài của bộ chứa câu: trên trang bộ luyện (so có giá trị) đã ghi một lần ở đầu trang.
+const mon = cau.id.split('/')[0];
+const bo = so === undefined && cau.data.bo_de ? await getEntry('deThi', `${mon}/${cau.data.bo_de}`) : undefined;
 const { byId } = await loadCurriculum();
 const { Content } = await render(cau);
 const components = { ...coBan, LoiGiai: cau.data.loai_loi_giai === 'tu-soan' ? LoiGiaiTuSoan : LoiGiai };
 ---
-<section class="bai-tap cau-thi" data-bai-tap={`de-thi:${cau.id}`} data-muc={cau.data.muc}>
+<section class="bai-tap cau-thi" id={anchorCauThi(cau.id)} data-bai-tap={`de-thi:${cau.id}`} data-muc={cau.data.muc}>
   <header>
     <span class="nhan-bai-tap">{so !== undefined ? `Câu ${so}` : 'Thực chiến'}</span>
     {so !== undefined && cau.data.diem && <span class="diem">{cau.data.diem} điểm</span>}
     <span class={`muc-do muc-${cau.data.muc}`}>{TEN_MUC_DO[cau.data.muc]}</span>
     {cau.data.giu_cho && <span class="giu-cho" title="Dữ liệu giữ chỗ, không phải câu thật">GIỮ CHỖ</span>}
   </header>
+  <DieuKien dieu_kien={bo?.data.dieu_kien} />
   <div class="noi-dung"><Content components={components} /></div>
   {hienBai && (
     <footer class="bai-lien-quan">

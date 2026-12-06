@@ -132,6 +132,10 @@ test('mục Thực chiến: chỉ mác Thực chiến, mức độ, lời giải
   await q.getByText('Hiện lời giải').click();
   await expect(q.getByText(/Lời giải tự soạn/)).toBeVisible();
   expect(await page.locator('.thuc-chien').innerText()).not.toMatch(THONG_TIN_DE);
+  // điều kiện làm bài của bộ (bảng giá trị cho sẵn, tài liệu…) hiện cùng câu thuộc bộ đó
+  await expect(qs.nth(0).locator('.dieu-kien')).toContainText('Không sử dụng tài liệu.');
+  await expect(qs.nth(0).locator('.dieu-kien')).toContainText('Cho φ(1,96) = 0,475.');
+  await expect(qs.nth(2).locator('.dieu-kien')).toHaveCount(0);
 });
 
 test('luyện đề: bộ luyện ẩn danh theo số thứ tự, đồng hồ đếm ngược theo thời gian của bộ', async ({ page }) => {
@@ -142,6 +146,9 @@ test('luyện đề: bộ luyện ẩn danh theo số thứ tự, đồng hồ �
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bộ luyện 1 – Môn mẫu e2e');
   await expect(page.getByRole('timer')).toHaveText('90:00');
   await expect(page.locator('.cau-thi .nhan-bai-tap')).toHaveText(['Câu 1', 'Câu 2']);
+  // trên trang bộ, điều kiện làm bài ghi một lần ở đầu, không lặp lại ở từng câu
+  await expect(page.locator('.dieu-kien')).toHaveCount(1);
+  await expect(page.locator('.dieu-kien')).toContainText('Không sử dụng tài liệu.');
   expect(await page.locator('main').innerText()).not.toMatch(THONG_TIN_DE);
   await page.getByRole('button', { name: 'Bắt đầu làm bài' }).click();
   await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeVisible();
@@ -181,4 +188,33 @@ test('trang thành phần và ôn tập tồn tại', async ({ page }) => {
   expect(await page.locator('.tt-demo').count()).toBeGreaterThanOrEqual(7);
   await page.goto('on-tap/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ôn tập');
+});
+
+test('ôn tập: thẻ đến hạn hiện tên bài, dẫn đúng bài tập và đúng câu Thực chiến', async ({ page }) => {
+  const card = (id: string) => ({ id, ease: 2.5, interval: 1, reps: 1, due: 1 });
+  const state = {
+    version: 2,
+    lessons: {},
+    exercises: {},
+    reviews: {
+      'e2e-mau/chuong-mau/bai-mau#bt-1': card('e2e-mau/chuong-mau/bai-mau#bt-1'),
+      'de-thi:e2e-mau/tc-0003': card('de-thi:e2e-mau/tc-0003'),
+    },
+  };
+  await page.addInitScript((s) => localStorage.setItem('math-tien-do', s), JSON.stringify(state));
+  await page.goto('on-tap/');
+  const links = page.locator('#den-han a');
+  await expect(links).toHaveText(['Bài mẫu – Bài tập 1', 'Bài mẫu – Thực chiến']);
+  await expect(page.locator('#den-han')).not.toContainText('de-thi:');
+  await links.nth(1).click();
+  await expect(page).toHaveURL(/bai\/e2e-mau\/chuong-mau\/bai-mau\/#tc-e2e-mau-tc-0003$/);
+  await expect(page.locator('#tc-e2e-mau-tc-0003')).toHaveCount(1);
+});
+
+test('điện thoại: bài học không cuộn ngang cả trang (công thức dòng dài, bảng rộng tự cuộn trong khung)', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 });
+  for (const p of [FIXTURE_LESSON, 'tien-do/']) {
+    await page.goto(p);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth), p).toBeLessThanOrEqual(390);
+  }
 });

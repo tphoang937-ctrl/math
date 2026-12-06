@@ -97,7 +97,7 @@ export const DAY_MAU: DayMau[] = [
   },
   {
     id: 'mu-2',
-    label: '2ⁿ/(2ⁿ + 5)  (đề giữa kỳ 2024–2025)',
+    label: '2ⁿ/(2ⁿ + 5)  (Thực chiến)',
     expr: '1/(1 + 5*2^(-n))',
     tex: '\\dfrac{2^n}{2^n+5}',
     sup: 1,
@@ -111,7 +111,7 @@ export const DAY_MAU: DayMau[] = [
   },
   {
     id: 'e-mu',
-    label: 'eⁿ/(2eⁿ + 1)  (đề giữa kỳ 2023–2024)',
+    label: 'eⁿ/(2eⁿ + 1)  (Thực chiến)',
     expr: '1/(2 + exp(-n))',
     tex: '\\dfrac{e^n}{2e^n+1}',
     sup: 0.5,
@@ -125,7 +125,7 @@ export const DAY_MAU: DayMau[] = [
   },
   {
     id: 'gk26',
-    label: '(eⁿ + ln n)/4ⁿ  (đề giữa kỳ 2026–2027)',
+    label: '(eⁿ + ln n)/4ⁿ  (Thực chiến)',
     expr: '(e/4)^n + ln(n)/4^n',
     tex: '\\dfrac{e^n+\\ln n}{4^n}',
     sup: Math.E / 4,

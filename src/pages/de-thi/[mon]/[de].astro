@@ -5,6 +5,7 @@ import { loadCurriculum } from '../../../lib/curriculum';
 import { examHref, href } from '../../../lib/url';
 import { soCuaId, tenBoLuyen } from '../../../lib/thuc-chien';
 import CauThi from '../../../components/bai-hoc/CauThi.astro';
+import DieuKien from '../../../components/bai-hoc/DieuKien.astro';
 import ExamTimer from '../../../components/bai-hoc/ExamTimer';
 
 export async function getStaticPaths() {
@@ -30,6 +31,7 @@ const title = `${tenBoLuyen(set.id)} – ${ten}`;
   <h1>{title}</h1>
   {set.data.giu_cho && <p><span class="giu-cho">GIỮ CHỖ</span> Bộ này là dữ liệu giữ chỗ để minh hoạ cấu trúc.</p>}
   <p>{set.data.thoi_gian ? `Thời gian: ${set.data.thoi_gian} phút` : 'Không giới hạn thời gian (đồng hồ đếm xuôi, có thể tự đặt)'} · {qs.length} câu{total > 0 && ` · tổng ${total} điểm`}</p>
+  <DieuKien dieu_kien={set.data.dieu_kien} />
   <ExamTimer client:load minutes={set.data.thoi_gian} />
   <p>Làm hết bộ rồi mới mở lời giải từng câu. Lời giải ghi “tự soạn” không phải đáp án chính thức.</p>
   {qs.map((q, i) => <CauThi cau={q} hienBai so={i + 1} />)}

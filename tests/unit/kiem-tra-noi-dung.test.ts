@@ -35,9 +35,13 @@ const TAI_LIEU = `- id: tl-a
   ten: De thi A.pdf
   loai: de-thi
   so_huu: chu-du-an
-  lien_ket: https://drive.google.com/file/d/abc/view
+  lien_ket: https://example.org/de-thi-a
   trang_thai: da-xac-minh
 `;
+
+/** tên miền Drive/Docs ghép chuỗi: repo không chứa liên kết nguyên văn (kể cả trong test) */
+const DRIVE = ['drive', 'google', 'com'].join('.');
+const DOCS = ['docs', 'google', 'com'].join('.');
 
 const SOL = `<LoiGiai>
 Bước 1: viết lại biểu thức cho gọn.
@@ -311,14 +315,80 @@ describe('quyền riêng tư và bản quyền', () => {
     const f = base();
     f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace(
       '  so_huu: chia-se\n  trang_thai: giu-cho',
-      '  so_huu: chia-se\n  lien_ket: https://drive.google.com/drive/folders/xyz\n  trang_thai: giu-cho',
+      `  so_huu: chia-se\n  lien_ket: https://${DRIVE}/drive/folders/xyz\n  trang_thai: giu-cho`,
     );
     expect(msgs(f).join('\n')).toMatch(/tl-a.*không được ghi liên kết/);
   });
   it('liên kết Drive không được nằm rải trong bài học', () => {
     const f = base();
-    f['src/content/bai/mon-a/c1/b1.mdx'] += '\n[sách](https://drive.google.com/file/d/123/view)\n';
-    expect(msgs(f).join('\n')).toMatch(/liên kết Drive chỉ được ghi trong danh mục/);
+    f['src/content/bai/mon-a/c1/b1.mdx'] += `\n[sách](https://${DRIVE}/file/d/123/view)\n`;
+    expect(msgs(f).join('\n')).toMatch(/b1\.mdx: có liên kết Google Drive\/Docs/);
+  });
+  it('không có liên kết Google Drive/Docs ở bất kỳ đâu, kể cả danh mục nguồn và file của chủ dự án', () => {
+    const f = base();
+    f['src/content/nguon/tai-lieu.yaml'] = TAI_LIEU.replace('https://example.org/de-thi-a', `https://${DRIVE}/file/d/abc/view`);
+    f['README.md'] = `Ghi chú: https://${DOCS}/document/d/xyz/edit\n`;
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/tai-lieu\.yaml: có liên kết Google Drive\/Docs/);
+    expect(m).toMatch(/README\.md: có liên kết Google Drive\/Docs/);
+  });
+});
+
+describe('điều kiện làm bài của bộ luyện (dieu_kien)', () => {
+  it('danh sách câu chữ trung tính thì hợp lệ', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien:\n  - Không sử dụng tài liệu.\n  - "Cho φ(1,96) = 0,475."\n';
+    expect(msgs(f)).toEqual([]);
+  });
+  it('phải là danh sách chuỗi', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien: Không sử dụng tài liệu.\n';
+    expect(msgs(f).join('\n')).toMatch(/bo-001\.yaml: dieu_kien phải là danh sách/);
+  });
+  it('không được kèm thông tin nhận diện đề', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien:\n  - Đề thi học kỳ 2, không sử dụng tài liệu.\n';
+    expect(msgs(f).join('\n')).toMatch(/bo-001\.yaml: dieu_kien nhắc thông tin đề thi/);
+  });
+});
+
+describe('ký tự điều khiển trong nội dung', () => {
+  it('báo lỗi form feed / tab (thường do \\frac, \\to bị hiểu là ký tự thoát) kèm dòng', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nNếu $\frac{1}{h} \to 0$ thì xong.\n';
+    expect(msgs(f).join('\n')).toMatch(/b1\.mdx: có ký tự điều khiển .*dòng \d+/);
+  });
+});
+
+describe('không lộ thông tin đề thi trong chữ hiển thị', () => {
+  const lo = (m: string) => m.match(/nhắc thông tin đề thi/g)?.length ?? 0;
+  it('bài học, câu Thực chiến và nhãn minh hoạ không ghi năm học, giữa/cuối kỳ, học kỳ, mã đề, số câu của đề', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nĐây là câu 4b đề giữa kỳ 2026–2027.\n';
+    f[P_CAU] = cau('', `Khi $m = 1$, hệ trùng với câu 3a đề giữa kỳ 2023-2024.\n\n${SOL}`);
+    f['src/components/tuong-tac/mon-a/lib/mau.ts'] = "export const M = [{ label: 'x·e²ˣ tại 0  (đề cuối kỳ 2024–2025)' }];\n";
+    f['src/content/bai/mon-a/c1/b2.mdx'] = lesson(ex('bt-1', 'nhan-biet') + '\n\n' + ex('bt-2', 'thong-hieu'), '\nĐề thi học kỳ 2, mã đề 02, năm học 2024–2025.\n');
+    const m = msgs(f).join('\n');
+    expect(m).toMatch(/b1\.mdx: nhắc thông tin đề thi/);
+    expect(m).toMatch(/tc-0001\.mdx: nhắc thông tin đề thi/);
+    expect(m).toMatch(/mau\.ts: nhắc thông tin đề thi/);
+    expect(m).toMatch(/b2\.mdx: nhắc thông tin đề thi/);
+    expect(lo(m)).toBe(4);
+  });
+  it('nhắc "đề thi" chung chung hay "câu Thực chiến" thì không sao', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nDạng hay gặp trong đề thi; xem một câu Thực chiến ở dưới. Năm 2024 có 366 ngày.\n';
+    expect(lo(msgs(f).join('\n'))).toBe(0);
+  });
+  it('không áp dụng cho test, danh mục nguồn và tài liệu nội bộ', () => {
+    const f = base();
+    f['src/content/nguon/mon-a.yaml'] = `- id: mon-a-de-gk
+  ten: Đề giữa kỳ 2024-2025.pdf
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+`;
+    expect(lo(msgs(f).join('\n'))).toBe(0);
   });
 });
 
@@ -352,7 +422,7 @@ describe('danh mục nguồn tách theo môn', () => {
   ten: X.pdf
   loai: bai-giang
   so_huu: chia-se
-  lien_ket: https://drive.google.com/file/d/1/view
+  lien_ket: https://${DRIVE}/file/d/1/view
   trang_thai: chua-xac-minh
 `;
     expect(msgs(f).join('\n')).toMatch(/mon-a-x.*không được ghi liên kết/);

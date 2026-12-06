@@ -17,7 +17,7 @@ const shown = nguonHienThi(items);
     <li>
       <span class="ten-tl">{doc!.data.ten}</span>
       <span class="vi-tri"> – {vi_tri}</span>
-      {doc!.data.lien_ket && <> · <a href={doc!.data.lien_ket} rel="noopener">mở trong Drive</a></>}
+      {doc!.data.lien_ket && <> · <a href={doc!.data.lien_ket} rel="noopener">mở tài liệu</a></>}
       {doc!.data.trang_thai !== 'da-xac-minh' && (
         <span class="chua-xac-minh" title="Tên file/vị trí chưa đối chiếu với danh mục Drive"> (chưa xác minh)</span>
       )}
