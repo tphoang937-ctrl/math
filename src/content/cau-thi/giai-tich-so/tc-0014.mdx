@@ -1,0 +1,46 @@
+---
+bai: [giai-tich-so/phuong-trinh-vi-phan/euler, giai-tich-so/phuong-trinh-vi-phan/runge-kutta]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-008
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2019-2020-hk2
+---
+
+Tốc độ phân rã của một loại nguyên tố được biểu diễn bởi phương trình:
+$$
+\frac{dM(t)}{dt} = -\frac{2}{15} M(t)
+$$
+Trong đó $M(t)$ là khối lượng (đơn vị: gram) còn lại của loại nguyên tố này tại thời điểm $t$ năm tính từ lúc bắt đầu phân rã.
+Giả sử lượng nguyên tố ban đầu (ứng với thời điểm $t = 0$ năm) là $10$ gram.
+
+a) Áp dụng phương pháp Euler cải tiến 2 vòng lặp với bước lưới $h_1 = 3$ năm, ta tính gần đúng được $M(9) \approx$ (17) và tốc độ phân rã của loại nguyên tố này ở thời điểm $t = 9$ năm là $M'(9) \approx$ (18).
+
+b) Áp dụng phương pháp Runge–Kutta bậc 2 với bước lưới $h_2 = 2$ năm, ta tính gần đúng được $M(6) \approx$ (19) và tốc độ phân rã của loại nguyên tố này ở thời điểm $t = 2$ năm là $M'(2) \approx$ (20).
+
+<LoiGiai>
+
+Đặt $f(t, M) = -\dfrac{2}{15}M$, $M(0) = 10$.
+
+**a) Euler cải tiến 2 vòng lặp ($h_1 = 3$).**
+Trong mỗi bước $M_n \to M_{n+1}$, ta tính $k_1 = -\frac{2}{15}M_n$, dự báo $M^{(0)}_{n+1} = M_n + h_1 k_1 = 0{,}6 M_n$, rồi hiệu chỉnh 2 lần:
+- Vòng 1: $M^{(1)}_{n+1} = M_n + \frac{3}{2}\big(-\frac{2}{15}M_n - \frac{2}{15}\cdot 0{,}6 M_n\big) = 0{,}68 M_n$.
+- Vòng 2: $M^{(2)}_{n+1} = M_n + \frac{3}{2}\big(-\frac{2}{15}M_n - \frac{2}{15}\cdot 0{,}68 M_n\big) = 0{,}664 M_n$.
+
+Sau 3 bước ($t = 9$):
+$$
+M_3 = 10 \cdot 0{,}664^3 \approx 2{,}9275494, \qquad M'(9) \approx -\frac{2}{15} M_3 \approx -0{,}3903399 .
+$$
+
+**b) Runge–Kutta bậc 2 ($h_2 = 2$).**
+Với $f(t, M) = -\frac{2}{15}M$, hệ số nhân mỗi bước là $1 + h_2\left(-\frac{2}{15}\right) + \frac{1}{2}\left(-\frac{2h_2}{15}\right)^2$:
+$$
+1 - \frac{4}{15} + \frac{1}{2}\left(\frac{4}{15}\right)^2 = \frac{173}{225} \approx 0{,}7688889 .
+$$
+Tại $t = 2$ ($n = 1$): $M_1 = 10 \cdot \frac{173}{225} \approx 7{,}6888889 \implies M'(2) \approx -\frac{2}{15}M_1 \approx -1{,}0251852$.
+Tại $t = 6$ ($n = 3$): $M_3 = 10 \cdot \left(\frac{173}{225}\right)^3 \approx 4{,}5455952$.
+
+Đáp số: (17) $2{,}9275494$; (18) $-0{,}3903399$; (19) $4{,}5455952$; (20) $-1{,}0251852$.
+
+</LoiGiai>
