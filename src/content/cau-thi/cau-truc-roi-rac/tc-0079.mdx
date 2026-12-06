@@ -1,0 +1,41 @@
+---
+bai: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh]
+muc: thong-hieu
+bo_de: bo-006
+thu_tu: 4
+diem: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+i) Định nghĩa một đồ thị là đồ thị Hamilton.
+
+ii) Phát biểu một định lý về điều kiện đủ để một đồ thị là đồ thị Hamilton.
+
+iii) Dùng định lý nêu trên để chứng tỏ đồ thị dưới đây là đồ thị Hamilton và chỉ ra một chu trình Hamilton.
+
+<HinhDoThi
+  dinh={['1', '2', '3', '4', '5']}
+  canh={[['1', '2'], ['1', '5'], ['1', '3'], ['1', '4'], ['3', '5'], ['3', '4'], ['5', '2'], ['5', '4'], ['2', '4']]}
+  vi_tri={[[40, 50], [320, 50], [150, 120], [200, 215], [245, 90]]}
+/>
+
+<LoiGiai>
+
+**i) Định nghĩa.** Một **chu trình Hamilton** của đồ thị $G$ là một chu trình đi qua **mọi đỉnh** của $G$, mỗi đỉnh **đúng một lần** (trừ đỉnh xuất phát trùng đỉnh kết thúc). Đồ thị $G$ gọi là **đồ thị Hamilton** nếu nó có ít nhất một chu trình Hamilton.
+
+**ii) Định lý (Dirac).** Nếu $G$ là đơn đồ thị có $n \ge 3$ đỉnh và mọi đỉnh có bậc $\deg(v) \ge \dfrac{n}{2}$ thì $G$ là đồ thị Hamilton.
+(Có thể phát biểu định lý Ore thay thế: đơn đồ thị $n \ge 3$ đỉnh, với mọi cặp đỉnh **không kề** $u, v$ có $\deg(u) + \deg(v) \ge n$ thì $G$ là đồ thị Hamilton.)
+
+**iii) Áp dụng.**
+
+**Bước 1: đọc đồ thị.** Đồ thị có $n = 5$ đỉnh và $9$ cạnh $12, 13, 14, 15, 24, 25, 34, 35, 45$; không có khuyên, không có cạnh song song nên là đơn đồ thị. Cặp đỉnh duy nhất không kề là $\{2, 3\}$.
+
+**Bước 2: tính bậc.** $\deg(1) = 4$ (kề $2, 3, 4, 5$), $\deg(2) = 3$ (kề $1, 4, 5$), $\deg(3) = 3$ (kề $1, 4, 5$), $\deg(4) = 4$ (kề $1, 2, 3, 5$), $\deg(5) = 4$ (kề $1, 2, 3, 4$). Kiểm tra: tổng $18 = 2 \cdot 9$.
+
+**Bước 3: kiểm tra điều kiện Dirac.** Bậc nhỏ nhất là $3 \ge \dfrac{5}{2} = 2{,}5$, và $n = 5 \ge 3$. Theo định lý Dirac, đồ thị là đồ thị Hamilton. (Điều kiện Ore cũng thoả: cặp không kề duy nhất có $\deg(2) + \deg(3) = 6 \ge 5$.)
+
+**Bước 4: chỉ ra một chu trình.** $1 \to 2 \to 5 \to 3 \to 4 \to 1$: các cạnh $12, 25, 53, 34, 41$ đều có trong đồ thị, và chu trình đi qua mỗi đỉnh $1, 2, 3, 4, 5$ đúng một lần rồi trở về $1$.
+
+</LoiGiai>

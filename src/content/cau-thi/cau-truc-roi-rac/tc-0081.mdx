@@ -1,0 +1,42 @@
+---
+bai: [cau-truc-roi-rac/do-thi/duong-di-chu-trinh]
+muc: thong-hieu
+bo_de: bo-007
+thu_tu: 7
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2024-2025-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+Cho đồ thị vô hướng có trọng số sau:
+
+<HinhDoThi
+  dinh={['A', 'B', 'C', 'D']}
+  canh={[['A', 'B', 1], ['A', 'B', 3], ['A', 'C', 6], ['B', 'C', 5], ['B', 'D', 4], ['B', 'D', 2], ['C', 'D', 7]]}
+  vi_tri={[[190, 30], [60, 130], [310, 130], [190, 235]]}
+  trong_so
+/>
+
+Chứng minh rằng đồ thị này không có chu trình Euler và không có đường đi Euler.
+
+<LoiGiai>
+
+**Bước 1: nhắc lại định lý Euler.** Với đồ thị vô hướng liên thông (trọng số không ảnh hưởng):
+
+- có chu trình Euler khi và chỉ khi mọi đỉnh có bậc chẵn;
+- có đường đi Euler (không khép kín) khi và chỉ khi có **đúng hai** đỉnh bậc lẻ.
+
+Lý do của chiều cần: mỗi lần hành trình đi **qua** một đỉnh, nó dùng một cạnh để vào và một cạnh để ra, tức dùng hai cạnh liên thuộc; chỉ đỉnh đầu và đỉnh cuối của một đường đi (không khép kín) mới dùng lẻ cạnh. Nên một hành trình đi qua mọi cạnh đúng một lần buộc mọi đỉnh có bậc chẵn, trừ nhiều nhất hai đỉnh.
+
+**Bước 2: tính bậc** (hai cạnh $A$–$B$ trọng số $1$ và $3$ là hai cạnh song song, tương tự hai cạnh $B$–$D$ trọng số $4$ và $2$):
+
+- $\deg(A) = 3$ (hai cạnh tới $B$, một cạnh tới $C$);
+- $\deg(B) = 5$ (hai cạnh tới $A$, một tới $C$, hai tới $D$);
+- $\deg(C) = 3$ (tới $A$, $B$, $D$);
+- $\deg(D) = 3$ (hai cạnh tới $B$, một tới $C$).
+
+Kiểm tra: $3 + 5 + 3 + 3 = 14 = 2 \cdot 7$.
+
+**Bước 3: kết luận.** Cả bốn đỉnh có bậc lẻ. Vì có đỉnh bậc lẻ, đồ thị không có chu trình Euler; vì số đỉnh bậc lẻ là $4 \ne 2$, đồ thị cũng không có đường đi Euler (theo chiều cần ở bước 1, không cần dùng tới tính liên thông).
+
+</LoiGiai>

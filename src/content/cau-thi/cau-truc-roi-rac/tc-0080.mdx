@@ -1,0 +1,40 @@
+---
+bai: [cau-truc-roi-rac/do-thi/khai-niem-do-thi, cau-truc-roi-rac/do-thi/to-mau-do-thi]
+muc: nhan-biet
+bo_de: bo-006
+thu_tu: 5
+diem: 1
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+Hãy vẽ một đồ thị phẳng có hướng, mà thông tin cho bởi bảng sau đây:
+
+| Đỉnh đầu | Đỉnh cuối |
+|---|---|
+| $a$ | $b, c, d, e$ |
+| $b$ | $b, d$ |
+| $c$ | $a, c, e$ |
+| $d$ | |
+| $e$ | $b, c, d$ |
+
+<LoiGiai>
+
+**Bước 1: đọc các cung.** Mỗi dòng cho các cung đi ra từ đỉnh đầu:
+$a \to b$, $a \to c$, $a \to d$, $a \to e$; $b \to b$ (khuyên), $b \to d$; $c \to a$, $c \to c$ (khuyên), $c \to e$; $d$ không có cung đi ra; $e \to b$, $e \to c$, $e \to d$. Tổng cộng $12$ cung. Lưu ý $a \to c$ và $c \to a$ là **hai cung khác nhau**, phải vẽ cả hai; tương tự $c \to e$ và $e \to c$.
+
+**Bước 2: tìm cách vẽ không có hai cung cắt nhau.** Bỏ hướng và khuyên, các cặp đỉnh được nối là $ab, ac, ad, ae, bd, be, ce, de$. Bốn đỉnh $a, b, d, e$ đôi một được nối với nhau (một $K_4$): vẽ tam giác $b, d, e$ và đặt $a$ bên trong tam giác. Đỉnh $c$ chỉ nối với $a$ và $e$, nên đặt $c$ bên trong miền tam giác $a, d, e$. Các khuyên tại $b$, $c$ và hai cặp cung ngược chiều $a \rightleftarrows c$, $c \rightleftarrows e$ (mỗi cặp vẽ cong về hai phía) không cắt cung nào.
+
+**Bước 3: hình vẽ.**
+
+<HinhDoThi
+  dinh={['a', 'b', 'c', 'd', 'e']}
+  canh={[['a', 'b'], ['a', 'c'], ['a', 'd'], ['a', 'e'], ['b', 'b'], ['b', 'd'], ['c', 'a'], ['c', 'c'], ['c', 'e'], ['e', 'b'], ['e', 'c'], ['e', 'd']]}
+  vi_tri={[[175, 165], [50, 228], [232, 150], [320, 228], [185, 40]]}
+  co_huong
+/>
+
+**Kiểm tra.** Tổng bậc ra $4 + 2 + 3 + 0 + 3 = 12$, tổng bậc vào $1 + 3 + 3 + 3 + 2 = 12$, đều bằng số cung. Bất kỳ hình vẽ nào có đúng $12$ cung trên và không có hai cung cắt nhau (ngoài đầu mút) đều được chấp nhận.
+
+</LoiGiai>

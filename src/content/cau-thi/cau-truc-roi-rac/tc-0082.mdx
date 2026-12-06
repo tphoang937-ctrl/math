@@ -1,0 +1,33 @@
+---
+bai: [cau-truc-roi-rac/do-thi/khai-niem-do-thi]
+muc: nhan-biet
+bo_de: bo-009
+thu_tu: 7
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+import HinhDoThi from '../../../components/tuong-tac/cau-truc-roi-rac/HinhDoThi.astro';
+
+Cho đồ thị có hướng với tập đỉnh $A, B, C, D, E, F$ và tập cạnh $(A, B, 4)$, $(A, C, 2)$, $(B, D, 5)$, $(C, B, 1)$, $(C, D, 8)$, $(C, E, 10)$, $(D, E, 2)$, $(D, F, 6)$, $(E, F, 3)$. (Quy ước: Cạnh có hướng từ đỉnh $u$ đến đỉnh $v$ với trọng số $w$ được ký hiệu là $(u, v, w)$.)
+
+Hãy vẽ đồ thị trên.
+
+<LoiGiai>
+
+**Bước 1: đọc dữ liệu.** Có $6$ đỉnh và $9$ cung; mỗi bộ $(u, v, w)$ là một mũi tên từ $u$ tới $v$, ghi trọng số $w$ bên cạnh.
+
+**Bước 2: bố trí đỉnh để các cung không cắt nhau.** $A$ chỉ có cung đi ra, $F$ chỉ có cung đi vào, nên đặt $A$ bên trái, $F$ bên phải, các đỉnh $B, D$ ở hàng trên, $C, E$ ở hàng dưới.
+
+**Bước 3: hình vẽ.**
+
+<HinhDoThi
+  dinh={['A', 'B', 'C', 'D', 'E', 'F']}
+  canh={[['A', 'B', 4], ['A', 'C', 2], ['B', 'D', 5], ['C', 'B', 1], ['C', 'D', 8], ['C', 'E', 10], ['D', 'E', 2], ['D', 'F', 6], ['E', 'F', 3]]}
+  vi_tri={[[35, 130], [140, 45], [140, 215], [250, 45], [250, 215], [330, 130]]}
+  co_huong
+  trong_so
+/>
+
+**Kiểm tra.** Bậc ra: $A{:}\,2$, $B{:}\,1$, $C{:}\,3$, $D{:}\,2$, $E{:}\,1$, $F{:}\,0$, tổng $9$; bậc vào: $A{:}\,0$, $B{:}\,2$, $C{:}\,1$, $D{:}\,2$, $E{:}\,2$, $F{:}\,2$, tổng $9$, bằng số cung. Ý tiếp theo của câu này (tìm đường đi ngắn nhất bằng thuật toán Dijkstra) nằm ở bài Bài toán đường đi ngắn nhất.
+
+</LoiGiai>
