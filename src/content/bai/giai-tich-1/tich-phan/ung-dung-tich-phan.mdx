@@ -1,0 +1,481 @@
+---
+mo_ta: Cắt nhỏ, xấp xỉ từng mảnh, cộng lại và qua giới hạn – cùng một ý tưởng cho diện tích hình phẳng, thể tích (theo thiết diện, vật tròn xoay quanh Ox và Oy), độ dài đường cong, diện tích mặt tròn xoay và giá trị trung bình của hàm.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 2, §3 Ứng dụng tích phân, mục 3.1–3.4 (tr. 59–64)"
+cap_nhat: 2026-12-06
+---
+
+import TronXoay from '../../../../components/tuong-tac/giai-tich-1/TronXoay.astro';
+
+## Trực giác
+
+Mọi ứng dụng trong bài đi theo cùng một công thức bốn bước:
+
+1. **Cắt** đại lượng cần tìm (diện tích, thể tích, độ dài…) thành nhiều mảnh nhỏ theo biến $x$, mỗi mảnh ứng với một đoạn $[x_{i-1}; x_i]$ dài $\Delta x_i$.
+2. **Xấp xỉ** mỗi mảnh bằng một hình đơn giản: dải hình chữ nhật, đĩa tròn, đoạn thẳng. Mảnh thứ $i$ xấp xỉ bằng $g(\xi_i)\,\Delta x_i$.
+3. **Cộng** lại: được một tổng Riemann $\sum g(\xi_i)\Delta x_i$.
+4. **Qua giới hạn** khi chia mịn: tổng tiến về $\int_a^b g(x)\,dx$.
+
+Người ta viết gọn bước 1–2 thành "phần tử": $dS = |f(x)|\,dx$, $dV = \pi f(x)^2\,dx$, $dL = \sqrt{1 + f'(x)^2}\,dx$, rồi "cộng tất cả các phần tử" bằng tích phân. Nắm được cách lập phần tử là không cần thuộc lòng công thức.
+
+Cũng ý tưởng ấy cho **giá trị trung bình** của một hàm, $\frac{1}{b - a}\int_a^b f$, và trong xác suất, cho **kỳ vọng** $E(X) = \int x\,f(x)\,dx$: "tổng có trọng số" của vô số giá trị.
+
+## Minh hoạ tương tác
+
+Chọn một bài toán thể tích: miền dưới đồ thị quay quanh trục $Ox$ thành vật tròn xoay (nhìn ngang, nét đứt là đường đối xứng $y = -f(x)$). Mỗi lát là một đĩa bán kính $f(\xi_i)$, dày $\Delta x$. Tăng "Số đoạn chia n" để thấy tổng thể tích các đĩa tiến về $\pi\int f^2$. Chọn một bài toán độ dài: đường gấp khúc nội tiếp luôn ngắn hơn cung, và dài dần về độ dài cung khi $n$ tăng.
+
+<TronXoay preset="sin" />
+
+## Định nghĩa
+
+### Diện tích hình phẳng
+
+<DinhLy tieu_de="diện tích giữa hai đồ thị">
+
+1. Miền giới hạn bởi đồ thị $y = f(x)$ ($f$ khả tích), trục hoành và hai đường $x = a$, $x = b$ có diện tích
+$$
+S = \int_a^b |f(x)|\,dx .
+$$
+2. Miền giới hạn bởi $y = f(x)$, $y = g(x)$ và $x = a$, $x = b$ có diện tích
+$$
+S = \int_a^b |f(x) - g(x)|\,dx .
+$$
+
+</DinhLy>
+
+Phần tử diện tích là dải đứng cao $|f(x) - g(x)|$, rộng $dx$. Muốn bỏ trị tuyệt đối: tìm các giao điểm (nghiệm của $f = g$) trong $[a; b]$, tách đoạn tại đó, trên mỗi đoạn con lấy "hàm trên trừ hàm dưới".
+
+Khi miền dễ mô tả theo $y$ hơn (giới hạn bởi $x = \varphi(y)$, $x = \psi(y)$ với $c \le y \le d$), dùng dải ngang: $S = \int_c^d|\varphi(y) - \psi(y)|\,dy$.
+
+<LuuY tieu_de="đường cong tham số và toạ độ cực">
+
+- Đường cong $x = x(t)$, $y = y(t) \ge 0$, $t \in [\alpha; \beta]$, với $x(t)$ đơn điệu, cùng trục hoành giới hạn một miền có diện tích $S = \left|\int_\alpha^\beta y(t)\,x'(t)\,dt\right|$ (đổi biến $x = x(t)$ trong $\int y\,dx$).
+- Trong toạ độ cực, hình quạt cong $0 \le r \le r(\varphi)$, $\alpha \le \varphi \le \beta$ có diện tích $S = \dfrac12\displaystyle\int_\alpha^\beta r(\varphi)^2\,d\varphi$ (phần tử là hình quạt tròn bán kính $r$, góc $d\varphi$, diện tích $\frac12r^2d\varphi$).
+
+</LuuY>
+
+### Thể tích
+
+<DinhLy tieu_de="thể tích theo thiết diện">
+
+Nếu vật thể nằm giữa hai mặt phẳng $x = a$, $x = b$ và mặt phẳng vuông góc với $Ox$ tại $x$ cắt vật theo thiết diện có diện tích $S(x)$ (hàm liên tục), thì
+
+$$
+V = \int_a^b S(x)\,dx .
+$$
+
+</DinhLy>
+
+Lý do: lát mỏng giữa $x_{i-1}$ và $x_i$ gần như một hình trụ đáy $S(\xi_i)$, cao $\Delta x_i$; tổng thể tích các lát là tổng Riemann của $S$. Hệ quả: hai vật có thiết diện bằng nhau ở mọi độ cao thì có cùng thể tích (nguyên lý Cavalieri).
+
+<HeQua tieu_de="vật thể tròn xoay">
+
+1. **Quay quanh $Ox$** miền $0 \le y \le f(x)$, $a \le x \le b$: thiết diện là hình tròn bán kính $f(x)$, nên
+$$
+V_{Ox} = \pi\int_a^b f(x)^2\,dx .
+$$
+Nếu quay miền giữa hai đồ thị $0 \le g(x) \le y \le f(x)$, thiết diện là hình vành khăn: $V_{Ox} = \pi\int_a^b\big(f(x)^2 - g(x)^2\big)\,dx$.
+2. **Quay quanh $Oy$** miền $0 \le y \le f(x)$, $0 \le a \le x \le b$ (phương pháp vỏ trụ):
+$$
+V_{Oy} = 2\pi\int_a^b x\,f(x)\,dx .
+$$
+
+</HeQua>
+
+Công thức vỏ trụ: dải đứng tại $x$, rộng $dx$, cao $f(x)$ khi quay quanh $Oy$ tạo thành một vỏ trụ mỏng bán kính $x$, chu vi $2\pi x$, cao $f(x)$, dày $dx$; "trải phẳng" ra là một tấm gần như hình hộp có thể tích $2\pi x\,f(x)\,dx$.
+
+### Độ dài đường cong, diện tích mặt tròn xoay
+
+<DinhLy tieu_de="độ dài cung">
+
+Nếu $f$ có đạo hàm liên tục trên $[a; b]$, cung $y = f(x)$, $a \le x \le b$ có độ dài
+
+$$
+L = \int_a^b\sqrt{1 + f'(x)^2}\,dx .
+$$
+
+Với đường cong tham số $x = x(t)$, $y = y(t)$, $t \in [\alpha; \beta]$ ($x', y'$ liên tục): $L = \displaystyle\int_\alpha^\beta\sqrt{x'(t)^2 + y'(t)^2}\,dt$.
+
+</DinhLy>
+
+**Giải thích.** Độ dài cung được định nghĩa là giới hạn độ dài các đường gấp khúc nội tiếp khi chia mịn. Với phân hoạch $P$, đoạn thẳng nối $(x_{i-1}, f(x_{i-1}))$ và $(x_i, f(x_i))$ dài $\sqrt{\Delta x_i^2 + \Delta y_i^2}$. Theo định lý Lagrange, $\Delta y_i = f'(\xi_i)\Delta x_i$ với $\xi_i \in (x_{i-1}; x_i)$, nên
+
+$$
+\sum_{i=1}^n\sqrt{\Delta x_i^2 + \Delta y_i^2} = \sum_{i=1}^n\sqrt{1 + f'(\xi_i)^2}\;\Delta x_i ,
+$$
+
+đúng là một tổng Riemann của hàm liên tục $\sqrt{1 + f'^2}$; khi $\lambda(P) \to 0$ nó tiến về tích phân.
+
+<DinhLy tieu_de="diện tích mặt tròn xoay">
+
+Quay cung $y = f(x) \ge 0$, $a \le x \le b$ ($f'$ liên tục) quanh $Ox$ được mặt tròn xoay có diện tích
+
+$$
+S = 2\pi\int_a^b f(x)\sqrt{1 + f'(x)^2}\,dx .
+$$
+
+</DinhLy>
+
+Phần tử là một dải mặt nón cụt hẹp: chu vi $2\pi f(x)$ nhân bề rộng xiên $dL = \sqrt{1 + f'^2}\,dx$ (không phải $dx$: dùng $dx$ ở đây là sai).
+
+### Giá trị trung bình
+
+<DinhNghia tieu_de="giá trị trung bình của hàm">
+
+Giá trị trung bình của hàm khả tích $f$ trên $[a; b]$ là
+
+$$
+\bar f = \frac{1}{b - a}\int_a^b f(x)\,dx .
+$$
+
+</DinhNghia>
+
+Đây là giới hạn của trung bình cộng $\frac1n\sum_{i=1}^n f(x_i)$ các giá trị tại $n$ điểm chia đều, vì $\frac1n\sum f(x_i) = \frac{1}{b - a}\sum f(x_i)\frac{b - a}{n}$ là một tổng Riemann chia cho $b - a$. Nếu $f$ liên tục, định lý giá trị trung bình (bài Tích phân xác định) cho một điểm $c$ với $f(c) = \bar f$. Tổng quát hơn, với hàm mật độ $p(x) \ge 0$, $\int p = 1$, đại lượng $\int g(x)p(x)\,dx$ là trung bình **có trọng số** của $g$, tức kỳ vọng $E[g(X)]$.
+
+## Ví dụ
+
+<ViDu tieu_de="diện tích giữa parabol và đường thẳng">
+
+Tính diện tích miền giới hạn bởi $y = x^2$ và $y = x + 2$.
+
+**Lời giải.** Giao điểm: $x^2 = x + 2 \iff x = -1$ hoặc $x = 2$. Trên $[-1; 2]$, $x + 2 \ge x^2$ (thử $x = 0$: $2 > 0$). Vậy
+
+$$
+S = \int_{-1}^{2}(x + 2 - x^2)\,dx = \left(\frac{x^2}{2} + 2x - \frac{x^3}{3}\right)\Big|_{-1}^{2} = \frac{10}{3} - \left(-\frac76\right) = \frac92 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="diện tích hình học khác tích phân có dấu">
+
+Tính diện tích miền giữa đồ thị $y = x^3 - 2x$ và trục hoành trên $[-1; 2]$.
+
+**Lời giải.** $x^3 - 2x = x(x^2 - 2)$ đổi dấu tại $0$ và $\sqrt2$: dương trên $(-1; 0)$, âm trên $(0; \sqrt2)$, dương trên $(\sqrt2; 2)$. Với nguyên hàm $F(x) = \frac{x^4}{4} - x^2$: $F(-1) = -\frac34$, $F(0) = 0$, $F(\sqrt2) = -1$, $F(2) = 0$.
+
+$$
+S = \big(F(0) - F(-1)\big) - \big(F(\sqrt2) - F(0)\big) + \big(F(2) - F(\sqrt2)\big) = \frac34 + 1 + 1 = \frac{11}{4} ,
+$$
+
+trong khi tích phân có dấu $\int_{-1}^2(x^3 - 2x)\,dx = F(2) - F(-1) = \frac34$.
+
+</ViDu>
+
+<ViDu tieu_de="thể tích hình cầu theo thiết diện">
+
+Chứng minh hình cầu bán kính $R$ có thể tích $\frac43\pi R^3$.
+
+**Lời giải.** Đặt tâm cầu ở gốc. Mặt phẳng vuông góc $Ox$ tại $x \in [-R; R]$ cắt cầu theo hình tròn bán kính $\sqrt{R^2 - x^2}$, diện tích $S(x) = \pi(R^2 - x^2)$. Vậy
+
+$$
+V = \int_{-R}^{R}\pi(R^2 - x^2)\,dx = \pi\left(R^2x - \frac{x^3}{3}\right)\Big|_{-R}^{R} = \pi\left(2R^3 - \frac{2R^3}{3}\right) = \frac43\pi R^3 .
+$$
+
+(Đây cũng là thể tích khi quay nửa hình tròn $y = \sqrt{R^2 - x^2}$ quanh $Ox$.)
+
+</ViDu>
+
+<ViDu tieu_de="quay cùng một miền quanh Ox và quanh Oy">
+
+Miền $0 \le y \le \sin x$, $0 \le x \le \pi$. Tính thể tích khi quay quanh $Ox$ và khi quay quanh $Oy$.
+
+**Lời giải.** Quanh $Ox$ (đĩa): $V_{Ox} = \pi\int_0^\pi\sin^2 x\,dx = \pi\int_0^\pi\frac{1 - \cos 2x}{2}\,dx = \frac{\pi^2}{2}$ (khớp với minh hoạ).
+
+Quanh $Oy$ (vỏ trụ): $V_{Oy} = 2\pi\int_0^\pi x\sin x\,dx$. Từng phần: $\int_0^\pi x\sin x\,dx = -x\cos x\Big|_0^\pi + \int_0^\pi\cos x\,dx = \pi$. Vậy $V_{Oy} = 2\pi^2$.
+
+Hai thể tích khác nhau: cùng một miền, quay quanh trục khác cho vật khác.
+
+</ViDu>
+
+<ViDu tieu_de="độ dài cung">
+
+Tính độ dài cung $y = x^{3/2}$, $0 \le x \le 4$.
+
+**Lời giải.** $f'(x) = \frac32x^{1/2}$, $1 + f'^2 = 1 + \frac94x$. Đặt $u = 1 + \frac94x$, $du = \frac94dx$, $u$ chạy từ $1$ tới $10$:
+
+$$
+L = \int_0^4\sqrt{1 + \tfrac94x}\,dx = \frac49\int_1^{10}u^{1/2}\,du = \frac49\cdot\frac23u^{3/2}\Big|_1^{10} = \frac{8}{27}\left(10\sqrt{10} - 1\right) \approx 9{,}073 .
+$$
+
+So sánh: đoạn thẳng nối hai đầu mút $(0, 0)$ và $(4, 8)$ dài $\sqrt{80} \approx 8{,}944$, ngắn hơn một chút, đúng như phải thế.
+
+</ViDu>
+
+<ViDu tieu_de="giá trị trung bình và kỳ vọng">
+
+(a) Nhiệt độ trong một ngày mô hình bởi $T(t) = 20 + 6\sin\frac{\pi t}{12}$ (độ C, $t$ giờ, $0 \le t \le 24$). Tính nhiệt độ trung bình trong 12 giờ đầu. (b) Biến ngẫu nhiên $X$ có mật độ $p(x) = 2x$ trên $[0; 1]$. Tính $E(X) = \int_0^1 x\,p(x)\,dx$.
+
+**Lời giải.** (a) $\bar T = \frac{1}{12}\int_0^{12}\left(20 + 6\sin\frac{\pi t}{12}\right)dt = \frac{1}{12}\left(240 + 6\cdot\frac{12}{\pi}\left(-\cos\frac{\pi t}{12}\right)\Big|_0^{12}\right) = 20 + \frac{12}{\pi} \approx 23{,}8$ (độ C).
+
+(b) $E(X) = \int_0^1 2x^2\,dx = \frac23$: lớn hơn trung điểm $\frac12$ vì mật độ dồn về phía $1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính diện tích miền giới hạn bởi $y = x^2$, trục hoành và hai đường $x = 0$, $x = 3$.
+
+<DapSo gia_tri="9" />
+
+<LoiGiai>
+
+**Bước 1.** Trên $[0; 3]$, $x^2 \ge 0$ nên $S = \int_0^3 x^2\,dx$.
+
+**Bước 2.** $S = \dfrac{x^3}{3}\Big|_0^3 = 9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính diện tích miền giới hạn bởi $y = x$ và $y = x^2$.
+
+<DapSo gia_tri="1/6" />
+
+<LoiGiai>
+
+**Bước 1.** Giao điểm: $x = x^2 \iff x = 0$ hoặc $x = 1$. Trên $[0; 1]$, $x \ge x^2$.
+
+**Bước 2.** $S = \displaystyle\int_0^1(x - x^2)\,dx = \frac12 - \frac13 = \frac16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính diện tích miền giới hạn bởi $y = \sin x$, trục hoành, $x = 0$ và $x = 2\pi$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $\sin x \ge 0$ trên $[0; \pi]$ và $\le 0$ trên $[\pi; 2\pi]$, nên $S = \int_0^\pi\sin x\,dx - \int_\pi^{2\pi}\sin x\,dx$.
+
+**Bước 2.** $\int_0^\pi\sin x\,dx = 2$, $\int_\pi^{2\pi}\sin x\,dx = -\cos x\Big|_\pi^{2\pi} = -1 - 1 = -2$.
+
+**Bước 3.** $S = 2 + 2 = 4$. (Tích phân có dấu $\int_0^{2\pi}\sin x\,dx = 0$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính diện tích miền giới hạn bởi $y = x^3$ và $y = x$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Giao điểm: $x^3 = x \iff x \in \{-1, 0, 1\}$. Trên $[-1; 0]$: $x^3 \ge x$; trên $[0; 1]$: $x \ge x^3$.
+
+**Bước 2.** $S = \int_{-1}^0(x^3 - x)\,dx + \int_0^1(x - x^3)\,dx$. Hai tích phân bằng nhau (hàm $x - x^3$ lẻ), mỗi cái bằng $\frac12 - \frac14 = \frac14$.
+
+**Bước 3.** $S = \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính thể tích vật tròn xoay khi quay miền $0 \le y \le \sqrt x$, $0 \le x \le 1$ quanh $Ox$.
+
+<DapSo gia_tri="pi/2" />
+
+<LoiGiai>
+
+**Bước 1.** Thiết diện là hình tròn bán kính $\sqrt x$, diện tích $\pi x$.
+
+**Bước 2.** $V = \pi\displaystyle\int_0^1 x\,dx = \frac\pi2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính diện tích miền giới hạn bởi hai parabol $y = x^2$ và $y = 2 - x^2$.
+
+<DapSo gia_tri="8/3" />
+
+<LoiGiai>
+
+**Bước 1.** Giao điểm: $x^2 = 2 - x^2 \iff x = \pm1$. Trên $[-1; 1]$, $2 - x^2 \ge x^2$.
+
+**Bước 2.** $S = \displaystyle\int_{-1}^1(2 - 2x^2)\,dx = 2\int_0^1(2 - 2x^2)\,dx = 2\left(2 - \frac23\right) = \frac83$ (hàm chẵn).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính thể tích khi quay miền $0 \le y \le e^x$, $0 \le x \le 1$ quanh $Ox$.
+
+<DapSo gia_tri="pi*(e^2-1)/2" />
+
+<LoiGiai>
+
+**Bước 1.** $V = \pi\displaystyle\int_0^1 e^{2x}\,dx$.
+
+**Bước 2.** $= \pi\cdot\dfrac{e^{2x}}{2}\Big|_0^1 = \dfrac{\pi(e^2 - 1)}{2} \approx 10{,}04$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính thể tích khi quay miền $0 \le y \le x - x^2$ ($0 \le x \le 1$) quanh trục $Oy$.
+
+<DapSo gia_tri="pi/6" />
+
+<LoiGiai>
+
+**Bước 1.** Dùng vỏ trụ: $V = 2\pi\displaystyle\int_0^1 x(x - x^2)\,dx$.
+
+**Bước 2.** $\int_0^1(x^2 - x^3)\,dx = \frac13 - \frac14 = \frac{1}{12}$.
+
+**Bước 3.** $V = \dfrac{2\pi}{12} = \dfrac\pi6$.
+
+**Vì sao không dùng đĩa quanh Oy?** Muốn dùng đĩa phải giải $x$ theo $y$ từ $y = x - x^2$, được hai nhánh $x = \frac{1 \pm\sqrt{1 - 4y}}{2}$ và thiết diện là vành khăn: làm được nhưng dài hơn nhiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính độ dài cung $y = \dfrac23x^{3/2}$, $0 \le x \le 3$.
+
+<DapSo gia_tri="14/3" />
+
+<LoiGiai>
+
+**Bước 1.** $f'(x) = x^{1/2}$, nên $\sqrt{1 + f'(x)^2} = \sqrt{1 + x}$.
+
+**Bước 2.** $L = \displaystyle\int_0^3\sqrt{1 + x}\,dx = \frac23(1 + x)^{3/2}\Big|_0^3 = \frac23(8 - 1) = \frac{14}{3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Tính giá trị trung bình của $f(x) = \sin^2 x$ trên $[0; \pi]$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\int_0^\pi\sin^2 x\,dx = \int_0^\pi\frac{1 - \cos 2x}{2}\,dx = \frac\pi2$.
+
+**Bước 2.** $\bar f = \dfrac{1}{\pi}\cdot\dfrac\pi2 = \dfrac12$.
+
+**Ý nghĩa.** Đây là lý do công suất trung bình của dòng điện xoay chiều $I_0\sin\omega t$ bằng một nửa công suất đỉnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Tính thể tích khi quay miền giới hạn bởi $y = x$ và $y = x^2$ quanh $Ox$.
+
+<DapSo gia_tri="2*pi/15" />
+
+<LoiGiai>
+
+**Bước 1.** Trên $[0; 1]$, $x^2 \le x$. Thiết diện tại $x$ là hình vành khăn bán kính ngoài $x$, bán kính trong $x^2$.
+
+**Bước 2.** $V = \pi\displaystyle\int_0^1(x^2 - x^4)\,dx = \pi\left(\frac13 - \frac15\right) = \frac{2\pi}{15}$.
+
+**Sai lầm cần tránh.** $\pi\int_0^1(x - x^2)^2\,dx = \frac{\pi}{30}$ là sai: thiết diện là vành khăn (hiệu hai hình tròn), không phải hình tròn bán kính $x - x^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Dùng công thức diện tích mặt tròn xoay, chứng minh mặt cầu bán kính $R$ có diện tích $4\pi R^2$.
+
+<LoiGiai>
+
+**Bước 1.** Mặt cầu tạo bởi quay cung $y = f(x) = \sqrt{R^2 - x^2}$, $-R \le x \le R$, quanh $Ox$.
+
+**Bước 2.** $f'(x) = \dfrac{-x}{\sqrt{R^2 - x^2}}$, nên $1 + f'(x)^2 = \dfrac{R^2 - x^2 + x^2}{R^2 - x^2} = \dfrac{R^2}{R^2 - x^2}$ và $f(x)\sqrt{1 + f'(x)^2} = R$ (với $|x| < R$).
+
+**Bước 3.** $S = 2\pi\displaystyle\int_{-R}^R R\,dx = 2\pi R\cdot 2R = 4\pi R^2$.
+
+**Lưu ý kỹ thuật.** $f'$ không bị chặn tại $\pm R$, nhưng tích $f\sqrt{1 + f'^2} = R$ liên tục trên cả đoạn, nên tích phân là tích phân thường. (Chặt chẽ hơn: tính trên $[-R + \varepsilon; R - \varepsilon]$ rồi cho $\varepsilon \to 0$.) Kết quả đẹp: diện tích dải cầu giữa hai mặt phẳng song song chỉ phụ thuộc khoảng cách giữa hai mặt phẳng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Tính độ dài toàn bộ đường astroid $x = \cos^3 t$, $y = \sin^3 t$, $0 \le t \le 2\pi$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $x'(t) = -3\cos^2 t\sin t$, $y'(t) = 3\sin^2 t\cos t$, nên
+
+$$
+x'^2 + y'^2 = 9\sin^2 t\cos^2 t(\cos^2 t + \sin^2 t) = 9\sin^2 t\cos^2 t, \qquad \sqrt{x'^2 + y'^2} = 3|\sin t\cos t| .
+$$
+
+**Bước 2.** Đường cong đối xứng qua hai trục, nên $L = 4\displaystyle\int_0^{\pi/2}3\sin t\cos t\,dt$ (trên $\left[0; \frac\pi2\right]$, $\sin t\cos t \ge 0$).
+
+**Bước 3.** $\int_0^{\pi/2}\sin t\cos t\,dt = \frac{\sin^2 t}{2}\Big|_0^{\pi/2} = \frac12$, nên $L = 4\cdot3\cdot\frac12 = 6$.
+
+**Sai lầm cần tránh.** Tính thẳng $\int_0^{2\pi}3\sin t\cos t\,dt = 0$ (quên trị tuyệt đối) cho độ dài bằng $0$: vô lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng tích phân có dấu làm diện tích">
+
+$\int_0^{2\pi}\sin x\,dx = 0$ nhưng diện tích bằng $4$. Phải tìm chỗ hàm (hoặc hiệu hai hàm) đổi dấu và tách đoạn.
+
+</SaiLam>
+
+<SaiLam tieu_de="thể tích vành khăn bằng bình phương của hiệu">
+
+Quay miền giữa $y = f(x)$ và $y = g(x)$ ($0 \le g \le f$) quanh $Ox$: $V = \pi\int(f^2 - g^2)$, **không** phải $\pi\int(f - g)^2$ (bài tập 11).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm công thức quay quanh Ox và Oy">
+
+$\pi\int_a^b f(x)^2\,dx$ là quay quanh $Ox$. Quay quanh $Oy$ dùng $2\pi\int_a^b xf(x)\,dx$ (vỏ trụ), hoặc đĩa theo biến $y$: $\pi\int_c^d x(y)^2\,dy$. Ví dụ 4 cho thấy hai thể tích khác hẳn nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="diện tích mặt tròn xoay dùng dx thay cho độ dài cung">
+
+$2\pi\int_a^b f(x)\,dx$ không phải diện tích mặt tròn xoay; bề rộng của dải là $\sqrt{1 + f'^2}\,dx$. Với mặt cầu, dùng $dx$ sẽ ra $\pi^2R^2$ thay vì $4\pi R^2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên trị tuyệt đối trong độ dài tham số">
+
+$\sqrt{9\sin^2 t\cos^2 t} = 3|\sin t\cos t|$, không phải $3\sin t\cos t$. Độ dài luôn dương; tận dụng đối xứng để làm việc trên đoạn mà biểu thức không âm.
+
+</SaiLam>
