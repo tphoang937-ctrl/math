@@ -113,14 +113,14 @@ Tập hợp (Cơ sở) ──┘                                                
 
 ## Mã tính toán (viết theo TDD)
 
-Toàn bộ logic tính toán nằm ở `src/lib/xac-suat/` (test ở `tests/unit/xac-suat/`), không sửa thư viện dùng chung:
+Toàn bộ logic tính toán nằm ở `src/components/tuong-tac/xac-suat/lib/` (test ở `tests/unit/xac-suat/`), không sửa thư viện dùng chung:
 
 - `ngau-nhien.ts`: bộ sinh số giả ngẫu nhiên có hạt giống (mulberry32), sinh mẫu đều, chuẩn (Box–Muller), mũ, Bernoulli, rời rạc.
 - `phan-phoi.ts`: hàm khối/mật độ, hàm phân phối và phân vị của nhị thức, Poisson, hình học, siêu bội, đều, mũ, chuẩn, Student, khi bình phương, Fisher (hàm gamma/beta không đầy đủ). Bảng tra được **tính** từ đây và có test đối chiếu với giá trị chuẩn.
 - `thong-ke.ts`: đặc trưng mẫu, tứ phân vị, khoảng tin cậy, các thống kê kiểm định và p-value, hồi quy bình phương tối thiểu, khi bình phương.
 - `to-hop.ts`: đếm và liệt kê cho bài giải tích tổ hợp.
 
-Thành phần tương tác nằm ở `src/components/xac-suat/`, dựng trên thư viện lõi `src/components/tuong-tac/core` của khung, được bài học import trực tiếp (không đăng ký vào `co-ban.ts` dùng chung).
+Thành phần tương tác nằm ở `src/components/tuong-tac/xac-suat/`, dựng trên thư viện lõi `src/components/tuong-tac/core` của khung, được bài học import trực tiếp (không đăng ký vào `co-ban.ts` dùng chung).
 
 ## Thực chiến
 

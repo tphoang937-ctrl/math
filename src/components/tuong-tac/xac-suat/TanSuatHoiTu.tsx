@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Demo, Plot, Segment, Select, Label } from '../tuong-tac/core';
-import { fmt } from '../../lib/math/format';
-import { simulateBernoulli, runningMean } from '../../lib/xac-suat/mo-phong';
+import { Demo, Plot, Segment, Select, Label } from '../core';
+import { fmt } from '../../../lib/math/format';
+import { simulateBernoulli, runningMean } from './lib/mo-phong';
 import Duong, { thin } from './Duong';
 import './xac-suat.css';
 

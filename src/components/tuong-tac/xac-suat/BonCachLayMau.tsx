@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Demo, Slider, Toggle } from '../tuong-tac/core';
-import { countSamples, listSamples, formulaLatex } from '../../lib/xac-suat/to-hop';
+import { Demo, Slider, Toggle } from '../core';
+import { countSamples, listSamples, formulaLatex } from './lib/to-hop';
 import Tex from './Tex';
 
 const GIOI_HAN = 210;

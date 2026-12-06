@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import { Demo, Plot, Polygon, Segment, Label, Slider } from '../tuong-tac/core';
-import { fmt } from '../../lib/math/format';
-import { xetNghiem } from '../../lib/xac-suat/bayes';
+import { Demo, Plot, Polygon, Segment, Label, Slider } from '../core';
+import { fmt } from '../../../lib/math/format';
+import { xetNghiem } from './lib/bayes';
 import './xac-suat.css';
 
 const pct = (x: number) => `${fmt(100 * x, 2)}%`;

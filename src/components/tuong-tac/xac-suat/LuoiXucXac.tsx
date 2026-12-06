@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
-import { Demo, Select } from '../tuong-tac/core';
-import { fmt } from '../../lib/math/format';
-import { SU_KIEN, TEN_PHEP_TOAN, combine, count, isIndependent, type PhepToan } from '../../lib/xac-suat/su-kien';
+import { Demo, Select } from '../core';
+import { fmt } from '../../../lib/math/format';
+import { SU_KIEN, TEN_PHEP_TOAN, combine, count, isIndependent, type PhepToan } from './lib/su-kien';
 import './xac-suat.css';
 
 /**

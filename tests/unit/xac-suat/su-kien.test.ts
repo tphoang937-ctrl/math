@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { SU_KIEN, combine, prob, condProb, isIndependent, outcomes } from '../../../src/lib/xac-suat/su-kien';
+import { SU_KIEN, combine, prob, condProb, isIndependent, outcomes } from '../../../src/components/tuong-tac/xac-suat/lib/su-kien';
 
 const ev = (id: string) => SU_KIEN.find((e) => e.id === id)!;
 

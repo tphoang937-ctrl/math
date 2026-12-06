@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { xetNghiem, toanPhan, bayesHauNghiem } from '../../../src/lib/xac-suat/bayes';
+import { xetNghiem, toanPhan, bayesHauNghiem } from '../../../src/components/tuong-tac/xac-suat/lib/bayes';
 
 describe('công thức toàn phần và Bayes', () => {
   it('toàn phần và hậu nghiệm cho hệ đầy đủ', () => {

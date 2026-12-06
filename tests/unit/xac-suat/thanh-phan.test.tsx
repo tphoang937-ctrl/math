@@ -1,15 +1,15 @@
 // @vitest-environment jsdom
-/** Test các minh hoạ tương tác của môn Xác suất thống kê (src/components/xac-suat). */
+/** Test các minh hoạ tương tác của môn Xác suất thống kê (src/components/tuong-tac/xac-suat). */
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
-import BonCachLayMau from '../../../src/components/xac-suat/BonCachLayMau';
-import TanSuatHoiTu from '../../../src/components/xac-suat/TanSuatHoiTu';
-import CayBayes from '../../../src/components/xac-suat/CayBayes';
-import LuoiXucXac from '../../../src/components/xac-suat/LuoiXucXac';
+import BonCachLayMau from '../../../src/components/tuong-tac/xac-suat/BonCachLayMau';
+import TanSuatHoiTu from '../../../src/components/tuong-tac/xac-suat/TanSuatHoiTu';
+import CayBayes from '../../../src/components/tuong-tac/xac-suat/CayBayes';
+import LuoiXucXac from '../../../src/components/tuong-tac/xac-suat/LuoiXucXac';
 
 afterEach(() => cleanup());
 
-const readout = (c: HTMLElement) => c.querySelector('.tt-readout')!.textContent ?? '';
+const readout = (c: Element) => c.querySelector('.tt-readout')!.textContent ?? '';
 
 describe('BonCachLayMau', () => {
   it('đếm và liệt kê theo lựa chọn có thứ tự / có hoàn lại', () => {

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { countSamples, listSamples, formulaLatex } from '../../../src/lib/xac-suat/to-hop';
+import { countSamples, listSamples, formulaLatex } from '../../../src/components/tuong-tac/xac-suat/lib/to-hop';
 
 describe('bốn cách lấy k phần tử từ n phần tử', () => {
   it('đếm đúng công thức', () => {

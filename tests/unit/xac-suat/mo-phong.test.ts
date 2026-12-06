@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { simulateBernoulli, runningMean } from '../../../src/lib/xac-suat/mo-phong';
+import { simulateBernoulli, runningMean } from '../../../src/components/tuong-tac/xac-suat/lib/mo-phong';
 
 describe('mô phỏng tần suất', () => {
   it('trung bình chạy', () => {

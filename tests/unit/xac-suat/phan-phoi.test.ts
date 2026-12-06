@@ -9,7 +9,7 @@ import {
   gammaP, betaI,
   poissonPmf, poissonCdf, geometricPmf, geometricCdf, hypergeomPmf, hypergeomCdf,
   binomialPmf, binomialCdf, expCdf, uniformCdf,
-} from '../../../src/lib/xac-suat/phan-phoi';
+} from '../../../src/components/tuong-tac/xac-suat/lib/phan-phoi';
 
 const close = (a: number, b: number, tol = 1e-6) => expect(Math.abs(a - b)).toBeLessThan(tol);
 

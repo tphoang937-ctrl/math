@@ -1,5 +1,5 @@
 /** Đường gấp khúc qua các điểm (toạ độ toán), dùng trong <Plot> của khung. */
-import { usePlot } from '../tuong-tac/core';
+import { usePlot } from '../core';
 
 export default function Duong({ pts, tone = 'chinh', width = 2, opacity }: { pts: [number, number][]; tone?: string; width?: number; opacity?: number }) {
   const s = usePlot();
