@@ -1,0 +1,37 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/dai-so-bool, cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-002
+thu_tu: 23
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2022-2023-hk1-d1
+---
+
+a. Biết rằng hàm Bool ba biến $f(x, y, z) = 1$ khi và chỉ khi $x = 0$. Hãy tìm dạng tuyển chính tắc của hàm Bool này.
+
+b. Tìm hàm Bool tối tiểu của hàm Bool dạng tuyển chính tắc đã tìm được ở ý a.
+
+<LoiGiai>
+
+**a.**
+
+**Bước 1.** $f = 1$ tại bốn dòng có $x = 0$: $000, 001, 010, 011$ (từ tối tiểu $m_0, m_1, m_2, m_3$).
+
+**Bước 2.** Mỗi dòng một từ tối tiểu:
+
+$$
+f = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z + \overline{x}y\overline{z} + \overline{x}yz.
+$$
+
+**b.**
+
+**Bước 1 (dán lần một).** $\overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z = \overline{x}\,\overline{y}$ và $\overline{x}y\overline{z} + \overline{x}yz = \overline{x}y$.
+
+**Bước 2 (dán lần hai).** $\overline{x}\,\overline{y} + \overline{x}y = \overline{x}$.
+
+**Bước 3.** $f = \overline{x}$. Trên bìa Karnaugh ba biến, bốn ô $1$ là cả hàng $x = 0$, một nhóm $4$ ô, đơn thức một chữ $\overline{x}$; không thể đơn giản hơn vì $f$ không là hằng.
+
+**Kiểm tra.** $\overline{x} = 1 \iff x = 0$, đúng như đề cho.
+
+</LoiGiai>

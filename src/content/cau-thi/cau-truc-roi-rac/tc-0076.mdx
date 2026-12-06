@@ -1,0 +1,76 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/toi-thieu-hoa, cau-truc-roi-rac/dai-so-bool/mach-logic]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-009
+thu_tu: 12
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+Cho hàm Boole $F(x, y, z) = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z + x\overline{y}\,\overline{z} + xy\overline{z}$.
+
+(a) Hãy rút gọn hàm $F$ bằng phương pháp biến đổi đại số Boole.
+
+(b) Thiết kế sơ đồ mạch logic cho hàm $F$ sau khi đã rút gọn.
+
+<LoiGiai>
+
+**(a)**
+
+**Bước 1.** Nhóm hai số hạng đầu (khác nhau ở $z$) và hai số hạng cuối (khác nhau ở $y$):
+
+$$
+F = \overline{x}\,\overline{y}(\overline{z} + z) + x\overline{z}(\overline{y} + y).
+$$
+
+**Bước 2.** Dùng $a + \overline{a} = 1$ và $a \cdot 1 = a$:
+
+$$
+F = \overline{x}\,\overline{y} + x\overline{z}.
+$$
+
+**Bước 3 (không rút được nữa).** $F$ không là một đơn thức (hai từ tối tiểu $\overline{x}\,\overline{y}z$ và $xy\overline{z}$ khác nhau ở cả ba biến nên không cùng nằm trong một đơn thức không vượt $F$). Vậy cần ít nhất hai đơn thức; $\overline{x}\,\overline{y}$ và $x\overline{z}$ đều chỉ hai chữ, mà không đơn thức một chữ nào không vượt $F$ ($F$ có $4$ ô $1$, đơn thức một chữ phủ $4$ ô nhưng $\overline{x}$, $x$, $\overline{y}$, $y$, $\overline{z}$, $z$ đều chứa ô $0$). Dạng rút gọn là $F = \overline{x}\,\overline{y} + x\overline{z}$.
+
+**Kiểm tra.** Hai số hạng phủ $\{000, 001\}$ và $\{100, 110\}$, đúng bốn từ tối tiểu của đề.
+
+**(b)** Mạch hai tầng: ba cổng NOT tạo $\overline{x}, \overline{y}, \overline{z}$; một cổng AND nhận $\overline{x}, \overline{y}$; một cổng AND nhận $x, \overline{z}$; một cổng OR cộng hai đầu ra.
+
+<figure class="hinh-de">
+<svg viewBox="0 0 380 210" width="100%" style={{ maxWidth: "380px" }} role="img" aria-label="Mạch logic của F bằng x ngang y ngang cộng x z ngang: ba cổng NOT trên x, y, z; cổng AND thứ nhất nhận phần bù của x và của y; cổng AND thứ hai nhận x và phần bù của z; cổng OR cộng hai đầu ra">
+<g fill="none" stroke="currentColor" stroke-width="2">
+<path d="M90 58L118 70L90 82Z" />
+<path d="M90 98L118 110L90 122Z" />
+<path d="M90 168L118 180L90 192Z" />
+<path d="M180 70.0H200A20.0 20.0 0 0 1 200 110.0H180Z" />
+<path d="M180 150.0H200A20.0 20.0 0 0 1 200 190.0H180Z" />
+<path d="M270 110.0Q296 110.0 310 130Q296 150.0 270 150.0Q280 130 270 110.0Z" />
+<polyline points="30,40 60,40 60,70 90,70" />
+<polyline points="40,40 40,160 180,160" />
+<polyline points="30,110 90,110" />
+<polyline points="30,180 90,180" />
+<polyline points="126,70 150,70 150,80 180,80" />
+<polyline points="126,110 160,110 160,100 180,100" />
+<polyline points="126,180 180,180" />
+<polyline points="220.0,90 245,90 245,120 275,120" />
+<polyline points="220.0,170 245,170 245,140 275,140" />
+<polyline points="310,130 350,130" />
+<circle cx="122" cy="70" r="4" />
+<circle cx="122" cy="110" r="4" />
+<circle cx="122" cy="180" r="4" />
+</g>
+<circle cx="30" cy="40" r="3.5" fill="currentColor" />
+<circle cx="30" cy="110" r="3.5" fill="currentColor" />
+<circle cx="30" cy="180" r="3.5" fill="currentColor" />
+<circle cx="40" cy="40" r="3.5" fill="currentColor" />
+<circle cx="350" cy="130" r="3.5" fill="currentColor" />
+<text x="12" y="45" fill="currentColor" font-style="italic">x</text>
+<text x="12" y="115" fill="currentColor" font-style="italic">y</text>
+<text x="12" y="185" fill="currentColor" font-style="italic">z</text>
+<text x="356" y="135" fill="currentColor" font-style="italic">F</text>
+</svg>
+</figure>
+
+Mạch gồm $6$ cổng. Có thể bớt một cổng: $\overline{x}\,\overline{y} = \overline{x + y}$, thay hai cổng NOT trên $x$, $y$ và cổng AND đầu bằng một cổng NOR.
+
+</LoiGiai>
