@@ -270,6 +270,8 @@ describe('ma trận, chuẩn, số điều kiện', () => {
     expect(soDieuKien(A, 'vc')).toBeCloseTo(2.0001 * 20001, 3);
     expect(soDieuKien(hilbert(4), 2) / 15513.738738929).toBeCloseTo(1, 6);
     expect(soDieuKien(hilbert(3), 'vc')).toBeCloseTo(748, 6);
+    expect(soDieuKien(hilbert(11), 2)).toBeGreaterThan(1e14);
+    expect(soDieuKien(hilbert(11), 2)).toBeLessThan(Infinity);
     expect(
       soDieuKien(
         [
