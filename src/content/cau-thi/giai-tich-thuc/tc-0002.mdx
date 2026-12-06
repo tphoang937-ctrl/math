@@ -1,0 +1,27 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/day-du-compact]
+muc: thong-hieu
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: giai-tich-thuc-de-metric-1
+---
+
+Cho không gian $\mathbb{R}^2$ với mêtric $d(x, y) = \sqrt{|x_1 - y_1|^2 + |x_2 - y_2|^2}$, $x = (x_1, x_2)$, $y = (y_1, y_2) \in \mathbb{R}^2$. Chứng minh rằng $(\mathbb{R}^2, d)$ là không gian mêtric đầy đủ.
+
+<LoiGiai>
+
+**Bước 1 (dãy toạ độ là dãy Cauchy).** Cho $(x^{(n)})$, $x^{(n)} = (x^{(n)}_1, x^{(n)}_2)$, là dãy Cauchy trong $(\mathbb{R}^2, d)$. Với $i = 1, 2$:
+
+$$
+|x^{(m)}_i - x^{(n)}_i| \le \sqrt{|x^{(m)}_1 - x^{(n)}_1|^2 + |x^{(m)}_2 - x^{(n)}_2|^2} = d(x^{(m)}, x^{(n)}) .
+$$
+
+Cho $\varepsilon > 0$, có $N$ với $d(x^{(m)}, x^{(n)}) < \varepsilon$ khi $m, n \ge N$, nên $|x^{(m)}_i - x^{(n)}_i| < \varepsilon$: mỗi dãy $(x^{(n)}_i)_n$ là dãy Cauchy số thực.
+
+**Bước 2 (giới hạn từng toạ độ).** Theo tiêu chuẩn Cauchy trong $\mathbb{R}$, $x^{(n)}_i \to a_i \in \mathbb{R}$, $i = 1, 2$. Đặt $a = (a_1, a_2) \in \mathbb{R}^2$.
+
+**Bước 3 (hội tụ trong R²).** $d(x^{(n)}, a) = \sqrt{|x^{(n)}_1 - a_1|^2 + |x^{(n)}_2 - a_2|^2} \to \sqrt{0 + 0} = 0$ (hàm căn liên tục tại $0$).
+
+**Kết luận.** Mọi dãy Cauchy trong $(\mathbb{R}^2, d)$ hội tụ về một điểm của $\mathbb{R}^2$: không gian đầy đủ.
+
+</LoiGiai>

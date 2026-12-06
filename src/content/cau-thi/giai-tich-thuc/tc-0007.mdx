@@ -1,0 +1,37 @@
+---
+bai: [giai-tich-thuc/khong-gian-metric/khong-gian-metric]
+muc: thong-hieu
+nguon_noi_bo: giai-tich-thuc-de-metric-2
+---
+
+Cho $X$ là một tập hợp khác rỗng và ký hiệu $d$ là một mêtric trên $X$. Ta định nghĩa hàm số
+
+$$
+\delta: X \times X \to \mathbb{R}, \qquad (x, y) \mapsto \delta(x, y) = \ln\big(d(x, y) + 1\big) .
+$$
+
+Chứng minh rằng $\delta$ là một mêtric trên $X$.
+
+<LoiGiai>
+
+Đặt $\varphi(t) = \ln(1 + t)$ với $t \ge 0$, khi đó $\delta = \varphi \circ d$.
+
+**Bước 1 (tính chất của φ).** $\varphi(0) = 0$; $\varphi'(t) = \frac{1}{1 + t} > 0$ nên $\varphi$ tăng ngặt, do đó $\varphi(t) > 0$ khi $t > 0$. Với $a, b \ge 0$:
+
+$$
+\varphi(a) + \varphi(b) = \ln\big((1 + a)(1 + b)\big) = \ln(1 + a + b + ab) \ge \ln(1 + a + b) = \varphi(a + b) .
+$$
+
+**Bước 2 (không âm, bằng 0).** $\delta(x, y) = \varphi(d(x, y)) \ge 0$, và $\delta(x, y) = 0 \iff d(x, y) = 0 \iff x = y$ (vì $\varphi(t) = 0 \iff t = 0$).
+
+**Bước 3 (đối xứng).** $\delta(x, y) = \varphi(d(x, y)) = \varphi(d(y, x)) = \delta(y, x)$.
+
+**Bước 4 (tam giác).** Từ $d(x, z) \le d(x, y) + d(y, z)$, $\varphi$ tăng và bước 1:
+
+$$
+\delta(x, z) = \varphi(d(x, z)) \le \varphi\big(d(x, y) + d(y, z)\big) \le \varphi(d(x, y)) + \varphi(d(y, z)) = \delta(x, y) + \delta(y, z) .
+$$
+
+**Kết luận.** $\delta$ là một mêtric trên $X$.
+
+</LoiGiai>
