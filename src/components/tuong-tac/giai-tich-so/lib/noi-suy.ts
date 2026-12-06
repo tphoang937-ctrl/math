@@ -98,3 +98,25 @@ export function saiSoCucDai(f: (x: number) => number, p: (x: number) => number, 
   }
   return e;
 }
+
+const MU = ['', '', '²', '³', '⁴', '⁵', '⁶', '⁷', '⁸', '⁹'];
+const mu = (k: number) => (k < MU.length ? MU[k]! : String(k).split('').map((d) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(d)]).join(''));
+
+/** Viết a₀ + a₁x + … thành chữ kiểu Việt Nam ("2 − 2x²"), bỏ hệ số gần 0 (tương đối 1e-10). */
+export function vietDaThuc(a: number[], chuSo = 4): string {
+  const lon = Math.max(1, ...a.map(Math.abs));
+  const so = (v: number) => {
+    const s = v.toFixed(chuSo);
+    return (s.includes('.') ? s.replace(/0+$/, '').replace(/\.$/, '') : s).replace('.', ',');
+  };
+  let kq = '';
+  a.forEach((v, k) => {
+    if (Math.abs(v) < 1e-10 * lon || so(Math.abs(v)) === '0') return;
+    const tuyetDoi = Math.abs(v);
+    const heSo = k > 0 && so(tuyetDoi) === '1' ? '' : so(tuyetDoi);
+    const hang = k === 0 ? heSo : `${heSo}x${mu(k)}`;
+    if (kq === '') kq = (v < 0 ? '−' : '') + hang;
+    else kq += (v < 0 ? ' − ' : ' + ') + hang;
+  });
+  return kq === '' ? '0' : kq;
+}
