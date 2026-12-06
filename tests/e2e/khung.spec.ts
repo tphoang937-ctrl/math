@@ -13,6 +13,12 @@ const SAMPLES = [
   'bai/xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc/',
 ];
 
+/** Chờ đảo Preact (astro-island) trong vùng chứa được hydrate xong (mất thuộc tính ssr). */
+async function hydrated(scope: ReturnType<Page['locator']>) {
+  await scope.scrollIntoViewIfNeeded();
+  await expect(scope.locator('astro-island[ssr]')).toHaveCount(0);
+}
+
 function trackErrors(page: Page) {
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
@@ -73,7 +79,7 @@ for (const path of SAMPLES) {
 test('giới hạn hàm số: kéo điểm bằng bàn phím làm đổi f(x); ε–δ gợi ý δ thì đạt', async ({ page }) => {
   await page.goto(LESSON);
   const demo = page.locator('[data-thanh-phan="GioiHanHamSo"]').first();
-  await demo.scrollIntoViewIfNeeded();
+  await hydrated(demo);
   const row = demo.locator('tr', { hasText: 'Bên phải' });
   const before = await row.textContent();
   const pt = demo.getByRole('slider', { name: 'Điểm x bên phải a' });
@@ -82,7 +88,7 @@ test('giới hạn hàm số: kéo điểm bằng bàn phím làm đổi f(x); �
   await expect(row).not.toHaveText(before!);
 
   const ed = page.locator('[data-thanh-phan="EpsilonDelta"]').first();
-  await ed.scrollIntoViewIfNeeded();
+  await hydrated(ed);
   await ed.getByRole('button', { name: 'Gợi ý δ' }).click();
   await expect(ed.getByText(/đạt yêu cầu/)).toBeVisible();
 });
@@ -97,6 +103,7 @@ test('bài tập: bật/tắt lời giải, chấm đáp số, ghi tiến độ,
   await expect(ex.locator('.than-loi-giai')).toBeHidden();
 
   const auto = page.locator('.bai-tap:has([data-cham-tu-dong] input)').first();
+  await hydrated(auto);
   await auto.locator('input').fill('999');
   await auto.getByRole('button', { name: 'Kiểm tra' }).click();
   await expect(auto.getByRole('status')).toContainText('Chưa đúng');
@@ -134,7 +141,7 @@ test('bài chưa viết hiển thị trang khung', async ({ page }) => {
 test('đại số tuyến tính: sửa ma trận làm đổi định thức', async ({ page }) => {
   await page.goto('bai/dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d/');
   const demo = page.locator('[data-thanh-phan="BienDoiTuyenTinh"]').first();
-  await demo.scrollIntoViewIfNeeded();
+  await hydrated(demo);
   await demo.getByLabel('Ma trận mẫu').selectOption('co-gian');
   await expect(demo.locator('tr', { hasText: 'det A' })).toContainText('1 – diện tích nhân với 1');
   await demo.getByLabel('a₁₁').fill('3');

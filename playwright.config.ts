@@ -13,7 +13,7 @@ export default defineConfig({
     viewport: { width: 1280, height: 900 },
   },
   webServer: {
-    command: `npx astro preview --port ${PORT}`,
+    command: `npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/math/`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

@@ -95,7 +95,7 @@ const taiLieu = defineCollection({
     loai: z.enum(['giao-trinh', 'bai-giang', 'sach', 'bai-tap', 'de-thi', 'khac']),
     /** chu-du-an: file của chính chủ dự án (được ghi liên kết); chia-se: thư viện người khác chia sẻ (chỉ ghi tên) */
     so_huu: z.enum(['chu-du-an', 'chia-se']),
-    lien_ket: z.string().url().optional(),
+    lien_ket: z.url().optional(),
     duong_dan_drive: z.string().optional(),
     trang_thai: z.enum(['da-xac-minh', 'chua-xac-minh', 'giu-cho']),
     ghi_chu: z.string().optional(),
