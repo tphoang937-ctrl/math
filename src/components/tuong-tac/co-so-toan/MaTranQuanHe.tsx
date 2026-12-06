@@ -52,7 +52,7 @@ function DoThi({ X, M }: { X: number[]; M: MaTran }) {
   });
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
   return (
-    <svg class="cst-do-thi-qh" viewBox="0 0 220 220" role="img" aria-label="Đồ thị có hướng của quan hệ">
+    <svg class="cst-do-thi-qh" viewBox="-14 -14 248 248" role="img" aria-label="Đồ thị có hướng của quan hệ">
       <defs>
         <marker id={`${id}-mt`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" class="cst-dau-mui" />
