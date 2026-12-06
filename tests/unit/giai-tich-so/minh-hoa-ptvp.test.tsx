@@ -67,4 +67,18 @@ describe('MienOnDinh', () => {
     expect(q(container, 'trang-thai-rk4')).toMatch(/bùng nổ|mất ổn định/i);
     expect(q(container, 'trang-thai-euler-an')).toMatch(/ổn định/i);
   });
+
+  it('tại biên hλ = −2, Euler hiện cho yₙ = (−1)ⁿ: dao động không tắt, không được báo "tắt dần"', () => {
+    // λ = −10, h = 0,2: 10·0,2 trong dấu phẩy động có thể lệch 1 ulp khỏi −2.
+    for (const [lam, h] of [
+      [-4, 0.5],
+      [-10, 0.2],
+    ] as const) {
+      const { container } = render(<MienOnDinh lambda={lam} h={h} />);
+      const tt = q(container, 'trang-thai-euler');
+      expect(tt).not.toMatch(/tắt dần/i);
+      expect(tt).toMatch(/biên/i);
+      cleanup();
+    }
+  });
 });
