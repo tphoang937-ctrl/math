@@ -1,0 +1,453 @@
+---
+mo_ta: Cơ sở là hệ vừa sinh ra không gian vừa độc lập; mọi cơ sở có cùng số phần tử (số chiều); toạ độ của vectơ theo một cơ sở, ma trận chuyển cơ sở và công thức đổi toạ độ.
+thoi_luong: 75
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 3, mục 3.1.3–3.1.5 (cơ sở và số chiều; tính chất của cơ sở; toạ độ, công thức đổi toạ độ)"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 3, §3.5 Dimensions of the four subspaces (phần basis and dimension)"
+cap_nhat: 2026-12-06
+---
+
+import ToaDoTheoCoSo from '../../../../components/tuong-tac/dai-so-tuyen-tinh/ToaDoTheoCoSo.astro';
+import KhongGianSinh3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhongGianSinh3D.astro';
+
+## Trực giác
+
+Muốn chỉ đường tới một điểm trong mặt phẳng, ta cần một **hệ toạ độ**: hai hướng gốc và mỗi điểm được mô tả bằng hai con số "đi bao nhiêu theo hướng thứ nhất, bao nhiêu theo hướng thứ hai". Hai hướng ấy phải
+
+- **đủ**: đi theo chúng tới được mọi điểm (hệ sinh);
+- **không thừa**: không hướng nào là tổ hợp của hướng kia, nếu không một điểm sẽ có nhiều cách mô tả (độc lập).
+
+Một hệ vừa đủ vừa không thừa là một **cơ sở**. Không gian có thể có rất nhiều cơ sở, nhưng điều đáng ngạc nhiên là chúng **luôn có cùng số vectơ**. Con số đó là **số chiều**: số "bậc tự do" thật sự của không gian.
+
+Cùng một vectơ, đổi cơ sở thì đổi bộ toạ độ. Đây là việc làm thường xuyên trong khoa học dữ liệu: phân tích thành phần chính (PCA) chính là chọn một cơ sở mới, theo các hướng dữ liệu biến thiên nhiều nhất, rồi viết lại mọi điểm dữ liệu theo toạ độ mới. Muốn đổi qua lại giữa hai cơ sở ta dùng **ma trận chuyển cơ sở**.
+
+## Minh hoạ tương tác
+
+Kéo $b_1$, $b_2$ để chọn cơ sở và kéo $x$. Lưới nghiêng là "giấy kẻ ô" của cơ sở $B$: đếm số bước theo $b_1$ rồi theo $b_2$ để đi từ gốc tới đầu $x$, đó là $[x]_B$. Kéo $b_2$ về cùng phương với $b_1$: lưới sụp thành các đường song song và $B$ không còn là cơ sở.
+
+<ToaDoTheoCoSo b1={[2, 1]} b2={[-1, 1]} x={[3, 3]} />
+
+Trong $\mathbb{R}^3$: ba vectơ là cơ sở khi và chỉ khi chúng không đồng phẳng. Nạp hệ "Ba vectơ độc lập" rồi "Ba vectơ đồng phẳng" để so sánh; bớt xuống còn hai vectơ thì dù độc lập, chúng cũng chỉ sinh ra một mặt phẳng.
+
+<KhongGianSinh3D he={[[1, 1, 0], [0, 1, 1], [1, 0, 1]]} tieuDe="Ba vectơ có phải cơ sở của ℝ³ không?" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="cơ sở">
+
+Hệ hữu hạn **có thứ tự** $B = (b_1, \ldots, b_n)$ của không gian vectơ $V$ gọi là một **cơ sở** của $V$ nếu $B$ vừa là hệ sinh của $V$ vừa độc lập tuyến tính.
+
+</DinhNghia>
+
+<DinhLy tieu_de="biểu diễn duy nhất">
+
+$B = (b_1, \ldots, b_n)$ là cơ sở của $V$ khi và chỉ khi mọi $x \in V$ viết được **duy nhất** dưới dạng $x = c_1b_1 + \cdots + c_nb_n$.
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) $B$ sinh $V$ nên có ít nhất một cách viết. Nếu $x = \sum c_ib_i = \sum d_ib_i$ thì $\sum (c_i - d_i)b_i = 0$; $B$ độc lập nên $c_i = d_i$ với mọi $i$.
+($\Leftarrow$) Có cách viết với mọi $x$ nên $B$ sinh $V$. Vectơ $0$ có cách viết tầm thường $0 = \sum 0 \cdot b_i$; vì cách viết là duy nhất, $\sum c_ib_i = 0$ kéo theo mọi $c_i = 0$: $B$ độc lập. $\square$
+
+### Cơ sở chính tắc
+
+- $\mathbb{K}^n$: $e_1 = (1, 0, \ldots, 0)$, $e_2 = (0, 1, 0, \ldots, 0)$, …, $e_n = (0, \ldots, 0, 1)$; và $(x_1, \ldots, x_n) = x_1e_1 + \cdots + x_ne_n$.
+- $\mathbb{R}_n[x]$: $(1, x, x^2, \ldots, x^n)$, gồm $n + 1$ vectơ.
+- $M_{m \times n}(\mathbb{R})$: các ma trận $E_{ij}$ có phần tử $(i, j)$ bằng $1$, còn lại bằng $0$; gồm $mn$ vectơ.
+
+<DinhLy tieu_de="bổ đề thay thế">
+
+Nếu $V$ có một hệ sinh gồm $m$ vectơ thì mọi hệ độc lập tuyến tính trong $V$ có **không quá** $m$ vectơ.
+
+</DinhLy>
+
+*Chứng minh.* Giả sử $V = \operatorname{span}\{v_1, \ldots, v_m\}$ và $w_1, \ldots, w_k \in V$ với $k > m$; ta chỉ ra $\{w_j\}$ phụ thuộc. Mỗi $w_j$ là tổ hợp của các $v_i$: $w_j = \sum_{i=1}^{m} a_{ij}v_i$. Hệ thuần nhất $\sum_{j=1}^{k} a_{ij}c_j = 0$ ($i = 1, \ldots, m$) có $m$ phương trình và $k > m$ ẩn nên có nghiệm $(c_1, \ldots, c_k)$ không tầm thường. Khi đó
+
+$$
+\sum_{j=1}^{k} c_jw_j = \sum_{j=1}^{k} c_j \sum_{i=1}^{m} a_{ij}v_i = \sum_{i=1}^{m} \Big(\sum_{j=1}^{k} a_{ij}c_j\Big) v_i = \sum_{i=1}^{m} 0 \cdot v_i = 0,
+$$
+
+một tổ hợp không tầm thường bằng $0$. $\square$
+
+<DinhLy tieu_de="số chiều">
+
+Nếu $V$ có một cơ sở gồm $n$ vectơ thì **mọi** cơ sở của $V$ đều có đúng $n$ vectơ. Số $n$ gọi là **số chiều** của $V$, ký hiệu $\dim V$. Quy ước $\dim\{0\} = 0$. Không gian có cơ sở hữu hạn gọi là **hữu hạn chiều**.
+
+</DinhLy>
+
+*Chứng minh.* Cho $B$ ($n$ vectơ) và $B'$ ($n'$ vectơ) là hai cơ sở. $B$ sinh $V$, $B'$ độc lập nên $n' \le n$ theo bổ đề thay thế; đổi vai trò được $n \le n'$. $\square$
+
+Từ các cơ sở chính tắc: $\dim \mathbb{K}^n = n$, $\dim \mathbb{R}_n[x] = n + 1$, $\dim M_{m \times n}(\mathbb{R}) = mn$. Không gian mọi đa thức $\mathbb{R}[x]$ và không gian hàm $F(\mathbb{R})$ không hữu hạn chiều (hệ $1, x, \ldots, x^N$ độc lập với mọi $N$).
+
+<DinhLy tieu_de="tính chất của cơ sở">
+
+Cho $\dim V = n \ge 1$.
+
+1. Mọi hệ độc lập có không quá $n$ vectơ; mọi hệ sinh có ít nhất $n$ vectơ.
+2. Một hệ gồm **đúng $n$ vectơ** là cơ sở $\iff$ nó độc lập $\iff$ nó là hệ sinh. (Chỉ cần kiểm tra một trong hai điều kiện.)
+3. Mọi hệ độc lập bổ sung được thành một cơ sở; mọi hệ sinh chứa một cơ sở.
+4. Nếu $W$ là không gian con của $V$ thì $\dim W \le n$, và $\dim W = n \iff W = V$.
+
+</DinhLy>
+
+*Chứng minh (3) và (2).* Bổ sung: nếu hệ độc lập $S$ chưa sinh $V$, chọn $v \notin \operatorname{span} S$ thì $S \cup \{v\}$ vẫn độc lập (bài tập 9 bài trước). Lặp lại; theo (1), quá trình dừng sau không quá $n$ bước, lúc đó $S$ là hệ sinh độc lập. Rút gọn: nếu hệ sinh $S$ phụ thuộc thì có một vectơ là tổ hợp của các vectơ còn lại, bỏ nó đi $\operatorname{span}$ không đổi; lặp tới khi độc lập.
+(2): $n$ vectơ độc lập bổ sung được thành cơ sở, cơ sở có đúng $n$ vectơ nên không cần bổ sung gì: chính nó là cơ sở. $n$ vectơ sinh $V$ chứa một cơ sở có $n$ vectơ, tức chính nó. (4) tương tự: một cơ sở của $W$ là hệ độc lập trong $V$. $\square$
+
+<HeQua tieu_de="cơ sở của Kⁿ">
+
+$n$ vectơ $b_1, \ldots, b_n \in \mathbb{K}^n$ là cơ sở của $\mathbb{K}^n$ $\iff \det(b_1 \ \cdots \ b_n) \ne 0$.
+
+</HeQua>
+
+### Toạ độ
+
+<DinhNghia tieu_de="toạ độ theo một cơ sở">
+
+Cho $B = (b_1, \ldots, b_n)$ là cơ sở của $V$. Nếu $x = c_1b_1 + \cdots + c_nb_n$ thì bộ số $(c_1, \ldots, c_n)$ gọi là **toạ độ** của $x$ đối với cơ sở $B$, viết thành cột:
+
+$$
+[x]_B = \begin{pmatrix} c_1 \\ \vdots \\ c_n \end{pmatrix}.
+$$
+
+</DinhNghia>
+
+Toạ độ phụ thuộc vào **cả thứ tự** của các vectơ trong cơ sở. Phép lấy toạ độ tuyến tính: $[x + y]_B = [x]_B + [y]_B$ và $[kx]_B = k[x]_B$. Vì vậy mọi câu hỏi về tổ hợp tuyến tính, độc lập, cơ sở trong $V$ (đa thức, ma trận…) chuyển được thành câu hỏi tương ứng về các cột toạ độ trong $\mathbb{K}^n$: hệ $\{v_1, \ldots, v_k\}$ độc lập trong $V$ $\iff$ hệ $\{[v_1]_B, \ldots, [v_k]_B\}$ độc lập trong $\mathbb{K}^n$.
+
+<DinhNghia tieu_de="ma trận chuyển cơ sở">
+
+Cho hai cơ sở $B = (b_1, \ldots, b_n)$ (cũ) và $B' = (b'_1, \ldots, b'_n)$ (mới) của $V$. Ma trận vuông cấp $n$
+
+$$
+P_{B \to B'} = \big( [b'_1]_B \ \ [b'_2]_B \ \cdots \ [b'_n]_B \big),
+$$
+
+có **cột thứ $j$ là toạ độ của vectơ mới $b'_j$ theo cơ sở cũ $B$**, gọi là ma trận chuyển từ cơ sở $B$ sang cơ sở $B'$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức đổi toạ độ">
+
+Với $P = P_{B \to B'}$ và mọi $x \in V$:
+
+$$
+[x]_B = P\,[x]_{B'}, \qquad [x]_{B'} = P^{-1}[x]_B.
+$$
+
+$P$ luôn khả nghịch và $P^{-1} = P_{B' \to B}$.
+
+</DinhLy>
+
+*Chứng minh.* Nếu $[x]_{B'} = (c_1, \ldots, c_n)^T$ thì $x = \sum_j c_jb'_j$. Lấy toạ độ theo $B$ (phép lấy toạ độ tuyến tính): $[x]_B = \sum_j c_j[b'_j]_B = P\,[x]_{B'}$. Nếu $P y = 0$ thì vectơ $\sum y_jb'_j$ có toạ độ theo $B$ bằng $0$, nên bằng $0$, nên $y = 0$ do $B'$ độc lập; vậy $P$ khả nghịch. $\square$
+
+Trường hợp hay gặp nhất: $V = \mathbb{K}^n$, $B = E$ là cơ sở chính tắc. Khi đó $[v]_E = v$ nên $P_{E \to B'} = (b'_1 \ \cdots \ b'_n)$ chỉ là ma trận có **các vectơ của $B'$ làm cột**, và $[x]_{B'} = P^{-1}x$: tìm toạ độ chính là giải hệ $P c = x$.
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh một hệ là cơ sở và tìm toạ độ">
+
+Chứng minh $B = (b_1, b_2, b_3)$ với $b_1 = (1, 1, 0)$, $b_2 = (0, 1, 1)$, $b_3 = (1, 0, 1)$ là cơ sở của $\mathbb{R}^3$ và tìm toạ độ của $x = (2, 3, 5)$ đối với $B$.
+
+**Bước 1.** Ba vectơ trong $\mathbb{R}^3$ (đúng bằng số chiều), nên chỉ cần độc lập:
+
+$$
+\begin{vmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{vmatrix} = 1(1 - 0) - 0 + 1(1 - 0) = 2 \ne 0.
+$$
+
+**Bước 2.** Tìm $c$ với $c_1b_1 + c_2b_2 + c_3b_3 = x$: $c_1 + c_3 = 2$, $c_1 + c_2 = 3$, $c_2 + c_3 = 5$. Cộng ba phương trình: $c_1 + c_2 + c_3 = 5$. Trừ lần lượt: $c_2 = 3$, $c_3 = 2$, $c_1 = 0$.
+
+**Kết luận.** $[x]_B = (0, 3, 2)^T$. Kiểm tra: $3(0, 1, 1) + 2(1, 0, 1) = (2, 3, 5)$.
+
+</ViDu>
+
+<ViDu tieu_de="toạ độ của một đa thức">
+
+Trong $\mathbb{R}_2[x]$, chứng minh $B = (1,\ 1 + x,\ 1 + x + x^2)$ là cơ sở và tìm $[p]_B$ với $p = 3 - 2x + x^2$.
+
+**Bước 1.** $\dim \mathbb{R}_2[x] = 3$, $B$ có 3 vectơ. Toạ độ của chúng theo cơ sở chính tắc $(1, x, x^2)$ là các cột của ma trận tam giác trên $\begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}$, định thức $1 \ne 0$: $B$ độc lập, nên là cơ sở.
+
+**Bước 2.** $p = c_1 + c_2(1 + x) + c_3(1 + x + x^2) = (c_1 + c_2 + c_3) + (c_2 + c_3)x + c_3x^2$. Đồng nhất hệ số: $c_3 = 1$; $c_2 + c_3 = -2 \Rightarrow c_2 = -3$; $c_1 + c_2 + c_3 = 3 \Rightarrow c_1 = 5$.
+
+**Kết luận.** $[p]_B = (5, -3, 1)^T$. Kiểm tra: $5 - 3(1 + x) + (1 + x + x^2) = 3 - 2x + x^2$.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận chuyển cơ sở trong ℝ²">
+
+Trong $\mathbb{R}^2$ cho $B = (b_1, b_2)$ với $b_1 = (1, 0)$, $b_2 = (1, 1)$ và $B' = (b'_1, b'_2)$ với $b'_1 = (1, 2)$, $b'_2 = (3, 1)$. Tìm $P_{B \to B'}$ và kiểm tra công thức đổi toạ độ với $x = b'_1 + b'_2$.
+
+**Bước 1 (cột 1).** $b'_1 = (1, 2) = a(1, 0) + b(1, 1)$: $b = 2$, $a + b = 1 \Rightarrow a = -1$. Vậy $[b'_1]_B = (-1, 2)^T$.
+
+**Bước 2 (cột 2).** $b'_2 = (3, 1)$: $b = 1$, $a = 2$. Vậy $[b'_2]_B = (2, 1)^T$, và
+
+$$
+P_{B \to B'} = \begin{pmatrix} -1 & 2 \\ 2 & 1 \end{pmatrix}.
+$$
+
+**Bước 3 (kiểm tra).** $x = b'_1 + b'_2 = (4, 3)$ có $[x]_{B'} = (1, 1)^T$. Công thức cho $[x]_B = P(1, 1)^T = (1, 3)^T$. Trực tiếp: $1 \cdot (1, 0) + 3 \cdot (1, 1) = (4, 3)$. Khớp.
+
+**Cách nhanh.** Với $E$ là cơ sở chính tắc: $P_{B \to B'} = P_{B \to E}\,P_{E \to B'} = (b_1 \ b_2)^{-1}(b'_1 \ b'_2)$.
+
+</ViDu>
+
+<ViDu tieu_de="bổ sung một hệ độc lập thành cơ sở">
+
+Bổ sung hệ $\{u_1 = (1, 2, 1),\ u_2 = (2, 4, 3)\}$ thành một cơ sở của $\mathbb{R}^3$.
+
+**Bước 1.** $u_1, u_2$ không tỉ lệ nên độc lập. $\dim \mathbb{R}^3 = 3$: cần thêm đúng một vectơ nằm ngoài $\operatorname{span}\{u_1, u_2\}$.
+
+**Bước 2.** Thử các vectơ chính tắc. Với $e_1 = (1, 0, 0)$, khai triển theo hàng 3:
+
+$$
+\begin{vmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 1 & 0 & 0 \end{vmatrix} = 1 \cdot \begin{vmatrix} 2 & 1 \\ 4 & 3 \end{vmatrix} = 2 \ne 0.
+$$
+
+**Kết luận.** $(u_1, u_2, e_1)$ là một cơ sở. (Với $e_2$: định thức $\begin{vmatrix} 1 & 2 & 1 \\ 2 & 4 & 3 \\ 0 & 1 & 0 \end{vmatrix} = -1 \ne 0$, cũng được; cách bổ sung không duy nhất.)
+
+</ViDu>
+
+<ViDu tieu_de="số chiều của không gian ma trận đối xứng">
+
+Tìm một cơ sở và số chiều của $W = \{A \in M_2(\mathbb{R}) : A^T = A\}$.
+
+**Bước 1.** $A = \begin{pmatrix} a & b \\ b & d \end{pmatrix} = a\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + b\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} + d\begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix}$, nên ba ma trận này sinh ra $W$.
+
+**Bước 2.** Tổ hợp trên bằng ma trận không khi và chỉ khi $a = b = d = 0$: ba ma trận độc lập.
+
+**Kết luận.** Chúng là một cơ sở, $\dim W = 3$. (Tổng quát: ma trận đối xứng cấp $n$ có $\tfrac{n(n + 1)}{2}$ phần tử "tự do" trên và dưới đường chéo tính một lần.)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Số chiều của $\mathbb{R}_3[x]$ (đa thức hệ số thực, bậc không quá 3) bằng bao nhiêu?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Cơ sở chính tắc của $\mathbb{R}_3[x]$ là $(1, x, x^2, x^3)$: mọi đa thức bậc $\le 3$ viết duy nhất dưới dạng $a_0 + a_1x + a_2x^2 + a_3x^3$.
+
+**Bước 2.** Cơ sở có 4 vectơ nên $\dim \mathbb{R}_3[x] = 4$ (không phải 3: đừng quên hằng số $1$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hệ nào là một cơ sở của $\mathbb{R}^2$?
+
+<TracNghiem lua_chon={["((1, 2), (2, 4))", "((1, 0), (0, 1), (1, 1))", "((1, 1), (1, −1))", "((0, 0), (1, 0))"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Cơ sở của $\mathbb{R}^2$ phải có đúng 2 vectơ: loại hệ thứ hai (3 vectơ, phụ thuộc).
+
+**Bước 2.** $((1, 2), (2, 4))$ tỉ lệ; $((0, 0), (1, 0))$ chứa vectơ không: đều phụ thuộc.
+
+**Bước 3.** $\begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2 \ne 0$: hệ thứ ba độc lập, có 2 vectơ, nên là cơ sở.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm toạ độ của $x = (1, 2, 3)$ đối với cơ sở $B = ((1, 0, 0), (1, 1, 0), (1, 1, 1))$. Nhập toạ độ thứ nhất.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $c_1(1, 0, 0) + c_2(1, 1, 0) + c_3(1, 1, 1) = (c_1 + c_2 + c_3,\ c_2 + c_3,\ c_3) = (1, 2, 3)$.
+
+**Bước 2.** Giải từ dưới lên: $c_3 = 3$; $c_2 = 2 - 3 = -1$; $c_1 = 1 - (-1) - 3 = -1$.
+
+**Kết luận.** $[x]_B = (-1, -1, 3)^T$. Kiểm tra: $-(1, 0, 0) - (1, 1, 0) + 3(1, 1, 1) = (1, 2, 3)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với giá trị thực nào của $m$ thì hệ $((1, m, 0), (0, 1, m), (m, 0, 1))$ **không** là cơ sở của $\mathbb{R}^3$?
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Ba vectơ trong $\mathbb{R}^3$ là cơ sở $\iff$ định thức khác $0$. Khai triển theo hàng 1:
+
+$$
+\begin{vmatrix} 1 & m & 0 \\ 0 & 1 & m \\ m & 0 & 1 \end{vmatrix} = 1(1 - 0) - m(0 - m^2) + 0 = 1 + m^3.
+$$
+
+**Bước 2.** $1 + m^3 = (m + 1)(m^2 - m + 1)$, và $m^2 - m + 1 = (m - \tfrac12)^2 + \tfrac34 > 0$. Định thức bằng $0 \iff m = -1$.
+
+**Kết luận.** Chỉ khi $m = -1$ hệ không là cơ sở.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm số chiều của $W = \{(b + c,\ b,\ c,\ 2c) : b, c \in \mathbb{R}\} \subseteq \mathbb{R}^4$ và chỉ ra một cơ sở.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $(b + c, b, c, 2c) = b(1, 1, 0, 0) + c(1, 0, 1, 2)$, nên $W = \operatorname{span}\{(1, 1, 0, 0), (1, 0, 1, 2)\}$.
+
+**Bước 2.** Hai vectơ không tỉ lệ (toạ độ thứ ba của vectơ đầu là $0$, của vectơ sau là $1$) nên độc lập.
+
+**Kết luận.** $((1, 1, 0, 0), (1, 0, 1, 2))$ là một cơ sở, $\dim W = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong $\mathbb{R}^2$ cho $B = ((1, 1), (1, 2))$ và $B' = ((2, 3), (3, 5))$. Tìm ma trận chuyển $P_{B \to B'}$ rồi tìm $[x]_B$, biết $[x]_{B'} = (2, -1)^T$.
+
+<LoiGiai>
+
+**Bước 1.** $(2, 3) = a(1, 1) + b(1, 2)$: $a + b = 2$, $a + 2b = 3$, nên $b = 1$, $a = 1$. $(3, 5)$: $a + b = 3$, $a + 2b = 5$, nên $b = 2$, $a = 1$.
+
+**Bước 2.** $P_{B \to B'} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}$ (cột là toạ độ của vectơ mới theo cơ sở cũ).
+
+**Bước 3.** $[x]_B = P[x]_{B'} = \begin{pmatrix} 1 & 1 \\ 1 & 2 \end{pmatrix}\begin{pmatrix} 2 \\ -1 \end{pmatrix} = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$.
+
+**Kiểm tra.** Từ $[x]_{B'}$: $x = 2(2, 3) - (3, 5) = (1, 1)$. Từ $[x]_B$: $x = 1 \cdot (1, 1) + 0 \cdot (1, 2) = (1, 1)$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trong $\mathbb{R}_2[x]$ cho $B = (1 + x,\ 1 - x,\ x^2)$.
+
+a) Chứng minh $B$ là cơ sở. b) Viết ma trận chuyển từ cơ sở chính tắc $E = (1, x, x^2)$ sang $B$. c) Tìm $[p]_B$ với $p = 2 + 4x - x^2$.
+
+<LoiGiai>
+
+**Bước 1 (b trước).** Toạ độ theo $E$: $1 + x \mapsto (1, 1, 0)$, $1 - x \mapsto (1, -1, 0)$, $x^2 \mapsto (0, 0, 1)$. Vậy $P_{E \to B} = \begin{pmatrix} 1 & 1 & 0 \\ 1 & -1 & 0 \\ 0 & 0 & 1 \end{pmatrix}$.
+
+**Bước 2 (a).** $\det P = 1 \cdot \begin{vmatrix} 1 & 1 \\ 1 & -1 \end{vmatrix} = -2 \ne 0$ (khai triển theo hàng 3), nên ba toạ độ độc lập, $B$ độc lập; có $3 = \dim \mathbb{R}_2[x]$ vectơ nên là cơ sở.
+
+**Bước 3 (c).** $[p]_B = P^{-1}[p]_E$, tức giải $c_1(1 + x) + c_2(1 - x) + c_3x^2 = 2 + 4x - x^2$: $c_1 + c_2 = 2$, $c_1 - c_2 = 4$, $c_3 = -1$. Được $c_1 = 3$, $c_2 = -1$.
+
+**Kết luận.** $[p]_B = (3, -1, -1)^T$. Kiểm tra: $3 + 3x - 1 + x - x^2 = 2 + 4x - x^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một ma trận vuông $A$ gọi là phản đối xứng nếu $A^T = -A$. Tìm số chiều và một cơ sở của không gian các ma trận phản đối xứng cấp 3.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $A^T = -A$ cho $a_{ii} = -a_{ii}$ nên $a_{ii} = 0$, và $a_{ji} = -a_{ij}$. Vậy
+
+$$
+A = \begin{pmatrix} 0 & a & b \\ -a & 0 & c \\ -b & -c & 0 \end{pmatrix} = aF_1 + bF_2 + cF_3,
+$$
+
+với $F_1 = E_{12} - E_{21}$, $F_2 = E_{13} - E_{31}$, $F_3 = E_{23} - E_{32}$.
+
+**Bước 2.** $aF_1 + bF_2 + cF_3 = O$ thì đọc các phần tử $(1, 2)$, $(1, 3)$, $(2, 3)$ được $a = b = c = 0$: ba ma trận độc lập.
+
+**Kết luận.** $(F_1, F_2, F_3)$ là một cơ sở, số chiều bằng $3$ (tổng quát: $\tfrac{n(n - 1)}{2}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $B = (b_1, \ldots, b_n)$ là một cơ sở của $V$. Chứng minh $B' = (b_1,\ b_1 + b_2,\ \ldots,\ b_1 + b_2 + \cdots + b_n)$ cũng là cơ sở, tìm $P_{B \to B'}$ và $P_{B' \to B}$.
+
+<LoiGiai>
+
+**Bước 1 (ma trận chuyển).** Vectơ thứ $j$ của $B'$ là $b_1 + \cdots + b_j$, có toạ độ theo $B$ là $(1, \ldots, 1, 0, \ldots, 0)^T$ ($j$ số 1). Vậy $P = P_{B \to B'}$ là ma trận tam giác trên có mọi phần tử trên và trên đường chéo bằng $1$.
+
+**Bước 2 ($B'$ là cơ sở).** $\det P = 1 \ne 0$, nên các cột toạ độ độc lập, do đó $B'$ độc lập; $B'$ có $n = \dim V$ vectơ nên là cơ sở.
+
+**Bước 3 ($P_{B' \to B} = P^{-1}$).** Đặt $s_j = b_1 + \cdots + b_j$ ($s_0 = 0$). Khi đó $b_1 = s_1$ và $b_j = s_j - s_{j-1}$ với $j \ge 2$. Vậy $P^{-1}$ có $1$ trên đường chéo, $-1$ ngay trên đường chéo (vị trí $(j-1, j)$), còn lại $0$. Với $n = 3$:
+
+$$
+P = \begin{pmatrix} 1 & 1 & 1 \\ 0 & 1 & 1 \\ 0 & 0 & 1 \end{pmatrix}, \qquad P^{-1} = \begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ 0 & 0 & 1 \end{pmatrix},
+$$
+
+và có thể kiểm tra $PP^{-1} = I$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Trong $\mathbb{R}_2[x]$ xét ba **đa thức nội suy Lagrange** tại các nút $0, 1, 2$:
+
+$$
+L_0 = \tfrac12(x - 1)(x - 2),\quad L_1 = -x(x - 2),\quad L_2 = \tfrac12 x(x - 1).
+$$
+
+a) Tính $L_i(j)$ với $i, j \in \{0, 1, 2\}$. b) Chứng minh $(L_0, L_1, L_2)$ là cơ sở. c) Chứng minh mọi $p \in \mathbb{R}_2[x]$ có toạ độ $[p] = (p(0), p(1), p(2))^T$, và kiểm tra với $p = x^2 - 3x + 5$.
+
+<LoiGiai>
+
+**Bước 1 (a).** $L_0(0) = \tfrac12(-1)(-2) = 1$, $L_0(1) = L_0(2) = 0$; $L_1(1) = -1 \cdot (-1) = 1$, $L_1(0) = L_1(2) = 0$; $L_2(2) = \tfrac12 \cdot 2 \cdot 1 = 1$, $L_2(0) = L_2(1) = 0$. Tóm lại $L_i(j) = 1$ nếu $i = j$, bằng $0$ nếu $i \ne j$.
+
+**Bước 2 (b).** Nếu $c_0L_0 + c_1L_1 + c_2L_2 = 0$ (đa thức không), thay $x = j$: vế trái bằng $c_j$, nên $c_j = 0$ với $j = 0, 1, 2$. Hệ độc lập, có $3 = \dim \mathbb{R}_2[x]$ vectơ nên là cơ sở.
+
+**Bước 3 (c).** Viết $p = c_0L_0 + c_1L_1 + c_2L_2$ rồi thay $x = j$: $p(j) = c_j$. Vậy toạ độ là $(p(0), p(1), p(2))$.
+
+**Bước 4 (kiểm tra).** $p(0) = 5$, $p(1) = 3$, $p(2) = 3$. Khai triển: $L_0 = \tfrac12x^2 - \tfrac32x + 1$, $L_1 = -x^2 + 2x$, $L_2 = \tfrac12x^2 - \tfrac12x$. Hệ số $x^2$ của $5L_0 + 3L_1 + 3L_2$: $\tfrac52 - 3 + \tfrac32 = 1$; hệ số $x$: $-\tfrac{15}{2} + 6 - \tfrac32 = -3$; hệ số tự do: $5$. Đúng là $x^2 - 3x + 5$.
+
+**Ý nghĩa.** Một đa thức bậc $\le 2$ được xác định hoàn toàn bởi ba giá trị tại ba nút: đây là nền tảng của nội suy (môn Giải tích số).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đặt toạ độ của cơ sở cũ theo cơ sở mới vào ma trận chuyển">
+
+Cột thứ $j$ của $P_{B \to B'}$ là toạ độ của vectơ **mới** $b'_j$ theo cơ sở **cũ** $B$. Đặt ngược sẽ được $P^{-1}$ thay vì $P$. Luôn kiểm tra lại bằng một vectơ cụ thể như trong ví dụ 3.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm chiều công thức đổi toạ độ">
+
+Công thức là $[x]_B = P_{B \to B'}[x]_{B'}$: ma trận chuyển sang cơ sở **mới** nhân với toạ độ **mới** cho toạ độ **cũ**. Muốn toạ độ mới thì phải nhân $P^{-1}$ (hoặc giải hệ).
+
+</SaiLam>
+
+<SaiLam tieu_de="dim ℝₙ[x] = n">
+
+$\mathbb{R}_n[x]$ có cơ sở $1, x, \ldots, x^n$ gồm $n + 1$ vectơ. Tương tự, $\dim M_{m \times n} = mn$ chứ không phải $m + n$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra cả hai điều kiện khi đã biết đủ số vectơ">
+
+Không sai, nhưng thừa: nếu hệ có đúng $\dim V$ vectơ thì chỉ cần kiểm tra **độc lập** (thường bằng định thức). Ngược lại, nếu số vectơ khác $\dim V$ thì kết luận ngay hệ không là cơ sở mà không cần tính.
+
+</SaiLam>

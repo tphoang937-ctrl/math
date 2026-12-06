@@ -1,0 +1,32 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 5
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2024-2025
+---
+
+Trong không gian vectơ $\mathbb{R}^3$ cho hệ vectơ
+
+$$
+\vec a_1 = (-1, 3, 1),\quad \vec a_2 = (1, -2, 1),\quad \vec a_3 = (1, -1, 2),\quad \vec a = (2, -2, 1).
+$$
+
+a) Chứng minh $B = \{\vec a_1, \vec a_2, \vec a_3\}$ là một cơ sở của $\mathbb{R}^3$.
+
+<LoiGiai>
+
+**Bước 1.** $\dim \mathbb{R}^3 = 3$ và $B$ có đúng 3 vectơ, nên $B$ là cơ sở khi và chỉ khi $B$ độc lập tuyến tính, tức định thức của ma trận có các vectơ của $B$ làm hàng khác $0$.
+
+**Bước 2.** Khai triển theo hàng 1:
+
+$$
+\begin{vmatrix} -1 & 3 & 1 \\ 1 & -2 & 1 \\ 1 & -1 & 2 \end{vmatrix}
+= -1 \cdot \begin{vmatrix} -2 & 1 \\ -1 & 2 \end{vmatrix} - 3 \cdot \begin{vmatrix} 1 & 1 \\ 1 & 2 \end{vmatrix} + 1 \cdot \begin{vmatrix} 1 & -2 \\ 1 & -1 \end{vmatrix}
+= -1 \cdot (-3) - 3 \cdot 1 + 1 \cdot 1 = 1.
+$$
+
+**Kết luận.** Định thức bằng $1 \ne 0$ nên $B$ độc lập tuyến tính; có $3 = \dim \mathbb{R}^3$ vectơ nên $B$ là một cơ sở của $\mathbb{R}^3$.
+
+</LoiGiai>

@@ -1,0 +1,46 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-vecto/co-so-khong-gian-con]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1.5
+bo_de: bo-002
+thu_tu: 5
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2023-2024
+---
+
+Tìm một cơ sở và tính số chiều của không gian con của không gian vectơ $\mathbb{R}^4$ sinh bởi hệ vectơ
+
+$$
+\vec a_1 = (2, -1, 2, 1),\quad \vec a_2 = (3, 2, -1, 4),\quad \vec a_3 = (1, 3, 6, -1),\quad \vec a_4 = (1, 3, -12, 7).
+$$
+
+<LoiGiai>
+
+Gọi $W = \operatorname{span}\{\vec a_1, \vec a_2, \vec a_3, \vec a_4\}$. Số chiều của $W$ bằng hạng của ma trận lập từ bốn vectơ.
+
+**Bước 1 (xếp các vectơ thành hàng).** Đưa $\vec a_3$ (có phần tử đầu bằng 1) lên hàng đầu:
+
+$$
+\begin{pmatrix} 1 & 3 & 6 & -1 \\ 2 & -1 & 2 & 1 \\ 3 & 2 & -1 & 4 \\ 1 & 3 & -12 & 7 \end{pmatrix}
+\xrightarrow[\substack{h_3 - 3h_1 \\ h_4 - h_1}]{h_2 - 2h_1}
+\begin{pmatrix} 1 & 3 & 6 & -1 \\ 0 & -7 & -10 & 3 \\ 0 & -7 & -19 & 7 \\ 0 & 0 & -18 & 8 \end{pmatrix}.
+$$
+
+**Bước 2.**
+
+$$
+\xrightarrow{h_3 - h_2}
+\begin{pmatrix} 1 & 3 & 6 & -1 \\ 0 & -7 & -10 & 3 \\ 0 & 0 & -9 & 4 \\ 0 & 0 & -18 & 8 \end{pmatrix}
+\xrightarrow{h_4 - 2h_3}
+\begin{pmatrix} 1 & 3 & 6 & -1 \\ 0 & -7 & -10 & 3 \\ 0 & 0 & -9 & 4 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Ma trận bậc thang có 3 hàng khác $0$, nên hạng của hệ bằng $3$.
+
+**Bước 3 (cơ sở).** Ba hàng khác $0$, $(1, 3, 6, -1)$, $(0, -7, -10, 3)$, $(0, 0, -9, 4)$, là một cơ sở của $W$. Nếu muốn cơ sở gồm chính các vectơ đã cho: ba hàng đầu của ma trận bậc thang chỉ được tạo từ $\vec a_3, \vec a_1, \vec a_2$, nên $\operatorname{span}\{\vec a_1, \vec a_2, \vec a_3\}$ có số chiều $3$; ba vectơ này độc lập, nằm trong $W$ có số chiều $3$, nên $\{\vec a_1, \vec a_2, \vec a_3\}$ cũng là một cơ sở của $W$.
+
+**Bước 4 (kiểm tra quan hệ).** Theo dõi phép biến đổi: hàng cuối là $(\vec a_4 - \vec a_3) - 2\big[(\vec a_2 - 3\vec a_3) - (\vec a_1 - 2\vec a_3)\big] = 2\vec a_1 - 2\vec a_2 + \vec a_3 + \vec a_4 = 0$, tức $\vec a_4 = -2\vec a_1 + 2\vec a_2 - \vec a_3$. Thử lại toạ độ thứ ba: $-2 \cdot 2 + 2 \cdot (-1) - 6 = -12$. Đúng.
+
+**Kết luận.** $\dim W = 3$, một cơ sở là $\{\vec a_1, \vec a_2, \vec a_3\}$.
+
+</LoiGiai>

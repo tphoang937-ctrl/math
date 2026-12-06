@@ -1,0 +1,452 @@
+---
+mo_ta: Tìm cơ sở và số chiều của không gian con sinh bởi một hệ vectơ (khử theo hàng hoặc theo cột), của không gian nghiệm (n − r ẩn tự do); hạng hàng bằng hạng cột; tổng, giao và công thức số chiều.
+thoi_luong: 75
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 3, mục 3.2.2 (không gian con sinh bởi một hệ véc-tơ) và 3.2.3 (không gian nghiệm của hệ phương trình thuần nhất)"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 3, §3.2–3.5 (nullspace, rank, the four subspaces)"
+cap_nhat: 2026-12-06
+---
+
+import KhongGianNghiem3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhongGianNghiem3D.astro';
+import KhuGauss from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhuGauss.astro';
+
+## Trực giác
+
+Một không gian con thường được cho theo một trong hai cách:
+
+- **"từ bên trong"**: sinh bởi một hệ vectơ, $W = \operatorname{span}\{v_1, \ldots, v_k\}$ (ví dụ: tập mọi đầu ra $Ax$ của một mô hình tuyến tính là span các cột của $A$);
+- **"từ bên ngoài"**: tập nghiệm của một hệ thuần nhất, $W = \{x : Ax = 0\}$ (mỗi phương trình là một ràng buộc cắt bớt không gian).
+
+Với cả hai, việc cần làm là tìm một **cơ sở**: bỏ hết vectơ thừa trong cách thứ nhất, hoặc tìm đủ "hướng tự do" trong cách thứ hai. Công cụ duy nhất vẫn là phép khử Gauss.
+
+Hai quy tắc đếm chi phối mọi thứ:
+
+- $\dim \operatorname{span}\{v_1, \ldots, v_k\}$ = **hạng** của hệ, tức số vectơ thực sự "mới";
+- $\dim\{x \in \mathbb{R}^n : Ax = 0\} = n - r(A)$: mỗi phương trình **độc lập** cắt đi đúng một chiều.
+
+## Minh hoạ tương tác
+
+Mỗi phương trình thuần nhất 3 ẩn là một mặt phẳng qua gốc; tập nghiệm (tô cam) là phần chung. Thêm phương trình và quan sát số chiều $3 - r(A)$: hai phương trình độc lập cho một đường thẳng; phương trình thứ ba là tổ hợp của hai phương trình đầu thì **không** làm tập nghiệm nhỏ thêm. Các vectơ $u_1, u_2$ là cơ sở nghiệm mà minh hoạ tìm được, mỗi vectơ ứng với một ẩn tự do.
+
+<KhongGianNghiem3D A={[[1, 1, 1], [1, -1, 0], [2, 0, 1]]} />
+
+Để tìm cơ sở của không gian sinh bởi bốn vectơ, xếp chúng thành **hàng** rồi khử. Bấm **Bước tiếp** và xem các hàng phụ thuộc lần lượt bị biến thành hàng $0$; các hàng khác $0$ còn lại là một cơ sở.
+
+<KhuGauss maTran={[[1, 2, 0, 1], [2, 4, 1, 3], [1, 2, 1, 2], [0, 0, 1, 1]]} tieuDe="Bốn vectơ của ℝ⁴ xếp thành hàng" />
+
+## Định nghĩa
+
+Với ma trận $A \in M_{m \times n}(\mathbb{R})$ có các hàng $h_1, \ldots, h_m \in \mathbb{R}^n$ và các cột $a_1, \ldots, a_n \in \mathbb{R}^m$, ta có ba không gian con gắn với $A$:
+
+<DinhNghia tieu_de="không gian hàng, không gian cột, không gian nghiệm">
+
+- **Không gian hàng** $R(A) = \operatorname{span}\{h_1, \ldots, h_m\} \subseteq \mathbb{R}^n$;
+- **Không gian cột** $C(A) = \operatorname{span}\{a_1, \ldots, a_n\} = \{Ax : x \in \mathbb{R}^n\} \subseteq \mathbb{R}^m$;
+- **Không gian nghiệm** (hạt nhân) $N(A) = \{x \in \mathbb{R}^n : Ax = 0\} \subseteq \mathbb{R}^n$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="phép biến đổi sơ cấp hàng">
+
+Nếu $A \to A'$ bằng các phép biến đổi sơ cấp trên hàng thì
+
+1. $R(A') = R(A)$: không gian hàng **không đổi**;
+2. $N(A') = N(A)$, nên mọi **quan hệ tuyến tính giữa các cột** được giữ nguyên: $\sum x_ja_j = 0 \iff \sum x_ja'_j = 0$.
+
+</DinhLy>
+
+*Chứng minh.* (1) Mỗi hàng mới là tổ hợp của các hàng cũ nên $R(A') \subseteq R(A)$; phép biến đổi sơ cấp có phép ngược cũng là phép biến đổi sơ cấp, nên $R(A) \subseteq R(A')$. (2) Hai hệ thuần nhất $Ax = 0$ và $A'x = 0$ tương đương (đó là nền tảng của phép khử Gauss), và $Ax = \sum x_ja_j$. $\square$
+
+### Cách tìm cơ sở của $\operatorname{span}\{v_1, \ldots, v_k\} \subseteq \mathbb{R}^n$
+
+<CacBuoc>
+
+<Buoc>
+
+**Cách 1: xếp hàng.** Lập ma trận có **các hàng** là $v_1, \ldots, v_k$, đưa về dạng bậc thang. Các **hàng khác 0** của ma trận bậc thang là một cơ sở của span. (Theo định lý trên, chúng sinh ra cùng không gian; các hàng khác $0$ của một ma trận bậc thang luôn độc lập vì mỗi hàng có phần tử trụ ở cột mà các hàng dưới đều bằng $0$.)
+
+</Buoc>
+
+<Buoc>
+
+**Cách 2: xếp cột.** Lập ma trận có **các cột** là $v_1, \ldots, v_k$, đưa về bậc thang. Các vectơ **ban đầu** $v_j$ ứng với các **cột có phần tử trụ** là một cơ sở. Ưu điểm: cơ sở gồm chính các vectơ đã cho, và dạng bậc thang rút gọn còn cho biết mỗi vectơ còn lại là tổ hợp nào của chúng.
+
+</Buoc>
+
+</CacBuoc>
+
+<DinhLy tieu_de="hạng hàng bằng hạng cột">
+
+Với mọi ma trận $A$:
+
+$$
+\dim R(A) = \dim C(A) = r(A).
+$$
+
+Đặc biệt $\dim \operatorname{span}\{v_1, \ldots, v_k\}$ bằng hạng của ma trận lập từ các $v_i$ (xếp hàng hay cột đều được), và $r(A) = r(A^T)$.
+
+</DinhLy>
+
+*Chứng minh.* Đưa $A$ về bậc thang $U$ có $r$ hàng khác $0$. Theo cách 1, $\dim R(A) = \dim R(U) = r$. Các cột trụ của $U$ độc lập (mỗi cột trụ có phần tử trụ ở hàng mà các cột trụ trước đều bằng $0$), mỗi cột không trụ là tổ hợp của các cột trụ đứng trước nó (giải ngược từ dạng rút gọn); quan hệ giữa các cột được giữ khi biến đổi hàng, nên các cột của $A$ ở vị trí trụ là một cơ sở của $C(A)$: $\dim C(A) = r$. $\square$
+
+<DinhLy tieu_de="số chiều và cơ sở của không gian nghiệm">
+
+Với $A \in M_{m \times n}$ có hạng $r$:
+
+$$
+\dim N(A) = n - r(A).
+$$
+
+Một cơ sở (gọi là **hệ nghiệm cơ bản**) thu được như sau: giải hệ, biểu diễn $r$ ẩn cơ sở qua $n - r$ ẩn tự do; lần lượt cho **một** ẩn tự do bằng $1$, các ẩn tự do khác bằng $0$, được $n - r$ nghiệm $u_1, \ldots, u_{n-r}$.
+
+</DinhLy>
+
+*Chứng minh.* Nghiệm tổng quát là $x = t_1u_1 + \cdots + t_{n-r}u_{n-r}$ với $t_i$ là giá trị của các ẩn tự do, nên $\{u_i\}$ sinh $N(A)$. Ở vị trí ẩn tự do thứ $i$, vectơ $u_i$ có toạ độ $1$ còn các $u_j$ khác có toạ độ $0$; do đó nếu $\sum t_iu_i = 0$ thì đọc các toạ độ đó được mọi $t_i = 0$: hệ độc lập. $\square$
+
+Hệ thức $r(A) + \dim N(A) = n$ ("hạng + số chiều nghiệm = số ẩn") sẽ trở thành **định lý số chiều** cho ánh xạ tuyến tính ở chương sau.
+
+<DinhLy tieu_de="công thức số chiều của tổng và giao">
+
+Cho $U, W$ là hai không gian con hữu hạn chiều. Khi đó $U + W = \operatorname{span}(B_U \cup B_W)$ với $B_U, B_W$ là cơ sở của $U, W$, và
+
+$$
+\dim(U + W) = \dim U + \dim W - \dim(U \cap W).
+$$
+
+Nếu $U \cap W = \{0\}$ thì tổng gọi là **tổng trực tiếp**, ký hiệu $U \oplus W$, và mỗi vectơ của $U \oplus W$ viết duy nhất thành $u + w$.
+
+</DinhLy>
+
+*Chứng minh (phác thảo).* Lấy cơ sở $(c_1, \ldots, c_k)$ của $U \cap W$, bổ sung thành cơ sở $(c_i, u_1, \ldots, u_p)$ của $U$ và $(c_i, w_1, \ldots, w_q)$ của $W$. Hệ $(c_i, u_j, w_l)$ sinh $U + W$. Nó độc lập: nếu $\sum \alpha_ic_i + \sum \beta_ju_j + \sum \gamma_lw_l = 0$ thì $\sum \gamma_lw_l = -(\ldots) \in U \cap W$, nên là tổ hợp của các $c_i$; vì $(c_i, w_l)$ độc lập, mọi $\gamma_l = 0$; khi đó $(c_i, u_j)$ độc lập cho $\alpha_i = \beta_j = 0$. Vậy $\dim(U + W) = k + p + q = (k + p) + (k + q) - k$. $\square$
+
+### Hai cách mô tả và chuyển đổi
+
+- **Phương trình → cơ sở**: giải hệ thuần nhất, lấy hệ nghiệm cơ bản.
+- **Cơ sở → phương trình**: $x \in \operatorname{span}\{v_1, \ldots, v_k\} \iff$ hệ $(v_1 \cdots v_k \mid x)$ có nghiệm. Khử Gauss với cột vế phải là $x$ chữ; mỗi hàng $(0 \cdots 0 \mid \text{biểu thức của } x)$ cho một phương trình. Nếu $\dim W = d$ trong $\mathbb{R}^n$ thì cần đúng $n - d$ phương trình độc lập.
+
+## Ví dụ
+
+<ViDu tieu_de="cơ sở của không gian sinh: hai cách">
+
+Tìm một cơ sở và số chiều của $W = \operatorname{span}\{v_1, v_2, v_3, v_4\} \subseteq \mathbb{R}^4$ với $v_1 = (1, 2, 0, 1)$, $v_2 = (2, 4, 1, 3)$, $v_3 = (1, 2, 1, 2)$, $v_4 = (0, 0, 1, 1)$.
+
+**Cách 1 (xếp hàng).**
+
+$$
+\begin{pmatrix} 1 & 2 & 0 & 1 \\ 2 & 4 & 1 & 3 \\ 1 & 2 & 1 & 2 \\ 0 & 0 & 1 & 1 \end{pmatrix}
+\xrightarrow[h_3 - h_1]{h_2 - 2h_1}
+\begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{pmatrix}
+\xrightarrow[h_4 - h_2]{h_3 - h_2}
+\begin{pmatrix} 1 & 2 & 0 & 1 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Cơ sở: $((1, 2, 0, 1), (0, 0, 1, 1))$, $\dim W = 2$.
+
+**Cách 2 (xếp cột, giữ vectơ gốc).** Ma trận $(v_1 \ v_2 \ v_3 \ v_4)$ có dạng bậc thang rút gọn
+
+$$
+\begin{pmatrix} 1 & 0 & -1 & -2 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Cột trụ là cột 1, 2: cơ sở $(v_1, v_2)$. Cột 3, 4 cho quan hệ $v_3 = -v_1 + v_2$ và $v_4 = -2v_1 + v_2$ (kiểm tra: $-(1, 2, 0, 1) + (2, 4, 1, 3) = (1, 2, 1, 2)$).
+
+</ViDu>
+
+<ViDu tieu_de="hệ nghiệm cơ bản">
+
+Tìm cơ sở và số chiều của không gian nghiệm của $\begin{cases} x_1 + 2x_2 - x_3 + x_4 = 0 \\ 2x_1 + 4x_2 + x_3 - x_4 = 0. \end{cases}$
+
+**Bước 1.** $h_2 - 2h_1$: $3x_3 - 3x_4 = 0$. Ma trận bậc thang $\begin{pmatrix} 1 & 2 & -1 & 1 \\ 0 & 0 & 3 & -3 \end{pmatrix}$ có hạng $2$, trụ ở cột 1 và 3: ẩn cơ sở $x_1, x_3$, ẩn tự do $x_2, x_4$. Số chiều $4 - 2 = 2$.
+
+**Bước 2.** $x_3 = x_4$, $x_1 = -2x_2 + x_3 - x_4 = -2x_2$. Nghiệm tổng quát $(-2s, s, t, t)$.
+
+**Bước 3.** $s = 1, t = 0$: $u_1 = (-2, 1, 0, 0)$; $s = 0, t = 1$: $u_2 = (0, 0, 1, 1)$. Cơ sở $(u_1, u_2)$.
+
+**Kiểm tra.** Thay $u_2$: $0 + 0 - 1 + 1 = 0$ và $0 + 0 + 1 - 1 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="từ cơ sở sang phương trình">
+
+Tìm phương trình của mặt phẳng $W = \operatorname{span}\{(1, 0, 1), (0, 1, 2)\}$ trong $\mathbb{R}^3$.
+
+**Bước 1.** $(x, y, z) \in W \iff$ hệ có ma trận bổ sung sau có nghiệm:
+
+$$
+\left(\begin{array}{cc|c} 1 & 0 & x \\ 0 & 1 & y \\ 1 & 2 & z \end{array}\right)
+\xrightarrow{h_3 - h_1 - 2h_2}
+\left(\begin{array}{cc|c} 1 & 0 & x \\ 0 & 1 & y \\ 0 & 0 & z - x - 2y \end{array}\right).
+$$
+
+**Bước 2.** Có nghiệm $\iff z - x - 2y = 0$. Vậy $W = \{(x, y, z) : x + 2y - z = 0\}$: $\dim W = 2 = 3 - 1$, đúng một phương trình.
+
+**Cách khác.** Vectơ pháp tuyến là tích có hướng $(1, 0, 1) \times (0, 1, 2) = (-1, -2, 1)$, cùng phương với $(1, 2, -1)$.
+
+</ViDu>
+
+<ViDu tieu_de="tổng và giao của hai không gian con">
+
+Trong $\mathbb{R}^4$ cho $U = \operatorname{span}\{u_1, u_2\}$, $W = \operatorname{span}\{w_1, w_2\}$ với $u_1 = (1, 1, 0, 0)$, $u_2 = (0, 1, 1, 0)$, $w_1 = (0, 0, 1, 1)$, $w_2 = (1, 0, 0, 1)$. Tìm số chiều của $U + W$ và $U \cap W$.
+
+**Bước 1.** $\dim U = \dim W = 2$ (mỗi cặp không tỉ lệ). $U + W = \operatorname{span}\{u_1, u_2, w_1, w_2\}$; xếp hàng và khử:
+
+$$
+\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 1 & 0 & 0 & 1 \end{pmatrix}
+\xrightarrow{h_4 - h_1}
+\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & -1 & 0 & 1 \end{pmatrix}
+\xrightarrow{h_4 + h_2}
+\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 1 & 1 \end{pmatrix}
+\xrightarrow{h_4 - h_3}
+\begin{pmatrix} 1 & 1 & 0 & 0 \\ 0 & 1 & 1 & 0 \\ 0 & 0 & 1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Hạng $3$: $\dim(U + W) = 3$.
+
+**Bước 2.** Công thức số chiều: $\dim(U \cap W) = 2 + 2 - 3 = 1$.
+
+**Bước 3 (tìm cụ thể).** Phép khử cho thấy $w_2 - u_1 + u_2 - w_1 = 0$, tức $u_1 - u_2 = w_2 - w_1 = (1, 0, -1, 0)$. Vectơ này thuộc cả $U$ và $W$, khác $0$, nên $U \cap W = \operatorname{span}\{(1, 0, -1, 0)\}$.
+
+</ViDu>
+
+<ViDu tieu_de="không gian con của đa thức qua toạ độ">
+
+Tìm cơ sở và số chiều của $W = \{p \in \mathbb{R}_3[x] : p(1) = 0,\ p'(1) = 0\}$.
+
+**Bước 1.** Với $p = a_0 + a_1x + a_2x^2 + a_3x^3$: $p(1) = a_0 + a_1 + a_2 + a_3$ và $p'(1) = a_1 + 2a_2 + 3a_3$. $W$ ứng với không gian nghiệm của hệ
+
+$$
+\begin{cases} a_0 + a_1 + a_2 + a_3 = 0 \\ a_1 + 2a_2 + 3a_3 = 0 \end{cases}
+$$
+
+trong $\mathbb{R}^4$ (toạ độ theo cơ sở chính tắc). Hạng $2$, nên $\dim W = 4 - 2 = 2$.
+
+**Bước 2.** Ẩn tự do $a_2, a_3$: $a_1 = -2a_2 - 3a_3$, $a_0 = -a_1 - a_2 - a_3 = a_2 + 2a_3$. Cho $(a_2, a_3) = (1, 0)$: $p_1 = 1 - 2x + x^2 = (x - 1)^2$. Cho $(0, 1)$: $p_2 = 2 - 3x + x^3 = (x - 1)^2(x + 2)$.
+
+**Kết luận.** $W$ có cơ sở $((x - 1)^2, (x - 1)^2(x + 2))$. Hợp lý: $p(1) = p'(1) = 0$ nghĩa là $1$ là nghiệm kép, tức $p = (x - 1)^2 q$ với $q$ bậc $\le 1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ma trận $A$ cỡ $3 \times 5$ có hạng $2$. Không gian nghiệm của $Ax = 0$ có số chiều bao nhiêu?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Hệ $Ax = 0$ có $n = 5$ ẩn (số cột của $A$), không phải $3$.
+
+**Bước 2.** $\dim N(A) = n - r(A) = 5 - 2 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính số chiều của $\operatorname{span}\{(1, 2, 3), (2, 4, 6), (0, 1, 1)\}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $(2, 4, 6) = 2(1, 2, 3)$ là vectơ thừa; bỏ đi không làm đổi span.
+
+**Bước 2.** $(1, 2, 3)$ và $(0, 1, 1)$ không tỉ lệ, nên độc lập. Số chiều bằng $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm một cơ sở và số chiều của $W = \operatorname{span}\{(1, 1, 2, 0), (2, 1, 3, 1), (0, 1, 1, -1)\}$.
+
+<LoiGiai>
+
+**Bước 1.** Xếp hàng và khử: $h_2 - 2h_1 = (0, -1, -1, 1)$; sau đó $h_3 + h_2 = (0, 0, 0, 0)$:
+
+$$
+\begin{pmatrix} 1 & 1 & 2 & 0 \\ 2 & 1 & 3 & 1 \\ 0 & 1 & 1 & -1 \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 2 & 0 \\ 0 & -1 & -1 & 1 \\ 0 & 1 & 1 & -1 \end{pmatrix} \to \begin{pmatrix} 1 & 1 & 2 & 0 \\ 0 & -1 & -1 & 1 \\ 0 & 0 & 0 & 0 \end{pmatrix}.
+$$
+
+**Bước 2.** Hai hàng khác $0$: cơ sở $((1, 1, 2, 0), (0, -1, -1, 1))$, $\dim W = 2$. Hoặc chọn từ hệ ban đầu: $((1, 1, 2, 0), (2, 1, 3, 1))$, vì vectơ thứ ba bằng $2v_1 - v_2$ (kiểm tra: $(2, 2, 4, 0) - (2, 1, 3, 1) = (0, 1, 1, -1)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm một cơ sở và số chiều của không gian nghiệm của phương trình $x_1 - x_2 + 2x_3 - x_4 = 0$ trong $\mathbb{R}^4$.
+
+<LoiGiai>
+
+**Bước 1.** Hạng bằng $1$, ẩn cơ sở $x_1$, ẩn tự do $x_2, x_3, x_4$: số chiều $4 - 1 = 3$.
+
+**Bước 2.** $x_1 = x_2 - 2x_3 + x_4$. Lần lượt cho một ẩn tự do bằng $1$:
+$(x_2, x_3, x_4) = (1, 0, 0)$: $u_1 = (1, 1, 0, 0)$;
+$(0, 1, 0)$: $u_2 = (-2, 0, 1, 0)$;
+$(0, 0, 1)$: $u_3 = (1, 0, 0, 1)$.
+
+**Kết luận.** $(u_1, u_2, u_3)$ là cơ sở. Kiểm tra $u_2$: $-2 - 0 + 2 - 0 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm $m$ để $\dim \operatorname{span}\{(1, 1, 1), (1, 2, 3), (2, 3, m)\} = 2$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Hai vectơ đầu không tỉ lệ nên số chiều ít nhất $2$; bằng $2$ khi và chỉ khi định thức của ba vectơ bằng $0$.
+
+**Bước 2.**
+
+$$
+\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 3 \\ 2 & 3 & m \end{vmatrix} \overset{\substack{h_2 - h_1 \\ h_3 - 2h_1}}{=} \begin{vmatrix} 1 & 1 & 1 \\ 0 & 1 & 2 \\ 0 & 1 & m - 2 \end{vmatrix} = (m - 2) - 2 = m - 4.
+$$
+
+**Kết luận.** $m = 4$; khi đó $(2, 3, 4) = (1, 1, 1) + (1, 2, 3)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm một cơ sở và số chiều của không gian nghiệm của
+
+$$
+\begin{cases} x_1 + 2x_2 - x_3 + 3x_4 = 0 \\ 2x_1 + 4x_2 + x_3 = 0 \\ x_1 + 2x_2 + 2x_3 - 3x_4 = 0. \end{cases}
+$$
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $h_2 - 2h_1 = (0, 0, 3, -6)$, $h_3 - h_1 = (0, 0, 3, -6)$, rồi $h_3 - h_2 = 0$. Ma trận bậc thang $\begin{pmatrix} 1 & 2 & -1 & 3 \\ 0 & 0 & 3 & -6 \end{pmatrix}$, hạng $2$; số chiều $4 - 2 = 2$.
+
+**Bước 2.** $x_3 = 2x_4$; $x_1 = -2x_2 + x_3 - 3x_4 = -2x_2 - x_4$. Ẩn tự do $x_2 = s$, $x_4 = t$: nghiệm $(-2s - t,\ s,\ 2t,\ t)$.
+
+**Bước 3.** Cơ sở $u_1 = (-2, 1, 0, 0)$, $u_2 = (-1, 0, 2, 1)$.
+
+**Kiểm tra $u_2$** với cả ba phương trình: $-1 - 2 + 3 = 0$; $-2 + 2 = 0$; $-1 + 4 - 3 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm một hệ phương trình thuần nhất có không gian nghiệm đúng bằng $W = \operatorname{span}\{(1, 0, 1, 1), (0, 1, 1, -1)\} \subseteq \mathbb{R}^4$.
+
+<LoiGiai>
+
+**Bước 1.** $\dim W = 2$ nên cần $4 - 2 = 2$ phương trình độc lập. $x = (x_1, x_2, x_3, x_4) \in W \iff$ hệ $(v_1 \ v_2 \mid x)$ có nghiệm:
+
+$$
+\left(\begin{array}{cc|c} 1 & 0 & x_1 \\ 0 & 1 & x_2 \\ 1 & 1 & x_3 \\ 1 & -1 & x_4 \end{array}\right)
+\xrightarrow[h_4 - h_1 + h_2]{h_3 - h_1 - h_2}
+\left(\begin{array}{cc|c} 1 & 0 & x_1 \\ 0 & 1 & x_2 \\ 0 & 0 & x_3 - x_1 - x_2 \\ 0 & 0 & x_4 - x_1 + x_2 \end{array}\right).
+$$
+
+**Bước 2.** Có nghiệm $\iff$ hai biểu thức cuối bằng $0$:
+
+$$
+\begin{cases} x_1 + x_2 - x_3 = 0 \\ x_1 - x_2 - x_4 = 0. \end{cases}
+$$
+
+**Kiểm tra.** $(1, 0, 1, 1)$: $1 + 0 - 1 = 0$, $1 - 0 - 1 = 0$. $(0, 1, 1, -1)$: $0 + 1 - 1 = 0$, $0 - 1 + 1 = 0$. Hai phương trình độc lập nên không gian nghiệm có số chiều $2$, chứa $W$ và cùng số chiều, nên bằng $W$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Trong $\mathbb{R}^4$ cho $U = \{x : x_1 + x_2 + x_3 + x_4 = 0\}$ và $W = \operatorname{span}\{(1, 1, 1, 1), (1, -1, 0, 0)\}$. Tìm $U \cap W$ và $\dim(U + W)$.
+
+<LoiGiai>
+
+**Bước 1.** $\dim U = 4 - 1 = 3$, $\dim W = 2$.
+
+**Bước 2 ($U \cap W$).** Phần tử của $W$: $x = a(1, 1, 1, 1) + b(1, -1, 0, 0) = (a + b, a - b, a, a)$. Thuộc $U$ khi tổng toạ độ $4a = 0$, tức $a = 0$. Vậy $U \cap W = \operatorname{span}\{(1, -1, 0, 0)\}$, số chiều $1$.
+
+**Bước 3.** $\dim(U + W) = 3 + 2 - 1 = 4$, nên $U + W = \mathbb{R}^4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $A \in M_{m \times n}$, $B \in M_{n \times p}$. Chứng minh $r(AB) \le r(A)$ và $r(AB) \le r(B)$.
+
+<LoiGiai>
+
+**Bước 1 ($r(AB) \le r(A)$).** Mỗi cột của $AB$ là $A$ nhân cột tương ứng của $B$, tức $A y$ với $y \in \mathbb{R}^n$, nên thuộc $C(A)$. Vậy $C(AB) \subseteq C(A)$ và $r(AB) = \dim C(AB) \le \dim C(A) = r(A)$.
+
+**Bước 2 ($r(AB) \le r(B)$).** Nếu $Bx = 0$ thì $ABx = 0$: $N(B) \subseteq N(AB)$, nên $\dim N(B) \le \dim N(AB)$. Cả hai ma trận có $p$ cột, theo công thức số chiều nghiệm: $p - r(B) \le p - r(AB)$, tức $r(AB) \le r(B)$.
+
+**Cách khác cho bước 2.** $r(AB) = r((AB)^T) = r(B^TA^T) \le r(B^T) = r(B)$ theo bước 1.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Ma trận $A$ cỡ $5 \times 7$ có hạng $3$. Tìm số chiều của bốn không gian $C(A)$, $R(A)$, $N(A)$ và $N(A^T)$, rồi chứng minh mọi vectơ của $R(A)$ vuông góc với mọi vectơ của $N(A)$ (theo nghĩa tích vô hướng $\sum x_iy_i = 0$).
+
+<LoiGiai>
+
+**Bước 1.** $\dim C(A) = \dim R(A) = r(A) = 3$.
+
+**Bước 2.** $N(A) \subseteq \mathbb{R}^7$: $\dim N(A) = 7 - 3 = 4$. $A^T$ cỡ $7 \times 5$, hạng $3$: $\dim N(A^T) = 5 - 3 = 2$.
+
+**Bước 3 (vuông góc).** $x \in N(A)$ nghĩa là $Ax = 0$, tức tích vô hướng của **mỗi hàng** $h_i$ với $x$ bằng $0$. Một vectơ bất kỳ của $R(A)$ là $y = \sum c_ih_i$, nên $\sum_j y_jx_j = \sum_i c_i (h_i \cdot x) = 0$.
+
+**Nhận xét.** $\dim R(A) + \dim N(A) = 3 + 4 = 7$: hai không gian vuông góc nhau và "lấp đầy" $\mathbb{R}^7$. Đây là bức tranh "bốn không gian con cơ bản" sẽ dùng lại ở chương Không gian Euclid.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="xếp cột, khử, rồi lấy cột của ma trận bậc thang làm cơ sở">
+
+Phép biến đổi hàng làm **thay đổi không gian cột**. Khi xếp cột, cơ sở phải là các cột **ban đầu** ở vị trí trụ, không phải các cột của ma trận đã khử. (Khi xếp hàng thì ngược lại: lấy các hàng của ma trận đã khử là đúng.)
+
+</SaiLam>
+
+<SaiLam tieu_de="số chiều nghiệm = số phương trình − hạng">
+
+Công thức đúng là **số ẩn** trừ hạng: $\dim N(A) = n - r(A)$ với $n$ là số **cột** của $A$. Số phương trình không xuất hiện.
+
+</SaiLam>
+
+<SaiLam tieu_de="dim(U + W) = dim U + dim W">
+
+Chỉ đúng khi $U \cap W = \{0\}$. Trong $\mathbb{R}^3$, hai mặt phẳng qua gốc khác nhau có tổng là $\mathbb{R}^3$ (số chiều $3$, không phải $4$) vì chúng giao nhau theo một đường thẳng.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho hai ẩn tự do cùng bằng 1 khi lập hệ nghiệm cơ bản">
+
+Nghiệm $(-2s - t, s, 2t, t)$ với $s = t = 1$ là một nghiệm đúng, nhưng chỉ một vectơ thì không đủ làm cơ sở. Phải cho **lần lượt từng** ẩn tự do bằng $1$, các ẩn còn lại bằng $0$, để được đủ $n - r$ vectơ độc lập.
+
+</SaiLam>
