@@ -1,0 +1,334 @@
+---
+mo_ta: Khi nào một phương trình F(x, y) = 0 hay F(x, y, z) = 0 xác định một hàm ẩn, công thức đạo hàm của hàm ẩn, đạo hàm cấp hai, hệ hàm ẩn và vai trò của định thức Jacobi.
+thoi_luong: 70
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2 (hàm ẩn: định lý tồn tại, đạo hàm của hàm ẩn)"
+cap_nhat: 2026-12-06
+---
+
+import HamAn from '../../../../components/tuong-tac/giai-tich-2/HamAn.astro';
+
+## Trực giác
+
+Phương trình $x^2 + y^2 = 1$ không cho $y$ là một hàm của $x$ trên cả đường tròn: mỗi $x \in (-1; 1)$ ứng với hai giá trị $y$. Nhưng nếu chỉ nhìn **một mảnh nhỏ** quanh điểm $(0{,}6;\ 0{,}8)$ thì đường tròn trông như đồ thị của một hàm $y = \sqrt{1 - x^2}$. Định lý hàm ẩn nói chính xác khi nào việc "nhìn gần thấy đồ thị" như vậy là được: khi đường cong không có tiếp tuyến **thẳng đứng** tại điểm đó, tức $F_y \ne 0$.
+
+Còn đạo hàm của hàm ẩn thì không cần giải ra $y$: dọc đường cong $F(x, y(x)) = 0$, nên đạo hàm hai vế theo $x$ bằng quy tắc dây chuyền cho $F_x + F_y\,y' = 0$, suy ra $y' = -F_x/F_y$. Điều kiện $F_y \ne 0$ xuất hiện đúng ở chỗ phải chia.
+
+## Minh hoạ tương tác
+
+Kéo điểm $P$: nó luôn được kéo về nằm trên đường cong $F = 0$. Bảng kết quả cho $F_x$, $F_y$ và hệ số góc tiếp tuyến $y' = -F_x/F_y$. Hãy kéo $P$ tới chỗ tiếp tuyến thẳng đứng (với đường tròn là $(\pm1; 0)$): $F_y$ về 0 và hàm ẩn $y(x)$ không còn tồn tại quanh đó. Chọn lá Descartes và kéo về gốc để thấy chỗ đường cong tự cắt.
+
+<HamAn preset="tron" />
+
+## Định nghĩa
+
+<DinhLy tieu_de="hàm ẩn một biến">
+
+Cho $F(x, y)$ có các đạo hàm riêng liên tục trong một lân cận của $(x_0, y_0)$, với
+
+$$
+F(x_0, y_0) = 0, \qquad F_y(x_0, y_0) \ne 0 .
+$$
+
+Khi đó tồn tại các khoảng $I \ni x_0$, $J \ni y_0$ và duy nhất một hàm $y = y(x) : I \to J$ sao cho $y(x_0) = y_0$ và $F(x, y(x)) = 0$ với mọi $x \in I$. Hàm $y(x)$ khả vi liên tục trên $I$ và
+
+$$
+y'(x) = -\frac{F_x(x, y)}{F_y(x, y)} .
+$$
+
+</DinhLy>
+
+<DinhLy tieu_de="hàm ẩn hai biến">
+
+Cho $F(x, y, z)$ có các đạo hàm riêng liên tục quanh $M_0(x_0, y_0, z_0)$, $F(M_0) = 0$ và $F_z(M_0) \ne 0$. Khi đó phương trình $F(x, y, z) = 0$ xác định duy nhất một hàm $z = z(x, y)$ trong lân cận của $(x_0, y_0)$, với $z(x_0, y_0) = z_0$, khả vi liên tục và
+
+$$
+z_x = -\frac{F_x}{F_z}, \qquad z_y = -\frac{F_y}{F_z} .
+$$
+
+</DinhLy>
+
+Mặt phẳng tiếp xúc của đồ thị $z = z(x, y)$ tại $M_0$ chính là tiếp diện của mặt mức $F = 0$: $F_x(M_0)(x - x_0) + F_y(M_0)(y - y_0) + F_z(M_0)(z - z_0) = 0$, pháp tuyến $\nabla F(M_0)$.
+
+<DinhLy tieu_de="hệ hàm ẩn">
+
+Xét hệ $F(x, y, z) = 0$, $G(x, y, z) = 0$ với $F, G$ có đạo hàm riêng liên tục quanh $M_0$ thoả hệ. Nếu định thức Jacobi
+
+$$
+\frac{D(F, G)}{D(y, z)} = \begin{vmatrix} F_y & F_z \\ G_y & G_z\end{vmatrix} \ne 0 \text{ tại } M_0
+$$
+
+thì hệ xác định duy nhất hai hàm $y = y(x)$, $z = z(x)$ quanh $x_0$. Đạo hàm $y', z'$ tìm từ hệ tuyến tính
+
+$$
+F_x + F_y\,y' + F_z\,z' = 0, \qquad G_x + G_y\,y' + G_z\,z' = 0 .
+$$
+
+</DinhLy>
+
+Đây là phiên bản "tuyến tính hoá" của việc giải hệ phương trình: hệ tuyến tính có nghiệm duy nhất khi định thức khác 0, và định lý hàm ẩn nói điều đó vẫn đúng (cục bộ) với hệ phi tuyến.
+
+## Ví dụ
+
+<ViDu tieu_de="tiếp tuyến đường tròn">
+
+Tính $y'$ tại $(3, 4)$ của hàm ẩn xác định bởi $x^2 + y^2 = 25$.
+
+**Lời giải.** $F = x^2 + y^2 - 25$, $F_x = 2x$, $F_y = 2y = 8 \ne 0$ tại $(3, 4)$. Vậy $y' = -\frac{x}{y} = -\frac34$. (Kiểm tra: $y = \sqrt{25 - x^2}$, $y' = -\frac{x}{\sqrt{25 - x^2}} = -\frac34$ tại $x = 3$.)
+
+</ViDu>
+
+<ViDu tieu_de="lá Descartes">
+
+Cho $x^3 + y^3 - 3xy = 0$. Tính $y'$ tại điểm $\left(\frac32, \frac32\right)$.
+
+**Lời giải.** Điểm thuộc đường cong: $\frac{27}{8} + \frac{27}{8} - \frac{27}{4} = 0$. $F_x = 3x^2 - 3y = \frac{27}{4} - \frac92 = \frac94$, $F_y = 3y^2 - 3x = \frac94 \ne 0$. Vậy $y' = -1$: tiếp tuyến song song với đường $x + y = 0$, đúng với tính đối xứng của đường cong qua đường $y = x$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm ẩn hai biến">
+
+Chứng minh phương trình $z^3 + xz - y = 0$ xác định hàm ẩn $z = z(x, y)$ quanh $(0, 1)$ với $z(0, 1) = 1$, và tính $z_x$, $z_y$ tại đó.
+
+**Lời giải.** $F = z^3 + xz - y$ là đa thức. $F(0, 1, 1) = 1 + 0 - 1 = 0$; $F_z = 3z^2 + x = 3 \ne 0$. Theo định lý, hàm ẩn tồn tại. $F_x = z = 1$, $F_y = -1$, nên $z_x = -\frac13$, $z_y = \frac13$.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm cấp hai của hàm ẩn">
+
+Cho $x^2 + y^2 = 1$ ($y \ne 0$). Tính $y''$.
+
+**Lời giải.** $y' = -\frac{x}{y}$. Đạo hàm tiếp theo $x$ (nhớ $y$ là hàm của $x$):
+
+$$
+y'' = -\frac{y - x y'}{y^2} = -\frac{y + \frac{x^2}{y}}{y^2} = -\frac{x^2 + y^2}{y^3} = -\frac{1}{y^3} .
+$$
+
+Nửa trên ($y > 0$) có $y'' < 0$: lồi lên trên (lõm), đúng hình dạng cung tròn trên.
+
+</ViDu>
+
+<ViDu tieu_de="hệ hàm ẩn">
+
+Hệ $x + y + z = 0$, $x^2 + y^2 + z^2 = 1$ xác định $y(x)$, $z(x)$ quanh các điểm có $y \ne z$. Tính $y'$, $z'$.
+
+**Lời giải.** $\frac{D(F, G)}{D(y, z)} = \begin{vmatrix} 1 & 1 \\ 2y & 2z\end{vmatrix} = 2(z - y) \ne 0$ khi $y \ne z$. Đạo hàm hai phương trình theo $x$:
+
+$$
+1 + y' + z' = 0, \qquad 2x + 2y\,y' + 2z\,z' = 0 .
+$$
+
+Giải: $y' = \dfrac{z - x}{y - z}$, $z' = \dfrac{x - y}{y - z}$. Kiểm tra: $y' + z' = \frac{z - y}{y - z} = -1$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho hàm ẩn $y(x)$ xác định bởi $xy + y^2 = 2$ với $y(1) = 1$. Tính $y'(1)$.
+
+<DapSo gia_tri="-1/3" />
+
+<LoiGiai>
+
+**Bước 1.** $F = xy + y^2 - 2$; $F(1, 1) = 0$; $F_x = y = 1$, $F_y = x + 2y = 3 \ne 0$.
+
+**Bước 2.** $y'(1) = -\frac{F_x}{F_y} = -\frac13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm ẩn $z(x, y)$ xác định bởi $x^2 + y^2 + z^2 = 9$ quanh điểm $(1, 2, 2)$. Tính $z_x(1, 2)$.
+
+<DapSo gia_tri="-1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $F_x = 2x = 2$, $F_z = 2z = 4 \ne 0$ tại $(1, 2, 2)$.
+
+**Bước 2.** $z_x = -\frac{F_x}{F_z} = -\frac{2}{4} = -\frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho hàm ẩn $y(x)$ xác định bởi $e^y + xy = e$, $y(0) = 1$. Tính $y'(0)$.
+
+<DapSo gia_tri="-1/e" />
+
+<LoiGiai>
+
+**Bước 1.** $F = e^y + xy - e$; $F(0, 1) = e - e = 0$.
+
+**Bước 2.** $F_x = y = 1$, $F_y = e^y + x = e \ne 0$ tại $(0, 1)$.
+
+**Bước 3.** $y'(0) = -\frac{1}{e}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Phương trình $x^3 + y^3 + z^3 + xyz = 4$ xác định hàm ẩn $z(x, y)$ quanh $(1, 1)$ với $z(1, 1) = 1$. Mặt phẳng tiếp xúc của đồ thị hàm ẩn tại $(1, 1, 1)$ là
+
+<TracNghiem lua_chon={["x + y + z = 3", "x + y − z = 1", "x + y + z = 4", "3x + 3y + z = 7"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $F = x^3 + y^3 + z^3 + xyz - 4$, $F(1, 1, 1) = 0$.
+
+**Bước 2.** $\nabla F = (3x^2 + yz,\ 3y^2 + xz,\ 3z^2 + xy) = (4, 4, 4)$ tại $(1, 1, 1)$; $F_z = 4 \ne 0$ nên hàm ẩn tồn tại, $z_x = z_y = -1$.
+
+**Bước 3.** Mặt phẳng: $4(x - 1) + 4(y - 1) + 4(z - 1) = 0 \iff x + y + z = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên elip $x^2 + xy + y^2 = 3$, tại những điểm nào định lý hàm ẩn **không** áp dụng được để biểu diễn $y$ theo $x$?
+
+<TracNghiem lua_chon={["(2; −1) và (−2; 1)", "(1; 1) và (−1; −1)", "(√3; 0) và (−√3; 0)", "(0; √3) và (0; −√3)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $F_y = x + 2y$. Cần tìm điểm trên elip có $F_y = 0$, tức $x = -2y$.
+
+**Bước 2.** Thay vào: $4y^2 - 2y^2 + y^2 = 3y^2 = 3 \Rightarrow y = \pm1$, $x = \mp2$.
+
+**Bước 3.** Hai điểm $(-2; 1)$ và $(2; -1)$: tại đó tiếp tuyến thẳng đứng. (Kiểm tra $(2; -1)$: $4 - 2 + 1 = 3$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho hàm ẩn $y(x)$ xác định bởi $x^2 - xy + y^2 = 3$ với $y(1) = 2$. Tính $y''(1)$.
+
+<DapSo gia_tri="-2/3" />
+
+<LoiGiai>
+
+**Bước 1.** Đạo hàm hai vế theo $x$: $2x - y - x y' + 2y y' = 0$. Tại $(1, 2)$: $2 - 2 - y' + 4y' = 0 \Rightarrow y'(1) = 0$.
+
+**Bước 2.** Đạo hàm lần nữa: $2 - y' - y' - x y'' + 2(y')^2 + 2y\,y'' = 0$.
+
+**Bước 3.** Thay $x = 1$, $y = 2$, $y' = 0$: $2 + (4 - 1)\,y'' = 0 \Rightarrow y''(1) = -\frac23$.
+
+**Nhận xét.** $y'(1) = 0$ và $y''(1) < 0$: $(1; 2)$ là điểm cao nhất trên elip này.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phương trình $x^2 + 2y^2 + 3z^2 + xy - z = 9$ xác định hàm ẩn $z(x, y)$ quanh $(1, -2)$ với $z(1, -2) = 1$. Dùng vi phân tính gần đúng $z(1{,}02;\ -1{,}97)$.
+
+<DapSo gia_tri="1,042" />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm tra: $1 + 8 + 3 - 2 - 1 = 9$. $F_x = 2x + y = 0$, $F_y = 4y + x = -7$, $F_z = 6z - 1 = 5 \ne 0$.
+
+**Bước 2.** $z_x = 0$, $z_y = -\frac{-7}{5} = \frac75$.
+
+**Bước 3.** $z(1{,}02;\ -1{,}97) \approx 1 + 0\cdot0{,}02 + \frac75\cdot0{,}03 = 1{,}042$. (Giải số chính xác cho $z \approx 1{,}0405$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Hệ $x + y + z = 0$, $x^2 + y^2 + z^2 = 1$ xác định $y(x)$, $z(x)$ quanh $x = 0$ với $y(0) = \frac{1}{\sqrt2}$, $z(0) = -\frac{1}{\sqrt2}$. Tính $y'(0)$.
+
+<DapSo gia_tri="-1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Như ví dụ 5: $y' = \dfrac{z - x}{y - z}$ (Jacobi $2(z - y) = -2\sqrt2 \ne 0$).
+
+**Bước 2.** Tại $x = 0$: $y - z = \sqrt2$, $z - x = -\frac{1}{\sqrt2}$, nên $y'(0) = -\frac{1}{\sqrt2\cdot\sqrt2} = -\frac12$.
+
+**Kiểm tra.** $z'(0) = \frac{x - y}{y - z} = -\frac12$ và $y' + z' = -1$, khớp với phương trình thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $F(u, v)$ có đạo hàm riêng liên tục và phương trình $F(x - az,\ y - bz) = 0$ ($a, b$ là hằng) xác định hàm ẩn $z(x, y)$. Chứng minh $a z_x + b z_y = 1$ (tại các điểm $aF_u + bF_v \ne 0$).
+
+<LoiGiai>
+
+**Bước 1.** Đặt $\Phi(x, y, z) = F(u, v)$ với $u = x - az$, $v = y - bz$. Theo dây chuyền: $\Phi_x = F_u$, $\Phi_y = F_v$, $\Phi_z = -aF_u - bF_v$.
+
+**Bước 2.** $z_x = -\dfrac{\Phi_x}{\Phi_z} = \dfrac{F_u}{aF_u + bF_v}$, $z_y = \dfrac{F_v}{aF_u + bF_v}$.
+
+**Bước 3.** $a z_x + b z_y = \dfrac{aF_u + bF_v}{aF_u + bF_v} = 1$.
+
+**Ý nghĩa.** Mặt này là mặt trụ có đường sinh song song với $(a, b, 1)$: đi theo hướng đó, $u, v$ không đổi.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tìm các điểm trên lá Descartes $x^3 + y^3 = 3xy$ mà tại đó tiếp tuyến nằm ngang.
+
+<LoiGiai>
+
+**Bước 1.** Tiếp tuyến nằm ngang khi $y' = -\frac{F_x}{F_y} = 0$, tức $F_x = 3x^2 - 3y = 0$ và $F_y = 3y^2 - 3x \ne 0$.
+
+**Bước 2.** $y = x^2$. Thay vào phương trình: $x^3 + x^6 = 3x^3 \iff x^3(x^3 - 2) = 0 \iff x = 0$ hoặc $x = \sqrt[3]2$.
+
+**Bước 3.** $x = 0$ cho $(0, 0)$ nhưng tại đó $F_y = 0$ (điểm tự cắt): loại. $x = \sqrt[3]2$ cho $y = \sqrt[3]4$; kiểm tra $F_y = 3(\sqrt[3]{16} - \sqrt[3]2) = 3\sqrt[3]2(\sqrt[3]4 - 1) \ne 0$.
+
+**Kết luận.** Một điểm duy nhất $\left(\sqrt[3]2,\ \sqrt[3]4\right) \approx (1{,}26;\ 1{,}59)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên kiểm tra điều kiện của định lý">
+
+Đề thi thường hỏi "chứng tỏ phương trình xác định hàm ẩn". Lời giải phải nêu đủ ba ý: $F$ có đạo hàm riêng liên tục quanh điểm, điểm thoả phương trình ($F(M_0) = 0$), và đạo hàm theo biến cần giải khác 0 ($F_z(M_0) \ne 0$). Chỉ tính $z_x, z_y$ mà bỏ qua bước này là mất điểm.
+
+</SaiLam>
+
+<SaiLam tieu_de="thiếu dấu trừ hoặc đảo tử mẫu">
+
+$y' = -F_x/F_y$, không phải $F_x/F_y$ hay $-F_y/F_x$. Cách nhớ chắc chắn: viết lại $F_x + F_y\,y' = 0$ rồi giải. Kiểm tra nhanh bằng đường tròn: $y' = -x/y$ có hệ số góc âm ở góc phần tư thứ nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên y phụ thuộc x khi lấy đạo hàm cấp hai">
+
+Khi đạo hàm $y' = -x/y$ thêm lần nữa, $y$ là hàm của $x$, nên đạo hàm của $y$ là $y'$, không phải 0. Cách an toàn: đạo hàm trực tiếp phương trình đã đạo hàm một lần (bài tập 6), rồi thay số.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn sai giá trị hàm ẩn tại điểm">
+
+Khi đề cho $(x_0, y_0)$ mà phương trình có nhiều nghiệm $z_0$, mỗi nghiệm (thoả $F_z \ne 0$) cho một hàm ẩn khác nhau, với đạo hàm khác nhau. Phải tìm đủ các $z_0$ rồi xét từng trường hợp, hoặc dùng đúng $z_0$ đề đã cho.
+
+</SaiLam>
