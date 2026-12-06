@@ -52,3 +52,15 @@ describe('lấy mẫu lặp', () => {
     expect(h[3]!.den).toBe(2);
   });
 });
+
+describe('layMauLap: trung bình các mẫu và mẫu cuối cùng', () => {
+  it('trung bình khớp layMauTrungBinh; mẫu cuối có n giá trị và trung bình bằng x̄ cuối', async () => {
+    const { layMauLap } = await import('../../../src/components/tuong-tac/thong-ke/lib/lay-mau');
+    const tt = TONG_THE.chuan;
+    const r = layMauLap(tt, 8, 30, 5);
+    expect(r.trungBinh).toEqual(layMauTrungBinh(tt, 8, 30, 5));
+    expect(r.mauCuoi).toHaveLength(8);
+    expect(trungBinh(r.mauCuoi)).toBeCloseTo(r.trungBinh[29]!, 10);
+    expect(layMauLap(tt, 8, 0, 5)).toEqual({ trungBinh: [], mauCuoi: [] });
+  });
+});

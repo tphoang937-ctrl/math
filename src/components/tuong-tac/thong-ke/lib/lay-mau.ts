@@ -83,3 +83,16 @@ export function chiaLop(xs: number[], a: number, b: number, k: number): Lop[] {
   }
   return lop;
 }
+
+/** Như layMauTrungBinh nhưng giữ thêm các giá trị của mẫu cuối cùng (để vẽ). */
+export function layMauLap(tt: TongThe, n: number, soLan: number, seed: number): { trungBinh: number[]; mauCuoi: number[] } {
+  const rng = createRng(seed);
+  const trungBinh: number[] = [];
+  let mauCuoi: number[] = [];
+  for (let i = 0; i < soLan; i++) {
+    const mau = Array.from({ length: n }, () => tt.sinh(rng));
+    trungBinh.push(mau.reduce((s, x) => s + x, 0) / n);
+    if (i === soLan - 1) mauCuoi = mau;
+  }
+  return { trungBinh, mauCuoi };
+}
