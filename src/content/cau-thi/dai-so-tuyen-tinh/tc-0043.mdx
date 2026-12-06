@@ -1,0 +1,38 @@
+---
+bai: [dai-so-tuyen-tinh/anh-xa-tuyen-tinh/ma-tran-doi-co-so]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 6
+nguon_noi_bo: dai-so-tuyen-tinh-ck-2023-2024
+---
+
+Cho ánh xạ tuyến tính $f : \mathbb{R}^3 \to \mathbb{R}^3$ xác định bởi
+
+$$
+f(x_1, x_2, x_3) = (x_1 + 2x_2,\ 2x_1 + x_2,\ x_1 + x_2 - x_3)
+$$
+
+với mọi $(x_1, x_2, x_3) \in \mathbb{R}^3$. Chứng minh rằng ma trận của ánh xạ $f$ đối với cơ sở $\vec e_1 = (1, 0, 0)$, $\vec e_2 = (0, 1, 1)$, $\vec e_3 = (0, 0, 1)$ của $\mathbb{R}^3$ là
+
+$$
+A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & -1 \end{pmatrix}.
+$$
+
+<LoiGiai>
+
+Cột $j$ của ma trận của $f$ theo cơ sở $(\vec e_1, \vec e_2, \vec e_3)$ là toạ độ của $f(\vec e_j)$ theo chính cơ sở đó.
+
+**Bước 1 (toạ độ theo cơ sở).** $c_1\vec e_1 + c_2\vec e_2 + c_3\vec e_3 = (c_1,\ c_2,\ c_2 + c_3)$. Vậy vectơ $(p, q, r)$ có toạ độ $(p,\ q,\ r - q)$.
+
+**Bước 2 (ảnh của cơ sở).**
+
+- $f(\vec e_1) = f(1, 0, 0) = (1, 2, 1)$, toạ độ $(1,\ 2,\ 1 - 2) = (1, 2, -1)$.
+- $f(\vec e_2) = f(0, 1, 1) = (2, 1, 0)$, toạ độ $(2,\ 1,\ 0 - 1) = (2, 1, -1)$.
+- $f(\vec e_3) = f(0, 0, 1) = (0, 0, -1)$, toạ độ $(0,\ 0,\ -1)$.
+
+**Bước 3 (kết luận).** Xếp ba toạ độ thành ba cột được đúng $A = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ -1 & -1 & -1 \end{pmatrix}$.
+
+**Kiểm tra bằng công thức đổi cơ sở.** Với $M = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ 1 & 1 & -1 \end{pmatrix}$ (ma trận chính tắc) và $P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ (cột là $\vec e_1, \vec e_2, \vec e_3$): $MP = \begin{pmatrix} 1 & 2 & 0 \\ 2 & 1 & 0 \\ 1 & 0 & -1 \end{pmatrix}$, $P^{-1} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}$, và $P^{-1}MP = A$.
+
+</LoiGiai>
