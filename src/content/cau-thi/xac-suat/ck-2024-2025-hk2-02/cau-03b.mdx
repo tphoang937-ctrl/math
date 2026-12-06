@@ -1,0 +1,27 @@
+---
+de_thi: xac-suat/ck-2024-2025-hk2-02
+so_cau: 3
+y: b
+trang: "trang 1"
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-deu-mu]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+b. Giả sử rằng tuổi thọ (đơn vị: năm) của một loại mạch điện là biến ngẫu nhiên có phân phối mũ với trung bình là 5 năm. Người ta quy định thời gian bảo hành của loại mạch điện này là 1 năm. Hãy tính tỉ lệ mạch điện bán ra phải bảo hành.
+
+<DapSo gia_tri="0.1813" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 – tham số.** Gọi $X$ là tuổi thọ (năm), $X \sim \mathrm{Exp}(\lambda)$ với $\mathbb E X = \dfrac1\lambda = 5$, nên $\lambda = 0{,}2$.
+
+**Bước 2 – biến cố phải bảo hành.** Mạch phải bảo hành khi hỏng trong thời gian bảo hành, tức $X < 1$:
+
+$$
+\mathbb P(X < 1) = F(1) = 1 - e^{-0{,}2 \cdot 1} = 1 - e^{-0{,}2} \approx 1 - 0{,}8187 = 0{,}1813 .
+$$
+
+**Kết luận.** Khoảng $18{,}13\%$ số mạch điện bán ra phải bảo hành.
+
+</LoiGiai>
