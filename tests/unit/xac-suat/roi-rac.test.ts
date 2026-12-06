@@ -19,7 +19,7 @@ const Y = { x: [-200, -100, 200, 400], p: [0.3, 0.2, 0.1, 0.4] };
 describe('kiemTraBang', () => {
   it('chấp nhận bảng hợp lệ, báo lỗi khi xác suất âm, tổng khác 1 hoặc giá trị trùng', () => {
     expect(kiemTraBang(X)).toBeNull();
-    expect(kiemTraBang({ x: [0, 1], p: [0.5, 0.6] })).toMatch(/tổng/);
+    expect(kiemTraBang({ x: [0, 1], p: [0.5, 0.6] })).toMatch(/tổng/i);
     expect(kiemTraBang({ x: [0, 1], p: [-0.1, 1.1] })).toMatch(/âm/);
     expect(kiemTraBang({ x: [0, 0], p: [0.5, 0.5] })).toMatch(/trùng/);
     expect(kiemTraBang({ x: [0, 1], p: [1] })).toMatch(/độ dài/);
@@ -38,13 +38,13 @@ describe('hamPhanPhoi F(t) = P(X ≤ t)', () => {
 });
 
 describe('kỳ vọng, phương sai', () => {
-  it('bài chọn dự án (đề cuối kỳ 2024-2025): E(X) = 120, E(Y) = 110', () => {
+  it('bài chọn dự án (đề cuối kỳ 2024-2025): E(X) = 120, E(Y) = 100', () => {
     expect(kyVong(X)).toBeCloseTo(120, 10);
-    expect(kyVong(Y)).toBeCloseTo(110, 10);
+    expect(kyVong(Y)).toBeCloseTo(100, 10);
     // E(X²) = 0,2·40000 + 0,1·10000 + 0,2·10000 + 0,5·90000 = 56000 → D = 56000 − 14400
     expect(phuongSai(X)).toBeCloseTo(41600, 8);
-    // E(Y²) = 0,3·40000 + 0,2·10000 + 0,1·40000 + 0,4·160000 = 82000 → D = 82000 − 12100
-    expect(phuongSai(Y)).toBeCloseTo(69900, 8);
+    // E(Y²) = 0,3·40000 + 0,2·10000 + 0,1·40000 + 0,4·160000 = 82000 → D = 82000 − 10000
+    expect(phuongSai(Y)).toBeCloseTo(72000, 8);
   });
   it('xúc xắc: E = 3,5, D = 35/12; E(g(X)) với g(x) = x²', () => {
     const d = { x: [1, 2, 3, 4, 5, 6], p: Array(6).fill(1 / 6) };
