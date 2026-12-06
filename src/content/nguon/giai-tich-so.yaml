@@ -1,0 +1,61 @@
+# Danh mục nguồn của môn Giải tích số (id có tiền tố "giai-tich-so-"; khung gộp file này với
+# các danh mục khác, xem src/lib/nguon.ts). Không chứa file, chỉ tên và vị trí.
+#
+# - Tài liệu thuộc thư viện do người khác chia sẻ (so_huu: chia-se): chỉ ghi tên file và môn.
+# - Sách in: ghi tên sách, tác giả, nhà xuất bản; vị trí trong sách chưa đối chiếu nên để chua-xac-minh.
+# - Giáo trình chính của chủ dự án cho môn này chưa có trong danh mục Drive: mục giữ chỗ bên dưới.
+
+# ---------- Giáo trình, bài giảng ----------
+- id: giai-tich-so-giu-cho-giao-trinh
+  ten: "(giữ chỗ) Giáo trình Giải tích số của học phần 848010 (chờ chủ dự án bổ sung)"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: giu-cho
+  ghi_chu: Chưa có giáo trình chính trong Drive. Khi có, đối chiếu lại vi_tri của mọi bài.
+- id: giai-tich-so-de-cuong-ctu-sp082
+  ten: "Đề cương chi tiết học phần Giải tích số SP082, Trường ĐH Cần Thơ (2024) – ctu-sp082-de-cuong-giai-tich-so.pdf"
+  loai: khac
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: Tài liệu công khai do trường công bố; dùng để đối chiếu cấu trúc chương và danh mục giáo trình tham khảo.
+- id: giai-tich-so-hust-mi2110
+  ten: "Bài giảng Phương pháp tính và Matlab MI2110, ĐH Bách khoa Hà Nội (2024) – hust-mi2110-ppt-va-matlab-2024.pdf"
+  loai: bai-giang
+  so_huu: chu-du-an
+  trang_thai: chua-xac-minh
+- id: giai-tich-so-pham-ky-anh
+  ten: "Phạm Kỳ Anh, Giải tích số, NXB Đại học Quốc gia Hà Nội, 2000 (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Giáo trình tham khảo số [1] trong đề cương SP082; vị trí chương theo đề cương đó.
+- id: giai-tich-so-ta-van-dinh
+  ten: "Tạ Văn Đĩnh, Phương pháp tính, NXB Giáo dục (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: giai-tich-so-burden-faires
+  ten: "R. L. Burden, J. D. Faires, A. M. Burden, Numerical Analysis, 10th ed., Cengage, 2016 (sách in)"
+  loai: sach
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+
+# ---------- Đề thi (thư viện chia sẻ, thư mục "GIẢI TÍCH SỐ") ----------
+- id: giai-tich-so-sgu-ck-2020-2021-hk1-de1
+  ten: "Ảnh đề thi kết thúc học phần Giải tích số (848010), ĐH Sài Gòn, HK1 2020–2021, đề số 1 – 135881688_2610797192550380_4241041854878352749_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Ảnh chụp đề in, có chữ viết tay đáp số của người chụp; không dùng phần viết tay.
+- id: giai-tich-so-sgu-gk-anh-bang
+  ten: "Ảnh chụp bảng đề kiểm tra giữa kỳ Giải tích số (75 phút) – IMG_5479.JPG"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: da-xac-minh
+  ghi_chu: Ảnh chụp bảng lớp học (tệp tạo tháng 11/2025); năm học suy ra từ ngày tệp, chưa chắc chắn.
+- id: giai-tich-so-trang-de-cau-8-13
+  ten: "Ảnh một trang đề Giải tích số (câu 8b–13, mỗi câu 0,4 điểm) – 271639095_3106934309529809_8534006961771897412_n (1).jpg"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+  ghi_chu: Chỉ có một trang, không có đầu đề, không rõ trường, năm học và loại kỳ thi.
