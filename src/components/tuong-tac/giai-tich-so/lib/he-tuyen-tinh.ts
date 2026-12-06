@@ -385,3 +385,13 @@ export function soBuocLapHe(q: number, d: number, eps: number): number {
   if (d === 0) return 0;
   return Math.max(0, Math.ceil(Math.log((eps * (1 - q)) / d) / Math.log(q) - 1e-12));
 }
+
+/** Ma trận lặp Gauss–Seidel B = −(D + L)⁻¹U với A = L + D + U (L dưới, U trên đường chéo). */
+export function maTranLapSeidel(A: Mat): Mat {
+  const n = A.length;
+  const DL = A.map((h, i) => h.map((v, j) => (j <= i ? v : 0)));
+  const U = A.map((h, i) => h.map((v, j) => (j > i ? -v : 0)));
+  const nd = nghichDao(DL);
+  if (!nd) return Array.from({ length: n }, () => new Array<number>(n).fill(NaN));
+  return nhanMM(nd, U).map((h) => h.map((v) => v + 0));
+}
