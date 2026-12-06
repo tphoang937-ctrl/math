@@ -1,0 +1,411 @@
+---
+mo_ta: Bất đẳng thức Markov và Chebyshev, hội tụ theo xác suất, luật yếu số lớn (định lý Chebyshev, định lý Bernoulli), phát biểu luật mạnh số lớn; ước lượng cỡ mẫu và phương pháp Monte Carlo.
+thoi_luong: 90
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 4, mục 4.4 Laws of Large Numbers, tr. 93–95"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, §1.4 (các bất đẳng thức moment); Chương 2, §2.5 Luật số lớn, tr. 94–100"
+cap_nhat: 2026-12-06
+---
+
+import ChebyshevDuoi from '../../../../components/tuong-tac/xac-suat/ChebyshevDuoi.tsx';
+import QuyDaoTrungBinh from '../../../../components/tuong-tac/xac-suat/QuyDaoTrungBinh.tsx';
+
+## Trực giác
+
+Ở bài các định nghĩa xác suất, ta thấy tần suất của một biến cố "ổn định dần" quanh xác suất khi số lần thử tăng. Luật số lớn biến quan sát đó thành định lý: **trung bình cộng của nhiều quan sát độc lập tiến về kỳ vọng**. Đây là cầu nối giữa lý thuyết xác suất và thống kê: ta không biết kỳ vọng, nhưng lấy trung bình của thật nhiều dữ liệu thì đoán được nó.
+
+Muốn chứng minh, cần một công cụ chặn xác suất "lệch xa" mà **không cần biết phân phối**, chỉ dùng kỳ vọng và phương sai:
+
+- **Markov**: một đại lượng không âm có trung bình 10 thì không thể có quá 20% khả năng vượt 50 (nếu không, riêng phần đó đã kéo trung bình lên quá 10).
+- **Chebyshev**: xác suất lệch khỏi kỳ vọng từ $k$ độ lệch chuẩn trở lên không quá $\frac{1}{k^2}$, với **mọi** phân phối.
+
+Trung bình của $n$ quan sát độc lập có phương sai $\frac{\sigma^2}{n}$, nhỏ dần về 0. Chebyshev cho ngay: xác suất trung bình lệch khỏi $\mu$ quá $\varepsilon$ không quá $\frac{\sigma^2}{n\varepsilon^2} \to 0$. Đó là toàn bộ chứng minh luật yếu số lớn.
+
+Trong học máy, hàm mất mát huấn luyện là **trung bình** mất mát trên các mẫu dữ liệu; luật số lớn là lý do nó xấp xỉ được mất mát kỳ vọng trên toàn bộ phân phối dữ liệu (rủi ro). Phương pháp Monte Carlo (ước lượng tích phân, mô phỏng, gradient ngẫu nhiên trên lô nhỏ) đều dựa trên cùng nguyên lý.
+
+## Minh hoạ tương tác
+
+**Chebyshev.** Chọn một phân phối, kéo $k$. Phần tô đỏ là xác suất nằm ngoài dải $\mu \pm k\sigma$; so nó với cận $\frac{1}{k^2}$. Thử cả năm phân phối với cùng $k$: xác suất thật khác nhau nhưng không bao giờ vượt cận. Chọn "Ba điểm" và đặt $k = 2$: cận đạt dấu bằng.
+
+<ChebyshevDuoi client:visible phan_phoi="mu" k={2} />
+
+**Luật số lớn.** Mỗi đường là một lượt mô phỏng của trung bình mẫu $\overline X_n$ theo $n$. Kéo $n$ và đọc tỉ lệ quỹ đạo còn nằm ngoài dải $\mu \pm \varepsilon$, so với cận Chebyshev $\frac{\sigma^2}{n\varepsilon^2}$. Thu hẹp $\varepsilon$: cần $n$ lớn hơn. Đổi phân phối: kỳ vọng khác nhau nhưng hiện tượng giống nhau.
+
+<QuyDaoTrungBinh client:visible phan_phoi="mu" eps={0.2} so_quy_dao={20} n_max={500} hat_giong={1} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="bất đẳng thức Markov">
+
+Nếu $X \ge 0$ và $a > 0$ thì
+
+$$
+P(X \ge a) \le \frac{E(X)}{a} .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Xét biến chỉ thị $\mathbf 1_{\{X \ge a\}}$. Tại mọi kết quả, $a\, \mathbf 1_{\{X \ge a\}} \le X$: nếu $X \ge a$ thì vế trái bằng $a \le X$; nếu không thì vế trái bằng $0 \le X$. Lấy kỳ vọng hai vế (tính đơn điệu của kỳ vọng): $a\, P(X \ge a) \le E(X)$.
+
+<DinhLy tieu_de="bất đẳng thức Chebyshev">
+
+Nếu $X$ có phương sai hữu hạn thì với mọi $\varepsilon > 0$:
+
+$$
+P\big(|X - E(X)| \ge \varepsilon\big) \le \frac{D(X)}{\varepsilon^2}, \qquad \text{tương đương} \qquad P\big(|X - E(X)| < \varepsilon\big) \ge 1 - \frac{D(X)}{\varepsilon^2} .
+$$
+
+Với $\varepsilon = k\sigma$: $P(|X - \mu| \ge k\sigma) \le \dfrac{1}{k^2}$.
+
+</DinhLy>
+
+**Chứng minh.** Biến $Y = (X - EX)^2 \ge 0$ có $E(Y) = D(X)$, và $\{|X - EX| \ge \varepsilon\} = \{Y \ge \varepsilon^2\}$. Áp dụng Markov cho $Y$ với $a = \varepsilon^2$.
+
+<LuuY tieu_de="cận Chebyshev là tốt nhất có thể">
+
+Với $k > 1$, lấy $X$ nhận các giá trị $-k$, $0$, $k$ với xác suất $\frac{1}{2k^2}$, $1 - \frac{1}{k^2}$, $\frac{1}{2k^2}$. Khi đó $E(X) = 0$, $D(X) = k^2 \cdot \frac{1}{k^2} = 1$ và $P(|X| \ge k) = \frac{1}{k^2}$: dấu bằng. Vậy nếu chỉ biết kỳ vọng và phương sai thì không thể chặn tốt hơn. Biết thêm phân phối (chẳng hạn chuẩn) thì xác suất thật thường nhỏ hơn nhiều.
+
+</LuuY>
+
+<DinhNghia tieu_de="hội tụ theo xác suất">
+
+Dãy biến ngẫu nhiên $(X_n)$ **hội tụ theo xác suất** tới hằng số $a$ (hoặc tới biến ngẫu nhiên $X$), ký hiệu $X_n \xrightarrow{P} a$, nếu với mọi $\varepsilon > 0$
+
+$$
+\lim_{n \to \infty} P\big(|X_n - a| \ge \varepsilon\big) = 0 .
+$$
+
+</DinhNghia>
+
+Bài sau so sánh dạng hội tụ này với các dạng khác (hầu chắc chắn, theo trung bình, theo phân phối).
+
+<DinhLy tieu_de="luật yếu số lớn (định lý Chebyshev)">
+
+Cho $X_1, X_2, \dots$ là các biến ngẫu nhiên **đôi một không tương quan** (chẳng hạn độc lập) có cùng kỳ vọng $\mu$ và phương sai bị chặn đều: $D(X_i) \le C$ với mọi $i$. Đặt $\overline X_n = \dfrac{X_1 + \dots + X_n}{n}$. Khi đó với mọi $\varepsilon > 0$
+
+$$
+P\big(|\overline X_n - \mu| \ge \varepsilon\big) \le \frac{C}{n\varepsilon^2} \xrightarrow[n \to \infty]{} 0, \qquad \text{tức là} \qquad \overline X_n \xrightarrow{P} \mu .
+$$
+
+</DinhLy>
+
+**Chứng minh.** $E(\overline X_n) = \frac1n \sum_i E(X_i) = \mu$. Vì các $X_i$ đôi một không tương quan, các hiệp phương sai trong công thức phương sai của tổng bằng 0:
+
+$$
+D(\overline X_n) = \frac{1}{n^2} \sum_{i=1}^{n} D(X_i) \le \frac{nC}{n^2} = \frac{C}{n} .
+$$
+
+Áp dụng Chebyshev cho $\overline X_n$: $P(|\overline X_n - \mu| \ge \varepsilon) \le \dfrac{C}{n\varepsilon^2}$.
+
+Nếu các kỳ vọng khác nhau, $E(X_i) = \mu_i$, cùng chứng minh cho $\overline X_n - \frac1n\sum_i \mu_i \xrightarrow{P} 0$. Chứng minh thực ra chỉ cần $\frac{1}{n^2}\sum_{i \le n} D(X_i) \to 0$ (định lý Markov).
+
+<HeQua tieu_de="luật số lớn Bernoulli">
+
+Gọi $S_n$ là số lần biến cố $A$ xảy ra trong $n$ phép thử độc lập, mỗi lần $P(A) = p$. Tần suất $f_n = \dfrac{S_n}{n}$ thoả
+
+$$
+P\big(|f_n - p| \ge \varepsilon\big) \le \frac{p(1 - p)}{n\varepsilon^2} \le \frac{1}{4n\varepsilon^2} \to 0 .
+$$
+
+</HeQua>
+
+**Chứng minh.** $f_n = \overline X_n$ với $X_i$ là chỉ thị của $A$ ở lần thử thứ $i$: độc lập, $E(X_i) = p$, $D(X_i) = p(1 - p) \le \frac14$ (vì $p(1 - p) = \frac14 - (p - \frac12)^2$). Áp dụng định lý Chebyshev.
+
+Đây là cơ sở lý thuyết của định nghĩa xác suất theo tần suất: tần suất hội tụ theo xác suất về xác suất.
+
+<DinhLy tieu_de="luật mạnh số lớn (Kolmogorov) – thừa nhận">
+
+1. (Khinchin) Nếu $X_1, X_2, \dots$ độc lập, cùng phân phối và $E|X_1| < \infty$ thì $\overline X_n \xrightarrow{P} \mu = E(X_1)$; không cần phương sai hữu hạn.
+2. (Kolmogorov) Với cùng giả thiết, $\overline X_n \to \mu$ **hầu chắc chắn**: $P\left(\lim_{n} \overline X_n = \mu\right) = 1$.
+
+</DinhLy>
+
+"Hầu chắc chắn" mạnh hơn "theo xác suất": gần như **mọi quỹ đạo** của dãy trung bình, như từng đường trong minh hoạ, đều hội tụ về $\mu$; còn hội tụ theo xác suất chỉ nói rằng tại mỗi $n$ lớn, phần lớn các quỹ đạo nằm trong dải. Chứng minh cần các công cụ ở mức sau đại học (bổ đề Borel–Cantelli, bất đẳng thức Kolmogorov).
+
+<LuuY tieu_de="giả thiết kỳ vọng hữu hạn là cần thiết">
+
+Nếu $X_i$ độc lập có phân phối Cauchy (mật độ $\frac{1}{\pi(1 + x^2)}$, không có kỳ vọng) thì $\overline X_n$ cũng có phân phối Cauchy y như một quan sát, với mọi $n$: lấy trung bình không làm nó ổn định. Dữ liệu "đuôi nặng" (thu nhập, kích thước tệp, lợi suất trong khủng hoảng) có thể làm trung bình mẫu hội tụ rất chậm.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="bất đẳng thức Markov">
+
+Thu nhập tháng (triệu đồng) của người lao động ở một vùng có trung bình 10. Không biết gì thêm, tỉ lệ người có thu nhập từ 50 triệu trở lên **không quá**
+
+$$
+P(X \ge 50) \le \frac{10}{50} = 0{,}2 .
+$$
+
+Cận rất thô (thực tế nhỏ hơn nhiều) nhưng đúng với mọi phân phối thu nhập không âm.
+
+</ViDu>
+
+<ViDu tieu_de="Chebyshev so với phân phối chuẩn">
+
+Khối lượng một gói hàng có kỳ vọng 50 g, phương sai 25 g² ($\sigma = 5$). Theo Chebyshev, tỉ lệ gói nặng trong khoảng $(40; 60)$ là
+
+$$
+P(|X - 50| < 10) \ge 1 - \frac{25}{10^2} = 0{,}75 .
+$$
+
+Nếu biết thêm $X$ có phân phối chuẩn thì $P(|X - 50| < 2\sigma) = 2\Phi(2) - 1 \approx 0{,}9545$. Chebyshev đổi độ chính xác lấy tính tổng quát.
+
+</ViDu>
+
+<ViDu tieu_de="cần tung đồng xu bao nhiêu lần?">
+
+Muốn tần suất mặt ngửa lệch khỏi xác suất thật $p$ không quá $0{,}05$ với xác suất ít nhất $0{,}95$, **dù $p$ là bao nhiêu**. Theo hệ quả Bernoulli, đủ có
+
+$$
+\frac{1}{4n \cdot 0{,}05^2} \le 0{,}05 \iff n \ge \frac{1}{4 \cdot 0{,}0025 \cdot 0{,}05} = 2000 .
+$$
+
+Bài định lý giới hạn trung tâm sẽ cho con số nhỏ hơn nhiều (khoảng 385), vì dùng thêm thông tin về hình dạng phân phối của tần suất.
+
+</ViDu>
+
+<ViDu tieu_de="trung bình của nhiều lần gieo xúc xắc">
+
+Một lần gieo có $\mu = 3{,}5$, $\sigma^2 = \frac{35}{12}$. Gieo $1000$ lần, xác suất điểm trung bình lệch khỏi $3{,}5$ từ $0{,}1$ trở lên không quá
+
+$$
+\frac{35/12}{1000 \cdot 0{,}1^2} \approx 0{,}2917 .
+$$
+
+Gieo $10\,000$ lần thì cận giảm 10 lần, còn khoảng $0{,}0292$.
+
+</ViDu>
+
+<ViDu tieu_de="phương pháp Monte Carlo ước lượng số π">
+
+Chọn điểm $(U_1, U_2)$ đều trong hình vuông $[0; 1]^2$; điểm rơi vào góc phần tư hình tròn đơn vị với xác suất $\frac\pi4$. Đặt $Y = 4 \cdot \mathbf 1_{\{U_1^2 + U_2^2 \le 1\}}$: $E(Y) = \pi$, $D(Y) = 16 \cdot \frac\pi4\left(1 - \frac\pi4\right) = \pi(4 - \pi) \approx 2{,}6968$.
+
+Lấy trung bình $\overline Y_n$ của $n$ điểm độc lập. Theo luật số lớn $\overline Y_n \to \pi$. Muốn sai số dưới $0{,}01$ với xác suất ít nhất $0{,}95$, Chebyshev đòi
+
+$$
+n \ge \frac{2{,}6968}{0{,}01^2 \cdot 0{,}05} \approx 539\,400 \text{ điểm}.
+$$
+
+Sai số của Monte Carlo giảm như $\frac{1}{\sqrt n}$: muốn thêm một chữ số chính xác phải tăng số điểm lên 100 lần.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X \ge 0$ có $E(X) = 4$. Bất đẳng thức Markov cho cận trên nào của $P(X \ge 10)$?
+
+<DapSo gia_tri="0.4" />
+
+<LoiGiai>
+
+**Bước 1.** Markov: $P(X \ge a) \le \dfrac{E(X)}{a}$ với $a = 10$.
+
+**Bước 2.** $P(X \ge 10) \le \dfrac{4}{10} = 0{,}4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+$X$ có $E(X) = 10$, $D(X) = 4$. Dùng bất đẳng thức Chebyshev, tìm cận dưới của $P(6 < X < 14)$.
+
+<DapSo gia_tri="0.75" />
+
+<LoiGiai>
+
+**Bước 1.** $(6; 14)$ có tâm $10 = E(X)$, nên $\{6 < X < 14\} = \{|X - 10| < 4\}$.
+
+**Bước 2.** $P(|X - 10| < 4) \ge 1 - \dfrac{4}{4^2} = 0{,}75$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+$X$ có $E(X) = 20$, $D(X) = 9$. Tìm cận trên của $P(X \ge 26)$ bằng bất đẳng thức Chebyshev.
+
+<DapSo gia_tri="0.25" />
+
+<LoiGiai>
+
+**Bước 1.** $\{X \ge 26\} \subset \{|X - 20| \ge 6\}$ (biến cố một phía nằm trong biến cố hai phía).
+
+**Bước 2.** $P(X \ge 26) \le P(|X - 20| \ge 6) \le \dfrac{9}{36} = 0{,}25$.
+
+**Lưu ý.** Không được chia đôi thành $0{,}125$: nếu phân phối không đối xứng, có thể toàn bộ phần đuôi nằm ở một phía.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm số $k > 0$ nhỏ nhất sao cho bất đẳng thức Chebyshev bảo đảm $P(|X - \mu| < k\sigma) \ge 0{,}96$ với mọi biến ngẫu nhiên có kỳ vọng $\mu$, độ lệch chuẩn $\sigma > 0$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Chebyshev cho $P(|X - \mu| < k\sigma) \ge 1 - \dfrac{1}{k^2}$.
+
+**Bước 2.** $1 - \dfrac{1}{k^2} \ge 0{,}96 \iff k^2 \ge 25 \iff k \ge 5$. Vậy $k = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X \sim B(100; 0{,}5)$. Dùng Chebyshev tìm cận dưới của $P(40 < X < 60)$, rồi so với giá trị chính xác $\approx 0{,}9431$.
+
+<DapSo gia_tri="0.75" />
+
+<LoiGiai>
+
+**Bước 1.** $E(X) = np = 50$, $D(X) = np(1 - p) = 25$.
+
+**Bước 2.** $P(|X - 50| < 10) \ge 1 - \dfrac{25}{100} = 0{,}75$.
+
+**Bước 3 – so sánh.** Giá trị chính xác (cộng các xác suất nhị thức từ 41 đến 59) là khoảng $0{,}9431$: cận Chebyshev đúng nhưng thấp hơn khá nhiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cần thực hiện ít nhất bao nhiêu phép thử độc lập để tần suất của biến cố $A$ lệch khỏi $P(A)$ không quá $0{,}02$ với xác suất ít nhất $0{,}9$, bất kể $P(A)$ là bao nhiêu (theo luật số lớn Bernoulli)?
+
+<DapSo gia_tri="6250" />
+
+<LoiGiai>
+
+**Bước 1.** $P(|f_n - p| \ge 0{,}02) \le \dfrac{p(1 - p)}{n \cdot 0{,}02^2} \le \dfrac{1}{4n \cdot 0{,}0004}$.
+
+**Bước 2.** Cần cận này $\le 0{,}1$: $n \ge \dfrac{1}{4 \cdot 0{,}0004 \cdot 0{,}1} = 6250$.
+
+**Bước 3.** Vậy $n = 6250$ phép thử là đủ (theo đánh giá Chebyshev).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$U \sim U[0; 1]$. Tính chính xác $P(|U - \mu| \ge 1{,}5\sigma)$ (4 chữ số thập phân) và so với cận Chebyshev.
+
+<DapSo gia_tri="0.134" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $\mu = 0{,}5$, $\sigma = \dfrac{1}{\sqrt{12}} \approx 0{,}2887$, nên $1{,}5\sigma \approx 0{,}4330 < 0{,}5$.
+
+**Bước 2.** $P(|U - 0{,}5| \ge 1{,}5\sigma) = 1 - 2 \cdot 1{,}5\sigma = 1 - \dfrac{3}{\sqrt{12}} \approx 0{,}1340$ (hai đoạn ở hai đầu, mỗi đoạn dài $0{,}5 - 1{,}5\sigma$).
+
+**Bước 3.** Cận Chebyshev $\dfrac{1}{1{,}5^2} \approx 0{,}4444$, gấp hơn 3 lần giá trị thật. (Kiểm tra bằng minh hoạ: chọn "Đều", $k = 1{,}5$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Ước lượng $I = \int_0^1 x^2\, dx$ bằng Monte Carlo: lấy trung bình $\overline Y_n$ của $Y_i = U_i^2$ với $U_1, \dots, U_n$ độc lập, đều trên $[0; 1]$. Theo Chebyshev, cần ít nhất bao nhiêu điểm để $P(|\overline Y_n - I| \ge 0{,}01) \le 0{,}05$?
+
+<DapSo gia_tri="17778" />
+
+<LoiGiai>
+
+**Bước 1.** $E(Y) = E(U^2) = \tfrac13 = I$; $E(Y^2) = E(U^4) = \tfrac15$, nên $D(Y) = \tfrac15 - \tfrac19 = \tfrac{4}{45}$.
+
+**Bước 2.** $D(\overline Y_n) = \dfrac{4}{45n}$ và Chebyshev: $P(|\overline Y_n - \tfrac13| \ge 0{,}01) \le \dfrac{4}{45n \cdot 0{,}0001}$.
+
+**Bước 3.** Cần $\dfrac{4}{45n \cdot 0{,}0001} \le 0{,}05 \iff n \ge \dfrac{4}{45 \cdot 0{,}000005} \approx 17\,777{,}8$. Vậy $n = 17\,778$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Các biến $X_1, X_2, \dots$ độc lập, $P(X_k = k^{1/4}) = P(X_k = -k^{1/4}) = \tfrac12$. Phương sai $D(X_k) = \sqrt k$ không bị chặn, nên không áp dụng trực tiếp định lý Chebyshev. Chứng minh vẫn có $\overline X_n \xrightarrow{P} 0$.
+
+<LoiGiai>
+
+**Bước 1 – kỳ vọng và phương sai của trung bình.** $E(X_k) = 0$, $D(X_k) = E(X_k^2) = \sqrt k$. Do độc lập:
+
+$$
+D(\overline X_n) = \frac{1}{n^2} \sum_{k=1}^{n} \sqrt k .
+$$
+
+**Bước 2 – chặn tổng.** Vì $\sqrt k \le \sqrt n$ với $k \le n$: $\sum_{k=1}^n \sqrt k \le n\sqrt n$, nên $D(\overline X_n) \le \dfrac{n\sqrt n}{n^2} = \dfrac{1}{\sqrt n}$.
+
+**Bước 3 – Chebyshev.** Với mọi $\varepsilon > 0$: $P(|\overline X_n| \ge \varepsilon) \le \dfrac{1}{\sqrt n\, \varepsilon^2} \to 0$. Vậy $\overline X_n \xrightarrow{P} 0$.
+
+**Nhận xét.** Chứng minh chỉ cần $\frac{1}{n^2}\sum_{k \le n} D(X_k) \to 0$ (định lý Markov). Nếu thay $k^{1/4}$ bằng $\sqrt k$ thì $D(\overline X_n) = \frac{n + 1}{2n} \to \frac12$ và lập luận này không dùng được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh rằng với mỗi $k > 1$ có một biến ngẫu nhiên $X$ với $D(X) > 0$ sao cho $P(|X - E X| \ge k\sigma) = \dfrac{1}{k^2}$, tức là bất đẳng thức Chebyshev không thể làm chặt hơn. Có thể có dấu bằng khi $k < 1$ không?
+
+<LoiGiai>
+
+**Bước 1 – xây dựng.** Cho $X$ nhận $-k$, $0$, $k$ với xác suất $\dfrac{1}{2k^2}$, $1 - \dfrac{1}{k^2}$, $\dfrac{1}{2k^2}$ (hợp lệ vì $k > 1$ nên $1 - \frac{1}{k^2} \in (0; 1)$).
+
+**Bước 2 – số đặc trưng.** Đối xứng nên $E(X) = 0$; $D(X) = E(X^2) = k^2 \cdot \dfrac{1}{k^2} = 1$, $\sigma = 1$.
+
+**Bước 3 – dấu bằng.** $P(|X| \ge k \cdot 1) = P(X = \pm k) = \dfrac{1}{k^2}$.
+
+**Bước 4 – trường hợp $k < 1$.** Khi đó $\dfrac{1}{k^2} > 1$ trong khi xác suất không vượt 1: không thể có dấu bằng. (Với $k = 1$, dấu bằng đạt khi $X = \pm 1$ với xác suất $\frac12$ mỗi giá trị.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng Chebyshev cho khoảng không đối xứng quanh kỳ vọng">
+
+Với $E(X) = 5$, khoảng $(3; 8)$ không có dạng $|X - 5| < \varepsilon$. Chỉ được dùng khoảng con đối xứng lớn nhất $(3; 7) \subset (3; 8)$: $P(3 < X < 8) \ge P(|X - 5| < 2)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm chiều bất đẳng thức">
+
+Chebyshev cho **cận trên** của xác suất lệch xa và **cận dưới** của xác suất gần kỳ vọng. Viết $P(|X - \mu| < \varepsilon) \le 1 - \frac{D(X)}{\varepsilon^2}$ là sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên bình phương ε">
+
+Cận là $\dfrac{D(X)}{\varepsilon^2}$, với $D(X)$ là phương sai, không phải độ lệch chuẩn. Đề cho "độ lệch chuẩn 0,4" thì $D(X) = 0{,}16$.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu luật số lớn là “luật bù trừ”">
+
+Tung đồng xu ra ngửa 10 lần liền, lần sau **vẫn** ngửa với xác suất $\frac12$ (các lần độc lập). Luật số lớn không "bù" bằng cách làm sấp dễ ra hơn; tần suất về gần $\frac12$ vì 10 lần lệch ban đầu bị **pha loãng** bởi hàng nghìn lần sau, chứ số lần ngửa trừ số lần sấp không nhất thiết về 0.
+
+</SaiLam>
+
+<SaiLam tieu_de="áp dụng luật số lớn cho dữ liệu phụ thuộc mạnh hoặc không có kỳ vọng">
+
+Định lý cần các biến không tương quan (hoặc độc lập) và phương sai bị chặn (hoặc kỳ vọng hữu hạn). Lặp lại cùng một quan sát $n$ lần ($X_1 = \dots = X_n$) thì trung bình không hề ổn định; dữ liệu Cauchy thì trung bình không hội tụ.
+
+</SaiLam>

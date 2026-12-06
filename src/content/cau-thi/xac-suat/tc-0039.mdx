@@ -1,0 +1,30 @@
+---
+bai: [xac-suat/dinh-ly-gioi-han/luat-so-lon]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 9
+nguon_noi_bo: xac-suat-de-ck-2024-2025
+---
+
+Giả sử $X$ là một biến ngẫu nhiên có $\mathbb E X = 5$ và $\operatorname{Var} X = 0{,}16$. Chứng minh rằng
+
+$$\mathbb P(3 < X < 7) \geqslant 0{,}96.$$
+
+<LoiGiai>
+
+**Bước 1 – đưa về dạng đối xứng quanh kỳ vọng.** Khoảng $(3; 7)$ có tâm $5 = \mathbb E X$ và bán kính $2$, nên
+
+$$\{3 < X < 7\} = \{|X - 5| < 2\} .$$
+
+**Bước 2 – bất đẳng thức Chebyshev.** Với mọi $\varepsilon > 0$: $\mathbb P(|X - \mathbb E X| \ge \varepsilon) \le \dfrac{\operatorname{Var} X}{\varepsilon^2}$. Lấy $\varepsilon = 2$:
+
+$$\mathbb P(|X - 5| \ge 2) \le \frac{0{,}16}{4} = 0{,}04 .$$
+
+**Bước 3 – lấy phần bù.**
+
+$$\mathbb P(3 < X < 7) = 1 - \mathbb P(|X - 5| \ge 2) \ge 1 - 0{,}04 = 0{,}96 .$$
+
+**Nhận xét.** Kết luận đúng với **mọi** phân phối có kỳ vọng 5 và phương sai 0,16; đề không cho phân phối nên không thể (và không cần) dùng bảng hàm Laplace. Độ lệch chuẩn là $0{,}4$, nên khoảng $(3; 7)$ là $\mu \pm 5\sigma$ và cận $1 - 1/5^2 = 0{,}96$. Nếu biết thêm $X$ có phân phối chuẩn thì xác suất thật lớn hơn nhiều (khoảng $0{,}9999994$).
+
+</LoiGiai>
