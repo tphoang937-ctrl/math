@@ -1,0 +1,27 @@
+---
+de_thi: giai-tich-1/ck-2023-2024-hk1-01
+so_cau: 4
+y: b
+bai: [giai-tich-1/dao-ham/khai-niem-dao-ham]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Cho hàm số
+$$f(x) = \begin{cases} (x - 3)^2, & x \ge 3, \\ 2m + 1, & x < 3. \end{cases}$$
+
+Với $m$ tìm được ở câu a), tính đạo hàm (nếu có) của $f$ tại $x_0 = 3$.
+
+<LoiGiai>
+
+**Bước 1.** Theo câu a), $m = -\frac12$, khi đó $f(x) = 0$ với $x < 3$ và $f(3) = 0$.
+
+**Bước 2 (đạo hàm trái).** $f'_-(3) = \lim_{x\to3^-}\dfrac{f(x) - f(3)}{x - 3} = \lim_{x\to3^-}\dfrac{0 - 0}{x-3} = 0$.
+
+**Bước 3 (đạo hàm phải).** $f'_+(3) = \lim_{x\to3^+}\dfrac{(x-3)^2 - 0}{x - 3} = \lim_{x\to3^+}(x - 3) = 0$.
+
+**Kết luận.** Hai đạo hàm một phía bằng nhau nên $f$ có đạo hàm tại $3$ và $f'(3) = 0$.
+
+Lưu ý: phải tính bằng định nghĩa (tỉ số gia), không lấy đạo hàm của từng biểu thức rồi thay $x = 3$ khi chưa biết $f$ liên tục tại đó.
+
+</LoiGiai>

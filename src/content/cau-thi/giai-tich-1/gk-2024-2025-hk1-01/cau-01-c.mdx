@@ -1,0 +1,22 @@
+---
+de_thi: giai-tich-1/gk-2024-2025-hk1-01
+so_cau: 1
+y: c
+bai: [giai-tich-1/gioi-han/gioi-han-co-ban]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Tìm giới hạn $\displaystyle \lim_{x \to -\infty} \left(\frac{x^2 + 1}{x^2 + 2}\right)^{x^2}$.
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $\dfrac{x^2+1}{x^2+2} = 1 - \dfrac{1}{x^2+2} \to 1$ và $x^2 \to +\infty$ khi $x \to -\infty$: dạng $1^\infty$. Biểu thức chỉ phụ thuộc $x^2$, nên $x \to -\infty$ hay $x \to +\infty$ cho cùng kết quả.
+
+**Bước 2 (lấy logarit).** $\ln y = x^2 \ln\left(1 - \dfrac{1}{x^2+2}\right)$, với $u = -\dfrac{1}{x^2+2} \to 0$ nên $\ln(1+u) \sim u$.
+
+**Bước 3.** $\ln y \sim -\dfrac{x^2}{x^2+2} \to -1$.
+
+**Kết luận.** $y \to e^{-1} = \dfrac1e$.
+
+</LoiGiai>
