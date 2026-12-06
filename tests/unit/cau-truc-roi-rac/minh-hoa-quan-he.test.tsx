@@ -121,6 +121,6 @@ describe("HasseThuTu", () => {
 
   it("báo lỗi khi nhập sai", () => {
     render(<HasseThuTu thu_tu="chia-het" phan_tu="4, x" />);
-    expect(screen.getByRole("alert").textContent).toMatch(/số nguyên dương/);
+    expect(document.querySelector(".tt-loi-diu")!.textContent).toMatch(/số nguyên dương/);
   });
 });
