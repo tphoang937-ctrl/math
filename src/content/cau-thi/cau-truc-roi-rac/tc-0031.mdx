@@ -1,0 +1,36 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2023-2024-hk1-d2
+---
+
+Cho ánh xạ $f : \mathbb{R} \to \mathbb{R}$ được xác định bởi $f(x) = 3x^3 + 5$, $\forall x \in \mathbb{R}$, trong đó $\mathbb{R}$ là tập hợp các số thực. Chứng minh rằng $f$ là một song ánh.
+
+<LoiGiai>
+
+Cần chứng minh $f$ vừa đơn ánh vừa toàn ánh.
+
+**Bước 1 (đơn ánh).** Giả sử $f(x_1) = f(x_2)$. Khi đó $3x_1^3 + 5 = 3x_2^3 + 5$, nên $x_1^3 = x_2^3$, tức
+
+$$
+(x_1 - x_2)\left(x_1^2 + x_1x_2 + x_2^2\right) = 0.
+$$
+
+Vì $x_1^2 + x_1x_2 + x_2^2 = \left(x_1 + \tfrac{x_2}{2}\right)^2 + \tfrac{3}{4}x_2^2$ chỉ bằng $0$ khi $x_1 = x_2 = 0$, trong mọi trường hợp ta có $x_1 = x_2$. Vậy $f$ là đơn ánh.
+
+**Bước 2 (toàn ánh).** Lấy $y \in \mathbb{R}$ tuỳ ý; tìm $x$ với $f(x) = y$:
+
+$$
+3x^3 + 5 = y \iff x^3 = \frac{y - 5}{3} \iff x = \sqrt[3]{\frac{y - 5}{3}}.
+$$
+
+Căn bậc ba xác định với mọi số thực, nên $x$ này luôn tồn tại và $f(x) = y$. Vậy $f$ là toàn ánh.
+
+**Bước 3.** $f$ vừa đơn ánh vừa toàn ánh nên là song ánh. Ánh xạ ngược là $f^{-1} : \mathbb{R} \to \mathbb{R}$, $f^{-1}(y) = \sqrt[3]{\dfrac{y - 5}{3}}$.
+
+**Kiểm tra.** $f\big(f^{-1}(y)\big) = 3 \cdot \dfrac{y - 5}{3} + 5 = y$ và $f^{-1}\big(f(x)\big) = \sqrt[3]{\dfrac{3x^3}{3}} = x$.
+
+</LoiGiai>

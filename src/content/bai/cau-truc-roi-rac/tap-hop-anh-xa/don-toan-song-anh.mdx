@@ -1,0 +1,498 @@
+---
+mo_ta: Đơn ánh, toàn ánh, song ánh và cách chứng minh, bác bỏ từng tính chất; ánh xạ giữa các tập hữu hạn và công thức đếm số ánh xạ, đơn ánh, toàn ánh, song ánh; ánh xạ hợp, ánh xạ ngược, thu hẹp và mở rộng.
+thoi_luong: 100
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3b
+    vi_tri: "Chương 3B, §4.1.4 (đơn ánh xạ, toàn ánh xạ, song ánh xạ), §4.1.5 (thu hẹp và mở rộng), §4.4 (ánh xạ hợp và ánh xạ ngược)"
+  - tai_lieu: cau-truc-roi-rac-bg-c3c
+    vi_tri: "Chương 3C, quy tắc nhân và các công thức giải tích tổ hợp (dùng để đếm ánh xạ)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 2, mục Hàm (hàm một-một, hàm lên, song ánh, hàm ngược, hợp của các hàm)"
+cap_nhat: 2026-12-06
+---
+
+import DemAnhXa from '../../../../components/tuong-tac/cau-truc-roi-rac/DemAnhXa.astro';
+import SoDoAnhXa from '../../../../components/tuong-tac/co-so-toan/SoDoAnhXa.tsx';
+
+## Trực giác
+
+Bài trước chỉ đòi hỏi phía **tập nguồn**: từ mỗi phần tử của $X$ đi ra đúng một mũi tên. Bài này đặt câu hỏi về phía **tập đích**: mỗi phần tử của $Y$ nhận được bao nhiêu mũi tên?
+
+- **Đơn ánh**: mỗi phần tử của $Y$ nhận **không quá một** mũi tên. Không có hai đầu vào nào "đụng nhau" ở cùng một đầu ra, nên nhìn đầu ra là biết đầu vào. Khoá chính của một bảng dữ liệu phải đơn ánh: hai bản ghi khác nhau không được trùng khoá.
+- **Toàn ánh**: mỗi phần tử của $Y$ nhận **ít nhất một** mũi tên. Ảnh phủ kín tập đích, không có đầu ra nào "bị bỏ rơi".
+- **Song ánh**: mỗi phần tử của $Y$ nhận **đúng một** mũi tên. Hai tập được ghép thành từng cặp; đảo chiều mọi mũi tên lại được một ánh xạ, gọi là **ánh xạ ngược**. Mã hoá rồi giải mã không mất thông tin chính là một cặp song ánh và ánh xạ ngược của nó.
+
+Với tập hữu hạn, các tính chất này buộc chặt vào **số phần tử**: muốn ghép $m$ sinh viên vào $n$ chỗ ngồi mà không ai chung chỗ (đơn ánh) thì cần $m \le n$; muốn mọi chỗ đều có người (toàn ánh) thì cần $m \ge n$. Một hàm băm biến mọi văn bản thành chuỗi 64 bit không thể là đơn ánh, vì có nhiều văn bản hơn $2^{64}$: va chạm băm là điều chắc chắn xảy ra, chỉ là hiếm gặp.
+
+Câu hỏi đếm đi kèm rất tự nhiên: giữa hai tập có $m$ và $n$ phần tử, có bao nhiêu ánh xạ, bao nhiêu đơn ánh, bao nhiêu toàn ánh?
+
+## Minh hoạ tương tác
+
+**Đếm bằng cách liệt kê.** Mỗi ô là một ánh xạ từ $X = \{1, \dots, m\}$ vào $Y = \{a, b, \dots\}$, viết bằng dãy ảnh $(f(1), f(2), \dots)$. Chọn bộ lọc "chỉ đơn ánh", "chỉ toàn ánh" rồi đếm số ô, so với công thức trong bảng. Thử $m = 4$, $n = 3$: không có đơn ánh nào, còn số toàn ánh là $81 - 48 + 3 - 0 = 36$. Thử $m = n$: ba bộ lọc đơn ánh, toàn ánh, song ánh cho **cùng** một danh sách. Bấm một ô để xem vì sao nó không đơn ánh (hai phần tử cùng ảnh) hay không toàn ánh (phần tử không có tạo ảnh).
+
+<DemAnhXa m={3} n={3} />
+
+**Ánh xạ hợp.** Sơ đồ dưới có $g \circ f$ là song ánh trong khi $f$ chỉ đơn ánh, $g$ chỉ toàn ánh. Sửa mũi tên (bấm một phần tử rồi bấm phần tử ở cột kế tiếp) và theo dõi các nhận xét: bạn có làm được $g \circ f$ đơn ánh mà $f$ không đơn ánh không? Định lý về ánh xạ hợp ở mục Định nghĩa trả lời câu hỏi này.
+
+<SoDoAnhXa client:visible che_do="hop" X={['1', '2']} Y={['a', 'b', 'c']} Z={['p', 'q']} f={[0, 1]} g={[0, 1, 1]} tieu_de="Hợp của hai ánh xạ" />
+
+## Định nghĩa
+
+### Đơn ánh, toàn ánh, song ánh
+
+<DinhNghia tieu_de="đơn ánh, toàn ánh, song ánh">
+
+Cho ánh xạ $f : X \to Y$.
+
+- $f$ là **đơn ánh** (đơn ánh xạ, ánh xạ một-một) nếu hai phần tử khác nhau có hai ảnh khác nhau:
+  $\forall x_1, x_2 \in X,\ x_1 \ne x_2 \Rightarrow f(x_1) \ne f(x_2)$.
+  Dạng phản đảo, dùng để chứng minh: $\forall x_1, x_2 \in X,\ f(x_1) = f(x_2) \Rightarrow x_1 = x_2$.
+- $f$ là **toàn ánh** (toàn ánh xạ, ánh xạ lên) nếu mọi phần tử của $Y$ đều có tạo ảnh:
+  $\forall y \in Y,\ \exists x \in X,\ f(x) = y$. Tương đương: $f(X) = Y$.
+- $f$ là **song ánh** nếu $f$ vừa đơn ánh vừa toàn ánh: $\forall y \in Y,\ \exists!\, x \in X,\ f(x) = y$.
+
+Theo ngôn ngữ nghịch ảnh: $f$ đơn ánh $\iff$ $|f^{-1}(y)| \le 1$ với mọi $y$; toàn ánh $\iff$ $|f^{-1}(y)| \ge 1$ với mọi $y$; song ánh $\iff$ $|f^{-1}(y)| = 1$ với mọi $y$.
+
+</DinhNghia>
+
+<LuuY tieu_de="cách chứng minh và cách bác bỏ">
+
+| Muốn chỉ ra | Làm thế nào |
+|---|---|
+| $f$ đơn ánh | Giả sử $f(x_1) = f(x_2)$, biến đổi đến $x_1 = x_2$. |
+| $f$ không đơn ánh | Chỉ ra **một cặp** $x_1 \ne x_2$ với $f(x_1) = f(x_2)$. |
+| $f$ toàn ánh | Lấy $y \in Y$ tuỳ ý, **dựng** $x$ (thường bằng cách giải $f(x) = y$), rồi kiểm tra $x \in X$. |
+| $f$ không toàn ánh | Chỉ ra **một** $y \in Y$ không có tạo ảnh. |
+
+Đây đúng là cách phủ định các mệnh đề có lượng từ: phủ định của "$\forall\, \forall$, kéo theo" là "$\exists\, \exists$" (một phản ví dụ); phủ định của "$\forall y\ \exists x$" là "$\exists y\ \forall x$" (một $y$ không ai với tới).
+
+</LuuY>
+
+### Ánh xạ giữa các tập hữu hạn
+
+<DinhLy tieu_de="số phần tử và đơn ánh, toàn ánh">
+
+Cho $X, Y$ hữu hạn, $|X| = m$, $|Y| = n$, và $f : X \to Y$.
+
+1. Nếu $f$ đơn ánh thì $m \le n$; nếu $f$ toàn ánh thì $m \ge n$; nếu $f$ song ánh thì $m = n$.
+2. Nếu $m = n$ thì ba điều sau tương đương: $f$ đơn ánh; $f$ toàn ánh; $f$ song ánh.
+
+</DinhLy>
+
+**Chứng minh.** Nhận xét chung: $|f(X)| \le m$, và dấu bằng xảy ra khi và chỉ khi $f$ đơn ánh (các ảnh $f(x)$ đôi một khác nhau).
+
+1. Nếu $f$ đơn ánh thì $m = |f(X)| \le |Y| = n$. Nếu $f$ toàn ánh thì $n = |Y| = |f(X)| \le m$.
+2. Giả sử $m = n$. Nếu $f$ đơn ánh thì $|f(X)| = m = n = |Y|$; $f(X)$ là tập con của $Y$ có cùng số phần tử với $Y$ nên $f(X) = Y$: $f$ toàn ánh. Nếu $f$ toàn ánh thì $|f(X)| = n = m$, dấu bằng xảy ra nên $f$ đơn ánh. $\blacksquare$
+
+Ý 2 **sai** với tập vô hạn: $f : \mathbb{N} \to \mathbb{N}$, $f(n) = n + 1$ là đơn ánh nhưng không toàn ánh ($0$ không có tạo ảnh).
+
+<DinhLy tieu_de="đếm ánh xạ">
+
+Với $|X| = m \ge 1$, $|Y| = n \ge 1$:
+
+| Loại | Số lượng | Điều kiện để khác 0 |
+|---|---|---|
+| ánh xạ $X \to Y$ | $n^m$ | luôn |
+| đơn ánh | $A_n^m = n(n-1)\cdots(n-m+1) = \dfrac{n!}{(n-m)!}$ | $m \le n$ |
+| song ánh | $n!$ | $m = n$ |
+| toàn ánh | $\displaystyle\sum_{i=0}^{n} (-1)^i C_n^i (n-i)^m$ | $m \ge n$ |
+
+</DinhLy>
+
+**Chứng minh** (ba dòng đầu). Đánh số $X = \{x_1, \dots, x_m\}$. Một ánh xạ được xác định khi chọn xong $f(x_1), \dots, f(x_m)$.
+Không ràng buộc: mỗi $f(x_i)$ có $n$ cách, quy tắc nhân cho $n^m$.
+Đơn ánh: $f(x_1)$ có $n$ cách, $f(x_2)$ phải khác $f(x_1)$ nên còn $n - 1$ cách, …, $f(x_m)$ còn $n - m + 1$ cách; tích là $A_n^m$ (bằng $0$ khi $m > n$ vì có thừa số $0$).
+Song ánh: khi $m = n$, song ánh chính là đơn ánh (định lý trên), nên có $A_n^n = n!$ cái.
+
+Dòng cuối: gọi $E_j$ là tập các ánh xạ **không** nhận giá trị $y_j$. Ánh xạ thuộc $i$ tập $E_j$ cho trước là ánh xạ vào tập còn $n - i$ phần tử, có $(n-i)^m$ cái. Toàn ánh là ánh xạ không thuộc tập nào trong $E_1, \dots, E_n$; công thức là nguyên lý bù trừ, chứng minh đầy đủ ở bài <LienKetBai id="cau-truc-roi-rac/dem/bao-ham-loai-tru" />. Với $n$ nhỏ: $n = 2$ cho $2^m - 2$ (trừ hai ánh xạ hằng); $n = 3$ cho $3^m - 3 \cdot 2^m + 3$.
+
+### Ánh xạ hợp
+
+<DinhNghia tieu_de="ánh xạ hợp">
+
+Cho $f : X \to Y$ và $g : Y \to Z$. **Ánh xạ hợp** của $f$ và $g$ là $g \circ f : X \to Z$, $(g \circ f)(x) = g\big(f(x)\big)$.
+
+Đọc "$g$ hợp $f$" hoặc "$g$ tròn $f$": **$f$ tác động trước**, $g$ tác động sau. Hợp chỉ xác định khi tập đích của $f$ nằm trong tập nguồn của $g$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="tính chất của phép hợp">
+
+- Kết hợp: $h \circ (g \circ f) = (h \circ g) \circ f$ (cả hai vế đều biến $x$ thành $h(g(f(x)))$).
+- Đồng nhất là phần tử trung hoà: $f \circ \mathrm{id}_X = f = \mathrm{id}_Y \circ f$.
+- **Không** giao hoán: nói chung $g \circ f \ne f \circ g$, kể cả khi cả hai cùng xác định.
+
+</TinhChat>
+
+<DinhLy tieu_de="hợp và đơn ánh, toàn ánh">
+
+Cho $f : X \to Y$, $g : Y \to Z$.
+
+1. $f, g$ đơn ánh $\Rightarrow$ $g \circ f$ đơn ánh. $f, g$ toàn ánh $\Rightarrow$ $g \circ f$ toàn ánh. Do đó hợp của hai song ánh là song ánh.
+2. $g \circ f$ đơn ánh $\Rightarrow$ $f$ đơn ánh. $g \circ f$ toàn ánh $\Rightarrow$ $g$ toàn ánh.
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. Nếu $g(f(x_1)) = g(f(x_2))$ thì $f(x_1) = f(x_2)$ (vì $g$ đơn ánh), rồi $x_1 = x_2$ (vì $f$ đơn ánh). Với $z \in Z$: có $y$ với $g(y) = z$ ($g$ toàn ánh), có $x$ với $f(x) = y$ ($f$ toàn ánh), nên $(g \circ f)(x) = z$.
+2. Nếu $f(x_1) = f(x_2)$ thì áp dụng $g$ được $(g \circ f)(x_1) = (g \circ f)(x_2)$, nên $x_1 = x_2$. Với $z \in Z$: có $x$ với $g(f(x)) = z$, vậy $y = f(x)$ là một tạo ảnh của $z$ qua $g$. $\blacksquare$
+
+Ý 2 chỉ nói về **ánh xạ tác động trước** (với đơn ánh) và **ánh xạ tác động sau** (với toàn ánh). Không thể kết luận $g$ đơn ánh hay $f$ toàn ánh: minh hoạ ở trên cho $g \circ f$ song ánh mà $g$ không đơn ánh, $f$ không toàn ánh.
+
+### Ánh xạ ngược
+
+<DinhNghia tieu_de="ánh xạ ngược">
+
+Cho $f : X \to Y$ là song ánh. **Ánh xạ ngược** của $f$ là ánh xạ $f^{-1} : Y \to X$ cho tương ứng mỗi $y \in Y$ với phần tử duy nhất $x \in X$ thoả $f(x) = y$. Nói cách khác:
+
+$$
+f^{-1}(y) = x \iff f(x) = y.
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="đặc trưng song ánh bằng ánh xạ ngược">
+
+$f : X \to Y$ là song ánh khi và chỉ khi có ánh xạ $g : Y \to X$ với $g \circ f = \mathrm{id}_X$ và $f \circ g = \mathrm{id}_Y$. Khi đó $g$ là duy nhất và $g = f^{-1}$. Ngoài ra, nếu $f, g$ đều là song ánh thì $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$.
+
+</DinhLy>
+
+**Chứng minh.** ($\Rightarrow$) Lấy $g = f^{-1}$: theo định nghĩa $f^{-1}(f(x)) = x$ và $f(f^{-1}(y)) = y$.
+($\Leftarrow$) $g \circ f = \mathrm{id}_X$ là đơn ánh nên $f$ đơn ánh; $f \circ g = \mathrm{id}_Y$ là toàn ánh nên $f$ toàn ánh (định lý về hợp, ý 2).
+Duy nhất: nếu $g, g'$ cùng thoả thì $g = g \circ \mathrm{id}_Y = g \circ (f \circ g') = (g \circ f) \circ g' = \mathrm{id}_X \circ g' = g'$.
+Cuối cùng $(f^{-1} \circ g^{-1}) \circ (g \circ f) = f^{-1} \circ (g^{-1} \circ g) \circ f = f^{-1} \circ f = \mathrm{id}_X$, chiều kia tương tự; theo tính duy nhất, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$. $\blacksquare$
+
+Thứ tự đảo lại giống khi cởi đồ: mặc tất ($f$) rồi đi giày ($g$) thì phải cởi giày trước ($g^{-1}$), cởi tất sau ($f^{-1}$).
+
+### Thu hẹp và mở rộng
+
+<DinhNghia tieu_de="thu hẹp, mở rộng">
+
+Cho $f : X \to Y$ và $A \subseteq X$. Ánh xạ $f|_A : A \to Y$, $f|_A(x) = f(x)$, gọi là **thu hẹp** của $f$ trên $A$; khi đó $f$ gọi là một **mở rộng** của $f|_A$.
+
+</DinhNghia>
+
+Thu hẹp tập nguồn có thể biến một ánh xạ không đơn ánh thành đơn ánh; thu hẹp tập đích về $f(X)$ luôn biến $f$ thành toàn ánh. Ví dụ $x \mapsto x^2$ từ $\mathbb{R}$ vào $\mathbb{R}$ không đơn ánh, không toàn ánh; nhưng $[0; +\infty) \to [0; +\infty)$, $x \mapsto x^2$ là song ánh với ánh xạ ngược $y \mapsto \sqrt{y}$. Đó là cách các hàm $\sqrt{\ }$, $\arcsin$, $\ln$ được định nghĩa.
+
+## Ví dụ
+
+<ViDu tieu_de="phân loại bốn ánh xạ trên tập số nguyên">
+
+Xét $f_1, f_2, f_3, f_4 : \mathbb{Z} \to \mathbb{Z}$ với $f_1(x) = x + 1$, $f_2(x) = 2x$, $f_3(x) = \left\lfloor \frac{x}{2} \right\rfloor$, $f_4(x) = x^2$. Ánh xạ nào đơn ánh, toàn ánh, song ánh?
+
+**Lời giải.**
+
+- $f_1$: $x_1 + 1 = x_2 + 1 \Rightarrow x_1 = x_2$, đơn ánh; với $y \in \mathbb{Z}$, $x = y - 1 \in \mathbb{Z}$ cho $f_1(x) = y$, toàn ánh. Vậy $f_1$ song ánh, $f_1^{-1}(y) = y - 1$.
+- $f_2$: $2x_1 = 2x_2 \Rightarrow x_1 = x_2$, đơn ánh. Nhưng $y = 1$ không có tạo ảnh ($2x = 1$ không có nghiệm nguyên): **không** toàn ánh. Chú ý: cùng công thức trên $\mathbb{R} \to \mathbb{R}$ thì là song ánh; tập nguồn, tập đích quyết định.
+- $f_3$: $f_3(0) = f_3(1) = 0$, không đơn ánh. Với $y \in \mathbb{Z}$, $f_3(2y) = y$: toàn ánh.
+- $f_4$: $f_4(-1) = f_4(1)$, không đơn ánh; $f_4(x) \ge 0$ nên $y = -1$ không có tạo ảnh, không toàn ánh.
+
+Bốn ánh xạ cho đủ bốn khả năng: đơn ánh và toàn ánh là hai tính chất độc lập.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh song ánh trên tập cặp số nguyên">
+
+Cho $f : \mathbb{Z} \times \mathbb{Z} \to \mathbb{Z} \times \mathbb{Z}$, $f(m, n) = (m + n,\ m + 2n)$. Chứng minh $f$ là song ánh và tìm $f^{-1}$.
+
+**Lời giải.**
+
+**Bước 1 (đơn ánh).** Nếu $f(m_1, n_1) = f(m_2, n_2)$ thì $m_1 + n_1 = m_2 + n_2$ và $m_1 + 2n_1 = m_2 + 2n_2$. Trừ vế: $n_1 = n_2$, rồi $m_1 = m_2$.
+
+**Bước 2 (toàn ánh).** Cho $(a, b) \in \mathbb{Z}^2$, giải $m + n = a$, $m + 2n = b$: được $n = b - a$, $m = 2a - b$. Đây là **số nguyên** (bước hay bị quên), và $f(2a - b, b - a) = (a, b)$.
+
+**Bước 3.** Vậy $f$ là song ánh và $f^{-1}(a, b) = (2a - b,\ b - a)$. Kiểm tra: $f^{-1}(f(m, n)) = (2(m+n) - (m+2n),\ (m+2n) - (m+n)) = (m, n)$.
+
+Nếu đổi thành $g(m, n) = (m + n,\ m + 3n)$ thì giải ra $n = \frac{b - a}{2}$, không phải lúc nào cũng nguyên: $g$ đơn ánh nhưng không toàn ánh (chẳng hạn $(0, 1)$ không có tạo ảnh).
+Quy luật: ánh xạ tuyến tính $(m, n) \mapsto (pm + qn, rm + sn)$ là song ánh trên $\mathbb{Z}^2$ khi và chỉ khi $ps - qr = \pm 1$; ở đây $1 \cdot 2 - 1 \cdot 1 = 1$ còn với $g$ là $2$.
+
+</ViDu>
+
+<ViDu tieu_de="đếm toàn ánh bằng hai cách">
+
+Có bao nhiêu cách giao $4$ nhiệm vụ khác nhau cho $3$ người sao cho ai cũng có việc (mỗi nhiệm vụ giao đúng một người)?
+
+**Lời giải.** Một cách giao là một ánh xạ từ tập $4$ nhiệm vụ vào tập $3$ người; "ai cũng có việc" nghĩa là ánh xạ toàn ánh.
+
+**Cách 1 (công thức bù trừ).** $3^4 - C_3^1 \cdot 2^4 + C_3^2 \cdot 1^4 - C_3^3 \cdot 0^4 = 81 - 48 + 3 - 0 = 36$.
+
+**Cách 2 (đếm trực tiếp).** $4$ nhiệm vụ chia cho $3$ người, ai cũng có việc, nên đúng một người nhận $2$ việc, hai người còn lại mỗi người $1$ việc. Chọn $2$ nhiệm vụ đi chung: $C_4^2 = 6$ cách; được $3$ "gói" việc, phân $3$ gói cho $3$ người: $3! = 6$ cách. Tổng $6 \cdot 6 = 36$. Hai cách khớp nhau.
+
+Số đơn ánh ở đây là $0$ (vì $4 > 3$), số song ánh cũng là $0$. Minh hoạ ở trên với $m = 4$, $n = 3$ liệt kê đủ $36$ toàn ánh.
+
+</ViDu>
+
+<ViDu tieu_de="hợp không giao hoán; ánh xạ ngược của hợp">
+
+Cho $f, g : \mathbb{R} \to \mathbb{R}$, $f(x) = x + 1$, $g(x) = 2x$. Tính $g \circ f$, $f \circ g$ và $(g \circ f)^{-1}$.
+
+**Lời giải.**
+
+- $(g \circ f)(x) = g(x + 1) = 2x + 2$; $(f \circ g)(x) = f(2x) = 2x + 1$. Hai ánh xạ khác nhau (khác tại mọi $x$).
+- $f^{-1}(y) = y - 1$, $g^{-1}(y) = \frac{y}{2}$. Theo định lý, $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$: $y \mapsto \frac{y}{2} - 1$.
+- Kiểm tra trực tiếp: $y = 2x + 2 \iff x = \frac{y}{2} - 1$. Nếu viết sai thứ tự $g^{-1} \circ f^{-1}$ thì được $\frac{y - 1}{2}$, đó là ngược của $f \circ g$, không phải của $g \circ f$.
+
+</ViDu>
+
+<ViDu tieu_de="tự ánh xạ trên tập hữu hạn">
+
+Cho $X = \{1, 2, 3, 4, 5\}$ và $f : X \to X$, trong đó $f(x)$ là số dư của $3x$ khi chia cho $5$, riêng số dư $0$ được thay bằng $5$. Chứng minh $f$ là song ánh mà chỉ cần kiểm tra một tính chất.
+
+**Lời giải.** Bảng giá trị: $f(1) = 3$, $f(2) = 1$ ($6 = 5 + 1$), $f(3) = 4$ ($9 = 5 + 4$), $f(4) = 2$ ($12 = 10 + 2$), $f(5) = 5$ ($15$ chia hết cho $5$).
+Năm ảnh $3, 1, 4, 2, 5$ đôi một khác nhau, nên $f$ đơn ánh. Vì $|X| = |X| = 5$ hữu hạn, theo định lý về tập hữu hạn $f$ cũng toàn ánh, do đó song ánh. Ánh xạ ngược đọc từ bảng: $f^{-1}(1) = 2$, $f^{-1}(2) = 4$, $f^{-1}(3) = 1$, $f^{-1}(4) = 3$, $f^{-1}(5) = 5$.
+
+Một song ánh từ một tập hữu hạn vào chính nó gọi là một **hoán vị** của tập đó; bài <LienKetBai id="cau-truc-roi-rac/dem/hoan-vi-to-hop" /> đếm chúng: có $5! = 120$ hoán vị của $X$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ánh xạ nào từ $\{1, 2, 3\}$ vào $\{a, b, c\}$ là song ánh? (Mỗi phương án ghi dãy ảnh $(f(1), f(2), f(3))$.)
+
+<TracNghiem lua_chon={['(a, b, a)', '(c, a, b)', '(b, b, b)', '(a, c, c)']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Hai tập cùng có $3$ phần tử, nên song ánh $\iff$ đơn ánh $\iff$ ba ảnh đôi một khác nhau.
+
+**Bước 2.** $(a, b, a)$: $f(1) = f(3)$. $(b, b, b)$: ánh xạ hằng. $(a, c, c)$: $f(2) = f(3)$. Chỉ $(c, a, b)$ có ba ảnh khác nhau.
+
+Kết luận: phương án 2; ánh xạ ngược là $a \mapsto 2$, $b \mapsto 3$, $c \mapsto 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Có bao nhiêu đơn ánh từ một tập $3$ phần tử vào một tập $5$ phần tử?
+
+<DapSo gia_tri="60" />
+
+<LoiGiai>
+
+**Bước 1.** Ảnh của phần tử thứ nhất: $5$ cách; thứ hai, khác ảnh trước: $4$ cách; thứ ba: $3$ cách.
+
+**Bước 2.** Quy tắc nhân: $5 \cdot 4 \cdot 3 = 60 = A_5^3 = \dfrac{5!}{2!}$.
+
+**Kiểm tra.** Đơn ánh tương ứng một-một với cách chọn $3$ ảnh khác nhau ($C_5^3 = 10$ cách) rồi xếp chúng cho $3$ phần tử ($3! = 6$ cách): $10 \cdot 6 = 60$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = 2x + 3$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={['f là song ánh', 'f đơn ánh nhưng không toàn ánh', 'f toàn ánh nhưng không đơn ánh', 'f không đơn ánh, không toàn ánh']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (đơn ánh).** $2x_1 + 3 = 2x_2 + 3 \Rightarrow x_1 = x_2$.
+
+**Bước 2 (toàn ánh?).** Giải $2x + 3 = y$ được $x = \frac{y - 3}{2}$, chỉ là số nguyên khi $y$ lẻ. Với $y = 0$: $x = -\frac32 \notin \mathbb{Z}$, nên $0$ không có tạo ảnh. Tổng quát $f(x)$ luôn lẻ, mọi số chẵn đều không có tạo ảnh.
+
+Kết luận: $f$ đơn ánh nhưng không toàn ánh (phương án 2). Trên $\mathbb{R} \to \mathbb{R}$ cùng công thức lại là song ánh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Có bao nhiêu toàn ánh từ một tập $5$ phần tử lên tập $\{0, 1\}$?
+
+<DapSo gia_tri="30" />
+
+<LoiGiai>
+
+**Bước 1.** Có $2^5 = 32$ ánh xạ vào $\{0, 1\}$.
+
+**Bước 2.** Ánh xạ không toàn ánh vào tập $2$ phần tử là ánh xạ chỉ nhận một giá trị: hằng $0$ hoặc hằng $1$, có $2$ cái.
+
+**Bước 3.** Số toàn ánh: $32 - 2 = 30$. Theo công thức: $2^5 - C_2^1 \cdot 1^5 + C_2^2 \cdot 0^5 = 32 - 2 + 0 = 30$.
+
+Diễn giải: mỗi ánh xạ vào $\{0, 1\}$ là một tập con (tập các phần tử có ảnh $1$); toàn ánh ứng với tập con khác $\varnothing$ và khác toàn bộ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f : [2; +\infty) \to [-4; +\infty)$, $f(x) = x^2 - 4x$. Chứng minh $f$ là song ánh, tìm $f^{-1}$ và nhập giá trị $f^{-1}(5)$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = (x - 2)^2 - 4$. Với $x \ge 2$ thì $f(x) \ge -4$, nên $f$ thực sự là ánh xạ vào $[-4; +\infty)$.
+
+**Bước 2 (đơn ánh).** $(x_1 - 2)^2 = (x_2 - 2)^2$ với $x_1 - 2 \ge 0$, $x_2 - 2 \ge 0$ cho $x_1 - 2 = x_2 - 2$, tức $x_1 = x_2$.
+
+**Bước 3 (toàn ánh).** Với $y \ge -4$, đặt $x = 2 + \sqrt{y + 4}$: xác định vì $y + 4 \ge 0$, thuộc $[2; +\infty)$, và $f(x) = (y + 4) - 4 = y$.
+
+**Bước 4.** Vậy $f^{-1}(y) = 2 + \sqrt{y + 4}$; $f^{-1}(5) = 2 + 3 = 5$. Kiểm tra: $f(5) = 25 - 20 = 5$.
+
+Trên toàn $\mathbb{R}$, $f$ không đơn ánh ($f(0) = f(4) = 0$); thu hẹp về $[2; +\infty)$ là để chọn "nhánh phải" của parabol.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Có bao nhiêu cách xếp $5$ học sinh vào $3$ phòng thi (phòng phân biệt, không giới hạn chỗ) sao cho không phòng nào trống?
+
+<DapSo gia_tri="150" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cách xếp là một ánh xạ từ tập $5$ học sinh vào tập $3$ phòng; "không phòng nào trống" là toàn ánh.
+
+**Bước 2 (bù trừ).** $3^5 - C_3^1 2^5 + C_3^2 1^5 - C_3^3 0^5 = 243 - 96 + 3 - 0 = 150$.
+
+**Kiểm tra bằng cách thứ hai.** Số học sinh trong ba phòng có dạng $\{3, 1, 1\}$ hoặc $\{2, 2, 1\}$.
+
+- Kiểu $3, 1, 1$: chọn phòng đông ($3$ cách), chọn $3$ học sinh vào đó ($C_5^3 = 10$), xếp $2$ người còn lại vào $2$ phòng ($2$ cách): $60$.
+- Kiểu $2, 2, 1$: chọn phòng $1$ người ($3$ cách), chọn người đó ($5$ cách), chia $4$ người còn lại thành hai nhóm $2$ vào hai phòng còn lại ($C_4^2 = 6$ cách): $90$.
+
+Tổng $60 + 90 = 150$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f : X \to Y$, $g : Y \to Z$. Chứng minh: nếu $g \circ f$ toàn ánh thì $g$ toàn ánh. Cho ví dụ $g \circ f$ toàn ánh nhưng $f$ không toàn ánh.
+
+<LoiGiai>
+
+**Bước 1.** Lấy $z \in Z$. Vì $g \circ f$ toàn ánh, có $x \in X$ với $g(f(x)) = z$.
+
+**Bước 2.** Đặt $y = f(x) \in Y$. Khi đó $g(y) = z$: $z$ có tạo ảnh qua $g$. Vì $z$ tuỳ ý, $g$ toàn ánh.
+
+**Bước 3 (ví dụ).** $X = \{1\}$, $Y = \{u, v\}$, $Z = \{c\}$, $f(1) = u$, $g(u) = g(v) = c$. Khi đó $g \circ f : \{1\} \to \{c\}$ toàn ánh (và cả song ánh), nhưng $f$ không toàn ánh vì $v$ không có tạo ảnh.
+
+Nhận xét: tính chất "toàn ánh" truyền về ánh xạ tác động **sau**, còn "đơn ánh" truyền về ánh xạ tác động **trước**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Cho $f : \mathbb{R} \setminus \{1\} \to \mathbb{R} \setminus \{2\}$, $f(x) = \dfrac{2x + 1}{x - 1}$. Chứng minh $f$ là song ánh, tìm $f^{-1}$ và nhập $f^{-1}(5)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 ($f$ đúng là ánh xạ vào $\mathbb{R} \setminus \{2\}$).** Nếu $\frac{2x + 1}{x - 1} = 2$ thì $2x + 1 = 2x - 2$, vô lý. Vậy $f(x) \ne 2$.
+
+**Bước 2 (đơn ánh).** $\frac{2x_1 + 1}{x_1 - 1} = \frac{2x_2 + 1}{x_2 - 1}$ cho $(2x_1 + 1)(x_2 - 1) = (2x_2 + 1)(x_1 - 1)$. Khai triển: $2x_1x_2 - 2x_1 + x_2 - 1 = 2x_1x_2 - 2x_2 + x_1 - 1$, tức $-3x_1 = -3x_2$, nên $x_1 = x_2$.
+
+**Bước 3 (toàn ánh).** Với $y \ne 2$, giải $y(x - 1) = 2x + 1$: $x(y - 2) = y + 1$, $x = \frac{y + 1}{y - 2}$. Số này xác định (vì $y \ne 2$) và khác $1$ (nếu bằng $1$ thì $y + 1 = y - 2$, vô lý), nên thuộc tập nguồn, và $f(x) = y$.
+
+**Bước 4.** $f^{-1}(y) = \dfrac{y + 1}{y - 2}$; $f^{-1}(5) = \frac{6}{3} = 2$. Kiểm tra: $f(2) = \frac{5}{1} = 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $X$ là tập hữu hạn và $f : X \to X$. Chứng minh $f$ đơn ánh khi và chỉ khi $f$ toàn ánh. Chỉ ra rằng khẳng định sai khi thay $X$ bằng $\mathbb{N}$, với cả hai chiều.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $n = |X|$. Ta có $|f(X)| \le n$, với dấu bằng khi và chỉ khi các ảnh $f(x)$ đôi một khác nhau, tức $f$ đơn ánh.
+
+**Bước 2.** $f$ toàn ánh $\iff f(X) = X \iff |f(X)| = n$ (vì $f(X) \subseteq X$ và $X$ hữu hạn: tập con có cùng số phần tử thì bằng tập lớn).
+
+**Bước 3.** Ghép hai bước: $f$ đơn ánh $\iff |f(X)| = n \iff f$ toàn ánh.
+
+**Bước 4 (tập vô hạn).** Trên $\mathbb{N}$: $f(n) = n + 1$ đơn ánh nhưng không toàn ánh ($0$ không có tạo ảnh); $g(n) = \left\lfloor \frac{n}{2} \right\rfloor$ toàn ánh ($g(2k) = k$) nhưng không đơn ánh ($g(0) = g(1)$). Chỗ hỏng là Bước 2: một tập con thực sự của tập vô hạn vẫn có thể "lớn bằng" tập đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Có bao nhiêu ánh xạ $f : \{1, 2, 3, 4\} \to \{1, 2, 3, 4\}$ thoả $f \circ f = \mathrm{id}$ (áp dụng $f$ hai lần thì trở về chỗ cũ)?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** $f \circ f = \mathrm{id}$ nghĩa là $f$ có ánh xạ ngược là chính nó, nên $f$ là song ánh và $f^{-1} = f$.
+
+**Bước 2 (cấu trúc).** Nếu $f(a) = b$ thì $f(b) = f(f(a)) = a$. Vậy mỗi phần tử hoặc là **điểm bất động** ($f(a) = a$), hoặc đi **thành cặp** $a \leftrightarrow b$ với $a \ne b$. Ngược lại, mọi cách ghép như vậy đều cho $f \circ f = \mathrm{id}$.
+
+**Bước 3 (đếm theo số cặp).**
+
+- $0$ cặp: $f = \mathrm{id}$, $1$ ánh xạ.
+- $1$ cặp: chọn $2$ phần tử đổi chỗ, $C_4^2 = 6$.
+- $2$ cặp: chia $\{1, 2, 3, 4\}$ thành hai cặp: $1$ đi với $2$, $3$ hoặc $4$, phần còn lại tự thành cặp: $3$ cách.
+
+**Bước 4.** Tổng $1 + 6 + 3 = 10$.
+
+**Kiểm tra.** Với tập $1, 2, 3$ phần tử, cách đếm tương tự cho $1, 2, 4$; dãy $1, 2, 4, 10$ thoả $a_n = a_{n-1} + (n-1)a_{n-2}$ (phần tử $n$ hoặc đứng yên, hoặc ghép cặp với một trong $n - 1$ phần tử kia): $a_4 = 4 + 3 \cdot 2 = 10$. Đây là một hệ thức truy hồi, chủ đề của chương sau.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chứng minh đơn ánh bằng chiều ngược">
+
+Viết "$x_1 = x_2 \Rightarrow f(x_1) = f(x_2)$" rồi kết luận đơn ánh là sai: điều này đúng với **mọi** ánh xạ (mỗi phần tử có một ảnh). Đơn ánh là chiều kia: $f(x_1) = f(x_2) \Rightarrow x_1 = x_2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="giải được x theo y nhưng quên kiểm tra x thuộc tập nguồn">
+
+Với $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = 2x + 3$, giải ra $x = \frac{y - 3}{2}$ chưa chứng minh được toàn ánh: $x$ phải là **số nguyên**. Tương tự, với $f(x) = \frac{2x+1}{x-1}$ phải kiểm tra $x \ne 1$. Ở bước toàn ánh luôn có câu "và $x$ này thuộc $X$ vì…".
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận về ánh xạ khi chưa nói tập nguồn, tập đích">
+
+"$f(x) = x^2$ có là song ánh không?" chưa trả lời được: $\mathbb{R} \to \mathbb{R}$ thì không đơn ánh, không toàn ánh; $[0; +\infty) \to [0; +\infty)$ thì song ánh. Tương tự $x \mapsto 2x$ là song ánh trên $\mathbb{R}$ nhưng không toàn ánh trên $\mathbb{Z}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đảo thứ tự trong ánh xạ hợp">
+
+$g \circ f$ nghĩa là làm $f$ **trước**. Và $(g \circ f)^{-1} = f^{-1} \circ g^{-1}$, không phải $g^{-1} \circ f^{-1}$ (ví dụ 4).
+
+</SaiLam>
+
+<SaiLam tieu_de="từ g ∘ f đơn ánh suy ra g đơn ánh">
+
+Định lý chỉ cho: $g \circ f$ đơn ánh $\Rightarrow$ $f$ đơn ánh; $g \circ f$ toàn ánh $\Rightarrow$ $g$ toàn ánh. Kết luận về ánh xạ còn lại là sai (bài tập 7 và minh hoạ hợp).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng 'đơn ánh ⇔ toàn ánh' cho tập vô hạn">
+
+Tương đương này chỉ đúng khi tập nguồn và tập đích **hữu hạn, cùng số phần tử**. Trên $\mathbb{N}$, $n \mapsto n + 1$ đơn ánh mà không toàn ánh.
+
+</SaiLam>
+
+<SaiLam tieu_de="đếm toàn ánh bằng n·n·…">
+
+Không thể đếm toàn ánh bằng quy tắc nhân "từng phần tử chọn ảnh", vì điều kiện "mọi phần tử của $Y$ đều được chọn" ràng buộc cả bộ lựa chọn. Cách hay gặp mà sai: "chọn trước $n$ phần tử để phủ $Y$, phần còn lại tuỳ ý", ví dụ $A_4^3 \cdot 3 = 72$ cho bài $4 \to 3$, vì mỗi toàn ánh bị đếm hai lần. Dùng công thức bù trừ hoặc chia trường hợp theo cỡ các nhóm (ví dụ 3).
+
+</SaiLam>

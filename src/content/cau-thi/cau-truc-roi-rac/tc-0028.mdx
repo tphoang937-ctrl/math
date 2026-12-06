@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Giả sử $\mathbb{R}$ là tập hợp các số thực, xét ánh xạ $f : \mathbb{R} \to \mathbb{R}$ với $f(x) = 2x^3 + 1$. Chứng minh rằng $f$ là một đơn ánh.
+
+<LoiGiai>
+
+**Bước 1 (điều cần chứng minh).** $f$ là đơn ánh nghĩa là: với mọi $x_1, x_2 \in \mathbb{R}$, nếu $f(x_1) = f(x_2)$ thì $x_1 = x_2$.
+
+**Bước 2.** Giả sử $f(x_1) = f(x_2)$, tức $2x_1^3 + 1 = 2x_2^3 + 1$. Suy ra $x_1^3 = x_2^3$, hay
+
+$$
+x_1^3 - x_2^3 = (x_1 - x_2)\left(x_1^2 + x_1 x_2 + x_2^2\right) = 0.
+$$
+
+**Bước 3.** Thừa số thứ hai viết được thành
+
+$$
+x_1^2 + x_1 x_2 + x_2^2 = \left(x_1 + \frac{x_2}{2}\right)^2 + \frac{3x_2^2}{4} \ge 0,
+$$
+
+và chỉ bằng $0$ khi $x_2 = 0$ và $x_1 + \frac{x_2}{2} = 0$, tức $x_1 = x_2 = 0$.
+
+**Bước 4.** Vậy hoặc $x_1 - x_2 = 0$, hoặc $x_1 = x_2 = 0$; trong cả hai trường hợp $x_1 = x_2$. Do đó $f$ là đơn ánh.
+
+**Cách khác.** $f'(x) = 6x^2 \ge 0$ và chỉ bằng $0$ tại $x = 0$, nên $f$ đồng biến thực sự trên $\mathbb{R}$; hàm đồng biến thực sự thì đơn ánh ($x_1 < x_2 \Rightarrow f(x_1) < f(x_2)$, nên $x_1 \ne x_2 \Rightarrow f(x_1) \ne f(x_2)$).
+
+</LoiGiai>

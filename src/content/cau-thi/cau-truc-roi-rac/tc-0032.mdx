@@ -1,0 +1,26 @@
+---
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2023-2024-hk1-d2
+---
+
+Giả sử $A$, $B$ và $C$ là các tập hợp khác rỗng, $f : A \to B$ là một ánh xạ từ $A$ đến $B$ và $g : B \to C$ là một ánh xạ từ $B$ đến $C$. Chứng minh rằng nếu ánh xạ hợp $g \circ f$ là đơn ánh thì $f$ là đơn ánh.
+
+<LoiGiai>
+
+**Bước 1 (điều cần chứng minh).** Với mọi $a_1, a_2 \in A$: $f(a_1) = f(a_2) \Rightarrow a_1 = a_2$.
+
+**Bước 2.** Lấy $a_1, a_2 \in A$ với $f(a_1) = f(a_2)$. Vì $g$ là ánh xạ (mỗi phần tử của $B$ có đúng một ảnh), áp dụng $g$ cho hai phần tử bằng nhau được hai ảnh bằng nhau:
+
+$$
+(g \circ f)(a_1) = g\big(f(a_1)\big) = g\big(f(a_2)\big) = (g \circ f)(a_2).
+$$
+
+**Bước 3.** $g \circ f$ là đơn ánh nên từ đẳng thức trên suy ra $a_1 = a_2$. Vậy $f$ là đơn ánh.
+
+**Nhận xét.** Giả thiết không đủ để kết luận $g$ đơn ánh. Ví dụ $A = \{1\}$, $B = \{u, v\}$, $C = \{c\}$, $f(1) = u$, $g(u) = g(v) = c$: $g \circ f$ là đơn ánh (tập nguồn chỉ có một phần tử) nhưng $g$ không đơn ánh.
+
+</LoiGiai>
