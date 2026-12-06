@@ -180,8 +180,8 @@ const nhanAria = (d: Dong) => (d.dem ? `${d.ten}, ${d.dem.so} ${d.dem.donVi}` : 
     if ('ResizeObserver' in window && dauTrang) new ResizeObserver(doCao).observe(dauTrang);
     doCao();
     capNhat();
-    // Trang mở bằng liên kết sâu (#muc): cuộn lại sau khi đã biết chiều cao thanh dính.
-    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start' });
+    // Trang mở bằng liên kết sâu (#muc): đặt lại vị trí sau khi đã biết chiều cao thanh dính, nhảy thẳng (không cuộn mượt cả trang).
+    if (location.hash) document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ block: 'start', behavior: 'instant' });
 
     // ---- tiến độ: số bài đã làm (an toàn khi localStorage lỗi: load() trả trạng thái rỗng) ----
     const tienDo = (s: ProgressState) => {
