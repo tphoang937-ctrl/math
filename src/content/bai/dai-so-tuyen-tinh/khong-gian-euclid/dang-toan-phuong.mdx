@@ -31,7 +31,7 @@ $$
 
 Số hạng chéo $2xy$ làm đường cong $Q = 1$ là một elip **nghiêng**. Nếu đo toạ độ theo hai trục chính thì số hạng chéo biến mất: $Q = 3y_1^2 + y_2^2$, và ta đọc ngay được hình dạng. Dấu của các trị riêng quyết định tất cả: cùng dương thì $Q$ là cái bát ngửa (đường mức là elip), trái dấu thì $Q$ là yên ngựa (đường mức là hypebol).
 
-Trong khoa học dữ liệu, dạng toàn phương có mặt khắp nơi: ma trận hiệp phương sai là ma trận đối xứng nửa xác định dương; hàm mất mát bình phương $\|Xw - y\|^2$ là một dạng toàn phương theo $w$ cộng phần bậc nhất; ma trận Hessian quyết định một điểm dừng là cực tiểu hay yên ngựa; khoảng cách Mahalanobis $\sqrt{(x - \mu)^T S^{-1}(x - \mu)}$ đo bằng một dạng toàn phương. Bài sau, <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />, dựng toàn bộ PCA trên định lý phổ của bài này.
+Trong khoa học dữ liệu, dạng toàn phương có mặt khắp nơi: ma trận hiệp phương sai là ma trận đối xứng nửa xác định dương; hàm mất mát bình phương $\|Xw - y\|^2$ là một dạng toàn phương theo $w$ cộng phần bậc nhất và hằng số; ma trận Hessian quyết định một điểm dừng là cực tiểu hay yên ngựa; khoảng cách Mahalanobis $\sqrt{(x - \mu)^T S^{-1}(x - \mu)}$ đo bằng một dạng toàn phương. Bài sau, <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />, dựng toàn bộ PCA trên định lý phổ của bài này.
 
 ## Minh hoạ tương tác
 
@@ -210,7 +210,7 @@ Mọi dạng toàn phương đưa được về dạng chính tắc bằng một
 
 </DinhLy>
 
-*Chứng minh.* Mỗi bước là một phép đổi biến khả nghịch (bước 1: ma trận tam giác có đường chéo khác 0; bước 2: định thức $-2$) và giảm số biến còn phải xử lý, nên thuật toán dừng sau tối đa $n$ bước với một dạng chính tắc. $\square$
+*Chứng minh.* Mỗi bước là một phép đổi biến khả nghịch (bước 1: ma trận tam giác có đường chéo khác 0; bước 2: định thức $-2$). Mỗi lần bước 1 tách ra một biến, phần còn lại ít hơn một biến; bước 2 không giảm số biến nhưng ngay sau nó là bước 1. Vậy sau tối đa $n$ lần bước 1 thuật toán dừng với một dạng chính tắc (nếu phần còn lại bằng 0 thì dừng sớm). $\square$
 
 Các hệ số $d_i$ nhận được bằng Lagrange nói chung **không** phải trị riêng (phép đổi biến không trực giao), và một dạng toàn phương có vô số dạng chính tắc. Điều không đổi là số hệ số dương, số hệ số âm:
 
@@ -486,7 +486,7 @@ Dùng phương pháp Lagrange đưa $Q = x_1^2 + 2x_2^2 + 3x_3^2 - 2x_1x_2 + 4x_
 
 **Bước 2.** Theo trục chính $q_1 = \frac{1}{\sqrt2}(1, 1)$, $q_2 = \frac{1}{\sqrt2}(-1, 1)$: $3y_1^2 - y_2^2 = 3$, tức $y_1^2 - \frac{y_2^2}{3} = 1$.
 
-**Kết luận.** Hypebol, trục thực theo $q_1$ (đỉnh tại $\pm q_1$), hai tiệm cận $y_2 = \pm\sqrt3\, y_1$. Dạng toàn phương không xác định (trị riêng trái dấu) luôn cho hypebol.
+**Kết luận.** Hypebol, trục thực theo $q_1$ (đỉnh tại $\pm q_1$), hai tiệm cận $y_2 = \pm\sqrt3\, y_1$. Tổng quát, với dạng toàn phương hai biến không xác định (trị riêng trái dấu), đường $Q = c$ là hypebol khi $c \ne 0$, và là cặp đường thẳng cắt nhau khi $c = 0$.
 
 </LoiGiai>
 
@@ -658,7 +658,7 @@ Với trị riêng bội 2, hai vectơ cơ sở tìm được từ hệ $(A - \l
 
 <SaiLam tieu_de="nhầm hệ số của dạng chính tắc Lagrange với trị riêng">
 
-Phương pháp Lagrange dùng phép đổi biến không trực giao, ma trận mới là $P^TAP$ chứ không đồng dạng với $A$. Vì vậy hệ số thu được (ví dụ $1, -1, -1$ trong Ví dụ 4) không phải trị riêng (ở đó là $1, -\frac12, -\frac12$). Chỉ **dấu** của chúng (chỉ số quán tính) là trùng. Muốn hệ số bằng trị riêng và giữ nguyên hình dạng hình học (độ dài, bán trục) thì dùng phép quay trục chính.
+Phương pháp Lagrange dùng phép đổi biến không trực giao, ma trận mới là $P^TAP$ chứ không đồng dạng với $A$. Vì vậy hệ số thu được (ví dụ $1, -1, -1$ trong ví dụ Lagrange khi không có số hạng bình phương) không phải trị riêng (ở đó là $1, -\frac12, -\frac12$). Chỉ **dấu** của chúng (chỉ số quán tính) là trùng. Muốn hệ số bằng trị riêng và giữ nguyên hình dạng hình học (độ dài, bán trục) thì dùng phép quay trục chính.
 
 </SaiLam>
 

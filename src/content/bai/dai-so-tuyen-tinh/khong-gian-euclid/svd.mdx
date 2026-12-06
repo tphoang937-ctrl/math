@@ -41,7 +41,7 @@ Xấp xỉ hạng thấp: ảnh $10 \times 12$ dưới đây có hạng 5. Tăng
 
 <XapXiHangThap k={1} />
 
-PCA: năm điểm dữ liệu dưới đây là dữ liệu của Ví dụ 5. Xoay hướng $w$ để các hình chiếu (chấm cam) trải rộng nhất, rồi bấm **Đặt w theo thành phần chính** để so. Kéo các điểm: khi chúng gần nằm trên một đường thẳng, PC1 giải thích gần 100% phương sai.
+PCA: năm điểm dữ liệu dưới đây là dữ liệu của ví dụ PCA bằng tay ở mục Ví dụ. Xoay hướng $w$ để các hình chiếu (chấm cam) trải rộng nhất, rồi bấm **Đặt w theo thành phần chính** để so. Kéo các điểm: khi chúng gần nằm trên một đường thẳng, PC1 giải thích gần 100% phương sai.
 
 <PcaDamDiem diem={[[1, 1], [3, 3], [4, 3], [5, 5], [7, 3]]} />
 
@@ -218,7 +218,7 @@ $$
 
 Ma trận $S$ đối xứng và nửa xác định dương.
 
-Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x_i \cdot w$ bằng $w^TSw$ (xem bài tập 10 của bài dạng toàn phương).
+Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x_i \cdot w$ bằng $w^TSw$ (chứng minh ở bài tập về ma trận hiệp phương sai mẫu trong bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" />).
 
 <DinhNghia tieu_de="thành phần chính">
 
@@ -233,7 +233,7 @@ Với hướng $w$ ($\|w\| = 1$), phương sai mẫu của các hình chiếu $x
 
 </DinhLy>
 
-*Chứng minh.* (1) là thương Rayleigh áp dụng cho $S$ (và bài tập 11 của bài dạng toàn phương cho các thành phần sau). (2): $X_c^TX_c = V\Sigma^TU^TU\Sigma V^T = V(\Sigma^T\Sigma)V^T$ với $\Sigma^T\Sigma = \operatorname{diag}(\sigma_1^2, \dots, \sigma_p^2)$; đây là một phân tích phổ của $S$ sau khi chia $n - 1$. Cuối cùng $X_cV = U\Sigma V^TV = U\Sigma$. $\square$
+*Chứng minh.* (1) là thương Rayleigh áp dụng cho $S$ (các thành phần sau: bài tập về giá trị lớn nhất của $x^TAx$ khi $x \perp q_1$ trong bài dạng toàn phương, lặp lại). (2): $X_c^TX_c = V\Sigma^TU^TU\Sigma V^T = V(\Sigma^T\Sigma)V^T$ với $\Sigma^T\Sigma = \operatorname{diag}(\sigma_1^2, \dots, \sigma_p^2)$; đây là một phân tích phổ của $S$ sau khi chia $n - 1$. Cuối cùng $X_cV = U\Sigma V^TV = U\Sigma$. $\square$
 
 <HeQua tieu_de="giảm chiều và tỉ lệ phương sai giải thích">
 
@@ -243,7 +243,7 @@ $$
 \frac{\lambda_1 + \dots + \lambda_k}{\lambda_1 + \dots + \lambda_p} = \frac{\sigma_1^2 + \dots + \sigma_k^2}{\|X_c\|_F^2}.
 $$
 
-Về hình học: không gian con $\operatorname{span}(v_1, \dots, v_k)$ (dịch tới tâm $\bar x$) là không gian con $k$ chiều làm **tổng bình phương khoảng cách vuông góc** từ các điểm dữ liệu tới nó nhỏ nhất. Khác với hồi quy (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />), nơi khoảng cách đo theo phương thẳng đứng và có một biến được chọn làm biến phụ thuộc.
+Về hình học: tập phẳng $\bar x + \operatorname{span}(v_1, \dots, v_k)$ (không gian con $\operatorname{span}(v_1, \dots, v_k)$ dịch tới tâm $\bar x$) là tập phẳng $k$ chiều làm **tổng bình phương khoảng cách vuông góc** từ các điểm dữ liệu tới nó nhỏ nhất (trường hợp đường thẳng qua tâm: xem bài tập về tổng bình phương khoảng cách vuông góc). Khác với hồi quy (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />), nơi khoảng cách đo theo phương thẳng đứng và có một biến được chọn làm biến phụ thuộc.
 
 </HeQua>
 
@@ -295,7 +295,7 @@ $$
 
 <ViDu tieu_de="xấp xỉ hạng 1 và sai số">
 
-Với $A$ ở Ví dụ 2, tìm xấp xỉ hạng 1 tốt nhất và sai số.
+Với $A = \begin{pmatrix} 3 & 2 & 2 \\ 2 & 3 & -2 \end{pmatrix}$ của ví dụ SVD ma trận chữ nhật ở trên, tìm xấp xỉ hạng 1 tốt nhất và sai số.
 
 **Lời giải.**
 
@@ -437,7 +437,7 @@ Chứng minh: (a) mọi giá trị kỳ dị của ma trận trực giao $Q$ đ�
 
 <BaiTap id="bt-6" muc="thong-hieu">
 
-Với $A$ ở bài tập 4, tìm xấp xỉ hạng 1 tốt nhất $A_1$ và tính $\|A - A_1\|_F$.
+Với $A = \begin{pmatrix} 2 & 2 \\ -1 & 1 \end{pmatrix}$ (bài tập tìm SVD ở trên), tìm xấp xỉ hạng 1 tốt nhất $A_1$ và tính $\|A - A_1\|_F$.
 
 <DapSo gia_tri="sqrt(2)" />
 
@@ -489,7 +489,7 @@ Tìm $\max_{\|x\| = 1}\|Ax\|$ với $A = \begin{pmatrix} 3 & 0 \\ 4 & 5 \end{pma
 
 **Bước 2.** $A^TA = \begin{pmatrix} 25 & 20 \\ 20 & 25 \end{pmatrix}$ có $\lambda_{\max} = 45$ với vectơ riêng $(1, 1)$.
 
-**Kết luận.** $\max\|Ax\| = \sqrt{45} = 3\sqrt5 \approx 6{,}71$, đạt tại $x = \frac{1}{\sqrt2}(1, 1)$: $Ax = \frac{1}{\sqrt2}(3, 9)$, $\|Ax\| = \frac{\sqrt{90}}{\sqrt2} = \sqrt{45}$. Đây là $\sigma_1$ (Ví dụ 1).
+**Kết luận.** $\max\|Ax\| = \sqrt{45} = 3\sqrt5 \approx 6{,}71$, đạt tại $x = \frac{1}{\sqrt2}(1, 1)$: $Ax = \frac{1}{\sqrt2}(3, 9)$, $\|Ax\| = \frac{\sqrt{90}}{\sqrt2} = \sqrt{45}$. Đây là $\sigma_1$ (ví dụ SVD của ma trận vuông $2 \times 2$).
 
 </LoiGiai>
 
@@ -595,7 +595,7 @@ Mỗi vectơ riêng chỉ xác định sai khác dấu. Nếu chọn $u_i$ từ 
 
 <SaiLam tieu_de="Σ sai cỡ hoặc σ không xếp giảm dần">
 
-Trong SVD đầy đủ, $\Sigma$ có **cùng cỡ** $m \times n$ với $A$ (ví dụ $2 \times 3$ ở Ví dụ 2), không phải vuông. Các $\sigma_i$ xếp giảm dần và thứ tự cột của $U$, $V$ phải đổi theo. Xếp sai thứ tự làm hỏng ý nghĩa "giữ $k$ lớp đầu" của xấp xỉ hạng thấp.
+Trong SVD đầy đủ, $\Sigma$ có **cùng cỡ** $m \times n$ với $A$ (ví dụ ma trận chữ nhật $2 \times 3$ ở mục Ví dụ), không phải vuông. Các $\sigma_i$ xếp giảm dần và thứ tự cột của $U$, $V$ phải đổi theo. Xếp sai thứ tự làm hỏng ý nghĩa "giữ $k$ lớp đầu" của xấp xỉ hạng thấp.
 
 </SaiLam>
 

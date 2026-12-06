@@ -133,7 +133,12 @@ export default function DuongMucDangToanPhuong({ a: a0 = 2, b: b0 = 1, c: c0 = 2
           <Duong key={`m${i}`} pts={nh} tone="chinh" width={2.5} />
         ))}
         {(muc.loai === 'hypebol' || muc.loai === 'rong') &&
-          mucAm.nhanh.map((nh, i) => <Duong key={`a${i}`} pts={nh} tone="phu" width={1.5} opacity={0.7} />)}
+          mucAm.nhanh.map((nh, i) => (
+            // stroke-dasharray trên nhóm được polyline bên trong kế thừa: đường mức Q = −1 vẽ nét đứt
+            <g key={`a${i}`} data-muc-am stroke-dasharray="6 4">
+              <Duong pts={nh} tone="phu" width={1.5} opacity={0.7} />
+            </g>
+          ))}
         <Segment from={[-2 * R * q1[0], -2 * R * q1[1]]} to={[2 * R * q1[0], 2 * R * q1[1]]} tone="nhat" dashed />
         <Segment from={[-2 * R * q2[0], -2 * R * q2[1]]} to={[2 * R * q2[0], 2 * R * q2[1]]} tone="nhat" dashed />
         {tron && (

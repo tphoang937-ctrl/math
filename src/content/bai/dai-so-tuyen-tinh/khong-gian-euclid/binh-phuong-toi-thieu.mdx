@@ -16,7 +16,7 @@ import ChieuMatPhang3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/
 
 $$
 \begin{cases} a + 0b = 6 \\ a + 1b = 0 \\ a + 2b = 0 \end{cases}
-\qquad\text{tức}\qquad
+\qquad\iff\qquad
 \underbrace{\begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2\end{pmatrix}}_{A}\begin{pmatrix} a \\ b\end{pmatrix} = \underbrace{\begin{pmatrix} 6 \\ 0 \\ 0\end{pmatrix}}_{b}.
 $$
 
@@ -37,7 +37,7 @@ Có hai cách nhìn cùng một bài toán:
 
 ### Liên hệ với học máy
 
-Hồi quy tuyến tính, mô hình cơ bản nhất của học máy có giám sát, chính là bài toán này: các hàng của $A$ (ma trận thiết kế) là các mẫu, các cột là đặc trưng, $b$ là nhãn, và cực tiểu sai số bình phương trung bình (MSE) $\frac1n\|b - Ax\|^2$ cho cùng nghiệm. Thuật toán gradient descent cho hồi quy tuyến tính hội tụ về nghiệm của phương trình chuẩn; hồi quy ridge chỉ thay $A^TA$ bằng $A^TA + \lambda I$.
+Hồi quy tuyến tính, mô hình cơ bản nhất của học máy có giám sát, chính là bài toán này: các hàng của $A$ (ma trận thiết kế) là các mẫu, các cột là đặc trưng, $b$ là nhãn, và cực tiểu sai số bình phương trung bình (MSE) $\frac1n\|b - Ax\|^2$ cho cùng nghiệm. Thuật toán gradient descent cho hồi quy tuyến tính (với bước học đủ nhỏ) hội tụ về nghiệm của phương trình chuẩn; hồi quy ridge chỉ thay $A^TA$ bằng $A^TA + \lambda I$.
 
 ## Minh hoạ tương tác
 
@@ -60,7 +60,7 @@ Trong cả bài, $A$ là ma trận thực cỡ $m \times n$, $b \in \mathbb{R}^m
 Vectơ $\hat x \in \mathbb{R}^n$ là **nghiệm bình phương tối thiểu** của hệ $Ax = b$ nếu
 
 $$
-\|b - A\hat x\| \le \|b - Ax\| \quad \text{với mọi } x \in \mathbb{R}^n .
+\|b - A\hat x\| \le \|b - Ax\| \quad \forall x \in \mathbb{R}^n .
 $$
 
 Vectơ $e = b - A\hat x$ gọi là **phần dư** (vectơ sai số), $\|e\|^2$ là **tổng bình phương phần dư**.
@@ -160,7 +160,7 @@ với $\bar x, \bar y$ là trung bình, $S_{xx} = \sum (x_i - \bar x)^2$, $S_{xy
 **Chứng minh.** Ma trận $A$ có hai cột $\mathbf 1 = (1, \ldots, 1)$ và $x = (x_1, \ldots, x_n)$, độc lập vì $x$ không phải bội của $\mathbf 1$. Phương trình chuẩn $A^T(y - Ax) = 0$ gồm hai phương trình
 
 $$
-\sum_i e_i = 0, \qquad \sum_i x_ie_i = 0, \qquad\text{tức}\qquad
+\sum_i e_i = 0, \qquad \sum_i x_ie_i = 0 \qquad\iff\qquad
 \begin{pmatrix} n & \sum x_i \\ \sum x_i & \sum x_i^2\end{pmatrix}\begin{pmatrix} a \\ b \end{pmatrix} = \begin{pmatrix} \sum y_i \\ \sum x_iy_i\end{pmatrix}.
 $$
 
@@ -174,7 +174,7 @@ $$
 \mathrm{SST} = \sum (y_i - \bar y)^2, \quad \mathrm{SSR} = \sum (\hat y_i - \bar y)^2, \quad \mathrm{SSE} = \sum (y_i - \hat y_i)^2 .
 $$
 
-Khi đó $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$ (bài tập 9: đây là định lý Pythagore), và **hệ số xác định** $R^2 = 1 - \dfrac{\mathrm{SSE}}{\mathrm{SST}} = \dfrac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$ là tỉ lệ biến thiên của $y$ được mô hình giải thích. Với hồi quy đơn, $R^2 = r^2$ ($r$ là hệ số tương quan): $\mathrm{SSR} = b^2S_{xx} = S_{xy}^2/S_{xx}$, nên $R^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}} = r^2$.
+Khi đó $\mathrm{SST} = \mathrm{SSR} + \mathrm{SSE}$ (đây là định lý Pythagore, chứng minh trong bài tập về SST = SSR + SSE), và khi $\mathrm{SST} > 0$, **hệ số xác định** $R^2 = 1 - \dfrac{\mathrm{SSE}}{\mathrm{SST}} = \dfrac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$ là tỉ lệ biến thiên của $y$ được mô hình giải thích. Với hồi quy đơn, $R^2 = r^2$ ($r$ là hệ số tương quan): $\mathrm{SSR} = b^2S_{xx} = S_{xy}^2/S_{xx}$, nên $R^2 = \dfrac{S_{xy}^2}{S_{xx}S_{yy}} = r^2$.
 
 </DinhNghia>
 
@@ -196,7 +196,7 @@ với các hàm $f_j$ đã biết đều giải bằng phương trình chuẩn, 
 
 - Phương trình chuẩn đẹp về lý thuyết nhưng khi tính bằng số thực dấu phẩy động, lập $A^TA$ làm bình phương "độ nhạy" (số điều kiện) của bài toán. Thư viện số dùng phân tích $A = QR$ của bài trước: $A^TA\hat x = A^Tb$ trở thành $R^TQ^TQR\hat x = R^TQ^Tb$, tức $R\hat x = Q^Tb$, giải bằng thế ngược.
 - Gradient của $F(x) = \|Ax - b\|^2$ là $\nabla F = 2A^T(Ax - b)$; cho gradient bằng 0 lại được phương trình chuẩn. Gradient descent làm điều này từng bước, hữu ích khi $n$ rất lớn.
-- **Ridge**: cực tiểu $\|Ax - b\|^2 + \lambda\|x\|^2$ ($\lambda > 0$) cho $(A^TA + \lambda I)\hat x = A^Tb$, luôn có nghiệm duy nhất kể cả khi các cột phụ thuộc (bài tập 10).
+- **Ridge**: cực tiểu $\|Ax - b\|^2 + \lambda\|x\|^2$ ($\lambda > 0$) cho $(A^TA + \lambda I)\hat x = A^Tb$, luôn có nghiệm duy nhất kể cả khi các cột phụ thuộc (xem bài tập về hồi quy ridge).
 
 </LuuY>
 
@@ -320,7 +320,7 @@ Tìm nghiệm bình phương tối thiểu của hệ $\begin{cases} a + b = 1 \
 
 <LoiGiai>
 
-**Bước 1.** $A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 14\end{pmatrix}$ (bài 1), $A^Tb = \begin{pmatrix} 1 + 2 + 2 \\ 1 + 4 + 6\end{pmatrix} = \begin{pmatrix} 5 \\ 11\end{pmatrix}$.
+**Bước 1.** $A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 14\end{pmatrix}$ (cùng ma trận $A$ với bài tập trắc nghiệm về $A^TA$), $A^Tb = \begin{pmatrix} 1 + 2 + 2 \\ 1 + 4 + 6\end{pmatrix} = \begin{pmatrix} 5 \\ 11\end{pmatrix}$.
 
 **Bước 2.** $\det = 42 - 36 = 6$, $\begin{pmatrix} a \\ b\end{pmatrix} = \frac16\begin{pmatrix} 14 & -6 \\ -6 & 3\end{pmatrix}\begin{pmatrix} 5 \\ 11\end{pmatrix} = \frac16\begin{pmatrix} 4 \\ 3\end{pmatrix} = \begin{pmatrix} 2/3 \\ 1/2\end{pmatrix}$.
 
@@ -360,7 +360,7 @@ Tìm giá trị nhỏ nhất của $F(a, b) = (a + b - 1)^2 + (a + 2b - 2)^2 + (
 
 <LoiGiai>
 
-**Bước 1 (nhận dạng).** $F(a, b) = \|Ax - y\|^2$ với $A, y$ của bài 3. Giá trị nhỏ nhất đạt tại nghiệm bình phương tối thiểu $(a, b) = \left(\frac23, \frac12\right)$.
+**Bước 1 (nhận dạng).** $F(a, b) = \|Ax - y\|^2$ với $A, y$ của bài tập khớp đường thẳng qua $(1; 1), (2; 2), (3; 2)$ ở trên. Giá trị nhỏ nhất đạt tại nghiệm bình phương tối thiểu $(a, b) = \left(\frac23, \frac12\right)$.
 
 **Bước 2.** Giá trị nhỏ nhất là $\|e\|^2 = \frac{1}{36} + \frac{4}{36} + \frac{1}{36} = \frac16$.
 
@@ -460,7 +460,7 @@ $$
 
 **Bước 4.** SSR, SSE $\ge 0$ và SST $= $ SSR $+$ SSE, nên khi SST $> 0$: $R^2 = 1 - \frac{\mathrm{SSE}}{\mathrm{SST}} = \frac{\mathrm{SSR}}{\mathrm{SST}} \in [0; 1]$.
 
-**Ghi chú.** Bước 2 cần cột $\mathbf 1$ thuộc $\operatorname{Col}(A)$. Với mô hình không có hệ số chặn (bài 7), đẳng thức có thể sai và "$R^2$" tính theo công thức này có thể âm.
+**Ghi chú.** Bước 2 cần cột $\mathbf 1$ thuộc $\operatorname{Col}(A)$. Với mô hình không có hệ số chặn (như đường qua gốc $y = kx$), đẳng thức có thể sai và "$R^2$" tính theo công thức này có thể âm.
 
 </LoiGiai>
 
@@ -468,7 +468,7 @@ $$
 
 <BaiTap id="bt-10" muc="van-dung-cao">
 
-Cho $\lambda > 0$. Chứng minh hàm $G(x) = \|Ax - b\|^2 + \lambda\|x\|^2$ có điểm cực tiểu duy nhất $\hat x_\lambda = (A^TA + \lambda I)^{-1}A^Tb$ (hồi quy ridge), với mọi ma trận $A$ (kể cả khi các cột phụ thuộc). Áp dụng cho mô hình qua gốc $y = kx$ của bài 7: tìm $k_\lambda$.
+Cho $\lambda > 0$. Chứng minh hàm $G(x) = \|Ax - b\|^2 + \lambda\|x\|^2$ có điểm cực tiểu duy nhất $\hat x_\lambda = (A^TA + \lambda I)^{-1}A^Tb$ (hồi quy ridge), với mọi ma trận $A$ (kể cả khi các cột phụ thuộc). Áp dụng cho mô hình qua gốc $y = kx$ với dữ liệu $(1; 2), (2; 3), (3; 7)$ (bài tập đường qua gốc ở trên): tìm $k_\lambda$.
 
 <LoiGiai>
 
@@ -496,7 +496,7 @@ $$
 
 <SaiLam tieu_de="'giản ước' Aᵀ ở hai vế">
 
-Từ $A^TA\hat x = A^Tb$ **không** suy ra được $A\hat x = b$: $A^T$ cỡ $n \times m$ với $n < m$ không khả nghịch, có thể "nuốt" mất phần $e$ vì $A^Te = 0$ dù $e \ne 0$. Nếu suy ra được thì mọi hệ đều có nghiệm.
+Từ $A^TA\hat x = A^Tb$ **không** suy ra được $A\hat x = b$: $A^T$ nói chung không khả nghịch (khi $m > n$ nó còn không vuông), có thể "nuốt" mất phần $e$ vì $A^Te = 0$ dù $e \ne 0$. Nếu suy ra được thì mọi hệ đều có nghiệm.
 
 </SaiLam>
 
@@ -514,7 +514,7 @@ Bình phương tối thiểu đo phần dư theo **phương $y$** (đoạn thẳ
 
 <SaiLam tieu_de="quên cột 1">
 
-Không đưa cột $\mathbf 1$ vào $A$ là ép đường thẳng đi qua gốc toạ độ. Khi đó $\sum e_i$ nói chung khác 0 và phân tích SST = SSR + SSE không còn đúng (bài 7, 9). Chỉ bỏ hệ số chặn khi mô hình thật sự phải qua gốc.
+Không đưa cột $\mathbf 1$ vào $A$ là ép đường thẳng đi qua gốc toạ độ. Khi đó $\sum e_i$ nói chung khác 0 và phân tích SST = SSR + SSE không còn đúng (xem bài tập đường qua gốc và bài tập chứng minh SST = SSR + SSE). Chỉ bỏ hệ số chặn khi mô hình thật sự phải qua gốc.
 
 </SaiLam>
 
