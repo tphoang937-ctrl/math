@@ -1,0 +1,52 @@
+---
+bai: [giai-tich-so/noi-suy/binh-phuong-toi-thieu]
+muc: van-dung
+bo_de: bo-008
+thu_tu: 4
+diem: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2019-2020-hk2
+---
+
+Dữ liệu về nhiệt độ $N$ theo thời gian $t$ của một cốc cà phê kể từ lúc mới được rót ra khỏi máy được cho trong
+bảng sau. Biết rằng nhiệt độ của cà phê trong máy gần bằng $90^\circ$C và nhiệt độ phòng là $25^\circ$C.
+
+| $t$ (phút) | 3 | 5 | 8 | 10 | 12 | 15 |
+|---|---|---|---|---|---|---|
+| $N$ ($^\circ$C) | 85 | 80 | 72 | 66 | 59 | 49 |
+
+a) Tìm mô hình dạng $N = 25 + Ae^{Bt}$ để biểu diễn dữ liệu trên theo phương pháp bình phương bé nhất thì
+$A = \;$**(13)** và $B = \;$**(14)**.
+
+b) Tìm mô hình dạng $N = C + \dfrac Dt$ để biểu diễn dữ liệu trên theo phương pháp bình phương bé nhất thì $C = \;$**(15)** và
+$D = \;$**(16)**.
+
+<LoiGiai>
+
+**a) Tuyến tính hoá.** $N - 25 = Ae^{Bt}$ nên $\ln(N - 25) = \ln A + Bt$. Đặt $Y = \ln(N - 25)$:
+
+| $t$ | 3 | 5 | 8 | 10 | 12 | 15 |
+|---|---|---|---|---|---|---|
+| $Y$ | 4,094345 | 4,007333 | 3,850148 | 3,713572 | 3,526361 | 3,178054 |
+
+Tổng: $N_{\text{điểm}} = 6$, $\sum t = 53$, $\sum t^2 = 567$, $\sum Y = 22{,}369812$, $\sum tY = 190{,}243735$. Hệ chuẩn cho $Y = \alpha + Bt$:
+$$
+\begin{cases} 6\alpha + 53B = 22{,}369812 \\ 53\alpha + 567B = 190{,}243735 \end{cases}
+$$
+$B = \frac{6\cdot 190{,}243735 - 53\cdot 22{,}369812}{6\cdot 567 - 53^2} = \frac{-44{,}1376}{593} \approx -0{,}074431$,
+$\alpha = \frac{22{,}369812 - 53B}{6} \approx 4{,}385776$, $A = e^{\alpha} \approx 80{,}3005$.
+
+**(13)** $A \approx 80{,}3005$, **(14)** $B \approx -0{,}074431$. (Mô hình cho $N(0) \approx 105^\circ$C, cao hơn nhiệt độ trong máy: dạng mũ
+khớp tốt trong khoảng đo nhưng ngoại suy về $t = 0$ thì kém.)
+
+**b)** $N = C + D\cdot\frac1t$ tuyến tính theo $C$, $D$. Đặt $X = 1/t$: $0{,}333333;\ 0{,}2;\ 0{,}125;\ 0{,}1;\ 0{,}083333;\ 0{,}066667$.
+Tổng: $\sum X = 0{,}908333$, $\sum X^2 = 0{,}188125$, $\sum N = 411$, $\sum XN = 68{,}116667$.
+$$
+\begin{cases} 6C + 0{,}908333\,D = 411 \\ 0{,}908333\,C + 0{,}188125\,D = 68{,}116667 \end{cases}
+$$
+$D = \frac{6\cdot 68{,}116667 - 0{,}908333\cdot 411}{6\cdot 0{,}188125 - 0{,}908333^2} = \frac{35{,}3751}{0{,}303681} \approx 116{,}4875$,
+$C = \frac{411 - 0{,}908333\,D}{6} \approx 50{,}8651$.
+
+**(15)** $C \approx 50{,}8651$, **(16)** $D \approx 116{,}4875$.
+
+</LoiGiai>

@@ -1,0 +1,52 @@
+---
+bai: [giai-tich-so/noi-suy/binh-phuong-toi-thieu]
+muc: van-dung
+bo_de: bo-001
+thu_tu: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+---
+
+Một cơ sở may áo khoác tiến hành thống kê số lượng áo khoác $Q(t)$ (đơn vị: cái) may được trong ngày thứ $t$
+như sau:
+
+| $t$ | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | 19 | 21 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| $Q(t)$ | 65 | 76 | 58 | 25 | 32 | 40 | 45 | 55 | 58 | 62 | 50 |
+
+a) Áp dụng phương pháp bình phương nhỏ nhất, xây dựng hàm $Q(t) = a\sin t + b$ ta được kết quả $a = \;$**(11)** và
+$b = \;$**(12)**.
+
+b) Sử dụng kết quả của câu a, ta có sản lượng vào ngày thứ 10 là **(13)**.
+
+<LoiGiai>
+
+**Bước 1: hệ chuẩn.** Hai hàm cơ sở $\sin t$ và $1$ ($t$ tính bằng radian), $N = 11$:
+$$
+\begin{cases} a\sum\sin^2t_i + b\sum\sin t_i = \sum Q_i\sin t_i \\ a\sum\sin t_i + bN = \sum Q_i \end{cases}
+$$
+
+**Bước 2: các tổng** (lấy 7 chữ số thập phân):
+
+- $\sum\sin t_i = 1{,}1883718$
+- $\sum\sin^2 t_i = 5{,}4951331$
+- $\sum Q_i = 566$
+- $\sum Q_i\sin t_i = 49{,}4534372$
+
+**Bước 3: giải hệ**
+$$
+\begin{cases} 5{,}4951331\,a + 1{,}1883718\,b = 49{,}4534372 \\ 1{,}1883718\,a + 11\,b = 566 \end{cases}
+$$
+Định thức $D = 5{,}4951331\cdot 11 - 1{,}1883718^2 = 59{,}0342366$;
+$a = \frac{49{,}4534372\cdot 11 - 1{,}1883718\cdot 566}{D} = \frac{-128{,}6306}{59{,}0342} \approx -2{,}1789$,
+$b = \frac{5{,}4951331\cdot 566 - 1{,}1883718\cdot 49{,}4534372}{D} = \frac{3051{,}4762}{59{,}0342} \approx 51{,}6899$.
+
+Vậy **(11)** $a \approx -2{,}1789$, **(12)** $b \approx 51{,}6899$.
+
+**Bước 4: ý (13).** $Q(10) = -2{,}1789\sin 10 + 51{,}6899 = -2{,}1789\cdot(-0{,}5440211) + 51{,}6899 \approx 52{,}8753$ (cái).
+
+Nhận xét: $|a|$ rất nhỏ so với độ dao động của dữ liệu (từ 25 tới 76): dạng $a\sin t + b$ với chu kỳ $2\pi \approx 6{,}28$ ngày
+không mô tả được dữ liệu, kết quả gần như chỉ là giá trị trung bình $566/11 \approx 51{,}45$. Bình phương tối thiểu luôn cho
+một đáp số, nhưng chọn dạng hàm là việc của người làm mô hình.
+
+</LoiGiai>
