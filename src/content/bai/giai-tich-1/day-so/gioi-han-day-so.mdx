@@ -37,14 +37,31 @@ Dãy không hội tụ (về số thực nào) gọi là **phân kỳ**.
 
 1. Giới hạn của dãy hội tụ là **duy nhất**.
 2. Dãy hội tụ thì **bị chặn**.
-3. Nếu $a_n \to a$ và $b_n \to b$ thì $a_n \pm b_n \to a \pm b$, $a_n b_n \to ab$, và $\dfrac{a_n}{b_n} \to \dfrac ab$ khi $b \ne 0$.
+3. Nếu $a_n \to a$ và $b_n \to b$ thì $a_n \pm b_n \to a \pm b$, $a_n b_n \to ab$, và $\dfrac{a_n}{b_n} \to \dfrac ab$ khi $b \ne 0$ (khi đó $b_n \ne 0$ với mọi $n$ đủ lớn, nên thương xác định từ một chỉ số nào đó).
 4. (Nguyên lý kẹp) Nếu $a_n \le c_n \le b_n$ với mọi $n$ đủ lớn và $a_n \to L$, $b_n \to L$ thì $c_n \to L$.
 
 </TinhChat>
 
+**Chứng minh** các ý 1, 2, 4 và phép nhân (các phép toán còn lại làm tương tự).
+
+- *Duy nhất.* Giả sử $a_n \to L$ và $a_n \to L'$ với $L \ne L'$. Lấy $\varepsilon = \tfrac{|L - L'|}{2} > 0$: có $N_1$ để
+  $|a_n - L| < \varepsilon$ khi $n \ge N_1$, có $N_2$ để $|a_n - L'| < \varepsilon$ khi $n \ge N_2$. Với $n = \max(N_1, N_2)$:
+  $|L - L'| \le |L - a_n| + |a_n - L'| < 2\varepsilon = |L - L'|$, vô lý.
+- *Bị chặn.* Lấy $\varepsilon = 1$: có $N$ để $|a_n - L| < 1$, tức $|a_n| < |L| + 1$, khi $n \ge N$. Đặt
+  $K = \max\left(|a_1|, \dots, |a_{N-1}|, |L| + 1\right)$ thì $|a_n| \le K$ với mọi $n$: hữu hạn số hạng đầu không làm
+  dãy hết bị chặn.
+- *Tích.* Theo ý 2 có $K > 0$ với $|a_n| \le K$ mọi $n$. Ta có
+  $|a_nb_n - ab| = |a_n(b_n - b) + b(a_n - a)| \le K|b_n - b| + |b|\,|a_n - a|$. Cho $\varepsilon > 0$, chọn $N$ để
+  $|b_n - b| < \tfrac{\varepsilon}{2K}$ và $|a_n - a| < \tfrac{\varepsilon}{2(|b| + 1)}$ khi $n \ge N$; khi đó
+  $|a_nb_n - ab| < \tfrac\varepsilon2 + \tfrac\varepsilon2 = \varepsilon$.
+- *Kẹp.* Cho $\varepsilon > 0$, có $N$ sao cho với $n \ge N$ đồng thời $a_n \le c_n \le b_n$,
+  $L - \varepsilon < a_n$ và $b_n < L + \varepsilon$. Khi đó $L - \varepsilon < a_n \le c_n \le b_n < L + \varepsilon$, tức
+  $|c_n - L| < \varepsilon$.
+
 <DinhNghia tieu_de="dãy dần ra vô cực">
 
-$a_n \to +\infty$ nếu $\forall M > 0\ \exists N:\ \forall n\ge N,\ a_n > M$. Dãy như vậy vẫn là dãy phân kỳ.
+$a_n \to +\infty$ nếu $\forall M > 0\ \exists N:\ \forall n\ge N,\ a_n > M$. Tương tự, $a_n \to -\infty$ nếu
+$\forall M > 0\ \exists N:\ \forall n \ge N,\ a_n < -M$. Dãy như vậy vẫn là dãy phân kỳ (không hội tụ về số thực nào).
 
 </DinhNghia>
 
@@ -59,8 +76,22 @@ Viết gọn: $\ln n \ll n^k \ll a^n \ll n! \ll n^n$ khi $n \to \infty$ ($k > 0$
 
 </DinhLy>
 
+*Ý chứng minh.*
+
+1. Với $q > 1$ viết $q = 1 + h$, $h > 0$; bất đẳng thức Bernoulli $(1 + h)^n \ge 1 + nh$ cho $q^n \to +\infty$. Với
+   $0 < |q| < 1$ thì $\tfrac{1}{|q|} > 1$, nên $|q^n| = 1 \big/ \left(\tfrac1{|q|}\right)^n \to 0$ (trường hợp $q = 0$ hiển nhiên).
+2. Viết $a = 1 + h$ ($h > 0$) và lấy số nguyên $m > k$. Mọi số hạng của khai triển nhị thức đều dương, nên
+   $a^n \ge C_n^m h^m$. Với $n \ge 2m$ thì $C_n^m = \dfrac{n(n-1)\cdots(n-m+1)}{m!} \ge \dfrac{(n/2)^m}{m!}$, do đó
+   $0 < \dfrac{n^k}{a^n} \le \dfrac{m!\,2^m}{h^m}\cdot\dfrac{1}{n^{m-k}} \to 0$.
+3. Đặt $m = \lfloor \ln n \rfloor + 1$, thì $\ln n < m$ và $n^\alpha = e^{\alpha\ln n} \ge e^{\alpha(m-1)}$, nên
+   $0 \le \dfrac{\ln n}{n^\alpha} < e^{\alpha}\cdot\dfrac{m}{(e^\alpha)^m}$. Khi $n \to \infty$ thì $m \to \infty$, và vế phải
+   $\to 0$ theo ý 2 (với $k = 1$, cơ số $e^\alpha > 1$).
+4. Cố định số nguyên $p > 2a$. Với $n > p$:
+   $\dfrac{a^n}{n!} = \dfrac{a^p}{p!}\cdot\dfrac{a}{p+1}\cdots\dfrac{a}{n} \le \dfrac{a^p}{p!}\left(\dfrac12\right)^{n-p} \to 0$.
+   Còn $0 < \dfrac{n!}{n^n} \le \dfrac1n$ (bài tập dùng nguyên lý kẹp ở mục Bài tập).
+
 Trong một phân thức có nhiều "loại" số hạng, chia tử và mẫu cho số hạng **tăng nhanh nhất**; các số
-hạng còn lại sẽ tiến về $0$ nhờ định lý trên. Đây là dạng xuất hiện ở mọi đề giữa kỳ của học phần.
+hạng còn lại sẽ tiến về $0$ nhờ định lý trên. Đây là dạng rất hay gặp trong các câu Thực chiến.
 
 ## Ví dụ
 

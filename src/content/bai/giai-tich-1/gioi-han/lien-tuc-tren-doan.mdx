@@ -45,8 +45,9 @@ Nếu $f$ liên tục trên $[a; b]$ và $f(a)\,f(b) < 0$ thì tồn tại $c \i
 
 Ý chứng minh (chính là phương pháp chia đôi). Đặt $[a_0; b_0] = [a; b]$. Ở bước $n$, xét trung điểm $m_n$: nếu $f(m_n) = 0$
 thì xong; nếu không, chọn nửa đoạn mà $f$ vẫn trái dấu ở hai đầu, gọi là $[a_{n+1}; b_{n+1}]$. Dãy $(a_n)$ tăng, $(b_n)$ giảm,
-cả hai bị chặn và $b_n - a_n = \frac{b-a}{2^n} \to 0$, nên (bài 2.3) chúng hội tụ về cùng một số $c$. Vì $f$ liên tục,
-$f(a_n)f(b_n) \le 0$ cho qua giới hạn được $f(c)^2 \le 0$, tức $f(c) = 0$.
+cả hai bị chặn và $b_n - a_n = \frac{b-a}{2^n} \to 0$, nên theo định lý Weierstrass về dãy đơn điệu (bài *Dãy đơn điệu, số e, dãy con và tiêu chuẩn Cauchy*) chúng hội tụ về cùng một số $c$. Vì $f$ liên tục,
+$f(a_n)f(b_n) \le 0$ cho qua giới hạn được $f(c)^2 \le 0$, tức $f(c) = 0$. Cuối cùng $c \ne a$ và $c \ne b$ vì
+$f(a) \ne 0 \ne f(b)$, nên $c \in (a; b)$.
 
 <HeQua tieu_de="định lý giá trị trung gian">
 
@@ -77,7 +78,7 @@ Nếu $f$ liên tục trên **đoạn** $[a; b]$ thì
 </DinhLy>
 
 Ý chứng minh: nếu $f$ không bị chặn, có dãy $x_n \in [a; b]$ với $|f(x_n)| > n$. Dãy $(x_n)$ bị chặn nên có dãy con hội tụ
-tới một $x_0 \in [a; b]$ (định lý Bolzano–Weierstrass, bài 2.3); do $f$ liên tục, $f$ trên dãy con đó phải hội tụ về $f(x_0)$, mâu thuẫn.
+tới một $x_0 \in [a; b]$ (định lý Bolzano–Weierstrass); do $f$ liên tục, $f$ trên dãy con đó phải hội tụ về $f(x_0)$, mâu thuẫn.
 Lập luận tương tự với dãy $f(x_n) \to \sup f$ cho thấy cận trên đúng được đạt.
 
 <LuuY tieu_de="vì sao cần đoạn đóng và bị chặn">
@@ -91,7 +92,7 @@ Lập luận tương tự với dãy $f(x_n) \to \sup f$ cho thấy cận trên 
 <DinhLy tieu_de="hàm ngược của hàm liên tục đơn điệu">
 
 Nếu $f$ liên tục và tăng ngặt (hoặc giảm ngặt) trên một khoảng $I$ thì $f(I)$ là một khoảng và hàm ngược $f^{-1}: f(I) \to I$ cũng liên tục, đơn điệu cùng chiều.
-Đây là lý do $\sqrt[n]{x}$, $\ln x$, $\arcsin x$, $\arctan x$ liên tục (bài 1.2).
+Đây là lý do $\sqrt[n]{x}$, $\ln x$, $\arcsin x$, $\arctan x$ liên tục (xem bài *Hàm số và các hàm sơ cấp cơ bản*).
 
 </DinhLy>
 
@@ -105,13 +106,19 @@ $$\forall \varepsilon > 0,\ \exists \delta > 0:\ \forall x, y \in D,\quad |x - y
 </DinhNghia>
 
 Khác biệt với liên tục tại từng điểm: ở đây **một** $\delta$ phải dùng được cho **mọi** vị trí trên $D$; $\delta$ chỉ phụ thuộc
-$\varepsilon$. Liên tục đều suy ra liên tục, chiều ngược lại không đúng trên khoảng mở hay khoảng vô hạn.
+$\varepsilon$. Liên tục đều suy ra liên tục, nhưng chiều ngược lại nói chung sai: có những hàm liên tục trên khoảng mở hay
+khoảng vô hạn mà không liên tục đều, như $\frac1x$ trên $(0; 1)$ hay $x^2$ trên $\mathbb{R}$ (ví dụ và bài tập dưới đây).
+(Cũng có hàm liên tục đều trên khoảng mở, chẳng hạn $x$ trên $(0; 1)$.)
 
 <DinhLy tieu_de="Cantor">
 
 Hàm liên tục trên đoạn $[a; b]$ thì liên tục đều trên $[a; b]$.
 
 </DinhLy>
+
+Ý chứng minh (phản chứng, giống định lý Weierstrass): nếu không liên tục đều, có $\varepsilon > 0$ và hai dãy
+$x_n, y_n \in [a; b]$ với $|x_n - y_n| < \frac1n$ mà $|f(x_n) - f(y_n)| \ge \varepsilon$. Theo Bolzano–Weierstrass có dãy con
+$x_{n_k} \to x_0 \in [a; b]$, kéo theo $y_{n_k} \to x_0$. Do $f$ liên tục tại $x_0$, $f(x_{n_k}) - f(y_{n_k}) \to 0$, mâu thuẫn.
 
 ## Ví dụ
 
