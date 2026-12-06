@@ -1,0 +1,308 @@
+---
+mo_ta: Hàm nhiều biến, miền xác định, tập giá trị; đồ thị là một mặt trong không gian; đường mức, bản đồ đường mức và mặt mức.
+thoi_luong: 50
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 1, §2. Hàm nhiều biến số (định nghĩa, đồ thị, đường mức của hàm hai biến)"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 14, mục 14.1 Functions of Several Variables (đối chiếu cách đọc bản đồ đường mức)"
+cap_nhat: 2026-12-06
+---
+
+import MatCong from '../../../../components/tuong-tac/giai-tich-2/MatCong.astro';
+
+## Trực giác
+
+Một hàm hai biến gán cho mỗi điểm $(x, y)$ trên mặt phẳng một con số $z = f(x, y)$. Hình ảnh dễ nhớ nhất là **địa hình**: $(x, y)$ là kinh độ, vĩ độ, còn $f(x, y)$ là độ cao. Đồ thị của $f$ là "mặt đất" nằm trong không gian ba chiều.
+
+Có hai cách nhìn cùng một hàm:
+
+- **Nhìn nghiêng**: vẽ mặt $z = f(x, y)$ trong không gian. Trực quan, nhưng khó đọc số và hay bị che khuất.
+- **Nhìn từ trên xuống**: vẽ trên mặt phẳng các đường nối những điểm cùng độ cao, như đường đồng mức trên bản đồ địa hình hay đường đẳng áp trên bản đồ thời tiết. Đó là các **đường mức** $f(x, y) = c$.
+
+Trong học máy, hàm mất mát $L(w_1, w_2)$ của mô hình hai tham số là một "địa hình" như thế; huấn luyện mô hình là đi tìm chỗ thấp nhất. Gần như mọi hình vẽ về tối ưu trong sách học máy là bản đồ đường mức.
+
+Quy tắc đọc bản đồ: các mức cách đều nhau về giá trị (chẳng hạn $c = 1, 2, 3, \dots$) thì **chỗ đường mức sít nhau là chỗ mặt dốc**, chỗ thưa là chỗ thoải.
+
+## Minh hoạ tương tác
+
+Kéo hình bên trái để xoay mặt. Kéo thanh "mức c": mặt phẳng ngang $z = c$ cắt mặt theo một đường cong (tô đậm); chiếu đường cong đó xuống mặt phẳng $Oxy$ chính là đường mức tô đậm trên bản đồ bên phải.
+
+Hãy so sánh paraboloid với mặt nón (đường mức đều là đường tròn, nhưng khoảng cách giữa chúng khác nhau), xem yên ngựa ở mức $c = 0$, và tìm mức $c$ tại đó đường mức của mặt "hai đỉnh" tách làm hai.
+
+<MatCong preset="parabol" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hàm nhiều biến">
+
+Cho $D \subset \mathbb R^n$ khác rỗng. Một **hàm $n$ biến** trên $D$ là quy tắc $f$ đặt tương ứng mỗi điểm $x = (x_1, \dots, x_n) \in D$ với đúng một số thực $f(x)$. Viết $f : D \to \mathbb R$.
+
+- $D$ là **miền xác định**. Khi chỉ cho công thức, quy ước miền xác định là tập mọi điểm làm công thức có nghĩa (miền xác định tự nhiên).
+- $f(D) = \{f(x) : x \in D\}$ là **tập giá trị**.
+
+</DinhNghia>
+
+Với $n = 2$ hoặc $n = 3$ ta thường viết $f(x, y)$, $f(x, y, z)$ thay cho $f(x_1, x_2)$, $f(x_1, x_2, x_3)$.
+
+<DinhNghia tieu_de="đồ thị, đường mức, mặt mức">
+
+- **Đồ thị** của $f : D \subset \mathbb R^2 \to \mathbb R$ là tập $\{(x, y, z) \in \mathbb R^3 : (x, y) \in D,\ z = f(x, y)\}$; thường là một mặt trong không gian.
+- Với số $c$, **đường mức** (tập mức) mức $c$ của hàm hai biến $f$ là $\{(x, y) \in D : f(x, y) = c\}$, một tập trong mặt phẳng $Oxy$. Nó là hình chiếu xuống $Oxy$ của giao giữa đồ thị và mặt phẳng $z = c$.
+- Với hàm ba biến $g$, tập $\{(x, y, z) : g(x, y, z) = c\}$ gọi là **mặt mức** mức $c$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="vài nhận xét về đường mức">
+
+1. Đường mức mức $c$ khác rỗng khi và chỉ khi $c$ thuộc tập giá trị $f(D)$.
+2. Hai đường mức ứng với hai mức khác nhau không có điểm chung (mỗi điểm chỉ có một giá trị $f$).
+3. Đường mức có thể là một điểm, một đường cong, nhiều đường cong, hoặc cả một vùng (hàm hằng trên vùng đó).
+
+</TinhChat>
+
+Ngoài đường mức (cắt bằng mặt phẳng ngang), ta cũng hay cắt đồ thị bằng mặt phẳng đứng $y = y_0$ hoặc $x = x_0$: giao tuyến là đồ thị của hàm một biến $x \mapsto f(x, y_0)$ hoặc $y \mapsto f(x_0, y)$. Các lát cắt đứng này là nền tảng của đạo hàm riêng ở chương sau.
+
+## Ví dụ
+
+<ViDu tieu_de="miền xác định">
+
+Tìm và mô tả miền xác định của $f(x, y) = \sqrt{4 - x^2 - y^2} + \ln(y - x)$.
+
+**Lời giải.** Căn bậc hai cần $4 - x^2 - y^2 \ge 0$, tức $x^2 + y^2 \le 4$. Logarit cần $y - x > 0$. Vậy
+
+$$
+D = \{(x, y) : x^2 + y^2 \le 4,\ y > x\},
+$$
+
+là nửa hình tròn đóng bán kính 2 nằm phía trên đường thẳng $y = x$, **bỏ** đoạn thẳng nằm trên đường $y = x$. Tập $D$ chứa cung tròn biên nhưng không chứa đoạn thẳng biên, nên không mở cũng không đóng (xem bài trước).
+
+</ViDu>
+
+<ViDu tieu_de="đường mức và tập giá trị của khoảng cách tới gốc">
+
+Cho $f(x, y) = \sqrt{x^2 + y^2}$. Tìm tập giá trị và các đường mức.
+
+**Lời giải.** $f \ge 0$ và $f(t, 0) = \lvert t\rvert$ nhận mọi giá trị không âm, nên tập giá trị là $[0; +\infty)$.
+
+- $c < 0$: đường mức rỗng.
+- $c = 0$: chỉ gồm gốc toạ độ.
+- $c > 0$: $x^2 + y^2 = c^2$, đường tròn tâm $O$ bán kính $c$.
+
+Các mức $c = 1, 2, 3, 4$ cho các đường tròn bán kính $1, 2, 3, 4$ **cách đều nhau**: đồ thị là mặt nón, có độ dốc không đổi. Với paraboloid $g(x, y) = x^2 + y^2$, các mức $1, 2, 3, 4$ cho bán kính $1;\ 1{,}41;\ 1{,}73;\ 2$, càng ra xa càng sít: mặt càng ra xa càng dốc. Bạn có thể đối chiếu ngay trên minh hoạ.
+
+</ViDu>
+
+<ViDu tieu_de="đường mức của hàm mất mát">
+
+Hàm mất mát của một mô hình hai tham số là $L(w_1, w_2) = w_1^2 + 4w_2^2$. Mô tả đường mức $L = 4$ và cho biết theo hướng nào $L$ tăng nhanh hơn.
+
+**Lời giải.** $w_1^2 + 4w_2^2 = 4 \iff \dfrac{w_1^2}{4} + w_2^2 = 1$: elip tâm $O$, bán trục $2$ theo trục $w_1$ và $1$ theo trục $w_2$. Mọi đường mức $L = c > 0$ là elip đồng dạng như vậy, dẹt theo trục $w_2$. Theo trục $w_2$, chỉ cần đi một đoạn bằng một nửa đoạn theo trục $w_1$ là đã tới cùng mức: $L$ tăng nhanh hơn theo hướng $w_2$. Ở chương Tối ưu, chính hình dạng dẹt này làm thuật toán hướng giảm gradient đi zig-zag.
+
+</ViDu>
+
+<ViDu tieu_de="mặt mức của hàm ba biến">
+
+Mô tả các mặt mức của $g(x, y, z) = x^2 + y^2 - z^2$.
+
+**Lời giải.**
+
+- $c > 0$: $x^2 + y^2 - z^2 = c$ là mặt hyperboloid một tầng (lát cắt $z = z_0$ là đường tròn bán kính $\sqrt{c + z_0^2}$, không bao giờ rỗng).
+- $c = 0$: $x^2 + y^2 = z^2$ là mặt nón hai tầng đỉnh $O$.
+- $c < 0$: $z^2 = x^2 + y^2 - c \ge -c > 0$ nên $\lvert z\rvert \ge \sqrt{-c}$: mặt hyperboloid hai tầng.
+
+Không thể vẽ đồ thị của hàm ba biến (cần bốn chiều), nên mặt mức là công cụ chính để hình dung nó.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f(x, y) = x^2 y - 3xy + 2$. Tính $f(2, -1)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Thay $x = 2$, $y = -1$: $x^2 y = 4 \cdot (-1) = -4$ và $3xy = 3 \cdot 2 \cdot (-1) = -6$.
+
+**Bước 2.** $f(2, -1) = -4 - (-6) + 2 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Miền xác định của $f(x, y) = \ln(x + y - 1)$ là
+
+<TracNghiem lua_chon={["nửa mặt phẳng mở phía trên đường thẳng x + y = 1", "nửa mặt phẳng đóng x + y ≥ 1", "toàn bộ mặt phẳng", "đường thẳng x + y = 1"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Logarit chỉ xác định khi đối số dương: $x + y - 1 > 0$, tức $y > 1 - x$.
+
+**Bước 2.** Đó là nửa mặt phẳng mở nằm phía trên đường thẳng $x + y = 1$, không chứa chính đường thẳng (tại đó đối số bằng 0). Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm và vẽ phác miền xác định của $f(x, y) = \sqrt{1 - x^2} + \sqrt{y^2 - 1}$. Miền này có bị chặn không?
+
+<LoiGiai>
+
+**Bước 1.** Cần đồng thời $1 - x^2 \ge 0$ và $y^2 - 1 \ge 0$, tức $-1 \le x \le 1$ và ($y \ge 1$ hoặc $y \le -1$).
+
+**Bước 2.** Miền xác định gồm hai dải đóng nửa vô hạn: $[-1, 1] \times [1, +\infty)$ (phía trên) và $[-1, 1] \times (-\infty, -1]$ (phía dưới), đối xứng qua trục $Ox$.
+
+**Bước 3.** Miền chứa các điểm $(0, k)$ với $k$ lớn tuỳ ý nên **không bị chặn**. Nó là tập đóng (chứa toàn bộ biên) nhưng không compact và không liên thông (hai mảnh rời nhau).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Các đường mức của $f(x, y) = x - y^2$ là
+
+<TracNghiem lua_chon={["các đường thẳng song song", "các parabol x = y² + c có cùng trục Ox, tịnh tiến theo phương Ox", "các đường tròn đồng tâm", "các hypebol"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $f(x, y) = c \iff x = y^2 + c$.
+
+**Bước 2.** Với mỗi $c$, đó là parabol mở về phía $x$ dương, đỉnh $(c, 0)$, trục đối xứng là $Ox$. Thay đổi $c$ chỉ tịnh tiến parabol dọc theo $Ox$. Mọi $c \in \mathbb R$ đều cho đường mức khác rỗng, vậy tập giá trị là $\mathbb R$. Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tập giá trị của $f(x, y) = e^{-(x^2 + y^2)}$ là
+
+<TracNghiem lua_chon={["(0; 1]", "[0; 1]", "(0; +∞)", "(0; 1)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x^2 + y^2$; khi $(x, y)$ chạy khắp mặt phẳng, $u$ chạy khắp $[0; +\infty)$.
+
+**Bước 2.** Hàm $u \mapsto e^{-u}$ giảm ngặt trên $[0; +\infty)$, bằng $1$ tại $u = 0$ và dần về $0$ nhưng không bằng $0$. Vậy tập giá trị là $(0; 1]$: giá trị $1$ đạt tại gốc, giá trị $0$ không bao giờ đạt. Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Hàm mất mát $L(w_1, w_2) = (w_1 - 1)^2 + 4(w_2 + 2)^2$. Đường mức $L = 4$ là một elip. Tính độ dài bán trục lớn của elip đó.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Chia hai vế của $(w_1 - 1)^2 + 4(w_2 + 2)^2 = 4$ cho 4:
+
+$$
+\frac{(w_1 - 1)^2}{4} + \frac{(w_2 + 2)^2}{1} = 1 .
+$$
+
+**Bước 2.** Đây là elip tâm $(1, -2)$, bán trục $2$ theo phương $w_1$ và $1$ theo phương $w_2$. Bán trục lớn bằng $2$.
+
+**Nhận xét.** Tâm elip $(1, -2)$ là điểm $L$ nhỏ nhất ($L = 0$); mọi đường mức là elip quanh điểm đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f(x, y) = \dfrac{1}{x^2 + y^2}$. Tìm bán kính của đường mức $f = 4$. Vẽ các đường mức $f = 1, 2, 3, 4$ và nhận xét độ dốc của đồ thị khi tiến về gốc.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Với $c > 0$: $f = c \iff x^2 + y^2 = \dfrac1c$, đường tròn bán kính $\dfrac{1}{\sqrt c}$. Với $c = 4$: bán kính $\dfrac12$.
+
+**Bước 2.** Các mức $1, 2, 3, 4$ cho bán kính $1;\ 0{,}707;\ 0{,}577;\ 0{,}5$. Khoảng cách giữa hai đường liên tiếp: $0{,}293;\ 0{,}130;\ 0{,}077$, nhỏ dần.
+
+**Bước 3.** Đường mức càng gần gốc càng sít nhau: đồ thị dựng đứng dần khi tiến về gốc (thật vậy, $f \to +\infty$ khi $(x, y) \to (0, 0)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Các mặt mức của $g(x, y, z) = x + 2y + 3z$ là các mặt phẳng song song. Tính khoảng cách giữa mặt mức $g = 0$ và mặt mức $g = 14$.
+
+<DapSo gia_tri="sqrt(14)" />
+
+<LoiGiai>
+
+**Bước 1.** Hai mặt phẳng $x + 2y + 3z = 0$ và $x + 2y + 3z = 14$ có cùng vectơ pháp tuyến $n = (1, 2, 3)$, $\lVert n\rVert = \sqrt{14}$.
+
+**Bước 2.** Khoảng cách giữa hai mặt phẳng song song $n \cdot x = c_1$ và $n \cdot x = c_2$ là $\dfrac{\lvert c_2 - c_1\rvert}{\lVert n\rVert} = \dfrac{14}{\sqrt{14}} = \sqrt{14} \approx 3{,}742$.
+
+**Nhận xét.** Mặt mức của hàm tuyến tính cách đều nhau: tăng $g$ thêm một lượng cố định luôn cần đi một quãng như nhau theo hướng $n$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f(x, y) = (x^2 + y^2)\,e^{-(x^2 + y^2)}$. Tìm giá trị lớn nhất của $f$, tập giá trị của $f$ và mô tả các đường mức.
+
+<DapSo gia_tri="1/e" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x^2 + y^2 \in [0; +\infty)$ thì $f = g(u) = u e^{-u}$, hàm một biến.
+
+**Bước 2.** $g'(u) = (1 - u) e^{-u}$: dương trên $[0; 1)$, âm trên $(1; +\infty)$. Vậy $g$ tăng từ $g(0) = 0$ lên $g(1) = \dfrac1e$ rồi giảm về $0$ khi $u \to +\infty$ (vì $u e^{-u} \to 0$).
+
+**Bước 3.** Giá trị lớn nhất $\dfrac1e$ đạt trên đường tròn $x^2 + y^2 = 1$; tập giá trị $\left[0; \dfrac1e\right]$.
+
+**Bước 4.** Đường mức:
+- $c = 0$: chỉ gốc toạ độ;
+- $0 < c < \dfrac1e$: phương trình $u e^{-u} = c$ có đúng hai nghiệm $0 < u_1 < 1 < u_2$, nên đường mức gồm **hai** đường tròn bán kính $\sqrt{u_1}$ và $\sqrt{u_2}$;
+- $c = \dfrac1e$: đường tròn đơn vị;
+- $c < 0$ hoặc $c > \dfrac1e$: rỗng.
+
+Đồ thị có dạng một "miệng núi lửa": vành cao nhất là đường tròn đơn vị, đáy ở gốc.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+Các đề thi hiện có chưa có câu nào kiểm tra riêng bài này; miền xác định và đường mức xuất hiện như bước phụ trong các câu về hàm ẩn, cực trị và tích phân bội.
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm đường mức với lát cắt đứng">
+
+Đường mức $f(x, y) = c$ là tập điểm trong **mặt phẳng $Oxy$**, ứng với lát cắt **ngang** $z = c$. Lát cắt bởi mặt phẳng đứng $y = y_0$ là đồ thị của hàm một biến $x \mapsto f(x, y_0)$, nằm trong mặt phẳng $y = y_0$ của không gian. Hai thứ này dùng cho hai mục đích khác nhau (đọc độ cao và đọc độ dốc theo một trục).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện khi tìm miền xác định">
+
+Phải gom **đủ** các điều kiện: mẫu khác 0, biểu thức dưới căn bậc chẵn không âm, đối số logarit dương, đối số $\arcsin$, $\arccos$ trong $[-1, 1]$… rồi lấy **giao** của chúng. Sai lầm hay gặp là viết $\ge$ cho logarit, hoặc quên rằng một điểm trên đường biên có thể thoả điều kiện này nhưng vi phạm điều kiện kia (như đoạn thẳng $y = x$ trong ví dụ 1).
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc bản đồ đường mức mà không để ý bước mức">
+
+"Đường mức sít nhau thì dốc" chỉ đúng khi các mức cách đều nhau về giá trị. Nếu bản đồ vẽ các mức $1, 10, 100$ thì khoảng cách giữa các đường không phản ánh trực tiếp độ dốc. Luôn đọc giá trị ghi trên đường mức trước khi kết luận.
+
+</SaiLam>

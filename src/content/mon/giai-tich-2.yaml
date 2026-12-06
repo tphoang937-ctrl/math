@@ -1,34 +1,55 @@
+# Lộ trình môn Giải tích hàm nhiều biến (mã học phần 858002). File thuộc nhánh nội dung Giải tích 2.
+# Bám theo mục lục giáo trình chính của chủ dự án (Giáo trình Giải tích hàm nhiều biến, 5 chương),
+# sắp lại để mỗi bài chỉ dùng kiến thức đã học trước nó; chương và bài đi từ dễ tới khó.
+# Đề cương chi tiết (khái niệm, phụ thuộc, minh hoạ, câu thi): docs/mon/giai-tich-2/de-cuong.md
+# Giữ nguyên các id mà môn khác đang tham chiếu:
+#   khong-gian-rn/khong-gian-rn, dao-ham-rieng/vi-phan-gradient, dao-ham-rieng/dao-ham-ham-hop,
+#   dao-ham-rieng/cuc-tri-nhieu-bien, tich-phan-boi/tich-phan-kep.
 ten: Giải tích hàm nhiều biến
 ten_ngan: Giải tích 2
-mo_ta: Giới hạn và đạo hàm của hàm nhiều biến, cực trị, tích phân bội, tích phân đường và mặt.
+mo_ta: Không gian Rⁿ, giới hạn và liên tục, đạo hàm riêng, vi phân, gradient, cực trị và tối ưu, tích phân bội, tích phân đường và tích phân mặt.
 thu_tu: 4
 nhom: giai-tich
 chuong:
   - id: khong-gian-rn
-    ten: Không gian Rⁿ và hàm nhiều biến
+    ten: Không gian Rⁿ, hàm nhiều biến, giới hạn và liên tục
     do_kho: 1
     bai:
-      - { id: khong-gian-rn, ten: Không gian Rⁿ, chuẩn và tập mở, do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
-      - { id: gioi-han-lien-tuc-nhieu-bien, ten: Giới hạn và liên tục của hàm nhiều biến, do_kho: 2, tien_quyet: [giai-tich-2/khong-gian-rn/khong-gian-rn, giai-tich-1/gioi-han/lien-tuc] }
+      - { id: khong-gian-rn, ten: "Không gian Rⁿ: khoảng cách, tập mở và tập đóng", do_kho: 1, tien_quyet: [giai-tich-1/gioi-han/gioi-han-ham-so] }
+      - { id: ham-nhieu-bien, ten: Hàm nhiều biến, đồ thị và đường mức, do_kho: 1, tien_quyet: [giai-tich-2/khong-gian-rn/khong-gian-rn] }
+      - { id: gioi-han-lien-tuc-nhieu-bien, ten: Giới hạn và liên tục của hàm nhiều biến, do_kho: 2, tien_quyet: [giai-tich-2/khong-gian-rn/ham-nhieu-bien, giai-tich-1/gioi-han/lien-tuc] }
   - id: dao-ham-rieng
-    ten: Đạo hàm riêng và vi phân
+    ten: Phép tính vi phân hàm nhiều biến
     do_kho: 2
     bai:
       - { id: dao-ham-rieng, ten: Đạo hàm riêng, do_kho: 1, tien_quyet: [giai-tich-2/khong-gian-rn/gioi-han-lien-tuc-nhieu-bien, giai-tich-1/dao-ham/quy-tac-tinh-dao-ham] }
-      - { id: vi-phan-gradient, ten: Khả vi, vi phân toàn phần và gradient, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-rieng, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d] }
-      - { id: dao-ham-ham-hop, ten: Đạo hàm của hàm hợp và hàm ẩn, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient] }
-      - { id: cuc-tri-nhieu-bien, ten: Cực trị tự do và cực trị có điều kiện, do_kho: 3, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-ham-hop, giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: vi-phan-gradient, ten: Khả vi, vi phân toàn phần và mặt phẳng tiếp xúc, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-rieng, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d] }
+      - { id: dao-ham-theo-huong, ten: Đạo hàm theo hướng và vectơ gradient, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient, dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong] }
+      - { id: dao-ham-ham-hop, ten: Đạo hàm của hàm hợp, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient, dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan] }
+      - { id: ham-an, ten: Hàm ẩn và đạo hàm của hàm ẩn, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-ham-hop, giai-tich-2/dao-ham-rieng/dao-ham-theo-huong, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
+      - { id: dao-ham-cap-cao-taylor, ten: Đạo hàm riêng cấp cao và công thức Taylor, do_kho: 3, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-ham-hop, giai-tich-1/dao-ham/khai-trien-taylor] }
+      - { id: cuc-tri-nhieu-bien, ten: Cực trị tự do của hàm nhiều biến, do_kho: 3, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-cap-cao-taylor, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
+  - id: toi-uu
+    ten: Tối ưu – hướng giảm gradient, cực trị có điều kiện, giá trị lớn nhất và nhỏ nhất
+    do_kho: 2
+    bai:
+      - { id: gradient-descent, ten: Nhập môn phương pháp hướng giảm gradient, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-theo-huong, giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
+      - { id: cuc-tri-co-dieu-kien, ten: Cực trị có điều kiện và phương pháp nhân tử Lagrange, do_kho: 3, tien_quyet: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien, giai-tich-2/dao-ham-rieng/ham-an] }
+      - { id: gtln-gtnn, ten: Giá trị lớn nhất và nhỏ nhất trên miền đóng và bị chặn, do_kho: 3, tien_quyet: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien, giai-tich-1/gioi-han/lien-tuc-tren-doan] }
   - id: tich-phan-boi
     ten: Tích phân bội
     do_kho: 2
     bai:
-      - { id: tich-phan-kep, ten: Tích phân kép, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban, giai-tich-2/khong-gian-rn/khong-gian-rn] }
-      - { id: doi-bien-tich-phan-boi, ten: Đổi biến trong tích phân bội, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-boi/tich-phan-kep, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
-      - { id: tich-phan-boi-ba, ten: Tích phân bội ba, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-boi/doi-bien-tich-phan-boi] }
+      - { id: tich-phan-kep, ten: Tích phân kép và định lý Fubini, do_kho: 2, tien_quyet: [giai-tich-1/tich-phan/dinh-ly-co-ban, giai-tich-2/khong-gian-rn/khong-gian-rn] }
+      - { id: doi-bien-tich-phan-boi, ten: Đổi biến trong tích phân kép và toạ độ cực, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-boi/tich-phan-kep, giai-tich-2/dao-ham-rieng/dao-ham-ham-hop, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
+      - { id: tich-phan-boi-ba, ten: Tích phân bội ba, toạ độ trụ và toạ độ cầu, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-boi/doi-bien-tich-phan-boi] }
+      - { id: ung-dung-tich-phan-boi, ten: Ứng dụng của tích phân bội, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-boi/tich-phan-boi-ba, giai-tich-1/tich-phan/ung-dung-tich-phan] }
   - id: tich-phan-duong-mat
-    ten: Tích phân đường và tích phân mặt
+    ten: Trường vectơ, tích phân đường và tích phân mặt
     do_kho: 3
     bai:
-      - { id: tich-phan-duong, ten: Tích phân đường, do_kho: 2, tien_quyet: [giai-tich-2/tich-phan-boi/tich-phan-kep] }
-      - { id: tich-phan-mat, ten: Tích phân mặt, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-duong-mat/tich-phan-duong, giai-tich-2/tich-phan-boi/tich-phan-boi-ba] }
-      - { id: dinh-ly-green-stokes, ten: Định lý Green, Gauss–Ostrogradsky và Stokes, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-duong-mat/tich-phan-mat] }
+      - { id: truong-vecto, ten: Trường vectơ, divergence và rot, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/dao-ham-theo-huong] }
+      - { id: tich-phan-duong, ten: Tích phân đường loại một và loại hai, do_kho: 2, tien_quyet: [giai-tich-2/tich-phan-duong-mat/truong-vecto, giai-tich-2/tich-phan-boi/tich-phan-kep] }
+      - { id: dinh-ly-green, ten: Công thức Green và tích phân không phụ thuộc đường đi, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-duong-mat/tich-phan-duong, giai-tich-2/tich-phan-boi/doi-bien-tich-phan-boi] }
+      - { id: tich-phan-mat, ten: Tích phân mặt loại một và loại hai, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-duong-mat/tich-phan-duong, giai-tich-2/tich-phan-boi/tich-phan-boi-ba] }
+      - { id: dinh-ly-gauss-stokes, ten: Công thức Gauss–Ostrogradski và công thức Stokes, do_kho: 3, tien_quyet: [giai-tich-2/tich-phan-duong-mat/tich-phan-mat, giai-tich-2/tich-phan-duong-mat/dinh-ly-green] }

@@ -1,0 +1,357 @@
+---
+mo_ta: Điểm và khoảng cách trong Rⁿ, quả cầu mở, điểm trong, điểm biên, tập mở, tập đóng, tập bị chặn và tập compact; dãy điểm hội tụ theo từng toạ độ.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 1, §1. Không gian ℝⁿ (phép toán đại số, hội tụ, tôpô trong ℝⁿ)"
+cap_nhat: 2026-12-06
+---
+
+import TapMoDong from '../../../../components/tuong-tac/giai-tich-2/TapMoDong.astro';
+
+## Trực giác
+
+Trong Giải tích 1, biến số là một điểm trên trục số. Từ môn này trở đi, biến số là một **điểm trong không gian nhiều chiều**: một bộ $n$ số thực $x = (x_1, x_2, \dots, x_n)$. Với người làm dữ liệu, đây là hình ảnh quen thuộc: mỗi dòng của bảng dữ liệu có $n$ cột số là một điểm của $\mathbb R^n$; mô hình học máy có $n$ tham số thì "không gian tham số" là $\mathbb R^n$.
+
+Muốn nói "$x$ tiến tới $a$", ta cần đo **khoảng cách** giữa hai điểm. Cách đo tự nhiên nhất là định lý Pythagore mở rộng: $d(x, a) = \sqrt{(x_1 - a_1)^2 + \dots + (x_n - a_n)^2}$. Khi có khoảng cách, "gần $a$" nghĩa là nằm trong một **quả cầu** tâm $a$ bán kính nhỏ (trong mặt phẳng là hình tròn, trên đường thẳng là khoảng $(a - r, a + r)$).
+
+Hai câu hỏi sẽ quay lại suốt môn học:
+
+- **Một điểm có "chỗ để xê dịch" trong tập hay không?** Điểm $a$ là điểm trong của tập $D$ nếu có một quả cầu nhỏ quanh $a$ nằm trọn trong $D$: đứng tại $a$, đi một chút theo **mọi hướng** vẫn còn ở trong $D$. Đạo hàm riêng, gradient, điểm dừng đều đòi hỏi điểm đang xét là điểm trong.
+- **Tập có chứa "mép" của nó không?** Điểm biên là điểm mà quả cầu nào quanh nó cũng chạm cả bên trong lẫn bên ngoài tập. Tập chứa toàn bộ biên là tập đóng. Hàm liên tục trên tập đóng và bị chặn luôn đạt giá trị lớn nhất, nhỏ nhất (chương Tối ưu), nên tính đóng là điều kiện không thể bỏ.
+
+## Minh hoạ tương tác
+
+Kéo điểm $P$ (hoặc bấm vào nó rồi dùng phím mũi tên) và chỉnh bán kính $r$. Hình tròn quanh $P$ chính là quả cầu $B(P, r)$ trong $\mathbb R^2$: màu xanh khi nó nằm trọn trong tập, màu đỏ khi nó lấn ra ngoài. Biên liền nét thuộc tập, biên nét đứt không thuộc tập.
+
+Thử lần lượt: với hình tròn bỏ tâm, đặt $P$ đúng tại gốc toạ độ, giảm $r$ hết cỡ, và tự hỏi vì sao gốc là điểm biên dù nó không thuộc tập. Với hình chữ nhật nửa mở, tìm một điểm biên thuộc tập và một điểm biên không thuộc tập, rồi bật "Hiện tính chất của tập".
+
+<TapMoDong preset="tron-bo-tam" diem={[0.9, 0.6]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="không gian Rⁿ, chuẩn và khoảng cách">
+
+$\mathbb R^n$ là tập các bộ có thứ tự $x = (x_1, \dots, x_n)$ với $x_i \in \mathbb R$, cùng phép cộng $x + y = (x_1 + y_1, \dots, x_n + y_n)$ và phép nhân với số $\lambda x = (\lambda x_1, \dots, \lambda x_n)$. Với tích vô hướng $\langle x, y\rangle = x_1y_1 + \dots + x_ny_n$, ta định nghĩa
+
+$$
+\lVert x\rVert = \sqrt{\langle x, x\rangle} = \sqrt{x_1^2 + \dots + x_n^2}, \qquad d(x, y) = \lVert x - y\rVert .
+$$
+
+</DinhNghia>
+
+Tích vô hướng và bất đẳng thức Cauchy–Schwarz $\lvert\langle x, y\rangle\rvert \le \lVert x\rVert\,\lVert y\rVert$ đã học ở <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong">Tích vô hướng, độ dài và góc</LienKetBai>.
+
+<TinhChat tieu_de="tính chất của khoảng cách">
+
+Với mọi $x, y, z \in \mathbb R^n$:
+
+1. $d(x, y) \ge 0$, và $d(x, y) = 0 \iff x = y$;
+2. $d(x, y) = d(y, x)$;
+3. $d(x, z) \le d(x, y) + d(y, z)$ (bất đẳng thức tam giác).
+
+Ngoài ra $\lvert x_i - y_i\rvert \le d(x, y) \le \sqrt n\,\max_i \lvert x_i - y_i\rvert$ với mọi $i$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="quả cầu, điểm trong, điểm biên, điểm tụ">
+
+Cho $a \in \mathbb R^n$, $r > 0$ và tập $D \subset \mathbb R^n$.
+
+- Quả cầu mở $B(a, r) = \{x \in \mathbb R^n : d(x, a) < r\}$; quả cầu đóng $\overline B(a, r) = \{x : d(x, a) \le r\}$. Mọi tập chứa một quả cầu mở tâm $a$ gọi là một **lân cận** của $a$.
+- $a$ là **điểm trong** của $D$ nếu tồn tại $r > 0$ sao cho $B(a, r) \subset D$.
+- $a$ là **điểm ngoài** của $D$ nếu tồn tại $r > 0$ sao cho $B(a, r) \cap D = \varnothing$.
+- $a$ là **điểm biên** của $D$ nếu với mọi $r > 0$, quả cầu $B(a, r)$ chứa cả điểm thuộc $D$ lẫn điểm không thuộc $D$. Tập các điểm biên ký hiệu $\partial D$.
+- $a$ là **điểm tụ** của $D$ nếu với mọi $r > 0$, $B(a, r)$ chứa ít nhất một điểm của $D$ khác $a$.
+
+</DinhNghia>
+
+Mỗi điểm của $\mathbb R^n$ thuộc đúng một trong ba loại: điểm trong, điểm ngoài, điểm biên. Điểm biên **có thể thuộc hoặc không thuộc** $D$.
+
+<DinhNghia tieu_de="tập mở, tập đóng, tập bị chặn, tập compact">
+
+- $D$ là **tập mở** nếu mọi điểm của $D$ đều là điểm trong của $D$.
+- $D$ là **tập đóng** nếu $D$ chứa mọi điểm biên của nó: $\partial D \subset D$.
+- $D$ **bị chặn** nếu tồn tại $R > 0$ sao cho $D \subset B(0, R)$.
+- $D$ là **tập compact** nếu $D$ vừa đóng vừa bị chặn.
+
+</DinhNghia>
+
+<DinhLy tieu_de="liên hệ giữa tập mở và tập đóng">
+
+1. $D$ đóng khi và chỉ khi phần bù $\mathbb R^n \setminus D$ mở.
+2. Hợp của một họ bất kỳ các tập mở là tập mở; giao của **hữu hạn** tập mở là tập mở.
+3. $\varnothing$ và $\mathbb R^n$ vừa mở vừa đóng.
+
+</DinhLy>
+
+<DinhNghia tieu_de="dãy điểm hội tụ">
+
+Dãy $x^{(k)} \in \mathbb R^n$ hội tụ về $a$, viết $x^{(k)} \to a$, nếu $d(x^{(k)}, a) \to 0$ khi $k \to \infty$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hội tụ theo từng toạ độ và tiêu chuẩn dãy của tập đóng">
+
+1. $x^{(k)} \to a$ khi và chỉ khi $x_i^{(k)} \to a_i$ với mọi $i = 1, \dots, n$.
+2. $D$ đóng khi và chỉ khi: với mọi dãy $x^{(k)} \in D$ hội tụ về $a$, ta có $a \in D$.
+3. (Bolzano–Weierstrass) Mọi dãy bị chặn trong $\mathbb R^n$ có một dãy con hội tụ. Do đó $D$ compact khi và chỉ khi mọi dãy trong $D$ có dãy con hội tụ về một điểm **thuộc** $D$.
+
+</DinhLy>
+
+Ý 1 suy ra từ bất đẳng thức $\lvert x_i - a_i\rvert \le d(x, a) \le \sqrt n\,\max_i \lvert x_i - a_i\rvert$: vế trái nhỏ thì vế phải nhỏ và ngược lại. Nhờ nó, mọi kết quả về giới hạn dãy số của Giải tích 1 dùng được ngay cho dãy điểm.
+
+Cuối cùng, một tập $D$ gọi là **liên thông đường** nếu hai điểm bất kỳ của $D$ nối được bởi một đường cong liên tục nằm trong $D$. Tập mở và liên thông gọi là **miền**; miền hợp với biên của nó gọi là **miền đóng**.
+
+## Ví dụ
+
+<ViDu tieu_de="chuẩn và khoảng cách trong R³">
+
+Cho $a = (1, -2, 2)$ và $b = (3, 0, 1)$. Tính $\lVert a\rVert$ và $d(a, b)$.
+
+**Lời giải.** $\lVert a\rVert = \sqrt{1 + 4 + 4} = 3$. Ta có $a - b = (-2, -2, 1)$ nên $d(a, b) = \sqrt{4 + 4 + 1} = 3$.
+
+</ViDu>
+
+<ViDu tieu_de="quả cầu mở là tập mở">
+
+Chứng minh $B(a, r)$ là tập mở.
+
+**Lời giải.** Lấy $x \in B(a, r)$, đặt $\rho = r - d(x, a) > 0$. Ta chứng minh $B(x, \rho) \subset B(a, r)$. Với $y \in B(x, \rho)$, bất đẳng thức tam giác cho
+
+$$
+d(y, a) \le d(y, x) + d(x, a) < \rho + d(x, a) = r .
+$$
+
+Vậy $y \in B(a, r)$. Mọi điểm của $B(a, r)$ là điểm trong, nên $B(a, r)$ mở. (Hãy kiểm lại bằng minh hoạ: với hình tròn mở, bán kính lớn nhất để quả cầu quanh $P$ nằm trọn trong tập đúng bằng khoảng cách từ $P$ tới biên.)
+
+</ViDu>
+
+<ViDu tieu_de="phân loại một tập: hình tròn đóng bỏ tâm">
+
+Cho $D = \{(x, y) : 0 < x^2 + y^2 \le 1\}$. Tìm phần trong, biên của $D$; $D$ có mở, đóng, bị chặn, compact không?
+
+**Lời giải.**
+
+- Điểm với $0 < x^2 + y^2 < 1$ là điểm trong: lấy $r$ nhỏ hơn cả khoảng cách tới gốc $\sqrt{x^2+y^2}$ lẫn khoảng cách tới đường tròn đơn vị $1 - \sqrt{x^2+y^2}$.
+- Điểm trên đường tròn $x^2 + y^2 = 1$ là điểm biên: mọi hình tròn quanh nó chứa điểm có $x^2+y^2 < 1$ (thuộc $D$) và điểm có $x^2+y^2 > 1$ (không thuộc $D$).
+- Gốc $O$ là điểm biên: mọi hình tròn $B(O, r)$ chứa $O \notin D$ và chứa điểm $(r/2, 0) \in D$ (khi $r \le 1$; khi $r > 1$ vẫn chứa $(1/2, 0)$).
+- Điểm có $x^2 + y^2 > 1$ là điểm ngoài.
+
+Vậy $\partial D = \{x^2 + y^2 = 1\} \cup \{O\}$. Tập $D$ **không mở** (điểm $(1, 0) \in D$ không phải điểm trong), **không đóng** (điểm biên $O \notin D$), **bị chặn** ($D \subset B(0, 2)$), do đó **không compact**.
+
+</ViDu>
+
+<ViDu tieu_de="giới hạn của dãy điểm">
+
+Tìm giới hạn của dãy $x^{(k)} = \left(\dfrac{1}{k},\ \left(1 + \dfrac1k\right)^k,\ \dfrac{\sin k}{k}\right)$ trong $\mathbb R^3$.
+
+**Lời giải.** Xét từng toạ độ: $\frac1k \to 0$; $(1 + \frac1k)^k \to e$ (giới hạn quen thuộc của Giải tích 1); $\lvert \frac{\sin k}{k}\rvert \le \frac1k \to 0$. Theo định lý hội tụ theo từng toạ độ, $x^{(k)} \to (0, e, 0)$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính khoảng cách giữa hai điểm $a = (1, 2, 3, 4)$ và $b = (2, 0, 3, 2)$ trong $\mathbb R^4$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Hiệu hai điểm: $a - b = (1 - 2,\ 2 - 0,\ 3 - 3,\ 4 - 2) = (-1, 2, 0, 2)$.
+
+**Bước 2.** $d(a, b) = \sqrt{(-1)^2 + 2^2 + 0^2 + 2^2} = \sqrt{9} = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tập nào sau đây là tập mở trong $\mathbb R^2$?
+
+<TracNghiem lua_chon={["{(x, y) : x² + y² ≤ 1}", "{(x, y) : x > 0, y > 0}", "{(x, y) : x ≥ 0}", "{(x, y) : y = x}"]} dung={1} />
+
+<LoiGiai>
+
+**Phương án B đúng.** Với điểm $(x_0, y_0)$ có $x_0 > 0, y_0 > 0$, đặt $r = \min(x_0, y_0)$. Mọi điểm $(x, y)$ trong $B((x_0, y_0), r)$ có $\lvert x - x_0\rvert < r \le x_0$ nên $x > 0$, tương tự $y > 0$. Vậy mọi điểm là điểm trong.
+
+**Các phương án khác sai.** A chứa điểm $(1, 0)$ nằm trên đường tròn, không phải điểm trong. C chứa điểm $(0, 0)$, mọi hình tròn quanh nó có điểm với $x < 0$. D là một đường thẳng: không hình tròn nào nằm trọn trên đường thẳng, nên không điểm nào là điểm trong.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $A = \{(x, y) : 1 < x^2 + y^2 \le 4\}$ (hình vành khăn). Tìm biên $\partial A$ và cho biết $A$ có mở, đóng, compact không.
+
+<LoiGiai>
+
+**Bước 1.** Điểm có $1 < x^2 + y^2 < 4$ là điểm trong (lấy $r$ nhỏ hơn khoảng cách tới cả hai đường tròn). Điểm có $x^2 + y^2 < 1$ hoặc $x^2 + y^2 > 4$ là điểm ngoài.
+
+**Bước 2.** Điểm trên đường tròn $x^2 + y^2 = 1$ hoặc $x^2 + y^2 = 4$ là điểm biên: mọi hình tròn quanh nó chứa điểm ở hai phía của đường tròn. Vậy $\partial A = \{x^2 + y^2 = 1\} \cup \{x^2 + y^2 = 4\}$.
+
+**Bước 3.** $A$ không mở vì điểm $(2, 0) \in A$ là điểm biên, không phải điểm trong. $A$ không đóng vì điểm biên $(1, 0) \notin A$. $A$ bị chặn nhưng không đóng nên không compact.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dãy điểm $x^{(k)} = \left(\dfrac{k}{k + 1},\ 2^{-k},\ \left(1 + \dfrac2k\right)^k\right)$ hội tụ về điểm $(a_1, a_2, a_3)$. Tính $a_3$.
+
+<DapSo gia_tri="e^2" />
+
+<LoiGiai>
+
+**Bước 1.** Xét từng toạ độ (dãy điểm hội tụ khi và chỉ khi từng toạ độ hội tụ): $\frac{k}{k+1} \to 1$ và $2^{-k} \to 0$.
+
+**Bước 2.** $\left(1 + \frac2k\right)^k = \left[\left(1 + \frac{2}{k}\right)^{k/2}\right]^2 \to e^2$.
+
+**Kết luận.** $x^{(k)} \to (1, 0, e^2)$, nên $a_3 = e^2 \approx 7{,}389$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Xét tập $\mathbb Z^2 = \{(m, n) : m, n \in \mathbb Z\}$ các điểm có toạ độ nguyên trong $\mathbb R^2$. Khẳng định nào đúng?
+
+<TracNghiem lua_chon={["Mở và bị chặn", "Đóng, không mở, không bị chặn", "Không mở, không đóng", "Compact"]} dung={1} />
+
+<LoiGiai>
+
+**Không mở.** Quanh điểm $(0, 0)$, hình tròn bán kính $r$ bất kỳ chứa điểm $(r/2, 0) \notin \mathbb Z^2$ khi $r < 2$; vậy không điểm nào là điểm trong.
+
+**Đóng.** Phần bù mở: với điểm $p \notin \mathbb Z^2$, khoảng cách $\delta$ từ $p$ tới điểm nguyên gần nhất dương (trong hình vuông đơn vị chứa $p$ chỉ có 4 điểm nguyên), và $B(p, \delta)$ không chứa điểm nguyên nào. Theo định lý, phần bù mở nên $\mathbb Z^2$ đóng. (Cũng có thể nói: mọi điểm của $\mathbb Z^2$ đều là điểm biên, và biên ấy nằm trong tập.)
+
+**Không bị chặn** vì chứa $(k, 0)$ với mọi $k$. Do đó không compact. Chọn phương án B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh nửa mặt phẳng $H = \{(x, y) : x + y < 1\}$ là tập mở.
+
+<LoiGiai>
+
+**Bước 1.** Lấy $p = (x_0, y_0) \in H$, đặt $r = \dfrac{1 - x_0 - y_0}{\sqrt 2} > 0$. Ta chứng minh $B(p, r) \subset H$.
+
+**Bước 2.** Với $(x, y) \in B(p, r)$, đặt $u = x - x_0$, $v = y - y_0$. Theo Cauchy–Schwarz cho hai vectơ $(1, 1)$ và $(u, v)$:
+
+$$
+u + v \le \sqrt 2\,\sqrt{u^2 + v^2} < \sqrt 2\, r = 1 - x_0 - y_0 .
+$$
+
+**Bước 3.** Suy ra $x + y = x_0 + y_0 + u + v < 1$, tức $(x, y) \in H$. Mọi điểm của $H$ là điểm trong, vậy $H$ mở. (Số $r$ chọn ở bước 1 chính là khoảng cách từ $p$ tới đường thẳng $x + y = 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+a) Chứng minh giao của hai tập mở $U, V$ là tập mở.
+
+b) Chỉ ra rằng giao của **vô hạn** tập mở $B\left(0, \tfrac1k\right)$, $k = 1, 2, \dots$ trong $\mathbb R^2$ không phải tập mở.
+
+<LoiGiai>
+
+**a)** Lấy $x \in U \cap V$. Vì $U$ mở, có $r_1 > 0$ với $B(x, r_1) \subset U$; vì $V$ mở, có $r_2 > 0$ với $B(x, r_2) \subset V$. Đặt $r = \min(r_1, r_2) > 0$ thì $B(x, r) \subset U \cap V$. Vậy $U \cap V$ mở.
+
+**b)** Một điểm $x$ thuộc mọi $B(0, \frac1k)$ khi và chỉ khi $\lVert x\rVert < \frac1k$ với mọi $k$, tức $\lVert x\rVert = 0$. Vậy giao bằng $\{0\}$. Tập một điểm không mở: hình tròn nào quanh $0$ cũng chứa điểm khác $0$. Chỗ hỏng của lập luận câu a) ở đây là $\min$ của vô hạn số $r_k = \frac1k$ không còn dương ($\inf_k r_k = 0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Dùng tiêu chuẩn dãy, chứng minh hình tròn đóng $K = \{(x, y) : x^2 + y^2 \le 1\}$ là tập đóng. Suy ra $K$ compact.
+
+<LoiGiai>
+
+**Bước 1.** Lấy dãy $(x_k, y_k) \in K$ hội tụ về $(a, b)$. Theo định lý hội tụ theo từng toạ độ, $x_k \to a$ và $y_k \to b$.
+
+**Bước 2.** Khi đó $x_k^2 + y_k^2 \to a^2 + b^2$ (giới hạn của tổng, tích). Vì $x_k^2 + y_k^2 \le 1$ với mọi $k$, chuyển qua giới hạn (bất đẳng thức không ngặt được bảo toàn) ta có $a^2 + b^2 \le 1$, tức $(a, b) \in K$.
+
+**Bước 3.** $K$ chứa giới hạn của mọi dãy hội tụ trong nó nên $K$ đóng. Hơn nữa $K \subset B(0, 2)$ nên bị chặn. Vậy $K$ compact.
+
+**Lưu ý.** Lập luận này hỏng với hình tròn mở: dãy $(1 - \frac1k, 0)$ nằm trong $\{x^2 + y^2 < 1\}$ nhưng hội tụ về $(1, 0)$ không thuộc tập. Bất đẳng thức **ngặt** không được bảo toàn qua giới hạn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Từ bất đẳng thức Cauchy–Schwarz, chứng minh bất đẳng thức tam giác $\lVert x + y\rVert \le \lVert x\rVert + \lVert y\rVert$, rồi suy ra $\big\lvert \lVert x\rVert - \lVert y\rVert \big\rvert \le \lVert x - y\rVert$ với mọi $x, y \in \mathbb R^n$.
+
+<LoiGiai>
+
+**Bước 1.** Khai triển: $\lVert x + y\rVert^2 = \langle x + y, x + y\rangle = \lVert x\rVert^2 + 2\langle x, y\rangle + \lVert y\rVert^2$.
+
+**Bước 2.** Theo Cauchy–Schwarz, $\langle x, y\rangle \le \lVert x\rVert\,\lVert y\rVert$, nên $\lVert x + y\rVert^2 \le \lVert x\rVert^2 + 2\lVert x\rVert\lVert y\rVert + \lVert y\rVert^2 = (\lVert x\rVert + \lVert y\rVert)^2$. Lấy căn hai vế (đều không âm) được bất đẳng thức tam giác.
+
+**Bước 3.** Viết $x = (x - y) + y$: $\lVert x\rVert \le \lVert x - y\rVert + \lVert y\rVert$, tức $\lVert x\rVert - \lVert y\rVert \le \lVert x - y\rVert$. Đổi vai trò $x, y$: $\lVert y\rVert - \lVert x\rVert \le \lVert y - x\rVert = \lVert x - y\rVert$. Gộp hai bất đẳng thức được $\big\lvert \lVert x\rVert - \lVert y\rVert\big\rvert \le \lVert x - y\rVert$.
+
+**Ý nghĩa.** Bất đẳng thức cuối nói rằng hàm $x \mapsto \lVert x\rVert$ không bao giờ thay đổi nhiều hơn khoảng cách giữa hai điểm: đây là ví dụ đầu tiên về hàm liên tục trên $\mathbb R^n$ (bài sau).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh: $D$ mở khi và chỉ khi $D$ không chứa điểm biên nào của nó, tức $D \cap \partial D = \varnothing$.
+
+<LoiGiai>
+
+**Chiều thuận.** Giả sử $D$ mở và $a \in D$. Có $r > 0$ với $B(a, r) \subset D$; quả cầu này không chứa điểm nào ngoài $D$, nên $a$ không phải điểm biên. Vậy không điểm nào của $D$ là điểm biên.
+
+**Chiều đảo.** Giả sử $D \cap \partial D = \varnothing$ và lấy $a \in D$. Điểm $a$ không phải điểm ngoài (vì mọi quả cầu tâm $a$ chứa chính $a \in D$) và không phải điểm biên (giả thiết). Mỗi điểm thuộc đúng một trong ba loại, nên $a$ là điểm trong. Vậy $D$ mở.
+
+**Hệ quả.** Kết hợp với định nghĩa tập đóng ($\partial D \subset D$): một tập vừa mở vừa đóng thì $\partial D = \varnothing$; trong $\mathbb R^n$ điều đó chỉ xảy ra với $\varnothing$ và $\mathbb R^n$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+Các đề thi hiện có của học phần chưa có câu nào kiểm tra riêng bài này; kiến thức về điểm trong, tập đóng và bị chặn được dùng trong các câu về giới hạn, cực trị và giá trị lớn nhất nhỏ nhất ở các bài sau.
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="“không mở thì đóng”">
+
+Mở và đóng **không phải** hai khả năng loại trừ nhau. Hình chữ nhật nửa mở và hình tròn đóng bỏ tâm không mở cũng không đóng; $\varnothing$ và $\mathbb R^n$ vừa mở vừa đóng. Muốn kết luận tập đóng, phải kiểm tra nó chứa mọi điểm biên (hoặc phần bù mở), không được suy từ "không mở".
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ điểm biên phải thuộc tập">
+
+Điểm biên được định nghĩa bằng các quả cầu quanh nó, không cần thuộc tập. Gốc toạ độ là điểm biên của $\{0 < x^2 + y^2 < 1\}$ dù không thuộc tập. Ngược lại, điểm thuộc tập chưa chắc là điểm trong (điểm $(1, 0)$ của hình tròn đóng).
+
+</SaiLam>
+
+<SaiLam tieu_de="kiểm tra điểm trong chỉ theo vài hướng">
+
+Điểm $a$ là điểm trong khi có cả một **quả cầu** quanh $a$ nằm trong tập, tức đi theo **mọi hướng** một đoạn đủ ngắn vẫn ở trong tập. Kiểm tra theo hai hướng song song trục toạ độ là chưa đủ: với tập $\{(x, y) : xy = 0\}$ (hai trục toạ độ), từ gốc đi dọc hai trục vẫn ở trong tập nhưng gốc không phải điểm trong.
+
+</SaiLam>
+
+<SaiLam tieu_de="chuyển bất đẳng thức ngặt qua giới hạn">
+
+Nếu $x_k \in D$ và $\lVert x_k\rVert < 1$ với mọi $k$ thì giới hạn chỉ thoả $\lVert a\rVert \le 1$, không phải $< 1$. Đây chính là lý do tập cho bởi bất đẳng thức không ngặt (với hàm liên tục) là tập đóng, còn tập cho bởi bất đẳng thức ngặt là tập mở.
+
+</SaiLam>
