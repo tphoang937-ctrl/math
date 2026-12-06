@@ -1,0 +1,340 @@
+---
+mo_ta: So sánh hai trung bình của hai mẫu độc lập (Independent-Samples T Test) – kiểm định t với phương sai gộp và Welch, kiểm định Levene để chọn hàng; đọc và tự tính bảng Group Statistics và Independent Samples Test.
+thoi_luong: 80
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương V, §1 So sánh hai giá trị trung bình (hai mẫu độc lập), tr. 130–147"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 04 Kiểm định đồng nhất phương sai Levene, Dạng 05 So sánh hai trung bình độc lập; Bài thực hành / Bài 05; Chỉ số / 05, 06, 11"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Phần kiểm định trị trung bình của hai mẫu độc lập (Independent-Samples T-test)"
+cap_nhat: 2026-12-06
+---
+
+import HaiNhom from '../../../../components/tuong-tac/thong-ke/HaiNhom.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Hai nhóm đối tượng **khác nhau** (hai giống lúa trên hai lô ruộng, khách ca ngày và khách ca tối) cho hai trung bình mẫu $\bar x_1$, $\bar x_2$. Hiệu $\bar x_1 - \bar x_2$ dao động vì cả hai mẫu đều ngẫu nhiên, nên sai số chuẩn của hiệu gộp sai số của hai nhóm:
+
+$$
+\mathrm{SE}(\bar x_1 - \bar x_2) = \sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}} .
+$$
+
+Có hai cách ước lượng con số này, và SPSS in cả hai thành hai hàng:
+
+- Nếu tin $\sigma_1 = \sigma_2$, gộp hai mẫu để ước lượng một phương sai chung (hàng **Equal variances assumed**).
+- Nếu không, dùng riêng $S_1^2$, $S_2^2$ (hàng **Equal variances not assumed**, phương pháp Welch).
+
+Kiểm định **Levene** ở đầu bảng quyết định đọc hàng nào.
+
+## Minh hoạ tương tác
+
+**Gộp hay Welch.** Mặc định là năng suất hai giống lúa (A: 18 thửa, $57{,}11 \pm 4{,}85$; B: 20 thửa, $62{,}10 \pm 3{,}54$). Hai đường cong là hai tổng thể, đoạn đậm dưới trục là khoảng tin cậy 95% của từng trung bình. Giảm cỡ mẫu nhóm 1 xuống khoảng 5 và tăng độ lệch chuẩn của nó lên khoảng 12 để thấy $t$ gộp và $t$ Welch tách nhau; kéo hai trung bình lại gần để thấy p-value tăng.
+
+<HaiNhom client:visible n1={18} m1={57.1111} s1={4.84936} n2={20} m2={62.1} s2={3.53777} nhan1="Giống A" nhan2="Giống B" />
+
+**Đọc bảng Independent-Samples T Test.** Thời gian chờ (giây) của khách ca ngày (47 lượt) và ca tối (53 lượt). Bấm vào Sig. của Levene để biết đọc hàng nào, rồi kiểm tra từng ô của hàng đó.
+
+<BangSPSS client:visible mau="independent-t" so_lieu={{ ten: 'Thời gian chờ', nhom1: 'Ca ngày', nhom2: 'Ca tối', n1: 47, m1: 43.83, s1: 21.924, n2: 53, m2: 46.23, s2: 22.121, levene: { F: 0.013, sig: 0.911 } }} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kiểm định t hai mẫu độc lập, phương sai bằng nhau">
+
+Hai mẫu độc lập từ hai tổng thể chuẩn (hoặc $n_1, n_2$ đủ lớn) có $\sigma_1 = \sigma_2$. **Phương sai gộp**
+
+$$
+S_p^2 = \frac{(n_1 - 1)S_1^2 + (n_2 - 1)S_2^2}{n_1 + n_2 - 2}.
+$$
+
+Khi $H_0: \mu_1 = \mu_2$ đúng,
+
+$$
+T = \frac{\bar X_1 - \bar X_2}{S_p\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}} \sim t(n_1 + n_2 - 2).
+$$
+
+</DinhLy>
+
+<DinhLy tieu_de="kiểm định Welch (phương sai không bằng nhau)">
+
+$$
+T = \frac{\bar X_1 - \bar X_2}{\sqrt{\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}}} \approx t(\nu), \qquad \nu = \frac{\left(\frac{S_1^2}{n_1} + \frac{S_2^2}{n_2}\right)^2}{\frac{(S_1^2/n_1)^2}{n_1 - 1} + \frac{(S_2^2/n_2)^2}{n_2 - 1}} .
+$$
+
+$\nu$ (Welch–Satterthwaite) thường không nguyên, nằm giữa $\min(n_1, n_2) - 1$ và $n_1 + n_2 - 2$.
+
+</DinhLy>
+
+<DinhNghia tieu_de="kiểm định Levene">
+
+Kiểm định $H_0: \sigma_1^2 = \sigma_2^2 (= \dots = \sigma_k^2)$. Tính $z_{ij} = \lvert x_{ij} - \bar x_i\rvert$ (độ lệch tuyệt đối khỏi trung bình nhóm) rồi làm ANOVA một nhân tố trên các $z_{ij}$; thống kê $F$ có bậc tự do $(k - 1;\ N - k)$. Cần dữ liệu gốc.
+
+**Quy tắc đọc bảng SPSS:** Sig. Levene $> 0{,}05$ → đọc hàng *Equal variances assumed*; Sig. Levene $\le 0{,}05$ → đọc hàng *Equal variances not assumed*.
+
+</DinhNghia>
+
+<TinhChat tieu_de="các ô của bảng Independent Samples Test">
+
+| Ô | Hàng gộp | Hàng Welch |
+|---|---|---|
+| t | $\dfrac{\bar x_1 - \bar x_2}{S_p\sqrt{1/n_1 + 1/n_2}}$ | $\dfrac{\bar x_1 - \bar x_2}{\sqrt{S_1^2/n_1 + S_2^2/n_2}}$ |
+| df | $n_1 + n_2 - 2$ | $\nu$ |
+| Mean Difference | $\bar x_1 - \bar x_2$ | như hàng gộp |
+| Std. Error Difference | $S_p\sqrt{1/n_1 + 1/n_2}$ | $\sqrt{S_1^2/n_1 + S_2^2/n_2}$ |
+| 95% CI | $\text{MD} \pm t_{0{,}025;\,\mathrm{df}}\cdot\mathrm{SE}$ | như bên trái, với df $= \nu$ |
+
+Mean Difference lấy nhóm thứ nhất (mã nhỏ trong Define Groups) trừ nhóm thứ hai.
+
+</TinhChat>
+
+<LuuY tieu_de="điều kiện áp dụng">
+
+- Hai mẫu **độc lập**: đối tượng khác nhau, không ghép cặp.
+- Mỗi tổng thể (xấp xỉ) chuẩn, hoặc cả hai cỡ mẫu từ khoảng 30 trở lên.
+- Phân phối lệch mạnh và mẫu nhỏ: dùng kiểm định phi tham số Mann–Whitney (bài Kiểm định phi tham số).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Đọc bảng: ca ngày và ca tối">
+
+Bảng ở minh hoạ: ca ngày $n_1 = 47$, $\bar x_1 = 43{,}83$, $S_1 = 21{,}924$; ca tối $n_2 = 53$, $\bar x_2 = 46{,}23$, $S_2 = 22{,}121$. Levene $F = 0{,}013$, Sig. $= 0{,}911$. Hàng gộp: $t = -0{,}543$, df $= 98$, Sig. $= 0{,}588$, MD $= -2{,}397$, SE $= 4{,}414$, CI $(-11{,}155;\ 6{,}362)$. Thời gian chờ trung bình hai ca có như nhau không, mức 5%?
+
+**Bước 1.** $H_0: \mu_1 = \mu_2$; $H_1: \mu_1 \ne \mu_2$.
+
+**Bước 2.** Sig. Levene $= 0{,}911 > 0{,}05$: chưa bác bỏ phương sai bằng nhau → đọc hàng *Equal variances assumed*. Hai cỡ mẫu đều lớn hơn 30.
+
+**Bước 3.** Kiểm tra: $S_p^2 = \frac{46\cdot 21{,}924^2 + 52\cdot 22{,}121^2}{98} = 485{,}27$; $\mathrm{SE} = \sqrt{485{,}27\left(\frac1{47} + \frac1{53}\right)} = 4{,}414$; $t = -2{,}40/4{,}414 = -0{,}544$. Sig. $= 0{,}588 > 0{,}05$; CI chứa 0.
+
+**Bước 4.** Chưa đủ cơ sở bác bỏ $H_0$: ở mức 5%, chưa thấy khác biệt về thời gian chờ trung bình giữa ca ngày và ca tối.
+
+</ViDu>
+
+<ViDu tieu_de="2. Tính tay từ số liệu tóm tắt">
+
+Hai phương pháp dạy: lớp dùng phương pháp mới có 12 học sinh, điểm trung bình $72{,}4$, $S = 8{,}1$; lớp dùng phương pháp cũ có 15 học sinh, $66{,}8$, $S = 7{,}3$. Giả sử điểm có phân phối chuẩn, phương sai bằng nhau. Ở mức 5%, phương pháp mới có cho điểm trung bình **cao hơn** không?
+
+**Bước 1.** $H_0: \mu_1 = \mu_2$; $H_1: \mu_1 > \mu_2$.
+
+**Bước 2.** $S_p^2 = \frac{11\cdot 8{,}1^2 + 14\cdot 7{,}3^2}{25} = \frac{721{,}71 + 746{,}06}{25} = 58{,}711$; $\mathrm{SE} = \sqrt{58{,}711\left(\frac1{12} + \frac1{15}\right)} = 2{,}968$.
+
+**Bước 3.** $t = \frac{72{,}4 - 66{,}8}{2{,}968} = 1{,}887$, df $= 25$; $t_{0{,}05;\,25} = 1{,}708 < 1{,}887$ (p-value một phía $= 0{,}035$).
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, phương pháp mới cho điểm trung bình cao hơn. Nếu câu hỏi là "có khác nhau không" (hai phía) thì p-value $= 0{,}071 > 0{,}05$, chưa bác bỏ.
+
+</ViDu>
+
+<ViDu tieu_de="3. Levene bác bỏ: dùng hàng Welch">
+
+Thời gian xử lý (phút) một hồ sơ: nhân viên có kinh nghiệm $n_1 = 8$, $\bar x_1 = 30{,}2$, $S_1 = 2{,}0$; nhân viên mới $n_2 = 12$, $\bar x_2 = 26{,}5$, $S_2 = 6{,}5$. Giả sử bảng SPSS cho Levene Sig. $= 0{,}012$. Nhóm có kinh nghiệm có xử lý **lâu hơn** không, mức 5%?
+
+**Bước 1.** $H_0: \mu_1 = \mu_2$; $H_1: \mu_1 > \mu_2$. Levene Sig. $= 0{,}012 < 0{,}05$ → đọc hàng Welch (độ lệch chuẩn $2{,}0$ và $6{,}5$ chênh nhau rõ).
+
+**Bước 2.** $\frac{S_1^2}{n_1} = 0{,}5$, $\frac{S_2^2}{n_2} = 3{,}521$; $\mathrm{SE} = \sqrt{4{,}021} = 2{,}005$; $t = 3{,}7/2{,}005 = 1{,}845$.
+
+**Bước 3.** $\nu = \frac{4{,}021^2}{0{,}5^2/7 + 3{,}521^2/11} = \frac{16{,}168}{0{,}0357 + 1{,}127} = 13{,}91$. p-value một phía $\approx 0{,}043 < 0{,}05$.
+
+**Bước 4.** Bác bỏ $H_0$: nhóm có kinh nghiệm xử lý lâu hơn (có thể vì kiểm tra kỹ hơn). Nếu đọc nhầm hàng gộp: $t = 1{,}549$, df $= 18$, p-value một phía $= 0{,}069$, kết luận ngược lại. Chọn hàng theo Levene có thể đổi kết luận.
+
+</ViDu>
+
+<ViDu tieu_de="4. “Nhóm nào lớn hơn” khi không bác bỏ">
+
+Ca sáng ($n = 26$, $37{,}69$; $S = 21{,}782$) và ca chiều ($n = 31$, $37{,}42$; $S = 18{,}433$); Levene Sig. $= 0{,}287$; hàng gộp $t = 0{,}051$, df $= 55$, Sig. $= 0{,}959$. Ca nào có thời gian chờ trung bình lớn hơn?
+
+**Bước 1.** Đọc hàng gộp (Levene $0{,}287 > 0{,}05$).
+
+**Bước 2.** Hai phía: Sig. $= 0{,}959$; một phía theo chiều trung bình mẫu ($\mu_{\text{sáng}} > \mu_{\text{chiều}}$, $t > 0$): $p_1 = 0{,}48$. Cả hai đều lớn hơn 0,05.
+
+**Bước 3.** Kết luận: ở mức 5%, **không** có cơ sở nói ca nào chờ lâu hơn; chênh $0{,}27$ giây nằm gọn trong sai số (CI $-10{,}40$ tới $10{,}94$). Không viết "ca sáng lớn hơn" chỉ vì $37{,}69 > 37{,}42$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hai nhóm độc lập cỡ 18 và 20, đọc hàng *Equal variances assumed*. df bằng bao nhiêu?
+
+<DapSo gia_tri="36" />
+
+<LoiGiai>
+
+**Bước 1.** Hàng phương sai gộp có df $= n_1 + n_2 - 2$ (mất hai bậc tự do do ước lượng hai trung bình).
+
+**Bước 2.** df $= 18 + 20 - 2 = 36$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Bảng Independent Samples Test có Levene Sig. $= 0{,}02$. Đọc kết quả ở đâu?
+
+<TracNghiem lua_chon={["Hàng Equal variances assumed", "Hàng Equal variances not assumed", "Lấy trung bình của hai hàng", "Không dùng được kiểm định t"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Levene kiểm định $H_0: \sigma_1^2 = \sigma_2^2$. Sig. $= 0{,}02 < 0{,}05$: bác bỏ, hai phương sai khác nhau.
+
+**Bước 2.** Không dùng được phương sai gộp; đọc hàng Welch *Equal variances not assumed*.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+$n_1 = 9$, $S_1 = 6$; $n_2 = 16$, $S_2 = 8$. Tính Std. Error Difference của hàng Welch (3 chữ số thập phân).
+
+<DapSo gia_tri="2,828" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{S_1^2}{n_1} = \frac{36}{9} = 4$; $\frac{S_2^2}{n_2} = \frac{64}{16} = 4$.
+
+**Bước 2.** $\mathrm{SE} = \sqrt{4 + 4} = \sqrt 8 = 2{,}828$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Group Statistics: Giống A (nhóm 1), Giống B (nhóm 2). Bảng kiểm định có Mean Difference $= -4{,}98889$, Sig. $= 0{,}001$ (hàng được chọn). Kết luận đúng ở mức 5%:
+
+<TracNghiem lua_chon={["Giống A năng suất cao hơn giống B khoảng 5 đơn vị", "Giống B năng suất cao hơn giống A khoảng 5 đơn vị", "Hai giống như nhau vì Sig. nhỏ", "Không biết giống nào cao hơn vì kiểm định hai phía"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Sig. $= 0{,}001 < 0{,}05$: bác bỏ $H_0: \mu_A = \mu_B$.
+
+**Bước 2.** Mean Difference $= \bar x_A - \bar x_B < 0$ nên trung bình B lớn hơn khoảng 4,99.
+
+**Bước 3.** Khi đã bác bỏ hai phía, chiều khác biệt đọc từ dấu của Mean Difference (p-value một phía theo chiều này còn nhỏ hơn).
+
+**Kết luận.** Phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Nhóm 1: $n_1 = 10$, $\bar x_1 = 25{,}3$, $S_1 = 3{,}2$; nhóm 2: $n_2 = 12$, $\bar x_2 = 22{,}1$, $S_2 = 2{,}9$. Giả sử hai tổng thể chuẩn, phương sai bằng nhau. Tính $t$ (3 chữ số thập phân) và kết luận kiểm định hai phía ở mức 5%.
+
+<DapSo gia_tri="2,459" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $S_p^2 = \frac{9\cdot 3{,}2^2 + 11\cdot 2{,}9^2}{20} = \frac{92{,}16 + 92{,}51}{20} = 9{,}2335$.
+
+**Bước 2.** $\mathrm{SE} = \sqrt{9{,}2335\left(\frac1{10} + \frac1{12}\right)} = \sqrt{1{,}6928} = 1{,}3011$.
+
+**Bước 3.** $t = 3{,}2/1{,}3011 = 2{,}459$, df $= 20$; $t_{0{,}025;\,20} = 2{,}086 < 2{,}459$ (p-value $\approx 0{,}023$).
+
+**Bước 4.** Bác bỏ $H_0$: hai trung bình khác nhau, nhóm 1 cao hơn khoảng 3,2 (CI 95%: $0{,}49$ tới $5{,}91$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Với số liệu ví dụ 3 ($n_1 = 8$, $S_1 = 2{,}0$; $n_2 = 12$, $S_2 = 6{,}5$), tính bậc tự do Welch $\nu$ (2 chữ số thập phân) và giải thích vì sao nó nhỏ hơn $n_1 + n_2 - 2 = 18$.
+
+<DapSo gia_tri="13,91" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $a = S_1^2/n_1 = 4/8 = 0{,}5$; $b = S_2^2/n_2 = 42{,}25/12 = 3{,}5208$.
+
+**Bước 2.** Tử số $(a + b)^2 = 4{,}0208^2 = 16{,}167$; mẫu số $\frac{0{,}5^2}{7} + \frac{3{,}5208^2}{11} = 0{,}0357 + 1{,}1269 = 1{,}1626$.
+
+**Bước 3.** $\nu = 16{,}167/1{,}1626 = 13{,}91$.
+
+**Bước 4.** Sai số chuẩn chủ yếu đến từ nhóm 2 ($b$ lớn gấp 7 lần $a$), nên độ tin cậy của ước lượng SE gần với một mẫu cỡ 12 ($\nu$ gần 11) hơn là cỡ 20.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Tính thống kê Levene (theo trung bình) cho hai nhóm A: 4, 6, 8 và B: 1, 5, 9, 13 (3 chữ số thập phân). Ở mức 5%, có bác bỏ giả thuyết phương sai bằng nhau không? (Cho $F_{0{,}05;\,1;\,5} = 6{,}61$.)
+
+<DapSo gia_tri="3,265" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** Trung bình nhóm: $\bar x_A = 6$, $\bar x_B = 7$. Độ lệch tuyệt đối $z$: A: $2;\ 0;\ 2$; B: $6;\ 2;\ 2;\ 6$.
+
+**Bước 2.** ANOVA trên $z$: $\bar z_A = 4/3$, $\bar z_B = 4$, $\bar z = 20/7$.
+$SSB = 3\left(\frac43 - \frac{20}7\right)^2 + 4\left(4 - \frac{20}7\right)^2 = 6{,}966 + 5{,}224 = 12{,}190$, df $= 1$.
+$SSW = \left[\left(\frac23\right)^2 + \left(\frac43\right)^2 + \left(\frac23\right)^2\right] + 4\cdot 2^2 = 2{,}667 + 16 = 18{,}667$, df $= 5$.
+
+**Bước 3.** $F = \frac{12{,}190/1}{18{,}667/5} = \frac{12{,}190}{3{,}733} = 3{,}265$.
+
+**Bước 4.** $3{,}265 < 6{,}61$ (Sig. $\approx 0{,}13$): chưa bác bỏ phương sai bằng nhau, dù $S_B$ lớn hơn $S_A$ nhiều. Mẫu quá nhỏ nên Levene có lực thấp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Hai nhóm cùng cỡ 20, hàng gộp cho Mean Difference $= 3{,}5$, $t = 2{,}5$. Tìm Std. Error Difference, độ lệch chuẩn gộp $S_p$ (2 chữ số thập phân) và khoảng tin cậy 95% (cho $t_{0{,}025;\,38} = 2{,}024$).
+
+<DapSo gia_tri="4,43" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE} = \text{MD}/t = 3{,}5/2{,}5 = 1{,}4$.
+
+**Bước 2.** $\mathrm{SE} = S_p\sqrt{\frac1{20} + \frac1{20}} = S_p\sqrt{0{,}1}$, nên $S_p = 1{,}4/0{,}3162 = 4{,}43$.
+
+**Bước 3.** CI: $3{,}5 \pm 2{,}024\cdot 1{,}4 = 3{,}5 \pm 2{,}834 = (0{,}67;\ 6{,}33)$; không chứa 0, khớp với $\lvert t\rvert = 2{,}5 > 2{,}024$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đọc Sig. của Levene như kết luận về trung bình">
+
+Levene chỉ trả lời "hai phương sai có bằng nhau không" để chọn hàng. Kết luận về trung bình đọc ở cột Sig. (2-tailed) của hàng đã chọn.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn hàng ngược">
+
+Sig. Levene **lớn** (không bác bỏ phương sai bằng nhau) → hàng trên *assumed*; **nhỏ** → hàng dưới *not assumed*.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận nhóm lớn hơn khi không bác bỏ H₀">
+
+Khi Sig. lớn, chênh lệch trung bình mẫu có thể chỉ là ngẫu nhiên; không được nói nhóm nào lớn hơn (ví dụ 4).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng kiểm định độc lập cho dữ liệu cặp">
+
+Nếu hai cột đo trên cùng đối tượng thì phải dùng kiểm định theo cặp (bài trước).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên dấu của Mean Difference">
+
+Mean Difference $= \bar x_1 - \bar x_2$ theo thứ tự nhóm trong Group Statistics; đọc dấu để biết nhóm nào cao hơn.
+
+</SaiLam>
