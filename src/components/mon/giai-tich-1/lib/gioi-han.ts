@@ -23,7 +23,7 @@ export const CAP_VCB: CapVCB[] = [
   { id: 'sin', label: 'sin x ~ x', alpha: 'sin(x)', beta: 'x', alphaTex: '\\sin x', betaTex: 'x', gioiHanTiSo: 1, tuongDuong: true, note: 'Giới hạn cơ bản sin x / x → 1: gần 0, đồ thị sin x gần như trùng đường y = x.' },
   { id: 'tan', label: 'tan x ~ x', alpha: 'tan(x)', beta: 'x', alphaTex: '\\tan x', betaTex: 'x', gioiHanTiSo: 1, tuongDuong: true, note: 'tan x / x = (sin x / x) · (1 / cos x) → 1 · 1.' },
   { id: '1-cos', label: '1 − cos x ~ x²/2', alpha: '1 - cos(x)', beta: 'x^2/2', alphaTex: '1-\\cos x', betaTex: '\\tfrac{x^2}{2}', gioiHanTiSo: 1, tuongDuong: true, note: '1 − cos x = 2 sin²(x/2) ~ 2 (x/2)² = x²/2: vô cùng bé bậc hai.' },
-  { id: '1-cos-sai', label: '1 − cos x so với x² (không tương đương)', alpha: '1 - cos(x)', beta: 'x^2', alphaTex: '1-\\cos x', betaTex: 'x^2', gioiHanTiSo: 0.5, tuongDuong: false, note: 'Cùng bậc (tỉ số → 1/2 ≠ 0) nhưng không tương đương: thay 1 − cos x bằng x² sẽ sai hệ số.' },
+  { id: '1-cos-sai', label: '1 − cos x so với x² (sai)', alpha: '1 - cos(x)', beta: 'x^2', alphaTex: '1-\\cos x', betaTex: 'x^2', gioiHanTiSo: 0.5, tuongDuong: false, note: 'Cùng bậc (tỉ số → 1/2 ≠ 0) nhưng tỉ số không về 1: thay 1 − cos x bằng x² sẽ sai hệ số, đúng phải là x²/2.' },
   { id: 'ln', label: 'ln(1 + x) ~ x', alpha: 'ln(1 + x)', beta: 'x', alphaTex: '\\ln(1+x)', betaTex: 'x', gioiHanTiSo: 1, tuongDuong: true, note: 'Từ (1 + x)^(1/x) → e: ln(1 + x)/x = ln (1 + x)^(1/x) → ln e = 1.' },
   { id: 'exp', label: 'eˣ − 1 ~ x', alpha: 'exp(x) - 1', beta: 'x', alphaTex: 'e^x-1', betaTex: 'x', gioiHanTiSo: 1, tuongDuong: true, note: 'Đặt t = eˣ − 1 thì x = ln(1 + t) ~ t.' },
   { id: 'arctan', label: 'arctan x ~ x', alpha: 'atan(x)', beta: 'x', alphaTex: '\\arctan x', betaTex: 'x', gioiHanTiSo: 1, tuongDuong: true, note: 'Đặt t = arctan x thì x = tan t ~ t.' },
@@ -197,3 +197,22 @@ export function chiaDoi(f: (x: number) => number, a: number, b: number, n: numbe
   }
   return out;
 }
+
+export interface ChiaDoiMau {
+  id: string;
+  label: string;
+  f: string;
+  a: number;
+  b: number;
+  /** nghiệm đúng (để so sánh) */
+  nghiem: number;
+  note: string;
+}
+
+export const CHIA_DOI_MAU: ChiaDoiMau[] = [
+  { id: 'can-2', label: 'x² − 2 trên [1; 2]', f: 'x^2 - 2', a: 1, b: 2, nghiem: Math.SQRT2, note: 'Nghiệm dương là √2 ≈ 1,414214. Mỗi bước, độ dài đoạn chứa nghiệm giảm một nửa.' },
+  { id: 'cos', label: 'cos x − x trên [0; 1]', f: 'cos(x) - x', a: 0, b: 1, nghiem: 0.7390851332151607, note: 'Phương trình cos x = x không giải được bằng công thức, nhưng định lý giá trị trung gian bảo đảm có nghiệm trong (0; 1).' },
+  { id: 'bac-3', label: 'x³ − x − 1 trên [1; 2]', f: 'x^3 - x - 1', a: 1, b: 2, nghiem: 1.3247179572447458, note: 'f(1) = −1 < 0 < 5 = f(2). Nghiệm là "số dẻo" ≈ 1,324718.' },
+  { id: 'gk26', label: '4x⁴ + 5x − 3 trên [0; 1] (đề giữa kỳ 2026–2027, m = 0)', f: '4*x^4 + 5*x - 3', a: 0, b: 1, nghiem: 0.5346376009253879, note: 'f(0) = −3 < 0 < 6 = f(1). Với m bất kỳ, hệ số (m⁴ + 2)² > 0 vẫn giữ f(0) = −3 < 0 < f(1).' },
+  { id: 'exp', label: 'eˣ − 3 trên [0; 2]', f: 'exp(x) - 3', a: 0, b: 2, nghiem: Math.log(3), note: 'Nghiệm là ln 3 ≈ 1,098612.' },
+];
