@@ -55,14 +55,14 @@ test.describe('nút lời giải', () => {
     const bt = page.locator('section.bai-tap#bt-1');
     const nut = bt.locator('summary');
     await expect(nut).toHaveAttribute('aria-expanded', 'false');
-    await expect(nut).toHaveText('Hiện lời giải');
+    await expect(nut).toHaveText('Hiện lời giải', { useInnerText: true });
     const hop = (await nut.boundingBox())!;
     expect(hop.height).toBeGreaterThanOrEqual(44);
 
     await nut.focus();
     await page.keyboard.press('Enter');
     await expect(nut).toHaveAttribute('aria-expanded', 'true');
-    await expect(nut).toHaveText('Ẩn lời giải');
+    await expect(nut).toHaveText('Ẩn lời giải', { useInnerText: true });
     await expect(bt.locator('.than-loi-giai')).toBeVisible();
     // focus nhìn thấy: vòng ≥ 2px khi điều khiển bằng bàn phím
     const vong = await nut.evaluate((e) => parseFloat(getComputedStyle(e).outlineWidth));

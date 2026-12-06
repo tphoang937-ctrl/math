@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { getEntry, render } from 'astro:content';
 import { loadCurriculum, neighbours, dependents, type LessonNode } from '../../lib/curriculum';
-import { lessonHref, subjectHref, href } from '../../lib/url';
+import { lessonHref, subjectHref } from '../../lib/url';
 import { TEN_DO_KHO, MUC_BAI_HOC } from '../../lib/levels';
 import { mdxComponents } from '../../components/mdx';
 import NguonThamKhao from '../../components/bai-hoc/NguonThamKhao.astro';
@@ -30,36 +30,52 @@ const prereqs = lesson.prereqs.map((p) => byId.get(p)!).filter(Boolean);
 const after = dependents(lessons, lesson.id);
 ---
 <Base title={lesson.title} description={entry?.data.mo_ta}>
-  <p class="vun-banh">
-    <a href={href()}>Lộ trình</a> / <a href={subjectHref(subject.id)}>{subject.data.ten}</a> / {lesson.chapterName}
-  </p>
   <div class="bo-cuc-bai">
   {entry && <MucLuc muc={mucLuc} bai={lesson.id} thucChien={cauThucChien} coNguon />}
   <article>
-    <h1>{lesson.title}</h1>
-    <div class="thong-tin-bai">
-      <span>Độ khó: {TEN_DO_KHO[lesson.level]}</span>
-      {entry && <span>Thời lượng: khoảng {entry.data.thoi_luong} phút</span>}
-      {entry && <span>Cập nhật: {entry.data.cap_nhat.toISOString().slice(0, 10)}</span>}
-      <span data-trang-thai-bai={lesson.id} hidden></span>
-    </div>
-    {prereqs.length > 0 && (
-      <div class="tien-quyet">
-        <strong>Cần học trước:</strong>
-        <ul>
-          {prereqs.map((p) => (
-            <li><a href={lessonHref(p.id)} class={p.written ? 'lk-bai' : 'lk-bai chua-co'}>{p.title}</a>{p.subject !== lesson.subject && <span class="nhan">{p.subjectName}</span>} <span data-trang-thai-bai={p.id} hidden></span></li>
-          ))}
-        </ul>
+    <header class="dau-bai">
+      <div class="dau-bai-tren">
+        <p class="vun-banh">
+          <a href={subjectHref(subject.id)}>{subject.data.ten}</a><span class="ngan" aria-hidden="true">›</span><span>{lesson.chapterName}</span>
+        </p>
+        <nav class="dieu-huong-nhanh" aria-label="Bài trước và bài sau">
+          {prev ? <a href={lessonHref(prev.id)} title={prev.title}><span aria-hidden="true">‹</span> Bài trước<span class="an-chu">: {prev.title}</span></a> : <span class="trong" aria-hidden="true"></span>}
+          {next && <a href={lessonHref(next.id)} title={next.title}>Bài sau<span class="an-chu">: {next.title}</span> <span aria-hidden="true">›</span></a>}
+        </nav>
       </div>
-    )}
+      <h1>{lesson.title}</h1>
+      {entry?.data.mo_ta && <p class="mo-ta-bai">{entry.data.mo_ta}</p>}
+      <ul class="thong-tin-bai" aria-label="Thông tin bài">
+        <li class="do-kho" title="Độ khó của bài trong lộ trình">
+          <svg viewBox="0 0 16 16" aria-hidden="true">{[0, 1, 2].map((i) => <rect x={2 + i * 4.5} y={10 - i * 3} width="3" height={4 + i * 3} rx="1" fill={i < lesson.level ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1" />)}</svg>
+          Độ khó: {TEN_DO_KHO[lesson.level]}
+        </li>
+        {entry && (
+          <li class="thoi-luong" title="Thời gian học ước lượng">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.2" /><path d="M8 4.6V8l2.3 1.5" /></svg>
+            Khoảng {entry.data.thoi_luong} phút
+          </li>
+        )}
+        {entry && <li class="cap-nhat">Cập nhật {entry.data.cap_nhat.toISOString().slice(0, 10).split('-').reverse().join('/')}</li>}
+        <li class="trang-thai"><span data-trang-thai-bai={lesson.id} hidden></span></li>
+      </ul>
+      {prereqs.length > 0 && (
+        <div class="tien-quyet">
+          <strong>Cần học trước:</strong>
+          <ul>
+            {prereqs.map((p) => (
+              <li><a href={lessonHref(p.id)} class={p.written ? 'lk-bai' : 'lk-bai chua-co'}>{p.title}</a>{p.subject !== lesson.subject && <span class="nhan">{p.subjectName}</span>} <span data-trang-thai-bai={p.id} hidden></span></li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </header>
 
     {Content && entry ? (
       <>
         <Content components={mdxComponents} />
         <h2 id={ID_NGUON}>Nguồn tham khảo</h2>
         <NguonThamKhao nguon={entry.data.nguon} />
-        <LessonStatus client:load lessonId={lesson.id} />
       </>
     ) : (
       <div class="khung-rong">
@@ -69,13 +85,16 @@ const after = dependents(lessons, lesson.id);
       </div>
     )}
 
-    {after.length > 0 && (
-      <p class="tien-quyet"><strong>Bài này mở đường cho:</strong> {after.map((a, i) => <>{i > 0 && ', '}<a href={lessonHref(a.id)}>{a.title}</a></>)}</p>
-    )}
-    <nav class="dieu-huong-bai" aria-label="Bài trước và bài sau">
-      {prev ? <a href={lessonHref(prev.id)}>← {prev.title}</a> : <span></span>}
-      {next && <a href={lessonHref(next.id)}>{next.title} →</a>}
-    </nav>
+    <footer class="cuoi-bai">
+      {entry && <LessonStatus client:load lessonId={lesson.id} />}
+      {after.length > 0 && (
+        <p class="mo-duong"><strong>Bài này mở đường cho:</strong> {after.map((a, i) => <>{i > 0 && ', '}<a href={lessonHref(a.id)}>{a.title}</a></>)}</p>
+      )}
+      <nav class="dieu-huong-bai" aria-label="Chuyển bài">
+        {prev && <a class="truoc" href={lessonHref(prev.id)}><span class="huong">‹ Bài trước</span><span class="ten">{prev.title}</span></a>}
+        {next && <a class="sau" href={lessonHref(next.id)}><span class="huong">Bài sau ›</span><span class="ten">{next.title}</span></a>}
+      </nav>
+    </footer>
   </article>
   </div>
   <TienDoClient />

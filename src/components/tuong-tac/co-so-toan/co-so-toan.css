@@ -6,7 +6,7 @@
 .cst-goi-y { display: flex; flex-wrap: wrap; gap: 6px; }
 .cst-goi-y button, .cst-nut { font: inherit; font-size: 0.85rem; font-family: ui-monospace, monospace; padding: 2px 8px; border: 1px solid var(--vien); border-radius: 6px; background: var(--nen); color: inherit; cursor: pointer; }
 .cst-goi-y button:hover, .cst-nut:hover { border-color: var(--chinh); }
-.cst-nut[aria-pressed='true'] { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-nut[aria-pressed='true'] { background: var(--chinh); border-color: var(--chinh); color: var(--tren-chinh); }
 .cst-loi { color: var(--xau); font-weight: 600; }
 .cst-tot { color: var(--tot); font-weight: 600; }
 .cst-cuon { overflow-x: auto; max-width: 100%; }
@@ -18,7 +18,7 @@
 .cst-bang td.cst-0 { color: var(--chu-nhat); }
 .cst-truc { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; padding: 6px 0; }
 .cst-diem { min-width: 2.2em; padding: 3px 4px; text-align: center; font-size: 0.85rem; border: 1px solid var(--vien); border-radius: 999px; background: var(--nen); color: var(--chu-nhat); font-variant-numeric: tabular-nums; }
-.cst-diem.cst-dung { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-diem.cst-dung { background: var(--chinh); border-color: var(--chinh); color: var(--tren-chinh); }
 .cst-diem.cst-nhan, .cst-o.cst-nhan { outline: 3px solid var(--phu); outline-offset: 1px; }
 .cst-luoi { border-collapse: separate; border-spacing: 3px; margin: 0 auto; font-size: 0.8rem; }
 .cst-luoi th { font-weight: 500; color: var(--chu-nhat); padding: 0 4px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -27,7 +27,7 @@
 .cst-dau { text-align: center; font-weight: 700; }
 .cst-the { padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; font-variant-numeric: tabular-nums; border: 1px solid var(--vien); }
 .cst-the.cst-dung { color: var(--tot); border-color: color-mix(in srgb, var(--tot) 40%, transparent); }
-.cst-the.cst-sai { color: #fff; background: var(--xau); border-color: var(--xau); font-weight: 700; }
+.cst-the.cst-sai { color: var(--tren-chinh); background: var(--xau); border-color: var(--xau); font-weight: 700; }
 .cst-domino-hang { width: 100%; max-width: 560px; display: block; margin: 0 auto; }
 .cst-domino rect { fill: var(--nen-hop); stroke: var(--chu); stroke-width: 1.5; }
 .cst-domino { transition: transform 0.25s ease-in; }
@@ -52,14 +52,14 @@
 .cst-ten-chon { font-weight: 600; min-width: 4.5em; }
 .cst-luoi-tich td.cst-o-cap { min-width: 44px; height: 34px; padding: 0 4px; text-align: center; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); }
 .cst-luoi-tich td.cst-o-cap.cst-nhat { background: color-mix(in srgb, var(--chinh) 10%, var(--nen)); }
-.cst-luoi-tich td.cst-o-cap.cst-dung { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-luoi-tich td.cst-o-cap.cst-dung { background: var(--chinh); border-color: var(--chinh); color: var(--tren-chinh); }
 .cst-cap-chu { font-size: 0.75rem; white-space: nowrap; }
 .cst-luoi-tich th.cst-chon, .cst-bang tr.cst-chon td { background: color-mix(in srgb, var(--phu) 22%, transparent); font-weight: 700; }
 .cst-bang-cao { max-height: 360px; overflow-y: auto; }
 .cst-qh-khung { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; align-items: center; }
 .cst-ma-tran-qh td { padding: 0; }
 .cst-o-qh { width: 34px; height: 34px; font: inherit; font-size: 0.85rem; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: var(--chu-nhat); cursor: pointer; }
-.cst-o-qh.cst-dung { background: var(--chinh); border-color: var(--chinh); color: #fff; }
+.cst-o-qh.cst-dung { background: var(--chinh); border-color: var(--chinh); color: var(--tren-chinh); }
 .cst-o-qh.cst-vi-pham { outline: 3px solid var(--xau); outline-offset: 1px; }
 .cst-do-thi-qh { width: 220px; max-width: 100%; }
 .cst-cung { fill: none; stroke: var(--chinh); stroke-width: 1.6; }
@@ -80,7 +80,7 @@
 .cst-dinh rect { fill: var(--nen); stroke: var(--chu); stroke-width: 1.5; }
 .cst-dinh text { font-size: 12px; text-anchor: middle; fill: var(--chu); pointer-events: none; }
 .cst-dinh.cst-chon rect { fill: var(--chinh); stroke: var(--chinh); }
-.cst-dinh.cst-chon text { fill: #fff; font-weight: 700; }
+.cst-dinh.cst-chon text { fill: var(--tren-chinh); font-weight: 700; }
 .cst-dinh.cst-chan-tren rect { stroke: var(--tot); stroke-width: 3.5; }
 .cst-dinh.cst-chan-duoi rect { stroke: var(--phu); stroke-width: 3.5; }
 .cst-dinh.cst-chan-tren.cst-chan-duoi rect { stroke-dasharray: 5 3; }
@@ -97,7 +97,7 @@
 .cst-cantor th.cst-cantor-cot { font-size: 0.7rem; font-weight: 400; color: var(--chu-nhat); }
 .cst-cantor td.cst-cantor-dau { text-align: right; white-space: nowrap; padding-right: 0; color: var(--chu-nhat); }
 .cst-cantor td.cst-cheo { border: 1px dashed var(--chinh); border-radius: 4px; }
-.cst-cantor td.cst-cheo.cst-dung { background: var(--chinh); border-style: solid; color: #fff; font-weight: 700; }
+.cst-cantor td.cst-cheo.cst-dung { background: var(--chinh); border-style: solid; color: var(--tren-chinh); font-weight: 700; }
 .cst-cantor tr.cst-chon td { background: color-mix(in srgb, var(--phu) 12%, transparent); }
 .cst-cantor tr.cst-cantor-y { border-top: 2px solid var(--chu); }
 .cst-cantor tr.cst-cantor-y th { font-weight: 700; }
@@ -105,7 +105,7 @@
 .cst-cantor td.cst-chua { color: var(--chu-nhat); }
 .cst-cantor td.cst-khac { outline: 3px solid var(--phu); outline-offset: -1px; border-radius: 4px; }
 .cst-cantor .cst-nut { padding: 0 5px; color: var(--chu); }
-.cst-cantor .cst-nut[aria-pressed='true'] { color: #fff; }
+.cst-cantor .cst-nut[aria-pressed='true'] { color: var(--tren-chinh); }
 /* DemHuuTi */
 .cst-zigzag { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
 .cst-o-pq { fill: var(--nen); stroke: var(--vien); }
@@ -113,7 +113,7 @@
 .cst-o-pq.cst-bo { fill: color-mix(in srgb, var(--chu-nhat) 18%, var(--nen)); }
 .cst-chu-pq text { font-size: 12px; text-anchor: middle; fill: var(--chu); paint-order: stroke; stroke: var(--nen); stroke-width: 3px; }
 .cst-chu-pq.cst-xa text { fill: var(--chu-nhat); }
-.cst-chu-pq.cst-dung text { fill: #fff; font-weight: 700; stroke: var(--chinh); }
+.cst-chu-pq.cst-dung text { fill: var(--tren-chinh); font-weight: 700; stroke: var(--chinh); }
 .cst-chu-pq.cst-bo text { fill: var(--chu-nhat); text-decoration: line-through; stroke: none; }
 .cst-chu-pq text.cst-stt { font-size: 9px; text-anchor: start; font-weight: 400; }
 .cst-duong-zigzag { fill: none; stroke: var(--phu); stroke-width: 2.5; stroke-linejoin: round; opacity: 0.85; }

@@ -5,8 +5,8 @@
 .xs-tex .katex { font-size: 1.05em; }
 .xs-luoi { display: grid; gap: 3px; max-width: 420px; margin: 0 auto; }
 .xs-o { aspect-ratio: 1; border: 1px solid var(--vien); border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; background: var(--nen); color: var(--chu-nhat); }
-.xs-o.xs-chon { background: var(--chinh); color: #fff; border-color: var(--chinh); }
-.xs-o.xs-chon-2 { background: var(--phu); color: #fff; border-color: var(--phu); }
+.xs-o.xs-chon { background: var(--chinh); color: var(--tren-chinh); border-color: var(--chinh); }
+.xs-o.xs-chon-2 { background: var(--phu); color: var(--tren-chinh); border-color: var(--phu); }
 .xs-o.xs-mo { opacity: 0.25; }
 .xs-hang { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .xs-bang { border-collapse: collapse; margin: 6px 0; font-size: 0.9rem; }
