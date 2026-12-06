@@ -1,0 +1,352 @@
+---
+mo_ta: Hàm khả vi là hàm xấp xỉ được bằng một ánh xạ tuyến tính; vi phân toàn phần, vectơ gradient, mặt phẳng tiếp xúc, điều kiện cần và điều kiện đủ để khả vi, ma trận Jacobi.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2, §2. Sự khả vi và vi phân (sự khả vi, vectơ gradient; vi phân hàm nhiều biến)"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 14, mục 14.4 Tangent Planes and Linear Approximations (đối chiếu ví dụ xấp xỉ tuyến tính)"
+cap_nhat: 2026-12-06
+---
+
+import MatPhangTiepXuc from '../../../../components/tuong-tac/giai-tich-2/MatPhangTiepXuc.astro';
+
+## Trực giác
+
+Với hàm một biến, có đạo hàm tại $a$ nghĩa là: phóng to đồ thị quanh $a$ đủ lớn thì nó trông như một **đường thẳng**. Với hàm hai biến, ta muốn: phóng to mặt $z = f(x, y)$ quanh một điểm thì nó trông như một **mặt phẳng**. Hàm có tính chất đó gọi là **khả vi**, và mặt phẳng đó là **mặt phẳng tiếp xúc**.
+
+Bài trước cho thấy hai đạo hàm riêng chỉ kiểm tra hai hướng song song trục. Một mặt có thể "phẳng" theo hai hướng đó mà vẫn có nếp gấp theo hướng chéo (như $\sqrt{\lvert xy\rvert}$). Khả vi đòi hỏi mặt phẳng xấp xỉ tốt **theo mọi hướng cùng lúc**: sai số phải nhỏ hơn hẳn khoảng cách tới điểm tiếp xúc.
+
+Theo ngôn ngữ Đại số tuyến tính: gần một điểm, hàm khả vi hành xử như một **ánh xạ tuyến tính** cộng một hằng số. Ánh xạ tuyến tính đó là vi phân $df$, được biểu diễn bởi vectơ gradient (hàm giá trị thực) hoặc ma trận Jacobi (hàm giá trị vectơ). Đây là ý tưởng mà mọi thư viện học sâu dựa vào: tuyến tính hoá từng lớp rồi nhân các ma trận Jacobi.
+
+## Minh hoạ tương tác
+
+Kéo thanh $\rho$ về phía nhỏ: cửa sổ nhìn thu hẹp quanh $P$ nhưng được phóng to cho vừa khung. Theo dõi tỉ số $\max \lvert f - L\rvert / \rho$ ở bảng kết quả. Với $x^2 + y^2$, $\sin x\cos y$, $x^2 - y^2$, tỉ số dần về 0 và mặt cong hoà vào mặt phẳng cam. Với $\dfrac{xy}{\sqrt{x^2 + y^2}}$ tại gốc, cả hai đạo hàm riêng đều bằng 0, "mặt phẳng ứng viên" là $z = 0$, nhưng tỉ số đứng yên ở $0{,}5$ và nếp gấp không bao giờ biến mất.
+
+<MatPhangTiepXuc preset="paraboloid" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hàm khả vi và vi phân toàn phần">
+
+Cho $f$ xác định trong một lân cận của $(x_0, y_0)$. Hàm $f$ gọi là **khả vi** tại $(x_0, y_0)$ nếu tồn tại hai hằng số $A, B$ sao cho
+
+$$
+f(x_0 + h, y_0 + k) - f(x_0, y_0) = A h + B k + \varepsilon(h, k)\sqrt{h^2 + k^2}, \qquad \varepsilon(h, k) \to 0 \text{ khi } (h, k) \to (0, 0).
+$$
+
+Khi đó biểu thức tuyến tính $df(x_0, y_0) = A\,dx + B\,dy$ (với $dx = h$, $dy = k$) gọi là **vi phân toàn phần** của $f$ tại $(x_0, y_0)$.
+
+</DinhNghia>
+
+Điều kiện trên tương đương với
+
+$$
+\lim_{(h, k) \to (0, 0)} \frac{f(x_0 + h, y_0 + k) - f(x_0, y_0) - Ah - Bk}{\sqrt{h^2 + k^2}} = 0 .
+$$
+
+<DinhLy tieu_de="điều kiện cần">
+
+Nếu $f$ khả vi tại $(x_0, y_0)$ thì:
+
+1. $f$ liên tục tại $(x_0, y_0)$;
+2. $f$ có các đạo hàm riêng tại đó và $A = f_x(x_0, y_0)$, $B = f_y(x_0, y_0)$. Do đó $df = f_x\,dx + f_y\,dy$.
+
+</DinhLy>
+
+*Chứng minh ý 2.* Cho $k = 0$ trong định nghĩa: $\dfrac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} = A + \varepsilon(h, 0)\dfrac{\lvert h\rvert}{h} \to A$. Tương tự cho $B$.
+
+<DinhNghia tieu_de="vectơ gradient">
+
+Nếu $f$ có các đạo hàm riêng tại $a \in \mathbb R^n$, vectơ $\nabla f(a) = \big(f_{x_1}(a), \dots, f_{x_n}(a)\big)$ gọi là **gradient** của $f$ tại $a$ (còn viết $\operatorname{grad} f(a)$). Khi $f$ khả vi: $df(a)(h) = \nabla f(a)\cdot h$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ">
+
+Nếu các đạo hàm riêng $f_x, f_y$ tồn tại trong một lân cận của $(x_0, y_0)$ và **liên tục** tại $(x_0, y_0)$ thì $f$ khả vi tại $(x_0, y_0)$. Đặc biệt, các hàm sơ cấp khả vi tại mọi điểm **trong** của miền xác định mà tại đó các đạo hàm riêng (tính bằng công thức) liên tục.
+
+</DinhLy>
+
+Điều kiện đủ không phải điều kiện cần: có hàm khả vi mà đạo hàm riêng không liên tục (bài tập 9).
+
+<DinhNghia tieu_de="mặt phẳng tiếp xúc và xấp xỉ tuyến tính">
+
+Nếu $f$ khả vi tại $(x_0, y_0)$, $z_0 = f(x_0, y_0)$, thì mặt phẳng
+
+$$
+z - z_0 = f_x(x_0, y_0)(x - x_0) + f_y(x_0, y_0)(y - y_0)
+$$
+
+gọi là **mặt phẳng tiếp xúc** của đồ thị tại $(x_0, y_0, z_0)$; vectơ pháp tuyến của nó là $\vec n = (f_x, f_y, -1)$. Với $h, k$ nhỏ, ta có **xấp xỉ tuyến tính**
+
+$$
+f(x_0 + h, y_0 + k) \approx f(x_0, y_0) + f_x(x_0, y_0)\,h + f_y(x_0, y_0)\,k .
+$$
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hàm vectơ và ma trận Jacobi">
+
+Ánh xạ $F = (F_1, \dots, F_m) : D \subset \mathbb R^n \to \mathbb R^m$ khả vi tại $a$ nếu mỗi thành phần $F_i$ khả vi tại $a$. Vi phân $dF(a)$ là ánh xạ tuyến tính $\mathbb R^n \to \mathbb R^m$ có ma trận là **ma trận Jacobi**
+
+$$
+J_F(a) = \left[\frac{\partial F_i}{\partial x_j}(a)\right]_{m \times n}, \qquad F(a + h) \approx F(a) + J_F(a)\,h .
+$$
+
+Khi $m = n$, định thức $\det J_F$ gọi là **Jacobian**.
+
+</DinhNghia>
+
+Ma trận của ánh xạ tuyến tính đã gặp ở <LienKetBai id="dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d">Ánh xạ tuyến tính và ma trận trong mặt phẳng</LienKetBai>: ở đây ma trận đó thay đổi theo điểm $a$.
+
+## Ví dụ
+
+<ViDu tieu_de="vi phân toàn phần">
+
+Tính $df(1, 2)$ với $f(x, y) = x^2 y + y^3$.
+
+**Lời giải.** $f_x = 2xy$, $f_y = x^2 + 3y^2$ liên tục khắp nơi, nên $f$ khả vi. Tại $(1, 2)$: $f_x = 4$, $f_y = 13$. Vậy $df(1, 2) = 4\,dx + 13\,dy$.
+
+</ViDu>
+
+<ViDu tieu_de="tính gần đúng bằng vi phân">
+
+Tính gần đúng $\sqrt{(3{,}02)^2 + (3{,}97)^2}$.
+
+**Lời giải.** Xét $f(x, y) = \sqrt{x^2 + y^2}$ tại $(3, 4)$: $f = 5$, $f_x = \frac{x}{f} = \frac35$, $f_y = \frac45$. Với $h = 0{,}02$, $k = -0{,}03$:
+
+$$
+f(3{,}02;\ 3{,}97) \approx 5 + \tfrac35\cdot0{,}02 + \tfrac45\cdot(-0{,}03) = 5 + 0{,}012 - 0{,}024 = 4{,}988 .
+$$
+
+Giá trị đúng là $\sqrt{24{,}8813} \approx 4{,}98812$: sai số cỡ $10^{-4}$, nhỏ hơn nhiều so với $h, k$.
+
+</ViDu>
+
+<ViDu tieu_de="mặt phẳng tiếp xúc của paraboloid">
+
+Viết phương trình mặt phẳng tiếp xúc của $z = x^2 + y^2$ tại điểm $(1, 2, 5)$.
+
+**Lời giải.** $z_x = 2x = 2$, $z_y = 2y = 4$ tại $(1, 2)$. Mặt phẳng: $z - 5 = 2(x - 1) + 4(y - 2)$, tức $z = 2x + 4y - 5$. Pháp tuyến $(2, 4, -1)$.
+
+</ViDu>
+
+<ViDu tieu_de="có đạo hàm riêng, liên tục, nhưng không khả vi">
+
+Cho $f(x, y) = \dfrac{xy}{\sqrt{x^2 + y^2}}$, $f(0, 0) = 0$. Xét tính khả vi tại gốc.
+
+**Lời giải.** $\lvert f\rvert \le \frac{\lvert x\rvert\lvert y\rvert}{\sqrt{x^2+y^2}} \le \lvert y\rvert$ nên $f$ liên tục tại gốc. $f(h, 0) = f(0, k) = 0$ nên $f_x(0, 0) = f_y(0, 0) = 0$. Nếu khả vi thì $df = 0$ và cần
+
+$$
+\frac{f(h, k) - 0}{\sqrt{h^2 + k^2}} = \frac{hk}{h^2 + k^2} \to 0 .
+$$
+
+Nhưng dọc $k = h$ tỉ số bằng $\frac12$, dọc $k = 0$ bằng $0$: không có giới hạn. Vậy $f$ không khả vi tại gốc. Đây chính là hàm thứ tư trong minh hoạ: tỉ số $\max\lvert f - L\rvert/\rho$ luôn là $\frac12$.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận Jacobi của phép đổi sang toạ độ cực">
+
+Cho $F(r, \varphi) = (r\cos\varphi,\ r\sin\varphi)$. Tính $J_F$ và Jacobian.
+
+**Lời giải.**
+
+$$
+J_F = \begin{bmatrix} \cos\varphi & -r\sin\varphi \\ \sin\varphi & r\cos\varphi \end{bmatrix}, \qquad \det J_F = r\cos^2\varphi + r\sin^2\varphi = r .
+$$
+
+Một ô nhỏ $\Delta r \times \Delta\varphi$ trong mặt phẳng $(r, \varphi)$ bị biến thành một ô "hình quạt" có diện tích xấp xỉ $r\,\Delta r\,\Delta\varphi$. Con số $r$ này sẽ xuất hiện lại trong công thức đổi biến của tích phân kép.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f(x, y) = xy^2$. Tính vi phân $df(2, 1)$ ứng với $dx = 0{,}1$, $dy = -0{,}2$.
+
+<DapSo gia_tri="-0,7" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = y^2$, $f_y = 2xy$ (liên tục, nên $f$ khả vi). Tại $(2, 1)$: $f_x = 1$, $f_y = 4$.
+
+**Bước 2.** $df = 1\cdot0{,}1 + 4\cdot(-0{,}2) = 0{,}1 - 0{,}8 = -0{,}7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Mặt phẳng tiếp xúc của mặt $z = xy$ tại điểm $(1, 2, 2)$ là
+
+<TracNghiem lua_chon={["z = 2x + y − 2", "z = x + 2y − 3", "z = 2x + y", "z = x + y"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $z_x = y = 2$, $z_y = x = 1$ tại $(1, 2)$.
+
+**Bước 2.** $z - 2 = 2(x - 1) + 1\cdot(y - 2)$, tức $z = 2x + y - 2$. Kiểm tra: tại $(1, 2)$ vế phải bằng $2$, đúng bằng $z_0$. Chọn phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dùng vi phân tính gần đúng $1{,}02^{3{,}01}$ (lấy hai chữ số thập phân).
+
+<DapSo gia_tri="1,06" />
+
+<LoiGiai>
+
+**Bước 1.** Xét $f(x, y) = x^y$ tại $(1, 3)$: $f(1, 3) = 1$.
+
+**Bước 2.** $f_x = y x^{y-1} = 3$, $f_y = x^y\ln x = 0$ tại $(1, 3)$; cả hai liên tục khi $x > 0$ nên $f$ khả vi.
+
+**Bước 3.** Với $h = 0{,}02$, $k = 0{,}01$: $f(1{,}02;\ 3{,}01) \approx 1 + 3\cdot0{,}02 + 0\cdot0{,}01 = 1{,}06$. (Giá trị đúng $\approx 1{,}0614$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Khẳng định nào **luôn đúng** với hàm hai biến $f$ tại điểm trong $M$ của miền xác định?
+
+<TracNghiem lua_chon={["Có hai đạo hàm riêng tại M thì khả vi tại M", "Liên tục tại M thì khả vi tại M", "Khả vi tại M thì liên tục tại M và có hai đạo hàm riêng tại M", "Khả vi tại M thì hai đạo hàm riêng liên tục tại M"]} dung={2} />
+
+<LoiGiai>
+
+**Phương án thứ ba đúng** theo định lý điều kiện cần.
+
+**Các phương án khác sai:** $\frac{xy}{\sqrt{x^2 + y^2}}$ có hai đạo hàm riêng và liên tục tại gốc nhưng không khả vi (bác bỏ phương án 1 và 2). Phương án 4 sai: hàm ở bài tập 9 khả vi tại gốc nhưng đạo hàm riêng không liên tục tại đó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $F(x, y) = (x^2 y,\ x + \sin y)$. Tính Jacobian $\det J_F(1, 0)$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** $J_F = \begin{bmatrix} 2xy & x^2 \\ 1 & \cos y\end{bmatrix}$.
+
+**Bước 2.** Tại $(1, 0)$: $J_F = \begin{bmatrix} 0 & 1 \\ 1 & 1\end{bmatrix}$, $\det = 0\cdot1 - 1\cdot1 = -1$.
+
+**Ý nghĩa.** Gần $(1, 0)$, $F$ giữ nguyên diện tích (trị tuyệt đối Jacobian bằng 1) nhưng đảo hướng (dấu âm).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh bằng định nghĩa rằng $f(x, y) = x^2 + y^2$ khả vi tại mọi điểm $(a, b)$, và chỉ ra $\varepsilon(h, k)$.
+
+<LoiGiai>
+
+**Bước 1.** $f(a + h, b + k) - f(a, b) = 2ah + 2bk + h^2 + k^2$.
+
+**Bước 2.** Chọn $A = 2a$, $B = 2b$; phần còn lại là $h^2 + k^2 = \varepsilon(h, k)\sqrt{h^2 + k^2}$ với $\varepsilon(h, k) = \sqrt{h^2 + k^2}$.
+
+**Bước 3.** $\varepsilon(h, k) \to 0$ khi $(h, k) \to (0, 0)$, nên $f$ khả vi và $df(a, b) = 2a\,dx + 2b\,dy$. (Minh hoạ cho đúng điều này: tỉ số sai số/$\rho$ bằng $\rho$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Bán kính đáy và chiều cao của một hình trụ đo được là $r = 2 \pm 0{,}01$ cm, $h = 5 \pm 0{,}02$ cm. Dùng vi phân ước lượng sai số tuyệt đối lớn nhất của thể tích $V = \pi r^2 h$ (đơn vị cm³).
+
+<DapSo gia_tri="7*pi/25" />
+
+<LoiGiai>
+
+**Bước 1.** $V_r = 2\pi r h = 20\pi$, $V_h = \pi r^2 = 4\pi$ tại $(2, 5)$.
+
+**Bước 2.** $\lvert\Delta V\rvert \approx \lvert dV\rvert \le \lvert V_r\rvert\,\lvert\Delta r\rvert + \lvert V_h\rvert\,\lvert\Delta h\rvert = 20\pi\cdot0{,}01 + 4\pi\cdot0{,}02 = 0{,}2\pi + 0{,}08\pi = 0{,}28\pi$.
+
+**Kết luận.** Sai số khoảng $0{,}28\pi = \dfrac{7\pi}{25} \approx 0{,}88$ cm³, trên thể tích $V = 20\pi \approx 62{,}8$ cm³ (sai số tương đối $1{,}4\%$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Xét tính khả vi tại $(0, 0)$ của $f(x, y) = \dfrac{xy^2}{x^2 + y^2}$, $f(0, 0) = 0$.
+
+<LoiGiai>
+
+**Bước 1. Liên tục.** $\lvert f\rvert = \lvert x\rvert\dfrac{y^2}{x^2 + y^2} \le \lvert x\rvert \to 0$.
+
+**Bước 2. Đạo hàm riêng.** $f(h, 0) = 0$, $f(0, k) = 0$, nên $f_x(0, 0) = f_y(0, 0) = 0$.
+
+**Bước 3. Kiểm tra định nghĩa với $A = B = 0$:**
+$\dfrac{f(h, k)}{\sqrt{h^2 + k^2}} = \dfrac{hk^2}{(h^2 + k^2)^{3/2}}$. Dọc $k = h > 0$: $\dfrac{h^3}{(2h^2)^{3/2}} = \dfrac{1}{2\sqrt2} \ne 0$.
+
+**Kết luận.** Tỉ số không dần về 0, nên $f$ không khả vi tại gốc (dù liên tục và có hai đạo hàm riêng).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f(x, y) = (x^2 + y^2)\sin\dfrac{1}{\sqrt{x^2 + y^2}}$ khi $(x, y) \ne (0, 0)$, $f(0, 0) = 0$. Chứng minh $f$ khả vi tại gốc nhưng $f_x$ không liên tục tại gốc.
+
+<LoiGiai>
+
+**Bước 1. Khả vi tại gốc.** Đặt $\rho = \sqrt{h^2 + k^2}$. Thử $A = B = 0$: $\left\lvert\dfrac{f(h, k)}{\rho}\right\rvert = \rho\left\lvert\sin\dfrac1\rho\right\rvert \le \rho \to 0$. Vậy $f$ khả vi tại gốc, $df(0, 0) = 0$ (và $f_x(0, 0) = f_y(0, 0) = 0$).
+
+**Bước 2. $f_x$ tại điểm khác gốc.** Với $\rho = \sqrt{x^2 + y^2} > 0$, $\rho_x = \frac{x}{\rho}$:
+
+$$
+f_x = 2x\sin\frac1\rho + \rho^2\cos\frac1\rho\cdot\left(-\frac{1}{\rho^2}\right)\frac{x}{\rho} = 2x\sin\frac1\rho - \frac{x}{\rho}\cos\frac1\rho .
+$$
+
+**Bước 3. Không liên tục.** Trên trục $x > 0$ ($y = 0$, $\rho = x$): $f_x(x, 0) = 2x\sin\frac1x - \cos\frac1x$. Số hạng đầu → 0, còn $\cos\frac1x$ dao động giữa $-1$ và $1$. Vậy $f_x(x, 0)$ không có giới hạn khi $x \to 0^+$, nên $f_x$ không liên tục tại gốc.
+
+**Ý nghĩa.** Điều kiện "đạo hàm riêng liên tục" là đủ nhưng không cần để khả vi.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="có hai đạo hàm riêng nên kết luận khả vi">
+
+Đây là sai lầm phổ biến nhất của bài. Với hàm một biến, "có đạo hàm" và "khả vi" là một; với hàm nhiều biến thì không. Muốn chứng minh khả vi tại một điểm đặc biệt, phải kiểm tra giới hạn $\dfrac{\Delta f - f_x h - f_y k}{\sqrt{h^2 + k^2}} \to 0$, hoặc chỉ ra đạo hàm riêng liên tục tại đó.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện liên tục khi dùng điều kiện đủ">
+
+"Các đạo hàm riêng tồn tại" chưa đủ; cần chúng **liên tục tại điểm đang xét**. Với hàm cho bởi hai công thức, tính $f_x$ bằng công thức ở các điểm khác và bằng định nghĩa ở điểm nối, rồi xét giới hạn của $f_x$; rất thường gặp trường hợp giới hạn không tồn tại (bài tập 9) và khi đó phải quay về định nghĩa khả vi.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết sai mặt phẳng tiếp xúc">
+
+Mặt phẳng tiếp xúc dùng đạo hàm riêng **tại điểm tiếp xúc** (là các số), không phải biểu thức theo $x, y$. Viết $z - z_0 = 2x(x - 1) + 2y(y - 2)$ cho ra một mặt cong, không phải mặt phẳng. Kiểm tra nhanh: thay $(x_0, y_0)$ vào vế phải phải được $z_0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm vi phân với số gia">
+
+$df = f_x\,dx + f_y\,dy$ là phần tuyến tính, còn số gia $\Delta f = f(x_0 + h, y_0 + k) - f(x_0, y_0)$ là giá trị thật. Chúng chỉ xấp xỉ nhau khi $h, k$ nhỏ; dùng vi phân cho $h, k$ lớn có thể sai nhiều.
+
+</SaiLam>

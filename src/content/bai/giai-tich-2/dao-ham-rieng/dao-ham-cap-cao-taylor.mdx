@@ -1,0 +1,334 @@
+---
+mo_ta: Đạo hàm riêng cấp cao, định lý Schwarz về đạo hàm hỗn hợp, vi phân cấp hai và ma trận Hesse, công thức Taylor của hàm hai biến và xấp xỉ bậc hai.
+thoi_luong: 70
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2 (đạo hàm riêng và vi phân cấp cao; công thức Taylor)"
+cap_nhat: 2026-12-06
+---
+
+import XapXiTaylor from '../../../../components/tuong-tac/giai-tich-2/XapXiTaylor.astro';
+
+## Trực giác
+
+Mặt phẳng tiếp xúc là xấp xỉ **bậc một**: nó bắt được độ dốc nhưng không bắt được độ **cong**. Gần đỉnh một quả đồi, mặt phẳng tiếp xúc nằm ngang và chẳng nói gì về việc đỉnh tròn hay nhọn, dài hay ngắn. Muốn thấy độ cong, cần đạo hàm cấp hai, và xấp xỉ tiếp theo là một **mặt bậc hai** (paraboloid, yên ngựa…) ôm sát mặt cong hơn.
+
+Với hàm hai biến có ba đạo hàm cấp hai đáng kể: $f_{xx}$ (cong theo phương $x$), $f_{yy}$ (cong theo phương $y$) và $f_{xy}$ (độ "xoắn": độ dốc theo $x$ thay đổi thế nào khi đi theo $y$). Một điều may mắn: với hàm đủ trơn, lấy đạo hàm theo $x$ rồi $y$ hay theo $y$ rồi $x$ cho cùng kết quả. Ba con số này xếp thành **ma trận Hesse**, công cụ chính để phân loại cực trị ở bài sau.
+
+## Minh hoạ tương tác
+
+Chọn mặt, đặt điểm khai triển $(x_0, y_0)$ và chọn bậc xấp xỉ. Lưới dây là mặt xấp xỉ Taylor. Kéo "độ lệch $h$" và quan sát sai số lớn nhất trong cửa sổ: giảm $h$ một nửa thì sai số bậc 1 giảm khoảng 4 lần, còn sai số bậc 2 giảm khoảng 8 lần. Với mặt sóng tại gốc, đổi từ bậc 1 sang bậc 2 để thấy mặt yên ngựa xấp xỉ hiện ra.
+
+<XapXiTaylor preset="song" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="đạo hàm riêng cấp hai">
+
+Nếu $f_x, f_y$ lại có đạo hàm riêng thì ta có bốn đạo hàm riêng cấp hai:
+
+$$
+f_{xx} = \frac{\partial^2 f}{\partial x^2} = (f_x)_x,\quad f_{xy} = \frac{\partial^2 f}{\partial y\,\partial x} = (f_x)_y,\quad f_{yx} = \frac{\partial^2 f}{\partial x\,\partial y} = (f_y)_x,\quad f_{yy} = \frac{\partial^2 f}{\partial y^2} = (f_y)_y .
+$$
+
+$f_{xy}$ và $f_{yx}$ gọi là các **đạo hàm hỗn hợp**. Giáo trình còn viết $f''_{xy}$, $f''_{x^2}$. Tương tự có đạo hàm cấp ba, cấp bốn…
+
+</DinhNghia>
+
+<DinhLy tieu_de="Schwarz">
+
+Nếu $f_{xy}$ và $f_{yx}$ tồn tại trong một lân cận của $(x_0, y_0)$ và liên tục tại $(x_0, y_0)$ thì $f_{xy}(x_0, y_0) = f_{yx}(x_0, y_0)$.
+
+</DinhLy>
+
+Hệ quả: với hàm có đạo hàm riêng cấp $k$ liên tục (gọi là hàm lớp $C^k$), đạo hàm hỗn hợp không phụ thuộc thứ tự lấy đạo hàm. Hầu hết hàm sơ cấp thoả điều này tại các điểm trong miền xác định.
+
+<DinhNghia tieu_de="vi phân cấp hai và ma trận Hesse">
+
+Với $f$ lớp $C^2$, vi phân cấp hai (khi $x, y$ là biến độc lập) là
+
+$$
+d^2 f = f_{xx}\,dx^2 + 2f_{xy}\,dx\,dy + f_{yy}\,dy^2 = \begin{bmatrix} dx & dy\end{bmatrix} H \begin{bmatrix} dx \\ dy\end{bmatrix}, \qquad H = \begin{bmatrix} f_{xx} & f_{xy} \\ f_{xy} & f_{yy}\end{bmatrix} .
+$$
+
+$H$ gọi là **ma trận Hesse** của $f$; nó đối xứng nhờ định lý Schwarz. Với $n$ biến, $H = \left[f_{x_i x_j}\right]_{n\times n}$ và $d^2 f$ là một dạng toàn phương theo $dx_1, \dots, dx_n$.
+
+</DinhNghia>
+
+Khác với vi phân cấp một, $d^2 f$ **không** bất biến khi $x, y$ là hàm của biến khác (xuất hiện thêm số hạng $f_x\,d^2x + f_y\,d^2y$).
+
+<DinhLy tieu_de="công thức Taylor cấp hai">
+
+Cho $f$ lớp $C^3$ trong một lân cận lồi của $(x_0, y_0)$. Với $h = x - x_0$, $k = y - y_0$ đủ nhỏ:
+
+$$
+f(x_0 + h, y_0 + k) = f(x_0, y_0) + \big(f_x h + f_y k\big) + \frac{1}{2!}\big(f_{xx}h^2 + 2f_{xy}hk + f_{yy}k^2\big) + R_2,
+$$
+
+các đạo hàm tính tại $(x_0, y_0)$, và phần dư $R_2 = \frac{1}{3!}d^3 f(x_0 + \theta h, y_0 + \theta k)$ với $\theta \in (0; 1)$ nào đó (dạng Lagrange), đặc biệt $R_2 = o(h^2 + k^2)$. Gọn hơn: $f(a + v) = f(a) + df(a)(v) + \frac12 d^2 f(a)(v) + R_2$.
+
+</DinhLy>
+
+*Ý tưởng chứng minh.* Đặt $g(t) = f(x_0 + th, y_0 + tk)$ và áp dụng công thức Taylor một biến cho $g$ tại $t = 0$; theo quy tắc dây chuyền $g'(0) = f_x h + f_y k$, $g''(0) = f_{xx}h^2 + 2f_{xy}hk + f_{yy}k^2$. Khi $(x_0, y_0) = (0, 0)$, công thức còn gọi là công thức **Maclaurin**.
+
+## Ví dụ
+
+<ViDu tieu_de="tính các đạo hàm cấp hai">
+
+Cho $f = x^3 y^2 - 2xy$. Tính các đạo hàm riêng cấp hai.
+
+**Lời giải.** $f_x = 3x^2y^2 - 2y$, $f_y = 2x^3 y - 2x$. Suy ra $f_{xx} = 6xy^2$, $f_{xy} = 6x^2 y - 2$, $f_{yx} = 6x^2 y - 2$, $f_{yy} = 2x^3$. Hai đạo hàm hỗn hợp bằng nhau, đúng như định lý Schwarz.
+
+</ViDu>
+
+<ViDu tieu_de="khi đạo hàm hỗn hợp khác nhau">
+
+Cho $f(x, y) = \dfrac{xy(x^2 - y^2)}{x^2 + y^2}$, $f(0, 0) = 0$. Tính $f_{xy}(0, 0)$ và $f_{yx}(0, 0)$.
+
+**Lời giải.** Với $y \ne 0$: $f_x(0, y) = \lim_{h\to0}\dfrac{f(h, y)}{h} = \lim_{h\to0}\dfrac{y(h^2 - y^2)}{h^2 + y^2} = -y$; cũng có $f_x(0, 0) = 0 = -0$. Vậy $f_x(0, y) = -y$ với mọi $y$, nên $f_{xy}(0, 0) = -1$.
+
+Tương tự $f_y(x, 0) = \lim_{k\to0}\dfrac{f(x, k)}{k} = x$, nên $f_{yx}(0, 0) = 1$.
+
+Hai đạo hàm hỗn hợp khác nhau. Định lý Schwarz không bị vi phạm: $f_{xy}$ không liên tục tại gốc.
+
+</ViDu>
+
+<ViDu tieu_de="khai triển Maclaurin bậc hai">
+
+Viết khai triển Taylor bậc hai của $f = e^x\cos y$ tại $(0, 0)$.
+
+**Lời giải.** $f = 1$; $f_x = e^x\cos y = 1$, $f_y = -e^x\sin y = 0$; $f_{xx} = 1$, $f_{xy} = -e^x\sin y = 0$, $f_{yy} = -e^x\cos y = -1$. Vậy
+
+$$
+e^x\cos y \approx 1 + x + \frac{x^2 - y^2}{2} .
+$$
+
+**Cách thứ hai (nhân khai triển một biến).** $e^x = 1 + x + \frac{x^2}{2} + \dots$, $\cos y = 1 - \frac{y^2}{2} + \dots$; nhân và giữ các số hạng bậc $\le 2$: $1 + x + \frac{x^2}{2} - \frac{y^2}{2}$.
+
+</ViDu>
+
+<ViDu tieu_de="dùng khai triển một biến có sẵn">
+
+Khai triển Maclaurin bậc hai của $f = e^x\ln(1 + y)$.
+
+**Lời giải.** $e^x = 1 + x + \frac{x^2}{2} + o(x^2)$, $\ln(1 + y) = y - \frac{y^2}{2} + o(y^2)$. Tích, giữ bậc $\le 2$: $f \approx y + xy - \frac{y^2}{2}$. Đối chiếu: $f_{xy}(0, 0) = \frac{e^x}{1 + y}\Big|_{(0,0)} = 1$, khớp hệ số $2\cdot\frac{1}{2}f_{xy} = 1$ của $xy$.
+
+</ViDu>
+
+<ViDu tieu_de="vi phân cấp hai">
+
+Tính $d^2 z$ với $z = \ln(x + y)$.
+
+**Lời giải.** $z_x = z_y = \frac{1}{x + y}$; $z_{xx} = z_{xy} = z_{yy} = -\frac{1}{(x + y)^2}$. Vậy
+
+$$
+d^2 z = -\frac{dx^2 + 2\,dx\,dy + dy^2}{(x + y)^2} = -\frac{(dx + dy)^2}{(x + y)^2} .
+$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f = x^2 y^3$. Tính $f_{xy}(1, 1)$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = 2xy^3$.
+
+**Bước 2.** $f_{xy} = (f_x)_y = 6xy^2 = 6$ tại $(1, 1)$. (Kiểm tra theo thứ tự kia: $f_y = 3x^2y^2$, $f_{yx} = 6xy^2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $f = \sin(xy)$, đạo hàm $f_{xx}$ bằng
+
+<TracNghiem lua_chon={["−y² sin(xy)", "y² cos(xy)", "−x² sin(xy)", "−xy sin(xy)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = y\cos(xy)$.
+
+**Bước 2.** $f_{xx} = y\cdot(-\sin(xy))\cdot y = -y^2\sin(xy)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f = x e^{xy}$. Tính $f_{xy}(1, 0)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = e^{xy} + xy\,e^{xy}$.
+
+**Bước 2.** $f_{xy} = x e^{xy} + x e^{xy} + x^2 y\,e^{xy} = e^{xy}(2x + x^2 y)$.
+
+**Bước 3.** Tại $(1, 0)$: $f_{xy} = 2$. (Kiểm tra: $f_y = x^2 e^{xy}$, $f_{yx} = 2x e^{xy} + x^2 y\,e^{xy}$, cùng kết quả.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh $u = \ln(x^2 + y^2)$ thoả phương trình Laplace $u_{xx} + u_{yy} = 0$ trên $\mathbb R^2 \setminus \{(0, 0)\}$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $r^2 = x^2 + y^2$. $u_x = \dfrac{2x}{r^2}$, $u_{xx} = \dfrac{2r^2 - 2x\cdot2x}{r^4} = \dfrac{2(y^2 - x^2)}{r^4}$.
+
+**Bước 2.** Do vai trò đối xứng: $u_{yy} = \dfrac{2(x^2 - y^2)}{r^4}$.
+
+**Bước 3.** $u_{xx} + u_{yy} = 0$. Hàm thoả phương trình Laplace gọi là **hàm điều hoà**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Khai triển Maclaurin bậc hai của $f(x, y) = \dfrac{1}{1 - x - y}$ là
+
+<TracNghiem lua_chon={["1 + (x + y) + (x + y)²", "1 + x + y + x² + y²", "1 − (x + y) + (x + y)²", "1 + (x + y) + ½(x + y)²"]} dung={0} />
+
+<LoiGiai>
+
+**Cách 1 (thế vào khai triển một biến).** Với $s = x + y$: $\frac{1}{1 - s} = 1 + s + s^2 + o(s^2)$, nên $f \approx 1 + (x + y) + (x + y)^2$.
+
+**Cách 2 (tính đạo hàm).** $f_x = f_y = (1 - x - y)^{-2} = 1$, $f_{xx} = f_{xy} = f_{yy} = 2(1 - x - y)^{-3} = 2$ tại gốc. Taylor: $1 + x + y + \frac12(2x^2 + 4xy + 2y^2) = 1 + (x + y) + (x + y)^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Viết khai triển Taylor bậc hai của $f = \cos x\cos y$ tại $(0, 0)$ rồi dùng nó tính gần đúng $\cos 0{,}01\cdot\cos 0{,}02$.
+
+<DapSo gia_tri="0,99975" />
+
+<LoiGiai>
+
+**Bước 1.** $f(0, 0) = 1$; $f_x = -\sin x\cos y$, $f_y = -\cos x\sin y$ đều bằng 0 tại gốc.
+
+**Bước 2.** $f_{xx} = -\cos x\cos y = -1$, $f_{xy} = \sin x\sin y = 0$, $f_{yy} = -1$ tại gốc.
+
+**Bước 3.** $f \approx 1 - \dfrac{x^2 + y^2}{2}$. Với $x = 0{,}01$, $y = 0{,}02$: $1 - \dfrac{0{,}0001 + 0{,}0004}{2} = 1 - 0{,}00025 = 0{,}99975$.
+
+**Kiểm tra.** Giá trị máy tính $\approx 0{,}9997500$; phần dư là bậc bốn, cỡ $10^{-8}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Vi phân cấp hai của $f = x^3 + y^3 - 3xy$ tại $(1, 1)$ là
+
+<TracNghiem lua_chon={["6dx² − 6dx dy + 6dy²", "6dx² − 3dx dy + 6dy²", "3dx² − 6dx dy + 3dy²", "6dx² + 6dy²"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f_{xx} = 6x = 6$, $f_{xy} = -3$, $f_{yy} = 6y = 6$ tại $(1, 1)$.
+
+**Bước 2.** $d^2 f = 6\,dx^2 + 2(-3)\,dx\,dy + 6\,dy^2 = 6dx^2 - 6dx\,dy + 6dy^2$. Lỗi thường gặp là quên hệ số 2 ở số hạng hỗn hợp (phương án thứ hai).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm hằng số $a$ để $u = x^3 + a\,xy^2$ là hàm điều hoà ($u_{xx} + u_{yy} = 0$).
+
+<DapSo gia_tri="-3" />
+
+<LoiGiai>
+
+**Bước 1.** $u_{xx} = 6x$, $u_{yy} = 2ax$.
+
+**Bước 2.** $u_{xx} + u_{yy} = (6 + 2a)x = 0$ với mọi $x$ khi và chỉ khi $a = -3$.
+
+**Nhận xét.** $x^3 - 3xy^2$ là phần thực của $(x + iy)^3$; phần thực của mọi hàm chỉnh hình đều điều hoà.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Viết khai triển Taylor bậc hai của $f(x, y) = x^y$ tại $(1, 1)$ rồi tính gần đúng $1{,}1^{1{,}02}$.
+
+<DapSo gia_tri="1,102" />
+
+<LoiGiai>
+
+**Bước 1. Đạo hàm cấp một** ($x > 0$): $f_x = yx^{y-1}$, $f_y = x^y\ln x$. Tại $(1, 1)$: $f = 1$, $f_x = 1$, $f_y = 0$.
+
+**Bước 2. Cấp hai.** $f_{xx} = y(y - 1)x^{y-2} = 0$; $f_{xy} = (yx^{y-1})_y = x^{y-1} + yx^{y-1}\ln x = 1$; $f_{yy} = x^y\ln^2 x = 0$ tại $(1, 1)$.
+
+**Bước 3.** Với $h = x - 1$, $k = y - 1$: $x^y \approx 1 + h + \frac12\cdot2hk = 1 + h + hk$.
+
+**Bước 4.** $h = 0{,}1$, $k = 0{,}02$: $1{,}1^{1{,}02} \approx 1 + 0{,}1 + 0{,}002 = 1{,}102$. Giá trị máy tính $e^{1{,}02\ln 1{,}1} \approx 1{,}10210$; xấp xỉ bậc một chỉ cho $1{,}1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f$ lớp $C^2$ trên $\mathbb R^2$ với $f_{xy} \equiv 0$. Chứng minh tồn tại các hàm một biến $g, h$ sao cho $f(x, y) = g(x) + h(y)$.
+
+<LoiGiai>
+
+**Bước 1.** $(f_x)_y = 0$ trên $\mathbb R^2$, nên với mỗi $x$ cố định, hàm $y \mapsto f_x(x, y)$ có đạo hàm bằng 0 trên $\mathbb R$, do đó là hằng: $f_x(x, y) = \varphi(x) := f_x(x, 0)$. Vì $f_x$ liên tục nên $\varphi$ liên tục.
+
+**Bước 2.** Đặt $g(x) = \int_0^x \varphi(s)\,ds$. Khi đó $\frac{\partial}{\partial x}\big(f(x, y) - g(x)\big) = \varphi(x) - \varphi(x) = 0$.
+
+**Bước 3.** Với mỗi $y$ cố định, $x \mapsto f(x, y) - g(x)$ là hằng, bằng giá trị tại $x = 0$: $f(0, y) - g(0) = f(0, y)$. Đặt $h(y) = f(0, y)$, ta được $f(x, y) = g(x) + h(y)$.
+
+**Lưu ý.** Lập luận cần miền "kiểu hình chữ nhật" (ở đây là cả $\mathbb R^2$); trên miền có hình dạng lạ, kết luận có thể sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hệ số 2 ở số hạng hỗn hợp">
+
+$d^2 f = f_{xx}dx^2 + 2f_{xy}\,dx\,dy + f_{yy}dy^2$: số hạng giữa có hệ số 2 vì gộp $f_{xy}$ và $f_{yx}$. Trong công thức Taylor, sau khi nhân $\frac{1}{2!}$, hệ số của $hk$ là $f_{xy}$ (không phải $\frac12 f_{xy}$).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng định lý Schwarz mà không kiểm điều kiện">
+
+Đạo hàm hỗn hợp bằng nhau là hệ quả của **tính liên tục** của chúng. Tại điểm nối của hàm cho bởi nhiều công thức, phải tính riêng $f_{xy}$ và $f_{yx}$ bằng định nghĩa (ví dụ 2).
+
+</SaiLam>
+
+<SaiLam tieu_de="tính đạo hàm cấp hai rồi mới thay số quá sớm">
+
+Không được thay toạ độ điểm vào $f_x$ rồi lấy đạo hàm tiếp: $f_x(1, y)$ chỉ cho phép tính $f_{xy}$, không cho $f_{xx}$. Hãy tính biểu thức tổng quát của đạo hàm cấp hai, rồi mới thay điểm.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tâm khai triển">
+
+Khai triển Taylor tại $(x_0, y_0)$ là đa thức theo $(x - x_0)$ và $(y - y_0)$, không phải theo $x$ và $y$. Ở bài tập 9, viết $1 + x + xy$ thay cho $1 + (x - 1) + (x - 1)(y - 1)$ cho kết quả sai hoàn toàn.
+
+</SaiLam>

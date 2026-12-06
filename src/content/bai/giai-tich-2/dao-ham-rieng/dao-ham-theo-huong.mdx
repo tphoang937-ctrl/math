@@ -1,0 +1,332 @@
+---
+mo_ta: Đạo hàm theo một hướng bất kỳ, công thức qua gradient, hướng tăng nhanh nhất, gradient vuông góc với đường mức và mặt mức, mặt phẳng tiếp diện của mặt cho bởi phương trình ẩn.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2 (vectơ gradient, đạo hàm theo hướng) và Chương 3 (mặt cong: tiếp diện, pháp tuyến)"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 14, mục 14.6 Directional Derivatives and the Gradient Vector (đối chiếu ý nghĩa hình học)"
+cap_nhat: 2026-12-06
+---
+
+import GradientDuongMuc from '../../../../components/tuong-tac/giai-tich-2/GradientDuongMuc.astro';
+
+## Trực giác
+
+Đứng trên sườn đồi, độ dốc phụ thuộc vào hướng bạn bước: đi thẳng lên đỉnh thì dốc nhất, đi men theo sườn (theo đường đồng mức) thì không lên không xuống. Đạo hàm riêng chỉ đo độ dốc theo hai hướng Đông và Bắc. **Đạo hàm theo hướng** đo độ dốc theo một hướng bất kỳ $u$.
+
+Điều bất ngờ: với hàm khả vi, chỉ cần biết hai số $f_x, f_y$ là biết độ dốc theo **mọi** hướng, vì độ dốc theo hướng $u$ là tích vô hướng $\nabla f\cdot u$. Từ đó suy ra ba hệ quả hình học dùng mãi về sau:
+
+- gradient chỉ hướng **tăng nhanh nhất**, và tốc độ tăng lớn nhất là độ dài $\lVert\nabla f\rVert$;
+- đi ngược gradient là hướng **giảm nhanh nhất** (ý tưởng của thuật toán hướng giảm gradient ở chương 3);
+- gradient **vuông góc với đường mức** đi qua điểm đó.
+
+## Minh hoạ tương tác
+
+Kéo điểm $P$ trên bản đồ đường mức và xoay hướng $u$ bằng thanh góc $\theta$. Quan sát: $D_u f$ lớn nhất khi mũi tên cam trùng mũi tên xanh lá ($\nabla f$), bằng 0 khi $u$ nằm dọc đường nét đứt (tiếp tuyến của đường mức), và âm nhỏ nhất khi $u$ ngược $\nabla f$. Chỗ đường mức dày đặc thì $\lVert\nabla f\rVert$ lớn.
+
+<GradientDuongMuc preset="hai-dinh" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="đạo hàm theo hướng">
+
+Cho $f$ xác định trong lân cận của $a \in \mathbb R^n$ và $u$ là vectơ **đơn vị** ($\lVert u\rVert = 1$). Đạo hàm của $f$ theo hướng $u$ tại $a$ là
+
+$$
+D_u f(a) = \frac{\partial f}{\partial u}(a) = \lim_{t \to 0} \frac{f(a + t u) - f(a)}{t}
+$$
+
+nếu giới hạn tồn tại. Khi $u = e_i$ (vectơ cơ sở thứ $i$) ta được đạo hàm riêng $f_{x_i}(a)$.
+
+</DinhNghia>
+
+Nếu hướng được cho bởi vectơ $v$ không đơn vị, ta dùng $u = \dfrac{v}{\lVert v\rVert}$. Với $n = 2$ hay gặp cách viết $u = (\cos\alpha, \sin\alpha)$; với $n = 3$, $u = (\cos\alpha, \cos\beta, \cos\gamma)$ (các cosin chỉ phương).
+
+<DinhLy tieu_de="công thức tính qua gradient">
+
+Nếu $f$ **khả vi** tại $a$ thì $f$ có đạo hàm theo mọi hướng tại $a$ và
+
+$$
+D_u f(a) = \nabla f(a)\cdot u = \sum_{i=1}^{n} f_{x_i}(a)\, u_i .
+$$
+
+</DinhLy>
+
+*Chứng minh.* Theo định nghĩa khả vi với số gia $h = tu$: $f(a + tu) - f(a) = \nabla f(a)\cdot tu + \varepsilon(tu)\,\lvert t\rvert$, với $\varepsilon \to 0$. Chia cho $t$ rồi cho $t \to 0$.
+
+<HeQua tieu_de="hướng tăng nhanh nhất">
+
+Giả sử $f$ khả vi tại $a$ và $\nabla f(a) \ne 0$. Gọi $\varphi$ là góc giữa $\nabla f(a)$ và $u$. Khi đó $D_u f(a) = \lVert\nabla f(a)\rVert\cos\varphi$, nên:
+
+1. $\max_u D_u f(a) = \lVert\nabla f(a)\rVert$, đạt khi $u = \dfrac{\nabla f(a)}{\lVert\nabla f(a)\rVert}$;
+2. $\min_u D_u f(a) = -\lVert\nabla f(a)\rVert$, đạt khi $u$ ngược hướng gradient;
+3. $D_u f(a) = 0$ khi và chỉ khi $u \perp \nabla f(a)$.
+
+</HeQua>
+
+<TinhChat tieu_de="gradient vuông góc với mặt mức">
+
+Nếu $F$ khả vi, $F(a) = c$ và $\nabla F(a) \ne 0$, thì $\nabla F(a)$ vuông góc với mọi đường cong trơn nằm trên mặt mức $F = c$ đi qua $a$. Do đó (trong $\mathbb R^3$) **mặt phẳng tiếp diện** của mặt $F(x, y, z) = c$ tại $M_0(x_0, y_0, z_0)$ là
+
+$$
+F_x(M_0)(x - x_0) + F_y(M_0)(y - y_0) + F_z(M_0)(z - z_0) = 0,
+$$
+
+và **pháp tuyến** tại $M_0$ là đường thẳng $\dfrac{x - x_0}{F_x(M_0)} = \dfrac{y - y_0}{F_y(M_0)} = \dfrac{z - z_0}{F_z(M_0)}$.
+
+</TinhChat>
+
+*Lý do.* Nếu $r(t)$ nằm trên mặt mức, $r(0) = a$, thì $F(r(t)) = c$ với mọi $t$; đạo hàm hai vế (quy tắc dây chuyền, bài sau) cho $\nabla F(a)\cdot r'(0) = 0$. Mặt $z = f(x, y)$ là mặt mức $F = f(x, y) - z = 0$ với $\nabla F = (f_x, f_y, -1)$, khớp với bài trước.
+
+## Ví dụ
+
+<ViDu tieu_de="tính theo công thức">
+
+Tính đạo hàm của $f(x, y) = x^2 y + 3y$ tại $M(1, 2)$ theo hướng vectơ $v = (3, 4)$.
+
+**Lời giải.** $f$ là đa thức nên khả vi. $\nabla f = (2xy,\ x^2 + 3) = (4, 4)$ tại $M$. Vectơ đơn vị $u = \frac15(3, 4)$. Vậy $D_u f(M) = \frac{4\cdot3 + 4\cdot4}{5} = \frac{28}{5}$.
+
+</ViDu>
+
+<ViDu tieu_de="ba biến, hướng tới một điểm">
+
+Tính đạo hàm của $f = xyz$ tại $A(1, 1, 2)$ theo hướng từ $A$ tới $B(3, 2, 4)$.
+
+**Lời giải.** $\vec{AB} = (2, 1, 2)$, $\lVert\vec{AB}\rVert = 3$, $u = \frac13(2, 1, 2)$. $\nabla f = (yz, xz, xy) = (2, 2, 1)$ tại $A$. Do đó $D_u f(A) = \frac{4 + 2 + 2}{3} = \frac83$.
+
+</ViDu>
+
+<ViDu tieu_de="hướng nóng lên nhanh nhất">
+
+Nhiệt độ trên một tấm kim loại là $T(x, y) = 100\,e^{-x^2 - 2y^2}$. Tại điểm $(1, 1)$, theo hướng nào nhiệt độ tăng nhanh nhất, và tốc độ tăng là bao nhiêu?
+
+**Lời giải.** $T_x = -2x\,T$, $T_y = -4y\,T$. Tại $(1, 1)$: $T = 100e^{-3}$, $\nabla T = 100e^{-3}(-2, -4)$. Hướng tăng nhanh nhất là $u = -\frac{1}{\sqrt5}(1, 2)$ (về phía gốc, nơi nóng nhất, nhưng **không** thẳng về gốc). Tốc độ tăng lớn nhất là $\lVert\nabla T\rVert = 100e^{-3}\sqrt{20} = 200\sqrt5\,e^{-3} \approx 22{,}3$ độ trên một đơn vị dài.
+
+</ViDu>
+
+<ViDu tieu_de="tiếp diện và pháp tuyến của mặt cầu">
+
+Viết phương trình tiếp diện và pháp tuyến của mặt cầu $x^2 + y^2 + z^2 = 14$ tại $M_0(1, 2, 3)$.
+
+**Lời giải.** $F = x^2 + y^2 + z^2$, $\nabla F = (2x, 2y, 2z) = (2, 4, 6)$ tại $M_0$. Tiếp diện: $2(x - 1) + 4(y - 2) + 6(z - 3) = 0$, tức $x + 2y + 3z = 14$. Pháp tuyến: $\frac{x - 1}{1} = \frac{y - 2}{2} = \frac{z - 3}{3}$, đi qua tâm $O$ như mong đợi.
+
+</ViDu>
+
+<ViDu tieu_de="có đạo hàm theo mọi hướng mà vẫn không khả vi">
+
+Cho $f(x, y) = \dfrac{x^2 y}{x^2 + y^2}$, $f(0, 0) = 0$. Tính $D_u f(0, 0)$ với $u = (u_1, u_2)$ đơn vị.
+
+**Lời giải.** $\dfrac{f(tu_1, tu_2) - 0}{t} = \dfrac{t^3 u_1^2 u_2}{t\cdot t^2(u_1^2 + u_2^2)} = u_1^2 u_2$. Vậy $D_u f(0, 0) = u_1^2 u_2$ với mọi hướng. Riêng $f_x(0, 0) = 0$, $f_y(0, 0) = 0$, nên $\nabla f(0, 0)\cdot u = 0 \ne u_1^2 u_2$ khi $u_1 u_2 \ne 0$. Công thức $D_u f = \nabla f\cdot u$ sai ở đây, chứng tỏ $f$ **không khả vi** tại gốc.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Gradient của $f(x, y) = x e^y$ tại $(2, 0)$ là
+
+<TracNghiem lua_chon={["(1; 2)", "(2; 1)", "(1; 0)", "(0; 2)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $f_x = e^y$, $f_y = x e^y$.
+
+**Bước 2.** Tại $(2, 0)$: $f_x = 1$, $f_y = 2$. Vậy $\nabla f(2, 0) = (1; 2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính đạo hàm của $f(x, y) = x^2 - xy + y^2$ tại $(1, -1)$ theo hướng $v = (3, 4)$.
+
+<DapSo gia_tri="-0,6" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2x - y,\ -x + 2y) = (3, -3)$ tại $(1, -1)$.
+
+**Bước 2.** $\lVert v\rVert = 5$, $u = \left(\frac35, \frac45\right)$.
+
+**Bước 3.** $D_u f = 3\cdot\frac35 + (-3)\cdot\frac45 = \frac{9 - 12}{5} = -\frac35 = -0{,}6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tốc độ tăng lớn nhất của $f(x, y) = x^2 y + y^3$ tại $(1, 1)$ bằng bao nhiêu?
+
+<DapSo gia_tri="2*sqrt(5)" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2xy,\ x^2 + 3y^2) = (2, 4)$ tại $(1, 1)$.
+
+**Bước 2.** Tốc độ tăng lớn nhất là $\lVert\nabla f\rVert = \sqrt{4 + 16} = \sqrt{20} = 2\sqrt5$, đạt theo hướng $\frac{1}{\sqrt5}(1, 2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính đạo hàm của $f(x, y) = \ln(x^2 + y^2)$ tại $M(1, 1)$ theo hướng từ $M$ về gốc toạ độ.
+
+<DapSo gia_tri="-sqrt(2)" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = \left(\dfrac{2x}{x^2 + y^2}, \dfrac{2y}{x^2 + y^2}\right) = (1, 1)$ tại $M$.
+
+**Bước 2.** $\vec{MO} = (-1, -1)$, $u = -\frac{1}{\sqrt2}(1, 1)$.
+
+**Bước 3.** $D_u f = -\frac{1 + 1}{\sqrt2} = -\sqrt2$.
+
+**Nhận xét.** $u$ ngược hướng $\nabla f$, nên đây cũng là tốc độ giảm nhanh nhất $-\lVert\nabla f\rVert = -\sqrt2$: các đường mức là đường tròn tâm $O$, và đi thẳng về tâm là cắt chúng vuông góc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tiếp diện của mặt $xyz = 6$ tại $M_0(1, 2, 3)$ là
+
+<TracNghiem lua_chon={["6x + 3y + 2z = 18", "x + 2y + 3z = 14", "6x + 3y + 2z = 6", "3x + 2y + z = 10"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $F = xyz$, $\nabla F = (yz, xz, xy) = (6, 3, 2)$ tại $M_0$.
+
+**Bước 2.** $6(x - 1) + 3(y - 2) + 2(z - 3) = 0 \iff 6x + 3y + 2z = 18$.
+
+**Kiểm tra.** Thay $M_0$: $6 + 6 + 6 = 18$, đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x, y) = x^2 + 3y^2$. Tìm các hướng đơn vị $u$ tại $(1, 1)$ mà $D_u f(1, 1) = 0$.
+
+<TracNghiem lua_chon={["u = ±(3; −1)/√10", "u = ±(1; 3)/√10", "u = ±(1; −1)/√2", "Không có hướng nào"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f(1, 1) = (2, 6) \ne 0$.
+
+**Bước 2.** $D_u f = 0 \iff u \perp (2, 6) \iff u \parallel (3, -1)$.
+
+**Bước 3.** Chuẩn hoá: $u = \pm\frac{1}{\sqrt{10}}(3, -1)$. Đây là hai hướng của tiếp tuyến với elip mức $x^2 + 3y^2 = 4$ tại $(1, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một người leo núi đứng tại điểm có toạ độ ngang $(60, 40)$ trên ngọn đồi $z = 1000 - 0{,}01x^2 - 0{,}02y^2$ (đơn vị mét). Người đó nên đi theo hướng nào để lên dốc nhanh nhất? Độ dốc lớn nhất (mét cao trên mét ngang) là bao nhiêu?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla z = (-0{,}02x,\ -0{,}04y) = (-1{,}2;\ -1{,}6)$ tại $(60, 40)$.
+
+**Bước 2.** Hướng lên dốc nhanh nhất là hướng gradient: $u = \dfrac{(-1{,}2;\ -1{,}6)}{2} = (-0{,}6;\ -0{,}8)$, tức đi về phía đỉnh $(0, 0)$ theo hướng có thành phần $y$ trội hơn.
+
+**Bước 3.** Độ dốc lớn nhất $\lVert\nabla z\rVert = \sqrt{1{,}44 + 2{,}56} = \sqrt4 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính đạo hàm của $f(x, y, z) = x^2 y + y z^3$ tại $A(1, 2, 1)$ theo hướng từ $A$ tới $B(3, 3, 3)$.
+
+<DapSo gia_tri="22/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\nabla f = (2xy,\ x^2 + z^3,\ 3yz^2) = (4, 2, 6)$ tại $A$.
+
+**Bước 2.** $\vec{AB} = (2, 1, 2)$, độ dài 3, $u = \frac13(2, 1, 2)$.
+
+**Bước 3.** $D_u f = \frac{4\cdot2 + 2\cdot1 + 6\cdot2}{3} = \frac{22}{3}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tìm các điểm trên ellipsoid $x^2 + 2y^2 + 3z^2 = 21$ mà tại đó tiếp diện song song với mặt phẳng $x + 4y + 6z = 0$, và viết phương trình các tiếp diện đó.
+
+<LoiGiai>
+
+**Bước 1.** $F = x^2 + 2y^2 + 3z^2$, $\nabla F = (2x, 4y, 6z)$. Tiếp diện song song mặt phẳng đã cho khi pháp tuyến cùng phương: $(2x, 4y, 6z) = \lambda(1, 4, 6)$, tức $x = \frac\lambda2$, $y = \lambda$, $z = \lambda$.
+
+**Bước 2.** Thay vào phương trình mặt: $\frac{\lambda^2}{4} + 2\lambda^2 + 3\lambda^2 = 21 \iff \frac{21}{4}\lambda^2 = 21 \iff \lambda = \pm2$.
+
+**Bước 3.** Hai điểm $(1, 2, 2)$ và $(-1, -2, -2)$. Tiếp diện tại $(1, 2, 2)$: $2(x - 1) + 8(y - 2) + 12(z - 2) = 0 \iff x + 4y + 6z = 21$. Tại $(-1, -2, -2)$: $x + 4y + 6z = -21$.
+
+**Kiểm tra.** $1 + 8 + 12 = 21$ nên $(1, 2, 2)$ nằm trên mặt.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f(x, y) = \sqrt[3]{x^2 y}$ (căn bậc ba, xác định trên cả $\mathbb R^2$). Tính $D_u f(0, 0)$ với mọi hướng đơn vị $u = (u_1, u_2)$, từ đó chứng minh $f$ không khả vi tại gốc.
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{f(tu_1, tu_2) - f(0, 0)}{t} = \dfrac{\sqrt[3]{t^3 u_1^2 u_2}}{t} = \dfrac{t\sqrt[3]{u_1^2 u_2}}{t} = \sqrt[3]{u_1^2 u_2}$. Vậy $D_u f(0, 0) = \sqrt[3]{u_1^2 u_2}$, tồn tại với mọi hướng.
+
+**Bước 2.** Riêng $u = (1, 0)$: $f_x(0, 0) = 0$; $u = (0, 1)$: $f_y(0, 0) = 0$. Vậy $\nabla f(0, 0) = (0, 0)$.
+
+**Bước 3.** Nếu $f$ khả vi tại gốc thì $D_u f(0, 0) = \nabla f(0, 0)\cdot u = 0$ với mọi $u$. Nhưng với $u = \frac{1}{\sqrt2}(1, 1)$: $D_u f = \sqrt[3]{\frac{1}{2\sqrt2}} = \frac{1}{\sqrt2} \ne 0$. Mâu thuẫn, nên $f$ không khả vi tại gốc.
+
+**Ý nghĩa.** Hàm có đạo hàm theo mọi hướng nhưng các đạo hàm đó không "ghép tuyến tính" được theo $u$: $u \mapsto D_u f$ không phải ánh xạ tuyến tính.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên chuẩn hoá vectơ hướng">
+
+$D_u f = \nabla f\cdot u$ chỉ đúng khi $\lVert u\rVert = 1$. Thay $v = (3, 4)$ trực tiếp sẽ cho kết quả gấp 5 lần. Luôn chia cho $\lVert v\rVert$ trước; với hướng "từ $A$ tới $B$", vectơ là $\vec{AB} = B - A$, không phải toạ độ của $B$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức gradient cho hàm không khả vi">
+
+Công thức $D_u f = \nabla f\cdot u$ cần $f$ khả vi. Tại các điểm đặc biệt (hàm cho bởi nhiều công thức, căn thức tại gốc…), phải tính $D_u f$ bằng định nghĩa $\lim_{t\to0}\frac{f(a + tu) - f(a)}{t}$ (ví dụ 5, bài tập 10).
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ gradient chỉ thẳng tới điểm cực đại">
+
+Gradient chỉ hướng tăng nhanh nhất **tại chỗ**, vuông góc với đường mức, không nhất thiết trỏ thẳng về đỉnh. Với $T = 100e^{-x^2 - 2y^2}$ tại $(1, 1)$, gradient song song $(-1, -2)$ chứ không phải $(-1, -1)$. Đây cũng là lý do hướng giảm gradient đi theo đường gấp khúc trong các thung lũng hẹp.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm pháp tuyến của mặt z = f(x, y)">
+
+Với mặt cho dạng $z = f(x, y)$, viết lại $F = f(x, y) - z = 0$; pháp tuyến là $(f_x, f_y, -1)$, không phải $(f_x, f_y)$ hay $(f_x, f_y, 1)$. Gradient hai chiều $(f_x, f_y)$ vuông góc với **đường mức** trong mặt phẳng $Oxy$, không vuông góc với mặt.
+
+</SaiLam>
