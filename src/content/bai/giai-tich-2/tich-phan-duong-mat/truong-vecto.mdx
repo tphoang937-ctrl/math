@@ -168,7 +168,7 @@ So sánh trường trượt $S = (y, 0)$ và trường xoáy điểm $V = \dfrac
 
 **Lời giải.** Đường dòng của $S$ là các đường thẳng nằm ngang ($y$ không đổi), nhưng $\operatorname{rot} S = 0 - 1 = -1$: lớp nước phía trên chảy nhanh hơn lớp dưới nên một bánh xe nhỏ bị xoay **cùng chiều kim đồng hồ**.
 
-Với $V$: $Q = \dfrac{x}{x^2 + y^2}$ có $Q_x = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}$; $P = \dfrac{-y}{x^2 + y^2}$ có $P_y = \dfrac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}$. Vậy $\operatorname{rot} V = 0$ ở mọi điểm khác gốc, dù đường dòng là các vòng tròn. Tốc độ $\lvert V\rvert = 1/r$ giảm dần ra ngoài, đủ bù đúng phần quay do đường dòng cong.
+Với $V$: $Q = \frac{x}{x^2 + y^2}$ có $Q_x = \frac{y^2 - x^2}{(x^2 + y^2)^2}$; $P = \frac{-y}{x^2 + y^2}$ có $P_y = \frac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}$. Vậy $\operatorname{rot} V = 0$ ở mọi điểm khác gốc, dù đường dòng là các vòng tròn. Tốc độ $\lvert V\rvert = 1/r$ giảm dần ra ngoài, đủ bù đúng phần quay do đường dòng cong.
 
 </ViDu>
 
@@ -176,7 +176,7 @@ Với $V$: $Q = \dfrac{x}{x^2 + y^2}$ có $Q_x = \dfrac{y^2 - x^2}{(x^2 + y^2)^2
 
 Cho $f(x, y) = \ln(x^2 + y^2)$ trên $\mathbb R^2\setminus\{0\}$. Tính $\operatorname{div}(\nabla f)$.
 
-**Lời giải.** $\nabla f = \left(\dfrac{2x}{x^2 + y^2}, \dfrac{2y}{x^2 + y^2}\right)$. $f_{xx} = \dfrac{2(x^2 + y^2) - 4x^2}{(x^2 + y^2)^2} = \dfrac{2(y^2 - x^2)}{(x^2 + y^2)^2}$, tương tự $f_{yy} = \dfrac{2(x^2 - y^2)}{(x^2 + y^2)^2}$. Vậy $\Delta f = 0$: trường $\nabla f$ (toả ra từ gốc như trường nguồn) lại **không nguồn** ở mọi điểm khác gốc, vì độ lớn $2/r$ giảm vừa đúng để lượng chảy qua mọi đường tròn tâm $O$ bằng nhau. Hàm có $\Delta f = 0$ gọi là **hàm điều hoà**.
+**Lời giải.** $\nabla f = \left(\frac{2x}{x^2 + y^2}, \frac{2y}{x^2 + y^2}\right)$. $f_{xx} = \frac{2(x^2 + y^2) - 4x^2}{(x^2 + y^2)^2} = \frac{2(y^2 - x^2)}{(x^2 + y^2)^2}$, tương tự $f_{yy} = \frac{2(x^2 - y^2)}{(x^2 + y^2)^2}$. Vậy $\Delta f = 0$: trường $\nabla f$ (toả ra từ gốc như trường nguồn) lại **không nguồn** ở mọi điểm khác gốc, vì độ lớn $2/r$ giảm vừa đúng để lượng chảy qua mọi đường tròn tâm $O$ bằng nhau. Hàm có $\Delta f = 0$ gọi là **hàm điều hoà**.
 
 </ViDu>
 
@@ -325,7 +325,7 @@ Trong $\mathbb R^3\setminus\{0\}$, đặt $\vec r = (x, y, z)$, $r = \lvert\vec 
 
 **Bước 1. Quy tắc tích.** $\operatorname{div}(r^n\vec r) = \nabla(r^n)\cdot\vec r + r^n\operatorname{div}\vec r$.
 
-**Bước 2. Các thành phần.** $\operatorname{div}\vec r = 1 + 1 + 1 = 3$. $\dfrac{\partial r}{\partial x} = \dfrac{x}{r}$ nên $\nabla(r^n) = n r^{n-1}\dfrac{\vec r}{r} = n r^{n-2}\vec r$, suy ra $\nabla(r^n)\cdot\vec r = n r^{n-2} r^2 = n r^n$.
+**Bước 2. Các thành phần.** $\operatorname{div}\vec r = 1 + 1 + 1 = 3$. $\frac{\partial r}{\partial x} = \frac{x}{r}$ nên $\nabla(r^n) = n r^{n-1}\frac{\vec r}{r} = n r^{n-2}\vec r$, suy ra $\nabla(r^n)\cdot\vec r = n r^{n-2} r^2 = n r^n$.
 
 **Bước 3.** $\operatorname{div} F = (n + 3)\,r^n$, bằng $0$ với mọi $r > 0$ khi và chỉ khi $n = -3$.
 

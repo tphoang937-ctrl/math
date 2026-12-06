@@ -26,7 +26,11 @@ Hàm liên tục tại một điểm là hàm mà giới hạn tại đó tồn 
 
 Chọn một hàm và một họ đường đi về gốc, chỉnh tham số $k$ và kéo $t$ về gần $0$ để thấy giá trị $f$ dọc đường đó. Bấm "Ghi lại" để lưu giới hạn dọc đường hiện tại vào bảng; khi bảng có hai giá trị khác nhau, minh hoạ kết luận giới hạn không tồn tại.
 
-Thử: với $\dfrac{2xy}{x^2 + y^2}$, ghi lại với $k = 0$ và $k = 1$. Với $\dfrac{xy^2}{x^2 + y^4}$, thử nhiều đường thẳng rồi chuyển sang parabol $x = ky^2$. Với $\dfrac{x^2y}{x^2 + y^2}$, mọi đường đều cho 0, nhưng minh hoạ (đúng) không kết luận được: cần chứng minh bằng kẹp như ví dụ ngay sau phần định nghĩa.
+Thử:
+
+- $\dfrac{2xy}{x^2 + y^2}$: ghi lại với $k = 0$ và $k = 1$.
+- $\dfrac{xy^2}{x^2 + y^4}$: thử nhiều đường thẳng rồi chuyển sang parabol $x = ky^2$.
+- $\dfrac{x^2y}{x^2 + y^2}$: mọi đường đều cho 0, nhưng minh hoạ (đúng) không kết luận được: cần chứng minh bằng kẹp như ví dụ ngay sau phần định nghĩa.
 
 <GioiHanTheoDuong preset="2xy" />
 
@@ -71,7 +75,13 @@ Nếu có hai đường cong (hoặc hai dãy) trong $D$ cùng tiến tới $a$ 
 
 <DinhNghia tieu_de="giới hạn lặp">
 
-Với hàm hai biến, các giới hạn $\displaystyle\lim_{x \to a}\Big(\lim_{y \to b} f(x, y)\Big)$ và $\displaystyle\lim_{y \to b}\Big(\lim_{x \to a} f(x, y)\Big)$ gọi là các **giới hạn lặp**.
+Với hàm hai biến, các giới hạn
+
+$$
+\lim_{x \to a}\Big(\lim_{y \to b} f(x, y)\Big), \qquad \lim_{y \to b}\Big(\lim_{x \to a} f(x, y)\Big)
+$$
+
+gọi là các **giới hạn lặp**.
 
 </DinhNghia>
 
@@ -164,7 +174,7 @@ Chặn trên $2r$ không phụ thuộc $\varphi$ và dần tới $0$ khi $r \to 
 
 Xét $f(x, y) = \dfrac{x - y}{x + y}$ tại $(0, 0)$.
 
-**Lời giải.** Với $x \ne 0$ cố định: $\lim_{y \to 0} f(x, y) = \dfrac{x}{x} = 1$, rồi $\lim_{x \to 0} 1 = 1$. Với $y \ne 0$ cố định: $\lim_{x \to 0} f(x, y) = \dfrac{-y}{y} = -1$, rồi $\lim_{y \to 0}(-1) = -1$. Hai giới hạn lặp $1 \ne -1$, nên giới hạn bội không tồn tại.
+**Lời giải.** Với $x \ne 0$ cố định: $\lim_{y \to 0} f(x, y) = \frac{x}{x} = 1$, rồi $\lim_{x \to 0} 1 = 1$. Với $y \ne 0$ cố định: $\lim_{x \to 0} f(x, y) = \frac{-y}{y} = -1$, rồi $\lim_{y \to 0}(-1) = -1$. Hai giới hạn lặp $1 \ne -1$, nên giới hạn bội không tồn tại.
 
 </ViDu>
 
@@ -256,7 +266,7 @@ Tính $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^2 y^2}{x^2 + y^2}$ và ch�
 
 <LoiGiai>
 
-**Bước 1.** Với $(x, y) \ne (0, 0)$: $\dfrac{x^2}{x^2 + y^2} \le 1$, nên $0 \le \dfrac{x^2 y^2}{x^2 + y^2} \le y^2$.
+**Bước 1.** Với $(x, y) \ne (0, 0)$: $\frac{x^2}{x^2 + y^2} \le 1$, nên $0 \le \frac{x^2 y^2}{x^2 + y^2} \le y^2$.
 
 **Bước 2.** $y^2 \to 0$ khi $(x, y) \to (0, 0)$. Theo quy tắc kẹp, giới hạn bằng $0$.
 

@@ -76,7 +76,7 @@ $$
 1. Tuyến tính theo $f$; cộng tính theo đường: nếu $C = C_1\cup C_2$ (chỉ chung điểm nối) thì $\int_C = \int_{C_1} + \int_{C_2}$.
 2. **Không phụ thuộc hướng**: $\int_{-C} f\,ds = \int_C f\,ds$, vì $\Delta s_k > 0$ dù đi chiều nào.
 3. $\int_C 1\,ds$ là độ dài $L$ của $C$; $\dfrac{1}{L}\int_C f\,ds$ là **giá trị trung bình** của $f$ trên $C$.
-4. Nếu $\rho$ là mật độ khối lượng của dây $C$ thì khối lượng $m = \int_C\rho\,ds$, trọng tâm $\bar x = \dfrac1m\int_C x\rho\,ds$, $\bar y = \dfrac1m\int_C y\rho\,ds$.
+4. Nếu $\rho$ là mật độ khối lượng của dây $C$ thì khối lượng $m = \int_C\rho\,ds$, trọng tâm $\bar x = \frac1m\int_C x\rho\,ds$, $\bar y = \frac1m\int_C y\rho\,ds$.
 
 </TinhChat>
 
@@ -138,7 +138,7 @@ Với đường trơn từng khúc, cộng các khúc lại thì các giá trị
 
 Một nửa vòng dây $x^2 + y^2 = a^2$, $y \ge 0$, có mật độ khối lượng tỉ lệ với độ cao: $\rho = y$. Tính khối lượng và trọng tâm.
 
-**Lời giải.** Tham số hoá $\vec r(t) = (a\cos t, a\sin t)$, $t \in [0; \pi]$, $\lVert\vec r\,'\rVert = a$. Khối lượng $m = \int_0^\pi a\sin t\cdot a\,dt = 2a^2$. Do đối xứng qua $Oy$, $\bar x = 0$. $\int_C y\cdot\rho\,ds = \int_0^\pi a^2\sin^2 t\cdot a\,dt = \dfrac{\pi a^3}{2}$, nên $\bar y = \dfrac{\pi a^3/2}{2a^2} = \dfrac{\pi a}{4} \approx 0{,}785a$. (Với dây đồng chất, $\bar y = \tfrac{2a}{\pi} \approx 0{,}637a$: mật độ dồn lên cao kéo trọng tâm lên.)
+**Lời giải.** Tham số hoá $\vec r(t) = (a\cos t, a\sin t)$, $t \in [0; \pi]$, $\lVert\vec r\,'\rVert = a$. Khối lượng $m = \int_0^\pi a\sin t\cdot a\,dt = 2a^2$. Do đối xứng qua $Oy$, $\bar x = 0$. $\int_C y\cdot\rho\,ds = \int_0^\pi a^2\sin^2 t\cdot a\,dt = \frac{\pi a^3}{2}$, nên $\bar y = \frac{\pi a^3/2}{2a^2} = \frac{\pi a}{4} \approx 0{,}785a$. (Với dây đồng chất, $\bar y = \tfrac{2a}{\pi} \approx 0{,}637a$: mật độ dồn lên cao kéo trọng tâm lên.)
 
 </ViDu>
 
@@ -156,7 +156,7 @@ $$
 
 <ViDu tieu_de="cùng hai đầu mút, khác đường, khác kết quả">
 
-Tính $\displaystyle\int_C xy\,dx + x^2\,dy$ từ $O(0, 0)$ tới $B(1, 1)$ theo (a) đoạn thẳng $y = x$; (b) parabol $y = x^2$. Làm lại với $\displaystyle\int_C 2xy\,dx + x^2\,dy$.
+Tính $\displaystyle\int_C xy\,dx + x^2\,dy$ từ $O(0, 0)$ tới $B(1, 1)$ theo (a) đoạn thẳng $y = x$; (b) parabol $y = x^2$. Làm lại với $\int_C 2xy\,dx + x^2\,dy$.
 
 **Lời giải.** (a) $x = y = t$, $t: 0 \to 1$: $\int_0^1 (t^2 + t^2)\,dt = \tfrac23$. (b) $x = t$, $y = t^2$: $xy\,dx = t^3\,dt$, $x^2\,dy = t^2\cdot 2t\,dt$, nên $\int_0^1 3t^3\,dt = \tfrac34$. Hai kết quả khác nhau: trường $(xy, x^2)$ không phải trường thế (thật vậy $P_y = x \ne 2x = Q_x$).
 
@@ -238,7 +238,7 @@ Tính độ dài của một vòng đường đinh ốc $\vec r(t) = (3\cos t, 3
 
 <BaiTap id="bt-4" muc="thong-hieu">
 
-Biết $\displaystyle\int_C f\,ds = 3$ và $\displaystyle\int_C P\,dx + Q\,dy = 5$ với $C$ là một cung có hướng từ $A$ tới $B$. Gọi $-C$ là cùng cung đó nhưng đi từ $B$ về $A$. Khi đó $\displaystyle\int_{-C} f\,ds$ và $\displaystyle\int_{-C} P\,dx + Q\,dy$ lần lượt bằng
+Biết $\int_C f\,ds = 3$ và $\int_C P\,dx + Q\,dy = 5$ với $C$ là một cung có hướng từ $A$ tới $B$. Gọi $-C$ là cùng cung đó nhưng đi từ $B$ về $A$. Khi đó $\int_{-C} f\,ds$ và $\int_{-C} P\,dx + Q\,dy$ lần lượt bằng
 
 <TracNghiem lua_chon={["3 và −5", "−3 và −5", "3 và 5", "−3 và 5"]} dung={0} />
 
@@ -341,7 +341,7 @@ $$
 
 **Bước 2. Định lý cơ bản.** $\int_C\nabla f\cdot d\vec r = f(\vec r(1)) - f(\vec r(0)) = f(x) - f(x')$. Đây là tính chất "đầy đủ" của phương pháp: các phần đóng góp cộng lại đúng bằng độ chênh của đầu ra so với điểm mốc.
 
-**Bước 3. Tính cụ thể.** $\vec r(t) = (2t, 3t)$. $\dfrac{\partial f}{\partial x_1} = x_2 = 3t$, nên $A_1 = 2\int_0^1 3t\,dt = 3$. Tương tự $\dfrac{\partial f}{\partial x_2} = x_1 = 2t$, $A_2 = 3\int_0^1 2t\,dt = 3$.
+**Bước 3. Tính cụ thể.** $\vec r(t) = (2t, 3t)$. $\frac{\partial f}{\partial x_1} = x_2 = 3t$, nên $A_1 = 2\int_0^1 3t\,dt = 3$. Tương tự $\frac{\partial f}{\partial x_2} = x_1 = 2t$, $A_2 = 3\int_0^1 2t\,dt = 3$.
 
 **Kiểm lại.** $A_1 + A_2 = 6 = f(2, 3) - f(0, 0)$. Đúng như phần (a).
 

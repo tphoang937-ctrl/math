@@ -27,9 +27,10 @@ Chọn mặt, đặt điểm khai triển $(x_0, y_0)$ và chọn bậc xấp x�
 
 Nếu $f_x, f_y$ lại có đạo hàm riêng thì ta có bốn đạo hàm riêng cấp hai:
 
-$$
-f_{xx} = \frac{\partial^2 f}{\partial x^2} = (f_x)_x,\quad f_{xy} = \frac{\partial^2 f}{\partial y\,\partial x} = (f_x)_y,\quad f_{yx} = \frac{\partial^2 f}{\partial x\,\partial y} = (f_y)_x,\quad f_{yy} = \frac{\partial^2 f}{\partial y^2} = (f_y)_y .
-$$
+- $f_{xx} = \dfrac{\partial^2 f}{\partial x^2} = (f_x)_x$
+- $f_{xy} = \dfrac{\partial^2 f}{\partial y\,\partial x} = (f_x)_y$
+- $f_{yx} = \dfrac{\partial^2 f}{\partial x\,\partial y} = (f_y)_x$
+- $f_{yy} = \dfrac{\partial^2 f}{\partial y^2} = (f_y)_y$
 
 $f_{xy}$ và $f_{yx}$ gọi là các **đạo hàm hỗn hợp**. Giáo trình còn viết $f''_{xy}$, $f''_{x^2}$. Tương tự có đạo hàm cấp ba, cấp bốn…
 
@@ -199,7 +200,7 @@ Chứng minh $u = \ln(x^2 + y^2)$ thoả phương trình Laplace $u_{xx} + u_{yy
 
 <LoiGiai>
 
-**Bước 1.** Đặt $r^2 = x^2 + y^2$. $u_x = \dfrac{2x}{r^2}$, $u_{xx} = \dfrac{2r^2 - 2x\cdot2x}{r^4} = \dfrac{2(y^2 - x^2)}{r^4}$.
+**Bước 1.** Đặt $r^2 = x^2 + y^2$. $u_x = \frac{2x}{r^2}$, $u_{xx} = \frac{2r^2 - 2x\cdot2x}{r^4} = \frac{2(y^2 - x^2)}{r^4}$.
 
 **Bước 2.** Do vai trò đối xứng: $u_{yy} = \dfrac{2(x^2 - y^2)}{r^4}$.
 
@@ -237,7 +238,7 @@ Viết khai triển Taylor bậc hai của $f = \cos x\cos y$ tại $(0, 0)$ r�
 
 **Bước 2.** $f_{xx} = -\cos x\cos y = -1$, $f_{xy} = \sin x\sin y = 0$, $f_{yy} = -1$ tại gốc.
 
-**Bước 3.** $f \approx 1 - \dfrac{x^2 + y^2}{2}$. Với $x = 0{,}01$, $y = 0{,}02$: $1 - \dfrac{0{,}0001 + 0{,}0004}{2} = 1 - 0{,}00025 = 0{,}99975$.
+**Bước 3.** $f \approx 1 - \frac{x^2 + y^2}{2}$. Với $x = 0{,}01$, $y = 0{,}02$: $1 - \frac{0{,}0001 + 0{,}0004}{2} = 1 - 0{,}00025 = 0{,}99975$.
 
 **Kiểm tra.** Giá trị máy tính $\approx 0{,}9997500$; phần dư là bậc bốn, cỡ $10^{-8}$.
 
