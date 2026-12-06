@@ -69,13 +69,14 @@ export default function CayBayes({ ti_le = 0.01, do_nhay = 0.99, dac_hieu = 0.95
           <Label x={0.98} y={0.34} text={fmt(r.o.khoeDuong, 4)} anchor="end" tone="xau" />
           <Label x={0.98} y={0.06} text={fmt(r.o.khoeAm, 4)} anchor="end" />
         </Plot>
-        <Plot x={[0, 1]} y={[0, 1]} width={300} height={300} grid={false} axes={false} label="Lưới diện tích: bề ngang là tỉ lệ bệnh, bề cao là kết quả xét nghiệm">
+        <Plot x={[0, 1]} y={[0, 1.1]} width={300} height={330} grid={false} axes={false} label="Lưới diện tích: bề ngang là tỉ lệ bệnh, bề cao là kết quả xét nghiệm">
           <Polygon tone="xau" opacity={0.85} points={[[0, 0], [w, 0], [w, se], [0, se]]} />
           <Polygon tone="nhat" opacity={0.3} points={[[0, se], [w, se], [w, 1], [0, 1]]} />
           <Polygon tone="xau" opacity={0.3} points={[[w, 0], [1, 0], [1, 1 - sp], [w, 1 - sp]]} />
           <Polygon tone="tot" opacity={0.25} points={[[w, 1 - sp], [1, 1 - sp], [1, 1], [w, 1]]} />
-          <Label x={w + 0.02} y={0.95} text="không bệnh" />
-          <Label x={0.01} y={1.02} text="bệnh" />
+          {/* dải trên cùng (y từ 1 đến 1,1) dành cho nhãn cột: "bệnh" ở mép trái (cột hẹp khi tỉ lệ bệnh nhỏ), "không bệnh" ở mép phải */}
+          <Label x={0.01} y={1.03} text="bệnh" tone="xau" />
+          <Label x={0.99} y={1.03} text="không bệnh" anchor="end" />
           <Label x={(1 + w) / 2} y={Math.max(0.02, (1 - sp) / 2 - 0.02)} text="dương tính giả" anchor="middle" />
         </Plot>
       </div>
