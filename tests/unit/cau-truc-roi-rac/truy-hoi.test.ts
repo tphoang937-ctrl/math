@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { giaiTruyHoi, tinhDay } from '../../../src/components/tuong-tac/cau-truc-roi-rac/lib/truy-hoi';
+import { giaiTruyHoi, tinhDay, vietHeThuc } from '../../../src/components/tuong-tac/cau-truc-roi-rac/lib/truy-hoi';
 
 describe('tinhDay: tính lặp a_n = c1 a_{n-1} + c2 a_{n-2}', () => {
   it('Fibonacci và hệ thức bậc một', () => {
@@ -80,5 +80,17 @@ describe('giaiTruyHoi: phương trình đặc trưng và công thức nghiệm',
   it('c2 = 0 coi là bậc một, bậc 0 bị từ chối', () => {
     expect(giaiTruyHoi([3, 0], [2, 6]).loai).toBe('bac-1');
     expect(() => giaiTruyHoi([], [])).toThrow();
+  });
+});
+
+describe('vietHeThuc: in hệ thức không có hệ số 0 hay 1 thừa', () => {
+  it('bỏ hệ số 1, bỏ số hạng hệ số 0, dấu trừ đúng chỗ', () => {
+    expect(vietHeThuc(1, 1)).toBe('a_n = a_{n-1} + a_{n-2}');
+    expect(vietHeThuc(0, -1)).toBe('a_n = -a_{n-2}');
+    expect(vietHeThuc(3, 0)).toBe('a_n = 3a_{n-1}');
+    expect(vietHeThuc(-1, 2)).toBe('a_n = -a_{n-1} + 2a_{n-2}');
+    expect(vietHeThuc(5, -6)).toBe('a_n = 5a_{n-1} - 6a_{n-2}');
+    expect(vietHeThuc(4, -1)).toBe('a_n = 4a_{n-1} - a_{n-2}');
+    expect(vietHeThuc(0, 0)).toBe('a_n = 0');
   });
 });
