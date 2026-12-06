@@ -136,7 +136,7 @@ describe('thế xuôi, thế ngược', () => {
         ],
         [7, 7, 8],
       ),
-      [2, 5 / 3, 2],
+      [5 / 3, 5 / 3, 2],
     );
     gan(
       theXuoi(
@@ -246,8 +246,8 @@ describe('ma trận, chuẩn, số điều kiện', () => {
     ];
     expect(chuanMaTran(A, 1)).toBe(6);
     expect(chuanMaTran(A, 'vc')).toBe(7);
-    // AᵀA = [[10, 10], [10, 20]], λmax = 15 + 5√2
-    expect(chuanMaTran(A, 2)).toBeCloseTo(Math.sqrt(15 + 5 * Math.SQRT2), 10);
+    // AᵀA = [[10, 10], [10, 20]], λmax = 15 + 5√5
+    expect(chuanMaTran(A, 2)).toBeCloseTo(Math.sqrt(15 + 5 * Math.sqrt(5)), 10);
   });
   it('trị riêng ma trận đối xứng (Jacobi quay)', () => {
     const l = triRiengDoiXung([
