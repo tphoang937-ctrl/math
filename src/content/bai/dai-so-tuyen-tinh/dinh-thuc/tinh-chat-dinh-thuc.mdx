@@ -1,0 +1,439 @@
+---
+mo_ta: Các tính chất của định thức qua biến đổi sơ cấp, chuyển vị và phép nhân; tính định thức bằng cách đưa về tam giác; ma trận phụ hợp, quy tắc Cramer và cách tìm hạng bằng định thức con.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 1, mục 1.5 (tính chất của định thức) và 1.6 Ứng dụng của định thức (tính hạng, tính ma trận nghịch đảo); Chương 2, mục 2.2 (hệ Cramer và quy tắc Cramer)"
+cap_nhat: 2026-12-06
+---
+
+import DinhThucTamGiac from '../../../../components/tuong-tac/dai-so-tuyen-tinh/DinhThucTamGiac.astro';
+import DinhThucDienTich from '../../../../components/tuong-tac/dai-so-tuyen-tinh/DinhThucDienTich.astro';
+
+## Trực giác
+
+Khai triển Laplace một định thức cấp $n$ không có số 0 cần cỡ $n!$ phép nhân: cấp 10 đã là hơn ba triệu số hạng. Cách nhanh hơn nhiều là dùng lại khử Gauss: đưa ma trận về tam giác, rồi nhân các phần tử chéo. Muốn vậy ta cần biết mỗi phép biến đổi sơ cấp làm định thức thay đổi thế nào. Nhìn định thức như diện tích có dấu thì cả ba quy tắc đều thấy được:
+
+- **cộng bội của một hàng (cột) vào hàng (cột) khác**: hình bình hành bị trượt, đáy và chiều cao giữ nguyên, nên định thức **không đổi**;
+- **nhân một hàng với $k$**: một cạnh dài ra $k$ lần, nên định thức **nhân $k$**;
+- **đổi chỗ hai hàng**: hướng bị lật, nên định thức **đổi dấu**.
+
+Từ các quy tắc này suy ra $\det(AB) = \det A \cdot \det B$ (co giãn hai lần liên tiếp thì hệ số nhân lại với nhau), công thức nghịch đảo bằng ma trận phụ hợp và quy tắc Cramer giải hệ vuông.
+
+## Minh hoạ tương tác
+
+Bấm **Bước tiếp** để xem từng phép biến đổi và quy tắc tương ứng: đổi chỗ hàng làm định thức đổi dấu, cộng bội hàng thì giữ nguyên. Tới cuối, định thức bằng dấu tích luỹ nhân với tích đường chéo.
+
+<DinhThucTamGiac maTran={[[0, 2, 1], [1, 1, 1], [2, 0, 3]]} />
+
+<DinhThucTamGiac maTran={[[1, 2, 3, 1], [2, 4, 7, 3], [-1, 0, 1, 4], [3, 4, 2, 1]]} tieuDe="Định thức cấp 4: có bước đổi chỗ khi trụ bằng 0" />
+
+Với cấp 2, kiểm chứng ba quy tắc bằng hình: bật chế độ trượt (cộng bội cột 1 vào cột 2), nhân $u$ với 2, đổi chỗ hai cột.
+
+<DinhThucDienTich u={[2, 1]} v={[1, 3]} />
+
+## Định nghĩa
+
+<TinhChat tieu_de="định thức qua chuyển vị và biến đổi sơ cấp">
+
+Với $A$ vuông cấp $n$:
+
+1. $\det A^T = \det A$. Vì vậy mọi tính chất dưới đây đúng cho cả **hàng** lẫn **cột**.
+2. Đổi chỗ hai hàng thì định thức đổi dấu.
+3. Nhân một hàng với số $k$ thì định thức nhân $k$. (Thừa số chung của một hàng được đưa ra ngoài định thức.)
+4. Cộng vào một hàng một bội của hàng khác thì định thức không đổi.
+5. Định thức bằng 0 nếu có một hàng toàn số 0, hoặc hai hàng tỉ lệ (đặc biệt hai hàng bằng nhau).
+6. Định thức tuyến tính theo từng hàng: nếu hàng $i$ là tổng $u + v$ thì $\det$ bằng tổng hai định thức có hàng $i$ lần lượt là $u$ và $v$ (các hàng khác giữ nguyên).
+
+</TinhChat>
+
+<DinhLy tieu_de="định thức của tích">
+
+Với $A, B$ vuông cùng cấp: $\det(AB) = \det A \cdot \det B$.
+
+</DinhLy>
+
+<HeQua tieu_de="của định lý định thức của tích">
+
+1. $\det(kA) = k^n \det A$ (mỗi hàng trong $n$ hàng đều nhân $k$).
+2. $A$ khả nghịch $\iff \det A \ne 0$, và khi đó $\det(A^{-1}) = \dfrac{1}{\det A}$ (từ $\det A \cdot \det A^{-1} = \det I = 1$).
+3. $\det(A^k) = (\det A)^k$.
+
+</HeQua>
+
+### Tính định thức bằng biến đổi về tam giác
+
+Dùng tính chất 2 và 4 (cùng lắm là thêm tính chất 3) để đưa $A$ về tam giác trên $U$, ghi lại số lần đổi chỗ $s$ và các hệ số đã nhân. Nếu chỉ dùng đổi chỗ và cộng bội hàng thì
+
+$$
+\det A = (-1)^s\, u_{11}u_{22}\cdots u_{nn}.
+$$
+
+Trong thực hành, nên kết hợp: biến đổi để một hàng hoặc một cột có nhiều số 0, rồi khai triển Laplace theo hàng, cột đó.
+
+<DinhNghia tieu_de="ma trận phụ hợp">
+
+Với $A$ vuông cấp $n$ và $A_{ij}$ là phần bù đại số của $a_{ij}$, ma trận
+
+$$
+\operatorname{adj} A = \begin{pmatrix} A_{11} & A_{21} & \cdots & A_{n1} \\ A_{12} & A_{22} & \cdots & A_{n2} \\ \vdots & & & \vdots \\ A_{1n} & A_{2n} & \cdots & A_{nn} \end{pmatrix}
+$$
+
+(chuyển vị của ma trận các phần bù đại số) gọi là **ma trận phụ hợp** của $A$ (có giáo trình ký hiệu $A^*$ hoặc $\tilde A$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="nghịch đảo bằng ma trận phụ hợp">
+
+$A \cdot \operatorname{adj} A = \operatorname{adj} A \cdot A = (\det A)\, I_n$. Do đó nếu $\det A \ne 0$ thì
+
+$$
+A^{-1} = \frac{1}{\det A} \operatorname{adj} A.
+$$
+
+</DinhLy>
+
+Lý do: phần tử $(i, i)$ của $A \cdot \operatorname{adj} A$ là khai triển Laplace của $\det A$ theo hàng $i$; phần tử $(i, k)$ với $i \ne k$ là khai triển theo hàng $k$ của ma trận có hai hàng $i$ và $k$ bằng nhau, nên bằng 0.
+
+<DinhLy tieu_de="quy tắc Cramer">
+
+Hệ $n$ phương trình $n$ ẩn $AX = B$ với $D = \det A \ne 0$ (hệ Cramer) có nghiệm duy nhất
+
+$$
+x_j = \frac{D_j}{D}, \qquad j = 1, \dots, n,
+$$
+
+trong đó $D_j$ là định thức của ma trận thu được từ $A$ khi thay cột $j$ bằng cột vế phải $B$.
+
+</DinhLy>
+
+Khi $D = 0$, quy tắc Cramer không áp dụng được: hệ có thể vô nghiệm hoặc vô số nghiệm, phải xét tiếp bằng hạng (bài Hạng của ma trận).
+
+<DinhLy tieu_de="hạng bằng định thức con">
+
+Định thức con cấp $k$ của ma trận $A$ (cỡ bất kỳ) là định thức của ma trận vuông lấy từ $k$ hàng và $k$ cột của $A$. Khi đó $r(A)$ bằng cấp cao nhất của một định thức con khác 0.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="biến đổi về tam giác">
+
+Tính $D = \begin{vmatrix} 0 & 2 & 1 \\ 1 & 1 & 1 \\ 2 & 0 & 3 \end{vmatrix}$ (ma trận của minh hoạ thứ nhất).
+
+**Lời giải.**
+
+$$
+D \overset{h_1 \leftrightarrow h_2}{=} -\begin{vmatrix} 1 & 1 & 1 \\ 0 & 2 & 1 \\ 2 & 0 & 3 \end{vmatrix}
+\overset{h_3 - 2h_1}{=} -\begin{vmatrix} 1 & 1 & 1 \\ 0 & 2 & 1 \\ 0 & -2 & 1 \end{vmatrix}
+\overset{h_3 + h_2}{=} -\begin{vmatrix} 1 & 1 & 1 \\ 0 & 2 & 1 \\ 0 & 0 & 2 \end{vmatrix} = -(1 \cdot 2 \cdot 2) = -4.
+$$
+
+Kiểm tra bằng khai triển theo hàng 1 ban đầu: $0 - 2(3 - 2) + 1(0 - 2) = -4$.
+
+</ViDu>
+
+<ViDu tieu_de="nghịch đảo bằng ma trận phụ hợp">
+
+Tìm $A^{-1}$ với $A = \begin{pmatrix} 1 & 2 & 3 \\ 0 & 1 & 4 \\ 5 & 6 & 0 \end{pmatrix}$.
+
+**Lời giải.**
+
+**Bước 1.** Khai triển theo cột 1: $\det A = 1(0 - 24) + 5(8 - 3) = -24 + 25 = 1 \ne 0$.
+
+**Bước 2 (chín phần bù đại số).**
+
+$$
+\begin{aligned}
+A_{11} &= +\begin{vmatrix} 1 & 4 \\ 6 & 0 \end{vmatrix} = -24, & A_{12} &= -\begin{vmatrix} 0 & 4 \\ 5 & 0 \end{vmatrix} = 20, & A_{13} &= +\begin{vmatrix} 0 & 1 \\ 5 & 6 \end{vmatrix} = -5, \\
+A_{21} &= -\begin{vmatrix} 2 & 3 \\ 6 & 0 \end{vmatrix} = 18, & A_{22} &= +\begin{vmatrix} 1 & 3 \\ 5 & 0 \end{vmatrix} = -15, & A_{23} &= -\begin{vmatrix} 1 & 2 \\ 5 & 6 \end{vmatrix} = 4, \\
+A_{31} &= +\begin{vmatrix} 2 & 3 \\ 1 & 4 \end{vmatrix} = 5, & A_{32} &= -\begin{vmatrix} 1 & 3 \\ 0 & 4 \end{vmatrix} = -4, & A_{33} &= +\begin{vmatrix} 1 & 2 \\ 0 & 1 \end{vmatrix} = 1.
+\end{aligned}
+$$
+
+**Bước 3 (chuyển vị rồi chia cho det).** Hàng $i$ của $\operatorname{adj} A$ là cột $i$ của bảng trên:
+
+$$
+A^{-1} = \frac{1}{1}\begin{pmatrix} -24 & 18 & 5 \\ 20 & -15 & -4 \\ -5 & 4 & 1 \end{pmatrix},
+$$
+
+trùng với kết quả tìm bằng Gauss–Jordan ở bài Ma trận nghịch đảo.
+
+</ViDu>
+
+<ViDu tieu_de="quy tắc Cramer">
+
+Giải hệ $\begin{cases} 2x + y - z = 3 \\ x - y + 2z = 4 \\ 3x + 2y + z = 8 \end{cases}$
+
+**Lời giải.**
+
+**Bước 1.** $D = \begin{vmatrix} 2 & 1 & -1 \\ 1 & -1 & 2 \\ 3 & 2 & 1 \end{vmatrix} = 2(-1 - 4) - 1(1 - 6) - 1(2 + 3) = -10 + 5 - 5 = -10 \ne 0$: hệ Cramer.
+
+**Bước 2.** Thay từng cột bằng $(3, 4, 8)^T$:
+
+$$
+D_x = \begin{vmatrix} 3 & 1 & -1 \\ 4 & -1 & 2 \\ 8 & 2 & 1 \end{vmatrix} = 3(-5) - 1(4 - 16) - 1(8 + 8) = -19,
+$$
+
+$$
+D_y = \begin{vmatrix} 2 & 3 & -1 \\ 1 & 4 & 2 \\ 3 & 8 & 1 \end{vmatrix} = 2(4 - 16) - 3(1 - 6) - 1(8 - 12) = -5,
+$$
+
+$$
+D_z = \begin{vmatrix} 2 & 1 & 3 \\ 1 & -1 & 4 \\ 3 & 2 & 8 \end{vmatrix} = 2(-8 - 8) - 1(8 - 12) + 3(2 + 3) = -13.
+$$
+
+**Bước 3.** $x = \dfrac{-19}{-10} = \dfrac{19}{10}$, $y = \dfrac{-5}{-10} = \dfrac12$, $z = \dfrac{-13}{-10} = \dfrac{13}{10}$.
+
+**Kiểm tra** phương trình 3: $3 \cdot \tfrac{19}{10} + 2 \cdot \tfrac12 + \tfrac{13}{10} = \tfrac{57 + 10 + 13}{10} = 8$.
+
+</ViDu>
+
+<ViDu tieu_de="hạng theo tham số bằng định thức con">
+
+Tìm hạng của $A = \begin{pmatrix} 1 & 2 & 1 & 3 \\ 2 & 4 & m & 6 \\ 1 & 2 & 1 & m \end{pmatrix}$ theo $m$.
+
+**Lời giải.**
+
+**Bước 1.** $A$ có 3 hàng nên $r(A) \le 3$. Các định thức con cấp 3 lấy từ ba hàng và ba trong bốn cột. Hai cột đầu tỉ lệ nên định thức con chứa cả cột 1 và cột 2 bằng 0. Xét cột 1, 3, 4:
+
+$$
+\begin{vmatrix} 1 & 1 & 3 \\ 2 & m & 6 \\ 1 & 1 & m \end{vmatrix} \overset{\substack{h_2 - 2h_1 \\ h_3 - h_1}}{=} \begin{vmatrix} 1 & 1 & 3 \\ 0 & m - 2 & 0 \\ 0 & 0 & m - 3 \end{vmatrix} = (m - 2)(m - 3).
+$$
+
+**Bước 2.** Nếu $m \ne 2$ và $m \ne 3$ thì có định thức con cấp 3 khác 0, nên $r(A) = 3$.
+
+**Bước 3.** $m = 2$: hàng 2 bằng hai lần hàng 1, mọi định thức con cấp 3 bằng 0; định thức con $\begin{vmatrix} 1 & 3 \\ 1 & 2 \end{vmatrix} = -1 \ne 0$ (hàng 1, 3; cột 1, 4) nên $r(A) = 2$. $m = 3$: hàng 3 bằng hàng 1; định thức con $\begin{vmatrix} 1 & 1 \\ 2 & 3 \end{vmatrix} = 1 \ne 0$ (hàng 1, 2; cột 1, 3) nên $r(A) = 2$.
+
+**Kết luận.** $r(A) = 3$ khi $m \notin \{2; 3\}$, và $r(A) = 2$ khi $m = 2$ hoặc $m = 3$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $A$ vuông cấp 3 với $\det A = 3$. Tính $\det(2A)$.
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** $2A$ nhân **cả ba hàng** của $A$ với 2, mỗi hàng góp một thừa số 2.
+
+**Bước 2.** $\det(2A) = 2^3 \det A = 8 \cdot 3 = 24$ (không phải $2 \cdot 3 = 6$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Phép biến đổi nào **không** làm thay đổi định thức?
+
+<TracNghiem lua_chon={["Đổi chỗ hàng 1 và hàng 2", "Nhân hàng 2 với −1", "Thay hàng 3 bằng hàng 3 trừ 5 lần hàng 1", "Thay hàng 1 bằng 2 lần hàng 1 cộng hàng 2"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Đổi chỗ hai hàng: đổi dấu. Nhân một hàng với $-1$: nhân $-1$, tức là đổi dấu.
+
+**Bước 2.** "Hàng 3 trừ 5 lần hàng 1" là cộng một bội của hàng khác: định thức không đổi.
+
+**Bước 3.** "2 lần hàng 1 cộng hàng 2" gồm nhân hàng 1 với 2 (định thức nhân 2) rồi cộng hàng 2 (không đổi): định thức nhân 2. Đáp án: phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $A, B$ vuông cấp 3, $\det A = -2$, $\det B = 5$. Tính $\det\left(A^T B^{-1} A^2\right)$.
+
+<DapSo gia_tri="-8/5" />
+
+<LoiGiai>
+
+**Bước 1.** Định thức của tích bằng tích các định thức: $\det(A^T B^{-1} A^2) = \det A^T \cdot \det B^{-1} \cdot \det(A^2)$.
+
+**Bước 2.** $\det A^T = \det A = -2$; $\det B^{-1} = \tfrac15$; $\det(A^2) = (\det A)^2 = 4$.
+
+**Bước 3.** Kết quả: $(-2) \cdot \tfrac15 \cdot 4 = -\tfrac85$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\begin{vmatrix} 1 & 1 & 1 & 1 \\ 1 & 2 & 3 & 4 \\ 1 & 3 & 6 & 10 \\ 1 & 4 & 10 & 20 \end{vmatrix}$ bằng cách đưa về tam giác.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Trừ hàng 1 khỏi ba hàng dưới (định thức không đổi):
+
+$$
+\begin{vmatrix} 1 & 1 & 1 & 1 \\ 0 & 1 & 2 & 3 \\ 0 & 2 & 5 & 9 \\ 0 & 3 & 9 & 19 \end{vmatrix}.
+$$
+
+**Bước 2.** $h_3 \to h_3 - 2h_2$ được $(0, 0, 1, 3)$; $h_4 \to h_4 - 3h_2$ được $(0, 0, 3, 10)$.
+
+**Bước 3.** $h_4 \to h_4 - 3h_3$ được $(0, 0, 0, 1)$. Ma trận tam giác trên với đường chéo $1, 1, 1, 1$.
+
+**Bước 4.** Không có phép đổi chỗ nên định thức bằng $1 \cdot 1 \cdot 1 \cdot 1 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Dùng ma trận phụ hợp tìm nghịch đảo của $A = \begin{pmatrix} 2 & 1 & 1 \\ 1 & 3 & 2 \\ 1 & 0 & 0 \end{pmatrix}$. Nhập phần tử hàng 3, cột 3 của $A^{-1}$.
+
+<DapSo gia_tri="-5" />
+
+<LoiGiai>
+
+**Bước 1.** Khai triển theo hàng 3 (chỉ $a_{31} = 1$, dấu $+$): $\det A = \begin{vmatrix} 1 & 1 \\ 3 & 2 \end{vmatrix} = 2 - 3 = -1$.
+
+**Bước 2 (phần bù đại số).**
+$A_{11} = 0$, $A_{12} = -(0 - 2) = 2$, $A_{13} = 0 - 3 = -3$;
+$A_{21} = -(0 - 0) = 0$, $A_{22} = 0 - 1 = -1$, $A_{23} = -(0 - 1) = 1$;
+$A_{31} = 2 - 3 = -1$, $A_{32} = -(4 - 1) = -3$, $A_{33} = 6 - 1 = 5$.
+
+**Bước 3.** $\operatorname{adj} A = \begin{pmatrix} 0 & 0 & -1 \\ 2 & -1 & -3 \\ -3 & 1 & 5 \end{pmatrix}$, nên $A^{-1} = \dfrac{1}{-1}\operatorname{adj} A = \begin{pmatrix} 0 & 0 & 1 \\ -2 & 1 & 3 \\ 3 & -1 & -5 \end{pmatrix}$.
+
+**Bước 4 (kiểm tra).** Hàng 3 của $A$ là $(1, 0, 0)$, nhân với $A^{-1}$ cho hàng 1 của $A^{-1}$: $(0, 0, 1)$, đúng là hàng 3 của $I$. Hàng 1 của $A$ nhân cột 3: $2 + 3 - 5 = 0$. Phần tử cần tìm là $-5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Giải và biện luận theo $m$ hệ $\begin{cases} mx + y = 1 \\ x + my = 1 \end{cases}$ bằng quy tắc Cramer.
+
+<LoiGiai>
+
+**Bước 1.** $D = \begin{vmatrix} m & 1 \\ 1 & m \end{vmatrix} = m^2 - 1$, $D_x = \begin{vmatrix} 1 & 1 \\ 1 & m \end{vmatrix} = m - 1$, $D_y = \begin{vmatrix} m & 1 \\ 1 & 1 \end{vmatrix} = m - 1$.
+
+**Bước 2 ($D \ne 0$, tức $m \ne \pm 1$).** Nghiệm duy nhất $x = y = \dfrac{m - 1}{m^2 - 1} = \dfrac{1}{m + 1}$.
+
+**Bước 3 ($m = 1$).** Hai phương trình đều là $x + y = 1$: vô số nghiệm $(x, y) = (t, 1 - t)$, $t \in \mathbb{R}$.
+
+**Bước 4 ($m = -1$).** Hệ thành $-x + y = 1$ và $x - y = 1$; cộng lại được $0 = 2$: vô nghiệm.
+
+(Chú ý: khi $D = 0$, Cramer không cho kết luận; phải xét trực tiếp hoặc so sánh hạng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Ma trận vuông $A$ gọi là **phản đối xứng** nếu $A^T = -A$. Chứng minh mọi ma trận phản đối xứng cấp lẻ đều có định thức bằng 0. Kiểm tra với $\begin{pmatrix} 0 & 2 & -1 \\ -2 & 0 & 3 \\ 1 & -3 & 0 \end{pmatrix}$.
+
+<LoiGiai>
+
+**Bước 1.** Lấy định thức hai vế của $A^T = -A$: $\det A^T = \det(-A)$.
+
+**Bước 2.** $\det A^T = \det A$ và $\det(-A) = (-1)^n \det A = -\det A$ khi $n$ lẻ.
+
+**Bước 3.** Vậy $\det A = -\det A$, tức $2\det A = 0$, $\det A = 0$.
+
+**Bước 4 (kiểm tra bằng Sarrus).** Dấu $+$: $0 + 2 \cdot 3 \cdot 1 + (-1)(-2)(-3) = 6 - 6 = 0$. Dấu $-$: $(-1) \cdot 0 \cdot 1 + 0 + 2 \cdot (-2) \cdot 0 = 0$. Định thức bằng $0 - 0 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Dùng định thức con, tìm hạng của $A = \begin{pmatrix} 1 & 1 & m \\ 1 & m & 1 \\ m & 1 & 1 \end{pmatrix}$ theo $m$.
+
+<LoiGiai>
+
+**Bước 1.** Tổng ba cột là $(m + 2)(1, 1, 1)^T$. Cộng cột 2 và cột 3 vào cột 1 (định thức không đổi), rồi đưa thừa số $m + 2$ ra ngoài:
+
+$$
+\det A = (m + 2)\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ 1 & 1 & 1 \end{vmatrix} \overset{\substack{h_1 - h_3 \\ h_2 - h_3}}{=} (m + 2)\begin{vmatrix} 0 & 0 & m - 1 \\ 0 & m - 1 & 0 \\ 1 & 1 & 1 \end{vmatrix}.
+$$
+
+Khai triển theo cột 1 (chỉ $a_{31} = 1$, dấu $+$): $\begin{vmatrix} 0 & m - 1 \\ m - 1 & 0 \end{vmatrix} = -(m - 1)^2$. Vậy $\det A = -(m + 2)(m - 1)^2$.
+
+**Bước 2.** $m \ne 1$ và $m \ne -2$: $\det A \ne 0$, $r(A) = 3$.
+
+**Bước 3.** $m = 1$: mọi phần tử bằng 1, mọi định thức con cấp 2 bằng 0, có phần tử khác 0 nên $r(A) = 1$.
+
+**Bước 4.** $m = -2$: $\det A = 0$ nhưng định thức con $\begin{vmatrix} 1 & 1 \\ 1 & -2 \end{vmatrix} = -3 \ne 0$, nên $r(A) = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Cho $A$ vuông thoả $A^2 = A$. Chứng minh $\det A \in \{0; 1\}$. Nếu thêm điều kiện $A$ khả nghịch thì $A$ bằng gì?
+
+<LoiGiai>
+
+**Bước 1.** Lấy định thức hai vế: $\det(A^2) = (\det A)^2 = \det A$, nên $\det A(\det A - 1) = 0$, tức $\det A = 0$ hoặc $\det A = 1$.
+
+**Bước 2.** Nếu $A$ khả nghịch, nhân hai vế của $A^2 = A$ với $A^{-1}$: $A = I$.
+
+(Ví dụ ma trận chiếu $A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix}$ thoả $A^2 = A$ và có $\det A = 0$: nó ép mặt phẳng xuống trục hoành.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A$ vuông cấp $n \ge 2$, khả nghịch. Chứng minh $\det(\operatorname{adj} A) = (\det A)^{n-1}$ và $\operatorname{adj}(\operatorname{adj} A) = (\det A)^{n-2} A$.
+
+<LoiGiai>
+
+**Bước 1.** Từ $A \cdot \operatorname{adj} A = (\det A) I_n$, lấy định thức: $\det A \cdot \det(\operatorname{adj} A) = (\det A)^n$. Vì $\det A \ne 0$, chia hai vế: $\det(\operatorname{adj} A) = (\det A)^{n-1}$.
+
+**Bước 2.** Đặt $B = \operatorname{adj} A = (\det A) A^{-1}$; $B$ khả nghịch vì $\det B \ne 0$. Áp dụng công thức $\operatorname{adj} B = (\det B) B^{-1}$:
+
+$$
+\operatorname{adj} B = (\det A)^{n-1} \cdot \big((\det A) A^{-1}\big)^{-1} = (\det A)^{n-1} \cdot \frac{1}{\det A} A = (\det A)^{n-2} A.
+$$
+
+**Bước 3 (kiểm tra với $n = 2$).** $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$ có $\operatorname{adj} A = \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}$, $\det(\operatorname{adj} A) = ad - bc = (\det A)^1$, và $\operatorname{adj}(\operatorname{adj} A) = \begin{pmatrix} a & b \\ c & d \end{pmatrix} = (\det A)^0 A$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="det(kA) = k · det A">
+
+Nhân ma trận với $k$ là nhân **mọi hàng** với $k$, nên $\det(kA) = k^n \det A$. Chỉ khi nhân **một hàng** thì định thức mới nhân $k$.
+
+</SaiLam>
+
+<SaiLam tieu_de="det(A + B) = det A + det B">
+
+Sai nói chung: $A = B = I_2$ cho $\det(A + B) = \det(2I_2) = 4$, còn $\det A + \det B = 2$. Định thức chỉ tuyến tính theo **từng hàng riêng lẻ**, không tuyến tính theo cả ma trận.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên chuyển vị khi lập ma trận phụ hợp">
+
+Phần bù đại số $A_{ij}$ đặt vào vị trí $(j, i)$ của $\operatorname{adj} A$, không phải $(i, j)$. Với ma trận không đối xứng, quên chuyển vị sẽ ra sai $A^{-1}$; luôn kiểm tra lại bằng $AA^{-1} = I$ ở vài phần tử.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Cramer khi D = 0">
+
+Khi $D = 0$, công thức $x_j = D_j / D$ vô nghĩa. Không được kết luận "vô nghiệm" chỉ vì $D = 0$; phải so sánh $r(A)$ với $r(\bar A)$.
+
+</SaiLam>

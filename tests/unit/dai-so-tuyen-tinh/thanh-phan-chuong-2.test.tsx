@@ -7,7 +7,7 @@ import DinhThucTamGiac from '../../../src/components/tuong-tac/dai-so-tuyen-tinh
 
 afterEach(() => cleanup());
 
-const docDet = (c: HTMLElement) => c.querySelector('[data-det]')?.getAttribute('data-det');
+const docDet = (c: Element) => c.querySelector('[data-det]')?.getAttribute('data-det');
 
 describe('chieuLenDuong', () => {
   it('chiếu vuông góc một điểm lên đường thẳng qua gốc g, phương d', () => {
