@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/dinh-ly-hoi-tu]
+muc: thong-hieu
+bo_de: bo-005
+thu_tu: 4
+diem: 2
+nguon_noi_bo: giai-tich-thuc-de-do-do-4
+---
+
+Áp dụng các định lý hội tụ, tìm $\lim\limits_{n \to \infty} \int_0^1 \left(1 + \dfrac xn\right)^n dx$.
+
+<LoiGiai>
+
+**Bước 1 (giới hạn từng điểm).** Với mỗi $x \in [0, 1]$: $\left(1 + \frac xn\right)^n \to e^x$.
+
+**Bước 2 (chặn).** Từ $\ln(1 + u) \le u$ ($u \ge 0$): $\left(1 + \frac xn\right)^n = e^{n\ln(1 + x/n)} \le e^x \le e$ trên $[0, 1]$. Hằng số $e$ khả tích trên $[0, 1]$ (độ đo hữu hạn).
+
+**Bước 3 (định lý hội tụ bị chặn).** Các $f_n$ liên tục nên đo được, hội tụ từng điểm và bị chặn bởi hàm khả tích, nên
+
+$$
+\lim_{n \to \infty} \int_0^1 \left(1 + \frac xn\right)^n dx = \int_0^1 e^x\,dx = e - 1 .
+$$
+
+(Cách khác: dãy $\left(1 + \frac xn\right)^n$ tăng theo $n$ với $x \ge 0$, dùng định lý hội tụ đơn điệu.)
+
+</LoiGiai>

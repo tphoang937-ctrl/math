@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc]
+muc: nhan-biet
+bo_de: bo-005
+thu_tu: 2
+diem: 2
+nguon_noi_bo: giai-tich-thuc-de-do-do-4
+---
+
+Cho không gian đo $(X, M, \mu)$. Cho $f, g: X \to \mathbb{R}$ là các hàm đo được. Chứng minh tập hợp $A = f^{-1}([-1, 4]) \cap g^{-1}([3, 6])$ là một tập đo được. Cho $x \in A$, chứng minh
+
+$$
+1 < f(x) + g(x) \le 10 .
+$$
+
+<LoiGiai>
+
+**Bước 1 (đo được).** $[-1, 4]$ và $[3, 6]$ là tập đóng nên là tập Borel. Hàm đo được có nghịch ảnh của mọi tập Borel là tập đo được, nên $f^{-1}([-1, 4]) \in M$ và $g^{-1}([3, 6]) \in M$. σ-đại số đóng với giao, nên $A \in M$.
+
+(Cách kiểm trực tiếp từ định nghĩa: $f^{-1}([-1, 4]) = \{f \ge -1\} \cap \{f \le 4\}$, mỗi tập đo được.)
+
+**Bước 2 (chặn).** $x \in A$ nghĩa là $-1 \le f(x) \le 4$ và $3 \le g(x) \le 6$. Cộng vế: $2 \le f(x) + g(x) \le 10$.
+
+**Kết luận.** $1 < 2 \le f(x) + g(x) \le 10$.
+
+</LoiGiai>
