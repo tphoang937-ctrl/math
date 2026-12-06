@@ -1,0 +1,454 @@
+---
+mo_ta: Không gian Hilbert là không gian Banach có chuẩn sinh từ tích vô hướng, nơi có góc, trực giao và Pythagore. Cauchy–Schwarz, đẳng thức hình bình hành, L² và ℓ²; định lý điểm gần nhất trên tập lồi đóng, phân tích trực giao, phép chiếu là bình phương tối thiểu trong vô hạn chiều; định lý biểu diễn Riesz và liên hệ với kernel.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 3, mục 3.1–3.3 (không gian tích vô hướng, Hilbert, phần bù trực giao, định lý chiếu), 3.8 (định lý biểu diễn Riesz)"
+cap_nhat: 2026-12-07
+---
+
+import ChieuDaThuc from '../../../../components/tuong-tac/giai-tich-ham/ChieuDaThuc.astro';
+
+## Trực giác
+
+Trong $\mathbb{R}^n$, bài toán bình phương tối thiểu có lời giải hình học gọn: điểm gần $b$ nhất trong không gian con $W$ là **hình chiếu vuông góc** $p$, và phần dư $b - p$ vuông góc với $W$ (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa" />). Mọi thứ dựa trên một công cụ: **tích vô hướng**, cho ta góc, vuông góc, Pythagore.
+
+Bây giờ thay vectơ bằng hàm. Muốn xấp xỉ hàm $f(x) = |x|$ trên $[-1, 1]$ bằng một đa thức bậc hai "tốt nhất". Nếu đo sai số bằng $\int_{-1}^1 (f - p)^2\,dx$ (bình phương tối thiểu liên tục), thì đó vẫn là bài toán chiếu: tích vô hướng $\langle f, g\rangle = \int_{-1}^1 f g\,dx$, không gian con là các đa thức bậc $\le 2$, hình chiếu là đa thức cần tìm. Hình học Euclid chuyển nguyên vẹn sang không gian hàm, miễn không gian **đầy đủ** để hình chiếu chắc chắn tồn tại. Không gian định chuẩn đầy đủ có chuẩn sinh từ tích vô hướng gọi là **không gian Hilbert**.
+
+Đây là không gian quen thuộc nhất của học máy, dù thường không được gọi tên:
+
+- Hồi quy với vô hạn đặc trưng, phương pháp kernel (SVM, hồi quy kernel, quá trình Gauss) làm việc trong một không gian Hilbert các hàm.
+- Biến ngẫu nhiên có phương sai hữu hạn tạo thành không gian Hilbert $L^2$ với $\langle X, Y\rangle = E[XY]$: hiệp phương sai là tích vô hướng, kỳ vọng có điều kiện là **hình chiếu**, dự đoán tốt nhất theo sai số bình phương là hình chiếu.
+- Định lý Riesz cho biết mỗi phiếm hàm tuyến tính liên tục là "tích vô hướng với một vectơ": đó là cách định nghĩa **gradient** trong không gian hàm.
+
+### Nhắc lại cần dùng
+
+Không gian Banach, không gian con đóng, phiếm hàm tuyến tính liên tục và chuẩn của nó (<LienKetBai id="giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach" />, <LienKetBai id="giai-tich-ham/toan-tu/toan-tu-bi-chan" />). Tích vô hướng, Gram–Schmidt và phương trình chuẩn trong $\mathbb{R}^n$ (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" />). Không gian $L^2[a, b]$ các hàm (lớp hàm bằng nhau hầu khắp nơi) có $\int_a^b |f|^2 < \infty$ dùng tích phân Lebesgue (<LienKetBai id="giai-tich-thuc/tich-phan-lebesgue/tich-phan-lebesgue" />); trong bài, mọi ví dụ cụ thể chỉ dùng hàm liên tục hoặc liên tục từng khúc, nên tích phân Riemann là đủ để tính.
+
+## Minh hoạ tương tác
+
+Chọn hàm $f$ và kéo **bậc n**: đường nhạt là hình chiếu trực giao $p$ của $f$ lên đa thức bậc $\le n$ trong $L^2[-1, 1]$. Quan sát sai số $\|f - p\|$ giảm khi $n$ tăng và đẳng thức Pythagore $\|f\|^2 = \|p\|^2 + \|f - p\|^2$ luôn đúng. Với $f = |x|$, các hệ số lẻ luôn bằng 0 (vì sao?). Với hàm bậc thang, sai số L² nhỏ dần nhưng đa thức vẫn vọt lố gần chỗ nhảy.
+
+<ChieuDaThuc ham="tri-tuyet-doi" n={2} />
+
+## Định nghĩa
+
+Trong bài, không gian vectơ là thực; với không gian phức chỉ cần thay $\langle y, x\rangle = \overline{\langle x, y\rangle}$ và sửa vài chỗ liên hợp.
+
+### Tích vô hướng và không gian Hilbert
+
+<DinhNghia tieu_de="tích vô hướng, không gian Hilbert">
+
+Một **tích vô hướng** trên không gian vectơ thực $H$ là hàm $\langle\cdot, \cdot\rangle : H \times H \to \mathbb{R}$ thoả, với mọi $x, y, z \in H$, $\alpha, \beta \in \mathbb{R}$:
+
+- $\langle \alpha x + \beta y, z\rangle = \alpha\langle x, z\rangle + \beta\langle y, z\rangle$ (tuyến tính);
+- $\langle x, y\rangle = \langle y, x\rangle$ (đối xứng);
+- $\langle x, x\rangle \ge 0$, và $\langle x, x\rangle = 0 \iff x = 0$.
+
+Đặt $\|x\| = \sqrt{\langle x, x\rangle}$. $H$ là **không gian Hilbert** nếu nó đầy đủ với chuẩn này (định lý dưới đây chứng tỏ đó là một chuẩn).
+
+</DinhNghia>
+
+<DinhLy tieu_de="Cauchy–Schwarz và bất đẳng thức tam giác">
+
+Với mọi $x, y \in H$: $\ |\langle x, y\rangle| \le \|x\|\,\|y\|$ (dấu bằng khi và chỉ khi $x, y$ cùng phương), và $\|x + y\| \le \|x\| + \|y\|$.
+
+</DinhLy>
+
+**Chứng minh.** Nếu $y = 0$ thì hiển nhiên. Nếu $y \ne 0$, với mọi $t \in \mathbb{R}$:
+
+$$
+0 \le \|x - ty\|^2 = \|x\|^2 - 2t\langle x, y\rangle + t^2\|y\|^2 .
+$$
+
+Chọn $t = \frac{\langle x, y\rangle}{\|y\|^2}$ (đỉnh parabol): $0 \le \|x\|^2 - \frac{\langle x, y\rangle^2}{\|y\|^2}$, tức $\langle x, y\rangle^2 \le \|x\|^2\|y\|^2$. Dấu bằng khi và chỉ khi $x - ty = 0$. Từ đó $\|x + y\|^2 = \|x\|^2 + 2\langle x, y\rangle + \|y\|^2 \le (\|x\| + \|y\|)^2$. $\blacksquare$
+
+Hệ quả: tích vô hướng **liên tục**: nếu $x_n \to x$, $y_n \to y$ thì $\langle x_n, y_n\rangle \to \langle x, y\rangle$, vì $|\langle x_n, y_n\rangle - \langle x, y\rangle| \le \|x_n - x\|\,\|y_n\| + \|x\|\,\|y_n - y\|$.
+
+<TinhChat tieu_de="đẳng thức hình bình hành">
+
+Trong không gian có tích vô hướng: $\|x + y\|^2 + \|x - y\|^2 = 2\|x\|^2 + 2\|y\|^2$. Ngược lại, một chuẩn thoả đẳng thức này với mọi $x, y$ thì sinh từ tích vô hướng $\langle x, y\rangle = \frac14\big(\|x + y\|^2 - \|x - y\|^2\big)$ (**đồng nhất thức phân cực**).
+
+</TinhChat>
+
+**Chứng minh (chiều thuận).** Khai triển: $\|x \pm y\|^2 = \|x\|^2 \pm 2\langle x, y\rangle + \|y\|^2$; cộng hai đẳng thức. Chiều ngược khó hơn; Bài tập 9 làm phần cốt lõi. $\blacksquare$
+
+Đẳng thức hình bình hành là "phép thử" chuẩn nào là chuẩn Hilbert: trong $\mathbb{R}^2$ chỉ chuẩn 2 (và các chuẩn dạng $\sqrt{x^TQx}$) qua được.
+
+<LuuY tieu_de="các không gian Hilbert cơ bản">
+
+- $\mathbb{R}^n$ với $\langle x, y\rangle = \sum x_iy_i$, hoặc với $\langle x, y\rangle_Q = x^TQy$, $Q$ đối xứng xác định dương.
+- $\ell^2$: dãy $(\xi_i)$ với $\sum\xi_i^2 < \infty$, $\langle x, y\rangle = \sum\xi_i\eta_i$ (chuỗi hội tụ tuyệt đối theo Cauchy–Schwarz). Đầy đủ: chứng minh như $\ell^1$.
+- $L^2[a, b]$ với $\langle f, g\rangle = \int_a^b fg$. Đầy đủ (định lý Riesz–Fischer, môn Giải tích hàm biến thực). $C[a, b]$ với cùng tích vô hướng **không** đầy đủ (giống bài Không gian Banach): $L^2[a, b]$ là bản hoàn thiện của nó.
+- $L^2(\Omega)$ các biến ngẫu nhiên có $E[X^2] < \infty$, $\langle X, Y\rangle = E[XY]$.
+
+</LuuY>
+
+### Trực giao và phần bù trực giao
+
+<DinhNghia tieu_de="trực giao, phần bù trực giao">
+
+$x \perp y$ nếu $\langle x, y\rangle = 0$. Với tập $M \subset H$, $M^\perp = \{x \in H : \langle x, m\rangle = 0\ \forall m \in M\}$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="cơ bản">
+
+1. (Pythagore) $x \perp y \Rightarrow \|x + y\|^2 = \|x\|^2 + \|y\|^2$.
+2. $M^\perp$ là không gian con **đóng** của $H$, với mọi tập $M$.
+3. $M \cap M^\perp \subset \{0\}$.
+
+</TinhChat>
+
+**Chứng minh.** (1) Khai triển như trên. (2) $M^\perp = \bigcap_{m \in M}\{x : \langle x, m\rangle = 0\}$; mỗi tập là hạt nhân của phiếm hàm liên tục $x \mapsto \langle x, m\rangle$, nên là không gian con đóng; giao của chúng cũng vậy. (3) $x \in M \cap M^\perp \Rightarrow \langle x, x\rangle = 0$. $\blacksquare$
+
+### Định lý điểm gần nhất
+
+<DinhLy tieu_de="điểm gần nhất trên tập lồi đóng">
+
+Cho $H$ là không gian Hilbert, $K \subset H$ khác rỗng, **lồi**, **đóng**. Với mỗi $x \in H$ có **duy nhất** $y_0 \in K$ sao cho $\|x - y_0\| = d := \inf_{y \in K}\|x - y\|$.
+
+</DinhLy>
+
+**Chứng minh.** *Tồn tại.* Chọn $y_n \in K$ với $\|x - y_n\| \to d$. Áp dụng đẳng thức hình bình hành cho $x - y_n$ và $x - y_m$:
+
+$$
+\|y_n - y_m\|^2 = 2\|x - y_n\|^2 + 2\|x - y_m\|^2 - 4\Big\|x - \frac{y_n + y_m}{2}\Big\|^2 .
+$$
+
+Do $K$ lồi, $\frac{y_n + y_m}{2} \in K$, nên số hạng cuối $\ge 4d^2$. Vậy $\|y_n - y_m\|^2 \le 2\|x - y_n\|^2 + 2\|x - y_m\|^2 - 4d^2 \to 2d^2 + 2d^2 - 4d^2 = 0$: $(y_n)$ là dãy Cauchy. $H$ đầy đủ nên $y_n \to y_0$; $K$ đóng nên $y_0 \in K$; chuẩn liên tục nên $\|x - y_0\| = d$.
+
+*Duy nhất.* Nếu $y_0, y_1 \in K$ đều đạt $d$, công thức trên (với $y_n = y_0$, $y_m = y_1$) cho $\|y_0 - y_1\|^2 \le 2d^2 + 2d^2 - 4d^2 = 0$. $\blacksquare$
+
+Cả ba giả thiết đều cần: không đầy đủ thì dãy cực tiểu có thể không có giới hạn; không lồi thì có thể nhiều điểm gần nhất (hai điểm của một mặt cầu); không phải chuẩn Hilbert thì có thể nhiều điểm gần nhất (chuẩn $\infty$ trong $\mathbb{R}^2$: mọi điểm $(t, 1)$, $|t| \le 1$, đều cách gốc đúng 1).
+
+### Phân tích trực giao và phép chiếu
+
+<DinhLy tieu_de="phân tích trực giao">
+
+Cho $M$ là không gian con **đóng** của không gian Hilbert $H$. Với mỗi $x \in H$:
+
+1. Điểm $y_0 \in M$ gần $x$ nhất được đặc trưng bởi $x - y_0 \perp M$.
+2. $x$ viết duy nhất dạng $x = y + z$ với $y \in M$, $z \in M^\perp$. Ta viết $H = M \oplus M^\perp$ và gọi $P_Mx = y$ là **hình chiếu trực giao** của $x$ lên $M$.
+3. $P_M$ là toán tử tuyến tính bị chặn, $P_M^2 = P_M$, $\|P_M\| = 1$ (nếu $M \ne \{0\}$), và $\|x\|^2 = \|P_Mx\|^2 + \|x - P_Mx\|^2$.
+
+</DinhLy>
+
+**Chứng minh.** (1) $M$ lồi đóng, có $y_0$ duy nhất. Với $m \in M$ và $t \in \mathbb{R}$, $y_0 + tm \in M$ nên $g(t) = \|x - y_0 - tm\|^2 = \|x - y_0\|^2 - 2t\langle x - y_0, m\rangle + t^2\|m\|^2$ đạt cực tiểu tại $t = 0$; do đó $g'(0) = -2\langle x - y_0, m\rangle = 0$. Ngược lại, nếu $y \in M$ và $x - y \perp M$ thì với $m \in M$: $\|x - m\|^2 = \|x - y\|^2 + \|y - m\|^2 \ge \|x - y\|^2$ (Pythagore, vì $y - m \in M$), nên $y$ là điểm gần nhất.
+
+(2) Tồn tại: $y = y_0$, $z = x - y_0 \in M^\perp$ theo (1). Duy nhất: nếu $y + z = y' + z'$ thì $y - y' = z' - z \in M \cap M^\perp = \{0\}$.
+
+(3) Nếu $x = y + z$, $x' = y' + z'$ thì $\alpha x + \beta x' = (\alpha y + \beta y') + (\alpha z + \beta z')$ là phân tích của $\alpha x + \beta x'$, nên $P_M$ tuyến tính. Pythagore cho $\|x\|^2 = \|y\|^2 + \|z\|^2 \ge \|P_Mx\|^2$, nên $\|P_M\| \le 1$; với $x \in M$, $P_Mx = x$, nên $\|P_M\| = 1$ và $P_M^2 = P_M$. $\blacksquare$
+
+<LuuY tieu_de="bình phương tối thiểu trong không gian hàm">
+
+Khi $M = \operatorname{span}\{g_1, \ldots, g_n\}$ hữu hạn chiều (luôn đóng), viết $P_Mx = \sum_j c_jg_j$. Điều kiện $x - P_Mx \perp g_i$ cho **phương trình chuẩn**
+
+$$
+\sum_{j=1}^n \langle g_j, g_i\rangle\,c_j = \langle x, g_i\rangle, \qquad i = 1, \ldots, n ,
+$$
+
+với ma trận Gram $G_{ij} = \langle g_j, g_i\rangle$ thay cho $A^TA$. Nếu các $g_j$ trực giao thì $G$ chéo và $c_j = \frac{\langle x, g_j\rangle}{\langle g_j, g_j\rangle}$: đó là cách minh hoạ dùng đa thức Legendre (đa thức trực giao trên $[-1, 1]$) thay cho $1, x, x^2, \ldots$. Với $H = L^2(\Omega)$ và $M$ là các hàm của một biến ngẫu nhiên $Y$, hình chiếu của $X$ lên $M$ là kỳ vọng có điều kiện $E[X \mid Y]$: dự đoán tốt nhất của $X$ theo sai số bình phương khi biết $Y$.
+
+</LuuY>
+
+### Định lý biểu diễn Riesz
+
+<DinhLy tieu_de="biểu diễn Riesz">
+
+Cho $H$ là không gian Hilbert. Với mỗi $f \in H^*$ có **duy nhất** $z \in H$ sao cho
+
+$$
+f(x) = \langle x, z\rangle \quad\text{với mọi } x \in H, \qquad\text{và}\qquad \|f\| = \|z\| .
+$$
+
+</DinhLy>
+
+**Chứng minh.** *Duy nhất.* Nếu $\langle x, z\rangle = \langle x, z'\rangle$ với mọi $x$, lấy $x = z - z'$: $\|z - z'\|^2 = 0$.
+
+*Tồn tại.* Nếu $f = 0$ lấy $z = 0$. Ngược lại, $N = \{x : f(x) = 0\}$ là không gian con đóng (hạt nhân của phiếm hàm liên tục), khác $H$. Theo phân tích trực giao, có $z_0 \in N^\perp$, $z_0 \ne 0$; khi đó $f(z_0) \ne 0$ (vì $z_0 \notin N$). Với mọi $x$, vectơ $x - \frac{f(x)}{f(z_0)}z_0$ thuộc $N$ (thay vào $f$ được 0), nên trực giao với $z_0$:
+
+$$
+\langle x, z_0\rangle - \frac{f(x)}{f(z_0)}\|z_0\|^2 = 0 \quad\Longrightarrow\quad f(x) = \Big\langle x, \frac{f(z_0)}{\|z_0\|^2}z_0\Big\rangle .
+$$
+
+Đặt $z = \frac{f(z_0)}{\|z_0\|^2}z_0$. *Chuẩn.* $|f(x)| \le \|x\|\,\|z\|$ (Cauchy–Schwarz) và $f(z) = \|z\|^2$, nên $\|f\| = \|z\|$. $\blacksquare$
+
+Nhờ Riesz, đối ngẫu $H^*$ "là" chính $H$. Hai hệ quả trong học máy:
+
+- **Gradient.** Đạo hàm của hàm mất mát $J$ tại $u$ là một phiếm hàm tuyến tính $h \mapsto DJ(u)h$; vectơ Riesz của nó là **gradient** $\nabla J(u)$, nhờ đó viết được bước "gradient descent" $u - \eta\nabla J(u)$ trong không gian hàm.
+- **Kernel.** Nếu $H$ là không gian Hilbert các hàm trên tập $T$ và mọi phiếm hàm giá trị $f \mapsto f(t)$ liên tục, Riesz cho $k_t \in H$ với $f(t) = \langle f, k_t\rangle$. Hàm $k(s, t) = \langle k_t, k_s\rangle$ là **kernel tái sinh**; không gian như vậy gọi là RKHS, nền tảng của SVM, hồi quy kernel và quá trình Gauss. $L^2$ không phải RKHS: giá trị tại một điểm không xác định (và không liên tục) trên lớp hàm bằng nhau hầu khắp nơi.
+
+## Ví dụ
+
+<ViDu tieu_de="chuẩn sup không sinh từ tích vô hướng">
+
+Chứng minh $(C[0, 1], \|\cdot\|_\infty)$ không thể có tích vô hướng sinh ra chuẩn của nó.
+
+**Bước 1.** Lấy $x(t) = 1$, $y(t) = t$: $\|x\| = \|y\| = 1$.
+
+**Bước 2.** $x + y = 1 + t$ có chuẩn sup 2; $x - y = 1 - t$ có chuẩn sup 1.
+
+**Bước 3.** $\|x + y\|^2 + \|x - y\|^2 = 4 + 1 = 5 \ne 2\|x\|^2 + 2\|y\|^2 = 4$. Đẳng thức hình bình hành sai, nên chuẩn sup không sinh từ tích vô hướng. $C[0, 1]$ với chuẩn sup là Banach nhưng không Hilbert.
+
+</ViDu>
+
+<ViDu tieu_de="đường thẳng xấp xỉ tốt nhất cho eˣ">
+
+Tìm đa thức bậc $\le 1$ gần $e^x$ nhất trong $L^2[-1, 1]$.
+
+**Bước 1 (cơ sở trực giao).** $P_0 = 1$, $P_1 = x$: $\langle 1, x\rangle = \int_{-1}^1 x\,dx = 0$, $\|1\|^2 = 2$, $\|x\|^2 = \frac23$.
+
+**Bước 2.** $c_0 = \frac{\langle e^x, 1\rangle}{2} = \frac{e - e^{-1}}{2} = \sinh 1 \approx 1{,}1752$. $\langle e^x, x\rangle = \int_{-1}^1 xe^x\,dx = [(x - 1)e^x]_{-1}^{1} = 0 + 2e^{-1}$, nên $c_1 = \frac{2/e}{2/3} = \frac3e \approx 1{,}1036$.
+
+**Kết luận.** $p(x) = \sinh 1 + \frac3e x$. So với khai triển Taylor $1 + x$ tại 0: hình chiếu L² "chia đều" sai số trên cả đoạn thay vì chính xác ở gần 0. Đặt $f = e^x$, $n = 1$ trên minh hoạ để thấy $c_0, c_1$.
+
+</ViDu>
+
+<ViDu tieu_de="phương trình chuẩn với cơ sở không trực giao">
+
+Chiếu $x(t) = t^2$ lên $M = \operatorname{span}\{1, t\}$ trong $L^2[0, 1]$ và tính khoảng cách.
+
+**Bước 1 (ma trận Gram).** $\langle 1, 1\rangle = 1$, $\langle 1, t\rangle = \frac12$, $\langle t, t\rangle = \frac13$; vế phải $\langle t^2, 1\rangle = \frac13$, $\langle t^2, t\rangle = \frac14$.
+
+**Bước 2.** Giải $c_0 + \frac12c_1 = \frac13$, $\frac12c_0 + \frac13c_1 = \frac14$. Từ phương trình đầu $c_0 = \frac13 - \frac{c_1}{2}$; thay vào: $\frac16 - \frac{c_1}4 + \frac{c_1}3 = \frac14$, tức $\frac{c_1}{12} = \frac1{12}$, $c_1 = 1$, $c_0 = -\frac16$. Hình chiếu $p(t) = t - \frac16$.
+
+**Bước 3 (kiểm tra trực giao).** $e(t) = t^2 - t + \frac16$: $\int_0^1 e = \frac13 - \frac12 + \frac16 = 0$, $\int_0^1 te = \frac14 - \frac13 + \frac1{12} = 0$.
+
+**Bước 4 (khoảng cách).** $\|e\|^2 = \langle e, t^2\rangle$ (vì $e \perp M$) $= \frac15 - \frac14 + \frac1{18} = \frac{36 - 45 + 10}{180} = \frac1{180}$. Khoảng cách $\frac{1}{\sqrt{180}} = \frac{1}{6\sqrt5} \approx 0{,}0745$.
+
+</ViDu>
+
+<ViDu tieu_de="vectơ Riesz của một phiếm hàm">
+
+Trên $L^2[0, 1]$, xét $f(x) = \int_0^1 t\,x(t)\,dt$. Tìm vectơ Riesz và $\|f\|$; so với chuẩn của cùng công thức trên $(C[0, 1], \|\cdot\|_\infty)$.
+
+**Bước 1.** $f(x) = \langle x, z\rangle$ với $z(t) = t$, nên theo Riesz $\|f\| = \|z\|_2 = \sqrt{\int_0^1 t^2\,dt} = \frac1{\sqrt3} \approx 0{,}577$.
+
+**Bước 2.** Trên $C[0, 1]$ với chuẩn sup, cùng công thức có chuẩn $\int_0^1 t\,dt = \frac12$ (bài Toán tử bị chặn, Bài tập 3).
+
+**Nhận xét.** Chuẩn của phiếm hàm phụ thuộc chuẩn của không gian: hình cầu đơn vị L² chứa những hàm có giá trị lớn tại $t$ gần 1 (nơi trọng số $t$ lớn) mà vẫn có chuẩn L² bằng 1; hàm đạt chuẩn là $x = z/\|z\| = \sqrt3\,t$.
+
+</ViDu>
+
+<ViDu tieu_de="kỳ vọng và phương sai là hình chiếu">
+
+Trên không gian xác suất $\Omega = \{1, 2, 3\}$, mỗi điểm xác suất $\frac13$, biến ngẫu nhiên $X = (1, 2, 6)$. Trong $L^2(\Omega)$ với $\langle X, Y\rangle = E[XY]$, chiếu $X$ lên không gian các hằng số.
+
+**Bước 1.** Không gian hằng sinh bởi $\mathbf 1$, $\|\mathbf 1\|^2 = E[1] = 1$. Hình chiếu $c\mathbf 1$ với $c = \langle X, \mathbf 1\rangle = E[X] = \frac{1 + 2 + 6}{3} = 3$.
+
+**Bước 2.** Khoảng cách bình phương $\|X - 3\|^2 = E[(X - 3)^2] = \frac{4 + 1 + 9}{3} = \frac{14}{3} = D(X)$.
+
+**Bước 3 (Pythagore).** $E[X^2] = \frac{1 + 4 + 36}{3} = \frac{41}{3} = 3^2 + \frac{14}3$: đúng công thức $E[X^2] = (EX)^2 + D(X)$.
+
+**Ý nghĩa.** "Kỳ vọng là hằng số dự đoán tốt nhất theo sai số bình phương" và "phương sai là sai số đó" là định lý chiếu trong không gian Hilbert $L^2(\Omega)$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trong $L^2[0, 1]$, tính $\langle f, g\rangle$ với $f(t) = t$, $g(t) = t^2$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** $\langle f, g\rangle = \int_0^1 t \cdot t^2\,dt = \int_0^1 t^3\,dt$.
+
+**Bước 2.** $= \frac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\|\sin\|$ trong $L^2[0, \pi]$.
+
+<DapSo gia_tri="sqrt(pi/2)" />
+
+<LoiGiai>
+
+**Bước 1.** $\|\sin\|^2 = \int_0^\pi \sin^2t\,dt = \int_0^\pi\frac{1 - \cos 2t}{2}\,dt = \frac\pi2$.
+
+**Bước 2.** $\|\sin\| = \sqrt{\pi/2} \approx 1{,}2533$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Trong $L^2[0, 1]$, tính khoảng cách từ $x(t) = t$ tới không gian các hàm hằng.
+
+<DapSo gia_tri="sqrt(3)/6" />
+
+<LoiGiai>
+
+**Bước 1 (chiếu).** Hình chiếu lên $\operatorname{span}\{1\}$ là $c = \frac{\langle t, 1\rangle}{\langle 1, 1\rangle} = \frac12$ (giá trị trung bình).
+
+**Bước 2.** Khoảng cách bình phương $\int_0^1(t - \frac12)^2\,dt = \frac1{12}$ (phương sai của phân phối đều trên $[0, 1]$).
+
+**Bước 3.** Khoảng cách $\frac{1}{\sqrt{12}} = \frac{1}{2\sqrt3} = \frac{\sqrt3}{6} \approx 0{,}2887$.
+
+**So sánh.** Theo chuẩn sup, khoảng cách là $\frac12$ (bài Không gian định chuẩn, Bài tập 6), đạt cùng tại $c = \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chuẩn nào sau đây trên $\mathbb{R}^2$ sinh từ một tích vô hướng?
+
+<TracNghiem lua_chon={["‖x‖ = |x₁| + |x₂|", "‖x‖ = √(2x₁² + 3x₂²)", "‖x‖ = max(|x₁|, |x₂|)", "‖x‖ = max(|x₁|, 2|x₂|)"]} dung={1} />
+
+<LoiGiai>
+
+**Phương án 2.** $\langle x, y\rangle = 2x_1y_1 + 3x_2y_2$ là tích vô hướng (ma trận $\operatorname{diag}(2, 3)$ xác định dương) và $\langle x, x\rangle = 2x_1^2 + 3x_2^2$. Đúng.
+
+**Các phương án khác.** Thử đẳng thức hình bình hành với $x = e_1$, $y = e_2$:
+
+- Chuẩn 1: $\|x \pm y\| = 2$, vế trái $8$, vế phải $2 + 2 = 4$.
+- Chuẩn max: $\|x \pm y\| = 1$, vế trái 2, vế phải 4.
+- $\max(|x_1|, 2|x_2|)$: $\|e_1\| = 1$, $\|e_2\| = 2$, $\|e_1 \pm e_2\| = 2$, vế trái 8, vế phải $2 + 8 = 10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm đa thức $h(t) = a + bt$ trong $L^2[0, 1]$ với $h \perp 1$, $\|h\| = 1$ và $b > 0$. Cho biết $h(1)$.
+
+<DapSo gia_tri="sqrt(3)" />
+
+<LoiGiai>
+
+**Bước 1 (trực giao).** $\langle a + bt, 1\rangle = a + \frac b2 = 0$, nên $a = -\frac b2$ và $h = b(t - \frac12)$.
+
+**Bước 2 (chuẩn hoá).** $\|h\|^2 = b^2\int_0^1(t - \frac12)^2\,dt = \frac{b^2}{12} = 1$, nên $b = 2\sqrt3$.
+
+**Bước 3.** $h(t) = \sqrt3(2t - 1)$, $h(1) = \sqrt3$. (Đây là đa thức Legendre bậc 1 dời về $[0, 1]$ và chuẩn hoá; tiếp tục Gram–Schmidt với $t^2$ ra $\sqrt5(6t^2 - 6t + 1)$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm đa thức bậc $\le 1$ gần $t^3$ nhất trong $L^2[0, 1]$ và cho biết giá trị của nó tại $t = 1$.
+
+<DapSo gia_tri="7/10" />
+
+<LoiGiai>
+
+**Bước 1 (phương trình chuẩn).** Với $p = c_0 + c_1t$, ma trận Gram như Ví dụ 3: $c_0 + \frac12c_1 = \langle t^3, 1\rangle = \frac14$, $\frac12c_0 + \frac13c_1 = \langle t^3, t\rangle = \frac15$.
+
+**Bước 2.** $c_0 = \frac14 - \frac{c_1}{2}$; thay vào: $\frac18 - \frac{c_1}4 + \frac{c_1}3 = \frac15$, tức $\frac{c_1}{12} = \frac{3}{40}$, $c_1 = \frac9{10}$, $c_0 = \frac14 - \frac9{20} = -\frac15$.
+
+**Bước 3 (kiểm tra).** $e = t^3 - \frac9{10}t + \frac15$: $\int_0^1 e = \frac14 - \frac9{20} + \frac15 = 0$; $\int_0^1 te = \frac15 - \frac3{10} + \frac1{10} = 0$.
+
+**Kết luận.** $p(t) = \frac9{10}t - \frac15$, $p(1) = \frac7{10}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $M$ là không gian con của không gian Hilbert $H$. Chứng minh $M \subset (M^\perp)^\perp$, và nếu $M$ đóng thì $(M^\perp)^\perp = M$.
+
+<LoiGiai>
+
+**Bước 1.** Với $m \in M$ và $z \in M^\perp$: $\langle m, z\rangle = 0$. Vậy $m \perp M^\perp$, tức $m \in (M^\perp)^\perp$.
+
+**Bước 2.** Giả sử $M$ đóng và $x \in (M^\perp)^\perp$. Phân tích trực giao: $x = y + z$, $y \in M$, $z \in M^\perp$.
+
+**Bước 3.** $z = x - y$; cả $x$ và $y$ thuộc $(M^\perp)^\perp$ (Bước 1), nên $z \in (M^\perp)^\perp$. Mà $z \in M^\perp$, nên $\langle z, z\rangle = 0$, $z = 0$, $x = y \in M$.
+
+**Nhận xét.** Tổng quát, $(M^\perp)^\perp = \overline M$ (bao đóng). Hệ quả: $M$ trù mật trong $H$ khi và chỉ khi $M^\perp = \{0\}$, tiêu chuẩn dùng ở bài sau để kiểm tra một hệ trực chuẩn là đầy đủ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh $\ell^p$ với $p \ne 2$ ($1 \le p \le \infty$) không phải không gian Hilbert (chuẩn của nó không sinh từ tích vô hướng).
+
+<LoiGiai>
+
+**Bước 1.** Lấy $x = e_1 = (1, 0, 0, \ldots)$, $y = e_2 = (0, 1, 0, \ldots)$: $\|x\|_p = \|y\|_p = 1$.
+
+**Bước 2.** $x \pm y$ có hai toạ độ $\pm1$: $\|x \pm y\|_p = 2^{1/p}$ ($p < \infty$), hoặc $1$ ($p = \infty$).
+
+**Bước 3.** Đẳng thức hình bình hành đòi $2 \cdot 2^{2/p} = 4$, tức $2^{2/p} = 2$, $p = 2$. Với $p = \infty$: $1 + 1 = 2 \ne 4$. Vậy với $p \ne 2$ đẳng thức sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho chuẩn $\|\cdot\|$ trên không gian thực $X$ thoả đẳng thức hình bình hành, và đặt $\langle x, y\rangle = \frac14\big(\|x + y\|^2 - \|x - y\|^2\big)$. Chứng minh: $\langle x, x\rangle = \|x\|^2$, $\langle x, y\rangle = \langle y, x\rangle$, và $\langle x + x', y\rangle = \langle x, y\rangle + \langle x', y\rangle$.
+
+<LoiGiai>
+
+**Bước 1.** $\langle x, x\rangle = \frac14(\|2x\|^2 - 0) = \|x\|^2$. Đối xứng vì $\|x - y\| = \|y - x\|$.
+
+**Bước 2 (hai đẳng thức hình bình hành).** Áp dụng đẳng thức hình bình hành cho cặp $(x + y, x')$ và cặp $(x - y, x')$:
+
+$$
+\|x + x' + y\|^2 = 2\|x + y\|^2 + 2\|x'\|^2 - \|x - x' + y\|^2,
+$$
+
+$$
+\|x + x' - y\|^2 = 2\|x - y\|^2 + 2\|x'\|^2 - \|x - x' - y\|^2 .
+$$
+
+**Bước 3.** Trừ hai đẳng thức: $4\langle x + x', y\rangle = 2\big(\|x + y\|^2 - \|x - y\|^2\big) - \big(\|x - x' + y\|^2 - \|x - x' - y\|^2\big) = 8\langle x, y\rangle - 4\langle x - x', y\rangle$. Vậy
+
+$$
+\langle x + x', y\rangle + \langle x - x', y\rangle = 2\langle x, y\rangle. \qquad (*)
+$$
+
+**Bước 4.** Trong $(*)$ đặt $x = x' = \frac u2$: $\langle u, y\rangle + \langle 0, y\rangle = 2\langle\frac u2, y\rangle$, và $\langle 0, y\rangle = \frac14(\|y\|^2 - \|y\|^2) = 0$, nên $\langle u, y\rangle = 2\langle\frac u2, y\rangle$. Bây giờ với $x, x'$ bất kỳ, đặt $s = \frac{x + x'}{2}$, $d = \frac{x - x'}{2}$ và áp dụng $(*)$ cho cặp $(s, d)$: $\langle x, y\rangle + \langle x', y\rangle = 2\langle s, y\rangle = \langle x + x', y\rangle$. $\blacksquare$
+
+**Còn lại.** Từ cộng tính suy ra $\langle qx, y\rangle = q\langle x, y\rangle$ với $q$ hữu tỉ, rồi với mọi số thực nhờ tính liên tục của chuẩn. Vậy chuẩn thoả hình bình hành luôn sinh từ tích vô hướng (định lý Jordan–von Neumann).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chiếu lên không gian con không đóng">
+
+Định lý phân tích trực giao cần $M$ **đóng**. Với $M$ là đa thức trong $L^2[0, 1]$ (trù mật, không đóng): $M^\perp = \{0\}$ nhưng $M \oplus M^\perp = M \ne L^2$, và hàm $e^t$ không có "điểm gần nhất" trong $M$ (khoảng cách bằng 0 mà không đạt).
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng công thức chiếu với hệ không trực giao">
+
+$\sum_j\frac{\langle x, g_j\rangle}{\langle g_j, g_j\rangle}g_j$ chỉ là hình chiếu khi các $g_j$ **trực giao**. Với $1, t$ trên $[0, 1]$ ($\langle 1, t\rangle = \frac12 \ne 0$), phải giải phương trình chuẩn với ma trận Gram (Ví dụ 3) hoặc trực giao hoá trước.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ mọi không gian Banach đều có hình chiếu duy nhất">
+
+Điểm gần nhất duy nhất trên tập lồi đóng là đặc quyền của chuẩn Hilbert (chứng minh dùng đẳng thức hình bình hành). Trong $(\mathbb{R}^2, \|\cdot\|_\infty)$, đường thẳng $x_2 = 1$ có cả đoạn $\{(t, 1) : |t| \le 1\}$ cách gốc gần nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên rằng phần tử của L² là lớp hàm">
+
+Trong $L^2$, hai hàm khác nhau trên tập độ đo 0 là **cùng một** phần tử: "giá trị tại một điểm" không có nghĩa. Vì vậy phiếm hàm $f \mapsto f(t_0)$ không xác định trên $L^2$, và $L^2$ không phải không gian hạt nhân tái sinh.
+
+</SaiLam>

@@ -1,0 +1,34 @@
+---
+bai: [giai-tich-ham/khong-gian-hilbert/khong-gian-hilbert]
+muc: van-dung
+diem: 1.5
+nguon_noi_bo: giai-tich-ham-de-ck-2
+---
+
+Giả sử $H$ là một không gian Hilbert và $A : H \to H$ là một toàn ánh từ $H$ lên $H$ bảo toàn tích vô hướng, nghĩa là $\langle Ax, Ay\rangle = \langle x, y\rangle$ với mọi $x, y$ thuộc $H$.
+
+Chứng minh rằng $A$ là toán tử tuyến tính.
+
+<LoiGiai>
+
+Ý chính: một vectơ trực giao với **mọi** vectơ của $H$ thì bằng 0; nhờ $A$ toàn ánh, các vectơ $Az$ quét hết $H$.
+
+**Bước 1 (cộng tính).** Với $x, y \in H$, đặt $w = A(x + y) - Ax - Ay$. Với mọi $z \in H$, dùng tính tuyến tính của tích vô hướng theo biến thứ nhất và giả thiết:
+
+$$
+\langle w, Az\rangle = \langle A(x + y), Az\rangle - \langle Ax, Az\rangle - \langle Ay, Az\rangle = \langle x + y, z\rangle - \langle x, z\rangle - \langle y, z\rangle = 0 .
+$$
+
+**Bước 2.** $A$ toàn ánh nên mọi $u \in H$ có dạng $u = Az$. Vậy $\langle w, u\rangle = 0$ với mọi $u \in H$; lấy $u = w$: $\|w\|^2 = 0$, $w = 0$. Tức $A(x + y) = Ax + Ay$.
+
+**Bước 3 (thuần nhất).** Với $\lambda$ là số và $x \in H$, đặt $v = A(\lambda x) - \lambda Ax$. Với mọi $z$:
+
+$$
+\langle v, Az\rangle = \langle A(\lambda x), Az\rangle - \lambda\langle Ax, Az\rangle = \langle\lambda x, z\rangle - \lambda\langle x, z\rangle = 0 ,
+$$
+
+nên như Bước 2, $v = 0$: $A(\lambda x) = \lambda Ax$.
+
+**Kết luận.** $A$ tuyến tính. Hơn nữa $\|Ax\|^2 = \langle Ax, Ax\rangle = \|x\|^2$: $A$ là toán tử đẳng cự, bị chặn với $\|A\| = 1$ (nếu $H \ne \{0\}$).
+
+</LoiGiai>
