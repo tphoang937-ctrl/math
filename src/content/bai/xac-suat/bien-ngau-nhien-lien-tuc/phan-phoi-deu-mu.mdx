@@ -49,17 +49,15 @@ Với $[c; d] \subset [a; b]$: $P(c \le X \le d) = \dfrac{d - c}{b - a}$ (tỉ l
 
 </DinhLy>
 
-*Chứng minh.* $E(X) = \dfrac{1}{b - a}\displaystyle\int_a^b x\, dx = \dfrac{b^2 - a^2}{2(b - a)} = \dfrac{a + b}{2}$, $E(X^2) = \dfrac{b^3 - a^3}{3(b - a)} = \dfrac{a^2 + ab + b^2}{3}$, nên $D(X) = \dfrac{a^2 + ab + b^2}{3} - \dfrac{(a + b)^2}{4} = \dfrac{(b - a)^2}{12}$.
+*Chứng minh.* $E(X) = \frac{1}{b - a}\int_a^b x\, dx = \frac{b^2 - a^2}{2(b - a)} = \frac{a + b}{2}$, $E(X^2) = \frac{b^3 - a^3}{3(b - a)} = \frac{a^2 + ab + b^2}{3}$, nên $D(X) = \frac{a^2 + ab + b^2}{3} - \frac{(a + b)^2}{4} = \frac{(b - a)^2}{12}$.
 
 <DinhNghia tieu_de="phân phối mũ">
 
 $X$ có **phân phối mũ** với tham số $\lambda > 0$, ký hiệu $X \sim \mathrm{Exp}(\lambda)$, nếu
 
-$$
-f(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases}
-\qquad
-F(x) = 1 - e^{-\lambda x}, \qquad P(X > x) = e^{-\lambda x} \qquad (x \ge 0).
-$$
+- mật độ $f(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases}$
+- hàm phân phối $F(x) = 1 - e^{-\lambda x}$ với $x \ge 0$
+- $P(X > x) = e^{-\lambda x}$ với $x \ge 0$
 
 </DinhNghia>
 
@@ -222,7 +220,7 @@ $X$ có phân phối đều trên $[a; b]$ với $E(X) = 5$ và $D(X) = 3$. Tìm
 
 <LoiGiai>
 
-**Bước 1.** $\dfrac{(b - a)^2}{12} = 3$ nên $b - a = 6$; $\dfrac{a + b}{2} = 5$ nên $a + b = 10$.
+**Bước 1.** $\frac{(b - a)^2}{12} = 3$ nên $b - a = 6$; $\frac{a + b}{2} = 5$ nên $a + b = 10$.
 
 **Bước 2.** Giải hệ: $b = 8$, $a = 2$. Kiểm tra: $E = 5$, $D = \dfrac{36}{12} = 3$.
 
@@ -324,7 +322,7 @@ Phân phối mũ không nhớ: xác suất hỏng trong năm tới không phụ 
 
 <SaiLam tieu_de="quên rằng phương sai của U[a; b] chia 12">
 
-$D(X) = \dfrac{(b - a)^2}{12}$, không phải $\dfrac{(b - a)^2}{4}$ hay $\dfrac{b - a}{12}$. Kiểm tra nhanh: $U[0; 1]$ có $E(X^2) = \tfrac13$, $D = \tfrac13 - \tfrac14 = \tfrac{1}{12}$.
+$D(X) = \frac{(b - a)^2}{12}$, không phải $\frac{(b - a)^2}{4}$ hay $\frac{b - a}{12}$. Kiểm tra nhanh: $U[0; 1]$ có $E(X^2) = \tfrac13$, $D = \tfrac13 - \tfrac14 = \tfrac{1}{12}$.
 
 </SaiLam>
 
