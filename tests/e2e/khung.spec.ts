@@ -153,7 +153,7 @@ test('bộ luyện không có thời gian: đồng hồ đếm xuôi, tự đặ
   await expect(page.locator('body')).not.toContainText('undefined');
   const timer = page.getByRole('timer');
   await expect(timer).toHaveText('00:00');
-  await hydrated(page.locator('body'));
+  await expect(page.locator('astro-island[ssr]:has(.dong-ho)')).toHaveCount(0); // chỉ chờ đảo đồng hồ (đảo trong <details> đóng không hydrate)
   await page.getByRole('button', { name: 'Bắt đầu làm bài' }).click();
   await expect(timer).toHaveText('00:01', { timeout: 3000 });
   await page.getByRole('button', { name: 'Tạm dừng' }).click();

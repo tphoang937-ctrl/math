@@ -16,7 +16,8 @@ export default defineConfig({
   webServer: {
     command: `NOI_DUNG_THU=1 npx astro build && NOI_DUNG_THU=1 npx astro preview --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/math/`,
-    reuseExistingServer: !process.env.CI,
+    // Không dùng lại server có sẵn: server cũ có thể phục vụ bản build không có fixture.
+    reuseExistingServer: false,
     timeout: 180_000,
   },
 });
