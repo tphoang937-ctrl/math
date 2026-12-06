@@ -1,0 +1,497 @@
+---
+mo_ta: Định lý giới hạn trung tâm Lindeberg–Lévy chứng minh bằng hàm đặc trưng, định lý Moivre–Laplace, tốc độ hội tụ Berry–Esseen, điều kiện Lyapunov cho biến không cùng phân phối; xấp xỉ chuẩn cho tổng và trung bình, hiệu chỉnh liên tục, cỡ mẫu và khoảng tin cậy cho tỉ lệ.
+thoi_luong: 110
+nguon:
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 2, §2.2.3 Định lý giới hạn trung tâm (định lý Lindeberg, hệ quả Moivre–Laplace), tr. 77–83"
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 4, mục 4.5 Central Limit Theorem và 4.6 Confidence Intervals for Proportions, tr. 95–103"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 3, mục 3.1 The De Moivre–Laplace Theorem và 3.4 Central Limit Theorems, tr. 113–116, 143–160"
+cap_nhat: 2026-12-06
+---
+
+import TongChuanHoa from '../../../../components/tuong-tac/xac-suat/TongChuanHoa.tsx';
+import DacTrungTong from '../../../../components/tuong-tac/xac-suat/DacTrungTong.tsx';
+
+## Trực giác
+
+Luật số lớn nói trung bình mẫu $\overline X_n$ tiến về $\mu$. Nhưng nó không trả lời câu hỏi thực tế nhất: với $n$ cụ thể, $\overline X_n$ **lệch bao nhiêu** và lệch theo **hình dạng** nào? Định lý giới hạn trung tâm trả lời: độ lệch có cỡ $\frac{\sigma}{\sqrt n}$, và sau khi chia cho cỡ đó, phân phối của độ lệch gần như là **chuẩn tắc**, bất kể mỗi quan sát có phân phối gì (miễn là có phương sai hữu hạn):
+
+$$
+\frac{\overline X_n - \mu}{\sigma/\sqrt n} = \frac{S_n - n\mu}{\sigma\sqrt n} \approx N(0; 1) .
+$$
+
+Vì sao lại là chuẩn? Một đại lượng là tổng của rất nhiều tác động nhỏ, độc lập (chiều cao do hàng nghìn gen và yếu tố môi trường, sai số đo do nhiều nguồn nhiễu, tổng tiền bồi thường của hàng nghìn hợp đồng) thì chi tiết của từng tác động bị "trung bình hoá" mất, chỉ còn lại kỳ vọng và phương sai. Trong các phân phối có phương sai hữu hạn, phân phối chuẩn là phân phối duy nhất "ổn định" dưới phép cộng rồi chuẩn hoá: cộng hai biến chuẩn độc lập rồi chuẩn hoá lại vẫn được chuẩn. Qua hàm đặc trưng, điều này còn rõ hơn: hàm đặc trưng của một số hạng đã chuẩn hoá là $1 - \frac{t^2}{2} + o(t^2)$, và luỹ thừa $n$ của $1 - \frac{t^2}{2n}$ tiến về $e^{-t^2/2}$.
+
+Định lý giới hạn trung tâm là nền móng của gần như mọi thủ tục thống kê với cỡ mẫu lớn: khoảng tin cậy, kiểm định giả thuyết, sai số chuẩn của trung bình, thử nghiệm A/B. Trong học máy, nó giải thích vì sao nhiễu của gradient ngẫu nhiên trên lô nhỏ xấp xỉ chuẩn với độ lớn giảm như $\frac{1}{\sqrt{\text{cỡ lô}}}$, và vì sao khởi tạo trọng số được chia tỉ lệ theo căn bậc hai số đầu vào.
+
+## Minh hoạ tương tác
+
+**Phân phối chính xác của tổng chuẩn hoá.** Chọn phân phối của mỗi số hạng và kéo $n$. Đồ thị vẽ phân phối **chính xác** của $Z_n$ (không mô phỏng), so với mật độ chuẩn; bật "Xem hàm phân phối" để thấy khoảng cách Kolmogorov $\sup_z |P(Z_n \le z) - \Phi(z)|$ mà dòng đọc số báo. Quan sát: phân phối đều khớp gần như ngay ($n = 3$); phân phối mũ lệch phải cần $n$ lớn hơn nhiều; Bernoulli với $p = 0{,}05$ hoặc Poisson với $\lambda = 0{,}1$ (rất lệch) cần $n$ hàng trăm. Khoảng cách luôn nằm dưới cận Berry–Esseen.
+
+<TongChuanHoa client:visible phan_phoi="mu" n={1} />
+
+**Chứng minh nhìn qua hàm đặc trưng.** Cùng hiện tượng, nhưng nhìn hàm đặc trưng của $Z_n$: phần thực (đậm) và phần ảo so với $e^{-t^2/2}$ (đứt nét). Kéo $n$: phần ảo, sinh ra do phân phối lệch, tắt dần; phần thực ép vào hình chuông. Chọn Cauchy: hàm đặc trưng của $\frac{S_n}{n}$ đứng yên, vì không có phương sai hữu hạn.
+
+<DacTrungTong client:visible phan_phoi="mu" n={1} />
+
+## Định nghĩa
+
+Trong cả bài, $X_1, X_2, \dots$ là các biến ngẫu nhiên, $S_n = X_1 + \dots + X_n$, $\overline X_n = \frac{S_n}{n}$, và $\Phi(x) = \int_{-\infty}^{x}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du$ là hàm phân phối chuẩn tắc. Đề thi trong nước hay dùng hàm Laplace $\varphi(x) = \Phi(x) - \frac12$ (bài phân phối chuẩn); mọi công thức dưới đây đổi sang hàm Laplace bằng đẳng thức đó.
+
+### Định lý Lindeberg–Lévy
+
+<DinhLy tieu_de="định lý giới hạn trung tâm (Lindeberg–Lévy)">
+
+Cho $X_1, X_2, \dots$ **độc lập, cùng phân phối**, với $E(X_1) = \mu$ và $0 < D(X_1) = \sigma^2 < \infty$. Đặt
+
+$$
+Z_n = \frac{S_n - n\mu}{\sigma\sqrt n} = \frac{\sqrt n\,(\overline X_n - \mu)}{\sigma} .
+$$
+
+Khi đó $Z_n \xrightarrow{d} N(0; 1)$, tức là với mọi $x \in \mathbb R$
+
+$$
+\lim_{n \to \infty} P(Z_n \le x) = \Phi(x) .
+$$
+
+Hơn nữa sự hội tụ là **đều** theo $x$, và $P(a < Z_n \le b) \to \Phi(b) - \Phi(a)$ với mọi $a < b$.
+
+</DinhLy>
+
+Chú ý $E(Z_n) = 0$ và $D(Z_n) = \frac{n\sigma^2}{\sigma^2 n} = 1$ với mọi $n$: chuẩn hoá chỉ làm cho kỳ vọng và phương sai cố định. Nội dung thật của định lý là **hình dạng** phân phối tiến về hình chuông.
+
+Chứng minh cần một bổ đề nhỏ về tích các số phức.
+
+<TinhChat tieu_de="bổ đề về tích">
+
+Nếu $z_1, \dots, z_n$ và $w_1, \dots, w_n$ là các số phức có môđun không quá $1$ thì
+
+$$
+\left|\prod_{k=1}^{n} z_k - \prod_{k=1}^{n} w_k\right| \le \sum_{k=1}^{n} |z_k - w_k| .
+$$
+
+</TinhChat>
+
+**Chứng minh.** Quy nạp theo $n$; $n = 1$ hiển nhiên. Đặt $z' = \prod_{k=2}^{n} z_k$, $w' = \prod_{k=2}^{n} w_k$, đều có môđun không quá $1$. Khi đó $z_1 z' - w_1 w' = z_1(z' - w') + (z_1 - w_1)w'$, nên $|z_1 z' - w_1 w'| \le |z' - w'| + |z_1 - w_1|$, rồi dùng giả thiết quy nạp cho $|z' - w'|$.
+
+**Chứng minh định lý.**
+
+**Bước 1 – đưa về $\mu = 0$, $\sigma = 1$.** Đặt $Y_k = \frac{X_k - \mu}{\sigma}$: độc lập, cùng phân phối, $E(Y_k) = 0$, $E(Y_k^2) = 1$, và $Z_n = \frac{Y_1 + \dots + Y_n}{\sqrt n}$. Gọi $\varphi$ là hàm đặc trưng của $Y_1$.
+
+**Bước 2 – hàm đặc trưng của $Z_n$.** Theo tính chất biến đổi tuyến tính và tính chất tổng độc lập (bài hàm đặc trưng):
+
+$$
+\varphi_{Z_n}(t) = \left[\varphi\!\left(\frac{t}{\sqrt n}\right)\right]^n .
+$$
+
+**Bước 3 – khai triển Taylor.** Vì $E(Y_1^2) < \infty$, $\varphi(s) = 1 + is\,E(Y_1) - \frac{s^2}{2}E(Y_1^2) + o(s^2) = 1 - \frac{s^2}{2} + o(s^2)$ khi $s \to 0$. Cố định $t$, lấy $s = \frac{t}{\sqrt n}$:
+
+$$
+\varphi\!\left(\frac{t}{\sqrt n}\right) = 1 - \frac{t^2}{2n} + \varepsilon_n, \qquad n\,\varepsilon_n \to 0 .
+$$
+
+**Bước 4 – so sánh hai luỹ thừa.** Với $n > \frac{t^2}{2}$, số $w = 1 - \frac{t^2}{2n}$ nằm trong $[0; 1]$, còn $|\varphi| \le 1$. Áp dụng bổ đề với mọi $z_k = \varphi(t/\sqrt n)$, $w_k = w$:
+
+$$
+\left|\varphi_{Z_n}(t) - \left(1 - \frac{t^2}{2n}\right)^n\right| \le n\left|\varphi\!\left(\frac{t}{\sqrt n}\right) - 1 + \frac{t^2}{2n}\right| = n|\varepsilon_n| \to 0 .
+$$
+
+Mà $\left(1 - \frac{t^2}{2n}\right)^n \to e^{-t^2/2}$ (giới hạn quen thuộc $(1 + \frac an)^n \to e^a$). Vậy $\varphi_{Z_n}(t) \to e^{-t^2/2}$ với mọi $t$.
+
+**Bước 5 – định lý Lévy.** $e^{-t^2/2}$ là hàm đặc trưng của $N(0; 1)$, liên tục. Theo định lý liên tục Lévy, $Z_n \xrightarrow{d} N(0; 1)$; vì $\Phi$ liên tục tại mọi điểm nên $P(Z_n \le x) \to \Phi(x)$ với mọi $x$. (Tính đều theo $x$ là một bổ đề giải tích: hội tụ từng điểm của các hàm phân phối tới một hàm phân phối **liên tục** luôn là hội tụ đều; ta thừa nhận.)
+
+Toàn bộ chứng minh chỉ dùng $E(Y_1) = 0$ và $E(Y_1^2) = 1$: mọi thông tin khác về phân phối của số hạng (độ lệch, độ nhọn, rời rạc hay liên tục) chỉ nằm trong phần dư $o(s^2)$ và biến mất ở giới hạn.
+
+### Định lý Moivre–Laplace
+
+<HeQua tieu_de="định lý Moivre–Laplace">
+
+Nếu $S_n \sim B(n; p)$ với $0 < p < 1$, $q = 1 - p$, thì
+
+$$
+\frac{S_n - np}{\sqrt{npq}} \xrightarrow{d} N(0; 1) .
+$$
+
+Do đó với $n$ lớn: $P(a \le S_n \le b) \approx \Phi\!\left(\dfrac{b - np}{\sqrt{npq}}\right) - \Phi\!\left(\dfrac{a - np}{\sqrt{npq}}\right)$.
+
+</HeQua>
+
+**Chứng minh.** $S_n$ có cùng phân phối với tổng $n$ biến Bernoulli độc lập, mỗi biến có $\mu = p$, $\sigma^2 = pq \in (0; \infty)$. Áp dụng định lý Lindeberg–Lévy.
+
+Đây là định lý giới hạn trung tâm đầu tiên trong lịch sử (de Moivre với $p = \frac12$, Laplace với $p$ tổng quát), và là cơ sở của xấp xỉ chuẩn cho nhị thức đã dùng ở bài phân phối chuẩn, nay có chứng minh.
+
+<LuuY tieu_de="hiệu chỉnh liên tục">
+
+Khi $S_n$ chỉ nhận giá trị nguyên, $P(S_n \le b) = P(S_n \le b + 0{,}5)$ với $b$ nguyên; lấy điểm giữa hai số nguyên làm cận cho xấp xỉ tốt hơn rõ rệt:
+
+$$
+P(a \le S_n \le b) \approx \Phi\!\left(\frac{b + 0{,}5 - n\mu}{\sigma\sqrt n}\right) - \Phi\!\left(\frac{a - 0{,}5 - n\mu}{\sigma\sqrt n}\right) \qquad (a, b \text{ nguyên}).
+$$
+
+Áp dụng cho mọi tổng các biến nhận giá trị nguyên (nhị thức, Poisson, tổng điểm xúc xắc), không chỉ nhị thức.
+
+</LuuY>
+
+### Tốc độ hội tụ
+
+<DinhLy tieu_de="định lý Berry–Esseen – thừa nhận">
+
+Với giả thiết của định lý Lindeberg–Lévy và thêm $\rho = E|X_1 - \mu|^3 < \infty$:
+
+$$
+\sup_{x \in \mathbb R} \big|P(Z_n \le x) - \Phi(x)\big| \le \frac{C\,\rho}{\sigma^3\sqrt n},
+$$
+
+với một hằng số tuyệt đối $C$; đánh giá tốt nhất hiện biết là $C \le 0{,}4748$.
+
+</DinhLy>
+
+Hai bài học rút ra. Thứ nhất, sai số giảm như $\frac{1}{\sqrt n}$: muốn sai số giảm 10 lần phải tăng cỡ mẫu 100 lần. Thứ hai, hằng số phụ thuộc $\frac{\rho}{\sigma^3}$, lớn khi phân phối **lệch**. Với Bernoulli, $\frac{\rho}{\sigma^3} = \frac{p^2 + q^2}{\sqrt{pq}}$, bằng $1$ khi $p = \frac12$ nhưng khoảng $9{,}8$ khi $p = 0{,}01$. Vì vậy "quy tắc $n \ge 30$" chỉ là kinh nghiệm cho phân phối không quá lệch; với nhị thức nên kiểm tra $np \ge 5$ và $nq \ge 5$ (hoặc chặt hơn).
+
+### Biến không cùng phân phối
+
+<DinhLy tieu_de="định lý Lyapunov – thừa nhận">
+
+Cho $X_1, X_2, \dots$ **độc lập** (không nhất thiết cùng phân phối), $E(X_k) = \mu_k$, $D(X_k) = \sigma_k^2$, $\rho_k = E|X_k - \mu_k|^3 < \infty$, và $B_n^2 = \sum_{k=1}^{n}\sigma_k^2$. Nếu
+
+$$
+\frac{\sum_{k=1}^{n}\rho_k}{B_n^3} \xrightarrow[n \to \infty]{} 0
+$$
+
+thì $\dfrac{S_n - \sum_{k=1}^n \mu_k}{B_n} \xrightarrow{d} N(0; 1)$.
+
+</DinhLy>
+
+Điều kiện Lyapunov nói rằng **không số hạng nào áp đảo** tổng: chẳng hạn khi các $\sigma_k$ bị chặn dưới bởi một số dương và các $\rho_k$ bị chặn trên, tử số cỡ $n$, mẫu số cỡ $n^{3/2}$. Điều kiện cần và đủ (với giả thiết không số hạng nào áp đảo) là điều kiện Lindeberg, xem trong giáo trình.
+
+### Xấp xỉ chuẩn trong thực hành
+
+<TinhChat tieu_de="xấp xỉ chuẩn cho tổng và trung bình">
+
+Với $X_1, \dots, X_n$ độc lập cùng phân phối, kỳ vọng $\mu$, phương sai $\sigma^2$, và $n$ đủ lớn:
+
+$$
+S_n \approx N(n\mu;\ n\sigma^2), \qquad \overline X_n \approx N\!\left(\mu;\ \frac{\sigma^2}{n}\right) .
+$$
+
+Đại lượng $\frac{\sigma}{\sqrt n}$ gọi là **sai số chuẩn** của trung bình. Nói riêng, $P\left(|\overline X_n - \mu| < 1{,}96\frac{\sigma}{\sqrt n}\right) \approx 0{,}95$.
+
+</TinhChat>
+
+Với tần suất $f_n = \frac{S_n}{n}$ của một biến cố có xác suất $p$: $P\left(|f_n - p| < 1{,}96\sqrt{\frac{p(1 - p)}{n}}\right) \approx 0{,}95$. Vì $p(1 - p) \le \frac14$, để sai số không quá $\varepsilon$ với xác suất khoảng $0{,}95$ **dù $p$ là bao nhiêu**, đủ lấy
+
+$$
+n \ge \frac{1{,}96^2}{4\varepsilon^2} .
+$$
+
+Thay $p$ chưa biết bằng $f_n$ ta được khoảng tin cậy xấp xỉ 95% cho tỉ lệ, $f_n \pm 1{,}96\sqrt{\frac{f_n(1 - f_n)}{n}}$, chủ đề chính của môn Thống kê.
+
+## Ví dụ
+
+<ViDu tieu_de="tổng thời gian phục vụ">
+
+Thời gian phục vụ mỗi khách (phút) độc lập, phân phối mũ với trung bình $2$ phút ($\mu = \sigma = 2$). Xác suất phục vụ xong $100$ khách mất hơn $220$ phút:
+
+$$
+E(S) = 200, \quad D(S) = 100 \cdot 4 = 400, \quad P(S > 220) \approx 1 - \Phi\!\left(\frac{220 - 200}{20}\right) = 1 - \Phi(1) \approx 0{,}1587 .
+$$
+
+Ở đây tính được giá trị đúng ($\frac{S}{2}$ có phân phối Gamma với tham số $100$): $P(S > 220) \approx 0{,}1583$. Dù mỗi thời gian phục vụ rất lệch, tổng của $100$ khách đã rất gần chuẩn. Chebyshev chỉ cho $P(S \ge 220) \le P(|S - 200| \ge 20) \le 1$, vô dụng.
+
+</ViDu>
+
+<ViDu tieu_de="sai số làm tròn">
+
+Cộng $1200$ số, mỗi số đã được làm tròn đến hàng đơn vị. Sai số làm tròn của từng số coi như độc lập, đều trên $[-0{,}5; 0{,}5]$: $\mu = 0$, $\sigma^2 = \frac{1}{12}$. Sai số của tổng $E = \sum e_k$ có $D(E) = \frac{1200}{12} = 100$, độ lệch chuẩn $10$. Vậy
+
+$$
+P(|E| \le 20) \approx 2\Phi(2) - 1 \approx 0{,}9545 .
+$$
+
+Trường hợp xấu nhất về lý thuyết là $|E| = 600$, nhưng thực tế sai số tổng gần như chắc chắn dưới $30$ (ba độ lệch chuẩn). So sánh: Chebyshev chỉ bảo đảm $P(|E| < 20) \ge 1 - \frac{100}{400} = 0{,}75$.
+
+</ViDu>
+
+<ViDu tieu_de="trung bình 100 lần gieo xúc xắc và hiệu chỉnh liên tục">
+
+Gieo một xúc xắc cân đối $100$ lần; tính $P(3{,}3 \le \overline X \le 3{,}7)$, tức $P(330 \le S \le 370)$. Một lần gieo có $\mu = 3{,}5$, $\sigma^2 = \frac{35}{12}$; tổng có $E(S) = 350$, $\sigma_S = \sqrt{100 \cdot \frac{35}{12}} \approx 17{,}078$.
+
+- Không hiệu chỉnh: $2\Phi\!\left(\frac{20}{17{,}078}\right) - 1 = 2\Phi(1{,}171) - 1 \approx 0{,}7584$.
+- Có hiệu chỉnh liên tục ($S$ nguyên, dùng $329{,}5$ và $370{,}5$): $2\Phi\!\left(\frac{20{,}5}{17{,}078}\right) - 1 = 2\Phi(1{,}200) - 1 \approx 0{,}7700$.
+- Giá trị đúng (tích chập $100$ lần, tính bằng máy): $0{,}7697$.
+
+Hiệu chỉnh liên tục giảm sai số từ khoảng $0{,}011$ xuống dưới $0{,}001$. Chebyshev chỉ cho $P \ge 1 - \frac{35/12}{100 \cdot 0{,}2^2} \approx 0{,}27$.
+
+</ViDu>
+
+<ViDu tieu_de="cỡ mẫu khảo sát: so với Chebyshev">
+
+Ở bài luật số lớn, muốn tần suất lệch khỏi $p$ không quá $0{,}05$ với xác suất ít nhất $0{,}95$, Chebyshev đòi $n \ge 2000$. Với định lý giới hạn trung tâm:
+
+$$
+n \ge \frac{1{,}96^2}{4 \cdot 0{,}05^2} = 384{,}16, \qquad \text{tức } n = 385 .
+$$
+
+Nhỏ hơn hơn 5 lần, vì ta dùng thêm hình dạng (chuẩn) của phân phối tần suất, trong khi Chebyshev phải đúng cho mọi phân phối. Đổi lại, kết quả là **xấp xỉ** (chính xác khi $n \to \infty$); cận Chebyshev thì đúng với mọi $n$. Đây là con số quen thuộc "khảo sát khoảng 400 người cho sai số $\pm 5\%$".
+
+</ViDu>
+
+<ViDu tieu_de="bán vé vượt số chỗ">
+
+Một chuyến bay có $200$ chỗ, hãng bán $220$ vé; mỗi khách đến độc lập với xác suất $0{,}9$. Gọi $S \sim B(220; 0{,}9)$ là số khách đến: $np = 198$, $npq = 19{,}8$, $\sqrt{npq} \approx 4{,}450$. Xác suất quá tải ($S \ge 201$), có hiệu chỉnh liên tục:
+
+$$
+P(S \ge 201) = P(S > 200{,}5) \approx 1 - \Phi\!\left(\frac{200{,}5 - 198}{4{,}450}\right) = 1 - \Phi(0{,}562) \approx 0{,}287 .
+$$
+
+Giá trị đúng theo nhị thức là $0{,}2943$. Sai lệch nhỏ còn lại do phân phối lệch trái ($p = 0{,}9$ gần 1): đúng như cận Berry–Esseen dự báo, xấp xỉ kém hơn khi $p$ xa $\frac12$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X_1, \dots, X_{100}$ độc lập, cùng phân phối, $E(X_k) = 5$, $D(X_k) = 4$. Dùng định lý giới hạn trung tâm tính xấp xỉ $P(S_{100} \le 520)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.8413" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $E(S_{100}) = 100 \cdot 5 = 500$, $D(S_{100}) = 100 \cdot 4 = 400$, độ lệch chuẩn $20$.
+
+**Bước 2.** $P(S_{100} \le 520) \approx \Phi\!\left(\frac{520 - 500}{20}\right) = \Phi(1) \approx 0{,}8413$ (theo hàm Laplace: $0{,}5 + \varphi(1) = 0{,}5 + 0{,}3413$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trung bình $\overline X$ của $64$ quan sát độc lập từ một phân phối có $\mu = 10$, $\sigma = 4$. Tính xấp xỉ $P(\overline X > 11)$.
+
+<DapSo gia_tri="0.0228" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1 – sai số chuẩn.** $\frac{\sigma}{\sqrt n} = \frac{4}{8} = 0{,}5$, nên $\overline X \approx N(10;\ 0{,}25)$.
+
+**Bước 2.** $P(\overline X > 11) \approx 1 - \Phi\!\left(\frac{11 - 10}{0{,}5}\right) = 1 - \Phi(2) \approx 0{,}0228$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Một lô có $400$ sản phẩm, mỗi sản phẩm là phế phẩm độc lập với xác suất $0{,}2$. Dùng định lý Moivre–Laplace **có hiệu chỉnh liên tục** tính xấp xỉ xác suất số phế phẩm từ $70$ đến $90$ (kể cả hai đầu).
+
+<DapSo gia_tri="0.8106" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $S \sim B(400; 0{,}2)$: $np = 80$, $npq = 64$, $\sqrt{npq} = 8$.
+
+**Bước 2 – hiệu chỉnh liên tục.** $P(70 \le S \le 90) \approx \Phi\!\left(\frac{90{,}5 - 80}{8}\right) - \Phi\!\left(\frac{69{,}5 - 80}{8}\right) = 2\Phi(1{,}3125) - 1$.
+
+**Bước 3.** $\Phi(1{,}3125) \approx 0{,}9053$, nên xác suất $\approx 0{,}8106$.
+
+**So sánh.** Giá trị đúng theo nhị thức là $0{,}8109$; không hiệu chỉnh ($2\Phi(1{,}25) - 1$) được $0{,}7887$, sai hơn nhiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cần khảo sát ít nhất bao nhiêu người để tỉ lệ ủng hộ trong mẫu lệch khỏi tỉ lệ thật không quá $0{,}03$ với xác suất khoảng $0{,}95$, bất kể tỉ lệ thật là bao nhiêu?
+
+<DapSo gia_tri="1068" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý giới hạn trung tâm, $P\left(|f_n - p| < 1{,}96\sqrt{\frac{p(1-p)}{n}}\right) \approx 0{,}95$.
+
+**Bước 2.** Cần $1{,}96\sqrt{\frac{p(1-p)}{n}} \le 0{,}03$ với mọi $p$; vì $p(1 - p) \le \frac14$, đủ có $1{,}96\sqrt{\frac{1}{4n}} \le 0{,}03$.
+
+**Bước 3.** $n \ge \frac{1{,}96^2}{4 \cdot 0{,}03^2} = \frac{3{,}8416}{0{,}0036} \approx 1067{,}1$. Vậy cần ít nhất $1068$ người.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X \sim \mathcal P(100)$. Giải thích vì sao có thể xấp xỉ $X$ bằng phân phối chuẩn, rồi tính xấp xỉ $P(X \le 110)$ có hiệu chỉnh liên tục.
+
+<DapSo gia_tri="0.8531" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1 – vì sao chuẩn.** Tổng $100$ biến Poisson $\mathcal P(1)$ độc lập có phân phối $\mathcal P(100)$ (tính chất cộng của Poisson). Mỗi số hạng có $\mu = \sigma^2 = 1$, nên theo định lý giới hạn trung tâm $X \approx N(100;\ 100)$.
+
+**Bước 2.** $P(X \le 110) = P(X \le 110{,}5) \approx \Phi\!\left(\frac{110{,}5 - 100}{10}\right) = \Phi(1{,}05) \approx 0{,}8531$.
+
+**So sánh.** Giá trị đúng là $0{,}8529$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cộng $n$ số, mỗi số làm tròn đến hàng đơn vị, sai số làm tròn độc lập và đều trên $[-0{,}5; 0{,}5]$. Dùng định lý giới hạn trung tâm, tìm $n$ lớn nhất để sai số của tổng có trị tuyệt đối không quá $5$ với xác suất ít nhất $0{,}95$.
+
+<DapSo gia_tri="78" />
+
+<LoiGiai>
+
+**Bước 1.** Sai số tổng $E \approx N\!\left(0;\ \frac{n}{12}\right)$.
+
+**Bước 2.** $P(|E| \le 5) \approx 2\Phi\!\left(\frac{5}{\sqrt{n/12}}\right) - 1 \ge 0{,}95 \iff \frac{5}{\sqrt{n/12}} \ge 1{,}96$.
+
+**Bước 3.** $\sqrt{\frac{n}{12}} \le \frac{5}{1{,}96} \iff n \le 12\left(\frac{5}{1{,}96}\right)^2 \approx 78{,}09$. Vậy $n = 78$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chuyến bay $200$ chỗ, mỗi khách mua vé đến độc lập với xác suất $0{,}9$. Dùng xấp xỉ chuẩn có hiệu chỉnh liên tục, tìm số vé $n$ lớn nhất hãng có thể bán để xác suất quá tải (hơn $200$ khách đến) không vượt $0{,}05$ (dùng $\Phi(1{,}645) = 0{,}95$).
+
+<DapSo gia_tri="214" />
+
+<LoiGiai>
+
+**Bước 1.** $S \sim B(n; 0{,}9)$, $E(S) = 0{,}9n$, $\sqrt{D(S)} = 0{,}3\sqrt n$. Điều kiện: $P(S > 200{,}5) \approx 1 - \Phi\!\left(\frac{200{,}5 - 0{,}9n}{0{,}3\sqrt n}\right) \le 0{,}05$, tức $\frac{200{,}5 - 0{,}9n}{0{,}3\sqrt n} \ge 1{,}645$.
+
+**Bước 2 – giải bất phương trình.** Đặt $x = \sqrt n > 0$: $0{,}9x^2 + 0{,}4935x - 200{,}5 \le 0$. Nghiệm dương của tam thức là $x = \frac{-0{,}4935 + \sqrt{0{,}4935^2 + 4 \cdot 0{,}9 \cdot 200{,}5}}{1{,}8} \approx 14{,}654$, nên $n \le 14{,}654^2 \approx 214{,}7$.
+
+**Bước 3 – kiểm tra hai giá trị kề.** $n = 214$: $z = \frac{200{,}5 - 192{,}6}{0{,}3\sqrt{214}} \approx 1{,}800$, xác suất $\approx 0{,}036$. $n = 215$: $z \approx 1{,}591$, xác suất $\approx 0{,}056 > 0{,}05$. Vậy $n = 214$.
+
+**Nhận xét.** Theo nhị thức chính xác, xác suất quá tải là $0{,}0297$ với $n = 214$ và $0{,}0496$ với $n = 215$: đáp án đúng tuyệt đối là $215$. Xấp xỉ chuẩn lệch một vé vì $p = 0{,}9$ làm phân phối lệch; khi quyết định thật nên kiểm tra lại bằng phân phối chính xác.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Biến khi bình phương $\chi^2(n)$ là tổng $Z_1^2 + \dots + Z_n^2$ với $Z_k$ độc lập chuẩn tắc. Biết $E(Z^4) = 3$ với $Z \sim N(0; 1)$, dùng định lý giới hạn trung tâm tính xấp xỉ $P(\chi^2(50) > 60)$.
+
+<DapSo gia_tri="0.1587" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1 – một số hạng.** $E(Z^2) = 1$, $D(Z^2) = E(Z^4) - [E(Z^2)]^2 = 3 - 1 = 2$.
+
+**Bước 2 – tổng.** $E\big(\chi^2(50)\big) = 50$, $D\big(\chi^2(50)\big) = 100$, độ lệch chuẩn $10$; theo định lý giới hạn trung tâm $\chi^2(50) \approx N(50; 100)$.
+
+**Bước 3.** $P(\chi^2(50) > 60) \approx 1 - \Phi(1) \approx 0{,}1587$.
+
+**So sánh.** Giá trị đúng (bảng khi bình phương) là $0{,}1572$. Đây là lý do bảng khi bình phương trong sách thống kê chỉ in tới khoảng $30$ bậc tự do: với số bậc lớn hơn, người ta dùng xấp xỉ chuẩn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+**Phương pháp delta.** Giả sử $\sqrt n\,(\overline X_n - \mu) \xrightarrow{d} N(0; \sigma^2)$ và $g$ khả vi liên tục trong một lân cận của $\mu$, $g'(\mu) \ne 0$. Chứng minh
+
+$$
+\sqrt n\,\big(g(\overline X_n) - g(\mu)\big) \xrightarrow{d} N\big(0;\ g'(\mu)^2\sigma^2\big) .
+$$
+
+Áp dụng: với tần suất $f_n$ của biến cố xác suất $p \in (0; 1)$, tìm phân phối giới hạn của $\sqrt n\,(f_n^2 - p^2)$.
+
+<LoiGiai>
+
+**Bước 1 – $\overline X_n \xrightarrow{P} \mu$.** Viết $\overline X_n - \mu = \frac{1}{\sqrt n}\cdot\sqrt n(\overline X_n - \mu)$. Thừa số thứ hai hội tụ theo phân phối, thừa số thứ nhất là hằng số tiến về $0$; theo định lý Slutsky (bài các dạng hội tụ), tích hội tụ theo phân phối tới $0$, và hội tụ theo phân phối tới hằng số kéo theo hội tụ theo xác suất.
+
+**Bước 2 – định lý giá trị trung bình.** Trên biến cố $\overline X_n$ thuộc lân cận của $\mu$ (xác suất tiến về $1$ theo Bước 1), có $\xi_n$ nằm giữa $\overline X_n$ và $\mu$ sao cho
+
+$$
+\sqrt n\,\big(g(\overline X_n) - g(\mu)\big) = g'(\xi_n)\cdot\sqrt n\,(\overline X_n - \mu) .
+$$
+
+**Bước 3 – Slutsky.** $|\xi_n - \mu| \le |\overline X_n - \mu|$ nên $\xi_n \xrightarrow{P} \mu$; $g'$ liên tục tại $\mu$ nên $g'(\xi_n) \xrightarrow{P} g'(\mu)$ (định lý ánh xạ liên tục). Theo Slutsky, tích hội tụ theo phân phối tới $g'(\mu)\cdot N(0; \sigma^2)$, tức $N\big(0;\ g'(\mu)^2\sigma^2\big)$. (Phần biến cố $\overline X_n$ ra khỏi lân cận có xác suất tiến về $0$ nên không ảnh hưởng giới hạn.)
+
+**Bước 4 – áp dụng.** $f_n$ là trung bình của các biến Bernoulli: $\sqrt n(f_n - p) \xrightarrow{d} N(0;\ p(1-p))$. Với $g(x) = x^2$, $g'(p) = 2p \ne 0$:
+
+$$
+\sqrt n\,(f_n^2 - p^2) \xrightarrow{d} N\big(0;\ 4p^2\cdot p(1 - p)\big) = N\big(0;\ 4p^3(1 - p)\big) .
+$$
+
+Phương pháp delta là cách thống kê tìm sai số chuẩn của các đại lượng tính từ trung bình (tỉ số odds, log của tỉ lệ, hệ số biến thiên).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Dùng định lý giới hạn trung tâm tính
+
+$$
+\lim_{n \to \infty} e^{-n}\sum_{k=0}^{n}\frac{n^k}{k!} .
+$$
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1 – nhận ra một xác suất.** Với $S_n \sim \mathcal P(n)$: $P(S_n \le n) = \sum_{k=0}^{n} e^{-n}\frac{n^k}{k!}$, chính là biểu thức cần tính.
+
+**Bước 2 – viết thành tổng.** $S_n$ có cùng phân phối với $Y_1 + \dots + Y_n$, các $Y_k \sim \mathcal P(1)$ độc lập (tính chất cộng của Poisson, chứng minh bằng hàm đặc trưng ở bài trước). Mỗi $Y_k$ có $\mu = 1$, $\sigma^2 = 1$.
+
+**Bước 3 – định lý giới hạn trung tâm.**
+
+$$
+P(S_n \le n) = P\!\left(\frac{S_n - n}{\sqrt n} \le 0\right) \xrightarrow[n \to \infty]{} \Phi(0) = \frac12 .
+$$
+
+**Kiểm tra bằng số.** Tính trực tiếp: $n = 10$ cho $0{,}583$; $n = 100$ cho $0{,}527$; $n = 1000$ cho $0{,}508$. Dãy giảm dần về $\frac12$, chậm như $\frac{1}{\sqrt n}$, đúng như định lý Berry–Esseen dự báo (phần lệch khỏi $\frac12$ do bước nhảy của phân phối rời rạc tại $n$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho σ thay vì σ√n">
+
+Tổng $S_n$ có độ lệch chuẩn $\sigma\sqrt n$, trung bình $\overline X_n$ có độ lệch chuẩn $\frac{\sigma}{\sqrt n}$. Chuẩn hoá $S_n$ bằng $\frac{S_n - n\mu}{\sigma}$ hay chuẩn hoá $\overline X_n$ bằng $\frac{\overline X_n - \mu}{\sigma}$ đều sai và cho xác suất sai hoàn toàn. Kiểm tra: biến sau chuẩn hoá phải có phương sai $1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng phương sai thành độ lệch chuẩn">
+
+Độc lập thì **phương sai** cộng lại: $D(S_n) = n\sigma^2$. Độ lệch chuẩn thì không cộng: $\sigma_{S_n} = \sigma\sqrt n$, không phải $n\sigma$. Đề cho "độ lệch chuẩn 2" thì $D(X) = 4$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng định lý nói mỗi quan sát có phân phối chuẩn">
+
+Định lý giới hạn trung tâm nói về **tổng hoặc trung bình** của nhiều quan sát, không nói gì về từng quan sát. Dữ liệu thu nhập vẫn lệch phải dù có một triệu người; chỉ trung bình mẫu mới gần chuẩn. Kiểm định "dữ liệu có chuẩn không" và "trung bình có xấp xỉ chuẩn không" là hai câu hỏi khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="áp dụng khi không có phương sai hữu hạn hoặc phụ thuộc mạnh">
+
+Với dữ liệu Cauchy, trung bình $\frac{S_n}{n}$ có đúng phân phối Cauchy với mọi $n$ (bài hàm đặc trưng): không có chuẩn hoá nào cho giới hạn chuẩn. Với dữ liệu phụ thuộc mạnh (chuỗi thời gian có tự tương quan, các bản sao của cùng một quan sát), phương sai của tổng không còn là $n\sigma^2$, nên sai số chuẩn $\frac{\sigma}{\sqrt n}$ đánh giá thấp độ bất định thật.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng xấp xỉ chuẩn khi n nhỏ hoặc phân phối quá lệch">
+
+Với $B(50; 0{,}02)$, $np = 1$: phân phối rất lệch, xấp xỉ chuẩn cho kết quả tồi (thậm chí gán xác suất cho giá trị âm); dùng xấp xỉ Poisson. Kiểm tra $np \ge 5$ và $n(1 - p) \ge 5$ trước khi dùng Moivre–Laplace, và nhớ hiệu chỉnh liên tục cho biến rời rạc.
+
+</SaiLam>
