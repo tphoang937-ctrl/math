@@ -1,0 +1,23 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-004
+thu_tu: 1
+nguon_noi_bo: giai-tich-thuc-de-do-do-3
+---
+
+Cho $(\mathbb{R}, \mathcal{B}(\mathbb{R}), \mu)$. Cho $\mu\left(\left(\tfrac1n, 1\right]\right) = \dfrac{n + 1}{n + 2}$ và $\mu([0, 1]) = 4$. Tìm $\mu(\{0\})$.
+
+<LoiGiai>
+
+**Bước 1 (dãy tăng).** $\left(\tfrac1n, 1\right]$ tăng theo $n$ và $\bigcup_{n \ge 1} \left(\tfrac1n, 1\right] = (0, 1]$. Theo tính liên tục của độ đo trên dãy tăng:
+
+$$
+\mu((0, 1]) = \lim_{n \to \infty} \frac{n + 1}{n + 2} = 1 .
+$$
+
+**Bước 2 (cộng tính).** $[0, 1] = \{0\} \cup (0, 1]$ rời nhau, nên $\mu(\{0\}) = \mu([0, 1]) - \mu((0, 1]) = 4 - 1 = 3$ (trừ được vì các số hữu hạn).
+
+**Kết luận.** $\mu(\{0\}) = 3$.
+
+</LoiGiai>

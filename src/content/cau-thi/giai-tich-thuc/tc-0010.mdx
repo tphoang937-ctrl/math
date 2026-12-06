@@ -1,0 +1,19 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: nhan-biet
+bo_de: bo-002
+thu_tu: 1
+nguon_noi_bo: giai-tich-thuc-de-do-do-1
+---
+
+Cho không gian đo $(X, \mathcal{M}, \mathbb{P})$ với $\mathbb{P}$ là độ đo xác suất. Cho biết $A, B \in \mathcal{M}$, $X = A \cup B$, $\mathbb{P}(A) = 1/2$, $\mathbb{P}(B) = 2/3$. Tìm $\mathbb{P}(A \cap B)$.
+
+<LoiGiai>
+
+**Bước 1.** Với mọi độ đo và $A, B$ đo được: $\mathbb{P}(A \cup B) + \mathbb{P}(A \cap B) = \mathbb{P}(A) + \mathbb{P}(B)$ (tách $A \cup B = A \cup (B \setminus A)$ và $B = (A \cap B) \cup (B \setminus A)$ thành các phần rời nhau rồi cộng).
+
+**Bước 2.** $X = A \cup B$ nên $\mathbb{P}(A \cup B) = \mathbb{P}(X) = 1$.
+
+**Bước 3.** $\mathbb{P}(A \cap B) = \tfrac12 + \tfrac23 - 1 = \tfrac16$.
+
+</LoiGiai>

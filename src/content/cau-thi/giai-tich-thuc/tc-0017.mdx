@@ -1,0 +1,27 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-003
+thu_tu: 2
+nguon_noi_bo: giai-tich-thuc-de-do-do-2
+---
+
+Cho $(X, \mathcal{M}, \mu)$; $A_n, B \in \mathcal{M}$; $A_i \cap A_j = \varnothing$ $(i \ne j)$. Cho độ đo $\mu$ thoả $\mu(X) = 3$, $\mu(A_n) = 3^{-n-3}$. Tìm $\mu\left(\bigcap_{n=1}^\infty \overline{A_n}\right)$ (với $\overline{A_n} = X \setminus A_n$).
+
+<LoiGiai>
+
+**Bước 1 (De Morgan).** $\bigcap_{n} (X \setminus A_n) = X \setminus \bigcup_n A_n$.
+
+**Bước 2 (σ-cộng tính).** Các $A_n$ đôi một rời nhau nên
+
+$$
+\mu\left(\bigcup_{n=1}^\infty A_n\right) = \sum_{n=1}^\infty 3^{-n-3} = \frac{3^{-4}}{1 - 1/3} = \frac{1}{81} \cdot \frac32 = \frac{1}{54} .
+$$
+
+**Bước 3 (phần bù, độ đo hữu hạn).** $\mu(X) = 3 < \infty$ nên
+
+$$
+\mu\left(\bigcap_{n=1}^\infty \overline{A_n}\right) = \mu(X) - \mu\left(\bigcup_{n} A_n\right) = 3 - \frac{1}{54} = \frac{161}{54} .
+$$
+
+</LoiGiai>
