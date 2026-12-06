@@ -128,7 +128,7 @@ export const LOPITAL_MAU: MauLopital[] = [
   },
   {
     id: 'ck24',
-    label: '(arctan x − x) / x³ tại 0  (đề cuối kỳ 2024–2025)',
+    label: '(arctan x − x) / x³ tại 0  (Thực chiến)',
     f: 'atan(x) - x',
     g: 'x^3',
     a: 0,
@@ -206,9 +206,9 @@ export const TAYLOR_MAU: MauTaylor[] = [
   { id: 'cos', label: 'cos x tại 0', f: 'cos(x)', x0: 0, heSo: (k) => (k % 2 === 0 ? (-1) ** (k / 2) / giaiThua(k) : 0), view: { x: [-7, 7], y: [-2, 2] }, note: 'Chỉ có luỹ thừa chẵn vì cos là hàm chẵn.' },
   { id: 'ln', label: 'ln(1 + x) tại 0', f: 'ln(1 + x)', x0: 0, heSo: (k) => (k === 0 ? 0 : (-1) ** (k + 1) / k), view: { x: [-0.95, 2.5], y: [-3, 2] }, note: 'Chỉ xấp xỉ tốt khi −1 < x ≤ 1: với x > 1, tăng bậc lại làm sai số lớn hơn (bán kính hội tụ bằng 1, chương 6).' },
   { id: 'atan', label: 'arctan x tại 0', f: 'atan(x)', x0: 0, heSo: (k) => (k % 2 === 1 ? (-1) ** ((k - 1) / 2) / k : 0), view: { x: [-2.5, 2.5], y: [-2, 2] }, note: 'arctan x = x − x³/3 + x⁵/5 − …; giải thích vì sao (arctan x − x)/x³ → −1/3.' },
-  { id: 'gk23', label: 'x·e²ˣ tại 0  (đề giữa kỳ 2023–2024)', f: 'x*exp(2*x)', x0: 0, heSo: (k) => (k === 0 ? 0 : 2 ** (k - 1) / giaiThua(k - 1)), view: { x: [-2, 1], y: [-1, 6] }, note: 'Nhân x với khai triển e²ˣ = 1 + 2x + 2x² + …: x + 2x² + 2x³ + o(x³).' },
-  { id: 'gk24', label: 'e²ˣ tại x₀ = 1  (đề giữa kỳ 2024–2025)', f: 'exp(2*x)', x0: 1, heSo: (k) => (Math.exp(2) * 2 ** k) / giaiThua(k), view: { x: [-0.5, 2], y: [-5, 50] }, note: 'f⁽ᵏ⁾(x) = 2ᵏe²ˣ nên hệ số là e²·2ᵏ/k!, khai triển theo luỹ thừa của (x − 1).' },
-  { id: 'gk26', label: '√(1 − x) tại 0  (đề giữa kỳ 2026–2027)', f: 'sqrt(1 - x)', x0: 0, heSo: (k) => nhiThuc(0.5, k) * (-1) ** k, view: { x: [-3, 0.99], y: [-1, 3] }, note: '(1 + u)^(1/2) với u = −x: 1 − x/2 − x²/8 + o(x²).' },
+  { id: 'gk23', label: 'x·e²ˣ tại 0  (Thực chiến)', f: 'x*exp(2*x)', x0: 0, heSo: (k) => (k === 0 ? 0 : 2 ** (k - 1) / giaiThua(k - 1)), view: { x: [-2, 1], y: [-1, 6] }, note: 'Nhân x với khai triển e²ˣ = 1 + 2x + 2x² + …: x + 2x² + 2x³ + o(x³).' },
+  { id: 'gk24', label: 'e²ˣ tại x₀ = 1  (Thực chiến)', f: 'exp(2*x)', x0: 1, heSo: (k) => (Math.exp(2) * 2 ** k) / giaiThua(k), view: { x: [-0.5, 2], y: [-5, 50] }, note: 'f⁽ᵏ⁾(x) = 2ᵏe²ˣ nên hệ số là e²·2ᵏ/k!, khai triển theo luỹ thừa của (x − 1).' },
+  { id: 'gk26', label: '√(1 − x) tại 0  (Thực chiến)', f: 'sqrt(1 - x)', x0: 0, heSo: (k) => nhiThuc(0.5, k) * (-1) ** k, view: { x: [-3, 0.99], y: [-1, 3] }, note: '(1 + u)^(1/2) với u = −x: 1 − x/2 − x²/8 + o(x²).' },
 ];
 
 /** Giá trị đa thức Taylor bậc n của mẫu tại x. */

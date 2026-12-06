@@ -56,7 +56,7 @@ export interface HamGhepMau {
 export const HAM_GHEP_MAU: HamGhepMau[] = [
   {
     id: 'ck23',
-    label: '(x − 3)² nếu x ≥ 3; 2m + 1 nếu x < 3  (đề cuối kỳ 2023–2024)',
+    label: '(x − 3)² nếu x ≥ 3; 2m + 1 nếu x < 3  (Thực chiến)',
     a: 3,
     trai: '2*m + 1',
     phai: '(x - 3)^2',
@@ -70,7 +70,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
   },
   {
     id: 'gk23',
-    label: '(x − 2)² nếu x ≥ 2; 2m nếu x < 2  (đề giữa kỳ 2023–2024)',
+    label: '(x − 2)² nếu x ≥ 2; 2m nếu x < 2  (Thực chiến)',
     a: 2,
     trai: '2*m',
     phai: '(x - 2)^2',
@@ -84,7 +84,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
   },
   {
     id: 'ck24',
-    label: '(x − 5)² nếu x ≥ 5; 3m + 1 nếu x < 5  (đề cuối kỳ 2024–2025)',
+    label: '(x − 5)² nếu x ≥ 5; 3m + 1 nếu x < 5  (Thực chiến)',
     a: 5,
     trai: '3*m + 1',
     phai: '(x - 5)^2',
@@ -98,7 +98,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
   },
   {
     id: 'gk24',
-    label: '(2x − 1)² nếu x ≥ 1/2; m nếu x < 1/2  (đề giữa kỳ 2024–2025)',
+    label: '(2x − 1)² nếu x ≥ 1/2; m nếu x < 1/2  (Thực chiến)',
     a: 0.5,
     trai: 'm',
     phai: '(2*x - 1)^2',
@@ -112,7 +112,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
   },
   {
     id: 'gk26',
-    label: 'ln(1 + 4x)/(2x) nếu x ≠ 0; m² + 2 nếu x = 0  (đề giữa kỳ 2026–2027)',
+    label: 'ln(1 + 4x)/(2x) nếu x ≠ 0; m² + 2 nếu x = 0  (Thực chiến)',
     a: 0,
     trai: 'ln(1 + 4*x)/(2*x)',
     phai: 'ln(1 + 4*x)/(2*x)',
@@ -213,6 +213,6 @@ export const CHIA_DOI_MAU: ChiaDoiMau[] = [
   { id: 'can-2', label: 'x² − 2 trên [1; 2]', f: 'x^2 - 2', a: 1, b: 2, nghiem: Math.SQRT2, note: 'Nghiệm dương là √2 ≈ 1,414214. Mỗi bước, độ dài đoạn chứa nghiệm giảm một nửa.' },
   { id: 'cos', label: 'cos x − x trên [0; 1]', f: 'cos(x) - x', a: 0, b: 1, nghiem: 0.7390851332151607, note: 'Phương trình cos x = x không giải được bằng công thức, nhưng định lý giá trị trung gian bảo đảm có nghiệm trong (0; 1).' },
   { id: 'bac-3', label: 'x³ − x − 1 trên [1; 2]', f: 'x^3 - x - 1', a: 1, b: 2, nghiem: 1.3247179572447458, note: 'f(1) = −1 < 0 < 5 = f(2). Nghiệm là "số dẻo" ≈ 1,324718.' },
-  { id: 'gk26', label: '4x⁴ + 5x − 3 trên [0; 1] (đề giữa kỳ 2026–2027, m = 0)', f: '4*x^4 + 5*x - 3', a: 0, b: 1, nghiem: 0.5346376009253879, note: 'f(0) = −3 < 0 < 6 = f(1). Với m bất kỳ, hệ số (m⁴ + 2)² > 0 vẫn giữ f(0) = −3 < 0 < f(1).' },
+  { id: 'gk26', label: '4x⁴ + 5x − 3 trên [0; 1] (Thực chiến, m = 0)', f: '4*x^4 + 5*x - 3', a: 0, b: 1, nghiem: 0.5346376009253879, note: 'f(0) = −3 < 0 < 6 = f(1). Với m bất kỳ, hệ số (m⁴ + 2)² > 0 vẫn giữ f(0) = −3 < 0 < f(1).' },
   { id: 'exp', label: 'eˣ − 3 trên [0; 2]', f: 'exp(x) - 3', a: 0, b: 2, nghiem: Math.log(3), note: 'Nghiệm là ln 3 ≈ 1,098612.' },
 ];
