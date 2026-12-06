@@ -111,8 +111,8 @@ còn Cấu trúc rời rạc thiên về tính toán, đếm và ứng dụng.
   con, bằng nhau; hợp, giao, hiệu, phần bù $C_X A$; tính chất (giao hoán, kết hợp, phân phối,
   De Morgan); chứng minh bao hàm và đẳng thức bằng phần tử; biểu đồ Ven.
 - Phụ thuộc: 1.3, 1.4.
-- Minh hoạ: **VenBieuThuc**: gõ một biểu thức của $A, B, C$ (∪, ∩, \, phần bù), miền tương ứng
-  trên biểu đồ Ven được tô; gõ hai biểu thức để xem chúng có cùng miền không.
+- Minh hoạ: dùng lại **VennTuongTac** của môn Cấu trúc rời rạc: gõ một biểu thức của $A, B, C$
+  (∪, ∩, \, phần bù), miền tương ứng trên biểu đồ Ven được tô; chế độ so sánh hai biểu thức.
 - Thực chiến: câu 1 (hợp, giao tập hữu hạn; chứng minh bao hàm, đẳng thức phần bù) của cả năm đề.
 
 ### 2.2 `tap-hop/khoang-bat-phuong-trinh`: Tập số, khoảng và tập nghiệm bất phương trình (1)
@@ -120,9 +120,9 @@ còn Cấu trúc rời rạc thiên về tính toán, đếm và ứng dụng.
   nửa khoảng; tập nghiệm bất phương trình bậc nhất, bậc hai, trị tuyệt đối; hợp, giao, hiệu,
   phần bù của các khoảng.
 - Phụ thuộc: 2.1.
-- Minh hoạ: **TrucSoKhoang**: chọn hoặc nhập hai bất phương trình, tập nghiệm $A$, $B$ vẽ trên
-  trục số (đầu mút đóng/mở); chọn phép toán để thấy $A\cup B$, $A\cap B$, $A\setminus B$,
-  $C_{\mathbb R}A$.
+- Minh hoạ: **TrucSoKhoang**: nhập hai bất phương trình (bậc nhất, bậc hai, $|ax+b|$ so với hằng)
+  hoặc hai tập viết bằng khoảng; $A$, $B$ và kết quả vẽ trên trục số (đầu mút đóng/mở, nghiệm vô
+  tỉ ghi dạng căn); chọn phép toán $A\cup B$, $A\cap B$, $A\setminus B$, $B\setminus A$, $C_{\mathbb R}A$.
 - Thực chiến: câu 1 / 1a của ba đề (hợp, giao, hiệu tập nghiệm bất phương trình bậc hai).
 
 ### 2.3 `tap-hop/tich-descartes`: Tập các tập con và tích Descartes (2)
@@ -132,6 +132,7 @@ còn Cấu trúc rời rạc thiên về tính toán, đếm và ứng dụng.
 - Phụ thuộc: 2.1, 1.5.
 - Minh hoạ: **LuoiDescartes**: $A\times B$ là lưới điểm; chọn $A' \subset A$, $B'\subset B$ để
   thấy $A'\times B'$ là một "hình chữ nhật" con; bảng xâu nhị phân ↔ tập con của $\mathcal P(X)$.
+- Thực chiến: không có câu thi nào trong năm đề kiểm tra riêng bài này.
 
 ## Chương 3. Quan hệ (độ khó 2)
 
