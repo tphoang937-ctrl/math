@@ -1,0 +1,50 @@
+---
+de_thi: dai-so-tuyen-tinh/gk-2021-2022-su-pham
+so_cau: 3
+y: c
+diem: 3
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+Cho hệ phương trình tuyến tính
+
+$$
+\begin{cases} x + y - 3z = 2 \\ -2x - y + z = b \\ 3x + ay - 4z = 3. \end{cases}
+$$
+
+c) Tìm điều kiện của $a, b$ để hệ đã cho có nghiệm.
+
+*(Điểm 3 ghi trên đề là của cả bài 3, gồm các ý a, b, c.)*
+
+<LoiGiai>
+
+**Bước 1 (khử, giữ nguyên a, b).**
+
+$$
+\left(\begin{array}{ccc|c} 1 & 1 & -3 & 2 \\ -2 & -1 & 1 & b \\ 3 & a & -4 & 3 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 + 2h_1}
+\left(\begin{array}{ccc|c} 1 & 1 & -3 & 2 \\ 0 & 1 & -5 & b + 4 \\ 0 & a - 3 & 5 & -3 \end{array}\right).
+$$
+
+**Bước 2.** $h_3 \to h_3 - (a - 3)h_2$:
+
+- cột 3: $5 + 5(a - 3) = 5(a - 2)$;
+- vế phải: $-3 - (a - 3)(b + 4) = -ab - 4a + 3b + 9$.
+
+$$
+\longrightarrow
+\left(\begin{array}{ccc|c} 1 & 1 & -3 & 2 \\ 0 & 1 & -5 & b + 4 \\ 0 & 0 & 5(a - 2) & -ab - 4a + 3b + 9 \end{array}\right).
+$$
+
+**Bước 3 (biện luận).**
+
+- $a \ne 2$: $r(A) = r(\bar A) = 3$, hệ có nghiệm duy nhất (với mọi $b$).
+- $a = 2$: vế phải hàng 3 là $-2b - 8 + 3b + 9 = b + 1$, hàng 3 thành $(0\ \ 0\ \ 0 \mid b + 1)$.
+  - $b \ne -1$: $r(A) = 2 < r(\bar A) = 3$, vô nghiệm.
+  - $b = -1$: $r(A) = r(\bar A) = 2 < 3$, vô số nghiệm (ý a).
+
+**Kết luận.** Hệ có nghiệm khi và chỉ khi $a \ne 2$ (nghiệm duy nhất), hoặc $a = 2$ và $b = -1$ (vô số nghiệm). Nói gọn: mọi cặp $(a, b)$ trừ các cặp có $a = 2$, $b \ne -1$.
+
+</LoiGiai>
