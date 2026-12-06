@@ -1,0 +1,332 @@
+---
+mo_ta: Phân phối hình học (chờ lần thành công đầu tiên, tính không nhớ) và phân phối siêu bội (lấy mẫu không hoàn lại, hệ số hiệu chỉnh), so sánh với phân phối nhị thức.
+thoi_luong: 60
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 2, mục 2.2 Geometric, Binomial and Multinomial, tr. 33–37; Chương 1, mục 1.5 Card Games and Other Urn Problems, tr. 18"
+cap_nhat: 2026-12-06
+---
+
+import SieuBoiHinhHoc from '../../../../components/tuong-tac/xac-suat/SieuBoiHinhHoc.tsx';
+
+## Trực giác
+
+Bài trước có phân phối nhị thức: **cố định số lần thử** $n$, đếm số lần thành công, các lần thử độc lập. Bài này đổi một trong hai giả thiết.
+
+- **Đổi câu hỏi: chờ bao lâu?** Vẫn thử độc lập với xác suất thành công $p$, nhưng hỏi *phải thử bao nhiêu lần mới thành công lần đầu*. Ví dụ: tung xúc xắc đến khi ra mặt 6, gọi điện chăm sóc khách hàng đến khi có người nghe máy. Đó là **phân phối hình học**. Điểm đặc biệt: nó **không nhớ**. Đã thất bại 10 lần thì cơ hội ở lần sau vẫn y như lúc đầu; "sắp tới lượt trúng rồi" là ảo giác.
+- **Bỏ tính độc lập: lấy không hoàn lại.** Lấy $n$ sản phẩm từ một lô hữu hạn $N$ sản phẩm (có $K$ phế phẩm) mà không trả lại. Mỗi lần lấy làm thay đổi thành phần của lô, nên các lần không độc lập. Số phế phẩm lấy được có **phân phối siêu bội**. Khi lô rất lớn so với mẫu, lấy ra vài sản phẩm hầu như không làm lô thay đổi, và siêu bội gần như nhị thức.
+
+Trong khoa học dữ liệu, siêu bội xuất hiện ở kiểm định chính xác Fisher và phân tích làm giàu gen; hình học mô hình hoá số lần thử đến khi chuyển đổi (khách mua hàng).
+
+## Minh hoạ tương tác
+
+Chế độ "Siêu bội so với nhị thức": giữ $n = 10$, giảm $N$ xuống gần $n$ rồi tăng lên 500. Cột xám (siêu bội) gọn hơn chấm đỏ (nhị thức) khi $N$ nhỏ, và hai phân phối gần trùng khi $N$ lớn; theo dõi hệ số $(N - n)/(N - 1)$ trong bảng.
+
+Chế độ "Hình học và tính không nhớ": các cột xanh là các giá trị lớn hơn $m$. Chia chúng cho $P(X > m)$ rồi dời về đầu trục thì được các chấm đỏ, trùng khít với phân phối ban đầu. Đổi $m$ và $k$ để thấy hai xác suất trong bảng luôn bằng nhau.
+
+<SieuBoiHinhHoc client:visible N={50} K={20} n={10} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phân phối hình học">
+
+Thực hiện các phép thử Bernoulli độc lập, xác suất thành công mỗi lần là $p \in (0; 1]$, $q = 1 - p$. Gọi $X$ là **số lần thử cho tới lần thành công đầu tiên** (tính cả lần thành công). Khi đó
+
+$$
+P(X = k) = q^{k-1} p, \qquad k = 1, 2, 3, \dots
+$$
+
+Ta nói $X$ có phân phối hình học, ký hiệu $X \sim G(p)$.
+
+</DinhNghia>
+
+Tên gọi đến từ dãy xác suất $p, pq, pq^2, \dots$ là một cấp số nhân; tổng của nó là $\frac{p}{1 - q} = 1$.
+
+<DinhLy tieu_de="các số đặc trưng và phần đuôi của phân phối hình học">
+
+Nếu $X \sim G(p)$ thì
+
+$$
+P(X > k) = q^k, \qquad E(X) = \frac1p, \qquad D(X) = \frac{q}{p^2} .
+$$
+
+</DinhLy>
+
+$P(X > k) = q^k$ vì $X > k$ khi và chỉ khi $k$ lần đầu đều thất bại. Kỳ vọng: $E(X) = \sum_{k \ge 1} k q^{k-1} p = \frac{p}{(1 - q)^2} = \frac1p$, dùng đạo hàm của chuỗi hình học $\sum_{k \ge 0} q^k = \frac{1}{1 - q}$.
+
+<DinhLy tieu_de="tính không nhớ">
+
+Với mọi số nguyên $m, k \ge 0$:
+
+$$
+P(X > m + k \mid X > m) = P(X > k) .
+$$
+
+Ngược lại, phân phối hình học là phân phối duy nhất trên $\{1, 2, \dots\}$ có tính chất này.
+
+</DinhLy>
+
+**Chứng minh.** $\{X > m + k\} \subset \{X > m\}$ nên $P(X > m + k \mid X > m) = \dfrac{q^{m+k}}{q^m} = q^k$.
+
+<LuuY tieu_de="hai quy ước của phân phối hình học">
+
+Một số tài liệu (và hàm `geom` của SciPy với tham số `loc=-1`, hay hàm `rgeom` của R) đếm **số lần thất bại trước lần thành công đầu tiên**, $Y = X - 1 \in \{0, 1, 2, \dots\}$, với $P(Y = k) = q^k p$ và $E(Y) = \frac{q}{p}$. Phương sai không đổi. Đọc kỹ định nghĩa trước khi dùng công thức.
+
+</LuuY>
+
+<DinhNghia tieu_de="phân phối siêu bội">
+
+Một tập gồm $N$ phần tử, trong đó $K$ phần tử loại A. Lấy ngẫu nhiên **không hoàn lại** $n$ phần tử ($n \le N$). Gọi $X$ là số phần tử loại A lấy được. Khi đó
+
+$$
+P(X = k) = \frac{C_K^k\, C_{N-K}^{\,n-k}}{C_N^n}, \qquad \max(0,\ n - N + K) \le k \le \min(n, K) .
+$$
+
+Ta nói $X$ có phân phối siêu bội, ký hiệu $X \sim H(N, K, n)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các số đặc trưng của phân phối siêu bội">
+
+Đặt $p = \frac{K}{N}$, $q = 1 - p$. Nếu $X \sim H(N, K, n)$ thì
+
+$$
+E(X) = np, \qquad D(X) = npq \cdot \frac{N - n}{N - 1} .
+$$
+
+Thừa số $\frac{N - n}{N - 1} \le 1$ gọi là **hệ số hiệu chỉnh tổng thể hữu hạn**. Khi $N$ rất lớn so với $n$ (thường dùng $n \le 0{,}05N$), $H(N, K, n) \approx B(n, p)$.
+
+</DinhLy>
+
+**Ý chứng minh kỳ vọng.** Đánh số các lần lấy $1, \dots, n$; gọi $A_i$ là "lần lấy thứ $i$ được phần tử loại A". Do tính đối xứng, $P(A_i) = \frac{K}{N}$ với mọi $i$ (lần lấy thứ $i$ cũng "ngẫu nhiên" như lần đầu). Theo phương pháp biến chỉ báo, $E(X) = n \frac{K}{N}$. Phương sai cần thêm $P(A_i A_j) = \frac{K(K-1)}{N(N-1)}$ cho $i \ne j$.
+
+## Ví dụ
+
+<ViDu tieu_de="tung xúc xắc đến khi ra mặt 6">
+
+$X$ là số lần tung cho tới khi ra mặt 6, $X \sim G\big(\tfrac16\big)$.
+
+- $P(X = 3) = \left(\tfrac56\right)^2 \tfrac16 = \tfrac{25}{216} \approx 0{,}1157$.
+- $E(X) = 6$: trung bình tung 6 lần.
+- $P(X > 6) = \left(\tfrac56\right)^6 \approx 0{,}3349$: dù trung bình là 6 lần, vẫn có khoảng một phần ba khả năng tung 6 lần chưa ra mặt 6.
+
+</ViDu>
+
+<ViDu tieu_de="ảo giác 'sắp tới lượt'">
+
+Một người đã tung 10 lần chưa ra mặt 6 và tin rằng "lần tới chắc chắn ra". Theo tính không nhớ, xác suất cần thêm **hơn** 3 lần nữa là
+
+$$
+P(X > 13 \mid X > 10) = P(X > 3) = \left(\tfrac56\right)^3 \approx 0{,}5787 ,
+$$
+
+đúng như lúc mới bắt đầu. Đồng xúc xắc không "nhớ" các lần trước.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra lô hàng">
+
+Lô 20 sản phẩm có 4 phế phẩm. Lấy ngẫu nhiên không hoàn lại 5 sản phẩm; $X$ là số phế phẩm, $X \sim H(20, 4, 5)$.
+
+- $P(X = 1) = \dfrac{C_4^1\, C_{16}^4}{C_{20}^5} = \dfrac{4 \cdot 1820}{15504} \approx 0{,}4696$.
+- $E(X) = 5 \cdot \tfrac{4}{20} = 1$.
+- $D(X) = 5 \cdot 0{,}2 \cdot 0{,}8 \cdot \tfrac{20 - 5}{20 - 1} = 0{,}8 \cdot \tfrac{15}{19} \approx 0{,}6316$, nhỏ hơn $0{,}8$ của nhị thức $B(5;\ 0{,}2)$.
+
+</ViDu>
+
+<ViDu tieu_de="khi nào siêu bội xấp xỉ được bằng nhị thức">
+
+Một kho có 1000 sản phẩm, 100 phế phẩm. Lấy 10 sản phẩm không hoàn lại. Xác suất không có phế phẩm nào:
+
+- đúng (siêu bội): $\dfrac{C_{900}^{10}}{C_{1000}^{10}} \approx 0{,}3469$;
+- xấp xỉ nhị thức $B(10;\ 0{,}1)$: $0{,}9^{10} \approx 0{,}3487$.
+
+Mẫu chỉ bằng $1\%$ tổng thể, sai khác chưa tới $0{,}002$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $X \sim G(0{,}2)$. Tính $P(X = 3)$.
+
+<DapSo gia_tri="0.128" />
+
+<LoiGiai>
+
+**Bước 1.** $P(X = 3) = q^2 p$ với $q = 0{,}8$: hai lần đầu thất bại, lần ba thành công.
+
+**Bước 2.** $= 0{,}64 \cdot 0{,}2 = 0{,}128$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X \sim G(0{,}25)$. Tính $E(X)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Với phân phối hình học (đếm cả lần thành công), $E(X) = \dfrac1p$.
+
+**Bước 2.** $E(X) = \dfrac{1}{0{,}25} = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Một hộp có 10 bi, trong đó 4 bi đỏ. Lấy ngẫu nhiên đồng thời 3 bi. Tính xác suất được đúng 2 bi đỏ.
+
+<DapSo gia_tri="0.3" />
+
+<LoiGiai>
+
+**Bước 1.** Số bi đỏ $X \sim H(10, 4, 3)$: $P(X = 2) = \dfrac{C_4^2\, C_6^1}{C_{10}^3}$.
+
+**Bước 2.** $= \dfrac{6 \cdot 6}{120} = \dfrac{36}{120} = 0{,}3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Mỗi lần gọi điện cho một khách hàng, khả năng khách nghe máy là $0{,}1$, độc lập giữa các lần. Tính xác suất phải gọi hơn 5 lần mới có người nghe máy.
+
+<DapSo gia_tri="0.59049" sai_so={0.00001} />
+
+<LoiGiai>
+
+**Bước 1.** Số lần gọi $X \sim G(0{,}1)$. "Phải gọi hơn 5 lần" là $X > 5$, tức 5 lần đầu đều không ai nghe.
+
+**Bước 2.** $P(X > 5) = 0{,}9^5 = 0{,}59049$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Lô 50 sản phẩm có 10 phế phẩm. Lấy ngẫu nhiên không hoàn lại 5 sản phẩm; $X$ là số phế phẩm. Tính $E(X)$ và $D(X)$. Nhập $D(X)$.
+
+<DapSo gia_tri="36/49" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $X \sim H(50, 10, 5)$, $p = \tfrac{10}{50} = 0{,}2$. $E(X) = 5 \cdot 0{,}2 = 1$.
+
+**Bước 2.** $D(X) = 5 \cdot 0{,}2 \cdot 0{,}8 \cdot \dfrac{50 - 5}{50 - 1} = 0{,}8 \cdot \dfrac{45}{49} = \dfrac{36}{49} \approx 0{,}7347$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Một xạ thủ bắn lần lượt từng viên cho tới khi trúng bia; mỗi viên trúng với xác suất $0{,}7$, độc lập. Tính số viên đạn trung bình phải dùng và phương sai của nó. Nhập số viên trung bình.
+
+<DapSo gia_tri="10/7" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Số viên đạn $X \sim G(0{,}7)$: $E(X) = \dfrac{1}{0{,}7} = \dfrac{10}{7} \approx 1{,}4286$.
+
+**Bước 2.** $D(X) = \dfrac{q}{p^2} = \dfrac{0{,}3}{0{,}49} \approx 0{,}6122$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một công ty phỏng vấn lần lượt từng ứng viên cho tới khi tìm được người đạt; mỗi ứng viên đạt với xác suất $0{,}3$, độc lập. Đã phỏng vấn 4 người mà chưa ai đạt. Tính xác suất phải phỏng vấn thêm hơn 2 người nữa.
+
+<DapSo gia_tri="0.49" />
+
+<LoiGiai>
+
+**Bước 1.** Số ứng viên phải phỏng vấn $X \sim G(0{,}3)$. Cần $P(X > 6 \mid X > 4)$.
+
+**Bước 2.** Theo tính không nhớ, $P(X > 4 + 2 \mid X > 4) = P(X > 2) = 0{,}7^2 = 0{,}49$.
+
+**Kiểm tra trực tiếp.** $\dfrac{P(X > 6)}{P(X > 4)} = \dfrac{0{,}7^6}{0{,}7^4} = 0{,}49$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một lô 100 sản phẩm có 5 phế phẩm. Người mua lấy ngẫu nhiên không hoàn lại 10 sản phẩm để kiểm tra và chỉ nhận lô nếu không có phế phẩm nào. Tính xác suất lô được nhận (4 chữ số thập phân) và so sánh với xấp xỉ nhị thức.
+
+<DapSo gia_tri="0.5838" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Số phế phẩm $X \sim H(100, 5, 10)$. $P(X = 0) = \dfrac{C_{95}^{10}}{C_{100}^{10}}$.
+
+**Bước 2.** Rút gọn: $\dfrac{C_{95}^{10}}{C_{100}^{10}} = \dfrac{90 \cdot 89 \cdot 88 \cdot 87 \cdot 86}{100 \cdot 99 \cdot 98 \cdot 97 \cdot 96} \approx 0{,}5838$. (Viết hai tổ hợp thành giai thừa, các thừa số chung triệt tiêu, chỉ còn 5 thừa số ở tử và mẫu.)
+
+**Bước 3.** Xấp xỉ nhị thức $B(10;\ 0{,}05)$: $0{,}95^{10} \approx 0{,}5987$. Mẫu chiếm $10\%$ lô, lớn hơn ngưỡng $5\%$, nên sai khác đáng kể ($\approx 0{,}015$); trong trường hợp này nên dùng siêu bội.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Để ước lượng số cá $N$ trong một hồ, người ta bắt 50 con, đánh dấu rồi thả lại. Sau đó bắt 40 con (không hoàn lại) thì thấy 7 con có dấu. Coi số con có dấu trong lần bắt thứ hai có phân phối $H(N, 50, 40)$. Tìm số nguyên $N$ làm cho xác suất quan sát được đúng 7 con có dấu là lớn nhất.
+
+<DapSo gia_tri="285" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $L(N) = P(X = 7) = \dfrac{C_{50}^{7}\, C_{N-50}^{33}}{C_N^{40}}$ (cần $N \ge 83$). Xét tỉ số hai giá trị liên tiếp, sau khi khai triển các tổ hợp:
+
+$$
+\frac{L(N)}{L(N-1)} = \frac{(N - 50)(N - 40)}{N\,(N - 83)} .
+$$
+
+**Bước 2.** $\dfrac{L(N)}{L(N-1)} > 1 \iff (N - 50)(N - 40) > N(N - 83) \iff 2000 - 90N > -83N \iff N < \dfrac{2000}{7} \approx 285{,}7$.
+
+**Bước 3.** Vậy $L(N)$ tăng khi $N \le 285$ và giảm khi $N \ge 286$: giá trị lớn nhất tại $N = 285$. Đây là **ước lượng hợp lý cực đại** (sẽ học ở môn Thống kê). Nó gần với ý trực quan "tỉ lệ có dấu trong mẫu bằng tỉ lệ trong hồ": $\tfrac{7}{40} \approx \tfrac{50}{N}$, tức $N \approx 285{,}7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm hai quy ước của phân phối hình học">
+
+Nếu $X$ đếm cả lần thành công thì $E(X) = \tfrac1p$; nếu chỉ đếm số lần thất bại trước đó thì kỳ vọng là $\tfrac{q}{p}$. Hỏi "phải thử bao nhiêu lần" thì dùng quy ước thứ nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin rằng thất bại nhiều lần thì sắp thành công">
+
+Với phép thử độc lập, tính không nhớ nói rằng quá khứ không thay đổi cơ hội ở các lần sau. "Đã lâu chưa về" không làm một con số xổ số dễ về hơn.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng nhị thức cho lấy mẫu không hoàn lại từ tổng thể nhỏ">
+
+Lấy 5 trong 20 sản phẩm không hoàn lại thì các lần lấy không độc lập: phải dùng siêu bội. Xấp xỉ nhị thức chỉ dùng được khi mẫu rất nhỏ so với tổng thể.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hệ số hiệu chỉnh khi tính phương sai siêu bội">
+
+Kỳ vọng của siêu bội và nhị thức giống nhau ($np$) nhưng phương sai thì không: siêu bội nhân thêm $\tfrac{N - n}{N - 1}$. Lấy hết cả tổng thể ($n = N$) thì phương sai bằng 0, đúng như mong đợi: ta biết chắc $X = K$.
+
+</SaiLam>
