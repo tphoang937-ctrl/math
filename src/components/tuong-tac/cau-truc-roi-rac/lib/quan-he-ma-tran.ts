@@ -5,7 +5,8 @@
  */
 export type MaTranBool = boolean[][];
 
-const rong = (n: number): MaTranBool => Array.from({ length: n }, () => Array(n).fill(false) as boolean[]);
+const rong = (n: number): MaTranBool =>
+  Array.from({ length: n }, () => Array(n).fill(false) as boolean[]);
 const sao = (M: MaTranBool): MaTranBool => M.map((h) => [...h]);
 
 /** Ma trận từ danh sách cặp (nhãn 1..n). */
@@ -17,7 +18,9 @@ export function tuCap(n: number, cap: [number, number][]): MaTranBool {
 
 /** Danh sách cặp (nhãn 1..n), theo thứ tự hàng rồi cột. */
 export function thanhCap(M: MaTranBool): [number, number][] {
-  return M.flatMap((h, i) => h.flatMap((v, j) => (v ? [[i + 1, j + 1] as [number, number]] : [])));
+  return M.flatMap((h, i) =>
+    h.flatMap((v, j) => (v ? [[i + 1, j + 1] as [number, number]] : [])),
+  );
 }
 
 /** Quan hệ ngược R⁻¹: chuyển vị. */
@@ -28,7 +31,9 @@ export function nghichDao(M: MaTranBool): MaTranBool {
 /** Tích Boole M_R ⊙ M_S = ma trận của S ∘ R = {(a, c) | ∃ b: a R b và b S c}. */
 export function nhanBoole(R: MaTranBool, S: MaTranBool): MaTranBool {
   const n = R.length;
-  return R.map((h) => Array.from({ length: n }, (_, j) => h.some((v, k) => v && S[k]![j]!)));
+  return R.map((h) =>
+    Array.from({ length: n }, (_, j) => h.some((v, k) => v && S[k]![j]!)),
+  );
 }
 
 export function hopMaTran(A: MaTranBool, B: MaTranBool): MaTranBool {
@@ -47,7 +52,9 @@ export function baoDongDoiXung(M: MaTranBool): MaTranBool {
  * Thuật toán Warshall: W₀ = M; bước k thêm (i, j) khi có i → k và k → j trong W_{k−1}.
  * Trả về [W₀, W₁, …, Wₙ] kèm các cặp mới thêm ở mỗi bước (nhãn 1..n).
  */
-export function warshall(M: MaTranBool): { M: MaTranBool; moi: [number, number][] }[] {
+export function warshall(
+  M: MaTranBool,
+): { M: MaTranBool; moi: [number, number][] }[] {
   const n = M.length;
   const out = [{ M: sao(M), moi: [] as [number, number][] }];
   let W = sao(M);

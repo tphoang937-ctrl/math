@@ -1,0 +1,8 @@
+---
+import C, { type HasseThuTuProps } from './HasseThuTu';
+import './ctrr.css';
+import './quan-he.css';
+type Props = HasseThuTuProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="HasseThuTu"><C client:visible {...props} /></div>
