@@ -1,0 +1,458 @@
+---
+mo_ta: Tích phân kép qua tổng Riemann hai chiều, hàm khả tích và tính chất, định lý Fubini (có chứng minh cho hàm liên tục), miền loại 1 và loại 2, đổi thứ tự lấy tích phân; liên hệ xác suất của vectơ ngẫu nhiên.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 4, §1. Tích phân bội hai (định nghĩa, hàm khả tích, định lý Fubini, miền tổng quát), tr. 180–198"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 15, mục 15.1–15.2 (tích phân kép trên hình chữ nhật và trên miền tổng quát)"
+cap_nhat: 2026-12-06
+---
+
+import TongRiemann2D from '../../../../components/tuong-tac/giai-tich-2/TongRiemann2D.astro';
+import ThuTuTichPhan from '../../../../components/tuong-tac/giai-tich-2/ThuTuTichPhan.astro';
+
+## Trực giác
+
+Ở <LienKetBai id="giai-tich-1/tich-phan/dinh-ly-co-ban" />, tích phân $\int_a^b f(x)\,dx$ là giới hạn của tổng diện tích các hình chữ nhật mảnh. Lên hai chiều, thay đoạn $[a; b]$ bằng một miền phẳng $D$, thay hình chữ nhật mảnh bằng **cột hộp** đứng trên một ô nhỏ của $D$, cao $f(x, y)$. Cộng thể tích các cột rồi cho lưới mịn dần, ta được **thể tích** khối nằm dưới mặt $z = f(x, y)$ và trên $D$. Đó là tích phân kép $\iint_D f\,dA$.
+
+Định nghĩa bằng giới hạn thì khó tính. Cách tính trong thực hành là **cắt lát**, giống thái một ổ bánh mì: cắt khối bằng các mặt phẳng $x = \text{hằng}$, mỗi lát có diện tích $A(x) = \int f(x, y)\,dy$ (một tích phân một biến), rồi cộng các lát: $\int A(x)\,dx$. Định lý Fubini bảo đảm cách làm này đúng, và cắt theo chiều nào ($x$ trước hay $y$ trước) cũng ra cùng kết quả. Cái giá phải trả: **cận** của tích phân trong thay đổi theo vị trí lát, và phải đọc được từ hình vẽ miền $D$.
+
+Với người làm dữ liệu, tích phân kép xuất hiện ngay ở xác suất: nếu vectơ ngẫu nhiên $(X, Y)$ có mật độ đồng thời $f(x, y)$ thì $P\big((X, Y) \in A\big) = \iint_A f\,dA$, còn mật độ biên $f_X(x) = \int f(x, y)\,dy$ chính là "diện tích lát" $A(x)$ ở trên.
+
+## Minh hoạ tương tác
+
+Trong hình thứ nhất, kéo thanh **số ô mỗi chiều** từ 1 lên 30 và đổi **điểm mẫu**: các cột hộp mảnh dần, tổng Riemann $S$ tiến về tích phân, và sai số chủ yếu đến từ các ô ở mép miền. Kéo hình 3D để xoay; thử từng miền $D$.
+
+<TongRiemann2D mien="chu-nhat" mien_chon={["chu-nhat", "tam-giac", "parabol", "hinh-tron"]} bieu_thuc="x*y + 1" />
+
+Trong hình thứ hai, chọn **thứ tự** lấy tích phân rồi kéo **vị trí lát**: đoạn đỏ là lát cắt, hai đầu của nó là cận của tích phân trong. Đồ thị bên phải là hàm $A$ (tích phân dọc từng lát); phần tô dưới đồ thị là phần đã cộng dồn. Đổi thứ tự: cận thay đổi hẳn, nhưng con số "toàn miền" giữ nguyên.
+
+<ThuTuTichPhan mien="parabol" mien_chon={["parabol", "tam-giac", "hinh-tron"]} bieu_thuc="x*y + 1" />
+
+## Định nghĩa
+
+### Tích phân kép trên hình chữ nhật
+
+<DinhNghia tieu_de="tổng Riemann và tích phân kép">
+
+Cho $f$ bị chặn trên hình chữ nhật $R = [a; b] \times [c; d]$. Chia $[a; b]$ bởi $a = x_0 \lt x_1 \lt \dots \lt x_m = b$ và $[c; d]$ bởi $c = y_0 \lt \dots \lt y_n = d$; các đường $x = x_i$, $y = y_j$ chia $R$ thành các ô $R_{ij} = [x_{i-1}; x_i] \times [y_{j-1}; y_j]$ có diện tích $\Delta A_{ij} = \Delta x_i \Delta y_j$. Gọi $\lambda$ là đường kính lớn nhất của các ô. Chọn tuỳ ý điểm mẫu $(\xi_{ij}, \eta_{ij}) \in R_{ij}$, lập **tổng Riemann**
+
+$$
+S = \sum_{i=1}^{m} \sum_{j=1}^{n} f(\xi_{ij}, \eta_{ij})\,\Delta A_{ij}.
+$$
+
+Nếu $S$ có giới hạn $I$ khi $\lambda \to 0$, **không phụ thuộc** cách chia và cách chọn điểm mẫu, thì $f$ gọi là **khả tích** trên $R$ và
+
+$$
+\iint_R f(x, y)\,dA = \iint_R f(x, y)\,dx\,dy = I.
+$$
+
+</DinhNghia>
+
+Khi $f \ge 0$, $I$ là thể tích khối $\{(x, y, z) : (x, y) \in R,\ 0 \le z \le f(x, y)\}$. Khi $f$ đổi dấu, phần dưới mặt phẳng $Oxy$ được tính với dấu âm.
+
+### Miền bị chặn tổng quát
+
+<DinhNghia tieu_de="tích phân trên miền bị chặn">
+
+Cho $D$ bị chặn, nằm trong một hình chữ nhật $R$, và $f$ xác định trên $D$. Đặt $\tilde f = f$ trên $D$, $\tilde f = 0$ trên $R \setminus D$. Nếu $\tilde f$ khả tích trên $R$ thì ta định nghĩa $\iint_D f\,dA = \iint_R \tilde f\,dA$ (giá trị không phụ thuộc cách chọn $R$). Riêng $\iint_D 1\,dA$ là **diện tích** của $D$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ để khả tích">
+
+1. Hàm liên tục trên hình chữ nhật đóng thì khả tích trên đó.
+2. Tổng quát hơn: nếu $f$ bị chặn trên $R$ và tập điểm gián đoạn của $f$ có **diện tích không** (phủ được bởi hữu hạn hình chữ nhật có tổng diện tích nhỏ tuỳ ý), thì $f$ khả tích.
+3. Hệ quả: nếu $D$ đóng, bị chặn, biên của $D$ là hợp hữu hạn đường cong liên tục dạng $y = \varphi(x)$ hoặc $x = \psi(y)$, và $f$ liên tục trên $D$, thì $f$ khả tích trên $D$ (hàm $\tilde f$ chỉ có thể gián đoạn trên biên, mà biên có diện tích không).
+
+</DinhLy>
+
+*Ý chính của 1.* Hàm liên tục trên tập compact thì liên tục đều: với $\varepsilon > 0$ có $\delta$ để hai điểm cách nhau dưới $\delta$ thì giá trị lệch dưới $\varepsilon$. Khi $\lambda \lt \delta$, trên mỗi ô $\sup f - \inf f \le \varepsilon$, nên tổng trên và tổng dưới Darboux lệch nhau không quá $\varepsilon \cdot \text{diện tích}(R)$, giống hệt chứng minh ở một biến.
+
+<TinhChat tieu_de="của tích phân kép">
+
+Với $f, g$ khả tích trên $D$ và $\alpha, \beta \in \mathbb{R}$:
+
+1. Tuyến tính: $\iint_D (\alpha f + \beta g)\,dA = \alpha \iint_D f\,dA + \beta \iint_D g\,dA$.
+2. Cộng tính theo miền: nếu $D = D_1 \cup D_2$ và $D_1 \cap D_2$ có diện tích không thì $\iint_D f = \iint_{D_1} f + \iint_{D_2} f$.
+3. So sánh: $f \le g$ trên $D$ thì $\iint_D f \le \iint_D g$; đặc biệt $\left|\iint_D f\right| \le \iint_D |f|$.
+4. Ước lượng: nếu $m \le f \le M$ trên $D$ thì $m\,S(D) \le \iint_D f \le M\,S(D)$, với $S(D)$ là diện tích của $D$.
+5. Giá trị trung bình: nếu $D$ liên thông, đóng, bị chặn và $f$ liên tục thì có $(x_0, y_0) \in D$ với $\iint_D f\,dA = f(x_0, y_0)\,S(D)$. Số $\frac{1}{S(D)}\iint_D f\,dA$ gọi là **giá trị trung bình** của $f$ trên $D$.
+
+</TinhChat>
+
+### Định lý Fubini
+
+<DinhLy tieu_de="Fubini trên hình chữ nhật">
+
+Cho $f$ liên tục trên $R = [a; b] \times [c; d]$. Khi đó
+
+$$
+\iint_R f\,dA = \int_a^b \left( \int_c^d f(x, y)\,dy \right) dx = \int_c^d \left( \int_a^b f(x, y)\,dx \right) dy.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Đặt $F(x) = \int_c^d f(x, y)\,dy$.
+
+*Bước 1: $F$ liên tục.* $f$ liên tục đều trên $R$: cho $\varepsilon > 0$ có $\delta > 0$ để $|x - x'| \lt \delta$ kéo theo $|f(x, y) - f(x', y)| \lt \varepsilon$ với mọi $y$. Khi đó $|F(x) - F(x')| \le \int_c^d |f(x, y) - f(x', y)|\,dy \le \varepsilon (d - c)$. Vậy $F$ khả tích trên $[a; b]$.
+
+*Bước 2: mỗi tổng Riemann của $F$ là một tổng Riemann của $f$.* Lấy phân hoạch như trong định nghĩa và điểm $\xi_i \in [x_{i-1}; x_i]$. Theo định lý giá trị trung bình của tích phân một biến (hàm $y \mapsto f(\xi_i, y)$ liên tục), trên mỗi đoạn $[y_{j-1}; y_j]$ có $\eta_{ij}$ sao cho $\int_{y_{j-1}}^{y_j} f(\xi_i, y)\,dy = f(\xi_i, \eta_{ij})\,\Delta y_j$. Do đó
+
+$$
+\sum_{i} F(\xi_i)\,\Delta x_i = \sum_i \sum_j \int_{y_{j-1}}^{y_j} f(\xi_i, y)\,dy\;\Delta x_i = \sum_i \sum_j f(\xi_i, \eta_{ij})\,\Delta x_i\,\Delta y_j .
+$$
+
+*Bước 3: qua giới hạn.* Vế phải là tổng Riemann của $f$ với điểm mẫu $(\xi_i, \eta_{ij}) \in R_{ij}$. Cho $\lambda \to 0$: vế trái tiến tới $\int_a^b F(x)\,dx$ (vì $F$ khả tích), vế phải tiến tới $\iint_R f\,dA$ (vì $f$ khả tích). Hai giới hạn bằng nhau. Đổi vai trò $x$ và $y$ được đẳng thức thứ hai. $\blacksquare$
+
+Định lý còn đúng khi $f$ chỉ khả tích trên $R$ và với mỗi $x$ tích phân $\int_c^d f(x, y)\,dy$ tồn tại (giáo trình, Định lý 1.14). Không có giả thiết khả tích thì hai tích phân lặp có thể khác nhau (xem bài tập cuối).
+
+### Miền loại 1 và loại 2
+
+<DinhNghia tieu_de="miền loại 1, loại 2">
+
+- $D$ là **miền loại 1** (miền đơn giản theo $y$) nếu $D = \{(x, y) : a \le x \le b,\ \varphi_1(x) \le y \le \varphi_2(x)\}$ với $\varphi_1 \le \varphi_2$ liên tục trên $[a; b]$. Mỗi đường thẳng đứng cắt $D$ theo một đoạn.
+- $D$ là **miền loại 2** (đơn giản theo $x$) nếu $D = \{(x, y) : c \le y \le d,\ \psi_1(y) \le x \le \psi_2(y)\}$ với $\psi_1 \le \psi_2$ liên tục trên $[c; d]$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tích phân trên miền loại 1, loại 2">
+
+Cho $f$ liên tục trên $D$.
+
+$$
+D \text{ loại 1: } \iint_D f\,dA = \int_a^b \left( \int_{\varphi_1(x)}^{\varphi_2(x)} f(x, y)\,dy \right) dx, \qquad
+D \text{ loại 2: } \iint_D f\,dA = \int_c^d \left( \int_{\psi_1(y)}^{\psi_2(y)} f(x, y)\,dx \right) dy.
+$$
+
+</DinhLy>
+
+*Lý do.* Đặt $D$ trong $R = [a; b] \times [c; d]$ và áp dụng Fubini cho $\tilde f$ (hàm $\tilde f$ có thể gián đoạn trên hai đường cong biên, tập có diện tích không, nên vẫn khả tích; với mỗi $x$, hàm $y \mapsto \tilde f(x, y)$ chỉ khác 0 trên $[\varphi_1(x); \varphi_2(x)]$).
+
+Miền phức tạp hơn thì chia thành hữu hạn miền loại 1 hoặc loại 2 rời nhau (trừ biên) rồi dùng tính cộng tính.
+
+### Đổi thứ tự lấy tích phân
+
+<LuuY tieu_de="quy trình đổi thứ tự">
+
+Cho tích phân lặp $\int_a^b \int_{\varphi_1(x)}^{\varphi_2(x)} f\,dy\,dx$.
+
+1. Từ các cận, viết miền $D = \{a \le x \le b,\ \varphi_1(x) \le y \le \varphi_2(x)\}$ và **vẽ** nó.
+2. Tìm khoảng biến thiên $[c; d]$ của $y$ trên $D$.
+3. Với mỗi $y$ cố định, kẻ đường ngang, đọc $x$ đi vào $D$ ở đâu ($\psi_1(y)$) và đi ra ở đâu ($\psi_2(y)$). Nếu hai đầu này đổi công thức giữa chừng thì chia $[c; d]$ thành nhiều khoảng.
+4. Viết $\int_c^d \int_{\psi_1(y)}^{\psi_2(y)} f\,dx\,dy$.
+
+Đổi thứ tự có lợi khi nguyên hàm theo biến trong không có công thức sơ cấp (như $e^{y^2}$, $\sin y^2$) hoặc khi thứ tự cũ buộc phải chia miền.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="trên hình chữ nhật">
+
+Tính $\iint_R (x + 2y)\,dA$ với $R = [0; 2] \times [1; 3]$.
+
+**Lời giải.** Theo Fubini,
+$\int_0^2 \left(\int_1^3 (x + 2y)\,dy\right) dx = \int_0^2 \big[xy + y^2\big]_{y=1}^{y=3}\,dx = \int_0^2 (2x + 8)\,dx = 4 + 16 = 20.$
+
+*Kiểm tra theo thứ tự kia:* $\int_1^3 \int_0^2 (x + 2y)\,dx\,dy = \int_1^3 (2 + 4y)\,dy = 4 + 16 = 20$.
+
+</ViDu>
+
+<ViDu tieu_de="miền giữa parabol và đường thẳng, hai thứ tự">
+
+Tính $\iint_D xy\,dA$, $D$ giới hạn bởi $y = x^2$ và $y = x$.
+
+**Lời giải.** Hai đường cắt nhau tại $x = 0$ và $x = 1$; trên $(0; 1)$ thì $x^2 \lt x$.
+
+*Lát dọc (loại 1):* $0 \le x \le 1$, $x^2 \le y \le x$:
+$\int_0^1 \int_{x^2}^{x} xy\,dy\,dx = \int_0^1 x \cdot \frac{x^2 - x^4}{2}\,dx = \frac12\left(\frac14 - \frac16\right) = \frac{1}{24}.$
+
+*Lát ngang (loại 2):* $0 \le y \le 1$, $y \le x \le \sqrt y$:
+$\int_0^1 \int_{y}^{\sqrt y} xy\,dx\,dy = \int_0^1 y \cdot \frac{y - y^2}{2}\,dy = \frac12\left(\frac13 - \frac14\right) = \frac{1}{24}.$ Hai cách khớp nhau.
+
+</ViDu>
+
+<ViDu tieu_de="đổi thứ tự để tính được">
+
+Tính $I = \int_0^1 \int_{\sqrt x}^1 e^{y^3}\,dy\,dx$.
+
+**Lời giải.** $e^{y^3}$ không có nguyên hàm sơ cấp, nên đổi thứ tự. Miền: $0 \le x \le 1$, $\sqrt x \le y \le 1$, tức phần nằm giữa trục $Oy$ và nhánh parabol $x = y^2$, với $0 \le y \le 1$. Với $y$ cố định, $x$ chạy từ $0$ tới $y^2$:
+
+$$
+I = \int_0^1 \int_0^{y^2} e^{y^3}\,dx\,dy = \int_0^1 y^2\,e^{y^3}\,dy = \frac13\big[e^{y^3}\big]_0^1 = \frac{e - 1}{3} .
+$$
+
+Thừa số $y^2$ xuất hiện nhờ độ dài lát ngang, và chính nó làm tích phân tính được.
+
+</ViDu>
+
+<ViDu tieu_de="một thứ tự phải chia miền">
+
+Tính $\iint_D y\,dA$, $D$ là tam giác đỉnh $(0, 0), (2, 0), (1, 1)$.
+
+**Lời giải.** Cạnh trái là $y = x$ (tức $x = y$), cạnh phải là $y = 2 - x$ (tức $x = 2 - y$).
+
+*Lát ngang (một mảnh):* $0 \le y \le 1$, $y \le x \le 2 - y$:
+$\int_0^1 y(2 - 2y)\,dy = 1 - \frac23 = \frac13.$
+
+*Lát dọc (phải chia tại $x = 1$, vì cạnh trên đổi công thức):*
+$\int_0^1 \int_0^x y\,dy\,dx + \int_1^2 \int_0^{2-x} y\,dy\,dx = \int_0^1 \frac{x^2}{2}dx + \int_1^2 \frac{(2-x)^2}{2}dx = \frac16 + \frac16 = \frac13.$
+
+Bài học: trước khi viết cận, nhìn xem thứ tự nào cho miền **một mảnh**.
+
+</ViDu>
+
+<ViDu tieu_de="xác suất từ mật độ đồng thời">
+
+Vectơ ngẫu nhiên $(X, Y)$ có mật độ $f(x, y) = x + y$ trên hình vuông $[0; 1]^2$ (bằng 0 ngoài đó). Kiểm tra $f$ là mật độ và tính $P(X + Y \le 1)$.
+
+**Lời giải.** $\iint_{[0;1]^2} (x + y)\,dA = \int_0^1 \left(x + \frac12\right) dx = 1$, và $f \ge 0$: đúng là mật độ.
+
+Biến cố $X + Y \le 1$ ứng với tam giác $0 \le x \le 1$, $0 \le y \le 1 - x$:
+
+$$
+P = \int_0^1 \int_0^{1 - x} (x + y)\,dy\,dx = \int_0^1 \left[x(1 - x) + \frac{(1 - x)^2}{2}\right] dx = \int_0^1 \frac{1 - x^2}{2}\,dx = \frac13.
+$$
+
+Tích phân trong, $\int_0^1 (x + y)\,dy = x + \frac12$, chính là mật độ biên $f_X(x)$: xem <LienKetBai id="xac-suat/vecto-ngau-nhien/phan-phoi-dong-thoi" />.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\int_0^1 \int_0^2 (x + y)\,dy\,dx$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Tích phân trong (coi $x$ là hằng): $\int_0^2 (x + y)\,dy = \left[xy + \frac{y^2}{2}\right]_0^2 = 2x + 2$.
+
+**Bước 2.** Tích phân ngoài: $\int_0^1 (2x + 2)\,dx = 1 + 2 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Miền $D$ giới hạn bởi $y = x^2$ và $y = 1$. Cách viết nào mô tả $D$ như một miền **loại 2** (cận ngoài theo $y$)?
+
+<TracNghiem lua_chon={["0 ≤ y ≤ 1, −√y ≤ x ≤ √y", "−1 ≤ x ≤ 1, x² ≤ y ≤ 1", "0 ≤ y ≤ 1, 0 ≤ x ≤ √y", "0 ≤ x ≤ 1, x² ≤ y ≤ 1"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Vẽ: $D$ là phần nằm giữa parabol $y = x^2$ (dưới) và đường $y = 1$ (trên), $x$ từ $-1$ tới $1$. Cách viết $-1 \le x \le 1$, $x^2 \le y \le 1$ đúng nhưng là loại 1.
+
+**Bước 2.** Loại 2: $y$ chạy từ $0$ tới $1$; với $y$ cố định, đường ngang cắt parabol tại $x = \pm\sqrt y$, nên $-\sqrt y \le x \le \sqrt y$.
+
+**Bước 3.** Phương án "$0 \le x \le \sqrt y$" chỉ lấy nửa phải. Đáp án: $0 \le y \le 1$, $-\sqrt y \le x \le \sqrt y$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\iint_D (x^2 + y)\,dA$ với $D = \{0 \le x \le 1,\ 0 \le y \le x\}$.
+
+<DapSo gia_tri="5/12" />
+
+<LoiGiai>
+
+**Bước 1.** Miền loại 1: $\int_0^1 \int_0^x (x^2 + y)\,dy\,dx$.
+
+**Bước 2.** Tích phân trong: $\left[x^2 y + \frac{y^2}{2}\right]_0^x = x^3 + \frac{x^2}{2}$.
+
+**Bước 3.** $\int_0^1 \left(x^3 + \frac{x^2}{2}\right) dx = \frac14 + \frac16 = \frac{5}{12}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\iint_R \sin(x + y)\,dA$ với $R = [0; \pi/2] \times [0; \pi/2]$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Tích phân trong theo $y$: $\int_0^{\pi/2} \sin(x + y)\,dy = \big[-\cos(x + y)\big]_0^{\pi/2} = \cos x - \cos(x + \tfrac{\pi}{2}) = \cos x + \sin x$.
+
+**Bước 2.** $\int_0^{\pi/2} (\cos x + \sin x)\,dx = 1 + 1 = 2$.
+
+**Kiểm tra.** Có thể tách $\sin(x + y) = \sin x \cos y + \cos x \sin y$; mỗi số hạng là tích hàm của $x$ với hàm của $y$, cho $1 \cdot 1 + 1 \cdot 1 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Đổi thứ tự lấy tích phân trong $\int_0^4 \int_{\sqrt x}^{2} f(x, y)\,dy\,dx$.
+
+<TracNghiem lua_chon={["∫₀² ∫₀^{y²} f dx dy", "∫₀² ∫_{y²}^{4} f dx dy", "∫₀⁴ ∫₀^{y²} f dx dy", "∫₀² ∫_{√y}^{4} f dx dy"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Miền: $0 \le x \le 4$, $\sqrt x \le y \le 2$. Đường $y = \sqrt x$ là nhánh trên của parabol $x = y^2$; miền nằm **trên** nhánh đó và dưới $y = 2$, tức phía trái parabol trong dải $0 \le y \le 2$.
+
+**Bước 2.** $y$ chạy từ $0$ tới $2$. Với $y$ cố định, $y \ge \sqrt x \iff x \le y^2$, và $x \ge 0$: vậy $0 \le x \le y^2$.
+
+**Bước 3.** Kết quả: $\int_0^2 \int_0^{y^2} f(x, y)\,dx\,dy$. Kiểm tra với $f = 1$: cách cũ cho $\int_0^4 (2 - \sqrt x)\,dx = 8 - \frac{16}{3} = \frac83$, cách mới cho $\int_0^2 y^2\,dy = \frac83$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\int_0^1 \int_x^1 \sin(y^2)\,dy\,dx$.
+
+<DapSo gia_tri="(1 - cos(1))/2" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $\sin(y^2)$ không có nguyên hàm sơ cấp theo $y$: phải đổi thứ tự.
+
+**Bước 2.** Miền $0 \le x \le 1$, $x \le y \le 1$ là tam giác đỉnh $(0, 0), (0, 1), (1, 1)$; viết lại $0 \le y \le 1$, $0 \le x \le y$.
+
+**Bước 3.** $\int_0^1 \int_0^y \sin(y^2)\,dx\,dy = \int_0^1 y \sin(y^2)\,dy$. Đặt $t = y^2$, $dt = 2y\,dy$: $= \frac12\int_0^1 \sin t\,dt = \frac{1 - \cos 1}{2} \approx 0{,}2298$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $D$ là miền giới hạn bởi hai parabol $y = x^2$ và $y = 2 - x^2$. Tính $\iint_D (x + 1)\,dA$.
+
+<DapSo gia_tri="8/3" />
+
+<LoiGiai>
+
+**Bước 1.** Giao điểm: $x^2 = 2 - x^2 \iff x = \pm 1$. Trên $(-1; 1)$, $x^2 \lt 2 - x^2$. Miền loại 1: $-1 \le x \le 1$, $x^2 \le y \le 2 - x^2$.
+
+**Bước 2.** Tách $\iint_D x\,dA + \iint_D 1\,dA$. Miền đối xứng qua trục $Oy$ và $x$ là hàm lẻ theo $x$, nên $\iint_D x\,dA = \int_{-1}^1 x(2 - 2x^2)\,dx = 0$.
+
+**Bước 3.** $\iint_D 1\,dA = \int_{-1}^1 (2 - 2x^2)\,dx = 4 - \frac43 = \frac83$.
+
+**Kết luận.** $\iint_D (x + 1)\,dA = \frac83$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Vectơ ngẫu nhiên $(X, Y)$ có mật độ $f(x, y) = c\,xy$ trên tam giác $0 \le y \le x \le 1$ (bằng 0 ngoài đó). Tìm $c$, rồi tính $P(X \le \tfrac12)$.
+
+<DapSo gia_tri="1/16" />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện chuẩn hoá: $\iint_D xy\,dA = \int_0^1 \int_0^x xy\,dy\,dx = \int_0^1 \frac{x^3}{2}\,dx = \frac18$. Vậy $c \cdot \frac18 = 1$, $c = 8$.
+
+**Bước 2.** Biến cố $X \le \frac12$ ứng với phần tam giác có $0 \le x \le \frac12$:
+$P = \int_0^{1/2} \int_0^x 8xy\,dy\,dx = \int_0^{1/2} 4x^3\,dx = \left(\tfrac12\right)^4 = \frac{1}{16}$.
+
+**Kiểm tra.** Mật độ biên $f_X(x) = \int_0^x 8xy\,dy = 4x^3$ trên $[0; 1]$, có $\int_0^1 4x^3 = 1$; $P(X \le \frac12) = \int_0^{1/2} 4x^3 = \frac1{16}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\int_0^2 \int_{y/2}^{1} e^{x^2}\,dx\,dy$.
+
+<DapSo gia_tri="e - 1" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Miền: $0 \le y \le 2$, $\frac{y}{2} \le x \le 1$, tức tam giác giới hạn bởi $y = 2x$, $x = 1$, $y = 0$ (đỉnh $(0, 0), (1, 0), (1, 2)$).
+
+**Bước 2.** Đổi sang lát dọc: $0 \le x \le 1$, $0 \le y \le 2x$.
+
+**Bước 3.** $\int_0^1 \int_0^{2x} e^{x^2}\,dy\,dx = \int_0^1 2x e^{x^2}\,dx = \big[e^{x^2}\big]_0^1 = e - 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f$ liên tục trên $[0; +\infty)$. Chứng minh công thức "tích phân lặp hai lần" $\displaystyle\int_0^x \left( \int_0^t f(s)\,ds \right) dt = \int_0^x (x - s)\,f(s)\,ds$ với mọi $x > 0$.
+
+<LoiGiai>
+
+**Bước 1.** Vế trái là tích phân lặp của hàm $g(t, s) = f(s)$ (liên tục) trên miền $D = \{0 \le t \le x,\ 0 \le s \le t\}$, tam giác đỉnh $(0, 0), (x, 0), (x, x)$ trong mặt phẳng $(t, s)$.
+
+**Bước 2.** Viết $D$ theo thứ tự kia: $0 \le s \le x$, $s \le t \le x$. Theo Fubini cho miền loại 1 và loại 2 (cả hai đều bằng $\iint_D g$):
+
+$$
+\int_0^x \int_0^t f(s)\,ds\,dt = \int_0^x \left( \int_s^x f(s)\,dt \right) ds = \int_0^x f(s)\,(x - s)\,ds.
+$$
+
+**Bước 3.** Kiểm tra với $f = 1$: vế trái $\int_0^x t\,dt = \frac{x^2}{2}$, vế phải $\int_0^x (x - s)\,ds = \frac{x^2}{2}$. Công thức biến hai lần lấy tích phân thành một lần, có trọng số $x - s$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Cho $f(x, y) = \dfrac{x^2 - y^2}{(x^2 + y^2)^2}$ trên $(0; 1]^2$. Tính hai tích phân lặp $\int_0^1 \int_0^1 f\,dy\,dx$ và $\int_0^1 \int_0^1 f\,dx\,dy$. Vì sao kết quả không mâu thuẫn với định lý Fubini?
+
+<LoiGiai>
+
+**Bước 1.** Nhận xét $\dfrac{\partial}{\partial y}\left(\dfrac{y}{x^2 + y^2}\right) = \dfrac{x^2 + y^2 - 2y^2}{(x^2 + y^2)^2} = f(x, y)$. Với $x > 0$: $\int_0^1 f\,dy = \dfrac{1}{x^2 + 1}$, nên $\int_0^1 \int_0^1 f\,dy\,dx = \int_0^1 \dfrac{dx}{1 + x^2} = \dfrac{\pi}{4}$.
+
+**Bước 2.** Vì $f(y, x) = -f(x, y)$, tích phân theo thứ tự kia bằng $-\dfrac{\pi}{4}$.
+
+**Bước 3.** Fubini đòi $f$ khả tích trên hình vuông (ít nhất là bị chặn). Ở đây $f$ không bị chặn gần $(0, 0)$: trên đường $y = 0$, $f = 1/x^2 \to \infty$; hơn nữa $\iint |f|$ phân kỳ (trong toạ độ cực $|f| = |\cos 2\varphi|/r^2$, nhân với $r$ được $|\cos 2\varphi|/r$, không khả tích gần $r = 0$). Giả thiết không thoả nên không có mâu thuẫn: đây là lý do định lý phải phát biểu đủ điều kiện.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cận ngoài chứa biến">
+
+Viết $\int_{x^2}^{x} \int_0^1 f\,dx\,dy$: cận ngoài phụ thuộc $x$ trong khi $x$ đã bị lấy tích phân ở trong. Kết quả cuối cùng của tích phân kép là một **số**; vì vậy cận ngoài luôn là hằng số, chỉ cận trong mới được phụ thuộc biến ngoài.
+
+</SaiLam>
+
+<SaiLam tieu_de="đổi thứ tự mà chỉ hoán vị cận">
+
+$\int_0^1 \int_x^1 g\,dy\,dx$ **không** bằng $\int_x^1 \int_0^1 g\,dx\,dy$ (vô nghĩa) hay $\int_0^1 \int_y^1 g\,dx\,dy$ (sai miền). Phải vẽ miền rồi đọc lại cận: ở đây đúng là $\int_0^1 \int_0^y g\,dx\,dy$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên chia miền">
+
+Với tam giác đỉnh $(0, 0), (2, 0), (1, 1)$, viết lát dọc $0 \le x \le 2$, $0 \le y \le x$ là sai trên nửa phải, nơi cạnh trên là $y = 2 - x$. Khi một đầu của lát đổi công thức, phải chia miền hoặc chọn thứ tự kia.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm diện tích với thể tích">
+
+$\iint_D 1\,dA$ là diện tích của $D$ (thể tích khối cao 1), còn $\iint_D f\,dA$ với $f \ge 0$ là thể tích dưới mặt $z = f$. Khi $f$ đổi dấu, $\iint_D f$ **không** phải thể tích hình học: phần dưới mặt $Oxy$ bị trừ đi.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Fubini cho hàm không bị chặn">
+
+Đổi thứ tự hay tách tích phân lặp chỉ chắc chắn đúng khi hàm khả tích (chẳng hạn liên tục trên miền đóng, bị chặn). Với hàm không bị chặn, kiểm tra trước $\iint |f| \lt \infty$; ví dụ ở bài tập cuối cho hai thứ tự ra $\frac{\pi}{4}$ và $-\frac{\pi}{4}$.
+
+</SaiLam>

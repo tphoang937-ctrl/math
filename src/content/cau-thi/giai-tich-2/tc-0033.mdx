@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-2/tich-phan-boi/tich-phan-kep]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+Tính tích phân hai lớp sau
+
+$$
+I_1 = \int_0^1\!\int_x^1 e^{y^2}\,dy\,dx .
+$$
+
+<LoiGiai>
+
+**Bước 1 (vì sao phải đổi thứ tự).** Hàm $e^{y^2}$ không có nguyên hàm sơ cấp theo $y$, nên không tính trực tiếp tích phân trong được.
+
+**Bước 2 (vẽ miền).** Từ các cận: $0 \le x \le 1$, $x \le y \le 1$. Đây là tam giác đỉnh $(0, 0)$, $(0, 1)$, $(1, 1)$, nằm trên đường $y = x$. Viết lại theo lát ngang: $0 \le y \le 1$, $0 \le x \le y$.
+
+**Bước 3 (đổi thứ tự, theo định lý Fubini cho hàm liên tục trên tam giác).**
+$$
+I_1 = \int_0^1\!\int_0^y e^{y^2}\,dx\,dy = \int_0^1 y\,e^{y^2}\,dy = \frac12\Big[e^{y^2}\Big]_0^1 = \frac{e - 1}{2}.
+$$
+
+**Kết luận.** $I_1 = \dfrac{e - 1}{2} \approx 0{,}8591$.
+
+</LoiGiai>

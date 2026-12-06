@@ -1,0 +1,34 @@
+---
+bai: [giai-tich-2/tich-phan-boi/doi-bien-tich-phan-boi]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-4
+---
+Dùng tích phân bội tính diện tích hình phẳng giới hạn bởi các đường:
+
+$$
+y = x; \qquad y = 2x; \qquad y = x^2 \quad \text{và} \quad y = 4x^2 .
+$$
+
+<LoiGiai>
+
+**Bước 1 (chọn biến mới).** Hai đường thẳng là đường mức của $u = \dfrac{y}{x}$ ($u = 1$, $u = 2$), hai parabol là đường mức của $v = \dfrac{y}{x^2}$ ($v = 1$, $v = 4$). Miền nằm trong góc phần tư thứ nhất và ảnh của nó là hình chữ nhật
+$$
+D' : \ 1 \le u \le 2, \qquad 1 \le v \le 4 .
+$$
+Phép ngược: $x = \dfrac{u}{v}$, $y = ux = \dfrac{u^2}{v}$ (thử lại: $y/x = u$, $y/x^2 = \frac{u^2}{v}\cdot\frac{v^2}{u^2} = v$), nên phép đổi biến là song ánh.
+
+**Bước 2 (Jacobian).** Tính trực tiếp từ phép ngược:
+$$
+\frac{\partial(x, y)}{\partial(u, v)} = \begin{vmatrix} \dfrac1v & -\dfrac{u}{v^2} \\[2mm] \dfrac{2u}{v} & -\dfrac{u^2}{v^2} \end{vmatrix} = -\frac{u^2}{v^3} + \frac{2u^2}{v^3} = \frac{u^2}{v^3} .
+$$
+(Kiểm tra bằng cách kia: $\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} -y/x^2 & 1/x \\ -2y/x^3 & 1/x^2 \end{vmatrix} = \frac{y}{x^4} = \frac{v^3}{u^2}$, đúng là nghịch đảo.)
+
+**Bước 3 (tính).**
+$$
+S = \int_1^2\!\int_1^4 \frac{u^2}{v^3}\,dv\,du = \left[\frac{u^3}{3}\right]_1^2\cdot\left[-\frac{1}{2v^2}\right]_1^4 = \frac{7}{3}\cdot\frac{15}{32} = \dfrac{35}{32}.
+$$
+
+**Kết luận.** $S = \dfrac{35}{32} \approx 1{,}0938$. *Kiểm tra:* đếm điểm trên lưới mịn của miền (bằng máy) cho cùng giá trị.
+
+</LoiGiai>

@@ -1,0 +1,27 @@
+---
+bai: [giai-tich-2/tich-phan-boi/ung-dung-tich-phan-boi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 6
+nguon_noi_bo: giai-tich-2-ck-2023-2024
+---
+Mật độ dân số của một thành phố được cho bởi hàm $f(x, y) = 10000e^{-\frac{x^2 + y^2}{4}}$, tính theo mặt phẳng toạ độ $Oxy$ với gốc là trung tâm thành phố (đơn vị tính là số người/km$^2$). Tính số dân của thành phố trong khu vực có bán kính 7 km tính từ trung tâm thành phố. Mật độ dân số trung bình của khu vực trên là bao nhiêu?
+
+<LoiGiai>
+
+**Bước 1 (lập tích phân).** Số dân trong hình tròn $D: x^2 + y^2 \le 49$ là $N = \iint_D f(x, y)\,dA$ (mỗi mảnh nhỏ diện tích $\Delta A$ có khoảng $f\,\Delta A$ người).
+
+**Bước 2 (toạ độ cực).** $x = r\cos\varphi$, $y = r\sin\varphi$, $dA = r\,dr\,d\varphi$, $D$: $0 \le r \le 7$, $0 \le \varphi \le 2\pi$:
+$$
+N = \int_0^{2\pi}\!\int_0^7 10000\,e^{-r^2/4}\,r\,dr\,d\varphi = 2\pi\cdot 10000\Big[-2e^{-r^2/4}\Big]_0^7 = 40000\pi\left(1 - e^{-49/4}\right).
+$$
+
+**Bước 3 (số).** $N \approx 125663$ người (vì $e^{-12{,}25} \approx 4{,}8\cdot 10^{-6}$, gần như toàn bộ $40000\pi$).
+
+**Bước 4 (mật độ trung bình).** Diện tích khu vực $S = 49\pi$ km$^2$:
+$$
+\bar f = \frac{N}{S} = \frac{40000\left(1 - e^{-49/4}\right)}{49} \approx 816{,}3 \text{ người/km}^2 .
+$$
+
+</LoiGiai>

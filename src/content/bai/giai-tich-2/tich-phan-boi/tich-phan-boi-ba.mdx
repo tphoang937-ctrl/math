@@ -1,0 +1,390 @@
+---
+mo_ta: Tích phân bội ba trên hình hộp và miền tổng quát, định lý Fubini, đổi biến với Jacobian 3 × 3, toạ độ trụ (J = r) và toạ độ cầu (J = ρ² sin θ), chọn hệ toạ độ và thứ tự lấy tích phân; khối lượng vật thể.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 4, §2. Tích phân bội ba (định nghĩa, Định lý 2.7, toạ độ trụ và toạ độ cầu, Ví dụ 2.1–2.2), tr. 202–207; Chương 3, §5 (hệ toạ độ trụ, hệ toạ độ cầu)"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 15, mục 15.6–15.8 (tích phân bội ba, toạ độ trụ, toạ độ cầu)"
+cap_nhat: 2026-12-06
+---
+
+import LatCatVatThe from '../../../../components/tuong-tac/giai-tich-2/LatCatVatThe.astro';
+
+## Trực giác
+
+Tích phân bội ba $\iiint_V f\,dV$ cộng giá trị của $f$ trên một **khối** $V$ trong không gian. Nếu $f$ là mật độ khối lượng (kg/m³), tích phân là khối lượng; nếu $f = 1$, nó là thể tích. Không còn "thể tích dưới đồ thị" để nhìn (đồ thị của hàm ba biến nằm trong $\mathbb R^4$), nên trực giác đúng là **khối lượng**: chia vật thể thành các khối hộp nhỏ, mỗi khối nặng xấp xỉ $f \cdot \Delta V$, rồi cộng lại.
+
+Cách tính vẫn là cắt lát, nay có thêm một tầng: cắt vật thể thành các **lát ngang** $z = \text{hằng}$ (mỗi lát là một tích phân kép), hoặc thành các **cột đứng** trên miền chiếu $D$ (mỗi cột là một tích phân đơn theo $z$). Với vật thể tròn xoay (nón, paraboloid, cầu), toạ độ trụ biến mỗi cột thành một **ống trụ** mỏng; toạ độ cầu hợp với quả cầu và nón quanh gốc. Hệ số co giãn thể tích (Jacobian) là $r$ cho toạ độ trụ và $\rho^2\sin\theta$ cho toạ độ cầu.
+
+## Minh hoạ tương tác
+
+Chọn vật thể và mật độ, rồi chọn **cách cắt**: "lát ngang theo $z$" (kéo **cao độ z**) hoặc "ống trụ theo $r$" (kéo **bán kính ống r**). Hình trái là mặt cắt dọc qua trục $Oz$, phần tô đậm là phần đã cộng; hình phải là vật thể 3D (kéo để xoay) cùng lát hoặc ống đang xét. Quan sát: hai cách cộng dồn khác hẳn nhau giữa chừng nhưng đều kết thúc ở cùng khối lượng $M$; với mật độ tăng theo $r$, khối lượng dồn ra phía ngoài.
+
+<LatCatVatThe vat_the="hai-non" vat_the_chon={["hai-non", "hai-paraboloid", "non-paraboloid", "cau"]} mat_do="mot" />
+
+## Định nghĩa
+
+### Tích phân bội ba và Fubini
+
+<DinhNghia tieu_de="tích phân bội ba">
+
+Cho $f$ bị chặn trên hình hộp $B = [a_1; b_1] \times [a_2; b_2] \times [a_3; b_3]$. Chia mỗi cạnh thành các đoạn con, $B$ được chia thành các hộp con $B_{ijk}$ có thể tích $\Delta V_{ijk}$; chọn điểm mẫu $P_{ijk} \in B_{ijk}$. Nếu tổng Riemann $\sum f(P_{ijk})\,\Delta V_{ijk}$ có giới hạn $I$ khi đường kính lớn nhất của các hộp con dần tới 0, không phụ thuộc cách chia và chọn điểm, thì $f$ **khả tích** trên $B$ và $\iiint_B f\,dV = \iiint_B f\,dx\,dy\,dz = I$.
+
+Với khối $V$ bị chặn, đặt $V$ trong một hình hộp $B$ và mở rộng $f$ bằng 0 ngoài $V$, như với tích phân kép. $\iiint_V 1\,dV$ là **thể tích** của $V$.
+
+</DinhNghia>
+
+Hàm liên tục trên khối đóng, bị chặn, có biên là hợp hữu hạn mặt cong liên tục (đồ thị dạng $z = g(x, y)$, …) thì khả tích. Các tính chất tuyến tính, cộng tính theo miền, so sánh, giá trị trung bình giữ nguyên như tích phân kép.
+
+<DinhLy tieu_de="Fubini cho tích phân bội ba">
+
+1. Nếu $f$ liên tục trên hình hộp $B$ thì tích phân bội ba bằng tích phân lặp theo **bất kỳ** thứ tự nào trong sáu thứ tự, chẳng hạn $\iiint_B f\,dV = \int_{a_1}^{b_1}\int_{a_2}^{b_2}\int_{a_3}^{b_3} f\,dz\,dy\,dx$.
+2. Nếu $V = \{(x, y, z) : (x, y) \in D,\ g_1(x, y) \le z \le g_2(x, y)\}$, với $D$ là miền phẳng đóng, bị chặn (hình chiếu của $V$ xuống $Oxy$) và $g_1 \le g_2$ liên tục trên $D$, $f$ liên tục trên $V$, thì
+
+$$
+\iiint_V f\,dV = \iint_D \left( \int_{g_1(x, y)}^{g_2(x, y)} f(x, y, z)\,dz \right) dA .
+$$
+
+3. Nếu mọi lát ngang $V_z = \{(x, y) : (x, y, z) \in V\}$, $z \in [c; d]$, là miền phẳng tốt thì $\iiint_V f\,dV = \int_c^d \left( \iint_{V_z} f\,dx\,dy \right) dz$ (cộng theo lát).
+
+</DinhLy>
+
+*Lý do.* Phần 1 chứng minh như Fubini hai chiều: tích phân trong theo một biến là hàm liên tục của hai biến còn lại, và mỗi tổng Riemann của tích phân lặp là một tổng Riemann của $f$. Phần 2 và 3 áp dụng phần 1 cho hàm $f$ mở rộng bằng 0.
+
+### Đổi biến trong tích phân bội ba
+
+<DinhLy tieu_de="đổi biến">
+
+Cho $T(u, v, w) = (x, y, z)$ lớp $C^1$, song ánh từ $V'$ lên $V$ và $J = \dfrac{\partial(x, y, z)}{\partial(u, v, w)} = \det\begin{pmatrix} x_u & x_v & x_w \\ y_u & y_v & y_w \\ z_u & z_v & z_w \end{pmatrix} \ne 0$ (đều cho phép vi phạm trên tập có thể tích không). Với $f$ liên tục trên $V$:
+
+$$
+\iiint_V f(x, y, z)\,dx\,dy\,dz = \iiint_{V'} f\big(T(u, v, w)\big)\,|J|\,du\,dv\,dw .
+$$
+
+</DinhLy>
+
+Ý nghĩa như ở hai chiều: $|J|$ là hệ số co giãn **thể tích**, vì một hộp nhỏ biến thành gần như một hình hộp xiên dựng trên $T_u\Delta u$, $T_v\Delta v$, $T_w\Delta w$, có thể tích bằng trị tuyệt đối định thức của ba vectơ đó.
+
+### Toạ độ trụ
+
+<DinhNghia tieu_de="toạ độ trụ">
+
+$x = r\cos\varphi$, $y = r\sin\varphi$, $z = z$, với $r \ge 0$, $0 \le \varphi \le 2\pi$. Jacobian:
+
+$$
+J = \begin{vmatrix} \cos\varphi & -r\sin\varphi & 0 \\ \sin\varphi & r\cos\varphi & 0 \\ 0 & 0 & 1 \end{vmatrix} = r, \qquad dV = r\,dr\,d\varphi\,dz .
+$$
+
+</DinhNghia>
+
+Dùng toạ độ trụ khi vật thể có trục đối xứng $Oz$ hoặc hình chiếu $D$ là hình tròn, hình vành khăn: với vật thể dạng $\sqrt{x^2 + y^2} \le z \le a - \sqrt{x^2 + y^2}$ hay $x^2 + y^2 \le z \le a - x^2 - y^2$, cận theo $z$ chỉ phụ thuộc $r$.
+
+<LuuY tieu_de="vật thể giữa hai mặt tròn xoay">
+
+Cho $V: g_1(r) \le z \le g_2(r)$. Hình chiếu $D$ xuống $Oxy$ là tập các $r$ có $g_1(r) \le g_2(r)$; biên của $D$ là hình chiếu của **giao tuyến** hai mặt, tìm từ phương trình $g_1(r) = g_2(r)$. Với mật độ $\rho$ chỉ phụ thuộc $r$:
+
+$$
+M = \int_0^{2\pi}\int_0^{R}\int_{g_1(r)}^{g_2(r)} \rho(r)\,r\,dz\,dr\,d\varphi = 2\pi\int_0^R \rho(r)\,r\,\big(g_2(r) - g_1(r)\big)\,dr .
+$$
+
+Đó là cộng các **ống trụ** bán kính $r$, cao $g_2 - g_1$, dày $dr$, diện tích xung quanh $2\pi r(g_2 - g_1)$.
+
+</LuuY>
+
+### Toạ độ cầu
+
+<DinhNghia tieu_de="toạ độ cầu">
+
+$x = \rho\sin\theta\cos\varphi$, $y = \rho\sin\theta\sin\varphi$, $z = \rho\cos\theta$, với $\rho \ge 0$ là khoảng cách tới gốc, $\theta \in [0; \pi]$ là góc giữa $\overrightarrow{OM}$ và tia $Oz$, $\varphi \in [0; 2\pi]$ là góc cực của hình chiếu xuống $Oxy$. Giáo trình kí hiệu khoảng cách tới gốc là $r$; ở đây dùng $\rho$ để khỏi nhầm với $r$ của toạ độ trụ.
+
+$$
+dV = \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi .
+$$
+
+</DinhNghia>
+
+**Tính Jacobian.** Khai triển theo hàng thứ ba $(\cos\theta,\ -\rho\sin\theta,\ 0)$ của ma trận Jacobi theo thứ tự biến $(\rho, \theta, \varphi)$:
+
+$$
+J = \begin{vmatrix}
+\sin\theta\cos\varphi & \rho\cos\theta\cos\varphi & -\rho\sin\theta\sin\varphi \\
+\sin\theta\sin\varphi & \rho\cos\theta\sin\varphi & \rho\sin\theta\cos\varphi \\
+\cos\theta & -\rho\sin\theta & 0
+\end{vmatrix}
+= \cos\theta \cdot \rho^2\sin\theta\cos\theta + \rho\sin\theta \cdot \rho\sin^2\theta = \rho^2\sin\theta .
+$$
+
+(Hai định thức con $2 \times 2$: phần bù của $\cos\theta$ bằng $\rho^2\sin\theta\cos\theta(\cos^2\varphi + \sin^2\varphi)$, phần bù của $-\rho\sin\theta$ bằng $\rho\sin^2\theta(\cos^2\varphi + \sin^2\varphi)$ và mang dấu $-$ của vị trí.) Hình học: hộp cầu nhỏ có ba cạnh $\Delta\rho$, $\rho\,\Delta\theta$, $\rho\sin\theta\,\Delta\varphi$.
+
+Dùng toạ độ cầu khi vật thể là quả cầu, phần quả cầu, hình nón đỉnh ở gốc ($\theta = \text{hằng}$), hoặc hàm chứa $x^2 + y^2 + z^2$.
+
+## Ví dụ
+
+<ViDu tieu_de="tứ diện, toạ độ Descartes">
+
+Tính $\iiint_V x\,dV$, $V$ là tứ diện $x, y, z \ge 0$, $x + y + z \le 1$.
+
+**Lời giải.** Hình chiếu $D$: tam giác $x, y \ge 0$, $x + y \le 1$; trên đó $0 \le z \le 1 - x - y$.
+
+$$
+\int_0^1\int_0^{1-x}\int_0^{1-x-y} x\,dz\,dy\,dx = \int_0^1 x\int_0^{1-x}(1 - x - y)\,dy\,dx = \int_0^1 x\,\frac{(1-x)^2}{2}\,dx = \frac12\left(\frac12 - \frac23 + \frac14\right) = \frac{1}{24} .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="dưới mặt phẳng, trên paraboloid: toạ độ trụ">
+
+Tính $\iiint_V z\,dV$, $V$ giới hạn bởi paraboloid $z = x^2 + y^2$ và mặt phẳng $z = 4$.
+
+**Lời giải.** Giao tuyến: $r^2 = 4$, $r = 2$. $V$: $0 \le \varphi \le 2\pi$, $0 \le r \le 2$, $r^2 \le z \le 4$.
+
+$$
+\int_0^{2\pi}\int_0^2\int_{r^2}^{4} z\,r\,dz\,dr\,d\varphi = 2\pi\int_0^2 r\,\frac{16 - r^4}{2}\,dr = \pi\left[8r^2 - \frac{r^6}{6}\right]_0^2 = \pi\left(32 - \frac{32}{3}\right) = \frac{64\pi}{3} .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="khối lượng giữa hai mặt nón">
+
+Tính khối lượng của $V: \sqrt{x^2 + y^2} \le z \le 6 - \sqrt{x^2 + y^2}$, mật độ $\rho = x^2 + y^2$.
+
+**Lời giải.** Trong toạ độ trụ: $r \le z \le 6 - r$; giao tuyến $r = 6 - r$, $r = 3$. Mật độ $r^2$.
+
+$$
+M = \int_0^{2\pi}\int_0^3\int_r^{6-r} r^2 \cdot r\,dz\,dr\,d\varphi = 2\pi\int_0^3 r^3(6 - 2r)\,dr = 2\pi\left[\frac{3r^4}{2} - \frac{2r^5}{5}\right]_0^3 = 2\pi\left(\frac{243}{2} - \frac{486}{5}\right) = \frac{243\pi}{5} .
+$$
+
+Minh hoạ (chọn "giữa hai mặt nón", mật độ $\rho = x^2 + y^2$) cho $M \approx 152{,}68$, khớp với $\frac{243\pi}{5} \approx 152{,}681$.
+
+</ViDu>
+
+<ViDu tieu_de="quả cầu: toạ độ cầu">
+
+Tính $\iiint_B (x^2 + y^2 + z^2)\,dV$, $B$ là quả cầu tâm $O$ bán kính $a$.
+
+**Lời giải.** $B$: $0 \le \rho \le a$, $0 \le \theta \le \pi$, $0 \le \varphi \le 2\pi$; hàm bằng $\rho^2$.
+
+$$
+\int_0^{2\pi}\int_0^\pi\int_0^a \rho^2 \cdot \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi \cdot 2 \cdot \frac{a^5}{5} = \frac{4\pi a^5}{5} .
+$$
+
+Với $a = 1$ và hàm $1$ thay cho $\rho^2$, cùng cách tính cho thể tích $2\pi \cdot 2 \cdot \frac13 = \frac{4\pi}{3}$, đúng công thức quen thuộc.
+
+</ViDu>
+
+<ViDu tieu_de="cây kem: nón cắt bởi cầu">
+
+Tính thể tích khối nằm trong mặt cầu $x^2 + y^2 + z^2 = 4$ và phía trên mặt nón $z = \sqrt{x^2 + y^2}$.
+
+**Lời giải.** Mặt nón $z = \sqrt{x^2 + y^2}$ là $\theta = \frac\pi4$; "phía trên" là $0 \le \theta \le \frac\pi4$. Khối: $0 \le \rho \le 2$, $0 \le \theta \le \frac\pi4$, $0 \le \varphi \le 2\pi$.
+
+$$
+V = \int_0^{2\pi}\int_0^{\pi/4}\int_0^2 \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi\left(1 - \frac{\sqrt2}{2}\right)\frac83 = \frac{8\pi(2 - \sqrt2)}{3} \approx 4{,}908 .
+$$
+
+*Kiểm tra bằng toạ độ trụ:* $V = 2\pi\int_0^{\sqrt2} r\left(\sqrt{4 - r^2} - r\right) dr = 2\pi\left[\frac{8 - 2\sqrt2}{3} - \frac{2\sqrt2}{3}\right] = \frac{2\pi(8 - 4\sqrt2)}{3}$, cùng kết quả.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\iiint_B xyz\,dV$, $B = [0; 1] \times [0; 2] \times [0; 3]$.
+
+<DapSo gia_tri="9/2" />
+
+<LoiGiai>
+
+**Bước 1.** Hàm là tích $x \cdot y \cdot z$ trên hình hộp, nên tích phân lặp tách thành tích ba tích phân đơn.
+
+**Bước 2.** $\int_0^1 x\,dx \cdot \int_0^2 y\,dy \cdot \int_0^3 z\,dz = \frac12 \cdot 2 \cdot \frac92 = \frac92$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong toạ độ cầu $x = \rho\sin\theta\cos\varphi$, $y = \rho\sin\theta\sin\varphi$, $z = \rho\cos\theta$, phần tử thể tích $dV$ bằng:
+
+<TracNghiem lua_chon={["ρ² sin θ dρ dθ dφ", "ρ dρ dθ dφ", "ρ² cos θ dρ dθ dφ", "ρ sin θ dρ dθ dφ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo phần Định nghĩa, $|J| = \rho^2\sin\theta$ (với $\theta \in [0; \pi]$ thì $\sin\theta \ge 0$).
+
+**Bước 2.** Hình học: hộp cầu nhỏ có các cạnh $d\rho$, $\rho\,d\theta$ (cung kinh tuyến), $\rho\sin\theta\,d\varphi$ (cung vĩ tuyến, bán kính $\rho\sin\theta$). Nhân lại được $\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính thể tích khối $V = \{0 \le x \le 1,\ 0 \le y \le x,\ 0 \le z \le x + y\}$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\text{Vol}(V) = \int_0^1\int_0^x\int_0^{x+y} dz\,dy\,dx = \int_0^1\int_0^x (x + y)\,dy\,dx$.
+
+**Bước 2.** $\int_0^x (x + y)\,dy = x^2 + \frac{x^2}{2} = \frac{3x^2}{2}$.
+
+**Bước 3.** $\int_0^1 \frac{3x^2}{2}\,dx = \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\iiint_V (x^2 + y^2)\,dV$, $V$ là hình trụ $x^2 + y^2 \le 4$, $0 \le z \le 3$.
+
+<DapSo gia_tri="24*pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ trụ: $0 \le r \le 2$, $0 \le \varphi \le 2\pi$, $0 \le z \le 3$; hàm bằng $r^2$, $dV = r\,dr\,d\varphi\,dz$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^2\int_0^3 r^3\,dz\,dr\,d\varphi = 2\pi \cdot 3 \cdot \frac{2^4}{4} = 24\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\iiint_B \sqrt{x^2 + y^2 + z^2}\,dV$, $B$ là quả cầu đơn vị.
+
+<DapSo gia_tri="pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ cầu: $0 \le \rho \le 1$, $0 \le \theta \le \pi$, $0 \le \varphi \le 2\pi$; hàm bằng $\rho$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^\pi\int_0^1 \rho \cdot \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi \cdot 2 \cdot \frac14 = \pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính thể tích khối giới hạn bởi mặt nón $z = \sqrt{x^2 + y^2}$ (dưới) và paraboloid $z = 2 - x^2 - y^2$ (trên).
+
+<DapSo gia_tri="5*pi/6" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ trụ: $r \le z \le 2 - r^2$. Giao tuyến: $r = 2 - r^2 \iff r^2 + r - 2 = 0 \iff r = 1$ (loại $r = -2$). Với $0 \le r \le 1$ thì $r \le 2 - r^2$.
+
+**Bước 2.** $V = \int_0^{2\pi}\int_0^1 (2 - r^2 - r)\,r\,dr\,d\varphi = 2\pi\left(1 - \frac14 - \frac13\right) = 2\pi \cdot \frac{5}{12} = \frac{5\pi}{6}$.
+
+**Kiểm tra.** Minh hoạ ở trên, vật thể "giữa mặt nón và paraboloid", mật độ 1: $M \approx 2{,}618 = \frac{5\pi}{6}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính thể tích phần quả cầu $x^2 + y^2 + z^2 \le 4$ nằm trong hình trụ $x^2 + y^2 \le 1$.
+
+<DapSo gia_tri="4*pi*(8 - 3*sqrt(3))/3" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ trụ: $0 \le r \le 1$, $-\sqrt{4 - r^2} \le z \le \sqrt{4 - r^2}$.
+
+**Bước 2.** $V = \int_0^{2\pi}\int_0^1 2\sqrt{4 - r^2}\,r\,dr\,d\varphi = 4\pi\left[-\frac13(4 - r^2)^{3/2}\right]_0^1 = \frac{4\pi}{3}\left(8 - 3\sqrt3\right) \approx 11{,}74$.
+
+**Kiểm tra.** Nhỏ hơn thể tích hình trụ cao 4 ($4\pi \approx 12{,}57$) và lớn hơn hình trụ cao $2\sqrt3$ ($2\sqrt3\pi \approx 10{,}88$), hợp lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\iiint_V z\,dV$, $V$ là nửa trên quả cầu $x^2 + y^2 + z^2 \le 4$, $z \ge 0$.
+
+<DapSo gia_tri="4*pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Toạ độ cầu: $0 \le \rho \le 2$, $0 \le \theta \le \frac\pi2$, $0 \le \varphi \le 2\pi$; $z = \rho\cos\theta$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^{\pi/2}\int_0^2 \rho\cos\theta \cdot \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi \cdot \frac12 \cdot \frac{2^4}{4} = 4\pi$, vì $\int_0^{\pi/2}\cos\theta\sin\theta\,d\theta = \frac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tính $\iiint_V z\,dV$, $V$ là quả cầu $x^2 + y^2 + z^2 \le 2z$. Kiểm tra kết quả bằng lập luận trọng tâm.
+
+<DapSo gia_tri="4*pi/3" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $x^2 + y^2 + (z - 1)^2 \le 1$: quả cầu tâm $(0, 0, 1)$ bán kính 1, tiếp xúc $Oxy$ tại gốc. Trong toạ độ cầu: $\rho^2 \le 2\rho\cos\theta \iff \rho \le 2\cos\theta$, cần $\cos\theta \ge 0$: $0 \le \theta \le \frac\pi2$.
+
+**Bước 2.** $\int_0^{2\pi}\int_0^{\pi/2}\int_0^{2\cos\theta} \rho\cos\theta \cdot \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi\int_0^{\pi/2} \frac{(2\cos\theta)^4}{4}\cos\theta\sin\theta\,d\theta = 8\pi\int_0^{\pi/2}\cos^5\theta\sin\theta\,d\theta = 8\pi \cdot \frac16 = \frac{4\pi}{3}$.
+
+**Bước 3 (kiểm tra).** Quả cầu đồng chất có trọng tâm ở tâm $(0, 0, 1)$, nên $\iiint_V z\,dV = \bar z \cdot \text{Vol}(V) = 1 \cdot \frac{4\pi}{3}$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh $\displaystyle\iiint_{\mathbb R^3} e^{-(x^2 + y^2 + z^2)/2}\,dV = (2\pi)^{3/2}$ theo hai cách: (a) dùng tích phân Gauss một chiều và Fubini; (b) dùng toạ độ cầu. Suy ra mật độ chuẩn ba chiều $\frac{1}{(2\pi)^{3/2}}e^{-\lVert x\rVert^2/2}$ có tích phân bằng 1.
+
+<LoiGiai>
+
+**Bước 1 (cách a).** Hàm là tích $e^{-x^2/2}e^{-y^2/2}e^{-z^2/2}$, nên (lấy giới hạn trên các hình lập phương $[-R; R]^3$) tích phân bằng $\left(\int_{\mathbb R} e^{-t^2/2}dt\right)^3 = (\sqrt{2\pi})^3 = (2\pi)^{3/2}$.
+
+**Bước 2 (cách b).** Toạ độ cầu trên quả cầu bán kính $R$ rồi cho $R \to \infty$: $\int_0^{2\pi}\int_0^\pi\int_0^\infty e^{-\rho^2/2}\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 4\pi\int_0^\infty \rho^2 e^{-\rho^2/2}\,d\rho$.
+
+**Bước 3.** Tích phân từng phần với $u = \rho$, $dv = \rho e^{-\rho^2/2}d\rho$: $\int_0^\infty \rho^2 e^{-\rho^2/2}d\rho = \Big[-\rho e^{-\rho^2/2}\Big]_0^\infty + \int_0^\infty e^{-\rho^2/2}d\rho = 0 + \sqrt{\frac\pi2}$.
+
+**Bước 4.** $4\pi\sqrt{\frac\pi2} = 2\sqrt2\,\pi^{3/2} = (2\pi)^{3/2}$, khớp cách (a). Chia cho $(2\pi)^{3/2}$ được tích phân của mật độ bằng 1.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên r hoặc ρ² sin θ">
+
+Trong toạ độ trụ $dV = r\,dr\,d\varphi\,dz$, trong toạ độ cầu $dV = \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi$. Thiếu hệ số này là lỗi phổ biến nhất; kiểm tra nhanh bằng cách tính lại thể tích một quả cầu hay hình trụ quen thuộc.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm mật độ với Jacobian">
+
+Với mật độ $\rho = \sqrt{x^2 + y^2} = r$ trong toạ độ trụ, hàm dưới dấu tích phân là $r \cdot r = r^2$ (một $r$ của mật độ, một $r$ của Jacobian), không phải $r$. Viết rõ từng thừa số trước khi rút gọn.
+
+</SaiLam>
+
+<SaiLam tieu_de="cận của r lấy sai">
+
+Bán kính lớn nhất của hình chiếu $D$ lấy từ **giao tuyến** của mặt trên và mặt dưới ($g_1(r) = g_2(r)$), không phải từ chỗ một mặt cắt mặt phẳng $z = 0$. Với $\sqrt{x^2 + y^2} \le z \le 10 - \sqrt{x^2 + y^2}$, $R = 5$ (từ $r = 10 - r$), không phải $R = 10$.
+
+</SaiLam>
+
+<SaiLam tieu_de="khoảng của θ trong toạ độ cầu">
+
+$\theta$ chạy trong $[0; \pi]$ (từ tia $Oz$ dương tới tia âm), không phải $[0; 2\pi]$; nửa trên quả cầu là $0 \le \theta \le \frac\pi2$. Nếu lấy $\theta \in [0; 2\pi]$, mỗi điểm bị đếm hai lần và $\sin\theta$ đổi dấu, cho kết quả vô nghĩa (thể tích quả cầu ra 0).
+
+</SaiLam>

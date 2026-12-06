@@ -1,0 +1,392 @@
+---
+mo_ta: Dùng tích phân bội tính diện tích, thể tích, khối lượng, trọng tâm, mômen quán tính và giá trị trung bình (mật độ dân số trung bình); kỳ vọng và xác suất của vectơ ngẫu nhiên liên tục.
+thoi_luong: 80
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 4, §3. Độ dài, diện tích, thể tích (diện tích miền phẳng, thể tích), tr. 208–212; Bài tập chương 4, tr. 219–223"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 15, mục 15.4 (ứng dụng của tích phân kép) và 15.6 (ứng dụng của tích phân bội ba)"
+cap_nhat: 2026-12-06
+---
+
+import TongRiemann2D from '../../../../components/tuong-tac/giai-tich-2/TongRiemann2D.astro';
+
+## Trực giác
+
+Mọi ứng dụng trong bài đều theo một khuôn: **chia nhỏ, xấp xỉ trên từng mảnh, cộng lại**. Một mảnh nhỏ $\Delta A$ quanh điểm $(x, y)$ có khối lượng xấp xỉ $\rho(x, y)\,\Delta A$, có số dân xấp xỉ (mật độ dân số)$\times\Delta A$, có mômen đối với trục $Oy$ xấp xỉ $x\,\rho\,\Delta A$. Cộng lại và cho lưới mịn dần, tổng thành tích phân. Vì vậy chỉ cần nhớ "đại lượng trên một mảnh nhỏ" là viết được công thức, không cần học thuộc.
+
+Hai khái niệm có mặt khắp nơi trong khoa học dữ liệu:
+
+- **Giá trị trung bình** $\bar f = \frac{1}{S(D)}\iint_D f\,dA$: tổng chia cho "số phần tử", y như trung bình cộng, chỉ khác là cộng liên tục.
+- **Trọng tâm** $(\bar x, \bar y)$: trung bình của toạ độ có trọng số là mật độ. Nếu chuẩn hoá mật độ cho tổng khối lượng bằng 1, trọng tâm chính là **kỳ vọng** $\big(E[X], E[Y]\big)$ của vectơ ngẫu nhiên có mật độ đó, và mômen quán tính đối với trọng tâm chính là tổng **phương sai**.
+
+## Minh hoạ tương tác
+
+Coi $\rho(x, y) = x + y$ là mật độ khối lượng của một bản mỏng. Chọn miền $D$ và tăng **số ô mỗi chiều**: mỗi cột có thể tích $\rho \cdot \Delta A$ là khối lượng của một ô; tổng các cột tiến tới khối lượng $m$. Chấm tròn trên bản đồ là trọng tâm: quan sát nó lệch về phía mật độ lớn (góc trên phải) so với tâm hình học của miền.
+
+<TongRiemann2D mien="tam-giac" mien_chon={["tam-giac", "chu-nhat", "parabol"]} bieu_thuc="x + y" che_do="khoi-luong" />
+
+## Định nghĩa
+
+### Diện tích và thể tích
+
+<TinhChat tieu_de="diện tích, thể tích">
+
+1. Diện tích miền phẳng $D$: $S(D) = \iint_D dA$. Với $D: a \le x \le b$, $\varphi_1(x) \le y \le \varphi_2(x)$, công thức trở thành $\int_a^b (\varphi_2 - \varphi_1)\,dx$ quen thuộc ở <LienKetBai id="giai-tich-1/tich-phan/ung-dung-tich-phan" />.
+2. Thể tích khối $V$: $\text{Vol}(V) = \iiint_V dV$. Khối nằm giữa hai mặt $z = g_1(x, y) \le z \le g_2(x, y)$ trên $D$ có $\text{Vol}(V) = \iint_D (g_2 - g_1)\,dA$.
+
+</TinhChat>
+
+### Khối lượng, trọng tâm, mômen
+
+<DinhNghia tieu_de="khối lượng và trọng tâm">
+
+Bản phẳng chiếm miền $D$, mật độ mặt $\rho(x, y) \ge 0$ liên tục:
+
+$$
+m = \iint_D \rho\,dA, \qquad \bar x = \frac{1}{m}\iint_D x\,\rho\,dA, \qquad \bar y = \frac{1}{m}\iint_D y\,\rho\,dA .
+$$
+
+Các tích phân $M_y = \iint_D x\rho\,dA$, $M_x = \iint_D y\rho\,dA$ gọi là **mômen tĩnh** đối với trục $Oy$, $Ox$. Với vật thể $V$, mật độ khối $\rho(x, y, z)$: $m = \iiint_V \rho\,dV$, $\bar x = \frac1m\iiint_V x\rho\,dV$, tương tự $\bar y$, $\bar z$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="mômen quán tính">
+
+Mômen quán tính của bản phẳng đối với trục $Ox$, trục $Oy$ và gốc $O$:
+
+$$
+I_x = \iint_D y^2\rho\,dA, \qquad I_y = \iint_D x^2\rho\,dA, \qquad I_O = \iint_D (x^2 + y^2)\rho\,dA = I_x + I_y .
+$$
+
+Với vật thể, mômen quán tính đối với trục $Oz$ là $I_z = \iiint_V (x^2 + y^2)\rho\,dV$.
+
+</DinhNghia>
+
+Mômen quán tính đo "khối lượng nằm xa trục bao nhiêu": cùng khối lượng, vật có khối lượng dồn ra ngoài khó quay hơn. Trong thống kê, $\iint (x - \bar x)^2\rho\,dA$ (chia cho $m$) chính là phương sai theo hướng $x$.
+
+<TinhChat tieu_de="đối xứng">
+
+Nếu $D$ đối xứng qua trục $Oy$ và $\rho(-x, y) = \rho(x, y)$ thì $\bar x = 0$, vì $x\rho$ là hàm lẻ theo $x$ trên miền đối xứng nên $\iint_D x\rho\,dA = 0$. Tương tự với các trục và mặt đối xứng khác. Dùng đối xứng để giảm số tích phân phải tính và để kiểm tra kết quả.
+
+</TinhChat>
+
+### Giá trị trung bình
+
+<DinhNghia tieu_de="giá trị trung bình">
+
+Giá trị trung bình của $f$ trên miền $D$ (diện tích dương) và trên khối $V$ (thể tích dương):
+
+$$
+\bar f_D = \frac{1}{S(D)}\iint_D f\,dA, \qquad \bar f_V = \frac{1}{\text{Vol}(V)}\iiint_V f\,dV .
+$$
+
+</DinhNghia>
+
+Ví dụ: nếu $f(x, y)$ là mật độ dân số (người/km²) thì $\iint_D f\,dA$ là **số dân** trong vùng $D$, còn $\bar f_D$ là **mật độ dân số trung bình** của vùng. Theo định lý giá trị trung bình, nếu $D$ liên thông và $f$ liên tục thì có một điểm trong $D$ tại đó $f$ bằng đúng giá trị trung bình.
+
+### Xác suất và kỳ vọng
+
+<TinhChat tieu_de="vectơ ngẫu nhiên có mật độ">
+
+Nếu $(X, Y)$ có mật độ đồng thời $f(x, y)$ (tức $f \ge 0$, $\iint_{\mathbb R^2} f\,dA = 1$) thì với miền $A$ và hàm $g$ liên tục:
+
+$$
+P\big((X, Y) \in A\big) = \iint_A f\,dA, \qquad E\big[g(X, Y)\big] = \iint_{\mathbb R^2} g(x, y)\,f(x, y)\,dA .
+$$
+
+</TinhChat>
+
+So sánh với định nghĩa trọng tâm: $f$ là "mật độ khối lượng" với tổng khối lượng 1, nên $(E[X], E[Y]) = (\bar x, \bar y)$. Xem thêm <LienKetBai id="xac-suat/vecto-ngau-nhien/hiep-phuong-sai" />.
+
+## Ví dụ
+
+<ViDu tieu_de="diện tích giữa parabol và đường thẳng">
+
+Tính diện tích miền giới hạn bởi $y = x^2$ và $y = 2x$.
+
+**Lời giải.** Giao điểm $x^2 = 2x \iff x \in \{0; 2\}$; trên $(0; 2)$, $x^2 \lt 2x$.
+
+$$
+S = \int_0^2\int_{x^2}^{2x} dy\,dx = \int_0^2 (2x - x^2)\,dx = 4 - \frac83 = \frac43 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="thể tích dưới paraboloid">
+
+Tính thể tích khối nằm dưới mặt $z = 4 - x^2 - y^2$ và trên mặt phẳng $z = 0$.
+
+**Lời giải.** Mặt cắt $z = 0$ theo đường tròn $r = 2$. $\text{Vol} = \iint_{r \le 2} (4 - r^2)\,dA = \int_0^{2\pi}\int_0^2 (4 - r^2)\,r\,dr\,d\varphi = 2\pi(8 - 4) = 8\pi$.
+
+</ViDu>
+
+<ViDu tieu_de="trọng tâm nửa hình tròn">
+
+Tìm trọng tâm nửa hình tròn đồng chất $x^2 + y^2 \le a^2$, $y \ge 0$.
+
+**Lời giải.** Mật độ hằng nên lấy $\rho = 1$: $m = \frac{\pi a^2}{2}$. Miền đối xứng qua $Oy$ nên $\bar x = 0$.
+
+$$
+M_x = \iint_D y\,dA = \int_0^\pi\int_0^a r\sin\varphi \cdot r\,dr\,d\varphi = \frac{a^3}{3}\cdot 2 = \frac{2a^3}{3}, \qquad \bar y = \frac{2a^3/3}{\pi a^2/2} = \frac{4a}{3\pi} \approx 0{,}424\,a .
+$$
+
+Trọng tâm nằm dưới điểm giữa $\frac a2$ của bán kính thẳng đứng, vì phần gần đường kính rộng hơn.
+
+</ViDu>
+
+<ViDu tieu_de="mômen quán tính của đĩa">
+
+Tính mômen quán tính $I_O$ của đĩa đồng chất bán kính $a$, mật độ 1, đối với tâm.
+
+**Lời giải.** $I_O = \iint_D (x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^a r^2 \cdot r\,dr\,d\varphi = \frac{\pi a^4}{2}$. Viết theo khối lượng $m = \pi a^2$: $I_O = \frac12 m a^2$, công thức quen thuộc trong vật lý.
+
+</ViDu>
+
+<ViDu tieu_de="dân số và mật độ trung bình">
+
+Mật độ dân số của một vùng được mô hình bởi $f(x, y) = 1000\,e^{-(x^2 + y^2)/2}$ người/km², gốc toạ độ ở trung tâm. Tính số dân trong bán kính 2 km và mật độ dân số trung bình của khu vực đó.
+
+**Lời giải.** Toạ độ cực, $f = 1000\,e^{-r^2/2}$:
+
+$$
+N = \int_0^{2\pi}\int_0^2 1000\,e^{-r^2/2}\,r\,dr\,d\varphi = 2000\pi\Big[-e^{-r^2/2}\Big]_0^2 = 2000\pi\big(1 - e^{-2}\big) \approx 5433 \text{ người}.
+$$
+
+Diện tích khu vực $4\pi$ km², nên mật độ trung bình $\bar f = \frac{N}{4\pi} = 500\big(1 - e^{-2}\big) \approx 432{,}3$ người/km², thấp hơn nhiều so với mật độ 1000 ở trung tâm.
+
+</ViDu>
+
+<ViDu tieu_de="kỳ vọng từ mật độ đồng thời">
+
+$(X, Y)$ có mật độ $f(x, y) = x + y$ trên $[0; 1]^2$. Tính $E[X]$ và $E[XY]$.
+
+**Lời giải.** $E[X] = \int_0^1\int_0^1 x(x + y)\,dy\,dx = \int_0^1 \left(x^2 + \frac x2\right) dx = \frac13 + \frac14 = \frac{7}{12}$.
+
+$E[XY] = \int_0^1\int_0^1 xy(x + y)\,dy\,dx = \int_0^1 \left(\frac{x^2}{2} + \frac{x}{3}\right) dx = \frac16 + \frac16 = \frac13$.
+
+Do đối xứng, $E[Y] = \frac7{12}$, nên hiệp phương sai $\text{Cov}(X, Y) = \frac13 - \frac{49}{144} = -\frac{1}{144}$: hai biến hơi tương quan âm. Trọng tâm của "bản" mật độ $x + y$ là $\left(\frac7{12}; \frac7{12}\right)$, lệch về góc $(1, 1)$ như minh hoạ cho thấy.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Dùng tích phân kép tính diện tích miền giới hạn bởi $y = x$ và $y = x^2$.
+
+<DapSo gia_tri="1/6" />
+
+<LoiGiai>
+
+**Bước 1.** Giao điểm $x = 0$, $x = 1$; trên $(0; 1)$ thì $x^2 \lt x$.
+
+**Bước 2.** $S = \int_0^1\int_{x^2}^{x} dy\,dx = \int_0^1 (x - x^2)\,dx = \frac12 - \frac13 = \frac16$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Bản phẳng chiếm miền $D$, mật độ $\rho$, khối lượng $m$. Hoành độ trọng tâm là:
+
+<TracNghiem lua_chon={["(1/m) ∬_D x ρ dA", "∬_D x ρ dA", "(1/m) ∬_D x dA", "(1/m) ∬_D x² ρ dA"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\bar x$ là trung bình của hoành độ, có trọng số là khối lượng: $\bar x = \frac{\iint_D x\,\rho\,dA}{\iint_D \rho\,dA}$.
+
+**Bước 2.** $\iint x\rho$ chưa chia cho $m$ là mômen tĩnh; $\frac1m\iint x\,dA$ bỏ quên mật độ (chỉ đúng khi $\rho$ hằng và chia cho diện tích); $\iint x^2\rho$ là mômen quán tính.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính khối lượng bản vuông $[0; 1]^2$ có mật độ $\rho = x + y$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $m = \int_0^1\int_0^1 (x + y)\,dy\,dx = \int_0^1 \left(x + \frac12\right) dx$.
+
+**Bước 2.** $= \frac12 + \frac12 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính thể tích khối nằm dưới mặt $z = x^2 + y^2$ và trên hình vuông $[0; 1]^2$.
+
+<DapSo gia_tri="2/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\text{Vol} = \int_0^1\int_0^1 (x^2 + y^2)\,dy\,dx = \int_0^1 \left(x^2 + \frac13\right) dx$.
+
+**Bước 2.** $= \frac13 + \frac13 = \frac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính giá trị trung bình của $f(x, y) = x^2 + y^2$ trên hình tròn $x^2 + y^2 \le 4$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\iint_D (x^2 + y^2)\,dA = \int_0^{2\pi}\int_0^2 r^3\,dr\,d\varphi = 2\pi \cdot 4 = 8\pi$.
+
+**Bước 2.** $S(D) = 4\pi$, nên $\bar f = \frac{8\pi}{4\pi} = 2$. (Giá trị $f$ chạy từ 0 tới 4; trung bình nghiêng về phía lớn vì phần vành ngoài có diện tích lớn hơn.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm trọng tâm bản tam giác $0 \le y \le x \le 1$ có mật độ $\rho = x$.
+
+<LoiGiai>
+
+**Bước 1.** $m = \int_0^1\int_0^x x\,dy\,dx = \int_0^1 x^2\,dx = \frac13$.
+
+**Bước 2.** $M_y = \iint x \cdot x\,dA = \int_0^1 x^3\,dx = \frac14$, nên $\bar x = \frac{1/4}{1/3} = \frac34$.
+
+**Bước 3.** $M_x = \iint y \cdot x\,dA = \int_0^1 x\cdot\frac{x^2}{2}\,dx = \frac18$, nên $\bar y = \frac{1/8}{1/3} = \frac38$.
+
+**Kết luận.** Trọng tâm $\left(\frac34; \frac38\right)$. So với trọng tâm hình học $\left(\frac23; \frac13\right)$ của tam giác, điểm này lệch về phía $x$ lớn, nơi mật độ lớn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính mômen quán tính đối với gốc của đĩa $x^2 + y^2 \le 4$ có mật độ $\rho = \sqrt{x^2 + y^2}$.
+
+<DapSo gia_tri="64*pi/5" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $I_O = \iint_D (x^2 + y^2)\rho\,dA$; trong toạ độ cực hàm dưới dấu tích phân là $r^2 \cdot r$, nhân thêm Jacobian $r$.
+
+**Bước 2.** $I_O = \int_0^{2\pi}\int_0^2 r^4\,dr\,d\varphi = 2\pi \cdot \frac{32}{5} = \frac{64\pi}{5}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính thể tích khối nằm trong hình trụ $x^2 + y^2 \le 1$, giữa hai mặt phẳng $z = 0$ và $z = 2 - x$.
+
+<DapSo gia_tri="2*pi" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Trên hình tròn đơn vị, $2 - x \ge 1 > 0$ nên mặt trên luôn ở trên $z = 0$: $\text{Vol} = \iint_{x^2 + y^2 \le 1} (2 - x)\,dA$.
+
+**Bước 2.** $\iint 2\,dA = 2\pi$; $\iint x\,dA = 0$ do đối xứng qua $Oy$.
+
+**Bước 3.** $\text{Vol} = 2\pi$. (Hình học: mặt phẳng nghiêng cắt ra khối có chiều cao trung bình đúng bằng chiều cao tại tâm, 2.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+$(X, Y)$ có mật độ $f(x, y) = 6x$ trên tam giác $0 \le x \le y \le 1$ (bằng 0 ngoài đó). Kiểm tra $f$ là mật độ và tính $P(X + Y \le 1)$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** $\int_0^1\int_0^y 6x\,dx\,dy = \int_0^1 3y^2\,dy = 1$ và $f \ge 0$: đúng là mật độ.
+
+**Bước 2.** Miền $x \le y$, $x + y \le 1$, $x \ge 0$: với $x$ cố định, $x \le y \le 1 - x$, cần $x \le \frac12$.
+
+**Bước 3.** $P = \int_0^{1/2}\int_x^{1-x} 6x\,dy\,dx = \int_0^{1/2} 6x(1 - 2x)\,dx = \Big[3x^2 - 4x^3\Big]_0^{1/2} = \frac34 - \frac12 = \frac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tìm độ cao trọng tâm $\bar z$ của nửa quả cầu đặc đồng chất $x^2 + y^2 + z^2 \le 1$, $z \ge 0$.
+
+<DapSo gia_tri="3/8" />
+
+<LoiGiai>
+
+**Bước 1.** Đối xứng quanh $Oz$ nên $\bar x = \bar y = 0$. Thể tích $\frac{2\pi}{3}$.
+
+**Bước 2.** Toạ độ cầu: $\iiint z\,dV = \int_0^{2\pi}\int_0^{\pi/2}\int_0^1 \rho\cos\theta\,\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 2\pi \cdot \frac12 \cdot \frac14 = \frac\pi4$.
+
+**Bước 3.** $\bar z = \frac{\pi/4}{2\pi/3} = \frac38$.
+
+**Kiểm tra bằng lát ngang.** Lát ở độ cao $z$ là hình tròn diện tích $\pi(1 - z^2)$: $\iiint z\,dV = \int_0^1 z\,\pi(1 - z^2)\,dz = \pi\left(\frac12 - \frac14\right) = \frac\pi4$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+$X, Y$ độc lập, cùng phân phối chuẩn tắc. Tính kỳ vọng của khoảng cách tới gốc, $E\left[\sqrt{X^2 + Y^2}\right]$.
+
+<DapSo gia_tri="sqrt(pi/2)" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Mật độ đồng thời $\frac{1}{2\pi}e^{-(x^2 + y^2)/2}$. $E[g] = \iint_{\mathbb R^2} \sqrt{x^2 + y^2}\,\frac{1}{2\pi}e^{-(x^2 + y^2)/2}\,dA$.
+
+**Bước 2.** Toạ độ cực (lấy giới hạn trên hình tròn bán kính $R \to \infty$): $E = \int_0^{2\pi}\int_0^\infty r \cdot \frac{1}{2\pi}e^{-r^2/2}\,r\,dr\,d\varphi = \int_0^\infty r^2 e^{-r^2/2}\,dr$.
+
+**Bước 3.** Như ở bài Tích phân bội ba, $\int_0^\infty r^2 e^{-r^2/2}\,dr = \sqrt{\frac\pi2} \approx 1{,}2533$ (tích phân từng phần rồi dùng tích phân Gauss).
+
+**Nhận xét.** Khoảng cách $\sqrt{X^2 + Y^2}$ có phân phối Rayleigh; giá trị này là sai số trung bình của một điểm đo ngẫu nhiên hai chiều có nhiễu chuẩn.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="trung bình mà quên chia diện tích">
+
+Mật độ dân số trung bình là $\frac{1}{S(D)}\iint_D f\,dA$, không phải $\iint_D f\,dA$ (đó là số dân). Kiểm tra đơn vị: người/km² nhân km² ra người; muốn quay lại người/km² phải chia cho km².
+
+</SaiLam>
+
+<SaiLam tieu_de="trọng tâm chia sai mẫu số">
+
+$\bar x = \frac{\iint x\rho\,dA}{\iint \rho\,dA}$: mẫu số là **khối lượng**, không phải diện tích (trừ khi $\rho$ hằng). Với mật độ thay đổi, chia cho diện tích cho một điểm không có ý nghĩa vật lý.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên Jacobian khi mật độ có dạng toạ độ cực">
+
+Với mật độ $f = 1000e^{-r^2}$, số dân là $\int_0^{2\pi}\int_0^R 1000e^{-r^2}\,r\,dr\,d\varphi$. Thiếu thừa số $r$ thì tích phân $\int e^{-r^2}dr$ không có nguyên hàm sơ cấp, và kết quả cũng sai: chính thừa số $r$ làm tích phân tính được.
+
+</SaiLam>
+
+<SaiLam tieu_de="thể tích khi hai mặt cắt nhau">
+
+$\text{Vol} = \iint_D (g_2 - g_1)\,dA$ chỉ đúng khi $g_2 \ge g_1$ trên cả $D$. Nếu hai mặt đổi vị trí trong $D$, phải chia miền theo giao tuyến hoặc dùng $|g_2 - g_1|$.
+
+</SaiLam>

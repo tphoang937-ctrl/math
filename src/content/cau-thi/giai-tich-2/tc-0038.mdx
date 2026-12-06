@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-2/tich-phan-boi/tich-phan-boi-ba]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-4
+---
+Trong không gian $\mathbb R^3$ cho vật thể
+
+$$
+\Omega = \left\{(x, y, z) \in \mathbb R^3 : \sqrt{x^2 + y^2} \le z \le 6 - (x^2 + y^2)\right\}
+$$
+
+có khối lượng riêng phân bố theo hàm $d(x, y, z) = z(x^2 + y^2)$. Tính khối lượng của $\Omega$.
+
+<LoiGiai>
+
+**Bước 1 (hình dạng).** $\Omega$ nằm giữa mặt nón $z = \sqrt{x^2 + y^2}$ (dưới) và paraboloid $z = 6 - x^2 - y^2$ (trên). Toạ độ trụ: $r \le z \le 6 - r^2$, $dV = r\,dr\,d\varphi\,dz$; mật độ $d = z r^2$.
+
+**Bước 2 (cận của $r$).** $r \le 6 - r^2 \iff r^2 + r - 6 \le 0 \iff (r - 2)(r + 3) \le 0 \iff 0 \le r \le 2$.
+
+**Bước 3 (tích phân trong theo $z$).**
+$$
+\int_r^{6 - r^2} z\,dz = \frac{(6 - r^2)^2 - r^2}{2} = \frac{36 - 13r^2 + r^4}{2}.
+$$
+
+**Bước 4 (tích phân theo $r$, $\varphi$).**
+$$
+m = \int_0^{2\pi}\!\int_0^2 r^2\cdot r\cdot\frac{36 - 13r^2 + r^4}{2}\,dr\,d\varphi = \pi\int_0^2 \left(36r^3 - 13r^5 + r^7\right) dr = \pi\left[9r^4 - \frac{13r^6}{6} + \frac{r^8}{8}\right]_0^2 = \pi\left(144 - \frac{416}{3} + 32\right) = \frac{112\pi}{3}.
+$$
+
+**Kết luận.** $m = \dfrac{112\pi}{3} \approx 117{,}29$.
+
+</LoiGiai>

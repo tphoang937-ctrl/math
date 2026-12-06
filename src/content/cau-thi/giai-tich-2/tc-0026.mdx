@@ -1,0 +1,31 @@
+---
+bai: [giai-tich-2/tich-phan-boi/tich-phan-boi-ba]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1.5
+bo_de: bo-001
+thu_tu: 7
+nguon_noi_bo: giai-tich-2-ck-2023-2024
+---
+Trong không gian $\mathbb R^3$ cho vật thể:
+
+$$
+\Omega = \left\{(x, y, z) \in \mathbb R^3 : \sqrt{x^2 + y^2} \le z \le 8 - \sqrt{x^2 + y^2}\right\}
+$$
+
+có khối lượng riêng phân bố theo hàm $\rho(x, y, z) = \sqrt{x^2 + y^2}$. Tính khối lượng của $\Omega$.
+
+<LoiGiai>
+
+**Bước 1 (hình dạng).** $\Omega$ nằm giữa mặt nón dưới $z = \sqrt{x^2 + y^2}$ (đỉnh $O$, mở lên) và mặt nón trên $z = 8 - \sqrt{x^2 + y^2}$ (đỉnh $(0, 0, 8)$, úp xuống). Dùng toạ độ trụ $x = r\cos\varphi$, $y = r\sin\varphi$, $z = z$, $dV = r\,dr\,d\varphi\,dz$: điều kiện thành $r \le z \le 8 - r$.
+
+**Bước 2 (cận của $r$).** Có $z$ thoả mãn khi và chỉ khi $r \le 8 - r$, tức $0 \le r \le 4$ (giao tuyến hai mặt nón là đường tròn $r = 4$ ở độ cao $z = 4$). $\varphi \in [0; 2\pi]$.
+
+**Bước 3 (tích phân).** Mật độ $\rho = r$:
+$$
+m = \int_0^{2\pi}\!\int_0^4\!\int_r^{8-r} r\cdot r\,dz\,dr\,d\varphi = 2\pi\int_0^4 r^2(8 - 2r)\,dr = 2\pi\left[\frac{8r^3}{3} - \frac{r^4}{2}\right]_0^4 = 2\pi\left(\frac{512}{3} - 128\right) = \frac{256\pi}{3}.
+$$
+
+**Kết luận.** $m = \dfrac{256\pi}{3} \approx 268{,}08$.
+
+</LoiGiai>
