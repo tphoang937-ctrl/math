@@ -7,6 +7,7 @@ import rehypeKatex from 'rehype-katex';
 import rehypeCongThucDai from './src/lib/rehype-cong-thuc-dai.mjs';
 import rehypeMucLuc from './src/lib/rehype-muc-luc.ts';
 import rehypeDanhSo from './src/lib/rehype-danh-so.ts';
+import rehypeChiaTab from './src/lib/rehype-chia-tab.ts';
 import { unified } from '@astrojs/markdown-remark';
 
 // GitHub Pages: trang nằm ở https://<tài-khoản>.github.io/math/
@@ -29,8 +30,9 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [remarkMath],
       // rehypeDanhSo: đánh số <ViDu>, <BaiTap> (Ví dụ 1, Bài tập 2…) mà bài không phải ghi số
+      // rehypeChiaTab: chia mục Bài tập / Ví dụ / Định nghĩa dài thành tab (sau mục lục và đánh số)
       // rehypeMucLuc chạy trước KaTeX: cần mã TeX gốc của công thức trong đầu mục (thanh mục lục bài học)
-      rehypePlugins: [rehypeMucLuc, rehypeDanhSo, [rehypeKatex, { strict: 'warn', throwOnError: false }], rehypeCongThucDai],
+      rehypePlugins: [rehypeMucLuc, rehypeDanhSo, rehypeChiaTab, [rehypeKatex, { strict: 'warn', throwOnError: false }], rehypeCongThucDai],
     }),
   },
 });

@@ -1,0 +1,47 @@
+---
+/**
+ * Bật các khung tab của trang bài học (sinh lúc build: src/lib/rehype-chia-tab.ts, ThucChien.astro).
+ * Gắn một lần trong src/pages/bai/[...id].astro. Neo sâu (#bt-3, #tap-hop…), bấm thanh mục lục hay liên kết
+ * trong trang tới phần tử nằm trong tab đang ẩn: chọn đúng tab trước, rồi trình duyệt nhảy tới như thường.
+ */
+interface Props {
+  bai: string;
+}
+---
+<span hidden data-chia-tab-bai={Astro.props.bai}></span>
+<script>
+  import { ganTab, hienPhanTu } from '../../lib/tab';
+
+  const khung = [...document.querySelectorAll<HTMLElement>('.chia-tab')];
+  if (khung.length) {
+    const bai = document.querySelector<HTMLElement>('[data-chia-tab-bai]')?.dataset.chiaTabBai ?? '';
+    let boNho: Storage | undefined;
+    try {
+      boNho = window.localStorage;
+    } catch {
+      boNho = undefined;
+    }
+    khung.forEach((k) => ganTab(k, { bai, boNho }));
+
+    const theoNeo = (hash: string) => {
+      const id = decodeURIComponent(hash.slice(1));
+      return id ? document.getElementById(id) : null;
+    };
+    const moTheoHash = () => {
+      const el = theoNeo(location.hash);
+      if (el && hienPhanTu(el)) el.scrollIntoView({ block: 'start', behavior: 'instant' });
+    };
+    moTheoHash();
+    window.addEventListener('hashchange', moTheoHash);
+    // bấm liên kết trong trang: mở tab trước khi trình duyệt nhảy (pha bắt, chạy trước xử lý mặc định)
+    document.addEventListener(
+      'click',
+      (e) => {
+        const a = (e.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href*="#"]');
+        if (!a || a.pathname !== location.pathname) return;
+        hienPhanTu(theoNeo(a.hash));
+      },
+      true,
+    );
+  }
+</script>

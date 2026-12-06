@@ -138,7 +138,8 @@ const nhanAria = (d: Dong) => (d.dem ? `${d.ten}, ${d.dem.so} ${d.dem.donVi}` : 
       const nguong = (parseFloat(getComputedStyle(root).scrollPaddingTop) || 0) + 8;
       const chamDay = window.innerHeight + window.scrollY >= root.scrollHeight - 2 && window.scrollY > 0;
       const id = mucDangDoc(
-        muc.map((m) => ({ id: m.h.id, top: m.h.getBoundingClientRect().top })),
+        // đầu mục nằm trong tab đang ẩn (src/lib/tab.ts) không có hộp: bỏ qua
+        muc.filter((m) => m.h.getClientRects().length > 0).map((m) => ({ id: m.h.id, top: m.h.getBoundingClientRect().top })),
         nguong,
         chamDay,
       );

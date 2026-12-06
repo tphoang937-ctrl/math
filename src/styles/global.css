@@ -268,6 +268,30 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 .dong-ho.het-gio .so { color: var(--xau); }
 .dong-ho .tu-dat input { width: 6em; }
 
+/* ---------- Tab trong mục dài (src/lib/rehype-chia-tab.ts, src/lib/tab.ts) ----------
+   Không có JS: thanh tab ẩn, mọi ô hiện. In: mọi ô hiện. Thanh tab tự cuộn ngang trong khung của nó. */
+.chia-tab { margin: var(--k-4) 0; }
+.thanh-tab { display: flex; align-items: flex-end; gap: var(--k-2); margin-bottom: var(--k-3); border-bottom: 1px solid var(--vien); }
+.thanh-tab[hidden] { display: none; }
+.ds-tab { display: flex; gap: 2px; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.ds-tab > button { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: var(--cham-nho); padding: 0 14px; margin-bottom: -1px; white-space: nowrap;
+  border: none; border-bottom: 2px solid transparent; border-radius: var(--bo-nho) var(--bo-nho) 0 0; background: none; color: var(--chu-nhat); font-size: var(--co-chu-phu); font-weight: 600; }
+.ds-tab > button:hover:not(:disabled) { color: var(--chu); background: var(--nen-2); border-color: transparent; }
+.ds-tab > button[aria-selected='true'] { color: var(--chinh); border-bottom-color: var(--chinh); }
+.ds-tab > button:focus-visible { outline-offset: -3px; }
+.ds-tab .katex { font-size: 1em; }
+.dem-tab { font-size: var(--co-chu-nho); font-weight: 600; min-width: 1.6em; padding: 0 6px; border-radius: var(--bo-tron); background: var(--nen-2); color: var(--chu-nhat); text-align: center; font-variant-numeric: tabular-nums; }
+.hien-tat-ca { flex: none; align-self: center; min-height: var(--cham-nho); margin-bottom: 4px; padding: 0 12px; border-radius: var(--bo-tron); font-size: var(--co-chu-nho); font-weight: 600; color: var(--chu-nhat); border-color: var(--vien); }
+.hien-tat-ca[aria-pressed='true'] { color: var(--chinh); border-color: var(--chinh); background: color-mix(in srgb, var(--chinh) 10%, var(--nen-hop)); }
+.chia-tab[data-tat-ca] .ds-tab > button[aria-selected='true'] { color: var(--chu-nhat); border-bottom-color: transparent; }
+.chia-tab[data-tat-ca] .tab-tiep { display: none; }
+.o-tab:focus-visible { outline-offset: 4px; border-radius: var(--bo); }
+.o-tab > :first-child, .o-tab > .bai-tap:first-of-type, .o-tab > .hop:first-of-type { margin-top: 0; }
+.tab-tiep { display: flex; justify-content: flex-end; margin: var(--k-3) 0 0; }
+.tab-tiep button { min-height: var(--cham-nho); padding: 0 16px; border-radius: var(--bo-tron); font-size: var(--co-chu-phu); font-weight: 600; color: var(--chinh); border-color: color-mix(in srgb, var(--chinh) 35%, transparent); }
+.tab-tiep button::after { content: ' →'; }
+@media print { .thanh-tab, .tab-tiep { display: none !important; } .o-tab[hidden] { display: block !important; } }
+
 /* ---------- Minh hoạ tương tác ---------- */
 .tt-dao { margin: var(--k-5) 0; }
 /* khung chung của minh hoạ (core/controls.tsx: Demo): bề mặt nâng, nhãn "Tương tác" nhỏ trên tiêu đề */
