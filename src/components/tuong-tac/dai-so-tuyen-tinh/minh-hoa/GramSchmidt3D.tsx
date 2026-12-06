@@ -90,9 +90,14 @@ export default function GramSchmidt3D({ he: he0 = MAU['mac-dinh']! }: GramSchmid
     if (!hienTai) return null;
     const ten = `u_{${k + 1}}`;
     if (hienTai.dung.length === 0)
-      return (
+      return hienTai.phuThuoc ? (
+        <p data-u={vText(hienTai.u)} class="tt-bad">
+          {tenV(k)} = 0: vectơ không không góp gì vào không gian sinh, nên bị bỏ qua.
+        </p>
+      ) : (
         <p data-u={vText(hienTai.u)}>
-          <Tex tex={`${ten} = v_{${k + 1}} = ${vTex(hienTai.u)}`} />. Vectơ đầu tiên giữ nguyên.
+          <Tex tex={`${ten} = v_{${k + 1}} = ${vTex(hienTai.u)}`} />.{' '}
+          {k === 0 ? 'Vectơ đầu tiên giữ nguyên.' : 'Các vectơ trước đều bằng 0 (đã bỏ), chưa có gì để trừ nên giữ nguyên.'}
         </p>
       );
     const tru = hienTai.dung
@@ -174,7 +179,7 @@ export default function GramSchmidt3D({ he: he0 = MAU['mac-dinh']! }: GramSchmid
             <strong>
               {chuanHoa ? `Bước ${buoc}: chuẩn hoá` : `Bước ${buoc}: xử lý ${tenV(k)}`}
             </strong>
-            {!chuanHoa && k > 0 && ` (chiếu lên span của ${uTruoc.map((c) => tenU(c.i)).join(', ')} rồi lấy phần còn lại)`}
+            {!chuanHoa && uTruoc.length > 0 && ` (chiếu lên span của ${uTruoc.map((c) => tenU(c.i)).join(', ')} rồi lấy phần còn lại)`}
           </p>
           {congThucBuoc()}
           {chuanHoa && (

@@ -15,6 +15,15 @@ const lam = (x: number, k = 100) => Math.round(x * k) / k + 0;
 const luoi = (x: number, y: number): V2 => [clamp(Math.round(x * 2) / 2, -R, R), clamp(Math.round(y * 2) / 2, -R, R)];
 /** số thập phân trong LaTeX dùng dấu phẩy */
 const texSo = (x: number) => String(lam(x)).replace('.', '{,}');
+/**
+ * Vectơ vuông góc với u nằm trên lưới 0,5: thử u quay 90° rồi chia đôi (ngắn, dễ nhìn);
+ * nếu chia đôi rơi khỏi lưới thì giữ nguyên độ dài (u có toạ độ trên lưới nên vẫn đúng lưới).
+ */
+const vuongGoc = (u: V2): V2 => {
+  const nuaLuoi = (x: number) => Number.isInteger(x * 2);
+  const nua: V2 = [-u[1] / 2, u[0] / 2];
+  return nuaLuoi(nua[0]) && nuaLuoi(nua[1]) ? luoi(nua[0], nua[1]) : luoi(-u[1], u[0]);
+};
 
 /**
  * Tích vô hướng trong mặt phẳng: kéo hai vectơ u, v; xem u·v tính theo toạ độ,
@@ -31,7 +40,7 @@ export default function TichVoHuong({ u: u0 = [4, 1], v: v0 = [1.5, 3] }: TichVo
   const coGoc = Number.isFinite(theta);
   const doGoc = coGoc ? lam((theta * 180) / Math.PI, 10) : NaN;
   const chieu = nu > 0 ? chieuLenVecto(v, u) : null;
-  const tiSoCS = coGoc ? lam(Math.abs(tvh) / (nu * nv)) : NaN;
+  const tiSoCS = coGoc ? lam(Math.abs(tvh) / (nu * nv), 1000) : NaN;
 
   const loai = !coGoc
     ? { chu: 'Có vectơ không: góc không xác định (quy ước vectơ không vuông góc với mọi vectơ).', tone: 'nhat' as const }
@@ -42,7 +51,8 @@ export default function TichVoHuong({ u: u0 = [4, 1], v: v0 = [1.5, 3] }: TichVo
         : { chu: 'u·v < 0: góc tù, v "ngược hướng" với u.', tone: 'xau' as const };
 
   const hc = chieu ? (chieu.hinhChieu as V2) : null;
-  const cungPhuong = coGoc && Math.abs(tiSoCS - 1) < 1e-9;
+  // so định thức (toạ độ trên lưới 0,5 nên tính đúng), không so tỉ số đã làm tròn
+  const cungPhuong = coGoc && Math.abs(u[0] * v[1] - u[1] * v[0]) < 1e-9;
 
   return (
     <Demo
@@ -52,7 +62,7 @@ export default function TichVoHuong({ u: u0 = [4, 1], v: v0 = [1.5, 3] }: TichVo
           <button type="button" onClick={() => setV([lam(-v[0]), lam(-v[1])])}>
             Đổi v thành −v
           </button>
-          <button type="button" onClick={() => setV(luoi(-u[1] / 2, u[0] / 2))}>
+          <button type="button" onClick={() => setV(vuongGoc(u))}>
             Đặt v vuông góc với u
           </button>
           <button

@@ -48,14 +48,18 @@ export function chieuLenVecto(x: V, a: V, w?: V) {
 
 /**
  * Gram–Schmidt: uₖ = vₖ − Σ_{j<k} (⟨vₖ, uⱼ⟩/⟨uⱼ, uⱼ⟩) uⱼ.
- * Vectơ cho uₖ ≈ 0 (phụ thuộc các vectơ trước) bị bỏ qua, chỉ số ghi vào `phuThuoc`.
+ * Tính theo dạng "cải biên" (trừ dần, mỗi hệ số lấy từ phần còn lại hiện tại) và trực giao hoá lại một lần:
+ * trong số học chính xác cho đúng công thức trên, nhưng giữ được tính trực giao khi hệ gần phụ thuộc
+ * (dạng cổ điển có thể sai lệch tới 10⁻²). Vectơ cho uₖ ≈ 0 (phụ thuộc các vectơ trước) bị bỏ qua,
+ * chỉ số ghi vào `phuThuoc`. Đây cũng là bản dùng cho phần hình học của minh hoạ (vecto-so.ts).
  */
 export function gramSchmidt(he: V[], w?: V) {
   const truc: V[] = [];
   const phuThuoc: number[] = [];
   he.forEach((vk, k) => {
     let u = [...vk];
-    for (const uj of truc) u = tru2(u, nhanSo(tichVoHuong(vk, uj, w) / tichVoHuong(uj, uj, w), uj));
+    for (let lan = 0; lan < 2; lan++)
+      for (const uj of truc) u = tru2(u, nhanSo(tichVoHuong(u, uj, w) / tichVoHuong(uj, uj, w), uj));
     const thang = Math.max(1, chuan(vk, w));
     if (chuan(u, w) < 1e-9 * thang) phuThuoc.push(k);
     else truc.push(u.map((t) => t + 0));

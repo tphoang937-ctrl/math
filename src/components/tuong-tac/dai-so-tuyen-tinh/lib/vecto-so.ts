@@ -2,12 +2,16 @@
  * Vectơ số thực (dấu phẩy động) cho phần hình học của minh hoạ: tích vô hướng, Gram–Schmidt,
  * hình chiếu trực giao, phép chiếu 3D lên màn hình. Phần đại số chính xác dùng phan-so / khong-gian.
  */
+import { chieuLenKhongGian, chuan as chuanEuclid, gramSchmidt as gramSchmidtEuclid, tichVoHuong as tichVoHuongEuclid } from './euclid';
+
 export type VSo = number[];
 
-const EPS = 1e-10;
-
-export const tichVoHuong = (a: VSo, b: VSo) => a.reduce((s, x, i) => s + x * b[i]!, 0);
-export const chuan = (a: VSo) => Math.sqrt(tichVoHuong(a, a));
+/**
+ * Tích vô hướng, chuẩn và Gram–Schmidt lấy chung từ euclid.ts (một bản duy nhất, cùng ngưỡng
+ * coi là phụ thuộc), để phần hình học và phần tính toán của chương Không gian Euclid luôn khớp nhau.
+ */
+export const tichVoHuong = (a: VSo, b: VSo) => tichVoHuongEuclid(a, b);
+export const chuan = (a: VSo) => chuanEuclid(a);
 export const nhanSo = (k: number, a: VSo) => a.map((x) => k * x);
 export const congV = (a: VSo, b: VSo) => a.map((x, i) => x + b[i]!);
 export const truV = (a: VSo, b: VSo) => a.map((x, i) => x - b[i]!);
@@ -18,19 +22,12 @@ export function tichCoHuong(a: VSo, b: VSo): VSo {
 
 /** Trực chuẩn hoá theo thứ tự; vectơ nằm trong span các vectơ trước (phần còn lại ≈ 0) bị bỏ. */
 export function gramSchmidt(he: VSo[]): VSo[] {
-  const q: VSo[] = [];
-  for (const v of he) {
-    let w = [...v];
-    for (const e of q) w = truV(w, nhanSo(tichVoHuong(w, e), e));
-    const d = chuan(w);
-    if (d > EPS * Math.max(1, chuan(v))) q.push(nhanSo(1 / d, w));
-  }
-  return q;
+  return gramSchmidtEuclid(he).trucChuan;
 }
 
 /** Hình chiếu trực giao của x lên span(hệ). */
 export function chieuLenKhongGianCon(x: VSo, he: VSo[]): VSo {
-  return gramSchmidt(he).reduce((p, e) => congV(p, nhanSo(tichVoHuong(x, e), e)), x.map(() => 0));
+  return chieuLenKhongGian(he, x).hinhChieu;
 }
 
 /**
