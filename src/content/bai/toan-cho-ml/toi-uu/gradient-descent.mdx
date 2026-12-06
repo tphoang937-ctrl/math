@@ -1,0 +1,480 @@
+---
+mo_ta: Phân tích hội tụ của hướng giảm gradient trên hàm L-trơn (bổ đề hướng giảm, tốc độ O(1/k) cho hàm lồi, hội tụ tuyến tính theo số điều kiện κ = L/μ cho hàm lồi mạnh), tìm bước quay lui Armijo, quán tính (momentum) và hướng giảm gradient ngẫu nhiên lô nhỏ (SGD).
+thoi_luong: 90
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 7, mục 7.1 Optimization Using Gradient Descent (hướng giảm gradient, tốc độ học, momentum, SGD)"
+  - tai_lieu: toan-cho-ml-zhang
+    vi_tri: "Phụ lục A (hội tụ hàm lồi L-trơn và μ-lồi mạnh) và Mục 7.3 Stochastic Gradient Descent"
+cap_nhat: 2026-12-06
+---
+
+import QuyDaoGD from '../../../../components/tuong-tac/toan-cho-ml/QuyDaoGD.astro';
+
+## Trực giác
+
+Ở bài <LienKetBai id="giai-tich-2/toi-uu/gradient-descent" />, ta đã gặp công thức lặp
+
+$$
+x_{k+1} = x_k - \eta \nabla f(x_k)
+$$
+
+và phân tích trọn vẹn trường hợp hàm bậc hai $f(x) = \frac{1}{2}x^T H x - b^T x + c$: thuật toán hội tụ khi và chỉ khi $0 \lt \eta \lt \frac{2}{\lambda_{\max}(H)}$, và số điều kiện $\kappa = \frac{\lambda_{\max}}{\lambda_{\min}}$ quyết định mức độ zig-zag của quỹ đạo.
+
+Nhưng hàm mất mát trong học máy (như hồi quy logistic hay mạng nơ-ron) không phải đa thức bậc hai: **độ cong thay đổi từ điểm này sang điểm khác**. Ta không có một ma trận Hesse $H$ cố định. Vậy cần điều kiện gì để chọn tốc độ học $\eta$ an toàn và trả lời câu hỏi thực tế: *cần bao nhiêu bước lặp để sai số nhỏ hơn $\varepsilon$?*
+
+Ý tưởng cốt lõi là chặn độ biến thiên của gradient trên toàn miền bằng một hằng số $L$ (gọi là tính **$L$-trơn**). Khi đó, tại bất kỳ điểm $x$ nào ta cũng đặt được một "cái bát parabol" bề rộng $1/L$ nằm phía trên đồ thị $f$; bước đi $-\frac{1}{L}\nabla f(x)$ chính là nhảy tới đáy của cái bát xấp xỉ đó, bảo đảm hàm mất mát luôn giảm. Kết hợp với tính lồi từ bài <LienKetBai id="toan-cho-ml/toi-uu/ham-loi" />, ta chứng minh được tốc độ hội tụ $O(1/k)$ cho hàm lồi và tốc độ cấp số nhân cho hàm lồi mạnh.
+
+## Minh hoạ tương tác
+
+Kéo điểm xuất phát $x_0$ trên bản đồ đường mức và trượt tốc độ học $\eta$ qua hai mốc $1/L$ và $2/L$: quan sát quỹ đạo chuyển từ **đang giảm / hội tụ** sang **dao động** rồi **phân kỳ**. Khi chọn $\eta \le 1/L$ với phương pháp GD bước cố định, đồ thị bên cạnh vẽ kèm hai cận lý thuyết (đứt nét): cận $O(1/k)$ cho hàm lồi và cận tuyến tính cho hàm lồi mạnh. Chuyển sang **Hồi quy logistic L2** để thử **SGD lô nhỏ** hoặc **Armijo**, và thử **GD + Quán tính** trên **Bát dẹt** để thấy zig-zag được triệt tiêu.
+
+<QuyDaoGD preset="bat-nghieng" />
+
+## Định nghĩa
+
+### Hàm L-trơn và bổ đề giảm
+
+<DinhNghia tieu_de="hàm L-trơn (gradient L-Lipschitz)">
+
+Hàm khả vi $f: \mathbb R^n \to \mathbb R$ gọi là **$L$-trơn** (với hằng số $L \gt 0$) nếu gradient của nó thoả mãn điều kiện Lipschitz:
+
+$$
+\lVert \nabla f(y) - \nabla f(x)\rVert_2 \le L \lVert y - x\rVert_2 \qquad \forall x, y \in \mathbb R^n .
+$$
+
+Nếu $f \in C^2(\mathbb R^n)$ thì $f$ là $L$-trơn khi và chỉ khi mọi trị riêng của $\nabla^2 f(x)$ có trị tuyệt đối không vượt quá $L$ (với hàm lồi là $0 \preceq \nabla^2 f(x) \preceq L I_n$) với mọi $x \in \mathbb R^n$.
+
+</DinhNghia>
+
+Tính $L$-trơn đảm bảo đồ thị không cong gấp quá mức $L$: luôn có một hàm bậc hai nằm trên đồ thị $f$ và tiếp xúc tại $x$.
+
+<DinhLy tieu_de="bổ đề hướng giảm (Descent Lemma)">
+
+Nếu $f: \mathbb R^n \to \mathbb R$ là hàm $L$-trơn thì với mọi $x, y \in \mathbb R^n$:
+
+$$
+f(y) \le f(x) + \nabla f(x)^T(y - x) + \frac{L}{2}\lVert y - x\rVert_2^2 .
+$$
+
+Đặc biệt, với một bước hướng giảm gradient $x_{k+1} = x_k - \eta\nabla f(x_k)$, ta có:
+
+$$
+f(x_{k+1}) \le f(x_k) - \eta\left(1 - \frac{L\eta}{2}\right)\lVert \nabla f(x_k)\rVert_2^2 .
+$$
+
+Do đó, nếu $0 \lt \eta \le \frac{1}{L}$ thì $f(x_{k+1}) \le f(x_k) - \frac{\eta}{2}\lVert \nabla f(x_k)\rVert_2^2$ (giảm đơn điệu).
+
+</DinhLy>
+
+*Chứng minh.* Đặt $d = y - x$ và xét hàm một biến $\varphi(t) = f(x + t d)$ với $t \in [0; 1]$. Theo định lý cơ bản của giải tích:
+
+$$
+f(y) - f(x) = \varphi(1) - \varphi(0) = \int_0^1 \varphi'(t)\,dt = \int_0^1 \nabla f(x + t d)^T d\,dt .
+$$
+
+Tách phần $\nabla f(x)^T d$ ra ngoài rồi dùng bất đẳng thức Cauchy–Schwarz và tính $L$-Lipschitz của gradient:
+
+$$
+\begin{aligned}
+f(y) - f(x) - \nabla f(x)^T d &= \int_0^1 \big(\nabla f(x + t d) - \nabla f(x)\big)^T d\,dt \\
+&\le \int_0^1 \lVert \nabla f(x + t d) - \nabla f(x)\rVert_2 \, \lVert d\rVert_2 \, dt \\
+&\le \int_0^1 L t \lVert d\rVert_2^2 \, dt = \frac{L}{2}\lVert y - x\rVert_2^2 .
+\end{aligned}
+$$
+
+Thay $y = x_{k+1} = x_k - \eta \nabla f(x_k)$ (tức $y - x_k = -\eta\nabla f(x_k)$) vào bất đẳng thức trên, ta thu được
+
+$$
+f(x_{k+1}) \le f(x_k) - \eta\lVert \nabla f(x_k)\rVert_2^2 + \frac{L\eta^2}{2}\lVert \nabla f(x_k)\rVert_2^2 = f(x_k) - \eta\left(1 - \frac{L\eta}{2}\right)\lVert \nabla f(x_k)\rVert_2^2 .
+$$
+
+Khi $0 \lt \eta \le \frac{1}{L}$ thì $1 - \frac{L\eta}{2} \ge \frac{1}{2}$, nên $f(x_{k+1}) \le f(x_k) - \frac{\eta}{2}\lVert \nabla f(x_k)\rVert_2^2$. $\square$
+
+Bổ đề này lập tức cho biết: ngay cả khi $f$ **không lồi** (chỉ cần $L$-trơn và bị chặn dưới $f(x) \ge f_{\inf}$), chạy GD với $\eta = \frac{1}{L}$ và cộng dồn bất đẳng thức trên từ $t = 0$ đến $k - 1$ sẽ cho
+$$\min_{0 \le t \lt k}\lVert \nabla f(x_t)\rVert_2^2 \le \frac{2L\big(f(x_0) - f_{\inf}\big)}{k} ,$$
+tức thuật toán vẫn tìm được điểm gần điểm dừng (nhưng chưa chắc là cực tiểu toàn cục; bài tập 7).
+
+### Hội tụ O(1/k) cho hàm lồi
+
+Khi bổ sung thêm giả thiết $f$ lồi, mỗi bước giảm gradient không những làm $f$ giảm mà còn rút ngắn khoảng cách tới $x^*$.
+
+<DinhLy tieu_de="hội tụ O(1/k) cho hàm lồi L-trơn">
+
+Giả sử $f: \mathbb R^n \to \mathbb R$ lồi, $L$-trơn và đạt cực tiểu toàn cục $f^* = f(x^*)$ tại $x^* \in \mathbb R^n$. Chạy hướng giảm gradient $x_{k+1} = x_k - \eta\nabla f(x_k)$ với tốc độ học cố định $0 \lt \eta \le \frac{1}{L}$. Khi đó với mọi $k \ge 1$:
+
+$$
+f(x_k) - f^* \le \frac{\lVert x_0 - x^*\rVert_2^2}{2\eta k} .
+$$
+
+Đặc biệt, với $\eta = \frac{1}{L}$, ta có $f(x_k) - f^* \le \dfrac{L\lVert x_0 - x^*\rVert_2^2}{2k}$.
+
+</DinhLy>
+
+*Chứng minh.* Vì $f$ lồi khả vi, tiêu chuẩn bậc nhất tại $x_t$ cho $f(x^*) \ge f(x_t) + \nabla f(x_t)^T(x^* - x_t)$, tức
+
+$$
+f(x_t) - f^* \le \nabla f(x_t)^T(x_t - x^*) .
+$$
+
+Kết hợp với bất đẳng thức một bước từ bổ đề hướng giảm ($0 \lt \eta \le \frac{1}{L}$):
+
+$$
+f(x_{t+1}) - f^* \le f(x_t) - f^* - \frac{\eta}{2}\lVert \nabla f(x_t)\rVert_2^2 \le \nabla f(x_t)^T(x_t - x^*) - \frac{\eta}{2}\lVert \nabla f(x_t)\rVert_2^2 .
+$$
+
+Mặt khác, khai triển $\lVert x_{t+1} - x^*\rVert_2^2 = \lVert x_t - x^* - \eta\nabla f(x_t)\rVert_2^2 = \lVert x_t - x^*\rVert_2^2 - 2\eta\nabla f(x_t)^T(x_t - x^*) + \eta^2\lVert \nabla f(x_t)\rVert_2^2$, suy ra
+
+$$
+\nabla f(x_t)^T(x_t - x^*) - \frac{\eta}{2}\lVert \nabla f(x_t)\rVert_2^2 = \frac{1}{2\eta}\Big(\lVert x_t - x^*\rVert_2^2 - \lVert x_{t+1} - x^*\rVert_2^2\Big) .
+$$
+
+Do đó với mọi $t \ge 0$, $f(x_{t+1}) - f^* \le \frac{1}{2\eta}\big(\lVert x_t - x^*\rVert_2^2 - \lVert x_{t+1} - x^*\rVert_2^2\big)$. Cộng dồn từ $t = 0$ tới $k - 1$, các số hạng ở vế phải rút gọn từng cặp:
+
+$$
+\sum_{t=0}^{k-1} \big(f(x_{t+1}) - f^*\big) \le \frac{1}{2\eta}\Big(\lVert x_0 - x^*\rVert_2^2 - \lVert x_k - x^*\rVert_2^2\Big) \le \frac{\lVert x_0 - x^*\rVert_2^2}{2\eta} .
+$$
+
+Vì $f(x_{t+1}) \le f(x_t)$ với mọi $t$ nên $f(x_k) - f^* \le f(x_{t+1}) - f^*$ với mọi $0 \le t \le k - 1$. Thay vào vế trái ta được $k\big(f(x_k) - f^*\big) \le \dfrac{\lVert x_0 - x^*\rVert_2^2}{2\eta}$, chia cho $k$ là xong. $\square$
+
+Ý nghĩa: để đạt $f(x_k) - f^* \le \varepsilon$, cần $O(1/\varepsilon)$ bước lặp. Nếu muốn sai số giảm $10$ lần, phải chạy thêm gấp $10$ lần số bước.
+
+### Hội tụ tuyến tính khi lồi mạnh
+
+Khi hàm mất mát **$\mu$-lồi mạnh** (như khi thêm chính quy hoá L2), tốc độ hội tụ nhảy vọt từ $O(1/k)$ lên tốc độ mũ $O(c^k)$, trong tối ưu gọi là **hội tụ tuyến tính** (sai số trên thang logarit giảm tuyến tính theo $k$).
+
+<DinhLy tieu_de="hội tụ tuyến tính cho hàm μ-lồi mạnh và L-trơn">
+
+Giả sử $f: \mathbb R^n \to \mathbb R$ là $\mu$-lồi mạnh và $L$-trơn ($0 \lt \mu \le L$), với cực tiểu toàn cục duy nhất $x^*$. Đặt $\kappa = \frac{L}{\mu}$ (**số điều kiện** của $f$). Khi chạy hướng giảm gradient với $0 \lt \eta \le \frac{1}{L}$, ta có với mọi $k \ge 0$:
+
+$$
+\lVert x_k - x^*\rVert_2^2 \le (1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2, \qquad f(x_k) - f^* \le \frac{L}{2}(1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2 .
+$$
+
+Đặc biệt, với $\eta = \frac{1}{L}$ thì hệ số co là $1 - \frac{\mu}{L} = 1 - \frac{1}{\kappa}$, nên để đạt $f(x_k) - f^* \le \varepsilon$ chỉ cần $k = O\!\left(\kappa \ln\frac{1}{\varepsilon}\right)$ bước.
+
+</DinhLy>
+
+*Chứng minh.* Trước hết, áp dụng bổ đề hướng giảm tại điểm $x$ với bước $y = x - \frac{1}{L}\nabla f(x)$:
+
+$$
+f^* \le f\!\left(x - \frac{1}{L}\nabla f(x)\right) \le f(x) - \frac{1}{2L}\lVert \nabla f(x)\rVert_2^2 \implies f(x) - f^* \ge \frac{1}{2L}\lVert \nabla f(x)\rVert_2^2 .
+$$
+
+Bây giờ, tại bước thứ $t$, tính $\mu$-lồi mạnh của $f$ cho:
+
+$$
+f^* \ge f(x_t) + \nabla f(x_t)^T(x^* - x_t) + \frac{\mu}{2}\lVert x_t - x^*\rVert_2^2 \implies \nabla f(x_t)^T(x_t - x^*) \ge f(x_t) - f^* + \frac{\mu}{2}\lVert x_t - x^*\rVert_2^2 .
+$$
+
+Khai triển $\lVert x_{t+1} - x^*\rVert_2^2$ và thay hai đánh giá trên vào (với $\eta \le \frac{1}{L}$, nên $\frac{1}{L} - \eta \ge 0$):
+
+$$
+\begin{aligned}
+\lVert x_{t+1} - x^*\rVert_2^2 &= \lVert x_t - x^*\rVert_2^2 - 2\eta\nabla f(x_t)^T(x_t - x^*) + \eta^2\lVert \nabla f(x_t)\rVert_2^2 \\
+&\le (1 - \eta\mu)\lVert x_t - x^*\rVert_2^2 - 2\eta\big(f(x_t) - f^*\big) + \eta^2\lVert \nabla f(x_t)\rVert_2^2 \\
+&\le (1 - \eta\mu)\lVert x_t - x^*\rVert_2^2 - \eta\left(\frac{1}{L} - \eta\right)\lVert \nabla f(x_t)\rVert_2^2 \le (1 - \eta\mu)\lVert x_t - x^*\rVert_2^2 .
+\end{aligned}
+$$
+
+Quy nạp theo $t$ thu được $\lVert x_k - x^*\rVert_2^2 \le (1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2$. Cuối cùng, áp dụng bổ đề hướng giảm tại $x^*$ (nơi $\nabla f(x^*) = 0$) cho $f(x_k) - f^* \le \frac{L}{2}\lVert x_k - x^*\rVert_2^2 \le \frac{L}{2}(1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2$. $\square$
+
+Liên hệ với Đại số tuyến tính (<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" />): với hàm bậc hai $f(x) = \frac{1}{2}x^T H x - b^T x + c$, ta có $\mu = \lambda_{\min}(H)$ và $L = \lambda_{\max}(H)$, nên định nghĩa $\kappa = L/\mu$ mở rộng trực tiếp số điều kiện của ma trận đối xứng xác định dương sang mọi hàm lồi mạnh.
+
+### Chọn bước, quán tính và SGD
+
+<CacBuoc>
+
+<Buoc>
+
+**Tìm bước quay lui (Armijo backtracking line search).** Khi chưa biết hằng số $L$, chọn bước khởi đầu $\eta_0 \gt 0$, hệ số co $\beta \in (0; 1)$ (thường $\beta = 0{,}5$) và hằng số $c \in (0; 0{,}5)$ (thường $c = 10^{-4}$). Tại điểm $x_k$, khởi đặt $\eta = \eta_0$ và nhân $\eta \leftarrow \beta \eta$ cho tới khi thoả mãn điều kiện giảm đủ Armijo:
+$$f\big(x_k - \eta\nabla f(x_k)\big) \le f(x_k) - c\,\eta\,\lVert \nabla f(x_k)\rVert_2^2 .$$
+
+</Buoc>
+
+<Buoc>
+
+**Hướng giảm gradient có quán tính (Momentum).** Khi $\kappa = L/\mu$ lớn, quỹ đạo zig-zag dọc hướng dốc và bò chậm dọc thung lũng. Ta giữ thêm vectơ vận tốc $v_k$ ($v_0 = 0$, hệ số $\gamma \in [0; 1)$, thường $\gamma \approx 0{,}9$):
+$$v_{k+1} = \gamma v_k + \nabla f(x_k), \qquad x_{k+1} = x_k - \eta v_{k+1} .$$
+Các thành phần gradient đổi dấu liên tục (hướng dốc) triệt tiêu nhau trong tổng cộng dồn $v_k$, còn các thành phần cùng hướng (dọc đáy thung lũng) cộng hưởng tăng tốc.
+
+</Buoc>
+
+<Buoc>
+
+**Hướng giảm gradient ngẫu nhiên lô nhỏ (Mini-batch SGD).** Trong học máy, hàm mất mát có dạng trung bình trên $n$ mẫu dữ liệu (xem cách lấy gradient ma trận ở <LienKetBai id="toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran" />): $f(w) = \frac{1}{n}\sum_{i=1}^n f_i(w)$. Mỗi bước lấy một tập con ngẫu nhiên đều $B \subset \{1, \dots, n\}$ cỡ $b \ll n$ và cập nhật theo ước lượng
+$$g_B(w_k) = \frac{1}{b}\sum_{i \in B}\nabla f_i(w_k), \qquad w_{k+1} = w_k - \eta_k g_B(w_k) .$$
+
+</Buoc>
+
+</CacBuoc>
+
+<TinhChat tieu_de="gradient lô nhỏ là ước lượng không chệch">
+
+Khi chọn lô $B \subset \{1, \dots, n\}$ cỡ $b$ đều ngẫu nhiên (có hoặc không hoàn lại), ta luôn có $\mathbb E[g_B(w)] = \nabla f(w)$ với mọi $w$.
+
+</TinhChat>
+
+*Chứng minh.* Trong trường hợp chọn không hoàn lại, có tất cả $C_n^b$ lô cỡ $b$ đồng khả năng, và số lô chứa một chỉ số $i$ cố định là $C_{n-1}^{b-1}$. Do đó $\mathbb P(i \in B) = \dfrac{C_{n-1}^{b-1}}{C_n^b} = \dfrac{b}{n}$. Viết $g_B(w) = \frac{1}{b}\sum_{i=1}^n \mathbf 1_{\{i \in B\}} \nabla f_i(w)$ rồi lấy kỳ vọng hai vế:
+
+$$
+\mathbb E[g_B(w)] = \frac{1}{b}\sum_{i=1}^n \mathbb P(i \in B)\,\nabla f_i(w) = \frac{1}{b}\sum_{i=1}^n \frac{b}{n}\nabla f_i(w) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(w) = \nabla f(w) . \quad \square
+$$
+
+## Ví dụ
+
+<ViDu tieu_de="hằng số L-trơn của hồi quy logistic có chính quy hoá">
+
+Cho tập dữ liệu $\{(x_i, y_i)\}_{i=1}^n$ với $x_i \in \mathbb R^p$, $y_i \in \{-1; +1\}$ và hàm mất mát hồi quy logistic L2 ($\lambda \gt 0$):
+
+$$
+f(w) = \frac{1}{n}\sum_{i=1}^n \ln\big(1 + e^{-y_i w^T x_i}\big) + \frac{\lambda}{2}\lVert w\rVert_2^2 .
+$$
+
+Tìm hằng số lồi mạnh $\mu$ và một cận trên cho hằng số $L$-trơn của $f$.
+
+**Lời giải.** Ký hiệu $\sigma(z) = \frac{1}{1 + e^{-z}}$ là hàm sigmoid, có đạo hàm $\sigma'(z) = \sigma(z)(1 - \sigma(z)) \in \left(0; \frac{1}{4}\right]$ (đạt cực đại $\frac{1}{4}$ khi $\sigma(z) = \frac{1}{2}$).
+
+- Gradient: đặt $p_i = \sigma(y_i w^T x_i)$, thì $\nabla f(w) = \frac{1}{n}\sum_{i=1}^n (p_i - 1) y_i x_i + \lambda w$.
+- Ma trận Hesse: vì $y_i^2 = 1$,
+  $$\nabla^2 f(w) = \frac{1}{n}\sum_{i=1}^n p_i(1 - p_i)\, x_i x_i^T + \lambda I_p .$$
+- Với mọi $v \in \mathbb R^p$: $0 \lt p_i(1 - p_i) \le \frac{1}{4}$ kéo theo
+  $$\lambda \lVert v\rVert_2^2 \le v^T \nabla^2 f(w) v \le \frac{1}{4n}\sum_{i=1}^n (x_i^T v)^2 + \lambda \lVert v\rVert_2^2 = v^T\!\left(\frac{1}{4n}X^T X + \lambda I_p\right)v .$$
+- Suy ra $f$ là $\lambda$-lồi mạnh ($\mu = \lambda$) và $L$-trơn với $L = \frac{1}{4n}\lambda_{\max}(X^T X) + \lambda$. Do đó chọn bước cố định $\eta \le 1/L$ luôn đảm bảo hội tụ tuyến tính tới nghiệm duy nhất.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh số bước hội tụ giữa lồi và lồi mạnh">
+
+Một bài toán có hằng số $L = 10$ và điểm xuất phát cách nghiệm $\lVert x_0 - x^*\rVert_2 = 2$. Chạy hướng giảm gradient với $\eta = \frac{1}{L} = 0{,}1$. Ước lượng số bước $k$ đủ để đảm bảo $f(x_k) - f^* \le 10^{-3}$ trong hai trường hợp: (a) chỉ biết $f$ lồi; (b) biết thêm $f$ là $1$-lồi mạnh ($\mu = 1, \kappa = 10$).
+
+**Lời giải.**
+
+- **(a) Theo cận $O(1/k)$:** cần $\dfrac{L\lVert x_0 - x^*\rVert_2^2}{2k} = \dfrac{10 \cdot 4}{2k} = \dfrac{20}{k} \le 10^{-3}$, tức $k \ge 20\,000$ bước.
+- **(b) Theo cận lồi mạnh:** với $\eta = 1/L = 0{,}1$ và $\mu = 1$, hệ số co là $1 - \eta\mu = 0{,}9$. Cần
+  $$\frac{L}{2}(1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2 = 5 \cdot 0{,}9^k \cdot 4 = 20 \cdot 0{,}9^k \le 10^{-3} \iff 0{,}9^k \le 5 \cdot 10^{-5} .$$
+  Lấy logarit hai vế: $k \ge \dfrac{\ln(20\,000)}{-\ln(0{,}9)} \approx \dfrac{9{,}903}{0{,}10536} \approx 93{,}99$, tức chỉ cần **$k = 94$ bước**? Kiểm tra trực tiếp: $20 \cdot 0{,}9^{94} \approx 1{,}0003 \cdot 10^{-3} \gt 10^{-3}$, còn $20 \cdot 0{,}9^{95} \approx 9{,}00 \cdot 10^{-4} \le 10^{-3}$, vậy cần **$k = 95$ bước** (so với $20\,000$ bước!).
+
+</ViDu>
+
+<ViDu tieu_de="tìm bước quay lui Armijo trên hàm không L-trơn toàn cục">
+
+Xét $f(x) = x^4$ (lồi trên $\mathbb R$, nhưng $f''(x) = 12x^2$ không bị chặn nên không $L$-trơn trên toàn $\mathbb R$). Chạy tìm bước quay lui Armijo tại $x_0 = 2$ với bước khởi đầu $\eta_0 = 1$, $\beta = 0{,}5$, $c = 0{,}25$.
+
+**Lời giải.** Tại $x_0 = 2$: $f(2) = 16$, $f'(2) = 4 \cdot 2^3 = 32$. Điều kiện Armijo tại $x_0$ là
+
+$$
+f(2 - 32\eta) \le 16 - 0{,}25 \cdot \eta \cdot 32^2 = 16 - 256\eta .
+$$
+
+Thử lần lượt $\eta = 1; 0{,}5; 0{,}25; \dots$:
+
+- $\eta = 1$: $x = -30$, $f(-30) = 810\,000 \not\le -240$ (loại).
+- $\eta = 0{,}5$: $x = -14$, $f(-14) = 38\,416 \not\le -112$ (loại).
+- $\eta = 0{,}25$: $x = -6$, $f(-6) = 1\,296 \not\le -48$ (loại).
+- $\eta = 0{,}125$: $x = -2$, $f(-2) = 16 \not\le -16$ (loại).
+- $\eta = 0{,}0625$: $x = 0$, $f(0) = 0$ và vế phải $= 16 - 256 \cdot 0{,}0625 = 0$. Vì $0 \le 0$ đúng nên thuật toán dừng quay lui, chọn $\eta = \frac{1}{16}$ và cập nhật $x_1 = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="chuẩn hoá đặc trưng giúp giảm số điều kiện">
+
+Xét hàm mất mát $L(w_1, w_2) = (w_1 - 1)^2 + 100 w_2^2$ (xuất hiện khi đặc trưng thứ hai có thang đo gấp $10$ lần đặc trưng thứ nhất). So sánh số điều kiện $\kappa$ và tốc độ học tối đa trước và sau khi chuẩn hoá biến $u_2 = 10 w_2$.
+
+**Lời giải.**
+
+- **Trước chuẩn hoá:** $\nabla^2 L = \operatorname{diag}(2; 200)$, nên $\mu = 2$, $L = 200$, số điều kiện $\kappa = \frac{200}{2} = 100$. Muốn GD bước cố định hội tụ từ mọi điểm xuất phát, phải giữ $\eta \lt \frac{2}{200} = 0{,}01$. Với bước $\eta = \frac{1}{L} = 0{,}005$, toạ độ $w_1$ mỗi bước chỉ co với hệ số $1 - 2 \cdot 0{,}005 = 0{,}99$ (cần hàng trăm bước mới tới gần $w_1 = 1$).
+- **Sau chuẩn hoá ($u_1 = w_1, u_2 = 10 w_2$):** hàm mất mát trở thành $\tilde L(u_1, u_2) = (u_1 - 1)^2 + u_2^2$, có Hesse $\operatorname{diag}(2; 2)$, $\kappa' = 1$. Với $\eta = 0{,}5 = \frac{1}{L'}$, công thức $u_{k+1} = u_k - 0{,}5(2u_1 - 2;\ 2u_2)$ cho $(1; 0)$ ngay sau **1 bước**!
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm $f(x, y) = \frac{1}{2}(x^2 + 9y^2)$ là $L$-trơn trên $\mathbb R^2$ với hằng số $L$ nhỏ nhất bằng bao nhiêu?
+
+<TracNghiem lua_chon={["9", "1", "10", "4,5"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Tính gradient và ma trận Hesse: $\nabla f(x, y) = (x;\ 9y)$, $\nabla^2 f(x, y) = \begin{pmatrix} 1 & 0 \\ 0 & 9 \end{pmatrix}$.
+
+**Bước 2.** Với mọi $x, y \in \mathbb R^2$, $\lVert \nabla f(y) - \nabla f(x)\rVert_2 = \sqrt{(y_1 - x_1)^2 + 81(y_2 - x_2)^2} \le 9 \lVert y - x\rVert_2$, và dấu bằng xảy ra dọc trục $Oy$. Vậy $L$ nhỏ nhất bằng $\lambda_{\max}(\nabla^2 f) = 9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Khi chạy hướng giảm gradient cho hàm $\mu$-lồi mạnh và $L$-trơn với tốc độ học cố định $\eta = \frac{1}{L}$, khoảng cách bình phương $\lVert x_k - x^*\rVert_2^2$ giảm mỗi bước ít nhất theo nhân tử co nào?
+
+<TracNghiem lua_chon={["1 − μ/L", "1 − L/μ", "1/(1 + μk)", "1 − 2μ/L"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý hội tụ cho hàm $\mu$-lồi mạnh và $L$-trơn, với $0 \lt \eta \le \frac{1}{L}$, ta có $\lVert x_{k+1} - x^*\rVert_2^2 \le (1 - \eta\mu)\lVert x_k - x^*\rVert_2^2$.
+
+**Bước 2.** Thay $\eta = \frac{1}{L}$ thu được nhân tử co $1 - \frac{\mu}{L} = 1 - \frac{1}{\kappa}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho hàm bậc hai $f(x, y) = 4x^2 + 2xy + 4y^2 - 6x$. Tính ngưỡng tốc độ học $\eta_0 = \frac{2}{L}$ lớn nhất (trong đó $L = \lambda_{\max}(\nabla^2 f)$) để hướng giảm gradient bước cố định hội tụ với mọi điểm xuất phát.
+
+<DapSo gia_tri="1/5" />
+
+<LoiGiai>
+
+**Bước 1.** Tính gradient $\nabla f(x, y) = (8x + 2y - 6;\ 2x + 8y)$ và ma trận Hesse $H = \begin{pmatrix} 8 & 2 \\ 2 & 8 \end{pmatrix}$.
+
+**Bước 2.** Tìm trị riêng của $H$: $\det(H - \lambda I) = (8 - \lambda)^2 - 4 = 0 \implies \lambda = 8 \pm 2$, tức $\mu = 6$ và $L = 10$.
+
+**Bước 3.** Ngưỡng hội tụ là $\eta_0 = \frac{2}{L} = \frac{2}{10} = \frac{1}{5} = 0{,}2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Xét hàm một biến $f(x) = \frac{1}{2}x^2 + \ln(1 + e^x)$ trên $\mathbb R$. Tìm hằng số $L$-trơn nhỏ nhất của $f$ (tức $\sup_{x \in \mathbb R} f''(x)$).
+
+<DapSo gia_tri="5/4" />
+
+<LoiGiai>
+
+**Bước 1.** Tính đạo hàm cấp một và cấp hai:
+$$f'(x) = x + \sigma(x), \qquad f''(x) = 1 + \sigma(x)\big(1 - \sigma(x)\big), \qquad \sigma(x) = \frac{1}{1 + e^{-x}} .$$
+
+**Bước 2.** Vì $\sigma(x) \in (0; 1)$ nhận mọi giá trị trong $(0; 1)$, biểu thức $t(1 - t)$ đạt giá trị lớn nhất bằng $\frac{1}{4}$ tại $t = \frac{1}{2}$ (ứng với $x = 0$) và tiến tới $0$ khi $|x| \to \infty$.
+
+**Bước 3.** Suy ra $1 \lt f''(x) \le 1 + \frac{1}{4} = \frac{5}{4}$. Vậy $f$ là $1$-lồi mạnh và $\frac{5}{4}$-trơn với hằng số nhỏ nhất $L = \frac{5}{4} = 1{,}25$ (và $\kappa = \frac{5}{4}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Cho hàm lồi $4$-trơn $f$ đạt cực tiểu tại $x^*$ với khoảng cách ban đầu $\lVert x_0 - x^*\rVert_2 = 2$. Khi chạy hướng giảm gradient với $\eta = \frac{1}{4}$, theo cận lý thuyết $f(x_k) - f^* \le \dfrac{\lVert x_0 - x^*\rVert_2^2}{2\eta k}$, cần ít nhất bao nhiêu bước $k$ để chắc chắn $f(x_k) - f^* \le 0{,}02$?
+
+<DapSo gia_tri="400" />
+
+<LoiGiai>
+
+**Bước 1.** Thay $\lVert x_0 - x^*\rVert_2 = 2$ và $\eta = \frac{1}{4}$ vào vế phải của cận hội tụ:
+$$\frac{\lVert x_0 - x^*\rVert_2^2}{2\eta k} = \frac{4}{2 \cdot \frac{1}{4} \cdot k} = \frac{8}{k} .$$
+
+**Bước 2.** Giải bất phương trình $\frac{8}{k} \le 0{,}02 \iff k \ge \frac{8}{0{,}02} = 400$.
+
+**Kiểm tra.** Tại $k = 400$, cận bằng $\frac{8}{400} = 0{,}02$; tại $k = 399$, cận là $\frac{8}{399} \gt 0{,}02$. Vậy cần ít nhất $400$ bước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Thực hiện một bước tìm kiếm quay lui Armijo cho hàm $f(x) = \frac{1}{2}x^2 + \frac{1}{4}x^4$ tại $x_0 = 2$ với bước khởi đầu $\eta_0 = 1$, hệ số thu nhỏ $\beta = \frac{1}{2}$ và tham số $c = \frac{1}{4}$. Điều kiện chấp nhận là $f\big(x_0 - \eta f'(x_0)\big) \le f(x_0) - c\,\eta\,\big[f'(x_0)\big]^2$. Bước $\eta$ đầu tiên được chấp nhận bằng bao nhiêu?
+
+<DapSo gia_tri="1/8" />
+
+<LoiGiai>
+
+**Bước 1.** Tính $f(2) = \frac{1}{2}(4) + \frac{1}{4}(16) = 6$, $f'(x) = x + x^3 \implies f'(2) = 10$, $[f'(2)]^2 = 100$. Điều kiện Armijo trở thành
+$$f(2 - 10\eta) \le 6 - 25\eta .$$
+
+**Bước 2.** Thử lần lượt $\eta = 1;\ \frac{1}{2};\ \frac{1}{4};\ \frac{1}{8}$:
+- $\eta = 1$: $x = -8$, $f(-8) = 32 + 1024 = 1056 \not\le -19$ (loại).
+- $\eta = \frac{1}{2}$: $x = -3$, $f(-3) = 4{,}5 + 20{,}25 = 24{,}75 \not\le -6{,}5$ (loại).
+- $\eta = \frac{1}{4}$: $x = -0{,}5$, $f(-0{,}5) = \frac{1}{8} + \frac{1}{64} = 0{,}140625 \not\le 6 - 6{,}25 = -0{,}25$ (loại).
+- $\eta = \frac{1}{8}$: $x = \frac{3}{4}$, $f\!\left(\frac{3}{4}\right) = \frac{9}{32} + \frac{81}{1024} = \frac{369}{1024} \approx 0{,}3604 \le 6 - \frac{25}{8} = 2{,}875$ (chấp nhận).
+
+**Kết luận.** Bước đầu tiên được chấp nhận là $\eta = \frac{1}{8} = 0{,}125$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Cho $f: \mathbb R^n \to \mathbb R$ là hàm $L$-trơn (không nhất thiết lồi) và bị chặn dưới bởi $f_{\inf}$. Chứng minh khi chạy hướng giảm gradient với bước cố định $\eta = \frac{1}{L}$:
+
+$$
+\min_{0 \le t \lt k}\lVert \nabla f(x_t)\rVert_2^2 \le \frac{2L\big(f(x_0) - f_{\inf}\big)}{k} .
+$$
+
+Giải thích vì sao kết quả này chỉ đảm bảo tiến gần tới **điểm dừng**, không đảm bảo tới **cực tiểu toàn cục**.
+
+<LoiGiai>
+
+**Bước 1.** Theo bổ đề hướng giảm với $\eta = \frac{1}{L}$, tại mọi bước $t \ge 0$:
+$$f(x_{t+1}) \le f(x_t) - \frac{1}{2L}\lVert \nabla f(x_t)\rVert_2^2 \implies \lVert \nabla f(x_t)\rVert_2^2 \le 2L\big(f(x_t) - f(x_{t+1})\big) .$$
+
+**Bước 2.** Cộng dồn từ $t = 0$ đến $k - 1$ (tổng rút gọn từng cặp) và dùng $f(x_k) \ge f_{\inf}$:
+$$\sum_{t=0}^{k-1}\lVert \nabla f(x_t)\rVert_2^2 \le 2L\big(f(x_0) - f(x_k)\big) \le 2L\big(f(x_0) - f_{\inf}\big) .$$
+
+**Bước 3.** Vì giá trị nhỏ nhất của $k$ số không âm không vượt quá trung bình cộng của chúng:
+$$\min_{0 \le t \lt k}\lVert \nabla f(x_t)\rVert_2^2 \le \frac{1}{k}\sum_{t=0}^{k-1}\lVert \nabla f(x_t)\rVert_2^2 \le \frac{2L\big(f(x_0) - f_{\inf}\big)}{k} .$$
+
+**Ý nghĩa.** Khi $k \to \infty$, vế phải tiến tới $0$, nên dãy lặp chắc chắn đi qua những điểm có $\lVert \nabla f\rVert_2$ nhỏ tuỳ ý (tiến gần điểm dừng). Tuy nhiên với hàm không lồi, điểm dừng có thể là cực tiểu địa phương hoặc điểm yên ngựa, chứ không nhất thiết là cực tiểu toàn cục.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Xét hàm tổng hữu hạn $f(w) = \frac{1}{n}\sum_{i=1}^n f_i(w)$, với giả thiết phương sai gradient từng mẫu bị chặn: $\mathbb E\big[\lVert \nabla f_I(w) - \nabla f(w)\rVert_2^2\big] \le \sigma^2$ khi chọn đều $I \in \{1, \dots, n\}$. Dùng lô nhỏ $B = (I_1, \dots, I_b)$ gồm $b$ chỉ số lấy độc lập có hoàn lại, đặt $g_B(w) = \frac{1}{b}\sum_{j=1}^b \nabla f_{I_j}(w)$.
+
+1. Chứng minh $\mathbb E\big[\lVert g_B(w) - \nabla f(w)\rVert_2^2\big] \le \dfrac{\sigma^2}{b}$.
+2. Khi $f$ là $L$-trơn và cập nhật $w_{k+1} = w_k - \eta g_{B_k}(w_k)$ với $\eta \le \frac{1}{L}$, chứng minh
+   $$\mathbb E\big[f(w_{k+1}) \mid w_k\big] \le f(w_k) - \frac{\eta}{2}\lVert \nabla f(w_k)\rVert_2^2 + \frac{L\eta^2 \sigma^2}{2b} ,$$
+   và giải thích tác dụng của cỡ lô $b$ cũng như việc giảm dần tốc độ học $\eta_k$.
+
+<LoiGiai>
+
+**Bước 1 (giảm phương sai $b$ lần).** Đặt $Z_j = \nabla f_{I_j}(w) - \nabla f(w)$. Vì $I_1, \dots, I_b$ độc lập và $\mathbb E[Z_j] = 0$, nên với $j \ne m$ ta có $\mathbb E[Z_j^T Z_m] = \mathbb E[Z_j]^T \mathbb E[Z_m] = 0$. Do đó
+$$\mathbb E\big[\lVert g_B(w) - \nabla f(w)\rVert_2^2\big] = \frac{1}{b^2}\mathbb E\!\left[\left\lVert \sum_{j=1}^b Z_j\right\rVert_2^2\right] = \frac{1}{b^2}\sum_{j=1}^b \mathbb E\big[\lVert Z_j\rVert_2^2\big] \le \frac{b\sigma^2}{b^2} = \frac{\sigma^2}{b} .$$
+
+**Bước 2 (bổ đề hướng giảm có điều kiện cho SGD).** Áp dụng bổ đề hướng giảm của hàm $L$-trơn từ $w_k$ tới $w_{k+1} = w_k - \eta g_{B_k}(w_k)$:
+$$f(w_{k+1}) \le f(w_k) - \eta \nabla f(w_k)^T g_{B_k}(w_k) + \frac{L\eta^2}{2}\lVert g_{B_k}(w_k)\rVert_2^2 .$$
+Lấy kỳ vọng có điều kiện theo $B_k$ (cố định $w_k$): vì $\mathbb E[g_{B_k}(w_k) \mid w_k] = \nabla f(w_k)$, ta tách phương sai
+$$\mathbb E\big[\lVert g_{B_k}\rVert_2^2 \mid w_k\big] = \lVert \nabla f(w_k)\rVert_2^2 + \mathbb E\big[\lVert g_{B_k} - \nabla f(w_k)\rVert_2^2 \mid w_k\big] \le \lVert \nabla f(w_k)\rVert_2^2 + \frac{\sigma^2}{b} .$$
+Thay vào và dùng $\eta \le \frac{1}{L}$ (nên $-\eta + \frac{L\eta^2}{2} \le -\frac{\eta}{2}$):
+$$\mathbb E\big[f(w_{k+1}) \mid w_k\big] \le f(w_k) - \frac{\eta}{2}\lVert \nabla f(w_k)\rVert_2^2 + \frac{L\eta^2 \sigma^2}{2b} .$$
+
+**Ý nghĩa.** Số hạng nhiễu $\frac{L\eta^2\sigma^2}{2b}$ không tự biến mất nếu $\eta$ cố định: khi tới gần $w^*$ ($\nabla f$ nhỏ), $w_k$ sẽ dao động mãi trong một quả cầu quanh $w^*$ có bán kính tỉ lệ với $\eta\sigma^2/b$. Tăng $b$ làm giảm nhiễu nhưng tăng chi phí tính; muốn $w_k \to w^*$ chính xác, cần lịch giảm tốc độ học thoả $\sum \eta_k = \infty$ và $\sum \eta_k^2 \lt \infty$ (như $\eta_k = c/k$ hoặc $c/\sqrt{k}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chọn η quá lớn vì nhầm 1/L với 2/L hoặc ước lượng thiếu L">
+
+Với hàm lồi $L$-trơn bất kỳ, bước an toàn chắc chắn làm $f$ giảm là $0 \lt \eta \le \frac{1}{L}$ (mở rộng tối đa với hàm bậc hai tới $\frac{2}{L}$). Nếu chỉ tính $L$ trên dữ liệu đã chuẩn hoá nhưng quên cập nhật khi thêm đặc trưng mới có thang đo lớn, $L$ tăng vọt mà $\eta$ giữ nguyên sẽ làm thuật toán phân kỳ chỉ sau vài bước.
+
+</SaiLam>
+
+<SaiLam tieu_de="giữ tốc độ học cố định cho SGD mà mong hội tụ về đúng nghiệm">
+
+Với hướng giảm gradient đầy đủ (toàn bộ dữ liệu), $\nabla f(x^*) = 0$ nên bước $-\eta\nabla f$ tự thu nhỏ về $0$ khi gần đích. Với SGD lô nhỏ, từng gradient mẫu $\nabla f_i(w^*)$ nói chung **khác $0$** (chỉ có trung bình của chúng bằng $0$). Vì thế nếu giữ $\eta$ cố định, SGD không bao giờ đứng yên tại $w^*$ mà nhảy loanh quanh trong vùng bán kính tỉ lệ với $\eta\sigma^2/b$.
+
+</SaiLam>
+
+<SaiLam tieu_de="tưởng đường mất mát tăng nhẹ ở một bước là lỗi ở SGD hoặc quán tính">
+
+Khác với GD bước cố định với $\eta \le 1/L$ luôn giảm $f(x_k)$ đơn điệu, **GD có quán tính** và **SGD lô nhỏ** đều không đơn điệu: quán tính có thể vọt nhẹ qua đáy một hai bước do tích luỹ vận tốc, còn SGD có nhiễu ngẫu nhiên từng lô. Quan sát xu hướng chung trên vài chục bước thay vì hoảng hốt vì một bước tăng nhỏ.
+
+</SaiLam>
