@@ -1,0 +1,400 @@
+---
+mo_ta: Định lý Weierstrass về dãy đơn điệu bị chặn, số e, dãy truy hồi và điểm bất động, dãy con và định lý Bolzano–Weierstrass, dãy Cauchy và tiêu chuẩn Cauchy.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương II, §3 Dãy đơn điệu (tr. 51–55), §4 Dãy con (tr. 56–62)"
+cap_nhat: 2026-12-06
+---
+
+import MangNhen from '../../../../components/mon/giai-tich-1/MangNhen.astro';
+
+## Trực giác
+
+Định nghĩa ε–N đòi hỏi biết **trước** giới hạn $L$. Nhưng nhiều dãy quan trọng ta không biết giới hạn
+là gì, chẳng hạn $\left(1 + \tfrac1n\right)^n$, hay dãy các ước lượng do một thuật toán lặp sinh ra.
+Bài này cho các công cụ để khẳng định "dãy hội tụ" mà **không cần biết trước giới hạn**:
+
+- **Đơn điệu + bị chặn ⇒ hội tụ.** Một dãy cứ tăng mãi nhưng không vượt qua một trần nhà thì phải
+  "dồn" lại sát một điểm: điểm đó chính là cận trên đúng của tập giá trị. Đây là lý do số thực "không có
+  lỗ hổng".
+- **Dãy truy hồi** $a_{n+1} = g(a_n)$: nếu hội tụ về $L$ và $g$ liên tục thì $L = g(L)$, tức $L$ là
+  **điểm bất động** của $g$. Mọi thuật toán lặp (gradient descent, Newton, PageRank) đều sống dựa trên ý này.
+- **Tiêu chuẩn Cauchy**: dãy hội tụ khi và chỉ khi các số hạng ở xa **sát nhau** dần, một điều kiện chỉ
+  nói về chính dãy, không nhắc tới $L$.
+
+## Minh hoạ tương tác
+
+Biểu đồ mạng nhện cho dãy truy hồi $x_{n+1} = g(x_n)$: từ $x_n$ trên trục hoành đi thẳng lên đồ thị
+$g$ (được $x_{n+1}$), rồi đi ngang sang đường $y = x$ để đặt $x_{n+1}$ về trục hoành, và lặp lại.
+
+- Tăng số bước và quan sát dãy tiến về giao điểm của $y = g(x)$ với $y = x$.
+- Với $\sqrt{2 + x}$: kéo $x_0$ sang hai phía của điểm bất động $2$; khi nào dãy tăng, khi nào giảm?
+- Với $\cos x$: mạng nhện xoắn ốc, dãy không đơn điệu nhưng vẫn hội tụ.
+
+<MangNhen preset="can-2" />
+
+## Định nghĩa
+
+<DinhLy tieu_de="Weierstrass về dãy đơn điệu">
+
+- Dãy tăng và bị chặn trên thì hội tụ, và $\lim a_n = \sup\{a_n \mid n \in \mathbb{N}\}$.
+- Dãy giảm và bị chặn dưới thì hội tụ, và $\lim a_n = \inf\{a_n \mid n \in \mathbb{N}\}$.
+
+</DinhLy>
+
+**Chứng minh** (dãy tăng). Đặt $s = \sup\{a_n\}$, tồn tại theo tiên đề cận trên đúng. Cho $\varepsilon > 0$.
+Theo đặc trưng ε của sup có $N$ với $a_N > s - \varepsilon$. Dãy tăng nên với mọi $n \ge N$:
+$s - \varepsilon < a_N \le a_n \le s$, tức $|a_n - s| < \varepsilon$. Vậy $a_n \to s$.
+
+<DinhLy tieu_de="số e">
+
+Dãy $e_n = \left(1 + \dfrac1n\right)^n$ tăng ngặt và bị chặn trên bởi $3$, nên hội tụ. Giới hạn của nó
+được ký hiệu là $e$:
+$$e = \lim_{n \to \infty}\left(1 + \frac1n\right)^n \approx 2{,}718\,281\,828.$$
+Tổng quát hơn: nếu $x_n \to +\infty$ hoặc $x_n \to -\infty$ thì $\left(1 + \dfrac1{x_n}\right)^{x_n} \to e$
+(sẽ chứng minh ở chương 3 với giới hạn hàm số).
+
+</DinhLy>
+
+*Phác thảo chứng minh chặn trên.* Theo nhị thức Newton,
+$e_n = \sum_{k=0}^{n} C_n^k \dfrac{1}{n^k}$ và $C_n^k\dfrac{1}{n^k} = \dfrac{1}{k!}\cdot\dfrac{n(n-1)\cdots(n-k+1)}{n^k} \le \dfrac{1}{k!}$, nên
+$e_n \le 1 + 1 + \tfrac1{2!} + \dots + \tfrac1{n!} \le 1 + 1 + \tfrac12 + \tfrac1{2^2} + \dots + \tfrac{1}{2^{n-1}} < 3$.
+Tính tăng chứng minh bằng bất đẳng thức Cauchy (AM–GM) cho $n + 1$ số $1, 1 + \tfrac1n, \dots, 1 + \tfrac1n$.
+
+<DinhNghia tieu_de="dãy con">
+
+Cho dãy $(a_n)$ và dãy chỉ số tăng ngặt $n_1 < n_2 < n_3 < \dots$ trong $\mathbb{N}$. Dãy
+$(a_{n_k})_{k \ge 1}$ gọi là một **dãy con** của $(a_n)$. Ví dụ: $(a_{2k})$ các số hạng chỉ số chẵn,
+$(a_{2k-1})$ các số hạng chỉ số lẻ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="dãy con và giới hạn">
+
+1. Nếu $a_n \to L$ thì **mọi** dãy con của $(a_n)$ cũng tiến về $L$.
+2. Hệ quả: nếu có hai dãy con tiến về hai giới hạn khác nhau (hoặc một dãy con phân kỳ) thì $(a_n)$
+   phân kỳ.
+3. Nếu $a_{2k} \to L$ và $a_{2k-1} \to L$ thì $a_n \to L$.
+
+</DinhLy>
+
+<DinhLy tieu_de="Bolzano–Weierstrass">
+
+Mọi dãy số thực bị chặn đều có một dãy con hội tụ.
+
+</DinhLy>
+
+<DinhNghia tieu_de="dãy Cauchy">
+
+Dãy $(a_n)$ là **dãy Cauchy** (dãy cơ bản) nếu
+$$\forall \varepsilon > 0,\ \exists N \in \mathbb{N}:\ \forall m, n \ge N,\quad |a_m - a_n| < \varepsilon.$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiêu chuẩn Cauchy">
+
+Một dãy số thực hội tụ khi và chỉ khi nó là dãy Cauchy.
+
+</DinhLy>
+
+<TinhChat tieu_de="cách tìm giới hạn của dãy truy hồi aₙ₊₁ = g(aₙ)">
+
+1. Chứng minh dãy **đơn điệu** và **bị chặn** (thường bằng quy nạp), suy ra dãy hội tụ về một $L$.
+2. Qua giới hạn hai vế (khi $g$ liên tục): $L = g(L)$. Giải phương trình.
+3. Nếu có nhiều nghiệm, loại nghiệm sai nhờ các chặn đã chứng minh ở bước 1.
+
+Bước 1 không được bỏ: phương trình $L = g(L)$ chỉ đúng **nếu** dãy hội tụ.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="dãy truy hồi căn">
+
+Cho $a_1 = 1$, $a_{n+1} = \sqrt{2 + a_n}$. Tìm $\lim a_n$.
+
+**Lời giải.**
+
+1. Ở bài *Dãy số đơn điệu và dãy bị chặn* ta đã chứng minh $(a_n)$ tăng ngặt và $0 < a_n < 2$.
+   Theo Weierstrass, $a_n \to L$ với $1 \le L \le 2$.
+2. Qua giới hạn $a_{n+1} = \sqrt{2 + a_n}$ (hàm căn liên tục): $L = \sqrt{2 + L}$, nên $L^2 - L - 2 = 0$,
+   $L = 2$ hoặc $L = -1$.
+3. $L \ge 1$ nên $L = 2$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng 1^∞ quy về số e">
+
+Tính $\lim_{n\to\infty}\left(1 + \dfrac{1}{n}\right)^{3n}$ và $\lim_{n\to\infty}\left(\dfrac{n}{n+1}\right)^n$.
+
+**Lời giải.**
+
+1. $\left(1 + \tfrac1n\right)^{3n} = \left[\left(1 + \tfrac1n\right)^n\right]^3 \to e^3$ (giới hạn của tích ba dãy hội tụ).
+2. $\left(\dfrac{n}{n+1}\right)^n = \dfrac{1}{\left(1 + \frac1n\right)^n} \to \dfrac1e$ (quy tắc thương, $e \ne 0$).
+
+</ViDu>
+
+<ViDu tieu_de="dùng dãy con chứng minh phân kỳ">
+
+Chứng minh $a_n = \cos\dfrac{n\pi}{3}$ phân kỳ.
+
+**Lời giải.** Dãy con $n = 6k$: $a_{6k} = \cos 2k\pi = 1 \to 1$. Dãy con $n = 6k + 3$:
+$a_{6k+3} = \cos(2k\pi + \pi) = -1 \to -1$. Hai dãy con có giới hạn khác nhau, nên $(a_n)$ phân kỳ.
+
+</ViDu>
+
+<ViDu tieu_de="tiêu chuẩn Cauchy chứng minh phân kỳ">
+
+Chứng minh $H_n = 1 + \dfrac12 + \dots + \dfrac1n$ không phải dãy Cauchy, do đó phân kỳ.
+
+**Lời giải.** Với mọi $n$:
+$$H_{2n} - H_n = \frac{1}{n+1} + \dots + \frac{1}{2n} \ge n \cdot \frac{1}{2n} = \frac12.$$
+Lấy $\varepsilon = \tfrac12$: với mọi $N$, chọn $n = N$, $m = 2N$ thì $m, n \ge N$ nhưng $|H_m - H_n| \ge \tfrac12$.
+Vậy $(H_n)$ không là dãy Cauchy, nên phân kỳ (dù $H_{n+1} - H_n = \tfrac{1}{n+1} \to 0$).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{n\to\infty}\left(1 + \frac1n\right)^{n + 3}$.
+
+<DapSo gia_tri="e" />
+
+<LoiGiai>
+
+**Bước 1.** Tách: $\left(1 + \tfrac1n\right)^{n+3} = \left(1 + \tfrac1n\right)^n \cdot \left(1 + \tfrac1n\right)^3$.
+
+**Bước 2.** Thừa số đầu $\to e$; thừa số sau $\to 1^3 = 1$ (luỹ thừa cố định của dãy hội tụ).
+
+**Kết luận.** Giới hạn bằng $e \cdot 1 = e$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Dãy $a_n = 1 - \dfrac{1}{2^n}$ có hội tụ không? Giải thích bằng định lý Weierstrass và tìm giới hạn.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (tăng).** $a_{n+1} - a_n = \dfrac{1}{2^n} - \dfrac{1}{2^{n+1}} = \dfrac{1}{2^{n+1}} > 0$.
+
+**Bước 2 (bị chặn trên).** $a_n < 1$ với mọi $n$.
+
+**Bước 3.** Theo Weierstrass, dãy hội tụ. Vì $\left(\tfrac12\right)^n \to 0$ nên $a_n \to 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{n\to\infty}\left(1 + \frac2n\right)^n$.
+
+<DapSo gia_tri="e^2" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $x_n = \dfrac n2 \to +\infty$. Khi đó $\left(1 + \tfrac2n\right)^n = \left[\left(1 + \dfrac{1}{x_n}\right)^{x_n}\right]^2$.
+
+**Bước 2.** Theo dạng tổng quát của định lý số e, $\left(1 + \tfrac1{x_n}\right)^{x_n} \to e$.
+
+**Kết luận.** Giới hạn bằng $e^2 \approx 7{,}389$. (Kiểm số: $n = 1000$ cho $\left(1{,}002\right)^{1000} \approx 7{,}374$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $a_1 = 1$, $a_{n+1} = \sqrt{6 + a_n}$. Biết dãy tăng và bị chặn trên bởi $3$ (bài tập của bài trước).
+Tìm $\lim a_n$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Theo Weierstrass, dãy hội tụ về $L$ với $1 \le L \le 3$.
+
+**Bước 2.** Qua giới hạn: $L = \sqrt{6 + L} \Rightarrow L^2 - L - 6 = 0 \Rightarrow (L - 3)(L + 2) = 0$.
+
+**Bước 3.** $L \ge 1$ nên loại $L = -2$. Vậy $\lim a_n = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh dãy $a_n = (-1)^n\dfrac{n}{n + 1}$ phân kỳ.
+
+<LoiGiai>
+
+**Bước 1.** Dãy con chỉ số chẵn: $a_{2k} = \dfrac{2k}{2k + 1} \to 1$.
+
+**Bước 2.** Dãy con chỉ số lẻ: $a_{2k-1} = -\dfrac{2k - 1}{2k} \to -1$.
+
+**Bước 3.** Hai dãy con có giới hạn khác nhau. Nếu $(a_n)$ hội tụ về $L$ thì mọi dãy con phải tiến về
+$L$, tức $L = 1$ và $L = -1$, vô lý. Vậy dãy phân kỳ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $a_1 = \dfrac32$, $a_{n+1} = \dfrac{a_n^2 + 2}{3}$. Chứng minh dãy hội tụ và tìm giới hạn.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (điểm bất động).** $L = \dfrac{L^2 + 2}{3} \iff L^2 - 3L + 2 = 0 \iff L \in \{1, 2\}$.
+Chưa biết dãy về đâu, nên phải chứng minh hội tụ trước.
+
+**Bước 2 (chặn, quy nạp): $1 < a_n < 2$.** Đúng với $a_1 = 1{,}5$. Nếu $1 < a_n < 2$ thì
+$1 < a_n^2 < 4$, nên $1 = \tfrac{1 + 2}{3} < a_{n+1} < \tfrac{4 + 2}{3} = 2$.
+
+**Bước 3 (giảm).** $a_{n+1} - a_n = \dfrac{a_n^2 - 3a_n + 2}{3} = \dfrac{(a_n - 1)(a_n - 2)}{3} < 0$ vì
+$a_n - 1 > 0$, $a_n - 2 < 0$.
+
+**Bước 4.** Dãy giảm, bị chặn dưới bởi $1$: hội tụ về $L$ với $1 \le L \le a_1 = 1{,}5$. Trong $\{1, 2\}$
+chỉ có $L = 1$ thoả mãn.
+
+**Kết luận.** $\lim a_n = 1$. (Kiểm số: $a_2 \approx 1{,}4167$, $a_3 \approx 1{,}3356$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh: nếu $a_{2k} \to L$ và $a_{2k-1} \to L$ (khi $k \to \infty$) thì $a_n \to L$.
+
+<LoiGiai>
+
+**Bước 1.** Cho $\varepsilon > 0$. Có $K_1$ sao cho $|a_{2k} - L| < \varepsilon$ khi $k \ge K_1$, và
+$K_2$ sao cho $|a_{2k-1} - L| < \varepsilon$ khi $k \ge K_2$.
+
+**Bước 2.** Đặt $N = 2\max(K_1, K_2)$. Lấy $n \ge N$.
+- Nếu $n = 2k$ chẵn: $2k \ge N$ nên $k \ge \max(K_1, K_2) \ge K_1$, do đó $|a_n - L| < \varepsilon$.
+- Nếu $n = 2k - 1$ lẻ: $2k - 1 \ge N$ nên $k > \max(K_1, K_2) \ge K_2$, do đó $|a_n - L| < \varepsilon$.
+
+**Kết luận.** $|a_n - L| < \varepsilon$ với mọi $n \ge N$, tức $a_n \to L$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\lim_{n\to\infty}\left(\frac{n + 2}{n - 1}\right)^{n}$.
+
+<DapSo gia_tri="e^3" />
+
+<LoiGiai>
+
+**Bước 1 (đưa về dạng $1 + \tfrac1{x_n}$).** $\dfrac{n + 2}{n - 1} = 1 + \dfrac{3}{n - 1}$. Đặt $x_n = \dfrac{n - 1}{3} \to +\infty$
+(với $n \ge 2$).
+
+**Bước 2.** $\left(1 + \dfrac{3}{n-1}\right)^n = \left[\left(1 + \dfrac1{x_n}\right)^{x_n}\right]^{\frac{3n}{n-1}}$.
+
+**Bước 3.** Cơ số $\to e$, số mũ $\dfrac{3n}{n - 1} \to 3$. Vì $(b_n)^{c_n} = e^{c_n\ln b_n}$ và $\ln$, $\exp$
+liên tục: giới hạn bằng $e^{3\ln e} = e^3$.
+
+Kiểm số: $n = 10^4$ cho $\approx 20{,}08$, còn $e^3 \approx 20{,}086$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $x_1 = 2$, $x_{n+1} = \dfrac{x_n}{2} + \dfrac{1}{x_n}$. Chứng minh $x_n \to \sqrt2$.
+
+<LoiGiai>
+
+**Bước 1 (dương).** Quy nạp: $x_1 > 0$; nếu $x_n > 0$ thì $x_{n+1} > 0$.
+
+**Bước 2 (chặn dưới bởi $\sqrt2$).** Theo bất đẳng thức Cauchy (AM–GM) cho hai số dương
+$\tfrac{x_n}{2}$ và $\tfrac{1}{x_n}$: $x_{n+1} \ge 2\sqrt{\tfrac{x_n}{2}\cdot\tfrac1{x_n}} = \sqrt2$. Vậy
+$x_n \ge \sqrt2$ với mọi $n \ge 2$, và $x_1 = 2 > \sqrt2$.
+
+**Bước 3 (giảm).** $x_{n+1} - x_n = \dfrac1{x_n} - \dfrac{x_n}{2} = \dfrac{2 - x_n^2}{2x_n} \le 0$ vì $x_n \ge \sqrt2$.
+
+**Bước 4.** Dãy giảm, bị chặn dưới: hội tụ về $L \ge \sqrt2 > 0$. Qua giới hạn: $L = \dfrac L2 + \dfrac1L$,
+tức $L^2 = 2$, nên $L = \sqrt2$.
+
+Đây là phương pháp Newton tìm $\sqrt2$: $x_2 = 1{,}5$, $x_3 \approx 1{,}416\,67$, $x_4 \approx 1{,}414\,216$; số chữ số
+đúng gần như tăng gấp đôi sau mỗi bước.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $a_n = \displaystyle\sum_{k=1}^{n}\frac{\sin k}{2^k}$. Chứng minh $(a_n)$ là dãy Cauchy, do đó hội tụ.
+
+<LoiGiai>
+
+**Bước 1.** Với $m > n$:
+$$|a_m - a_n| = \left|\sum_{k=n+1}^{m}\frac{\sin k}{2^k}\right| \le \sum_{k=n+1}^{m}\frac{1}{2^k} < \frac{1}{2^{n+1}}\left(1 + \frac12 + \frac14 + \dots\right) = \frac{1}{2^n}.$$
+
+**Bước 2.** Cho $\varepsilon > 0$, chọn $N$ với $\dfrac{1}{2^N} < \varepsilon$ (có vì $\tfrac{1}{2^N} \le \tfrac1N$ và Archimedes).
+
+**Bước 3.** Với $m > n \ge N$: $|a_m - a_n| < \dfrac1{2^n} \le \dfrac1{2^N} < \varepsilon$ (trường hợp $m = n$ hiển nhiên).
+
+**Kết luận.** $(a_n)$ là dãy Cauchy nên hội tụ, dù dãy không đơn điệu ($\sin k$ đổi dấu) và ta không biết
+giới hạn là bao nhiêu.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="giải L = g(L) mà chưa chứng minh hội tụ">
+
+Với $a_1 = 1$, $a_{n+1} = 2a_n$, giải $L = 2L$ được $L = 0$, nhưng dãy $1, 2, 4, 8, \dots$ tiến ra $+\infty$.
+Phương trình điểm bất động chỉ dùng được **sau khi** biết dãy hội tụ.
+
+</SaiLam>
+
+<SaiLam tieu_de="1^∞ = 1">
+
+$\left(1 + \tfrac1n\right)^n$ có cơ số $\to 1$ nhưng giới hạn là $e$. Không được "cho $n \to \infty$ trong
+cơ số trước rồi mới xét số mũ".
+
+</SaiLam>
+
+<SaiLam tieu_de="aₙ₊₁ − aₙ → 0 thì dãy hội tụ">
+
+Sai: $H_{n+1} - H_n = \tfrac{1}{n+1} \to 0$ nhưng $(H_n)$ tiến ra $+\infty$. Điều kiện Cauchy đòi
+$|a_m - a_n|$ nhỏ cho **mọi** $m, n \ge N$, không chỉ hai số hạng liên tiếp.
+
+</SaiLam>
+
+<SaiLam tieu_de="bị chặn thì hội tụ">
+
+Bolzano–Weierstrass chỉ cho một **dãy con** hội tụ. Dãy $(-1)^n$ bị chặn nhưng phân kỳ; nó có hai dãy
+con hội tụ về $1$ và $-1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn nghiệm sai của phương trình điểm bất động">
+
+Bài 6 có hai nghiệm $L = 1$ và $L = 2$. Phải dùng các chặn đã chứng minh (ở đây $L \le 1{,}5$) để chọn,
+không chọn tuỳ tiện nghiệm "đẹp" hơn.
+
+</SaiLam>
