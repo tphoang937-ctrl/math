@@ -71,7 +71,7 @@ describe('Trực giao hoá', () => {
       [2, 1, -2],
       [2, -2, 1],
     ].map((h) => h.map((x) => x / 3));
-    const x = [0, 1, 2].map((j) => Q.reduce((s, h, i) => s + h[j]! * 3, 0));
+    const x = [0, 1, 2].map((j) => Q.reduce((s, h) => s + h[j]! * 3, 0));
     expect(x.map((t) => Math.round(t * 1e9) / 1e9)).toEqual([5, 1, 1]);
   });
   it('ví dụ QR: r₂₂ = √6/2', () => {
