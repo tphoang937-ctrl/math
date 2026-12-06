@@ -32,4 +32,11 @@ describe('bốn cách lấy k phần tử từ n phần tử', () => {
     expect(formulaLatex(5, 3, { ordered: true, replace: false })).toContain('A_{5}^{3}');
     expect(formulaLatex(5, 3, { ordered: false, replace: true })).toContain('C_{7}^{3}');
   });
+  it('không hoàn lại mà k > n: công thức ghi bằng 0, không viết giai thừa của số âm', () => {
+    for (const ordered of [true, false]) {
+      const tex = formulaLatex(4, 6, { ordered, replace: false });
+      expect(tex).toMatch(/= 0/);
+      expect(tex).not.toContain('(4-6)');
+    }
+  });
 });
