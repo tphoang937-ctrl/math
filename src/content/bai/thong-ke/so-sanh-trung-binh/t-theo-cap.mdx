@@ -1,0 +1,332 @@
+---
+mo_ta: So sánh hai trung bình theo cặp (Paired-Samples T Test) – dữ liệu trước/sau trên cùng đối tượng, đưa về kiểm định một mẫu cho các hiệu; đọc và tự tính bảng Paired Samples Statistics, Correlations, Test.
+thoi_luong: 70
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương V, §1 So sánh hai giá trị trung bình (trường hợp mẫu cặp), tr. 130–147"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 06 So sánh hai trung bình theo cặp Paired-Samples T Test; Bài thực hành / Bài 07 So sánh trung bình theo cặp"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Phần kiểm định trị trung bình của hai mẫu phụ thuộc (Paired-Samples T-test)"
+cap_nhat: 2026-12-06
+---
+
+import CapTruocSau from '../../../../components/tuong-tac/thong-ke/CapTruocSau.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Muốn biết một quy trình mới có làm khách hài lòng hơn không, ta cho **cùng một nhóm khách** chấm điểm trước và sau khi cải tiến. Mỗi khách cho một **cặp** số. Khách khó tính chấm thấp cả hai lần, khách dễ tính chấm cao cả hai lần; sự khác biệt giữa các khách này rất lớn nhưng không liên quan tới câu hỏi.
+
+Mẹo: lấy **hiệu** $d = \text{trước} - \text{sau}$ của từng khách. Phần "tính khí" của khách triệt tiêu, chỉ còn tác động của cải tiến cộng nhiễu. Câu hỏi "hai trung bình có bằng nhau không" trở thành "trung bình của các hiệu có bằng 0 không": đúng là kiểm định $t$ một mẫu, áp cho cột $d$.
+
+Vì loại bỏ được khác biệt giữa các đối tượng, kiểm định cặp thường **mạnh hơn nhiều** so với coi hai cột là hai mẫu độc lập.
+
+## Minh hoạ tương tác
+
+**Cặp và tương quan.** Mỗi đoạn là một khách (điểm trước nối điểm sau), số liệu mặc định: 36 khách, trước $7{,}25 \pm 0{,}996$, sau $8{,}25 \pm 1{,}317$. Kéo hệ số tương quan $r$ từ 0 lên 0,9: các đoạn song song hơn, $S_d$ giảm và $t$ của kiểm định cặp tăng; còn $t$ khi coi nhầm là hai mẫu độc lập thì đứng yên.
+
+<CapTruocSau client:visible n={36} m1={7.25} s1={0.996} m2={8.25} s2={1.317} r={0.45} nhan1="Trước cải tiến" nhan2="Sau cải tiến" />
+
+**Đọc bảng Paired-Samples T Test.** 59 sinh viên chấm điểm quy trình cũ và mới (thang 1–10). Bấm từng ô để xem ý nghĩa và phép thay số; để ý ô Std. Deviation của hiệu được suy từ hai độ lệch chuẩn và hệ số tương quan.
+
+<BangSPSS client:visible mau="paired-t" so_lieu={{ ten1: 'Quy trình cũ', ten2: 'Quy trình mới', n: 59, m1: 7.29, s1: 1.035, m2: 8.19, s2: 1.332, r: 0.323, dbar: -0.898 }} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="mẫu cặp (mẫu phụ thuộc)">
+
+Hai mẫu $(x_1, \dots, x_n)$ và $(y_1, \dots, y_n)$ là **mẫu cặp** nếu $x_i$ và $y_i$ được đo trên **cùng một đối tượng** (trước/sau, hai mắt của một người, hai phương pháp trên cùng mẫu vật) hoặc trên hai đối tượng được ghép cặp có chủ đích. Hai mẫu cặp luôn cùng cỡ $n$; $n$ là **số cặp**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="kiểm định t theo cặp">
+
+Đặt $d_i = x_i - y_i$, $\mu_d = \mu_X - \mu_Y$. Giả sử hiệu $D$ có phân phối chuẩn (hoặc $n \ge 30$). Với
+
+$$
+\bar d = \frac1n\sum d_i, \qquad S_d = \sqrt{\frac{1}{n-1}\sum (d_i - \bar d)^2},
+$$
+
+khi $H_0: \mu_d = 0$ đúng thì
+
+$$
+T = \frac{\bar d}{S_d/\sqrt n} \sim t(n - 1).
+$$
+
+Miền bác bỏ và p-value như kiểm định $t$ một mẫu. Khoảng tin cậy $1 - \alpha$ cho $\mu_d$: $\bar d \pm t_{\alpha/2;\,n-1}\, S_d/\sqrt n$.
+
+</DinhLy>
+
+<TinhChat tieu_de="độ lệch chuẩn của hiệu">
+
+$$
+S_d^2 = S_X^2 + S_Y^2 - 2\,r\,S_X S_Y,
+$$
+
+với $r$ là hệ số tương quan mẫu giữa hai lần đo. Vì vậy:
+
+- Chỉ có bảng Paired Samples Statistics (hai trung bình, hai độ lệch chuẩn) thì **không** tính được $S_d$, $t$, Sig.; cần thêm $r$ (bảng Correlations) hoặc dữ liệu gốc.
+- $r > 0$ (thường gặp) làm $S_d$ nhỏ hơn $\sqrt{S_X^2 + S_Y^2}$, kiểm định cặp mạnh hơn.
+
+</TinhChat>
+
+<LuuY tieu_de="chiều của hiệu trong SPSS">
+
+SPSS lấy hiệu theo thứ tự biến trong Pair: "Trước − Sau". Nếu sau lớn hơn trước thì Mean, $t$ và hai đầu khoảng tin cậy đều **âm**. Kiểm định một phía phải viết $H_1$ theo đúng chiều đó, ví dụ "sau cao hơn trước" là $\mu_d < 0$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Tính tay từ dữ liệu gốc">
+
+Cân nặng (kg) của 8 người trước và sau 6 tuần ăn kiêng:
+
+| Người | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Trước | 72,5 | 80,1 | 68,4 | 91,2 | 77,0 | 85,3 | 70,8 | 79,6 |
+| Sau | 70,9 | 78,4 | 68,9 | 88,0 | 75,2 | 84,1 | 69,5 | 77,3 |
+
+Giả sử độ giảm cân có phân phối chuẩn. Ở mức 5%, chế độ ăn có làm **giảm** cân không?
+
+**Bước 1.** $d = \text{Trước} - \text{Sau}$: $1{,}6;\ 1{,}7;\ -0{,}5;\ 3{,}2;\ 1{,}8;\ 1{,}2;\ 1{,}3;\ 2{,}3$. $H_0: \mu_d = 0$; $H_1: \mu_d > 0$.
+
+**Bước 2.** $\bar d = 12{,}6/8 = 1{,}575$; $\sum (d_i - \bar d)^2 = 7{,}755$, $S_d = \sqrt{7{,}755/7} = 1{,}0525$; $\mathrm{SE} = 1{,}0525/\sqrt 8 = 0{,}3721$.
+
+**Bước 3.** $t = 1{,}575/0{,}3721 = 4{,}232$, df $= 7$. $t_{0{,}05;\,7} = 1{,}895 < 4{,}232$; p-value một phía $= 0{,}0019$.
+
+**Bước 4.** Bác bỏ $H_0$: ở mức 5%, chế độ ăn làm giảm cân, trung bình khoảng 1,6 kg mỗi người.
+
+</ViDu>
+
+<ViDu tieu_de="2. Cùng dữ liệu, nếu coi nhầm là hai mẫu độc lập">
+
+Với dữ liệu ví dụ 1: trung bình trước $78{,}11$ ($S = 7{,}65$), sau $76{,}54$ ($S = 6{,}91$). Kiểm định hai mẫu độc lập cho $t = 0{,}432$, p-value $= 0{,}67$: **không** thấy khác biệt.
+
+**Giải thích.** Cân nặng giữa các người chênh nhau tới 20 kg, che khuất mức giảm 1,6 kg. Hai lần cân của cùng người tương quan rất cao ($r = 0{,}9947$), nên
+
+$$
+S_d = \sqrt{7{,}65^2 + 6{,}91^2 - 2\cdot 0{,}9947\cdot 7{,}65\cdot 6{,}91} \approx 1{,}05,
+$$
+
+nhỏ hơn hẳn độ phân tán của từng cột. Chọn sai kiểm định có thể đảo ngược kết luận.
+
+</ViDu>
+
+<ViDu tieu_de="3. Đọc trọn bộ bảng SPSS">
+
+Bảng ở minh hoạ thứ hai (59 sinh viên): Statistics: cũ $7{,}29$ ($1{,}035$; SE $.135$), mới $8{,}19$ ($1{,}332$; SE $.173$); Correlations: $r = .323$, Sig. $.013$; Test: Mean $-.898$, Std. Deviation $1{,}398$, SE $.182$, CI $(-1{,}263;\ -0{,}534)$, $t = -4{,}935$, df $58$, Sig. $.000$. Điểm của quy trình mới có cao hơn quy trình cũ không, mức 5%?
+
+**Nguồn gốc.** $\mathrm{SE}$ từng biến $= S/\sqrt{59}$: $1{,}035/7{,}681 = 0{,}135$; $S_d = \sqrt{1{,}035^2 + 1{,}332^2 - 2\cdot 0{,}323\cdot 1{,}035\cdot 1{,}332} = 1{,}398$; $\mathrm{SE}_d = 1{,}398/\sqrt{59} = 0{,}182$; $t = -0{,}898/0{,}182 = -4{,}93$; CI $= -0{,}898 \pm 2{,}002\cdot 0{,}182$. (Bảng dựng lại ở minh hoạ in $t = -4{,}933$ vì dùng các số đã làm tròn; bảng gốc tính từ dữ liệu chưa làm tròn in $-4{,}935$.)
+
+**Bước 1.** $d = \text{Cũ} - \text{Mới}$. "Mới cao hơn": $H_0: \mu_d = 0$; $H_1: \mu_d < 0$.
+
+**Bước 2.** $n = 59$ cặp, dùng kiểm định $t$ theo cặp.
+
+**Bước 3.** $t < 0$ đúng chiều $H_1$; $p_1 = \text{Sig.}/2 < 0{,}0005/2$.
+
+**Bước 4.** Bác bỏ $H_0$: điểm đánh giá quy trình mới cao hơn, trung bình khoảng 0,9 điểm (từ 0,53 tới 1,26). Lưu ý dòng Correlations: Sig. $.013$ là kiểm định "$r = 0$", **không** phải kết luận về hai trung bình.
+
+</ViDu>
+
+<ViDu tieu_de="4. Chỉ có bảng Statistics">
+
+Một đề chỉ cho: trước $7{,}20$ ($S = 1{,}067$), sau $8{,}03$ ($S = 1{,}441$), $N = 40$, và cho biết thêm Sig. (2-tailed) $= .000$. Những gì suy ra được?
+
+**Bước 1.** $\bar d = 7{,}20 - 8{,}03 = -0{,}83$; df $= 39$; SE từng biến $1{,}067/\sqrt{40} = 0{,}169$ và $1{,}441/\sqrt{40} = 0{,}228$.
+
+**Bước 2.** $S_d$, $\mathrm{SE}_d$, $t$, khoảng tin cậy: **không** tính được vì thiếu $r$.
+
+**Bước 3.** Vẫn kết luận được nhờ Sig. đề cho: $p < 0{,}0005 < 0{,}05$, bác bỏ $H_0: \mu_d = 0$; mức hài lòng thay đổi, theo hướng tăng (trung bình sau lớn hơn).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Paired-Samples T Test trên 25 người, mỗi người đo hai lần. Bậc tự do bằng bao nhiêu?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm định cặp là kiểm định $t$ một mẫu trên $n$ hiệu; $n$ là số cặp, không phải $2n$.
+
+**Bước 2.** df $= n - 1 = 25 - 1 = 24$. (Dùng nhầm $2n - 2 = 48$ là lẫn với hai mẫu độc lập.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tình huống nào phải dùng kiểm định $t$ theo cặp?
+
+<TracNghiem lua_chon={["So sánh điểm trung bình của lớp A và lớp B", "So sánh huyết áp của cùng 30 bệnh nhân trước và sau khi dùng thuốc", "So sánh năng suất của giống lúa A trên 18 thửa và giống B trên 20 thửa khác", "So sánh thời gian chờ ở ca sáng và ca chiều"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Dữ liệu cặp: hai giá trị đo trên cùng một đối tượng.
+
+**Bước 2.** Chỉ phương án thứ hai đo hai lần trên cùng 30 bệnh nhân. Các phương án còn lại là hai nhóm đối tượng khác nhau (mẫu độc lập), cỡ có thể khác nhau.
+
+**Kết luận.** Phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+16 cặp có $\bar d = -1{,}2$, $S_d = 2{,}4$. Tính $t$.
+
+<DapSo gia_tri="-2" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{SE}_d = S_d/\sqrt n = 2{,}4/4 = 0{,}6$.
+
+**Bước 2.** $t = \bar d/\mathrm{SE}_d = -1{,}2/0{,}6 = -2$, df $= 15$.
+
+**Bước 3.** Hai phía: $\lvert -2\rvert < t_{0{,}025;\,15} = 2{,}131$, chưa bác bỏ $H_0$ ở mức 5%; một phía ($H_1: \mu_d < 0$): $-2 < -1{,}753$, bác bỏ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Bảng Paired Samples Test với cặp "Quy trình cũ − Quy trình mới" có $t = -4{,}935$, Sig. (2-tailed) $= .000$. Câu hỏi: "quy trình mới có được đánh giá **cao hơn** không" (mức 5%). Phát biểu đúng:
+
+<TracNghiem lua_chon={["H₁: μ_d > 0, không bác bỏ vì t âm", "H₁: μ_d < 0, p-value một phía < 0,0005, bác bỏ H₀", "H₁: μ_d ≠ 0, p = 0, chắc chắn quy trình mới tốt hơn", "Không kết luận được vì Sig. là hai phía"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $d = \text{Cũ} - \text{Mới}$; "mới cao hơn" tức $\mu_{\text{cũ}} < \mu_{\text{mới}}$, $\mu_d < 0$.
+
+**Bước 2.** $t = -4{,}935 < 0$ đúng chiều, $p_1 = \text{Sig.}/2 < 0{,}00025$.
+
+**Bước 3.** Bác bỏ $H_0$. ".000" không có nghĩa $p = 0$ và kiểm định không cho "chắc chắn".
+
+**Kết luận.** Phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Thời gian (giây) hoàn thành một thao tác của 6 nhân viên khi dùng phần mềm cũ và mới:
+
+| Nhân viên | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---:|---:|---:|---:|---:|---:|
+| Cũ | 12 | 15 | 11 | 14 | 13 | 16 |
+| Mới | 14 | 18 | 12 | 17 | 13 | 19 |
+
+Giả sử hiệu có phân phối chuẩn. Tính $t$ cho $d = \text{Cũ} - \text{Mới}$ (3 chữ số thập phân) và kết luận kiểm định hai phía ở mức 5%.
+
+<DapSo gia_tri="-3,873" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $d$: $-2;\ -3;\ -1;\ -3;\ 0;\ -3$. $\bar d = -12/6 = -2$.
+
+**Bước 2.** Độ lệch: $0;\ -1;\ 1;\ -1;\ 2;\ -1$; tổng bình phương $= 8$; $S_d = \sqrt{8/5} = 1{,}2649$; $\mathrm{SE} = 1{,}2649/\sqrt 6 = 0{,}5164$.
+
+**Bước 3.** $t = -2/0{,}5164 = -3{,}873$, df $= 5$; $t_{0{,}025;\,5} = 2{,}571 < 3{,}873$ (p-value $\approx 0{,}012$).
+
+**Bước 4.** Bác bỏ $H_0$: thời gian thao tác khác nhau giữa hai phần mềm; phần mềm mới **chậm hơn** trung bình 2 giây.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Bảng Statistics: $S_{\text{cũ}} = 1{,}035$, $S_{\text{mới}} = 1{,}332$, 59 cặp; bảng Correlations: $r = 0{,}323$. Tính độ lệch chuẩn của hiệu $S_d$ (3 chữ số thập phân), rồi $t$ biết $\bar d = -0{,}898$.
+
+<DapSo gia_tri="1,398" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $S_d^2 = 1{,}035^2 + 1{,}332^2 - 2\cdot 0{,}323\cdot 1{,}035\cdot 1{,}332 = 1{,}0712 + 1{,}7742 - 0{,}8906 = 1{,}9549$.
+
+**Bước 2.** $S_d = \sqrt{1{,}9549} = 1{,}398$, khớp bảng Paired Samples Test.
+
+**Bước 3.** $\mathrm{SE}_d = 1{,}398/\sqrt{59} = 0{,}1820$; $t = -0{,}898/0{,}1820 = -4{,}93$, df $= 58$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Bảng Paired Samples Test (36 cặp) chỉ còn đọc được khoảng tin cậy 95% của hiệu: $(-1{,}420;\ -0{,}580)$. Cho $t_{0{,}025;\,35} = 2{,}030$. Khôi phục $\bar d$, $\mathrm{SE}_d$, $S_d$ và $t$ (2 chữ số thập phân).
+
+<DapSo gia_tri="-4,83" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $\bar d$ là trung điểm: $(-1{,}420 - 0{,}580)/2 = -1{,}000$.
+
+**Bước 2.** Nửa độ rộng $0{,}420 = 2{,}030\cdot \mathrm{SE}_d$, nên $\mathrm{SE}_d = 0{,}2069$.
+
+**Bước 3.** $S_d = \mathrm{SE}_d\sqrt{36} = 1{,}241$; $t = -1/0{,}2069 = -4{,}83$, df $= 35$.
+
+**Bước 4.** Khoảng nằm hẳn dưới 0 nên kiểm định hai phía bác bỏ $H_0$ ở mức 5%.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+10 vận động viên chạy 400 m với giày cũ (trung bình 50 giây, $S = 4$) và giày mới (52,5 giây, $S = 4{,}5$); tương quan giữa hai lần chạy $r = 0{,}85$. Tính $t$ của kiểm định cặp ($d = \text{cũ} - \text{mới}$, 2 chữ số thập phân), so với kiểm định hai mẫu độc lập ($t = -1{,}31$, p-value $= 0{,}21$) và kết luận ở mức 5%.
+
+<DapSo gia_tri="-3,33" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $S_d = \sqrt{4^2 + 4{,}5^2 - 2\cdot 0{,}85\cdot 4\cdot 4{,}5} = \sqrt{36{,}25 - 30{,}6} = \sqrt{5{,}65} = 2{,}377$.
+
+**Bước 2.** $\mathrm{SE}_d = 2{,}377/\sqrt{10} = 0{,}7517$; $t = -2{,}5/0{,}7517 = -3{,}33$, df $= 9$.
+
+**Bước 3.** $\lvert t\rvert > t_{0{,}025;\,9} = 2{,}262$ (p-value $\approx 0{,}009$): bác bỏ $H_0$, giày mới làm chạy chậm hơn trung bình 2,5 giây.
+
+**Bước 4.** Kiểm định độc lập dùng $\sqrt{(16 + 20{,}25)/10} = 1{,}904$ làm sai số chuẩn nên $t$ chỉ $-1{,}31$ và không bác bỏ. Thiết kế cặp đúng thì phải dùng kiểm định cặp; tương quan cao làm nó mạnh hơn nhiều.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng kiểm định hai mẫu độc lập cho dữ liệu trước/sau">
+
+Bỏ qua cặp làm sai số chuẩn quá lớn (ví dụ 2), dễ kết luận "không khác" sai. Cùng đối tượng đo hai lần thì dùng kiểm định cặp.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính S_d từ hai độ lệch chuẩn mà quên hệ số tương quan">
+
+$S_d \ne \sqrt{S_X^2 + S_Y^2}$ và $S_d \ne \lvert S_X - S_Y\rvert$. Thiếu $r$ thì nói rõ là không tính được.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc sai dấu của hiệu">
+
+Mean âm trong "Trước − Sau" nghĩa là sau **lớn hơn**. Viết $H_1$ một phía theo đúng chiều hiệu.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy Sig. của Correlations làm kết luận về trung bình">
+
+Sig. trong bảng Paired Samples Correlations kiểm định $r = 0$. Kết luận về hai trung bình đọc ở bảng Paired Samples Test.
+
+</SaiLam>

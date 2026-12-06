@@ -1,12 +1,15 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { Demo, Tex } from '../core';
-import { bangOneSample, bangBinomial, type KetQuaSpss, type BangSpss } from './lib/spss';
+import { bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, type KetQuaSpss, type BangSpss } from './lib/spss';
 import './thong-ke.css';
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 const MAU: Record<string, (so_lieu: any) => KetQuaSpss> = {
   'one-sample-t': bangOneSample,
   binomial: bangBinomial,
+  'paired-t': bangPaired,
+  'independent-t': bangIndependent,
+  anova: bangAnova,
 };
 
 export interface BangSPSSProps {
@@ -81,7 +84,8 @@ function Bang({ b, chon, mo, an, sang, onChon }: { b: BangSpss; chon: string | n
  * công thức và phép thay số; ô nào không suy ra được từ bảng thì nói rõ.
  */
 export default function BangSPSS({ mau, so_lieu, an = [], tieu_de, hang_sang = {} }: BangSPSSProps) {
-  const kq = MAU[mau]?.(so_lieu);
+  const khoa = JSON.stringify(so_lieu);
+  const kq = useMemo(() => MAU[mau]?.(so_lieu), [mau, khoa]);
   const [chon, setChon] = useState<string | null>(null);
   const [mo, setMo] = useState<Set<string>>(new Set());
   if (!kq) return <p>Chưa có mẫu bảng "{mau}".</p>;
