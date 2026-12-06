@@ -47,9 +47,9 @@ describe('LopitalTiSo', () => {
 describe('BangBienThien', () => {
   it('x³ − 3x trên [−3; 3]: cực đại tại −1, cực tiểu tại 1, điểm uốn tại 0', () => {
     render(<BangBienThien f="x^3 - 3*x" a={-3} b={3} />);
-    expect(screen.getByText(/Cực đại tại x ≈ −1(?![\d,])/)).toBeTruthy();
-    expect(screen.getByText(/Cực tiểu tại x ≈ 1(?![\d,])/)).toBeTruthy();
-    expect(screen.getByText(/Điểm uốn tại x ≈ 0(?![\d,])/)).toBeTruthy();
+    expect(screen.getByText(/Cực đại tại x ≈ −1(?!\d|,\d)/)).toBeTruthy();
+    expect(screen.getByText(/Cực tiểu tại x ≈ 1(?!\d|,\d)/)).toBeTruthy();
+    expect(screen.getByText(/Điểm uốn tại x ≈ 0(?!\d|,\d)/)).toBeTruthy();
   });
 });
 
