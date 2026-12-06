@@ -50,8 +50,8 @@ export default function TruongVecto({ preset = 'quay', presets, diem = [1.5, 0.5
             value={toMau}
             options={[
               { value: 'khong', label: 'Không tô' },
-              { value: 'div', label: 'Theo div F (đậm chính: nguồn, đậm phụ: hút)' },
-              { value: 'rot', label: 'Theo rot F (chính: ngược kim đồng hồ, phụ: cùng chiều)' },
+              { value: 'div', label: 'Theo div F (xanh dương: nguồn, cam: hút)' },
+              { value: 'rot', label: 'Theo rot F (xanh dương: quay ngược chiều kim đồng hồ, cam: cùng chiều)' },
             ]}
             onChange={(s) => setToMau(s as 'khong' | 'div' | 'rot')}
           />
