@@ -1,0 +1,24 @@
+---
+/** Danh sách tài liệu nguồn (từ frontmatter `nguon` của bài, tra trong src/content/nguon/tai-lieu.yaml). */
+import { getEntry } from 'astro:content';
+interface Props {
+  nguon: { tai_lieu: string; vi_tri: string }[];
+}
+const items = await Promise.all(
+  Astro.props.nguon.map(async (n) => ({ ...n, doc: await getEntry('taiLieu', n.tai_lieu) })),
+);
+const missing = items.filter((i) => !i.doc).map((i) => i.tai_lieu);
+if (missing.length) throw new Error(`Nguồn không có trong tai-lieu.yaml: ${missing.join(', ')}`);
+---
+<ul class="nguon">
+  {items.map(({ doc, vi_tri }) => (
+    <li>
+      <span class="ten-tl">{doc!.data.ten}</span>
+      <span class="vi-tri"> – {vi_tri}</span>
+      {doc!.data.lien_ket && <> · <a href={doc!.data.lien_ket} rel="noopener">mở trong Drive</a></>}
+      {doc!.data.trang_thai !== 'da-xac-minh' && (
+        <span class="chua-xac-minh" title="Tên file/vị trí chưa đối chiếu với danh mục Drive"> (chưa xác minh)</span>
+      )}
+    </li>
+  ))}
+</ul>

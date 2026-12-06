@@ -1,0 +1,24 @@
+ten: Giải tích hàm
+ten_ngan: Giải tích hàm
+mo_ta: Không gian định chuẩn, Banach, Hilbert và toán tử tuyến tính bị chặn.
+thu_tu: 9
+nhom: giai-tich
+chuong:
+  - id: khong-gian-dinh-chuan
+    ten: Không gian định chuẩn
+    do_kho: 2
+    bai:
+      - { id: khong-gian-dinh-chuan, ten: Không gian định chuẩn, do_kho: 2, tien_quyet: [giai-tich-thuc/khong-gian-metric/day-du-compact, dai-so-tuyen-tinh/khong-gian-vecto/co-so-so-chieu] }
+      - { id: khong-gian-banach, ten: Không gian Banach, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan] }
+  - id: toan-tu
+    ten: Toán tử tuyến tính bị chặn
+    do_kho: 3
+    bai:
+      - { id: toan-tu-bi-chan, ten: Toán tử tuyến tính bị chặn và chuẩn toán tử, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh] }
+      - { id: ba-nguyen-ly, ten: Ba nguyên lý cơ bản của giải tích hàm, do_kho: 3, tien_quyet: [giai-tich-ham/toan-tu/toan-tu-bi-chan] }
+  - id: khong-gian-hilbert
+    ten: Không gian Hilbert
+    do_kho: 3
+    bai:
+      - { id: khong-gian-hilbert, ten: Không gian Hilbert và phép chiếu trực giao, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa] }
+      - { id: co-so-truc-chuan, ten: Hệ trực chuẩn và chuỗi Fourier, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-hilbert/khong-gian-hilbert, giai-tich-thuc/tich-phan-lebesgue/dinh-ly-hoi-tu] }

@@ -1,0 +1,223 @@
+---
+mo_ta: Dãy số hội tụ – dải ε quanh giới hạn L và chỉ số N kể từ đó mọi số hạng nằm trong dải.
+thoi_luong: 45
+nguon:
+  - tai_lieu: giu-cho-giai-tich-1
+    vi_tri: "Chương Dãy số thực – mục Giới hạn của dãy số (chờ đối chiếu danh mục Drive)"
+cap_nhat: 2026-12-06
+---
+
+## Trực giác
+
+Dãy số $(a_n)$ là một danh sách vô hạn $a_1, a_2, a_3, \dots$. Nói dãy **hội tụ về $L$** nghĩa là: các số hạng *cuối cùng thì* ở sát $L$ và ở đó mãi.
+
+Hình dung một dải hẹp quanh đường thẳng $y = L$, bề rộng $2\varepsilon$. Dù dải hẹp tới đâu, từ một chỉ số $N$ nào đó trở đi **mọi** số hạng đều lọt vào dải. Vài chục, vài nghìn số hạng đầu nằm ngoài cũng không sao; điều quan trọng là đuôi dãy.
+
+## Minh hoạ tương tác
+
+Thu nhỏ $\varepsilon$ và quan sát: $N$ nhỏ nhất (bấm “N nhỏ nhất”) phải tăng lên. Với dãy $(-1)^n$, thử mọi giá trị $L$: khi $\varepsilon \le 1$ không có $N$ nào đạt. Điểm đỏ là số hạng nằm ngoài dải, điểm xanh là số hạng trong dải kể từ $N$.
+
+<GioiHanDaySo preset="dan-dau" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="dãy hội tụ">
+
+Dãy $(a_n)$ **hội tụ** về số thực $L$, viết $\displaystyle\lim_{n\to\infty} a_n = L$ hoặc $a_n \to L$, nếu
+
+$$
+\forall \varepsilon > 0,\ \exists N \in \mathbb{N}:\ \forall n \ge N,\quad |a_n - L| < \varepsilon .
+$$
+
+Dãy không hội tụ (về số thực nào) gọi là **phân kỳ**.
+
+</DinhNghia>
+
+<TinhChat>
+
+1. Giới hạn của dãy hội tụ là **duy nhất**.
+2. Dãy hội tụ thì **bị chặn**.
+3. Nếu $a_n \to a$ và $b_n \to b$ thì $a_n \pm b_n \to a \pm b$, $a_n b_n \to ab$, và $\dfrac{a_n}{b_n} \to \dfrac ab$ khi $b \ne 0$.
+4. (Nguyên lý kẹp) Nếu $a_n \le c_n \le b_n$ với mọi $n$ đủ lớn và $a_n \to L$, $b_n \to L$ thì $c_n \to L$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="dãy dần ra vô cực">
+
+$a_n \to +\infty$ nếu $\forall M > 0\ \exists N:\ \forall n\ge N,\ a_n > M$. Dãy như vậy vẫn là dãy phân kỳ.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="1/n → 0 và cách chọn N">
+
+Cho $\varepsilon > 0$. Ta cần $\left|\frac1n - 0\right| = \frac1n < \varepsilon$, tức $n > \frac1\varepsilon$. Theo tính chất Archimedes có số tự nhiên $N > \frac1\varepsilon$, ví dụ $N = \left\lfloor \frac1\varepsilon\right\rfloor + 1$. Khi $n \ge N$ thì $\frac1n \le \frac1N < \varepsilon$. Vậy $\frac1n \to 0$.
+
+Chẳng hạn $\varepsilon = 0{,}03$: $\frac{1}{0{,}03} \approx 33{,}3$ nên $N = 34$ (thử lại trong minh hoạ với dãy $1/n$).
+
+</ViDu>
+
+<ViDu tieu_de="một giới hạn phân thức">
+
+$a_n = \dfrac{n}{n+1} \to 1$: $|a_n - 1| = \dfrac{1}{n+1} < \varepsilon \iff n > \dfrac1\varepsilon - 1$. Chọn $N$ là số tự nhiên lớn hơn $\frac1\varepsilon - 1$.
+
+</ViDu>
+
+<ViDu tieu_de="(−1)ⁿ phân kỳ">
+
+Giả sử $(-1)^n \to L$. Lấy $\varepsilon = 1$: có $N$ sao cho $|(-1)^n - L| < 1$ với mọi $n \ge N$. Lấy một $n \ge N$ chẵn và một $n \ge N$ lẻ, ta được $|1 - L| < 1$ và $|-1-L| < 1$. Khi đó
+
+$$
+2 = |1 - (-1)| \le |1 - L| + |L + 1| < 1 + 1 = 2,
+$$
+
+mâu thuẫn. Vậy dãy phân kỳ.
+
+</ViDu>
+
+<ViDu tieu_de="nguyên lý kẹp">
+
+$\dfrac{\sin n}{n} \to 0$ vì $-\dfrac1n \le \dfrac{\sin n}{n} \le \dfrac1n$ và hai biên tiến về $0$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{n\to\infty}\frac{3n+1}{n+2}$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Chia cả tử và mẫu cho $n$: $\dfrac{3n+1}{n+2} = \dfrac{3 + \frac1n}{1 + \frac2n}$.
+
+**Bước 2.** Vì $\frac1n \to 0$ và $\frac2n\to0$, theo quy tắc thương: giới hạn bằng $\dfrac{3+0}{1+0} = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $a_n = \dfrac1n$, $L = 0$ và $\varepsilon = 0{,}01$, tìm chỉ số $N$ **nhỏ nhất** sao cho $|a_n - L| < \varepsilon$ với mọi $n \ge N$.
+
+<DapSo gia_tri="101" />
+
+<LoiGiai>
+
+**Bước 1.** $|a_n - 0| = \frac1n < 0{,}01 \iff n > 100$.
+
+**Bước 2.** Số tự nhiên nhỏ nhất lớn hơn $100$ là $101$. Với $n = 100$ thì $\frac1n = 0{,}01$, không nhỏ hơn $\varepsilon$, nên $N = 100$ chưa đạt.
+
+**Kết luận.** $N = 101$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{n\to\infty}\frac{2n^2 - n}{n^2+1}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Chia tử và mẫu cho $n^2$ (luỹ thừa cao nhất của mẫu): $\dfrac{2 - \frac1n}{1 + \frac1{n^2}}$.
+
+**Bước 2.** Cho $n\to\infty$: $\dfrac{2 - 0}{1 + 0} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{n\to\infty}\left(\sqrt{n^2+n} - n\right)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Dạng $\infty - \infty$. Nhân và chia cho biểu thức liên hợp:
+
+$$
+\sqrt{n^2+n} - n = \frac{(n^2+n) - n^2}{\sqrt{n^2+n}+n} = \frac{n}{\sqrt{n^2+n}+n}.
+$$
+
+**Bước 2.** Chia tử và mẫu cho $n$: $\dfrac{1}{\sqrt{1 + \frac1n} + 1}$.
+
+**Bước 3.** Cho $n\to\infty$: $\dfrac{1}{\sqrt1 + 1} = \dfrac12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Chứng minh bằng định nghĩa: $\displaystyle\lim_{n\to\infty}\frac{2n+1}{n+3} = 2$.
+
+<LoiGiai>
+
+**Bước 1.** Tính khoảng cách tới $2$: $\left|\dfrac{2n+1}{n+3} - 2\right| = \left|\dfrac{2n+1-2n-6}{n+3}\right| = \dfrac{5}{n+3}$.
+
+**Bước 2.** Cho $\varepsilon > 0$. Theo tính chất Archimedes, chọn số tự nhiên $N > \dfrac5\varepsilon$.
+
+**Bước 3.** Với mọi $n \ge N$: $\dfrac{5}{n+3} < \dfrac5n \le \dfrac5N < \varepsilon$.
+
+**Kết luận.** Theo định nghĩa, dãy hội tụ về $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung-cao">
+
+Chứng minh: nếu $a_n \to L$ thì $|a_n| \to |L|$. Điều ngược lại có đúng không?
+
+<LoiGiai>
+
+**Bước 1 (bất đẳng thức tam giác ngược).** Với mọi số thực $x, y$: $\big||x| - |y|\big| \le |x - y|$.
+
+**Bước 2.** Cho $\varepsilon > 0$. Vì $a_n \to L$ nên có $N$ để $|a_n - L| < \varepsilon$ với mọi $n\ge N$. Khi đó $\big||a_n| - |L|\big| \le |a_n - L| < \varepsilon$, tức $|a_n| \to |L|$.
+
+**Bước 3 (chiều ngược lại sai).** Dãy $a_n = (-1)^n$ có $|a_n| = 1 \to 1$ nhưng $(a_n)$ phân kỳ (ví dụ ở trên).
+
+**Ghi chú.** Chiều ngược lại đúng trong trường hợp riêng $L = 0$: $|a_n| \to 0 \iff a_n \to 0$, vì $|a_n - 0| = \big||a_n| - 0\big|$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="N phụ thuộc n">
+
+$N$ được chọn theo $\varepsilon$, **trước** khi xét $n$. Viết "chọn $N = n + 1$" là vô nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ vài số hạng đầu gần L">
+
+Hội tụ là tính chất của **đuôi** dãy. Vài trăm số hạng đầu gần $L$ không chứng minh được gì; ngược lại, vài trăm số hạng đầu ở xa $L$ cũng không làm dãy phân kỳ.
+
+</SaiLam>
+
+<SaiLam tieu_de="dãy bị chặn thì hội tụ">
+
+Hội tụ $\Rightarrow$ bị chặn, nhưng bị chặn $\not\Rightarrow$ hội tụ: $(-1)^n$ bị chặn bởi $1$ mà vẫn phân kỳ.
+
+</SaiLam>
+
+<SaiLam tieu_de="1^∞ = 1">
+
+$(1 + \frac1n)^n$ có cơ số tiến về $1$ nhưng giới hạn là $e \approx 2{,}718$, không phải $1$. $1^\infty$ là dạng vô định.
+
+</SaiLam>

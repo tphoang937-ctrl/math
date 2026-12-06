@@ -1,0 +1,102 @@
+---
+# Mẫu bài học. Sao chép thành src/content/bai/<mon>/<chuong>/<bai>.mdx
+# (đường dẫn phải trùng một bài trong src/content/mon/<mon>.yaml; tên bài lấy từ đó).
+mo_ta: Một câu mô tả ngắn nội dung bài (hiện trong thẻ meta và danh sách).
+thoi_luong: 30 # phút, ước lượng
+nguon:
+  - tai_lieu: giu-cho-giai-tich-1 # id trong src/content/nguon/*.yaml
+    vi_tri: "Chương 2, mục 2.1, tr. 35–42"
+cap_nhat: 2026-12-06
+---
+
+{/* Không viết tiêu đề cấp 1: trang tự lấy tên bài từ lộ trình. Bảy mục cấp 2 dưới đây là bắt buộc, đúng thứ tự. */}
+
+## Trực giác
+
+Giải thích ý tưởng bằng lời, hình ảnh đời thường, câu hỏi gợi mở. Chưa cần ký hiệu chặt chẽ.
+
+## Minh hoạ tương tác
+
+Một câu hướng dẫn người học nên kéo/chỉnh gì và quan sát gì.
+
+<DoThiHam bieu_thuc={["x^2"]} diem />
+
+## Định nghĩa
+
+<DinhNghia>
+
+Phát biểu chặt chẽ, ví dụ $\lim_{x\to a} f(x) = L$ nếu ...
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="tên ví dụ">
+
+Đề bài ví dụ và lời giải đầy đủ.
+
+</ViDu>
+
+## Bài tập
+
+{/* Xếp từ dễ tới khó: nhan-biet → thong-hieu → van-dung → van-dung-cao. Mỗi bài có <LoiGiai> đầy đủ từng bước. */}
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Đề bài.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** ...
+
+**Bước 2.** ... Vậy đáp số là $1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="thong-hieu">
+
+Đề bài trắc nghiệm.
+
+<TracNghiem lua_chon={["A", "B", "C", "D"]} dung={0} />
+
+<LoiGiai>
+
+Giải thích vì sao A đúng và các phương án khác sai.
+
+Kết luận: chọn A.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="van-dung">
+
+Bài tự luận / chứng minh (không có ô đáp số: người học tự đánh giá sau khi xem lời giải).
+
+<LoiGiai>
+
+Lời giải từng bước.
+
+Kết luận.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+Các câu thi thật gắn với bài này (tự động lấy từ src/content/cau-thi/).
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam>
+
+Mô tả sai lầm, vì sao sai, cách tránh.
+
+</SaiLam>

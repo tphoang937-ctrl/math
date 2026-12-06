@@ -1,0 +1,20 @@
+---
+/**
+ * Lời giải đầy đủ từng bước, ẩn mặc định, có nút bật/tắt ngay dưới đề bài.
+ * Dùng <details>/<summary> nên hoạt động cả khi không có JavaScript.
+ */
+import SelfAssess from './SelfAssess';
+interface Props {
+  /** ghi chú hiện ở đầu lời giải, ví dụ "Lời giải tự soạn, không phải đáp án chính thức" */
+  ghi_chu?: string;
+}
+const { ghi_chu } = Astro.props;
+---
+<details class="loi-giai">
+  <summary><span class="hien">Hiện lời giải</span><span class="an">Ẩn lời giải</span></summary>
+  <div class="than-loi-giai">
+    {ghi_chu && <p class="ghi-chu-loi-giai">{ghi_chu}</p>}
+    <slot />
+    <SelfAssess client:visible />
+  </div>
+</details>

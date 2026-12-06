@@ -1,0 +1,239 @@
+---
+mo_ta: Tích phân xác định là giới hạn của tổng Riemann – diện tích có dấu dưới đồ thị, xấp xỉ bằng các hình chữ nhật ngày càng mảnh.
+thoi_luong: 50
+nguon:
+  - tai_lieu: giu-cho-giai-tich-1
+    vi_tri: "Chương Tích phân – mục Tích phân xác định (chờ đối chiếu danh mục Drive)"
+cap_nhat: 2026-12-06
+---
+
+## Trực giác
+
+Muốn tính diện tích miền dưới đồ thị $y = f(x)$ trên $[a, b]$, ta cắt $[a,b]$ thành nhiều đoạn nhỏ, trên mỗi đoạn thay miền cong bằng một hình chữ nhật cao $f(\xi_i)$ tại một điểm $\xi_i$ nào đó trong đoạn. Tổng diện tích các hình chữ nhật là một **xấp xỉ**. Chia càng mịn, xấp xỉ càng tốt; giới hạn của các tổng đó là **tích phân**.
+
+Phần đồ thị nằm dưới trục hoành cho hình chữ nhật có "chiều cao âm": tích phân là **diện tích có dấu**.
+
+## Minh hoạ tương tác
+
+Tăng số đoạn chia $n$ (hoặc bấm “Nhân đôi n”) và đổi cách chọn điểm đại diện. Sai số $S_n - I$ co về $0$ với mọi cách chọn. Ví dụ $x^3 - 2x$ có phần âm (tô đỏ) được trừ đi.
+
+<TongRiemann preset="x2" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phân hoạch và tổng Riemann">
+
+Cho $f$ xác định và bị chặn trên $[a, b]$.
+
+- Một **phân hoạch** $P$ của $[a,b]$ là dãy điểm $a = x_0 < x_1 < \dots < x_n = b$. Đặt $\Delta x_i = x_i - x_{i-1}$ và **đường kính** $\lambda(P) = \max_i \Delta x_i$.
+- Chọn điểm $\xi_i \in [x_{i-1}, x_i]$. **Tổng Riemann** là $\displaystyle S(P, \xi) = \sum_{i=1}^{n} f(\xi_i)\,\Delta x_i$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="tích phân xác định">
+
+$f$ **khả tích (Riemann)** trên $[a,b]$ nếu có số $I$ sao cho
+
+$$
+\forall\varepsilon>0,\ \exists\delta>0:\ \lambda(P) < \delta \ \Longrightarrow\ |S(P,\xi) - I| < \varepsilon \ \text{ với mọi cách chọn } \xi_i .
+$$
+
+Khi đó viết $I = \displaystyle\int_a^b f(x)\,dx$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đủ để khả tích">
+
+Hàm **liên tục** trên $[a,b]$ thì khả tích trên $[a,b]$. Hàm bị chặn chỉ có hữu hạn điểm gián đoạn cũng khả tích.
+
+Với $f$ khả tích, có thể tính tích phân bằng giới hạn của tổng Riemann với phân hoạch đều: $\Delta x = \frac{b-a}{n}$, $x_i = a + i\Delta x$,
+
+$$
+\int_a^b f(x)\,dx = \lim_{n\to\infty} \sum_{i=1}^n f(x_i)\,\frac{b-a}{n}.
+$$
+
+</DinhLy>
+
+<TinhChat>
+
+Tuyến tính: $\int_a^b (\alpha f + \beta g) = \alpha\int_a^b f + \beta\int_a^b g$. Cộng tính theo khoảng: $\int_a^b f = \int_a^c f + \int_c^b f$. Đơn điệu: $f \le g$ trên $[a,b]$ thì $\int_a^b f \le \int_a^b g$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="∫₀¹ x dx bằng tổng Riemann">
+
+Phân hoạch đều $n$ đoạn, $\Delta x = \frac1n$, điểm đầu mút phải $\xi_i = \frac in$:
+
+$$
+S_n = \sum_{i=1}^n \frac in\cdot\frac1n = \frac{1}{n^2}\cdot\frac{n(n+1)}{2} = \frac{n+1}{2n} \xrightarrow[n\to\infty]{} \frac12 .
+$$
+
+Khớp với diện tích tam giác vuông cạnh $1$.
+
+</ViDu>
+
+<ViDu tieu_de="∫₀² x² dx">
+
+$\Delta x = \frac2n$, $\xi_i = \frac{2i}{n}$: $S_n = \displaystyle\sum_{i=1}^n \frac{4i^2}{n^2}\cdot\frac2n = \frac{8}{n^3}\cdot\frac{n(n+1)(2n+1)}{6} \to \frac{8\cdot2}{6} = \frac83$.
+
+Trong minh hoạ, với $n = 4$ và đầu mút trái: $S_4 = (0 + 0{,}25 + 1 + 2{,}25)\cdot 0{,}5 = 1{,}75$.
+
+</ViDu>
+
+<ViDu tieu_de="một hàm không khả tích">
+
+Hàm Dirichlet $D(x) = 1$ nếu $x$ hữu tỉ, $0$ nếu $x$ vô tỉ. Trên $[0,1]$, với mọi phân hoạch, chọn tất cả $\xi_i$ hữu tỉ được tổng $1$, chọn tất cả vô tỉ được tổng $0$. Tổng Riemann không dồn về một số nào: $D$ không khả tích Riemann.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\int_0^3 2\,dx$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Với hàm hằng $f(x) = 2$, mọi tổng Riemann đều bằng $\sum 2\,\Delta x_i = 2\sum\Delta x_i = 2(3 - 0)$.
+
+**Bước 2.** Vậy tích phân bằng $6$ – đúng là diện tích hình chữ nhật $3 \times 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính tổng Riemann **trái** với $n = 4$ đoạn đều cho $f(x) = x$ trên $[0, 2]$.
+
+<DapSo gia_tri="1.5" />
+
+<LoiGiai>
+
+**Bước 1.** $\Delta x = \frac{2-0}{4} = 0{,}5$; các đầu mút trái là $0;\ 0{,}5;\ 1;\ 1{,}5$.
+
+**Bước 2.** $S_4 = (0 + 0{,}5 + 1 + 1{,}5)\cdot 0{,}5 = 3\cdot0{,}5 = 1{,}5$.
+
+**Nhận xét.** Giá trị đúng $\int_0^2 x\,dx = 2$; tổng trái nhỏ hơn vì $f$ tăng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính tổng Riemann theo **điểm giữa** với $n = 2$ đoạn đều cho $f(x) = x^2$ trên $[0,2]$.
+
+<DapSo gia_tri="2.5" />
+
+<LoiGiai>
+
+**Bước 1.** $\Delta x = 1$; hai đoạn $[0,1]$ và $[1,2]$ có điểm giữa $0{,}5$ và $1{,}5$.
+
+**Bước 2.** $S_2 = (0{,}5^2 + 1{,}5^2)\cdot 1 = 0{,}25 + 2{,}25 = 2{,}5$.
+
+**Nhận xét.** So với giá trị đúng $\frac83 \approx 2{,}667$, chỉ với 2 hình chữ nhật mà sai số đã khoảng $0{,}17$. Kiểm tra lại trong minh hoạ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng ý nghĩa hình học, tính $\displaystyle\int_{-1}^{1}\sqrt{1-x^2}\,dx$.
+
+<DapSo gia_tri="pi/2" />
+
+<LoiGiai>
+
+**Bước 1.** $y = \sqrt{1-x^2} \ge 0$ tương đương $x^2 + y^2 = 1,\ y \ge 0$: nửa trên của đường tròn bán kính $1$.
+
+**Bước 2.** Hàm không âm nên tích phân là diện tích nửa hình tròn: $\dfrac{\pi\cdot1^2}{2} = \dfrac\pi2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tính $\displaystyle\int_0^1 x^2\,dx$ bằng giới hạn của tổng Riemann phải với phân hoạch đều (dùng $\sum_{i=1}^n i^2 = \frac{n(n+1)(2n+1)}{6}$).
+
+<DapSo gia_tri="1/3" />
+
+<LoiGiai>
+
+**Bước 1.** $\Delta x = \frac1n$, $\xi_i = \frac in$, nên $S_n = \displaystyle\sum_{i=1}^n \frac{i^2}{n^2}\cdot\frac1n = \frac{1}{n^3}\sum_{i=1}^n i^2$.
+
+**Bước 2.** Thay công thức tổng bình phương: $S_n = \dfrac{n(n+1)(2n+1)}{6n^3} = \dfrac{(n+1)(2n+1)}{6n^2}$.
+
+**Bước 3.** Chia tử, mẫu cho $n^2$: $S_n = \dfrac{(1 + \frac1n)(2 + \frac1n)}{6} \to \dfrac{2}{6} = \dfrac13$.
+
+**Kết luận.** $x^2$ liên tục nên khả tích, và $\int_0^1 x^2\,dx = \frac13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\lim_{n\to\infty}\frac{1}{n}\sum_{i=1}^{n}\left(\frac in\right)^3$ (dùng $\sum_{i=1}^n i^3 = \left(\frac{n(n+1)}{2}\right)^2$).
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** Đây là tổng Riemann phải của $f(x) = x^3$ trên $[0,1]$ với $n$ đoạn đều, nên giới hạn là $\int_0^1 x^3\,dx$.
+
+**Bước 2.** Tính trực tiếp: $\dfrac1n\sum_{i=1}^n\dfrac{i^3}{n^3} = \dfrac{1}{n^4}\cdot\dfrac{n^2(n+1)^2}{4} = \dfrac{(n+1)^2}{4n^2}$.
+
+**Bước 3.** Cho $n\to\infty$: $\dfrac{(1 + \frac1n)^2}{4} \to \dfrac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Chứng minh hàm Dirichlet ($D(x) = 1$ nếu $x\in\mathbb{Q}$, $D(x) = 0$ nếu $x\notin\mathbb Q$) không khả tích Riemann trên $[0,1]$.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $D$ khả tích với tích phân $I$. Lấy $\varepsilon = \frac12$: có $\delta>0$ sao cho mọi phân hoạch $\lambda(P)<\delta$ và **mọi** cách chọn $\xi$ đều cho $|S(P,\xi) - I| < \frac12$.
+
+**Bước 2.** Cố định một phân hoạch $P$ với $\lambda(P) < \delta$. Mỗi đoạn $[x_{i-1}, x_i]$ có độ dài dương nên chứa cả số hữu tỉ lẫn số vô tỉ (tính trù mật).
+
+**Bước 3.** Chọn mọi $\xi_i$ hữu tỉ: $S = \sum 1\cdot\Delta x_i = 1$. Chọn mọi $\xi_i$ vô tỉ: $S = 0$.
+
+**Bước 4.** Khi đó $|1 - I| < \frac12$ và $|0 - I| < \frac12$, suy ra $1 = |1 - 0| \le |1 - I| + |I - 0| < 1$, mâu thuẫn. Vậy $D$ không khả tích Riemann.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="tích phân luôn là diện tích">
+
+Tích phân là diện tích **có dấu**: $\int_{-1}^2(x^3 - 2x)\,dx = \frac34$, trong khi diện tích hình học giữa đồ thị và trục hoành lớn hơn (phải tách các khoảng mà hàm âm và lấy trị tuyệt đối).
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ kiểm tra một cách chọn ξ">
+
+Định nghĩa đòi hỏi tổng Riemann dồn về $I$ với **mọi** cách chọn $\xi_i$. Hàm Dirichlet có những cách chọn cho tổng luôn bằng $0$, nhưng vẫn không khả tích.
+
+</SaiLam>
+
+<SaiLam tieu_de="n lớn là đủ, quên đường kính phân hoạch">
+
+Với phân hoạch không đều, cần $\lambda(P) \to 0$ (đoạn dài nhất co lại), không chỉ số đoạn $n \to\infty$.
+
+</SaiLam>

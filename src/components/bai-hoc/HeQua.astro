@@ -1,0 +1,7 @@
+---
+import Hop from './Hop.astro';
+interface Props {
+  tieu_de?: string;
+}
+---
+<Hop loai="he-qua" tieu_de={Astro.props.tieu_de}><slot /></Hop>

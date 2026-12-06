@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { loadCurriculum } from '../../lib/curriculum';
+import { examHref } from '../../lib/url';
+const { subjects } = await loadCurriculum();
+const exams = await getCollection('deThi');
+const questions = await getCollection('cauThi');
+---
+<Base title="Đề thi">
+  <h1>Luyện đề thi</h1>
+  <p>Từng câu của đề thi được gõ lại và gắn vào bài học nó kiểm tra (mục “Thực chiến” trong bài). Ở đây bạn ghép lại thành đề trọn vẹn để luyện có tính giờ. File đề gốc không lưu trong repo; đề thi thuộc về đơn vị ra đề.</p>
+  <table class="bang">
+    <thead><tr><th>Môn</th><th>Số đề</th><th>Số câu</th></tr></thead>
+    <tbody>
+      {subjects.map((s) => {
+        const es = exams.filter((e) => e.data.mon === s.id);
+        const qs = questions.filter((q) => es.some((e) => e.id === q.data.de_thi));
+        return (
+          <tr>
+            <td>{es.length ? <a href={examHref(s.id)}>{s.data.ten}</a> : s.data.ten}</td>
+            <td>{es.length}</td>
+            <td>{qs.length}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</Base>

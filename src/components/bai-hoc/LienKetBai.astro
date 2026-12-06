@@ -1,0 +1,14 @@
+---
+/** Liên kết tới một bài khác theo id; build sẽ lỗi nếu id không tồn tại trong lộ trình. */
+import { loadCurriculum } from '../../lib/curriculum';
+import { lessonHref } from '../../lib/url';
+interface Props {
+  id: string;
+}
+const { id } = Astro.props;
+const { byId } = await loadCurriculum();
+const node = byId.get(id);
+if (!node) throw new Error(`<LienKetBai id="${id}">: không có bài này trong lộ trình`);
+const has = Astro.slots.has('default');
+---
+<a href={lessonHref(id)} class={node.written ? 'lk-bai' : 'lk-bai chua-co'} title={node.written ? node.title : `${node.title} (chưa có nội dung)`}>{has ? <slot /> : node.title}</a>

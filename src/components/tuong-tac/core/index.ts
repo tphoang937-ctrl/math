@@ -1,0 +1,11 @@
+/**
+ * Thư viện thành phần tương tác dùng lại được.
+ * Xem tài liệu: docs/thanh-phan-tuong-tac.md và trang /thanh-phan/ khi chạy web.
+ */
+export { Plot, usePlot, type PlotProps } from './Plot';
+export { FunctionGraph, Point, Segment, Line, HBand, VBand, Polygon, Label, Arrow } from './shapes';
+export { DraggablePoint, clamp } from './DraggablePoint';
+export { Slider, Select, Toggle, NumberInput, Demo } from './controls';
+export { usePlayer, type PlayerState } from './usePlayer';
+export { PlayerControls } from './PlayerControls';
+export { makeScale, niceStep, ticks, type Scale } from './scale';

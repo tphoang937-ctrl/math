@@ -1,0 +1,10 @@
+---
+/** Trắc nghiệm một đáp án. dung: chỉ số phương án đúng, đếm từ 0. */
+import ChoiceCheck from './ChoiceCheck';
+interface Props {
+  lua_chon: string[];
+  dung: number;
+}
+const { lua_chon, dung } = Astro.props;
+---
+<ChoiceCheck client:visible options={lua_chon} correct={dung} />

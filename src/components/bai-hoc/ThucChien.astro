@@ -1,0 +1,24 @@
+---
+/**
+ * Mục "Thực chiến": các câu thi thật đã gắn với bài học này (trường `bai` của câu thi),
+ * xếp từ dễ tới khó. Đặt ngay sau mục "Bài tập" trong MDX: <ThucChien />
+ */
+import { getCollection } from 'astro:content';
+import { MUC_DO } from '../../lib/levels';
+import CauThi from './CauThi.astro';
+interface Props {
+  /** id bài; mặc định lấy từ URL trang bài học */
+  bai?: string;
+}
+const lesson = Astro.props.bai ?? (Astro.params as { id?: string }).id ?? '';
+const list = (await getCollection('cauThi', (c) => c.data.bai.includes(lesson))).sort(
+  (a, b) => MUC_DO.indexOf(a.data.muc) - MUC_DO.indexOf(b.data.muc) || a.id.localeCompare(b.id),
+);
+---
+<div class="thuc-chien">
+  {list.length === 0 ? (
+    <p class="trong">Chưa có câu thi nào được gắn với bài này. Xem quy trình tách đề trong AGENTS.md.</p>
+  ) : (
+    list.map((c) => <CauThi cau={c} />)
+  )}
+</div>

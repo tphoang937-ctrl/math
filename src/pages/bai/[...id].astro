@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getEntry, render } from 'astro:content';
+import { loadCurriculum, neighbours, dependents, type LessonNode } from '../../lib/curriculum';
+import { lessonHref, subjectHref, href } from '../../lib/url';
+import { TEN_DO_KHO, MUC_BAI_HOC } from '../../lib/levels';
+import { mdxComponents } from '../../components/mdx';
+import NguonThamKhao from '../../components/bai-hoc/NguonThamKhao.astro';
+import LessonStatus from '../../components/bai-hoc/LessonStatus';
+import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
+
+export async function getStaticPaths() {
+  const { lessons } = await loadCurriculum();
+  return lessons.map((l) => ({ params: { id: l.id }, props: { lesson: l } }));
+}
+const { lesson } = Astro.props as { lesson: LessonNode };
+const { subjects, byId, lessons } = await loadCurriculum();
+const subject = subjects.find((s) => s.id === lesson.subject)!;
+const { prev, next } = neighbours(subject, lesson.id);
+const entry = lesson.written ? await getEntry('bai', lesson.id) : undefined;
+const rendered = entry ? await render(entry) : undefined;
+const Content = rendered?.Content;
+const prereqs = lesson.prereqs.map((p) => byId.get(p)!).filter(Boolean);
+const after = dependents(lessons, lesson.id);
+---
+<Base title={lesson.title} description={entry?.data.mo_ta}>
+  <p class="vun-banh">
+    <a href={href()}>Lộ trình</a> / <a href={subjectHref(subject.id)}>{subject.data.ten}</a> / {lesson.chapterName}
+  </p>
+  <article>
+    <h1>{lesson.title}</h1>
+    <div class="thong-tin-bai">
+      <span>Độ khó: {TEN_DO_KHO[lesson.level]}</span>
+      {entry && <span>Thời lượng: khoảng {entry.data.thoi_luong} phút</span>}
+      {entry && <span>Cập nhật: {entry.data.cap_nhat.toISOString().slice(0, 10)}</span>}
+      <span data-trang-thai-bai={lesson.id} hidden></span>
+    </div>
+    {prereqs.length > 0 && (
+      <div class="tien-quyet">
+        <strong>Cần học trước:</strong>
+        <ul>
+          {prereqs.map((p) => (
+            <li><a href={lessonHref(p.id)} class={p.written ? 'lk-bai' : 'lk-bai chua-co'}>{p.title}</a>{p.subject !== lesson.subject && <span class="nhan">{p.subjectName}</span>} <span data-trang-thai-bai={p.id} hidden></span></li>
+          ))}
+        </ul>
+      </div>
+    )}
+
+    {Content && entry ? (
+      <>
+        <Content components={mdxComponents} />
+        <h2>Nguồn tham khảo</h2>
+        <NguonThamKhao nguon={entry.data.nguon} />
+        <LessonStatus client:load lessonId={lesson.id} />
+      </>
+    ) : (
+      <div class="khung-rong">
+        <p><strong>Bài này chưa có nội dung.</strong> Đây là khung của lộ trình: vị trí, độ khó và quan hệ tiên quyết đã có; nội dung sẽ được viết theo mẫu bài học.</p>
+        <p>Khi viết, tạo file <code>src/content/bai/{lesson.id}.mdx</code> từ <code>templates/bai-hoc.mdx</code> với các mục:</p>
+        <ol>{MUC_BAI_HOC.map((m) => <li>{m}</li>)}<li>Nguồn tham khảo (tự sinh từ frontmatter)</li></ol>
+      </div>
+    )}
+
+    {after.length > 0 && (
+      <p class="tien-quyet"><strong>Bài này mở đường cho:</strong> {after.map((a, i) => <>{i > 0 && ', '}<a href={lessonHref(a.id)}>{a.title}</a></>)}</p>
+    )}
+    <nav class="dieu-huong-bai" aria-label="Bài trước và bài sau">
+      {prev ? <a href={lessonHref(prev.id)}>← {prev.title}</a> : <span></span>}
+      {next && <a href={lessonHref(next.id)}>{next.title} →</a>}
+    </nav>
+  </article>
+  <TienDoClient />
+</Base>

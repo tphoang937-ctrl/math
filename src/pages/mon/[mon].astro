@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+import DoThiPhuThuoc from '../../components/lo-trinh/DoThiPhuThuoc.astro';
+import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
+import { getCollection } from 'astro:content';
+import { loadCurriculum, type SubjectInfo } from '../../lib/curriculum';
+import { lessonHref, examHref, href } from '../../lib/url';
+import { TEN_DO_KHO } from '../../lib/levels';
+
+export async function getStaticPaths() {
+  const { subjects } = await loadCurriculum();
+  return subjects.map((s) => ({ params: { mon: s.id }, props: { subject: s } }));
+}
+const { subject } = Astro.props as { subject: SubjectInfo };
+const { byId } = await loadCurriculum();
+const ownIds = new Set(subject.lessons.map((l) => l.id));
+const external = new Set(subject.lessons.flatMap((l) => l.prereqs).filter((p) => !ownIds.has(p)));
+const nodes = [
+  ...subject.lessons.map((l) => ({ id: l.id, label: l.title, href: lessonHref(l.id), classes: l.written ? 'co-noi-dung' : '' })),
+  ...[...external].map((id) => {
+    const l = byId.get(id);
+    return { id, label: l?.title ?? id, sub: l?.subjectName, href: lessonHref(id), classes: 'ngoai' };
+  }),
+];
+const edges = subject.lessons.flatMap((l) => l.prereqs.map((p) => [p, l.id] as [string, string]));
+const exams = await getCollection('deThi', (d) => d.data.mon === subject.id);
+---
+<Base title={subject.data.ten} wide>
+  <p class="vun-banh"><a href={href()}>Lộ trình</a> / {subject.data.ten}</p>
+  <h1>{subject.data.ten}</h1>
+  <p>{subject.data.mo_ta}</p>
+  <div class="thanh-tien-do" data-thanh-mon data-ids={subject.lessons.map((l) => l.id).join(',')}><span></span></div>
+  {exams.length > 0 && <p><a href={examHref(subject.id)}>Luyện đề thi của môn ({exams.length} đề) →</a></p>}
+
+  <h2>Đồ thị phụ thuộc</h2>
+  <div class="chu-giai">
+    <span>Viền xanh đậm: bài đã có nội dung</span><span>Viền đứt: bài thuộc môn khác</span><span>Nền xanh lá: bạn đã học</span>
+  </div>
+  <DoThiPhuThuoc nodes={nodes} edges={edges} label={`Đồ thị phụ thuộc các bài môn ${subject.data.ten}`} />
+
+  {subject.data.chuong.map((c, i) => (
+    <section>
+      <h2>Chương {i + 1}. {c.ten} <span class="nhan">{TEN_DO_KHO[c.do_kho]}</span></h2>
+      <ul class="ds-bai">
+        {subject.lessons.filter((l) => l.chapter === c.id).map((l) => (
+          <li>
+            <a href={lessonHref(l.id)}>{l.title}</a>
+            <span class="nhan">{TEN_DO_KHO[l.level]}</span>
+            {l.written ? <span class="nhan co-noi-dung">có nội dung</span> : <span class="nhan">chưa có nội dung</span>}
+            <span data-trang-thai-bai={l.id} hidden></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <TienDoClient />
+</Base>

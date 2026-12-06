@@ -1,0 +1,24 @@
+---
+/**
+ * Một bài tập. Bắt buộc: id (duy nhất trong bài), muc (mức độ khó), và bên trong
+ * phải có <LoiGiai> (lời giải đầy đủ từng bước). Tuỳ chọn: <DapSo> hoặc <TracNghiem>
+ * để chấm tự động. Thứ tự bài tập trong bài phải đi từ dễ tới khó.
+ */
+import { MUC_DO, TEN_MUC_DO, type MucDo } from '../../lib/levels';
+interface Props {
+  id: string;
+  muc: MucDo;
+  tieu_de?: string;
+}
+const { id, muc, tieu_de } = Astro.props;
+if (!MUC_DO.includes(muc)) throw new Error(`<BaiTap id="${id}">: muc="${muc}" không hợp lệ (${MUC_DO.join(', ')})`);
+const lesson = (Astro.params as { id?: string }).id ?? 'thanh-phan';
+const fullId = `${lesson}#${id}`;
+---
+<section class="bai-tap" data-bai-tap={fullId} data-muc={muc} id={id}>
+  <header>
+    <span class="nhan-bai-tap">{tieu_de ?? 'Bài tập'}</span>
+    <span class={`muc-do muc-${muc}`} title="Mức độ khó">{TEN_MUC_DO[muc]}</span>
+  </header>
+  <div class="noi-dung"><slot /></div>
+</section>
