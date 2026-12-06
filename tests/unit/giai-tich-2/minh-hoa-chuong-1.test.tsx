@@ -8,7 +8,7 @@ import GioiHanTheoDuong from '../../../src/components/tuong-tac/giai-tich-2/Gioi
 
 afterEach(() => cleanup());
 
-const readout = (c: HTMLElement) => c.querySelector('.tt-readout')?.textContent ?? '';
+const readout = (c: Element) => c.querySelector('.tt-readout')?.textContent ?? '';
 
 const setSlider = (name: RegExp, v: number) =>
   fireEvent.input(screen.getByRole('slider', { name }), { target: { value: String(v) } });

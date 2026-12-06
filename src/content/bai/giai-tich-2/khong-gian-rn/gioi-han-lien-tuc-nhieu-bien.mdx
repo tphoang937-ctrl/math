@@ -1,0 +1,387 @@
+---
+mo_ta: Giới hạn bội theo ε–δ và theo dãy, đánh giá kẹp và toạ độ cực, chứng minh giới hạn không tồn tại bằng hai đường, giới hạn lặp, hàm liên tục và định lý Weierstrass.
+thoi_luong: 75
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 1, §3. Giới hạn và liên tục (giới hạn hàm hai biến; giới hạn và liên tục của hàm nhiều biến)"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 14, mục 14.2 Limits and Continuity (đối chiếu ví dụ giới hạn theo parabol)"
+cap_nhat: 2026-12-06
+---
+
+import GioiHanTheoDuong from '../../../../components/tuong-tac/giai-tich-2/GioiHanTheoDuong.astro';
+
+## Trực giác
+
+Với hàm một biến, $x$ chỉ tiến tới $a$ được từ hai phía: trái và phải. Với hàm hai biến, điểm $(x, y)$ tiến tới $(a, b)$ được theo **vô số cách**: theo đường thẳng với mọi hệ số góc, theo parabol, theo đường xoắn ốc, nhảy cóc theo một dãy điểm…
+
+Câu $\lim_{(x, y) \to (a, b)} f(x, y) = L$ nói rằng: **dù đi theo cách nào**, miễn là đủ gần $(a, b)$, giá trị $f$ đều gần $L$. Từ đó có hai hệ quả trái chiều:
+
+- Muốn chứng minh giới hạn **không tồn tại**: chỉ cần tìm **hai** đường tiến tới $(a, b)$ cho hai giá trị khác nhau (hoặc một đường không có giới hạn).
+- Muốn chứng minh giới hạn **tồn tại**: thử bao nhiêu đường cũng không đủ, vì có vô số đường. Phải đánh giá trực tiếp $\lvert f(x, y) - L\rvert$ theo khoảng cách tới $(a, b)$, thường bằng **kẹp** hoặc **toạ độ cực**.
+
+Hàm liên tục tại một điểm là hàm mà giới hạn tại đó tồn tại và bằng giá trị của hàm: đồ thị "không rách" tại điểm ấy.
+
+## Minh hoạ tương tác
+
+Chọn một hàm và một họ đường đi về gốc, chỉnh tham số $k$ và kéo $t$ về gần $0$ để thấy giá trị $f$ dọc đường đó. Bấm "Ghi lại" để lưu giới hạn dọc đường hiện tại vào bảng; khi bảng có hai giá trị khác nhau, minh hoạ kết luận giới hạn không tồn tại.
+
+Thử: với $\dfrac{2xy}{x^2 + y^2}$, ghi lại với $k = 0$ và $k = 1$. Với $\dfrac{xy^2}{x^2 + y^4}$, thử nhiều đường thẳng rồi chuyển sang parabol $x = ky^2$. Với $\dfrac{x^2y}{x^2 + y^2}$, mọi đường đều cho 0, nhưng minh hoạ (đúng) không kết luận được: cần chứng minh như ví dụ 2.
+
+<GioiHanTheoDuong preset="2xy" />
+
+## Định nghĩa
+
+Trong cả bài, $f$ xác định trên $D \subset \mathbb R^n$ và $a$ là một **điểm tụ** của $D$ (bài trước), để luôn có điểm của $D$ gần $a$ tuỳ ý; $a$ không nhất thiết thuộc $D$.
+
+<DinhNghia tieu_de="giới hạn của hàm nhiều biến">
+
+Số $L$ là giới hạn của $f$ khi $x$ dần tới $a$, viết $\displaystyle\lim_{x \to a} f(x) = L$, nếu
+
+$$
+\forall \varepsilon > 0,\ \exists \delta > 0:\ \forall x \in D,\quad 0 < d(x, a) < \delta \ \Longrightarrow\ \lvert f(x) - L\rvert < \varepsilon .
+$$
+
+Với hai biến, viết $\displaystyle\lim_{(x, y) \to (a, b)} f(x, y) = L$ và gọi là **giới hạn bội** (giới hạn kép).
+
+</DinhNghia>
+
+<DinhLy tieu_de="giới hạn theo dãy">
+
+$\displaystyle\lim_{x \to a} f(x) = L$ khi và chỉ khi với **mọi** dãy $x^{(k)} \in D \setminus \{a\}$ hội tụ về $a$, ta có $f(x^{(k)}) \to L$.
+
+</DinhLy>
+
+<HeQua tieu_de="quy tắc hai đường">
+
+Nếu có hai đường cong (hoặc hai dãy) trong $D$ cùng tiến tới $a$ mà dọc theo chúng $f$ dần tới hai giới hạn khác nhau, thì $\lim_{x \to a} f(x)$ không tồn tại.
+
+</HeQua>
+
+<TinhChat tieu_de="các quy tắc tính giới hạn">
+
+1. Nếu $f \to L$ và $g \to M$ thì $f \pm g \to L \pm M$, $fg \to LM$, và $f/g \to L/M$ khi $M \ne 0$.
+2. **Kẹp:** nếu $\lvert f(x) - L\rvert \le h(x)$ trên $D$ gần $a$ và $h(x) \to 0$ thì $f(x) \to L$.
+3. Nếu $f(x) \to L$ và $\varphi$ là hàm một biến liên tục tại $L$ thì $\varphi(f(x)) \to \varphi(L)$.
+4. **Toạ độ cực** (tại gốc trong $\mathbb R^2$): đặt $x = r\cos\varphi$, $y = r\sin\varphi$. Nếu $\lvert f(r\cos\varphi, r\sin\varphi) - L\rvert \le h(r)$ với $h(r) \to 0$ khi $r \to 0^+$, **không phụ thuộc** $\varphi$, thì $f \to L$.
+
+</TinhChat>
+
+<DinhNghia tieu_de="giới hạn lặp">
+
+Với hàm hai biến, các giới hạn $\displaystyle\lim_{x \to a}\Big(\lim_{y \to b} f(x, y)\Big)$ và $\displaystyle\lim_{y \to b}\Big(\lim_{x \to a} f(x, y)\Big)$ gọi là các **giới hạn lặp**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="liên hệ giữa giới hạn bội và giới hạn lặp">
+
+Giả sử giới hạn bội $\lim_{(x, y) \to (a, b)} f(x, y) = L$ tồn tại, và với mỗi $x$ gần $a$ ($x \ne a$) giới hạn trong $\lim_{y \to b} f(x, y)$ tồn tại. Khi đó giới hạn lặp $\lim_{x \to a}\lim_{y \to b} f(x, y)$ tồn tại và bằng $L$. Hệ quả: nếu hai giới hạn lặp tồn tại mà khác nhau thì giới hạn bội không tồn tại.
+
+</DinhLy>
+
+<DinhNghia tieu_de="hàm liên tục">
+
+$f$ **liên tục tại** $a \in D$ nếu $\displaystyle\lim_{x \to a} f(x) = f(a)$ (khi $a$ là điểm cô lập của $D$, quy ước $f$ liên tục tại $a$). $f$ liên tục trên $D$ nếu liên tục tại mọi điểm của $D$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hàm liên tục và định lý Weierstrass">
+
+1. Tổng, hiệu, tích, thương (mẫu khác 0) và hợp của các hàm liên tục là hàm liên tục. Các hàm sơ cấp nhiều biến (lập từ toạ độ, hằng số và các hàm sơ cấp một biến bằng các phép trên) liên tục tại mọi điểm thuộc miền xác định của chúng.
+2. (**Weierstrass**) Hàm liên tục trên một tập **compact** (đóng và bị chặn) $K \subset \mathbb R^n$ thì bị chặn và đạt giá trị lớn nhất, giá trị nhỏ nhất trên $K$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="hàm sơ cấp: thay thẳng giá trị">
+
+$\displaystyle\lim_{(x, y) \to (1, 2)} \frac{x^2 y + 3}{x + y}$.
+
+**Lời giải.** Hàm là thương của hai đa thức, mẫu bằng $3 \ne 0$ tại $(1, 2)$, nên liên tục tại đó. Giới hạn bằng giá trị: $\dfrac{1 \cdot 2 + 3}{1 + 2} = \dfrac53$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh giới hạn tồn tại bằng kẹp">
+
+Chứng minh $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^2 y}{x^2 + y^2} = 0$.
+
+**Lời giải.** Với $(x, y) \ne (0, 0)$ ta có $x^2 \le x^2 + y^2$, nên
+
+$$
+\left\lvert \frac{x^2 y}{x^2 + y^2}\right\rvert = \frac{x^2}{x^2 + y^2}\,\lvert y\rvert \le \lvert y\rvert \le \sqrt{x^2 + y^2} .
+$$
+
+Cho $\varepsilon > 0$, chọn $\delta = \varepsilon$: khi $0 < \sqrt{x^2 + y^2} < \delta$ thì $\lvert f(x, y) - 0\rvert < \varepsilon$. Vậy giới hạn bằng $0$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh giới hạn không tồn tại bằng hai đường">
+
+Xét $f(x, y) = \dfrac{2xy}{x^2 + y^2}$ tại $(0, 0)$.
+
+**Lời giải.** Dọc đường thẳng $y = kx$ ($x \ne 0$):
+
+$$
+f(x, kx) = \frac{2kx^2}{x^2 + k^2x^2} = \frac{2k}{1 + k^2},
+$$
+
+một hằng số phụ thuộc $k$. Với $k = 0$ được $0$, với $k = 1$ được $1$. Hai đường cho hai giá trị khác nhau, nên giới hạn không tồn tại.
+
+</ViDu>
+
+<ViDu tieu_de="đường thẳng không đủ: phải thử parabol">
+
+Xét $f(x, y) = \dfrac{xy^2}{x^2 + y^4}$ tại $(0, 0)$.
+
+**Lời giải.** Dọc $y = kx$: $f(x, kx) = \dfrac{k^2 x^3}{x^2 + k^4 x^4} = \dfrac{k^2 x}{1 + k^4 x^2} \to 0$. Dọc trục $Oy$ ($x = 0$): $f = 0$. Mọi đường thẳng qua gốc đều cho $0$.
+
+Nhưng dọc parabol $x = y^2$ ($y \ne 0$): $f(y^2, y) = \dfrac{y^4}{y^4 + y^4} = \dfrac12$. Hai cách tiến cho $0$ và $\tfrac12$: giới hạn **không tồn tại**. Mẹo chọn đường: cho hai số hạng ở mẫu cùng bậc, ở đây $x^2$ và $y^4$ cùng bậc khi $x \sim y^2$.
+
+</ViDu>
+
+<ViDu tieu_de="toạ độ cực">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^3 + y^3}{x^2 + y^2}$.
+
+**Lời giải.** Đặt $x = r\cos\varphi$, $y = r\sin\varphi$ với $r > 0$:
+
+$$
+\left\lvert \frac{x^3 + y^3}{x^2 + y^2}\right\rvert = \frac{r^3\lvert\cos^3\varphi + \sin^3\varphi\rvert}{r^2} \le 2r .
+$$
+
+Chặn trên $2r$ không phụ thuộc $\varphi$ và dần tới $0$ khi $r \to 0^+$, nên giới hạn bằng $0$.
+
+</ViDu>
+
+<ViDu tieu_de="hai giới hạn lặp khác nhau">
+
+Xét $f(x, y) = \dfrac{x - y}{x + y}$ tại $(0, 0)$.
+
+**Lời giải.** Với $x \ne 0$ cố định: $\lim_{y \to 0} f(x, y) = \dfrac{x}{x} = 1$, rồi $\lim_{x \to 0} 1 = 1$. Với $y \ne 0$ cố định: $\lim_{x \to 0} f(x, y) = \dfrac{-y}{y} = -1$, rồi $\lim_{y \to 0}(-1) = -1$. Hai giới hạn lặp $1 \ne -1$, nên giới hạn bội không tồn tại.
+
+</ViDu>
+
+<ViDu tieu_de="liên tục theo từng biến nhưng không liên tục">
+
+Cho $f(x, y) = \dfrac{2xy}{x^2 + y^2}$ khi $(x, y) \ne (0, 0)$ và $f(0, 0) = 0$. Các hàm một biến $x \mapsto f(x, 0) = 0$ và $y \mapsto f(0, y) = 0$ đều liên tục tại $0$. Nhưng theo ví dụ 3, $f$ không có giới hạn tại $(0, 0)$, nên $f$ **không liên tục** tại $(0, 0)$. Liên tục theo từng biến riêng rẽ chỉ kiểm tra hai hướng song song trục, không đủ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 1)} \frac{e^x + y^2}{1 + xy}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Tử và mẫu là các hàm sơ cấp liên tục; tại $(0, 1)$ mẫu bằng $1 + 0 = 1 \ne 0$, nên hàm liên tục tại $(0, 1)$.
+
+**Bước 2.** Giới hạn bằng giá trị tại điểm: $\dfrac{e^0 + 1^2}{1} = \dfrac{1 + 1}{1} = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{(x, y) \to (1, 1)} \frac{x^2 - y^2}{x - y}$ (hàm xác định với $x \ne y$).
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Điểm $(1, 1)$ không thuộc miền xác định $\{x \ne y\}$ nhưng là điểm tụ của nó, nên có thể xét giới hạn.
+
+**Bước 2.** Trên miền xác định, $\dfrac{x^2 - y^2}{x - y} = \dfrac{(x - y)(x + y)}{x - y} = x + y$.
+
+**Bước 3.** $x + y$ liên tục nên $\lim_{(x, y) \to (1, 1)} (x + y) = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 2)} \frac{\sin(xy)}{x}$ (hàm xác định với $x \ne 0$).
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Gần $(0, 2)$ ta có $y$ gần $2$ nên $y \ne 0$; với $x \ne 0$ thì $xy \ne 0$ và viết được
+
+$$
+\frac{\sin(xy)}{x} = y \cdot \frac{\sin(xy)}{xy} .
+$$
+
+**Bước 2.** Khi $(x, y) \to (0, 2)$ thì $t = xy \to 0$, nên $\dfrac{\sin t}{t} \to 1$ (quy tắc hợp với hàm một biến $\frac{\sin t}{t}$, bổ sung giá trị 1 tại 0 cho liên tục).
+
+**Bước 3.** Giới hạn bằng $2 \cdot 1 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với $f(x, y) = \dfrac{x^2 - y^2}{x^2 + y^2}$, khẳng định nào đúng về $\lim_{(x, y) \to (0, 0)} f(x, y)$?
+
+<TracNghiem lua_chon={["Bằng 0", "Bằng 1", "Không tồn tại, vì dọc y = kx giá trị là (1 − k²)/(1 + k²) phụ thuộc k", "Bằng −1"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Dọc $y = kx$ ($x \ne 0$): $f(x, kx) = \dfrac{x^2(1 - k^2)}{x^2(1 + k^2)} = \dfrac{1 - k^2}{1 + k^2}$.
+
+**Bước 2.** $k = 0$ cho $1$, $k = 1$ cho $0$. Hai đường cho hai giá trị khác nhau nên giới hạn không tồn tại. Chọn phương án thứ ba. (Hai giới hạn lặp ở đây bằng $1$ và $-1$, cũng dẫn tới cùng kết luận.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^2 y^2}{x^2 + y^2}$ và chứng minh kết quả.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** Với $(x, y) \ne (0, 0)$: $\dfrac{x^2}{x^2 + y^2} \le 1$, nên $0 \le \dfrac{x^2 y^2}{x^2 + y^2} \le y^2$.
+
+**Bước 2.** $y^2 \to 0$ khi $(x, y) \to (0, 0)$. Theo quy tắc kẹp, giới hạn bằng $0$.
+
+**Kiểm tra bằng toạ độ cực.** $\dfrac{r^4\cos^2\varphi\sin^2\varphi}{r^2} = r^2\cos^2\varphi\sin^2\varphi \le r^2 \to 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^2 + y^2}{\sqrt{x^2 + y^2 + 1} - 1}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = x^2 + y^2 > 0$; khi $(x, y) \to (0, 0)$ thì $u \to 0^+$. Biểu thức chỉ phụ thuộc $u$.
+
+**Bước 2.** Nhân liên hợp: $\dfrac{u}{\sqrt{u + 1} - 1} = \dfrac{u(\sqrt{u + 1} + 1)}{(u + 1) - 1} = \sqrt{u + 1} + 1$.
+
+**Bước 3.** Khi $u \to 0$: $\sqrt{u + 1} + 1 \to 2$. Vậy giới hạn bằng $2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh giới hạn $\displaystyle\lim_{(x, y) \to (0, 0)} \frac{x^4 y}{x^8 + y^2}$ không tồn tại, dù dọc mọi đường thẳng qua gốc giá trị đều dần tới $0$.
+
+<LoiGiai>
+
+**Bước 1. Đường thẳng.** Dọc $y = kx$: $\dfrac{kx^5}{x^8 + k^2x^2} = \dfrac{kx^3}{x^6 + k^2} \to 0$ khi $k \ne 0$; khi $k = 0$ hàm bằng $0$. Dọc trục $Oy$: $f(0, y) = 0$. Mọi đường thẳng cho $0$.
+
+**Bước 2. Chọn đường làm hai số hạng ở mẫu cùng bậc:** $y = mx^4$. Khi đó
+
+$$
+f(x, mx^4) = \frac{m x^8}{x^8 + m^2 x^8} = \frac{m}{1 + m^2} .
+$$
+
+**Bước 3.** Với $m = 1$ được $\frac12 \ne 0$. Hai cách tiến về gốc cho hai giá trị khác nhau, nên giới hạn không tồn tại.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Xét tính liên tục trên $\mathbb R^2$ của hàm $f(x, y) = \dfrac{x^3 + y^3}{x^2 + y^2}$ khi $(x, y) \ne (0, 0)$, $f(0, 0) = 0$.
+
+<LoiGiai>
+
+**Bước 1.** Tại $(x, y) \ne (0, 0)$: $f$ là thương hai đa thức với mẫu khác 0, nên liên tục.
+
+**Bước 2.** Tại $(0, 0)$: theo ví dụ toạ độ cực, $\lvert f(x, y)\rvert \le 2\sqrt{x^2 + y^2} \to 0$, nên $\lim_{(x, y) \to (0, 0)} f(x, y) = 0 = f(0, 0)$.
+
+**Kết luận.** $f$ liên tục trên toàn $\mathbb R^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f(x, y) = x\sin\dfrac1y$ khi $y \ne 0$ và $f(x, 0) = 0$. Chứng minh giới hạn bội tại $(0, 0)$ bằng $0$ nhưng giới hạn lặp $\lim_{x \to 0}\lim_{y \to 0} f(x, y)$ không tồn tại. Điều này có mâu thuẫn với định lý liên hệ giới hạn bội và giới hạn lặp không?
+
+<LoiGiai>
+
+**Bước 1. Giới hạn bội.** $\lvert f(x, y)\rvert \le \lvert x\rvert \le \sqrt{x^2 + y^2}$ (cả khi $y = 0$). Theo kẹp, $\lim_{(x, y) \to (0, 0)} f = 0$.
+
+**Bước 2. Giới hạn trong.** Cố định $x \ne 0$ và cho $y \to 0$: $x\sin\frac1y$ dao động giữa $-\lvert x\rvert$ và $\lvert x\rvert$ (lấy $y_k = \frac{1}{\pi/2 + 2k\pi}$ cho giá trị $x$, $y_k' = \frac{1}{-\pi/2 + 2k\pi}$ cho giá trị $-x$). Vậy $\lim_{y \to 0} f(x, y)$ không tồn tại với mọi $x \ne 0$, nên giới hạn lặp $\lim_{x \to 0}\lim_{y \to 0} f$ không tồn tại.
+
+**Bước 3. Không mâu thuẫn.** Định lý chỉ khẳng định giới hạn lặp bằng $L$ **khi giới hạn trong tồn tại**. Ở đây giả thiết đó không thoả. (Giới hạn lặp còn lại tồn tại: với $y \ne 0$ cố định, $\lim_{x \to 0} x\sin\frac1y = 0$, rồi $\lim_{y \to 0} 0 = 0$, khớp với giới hạn bội.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Tính $\displaystyle\lim_{(x, y) \to (0, 0)} \left(1 + x^2 y^2\right)^{\frac{1}{x^2 + y^2}}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Biểu thức dương, viết dưới dạng mũ: $\exp\!\left(\dfrac{\ln(1 + x^2y^2)}{x^2 + y^2}\right)$. Vì $\exp$ liên tục, chỉ cần tìm giới hạn của số mũ.
+
+**Bước 2.** Với $t \ge 0$ có $0 \le \ln(1 + t) \le t$. Do đó
+
+$$
+0 \le \frac{\ln(1 + x^2y^2)}{x^2 + y^2} \le \frac{x^2y^2}{x^2 + y^2} \le y^2 \to 0 .
+$$
+
+Theo kẹp, số mũ dần tới $0$.
+
+**Bước 3.** Giới hạn cần tìm bằng $e^0 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+Trong các đề hiện có, giới hạn và liên tục tại $(0, 0)$ xuất hiện như bước đầu của câu xét tính khả vi (gắn với bài khả vi, vi phân toàn phần ở chương sau).
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="thử vài đường rồi kết luận giới hạn tồn tại">
+
+Mọi đường thẳng cho cùng một giá trị **không** chứng minh được giới hạn tồn tại (ví dụ $\frac{xy^2}{x^2 + y^4}$ và bài tập 7). Thử đường chỉ dùng để **bác bỏ**. Muốn khẳng định, phải có một đánh giá $\lvert f - L\rvert \le h \to 0$ đúng cho **mọi** điểm gần $a$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng toạ độ cực mà chặn trên vẫn phụ thuộc góc">
+
+Viết $f = r\,g(\varphi)$ rồi nói "$r \to 0$ nên $f \to 0$" chỉ đúng khi $g(\varphi)$ **bị chặn**. Với $\frac{xy^2}{x^2 + y^4}$, toạ độ cực cho $\dfrac{r\cos\varphi\sin^2\varphi}{\cos^2\varphi + r^2\sin^4\varphi}$: khi $\varphi$ gần $\frac\pi2$ mẫu rất nhỏ, biểu thức không bị chặn bởi một $h(r)$ chung. Cần một chặn trên chỉ phụ thuộc $r$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đồng nhất giới hạn lặp với giới hạn bội">
+
+Tính $\lim_{x \to 0}\lim_{y \to 0} f$ là cho $(x, y)$ đi theo một đường gấp khúc rất đặc biệt (trước dọc trục $Oy$, sau dọc trục $Ox$). Hai giới hạn lặp bằng nhau vẫn có thể không có giới hạn bội (ví dụ $\frac{2xy}{x^2 + y^2}$: cả hai giới hạn lặp bằng $0$). Chỉ dùng giới hạn lặp để bác bỏ khi chúng khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="liên tục theo từng biến = liên tục">
+
+Kiểm tra $f(x, 0)$ và $f(0, y)$ liên tục chỉ là xét hai hướng. Hàm $\frac{2xy}{x^2 + y^2}$ (bổ sung $f(0, 0) = 0$) liên tục theo từng biến tại gốc nhưng không liên tục tại gốc.
+
+</SaiLam>
