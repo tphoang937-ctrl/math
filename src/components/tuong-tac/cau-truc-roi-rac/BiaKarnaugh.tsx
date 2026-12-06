@@ -103,7 +103,7 @@ export default function BiaKarnaugh({ n = 4, minterms = [], khong_quan_tam = [],
           </div>
         </>
       }
-      note="Bấm một ô để đổi 0 → 1 → – (không quan tâm) → 0. Mỗi nhóm hợp lệ là một hình chữ nhật 1, 2, 4 hoặc 8 ô (kể cả vòng qua mép bìa); viền màu cho biết ô thuộc nhóm nào trong dạng tối tiểu."
+      note="Bấm một ô để đổi 0 → 1 → – (không quan tâm) → 0. Mỗi nhóm hợp lệ là một hình chữ nhật 1, 2, 4, 8 hoặc 16 ô (kể cả vòng qua mép bìa); viền màu cho biết ô thuộc nhóm nào trong dạng tối tiểu."
     >
       <div class="ctrr-scroll">
         <table class="bool-bia">
