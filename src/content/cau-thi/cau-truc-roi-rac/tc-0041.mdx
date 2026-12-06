@@ -1,0 +1,38 @@
+---
+bai: [cau-truc-roi-rac/dem/to-hop-lap]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Tìm số cách chia 20 viên bi giống nhau cho 10 đứa trẻ trong mỗi trường hợp sau:
+
+a. Không có điều kiện gì thêm.
+
+b. Mỗi đứa trẻ có ít nhất 1 viên bi.
+
+<LoiGiai>
+
+**Bước 1 (mô hình hoá).** Bi giống nhau nên một cách chia chỉ được xác định bởi số bi mỗi trẻ nhận: gọi $x_i$ là số bi của trẻ thứ $i$. Số cách chia bằng số nghiệm nguyên của $x_1 + x_2 + \dots + x_{10} = 20$.
+
+**Câu a.**
+
+**Bước 2.** Điều kiện $x_i \ge 0$. Số nghiệm là số tổ hợp lặp chập 20 của 10:
+
+$$
+C_{20+10-1}^{10-1} = C_{29}^{9} = 10\,015\,005.
+$$
+
+**Câu b.**
+
+**Bước 2.** Điều kiện $x_i \ge 1$. Phát trước cho mỗi trẻ 1 viên (đặt $y_i = x_i - 1 \ge 0$), còn $20 - 10 = 10$ viên chia tự do: $y_1 + \dots + y_{10} = 10$.
+
+**Bước 3.** Số nghiệm: $C_{10+10-1}^{9} = C_{19}^{9} = 92\,378$.
+
+**Kiểm tra.** Câu b còn đếm được bằng sao và vạch: xếp 20 viên thành hàng, có 19 khe giữa các viên, chọn 9 khe để cắt thành 10 phần khác rỗng: $C_{19}^{9}$, khớp kết quả trên.
+
+**Kết luận.** a) $10\,015\,005$ cách; b) $92\,378$ cách.
+
+</LoiGiai>

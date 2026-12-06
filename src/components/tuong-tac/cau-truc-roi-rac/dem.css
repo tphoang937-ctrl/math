@@ -1,0 +1,55 @@
+/* Minh hoạ chương "Bài toán đếm" (Cấu trúc rời rạc). Chỉ dùng token màu của khung. */
+.dem-ghi-chu { color: var(--chu-nhat); text-align: center; }
+
+/* Cây lựa chọn */
+.dem-cay .canh { stroke: var(--nhat); stroke-width: 1.5; }
+.dem-cay .canh.chon { stroke: var(--chinh); stroke-width: 3; }
+.dem-cay .nhan-canh { font-size: 11px; fill: var(--chu-nhat); }
+.dem-cay .goc { fill: var(--chu); }
+.dem-cay .la { cursor: pointer; }
+.dem-cay .la rect { fill: var(--nen-2); stroke: var(--vien); }
+.dem-cay .la text { font: 12px var(--font-mono, ui-monospace, monospace); }
+.dem-cay .la.cung-tap rect { fill: color-mix(in srgb, var(--tot) 22%, transparent); stroke: var(--tot); }
+.dem-cay .la.chon rect { fill: color-mix(in srgb, var(--chinh) 28%, transparent); stroke: var(--chinh); stroke-width: 2; }
+.dem-cay .la:focus-visible { outline: none; }
+.dem-cay .la:focus-visible rect { stroke: var(--vong-focus, var(--chinh)); stroke-width: 3; }
+
+/* Lưới đường đi */
+.dem-luoi .ke { stroke: var(--nhat); stroke-width: 1.5; }
+.dem-luoi .duong { fill: none; stroke: var(--chinh); stroke-width: 5; stroke-linejoin: round; opacity: 0.75; }
+.dem-luoi .nut-luoi { cursor: pointer; }
+.dem-luoi .nut-luoi circle { fill: var(--nen-hop, var(--nen)); stroke: var(--chu); stroke-width: 1.3; }
+.dem-luoi .nut-luoi text { font-size: 12px; font-weight: 600; }
+.dem-luoi .nut-luoi.mut circle { stroke-width: 2.6; }
+.dem-luoi .nut-luoi.qua circle { fill: color-mix(in srgb, var(--chinh) 35%, transparent); stroke: var(--chinh); stroke-width: 3; }
+.dem-luoi .nut-luoi.cam circle { fill: color-mix(in srgb, var(--xau) 30%, transparent); stroke: var(--xau); stroke-dasharray: 3 2; }
+.dem-luoi .nut-luoi:focus-visible { outline: none; }
+.dem-luoi .nut-luoi:focus-visible circle { stroke: var(--vong-focus, var(--chinh)); stroke-width: 3; }
+
+/* Sao và vạch */
+.dem-sao-vach { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 0; }
+.dem-sao-vach .day { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; }
+.dem-sao-vach .day button { min-width: var(--cham-nho, 36px); min-height: var(--cham-nho, 36px); font-size: 1.2rem; border-radius: 6px; border: 1px solid var(--vien-dieu-khien, var(--vien)); background: var(--nen); color: var(--chu); cursor: pointer; }
+.dem-sao-vach .day button.sao { color: var(--chinh); }
+.dem-sao-vach .day button.vach { background: var(--nen-2); font-weight: 700; cursor: default; }
+.dem-sao-vach .phat-truoc { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; color: var(--chu-nhat); font-size: var(--co-chu-phu, 15px); }
+.dem-sao-vach .phat-truoc .the { border: 1px dashed var(--vien-dieu-khien, var(--vien)); border-radius: 6px; padding: 2px 8px; }
+
+/* Chuồng bồ câu */
+.dem-chuong .hop rect { fill: var(--nen-2); stroke: var(--vien-dieu-khien, var(--vien)); }
+.dem-chuong .hop.dat rect { fill: color-mix(in srgb, var(--chinh) 18%, transparent); stroke: var(--chinh); stroke-width: 2; }
+.dem-chuong .vat { fill: var(--chinh); }
+.dem-chuong .muc { stroke: var(--xau); stroke-width: 1.5; stroke-dasharray: 5 3; }
+.dem-chuong .nhan-muc { font-size: 12px; fill: var(--xau); }
+.dem-chuong text { font-size: 12px; }
+.dem-tha button { min-height: var(--cham-nho, 36px); }
+
+/* Bù trừ ba tập */
+.dem-bu-tru .vong { fill: color-mix(in srgb, var(--chinh) 6%, transparent); stroke: var(--chu); stroke-width: 1.5; }
+.dem-bu-tru .ten-tap { font-weight: 700; font-size: 16px; }
+.dem-bu-tru .so-pt { font-size: 13px; font-weight: 600; }
+.dem-bu-tru .mien-dem circle { fill: var(--nen-2); stroke: var(--vien-dieu-khien, var(--vien)); }
+.dem-bu-tru .mien-dem .boi { font-size: 11px; font-weight: 700; }
+.dem-bu-tru .mien-dem.dung circle { fill: color-mix(in srgb, var(--tot) 30%, var(--nen)); stroke: var(--tot); }
+.dem-bu-tru .mien-dem.thua circle { fill: color-mix(in srgb, var(--chinh) 30%, var(--nen)); stroke: var(--chinh); }
+.dem-bu-tru .mien-dem.thieu circle { fill: color-mix(in srgb, var(--xau) 30%, var(--nen)); stroke: var(--xau); }

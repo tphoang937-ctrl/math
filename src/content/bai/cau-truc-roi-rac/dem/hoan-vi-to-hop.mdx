@@ -1,0 +1,379 @@
+---
+mo_ta: Hoán vị, chỉnh hợp và tổ hợp – có thứ tự hay không; tổ hợp bằng chỉnh hợp chia k!; tam giác Pascal, nhị thức Newton và chứng minh hằng đẳng thức bằng đếm hai cách.
+thoi_luong: 80
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3c
+    vi_tri: "Chương 3C, mục 3C.2 Các công thức về giải tích tổ hợp và 3C.3 Một số tính chất quan trọng (Pascal, nhị thức, Vandermonde)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đếm, các mục Hoán vị và tổ hợp, Hệ số nhị thức"
+cap_nhat: 2026-12-06
+---
+
+import CayLuaChon from '../../../../components/tuong-tac/cau-truc-roi-rac/CayLuaChon.astro';
+import LuoiDuongDi from '../../../../components/tuong-tac/cau-truc-roi-rac/LuoiDuongDi.astro';
+
+## Trực giác
+
+Phần lớn bài đếm là **chọn $k$ phần tử từ $n$ phần tử khác nhau, không lặp lại**. Khi đó chỉ còn một câu hỏi: **thứ tự có quan trọng không?**
+
+- Chọn 3 người làm lớp trưởng, lớp phó, thủ quỹ: đổi vai là cách khác, thứ tự quan trọng. Đó là **chỉnh hợp**.
+- Chọn 3 người đi trực nhật: cùng 3 người thì là cùng một cách. Đó là **tổ hợp**.
+- Xếp **tất cả** $n$ người thành hàng: **hoán vị**, trường hợp riêng của chỉnh hợp khi $k = n$.
+
+Liên hệ giữa hai loại là quy tắc chia: mỗi nhóm 3 người được xếp vai theo $3! = 6$ cách, nên số cách chọn nhóm bằng số cách chọn có vai chia 6. Câu "tổ hợp = chỉnh hợp chia $k!$" đáng nhớ hơn mọi công thức.
+
+Số tổ hợp $C_n^k$ xuất hiện ở khắp nơi: số xâu nhị phân dài $n$ có $k$ bit 1, số đường đi trên lưới, hệ số trong khai triển $(a + b)^n$, xác suất trong phân phối nhị thức. Mỗi lần gặp, hãy tìm xem **$k$ vị trí nào được chọn** trong $n$ vị trí.
+
+## Minh hoạ tương tác
+
+Minh hoạ thứ nhất: để $n = 4$, $k = 2$, đếm $4 \cdot 3 = 12$ lá rồi bật "Gộp các bộ cùng tập". Bấm một lá: hai lá $(A, B)$ và $(B, A)$ cùng được tô vì chúng là cùng một tập $\{A, B\}$. Tăng $k$ lên 3 và quan sát mỗi tập xuất hiện $3! = 6$ lần.
+
+<CayLuaChon khong_lap={4} so_buoc={2} tieu_de="Chỉnh hợp và tổ hợp: bỏ thứ tự là chia k!" />
+
+Minh hoạ thứ hai: số trong mỗi nút là số đường đi ngắn nhất từ gốc tới nút đó (chỉ sang phải hoặc lên). Kiểm tra rằng mỗi số bằng tổng hai số bên trái và bên dưới, và số ở đích bằng $C_{m+n}^{n}$. Bấm "Đường ngẫu nhiên" để thấy mỗi đường là một xâu gồm $m$ mũi tên "→" và $n$ mũi tên "↑"; bấm một nút để bắt buộc đi qua nó.
+
+<LuoiDuongDi rong={4} cao={3} />
+
+## Định nghĩa
+
+Trong bài, $n, k$ là số tự nhiên và tập nguồn có $n$ phần tử **đôi một khác nhau**. Quy ước $0! = 1$.
+
+### Hoán vị
+
+<DinhNghia tieu_de="hoán vị">
+
+Một **hoán vị** của tập $n$ phần tử là một cách sắp xếp tất cả $n$ phần tử theo một thứ tự, tức là một song ánh từ $\{1, 2, \dots, n\}$ lên tập đó. Số hoán vị ký hiệu $P_n$ (bài giảng viết $P(n)$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="số hoán vị">
+
+$P_n = n! = 1 \cdot 2 \cdots n$.
+
+</DinhLy>
+
+**Chứng minh.** Chọn phần tử đứng vị trí 1 ($n$ cách), vị trí 2 ($n - 1$ cách, khác phần tử đã chọn), …, vị trí $n$ (1 cách). Số cách ở mỗi bước không phụ thuộc cụ thể đã chọn gì, nên theo quy tắc nhân có $n(n-1)\cdots 1 = n!$ cách. $\square$
+
+### Chỉnh hợp
+
+<DinhNghia tieu_de="chỉnh hợp (không lặp)">
+
+Với $0 \le k \le n$, một **chỉnh hợp chập $k$ của $n$** phần tử là một bộ **có thứ tự** gồm $k$ phần tử **đôi một khác nhau** lấy từ tập đó. Số chỉnh hợp ký hiệu $A_n^k$ (bài giảng viết $P(n, k)$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="số chỉnh hợp">
+
+$$
+A_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Như hoán vị nhưng dừng sau $k$ vị trí: $n$ cách, $n - 1$ cách, …, $n - k + 1$ cách. $\square$
+
+Chỉnh hợp chập $k$ của tập $B$ chính là **đơn ánh** từ $\{1, \dots, k\}$ vào $B$; vì vậy số đơn ánh từ tập $k$ phần tử vào tập $n$ phần tử là $A_n^k$ (bằng 0 khi $k > n$).
+
+### Tổ hợp
+
+<DinhNghia tieu_de="tổ hợp (không lặp)">
+
+Với $0 \le k \le n$, một **tổ hợp chập $k$ của $n$** phần tử là một **tập con** gồm $k$ phần tử. Số tổ hợp ký hiệu $C_n^k$ hoặc $\binom{n}{k}$ (đọc "$n$ chọn $k$"; bài giảng viết $C(n, k)$). Quy ước $C_n^k = 0$ khi $k < 0$ hoặc $k > n$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="số tổ hợp">
+
+$$
+C_n^k = \frac{A_n^k}{k!} = \frac{n!}{k!\,(n-k)!}.
+$$
+
+</DinhLy>
+
+**Chứng minh (quy tắc chia).** Xét ánh xạ đi từ tập các chỉnh hợp chập $k$ tới tập các tổ hợp chập $k$, biến bộ $(x_1, \dots, x_k)$ thành tập $\{x_1, \dots, x_k\}$. Ánh xạ này là toàn ánh, và mỗi tập con $k$ phần tử có đúng $k!$ tạo ảnh (các hoán vị của nó). Theo quy tắc chia, $C_n^k = A_n^k / k!$. $\square$
+
+### Các hằng đẳng thức cơ bản
+
+<TinhChat tieu_de="đối xứng, Pascal, tổng một hàng">
+
+Với $n \ge 1$:
+
+1. $C_n^k = C_n^{n-k}$;
+2. (Pascal) $C_n^k = C_{n-1}^{k-1} + C_{n-1}^{k}$ với $1 \le k \le n - 1$ (đúng cho mọi $k$ nếu dùng quy ước $C_n^k = 0$ ngoài $[0; n]$);
+3. $C_n^0 + C_n^1 + \dots + C_n^n = 2^n$;
+4. $k\,C_n^k = n\,C_{n-1}^{k-1}$.
+
+</TinhChat>
+
+**Chứng minh bằng đếm hai cách.** Cho $X = \{1, \dots, n\}$.
+
+1. Ánh xạ $S \mapsto X \setminus S$ là song ánh giữa tập con $k$ phần tử và tập con $n - k$ phần tử (chọn $k$ người đi cũng là chọn $n - k$ người ở lại).
+2. Chia các tập con $k$ phần tử theo việc có chứa phần tử $n$ hay không. Chứa $n$: chọn thêm $k - 1$ phần tử từ $n - 1$ phần tử còn lại, có $C_{n-1}^{k-1}$ cách. Không chứa $n$: chọn cả $k$ phần tử từ $n - 1$ phần tử, có $C_{n-1}^{k}$ cách. Hai nhóm rời nhau, cộng lại.
+3. Vế trái đếm tập con của $X$ theo số phần tử; vế phải đếm tất cả tập con (bài trước).
+4. Đếm số cặp (đội $k$ người, đội trưởng thuộc đội): chọn đội trước rồi đội trưởng được $C_n^k \cdot k$; chọn đội trưởng trước ($n$ cách) rồi $k - 1$ đội viên từ $n - 1$ người được $n\,C_{n-1}^{k-1}$. $\square$
+
+Hằng đẳng thức Pascal là lý do mỗi số trong lưới đường đi bằng tổng hai số kề trước, và là cách tính $C_n^k$ hiệu quả trên máy (quy hoạch động) mà không cần giai thừa lớn.
+
+<DinhLy tieu_de="Vandermonde">
+
+Với $m, n, r$ là số tự nhiên: $\displaystyle C_{m+n}^{r} = \sum_{k=0}^{r} C_m^k\, C_n^{r-k}$.
+
+</DinhLy>
+
+**Chứng minh.** Một nhóm có $m$ nam và $n$ nữ. Vế trái đếm số cách chọn $r$ người. Chia theo số nam $k$ được chọn: chọn $k$ nam ($C_m^k$) và $r - k$ nữ ($C_n^{r-k}$), quy tắc nhân rồi quy tắc cộng cho vế phải. $\square$
+
+### Nhị thức Newton
+
+<DinhLy tieu_de="khai triển nhị thức Newton">
+
+Với mọi số thực (hoặc phần tử của một vành giao hoán) $a, b$ và số tự nhiên $n$:
+
+$$
+(a + b)^n = \sum_{k=0}^{n} C_n^k\, a^{k} b^{n-k}.
+$$
+
+</DinhLy>
+
+**Chứng minh (đếm).** Viết $(a + b)^n = (a + b)(a + b)\cdots(a + b)$ ($n$ thừa số). Khai triển bằng luật phân phối, mỗi số hạng thu được bằng cách chọn ở **mỗi** thừa số hoặc $a$ hoặc $b$, rồi nhân lại. Số hạng bằng $a^k b^{n-k}$ khi đúng $k$ thừa số được chọn $a$; số cách chọn $k$ thừa số đó trong $n$ là $C_n^k$. Gom các số hạng giống nhau được hệ số $C_n^k$. $\square$
+
+<HeQua tieu_de="hai tổng thường dùng">
+
+Thay $a = b = 1$: $\sum_k C_n^k = 2^n$. Thay $a = -1$, $b = 1$ (với $n \ge 1$): $\sum_k (-1)^k C_n^k = 0$, tức là tập $n \ge 1$ phần tử có số tập con chẵn phần tử **bằng** số tập con lẻ phần tử. Đẳng thức thứ hai là chìa khoá chứng minh nguyên lý bù trừ.
+
+</HeQua>
+
+Các số $C_n^k$ xếp thành **tam giác Pascal** (hàng $n$ gồm $C_n^0, \dots, C_n^n$); mỗi số bằng tổng hai số đứng ngay trên nó. Trong xác suất, $C_n^k p^k (1-p)^{n-k}$ là xác suất có đúng $k$ lần thành công trong $n$ phép thử độc lập: đó là phân phối nhị thức, và nhị thức Newton với $a = p$, $b = 1 - p$ cho tổng các xác suất bằng 1. Cách dùng các công thức đếm trong xác suất cổ điển (bốn cách lấy mẫu) được trình bày ở <LienKetBai id="xac-suat/giai-tich-to-hop/dem-va-to-hop" />.
+
+## Ví dụ
+
+<ViDu tieu_de="có chức vụ hay không">
+
+Từ một tập thể 20 người, (a) chọn 4 người làm Chủ tịch, Phó chủ tịch, Thư ký, Thủ quỹ; (b) bầu một uỷ ban 4 người. Mỗi trường hợp có bao nhiêu cách?
+
+**Lời giải.** (a) Bốn chức vụ khác nhau nên thứ tự (ai giữ chức gì) quan trọng: $A_{20}^4 = 20 \cdot 19 \cdot 18 \cdot 17 = 116\,280$.
+(b) Uỷ ban là một tập con 4 người: $C_{20}^4 = 116\,280 / 4! = 4845$. Mỗi uỷ ban được phân 4 chức vụ theo $4! = 24$ cách, khớp với quy tắc chia.
+
+</ViDu>
+
+<ViDu tieu_de="chọn theo nhóm">
+
+Một hội đồng gồm 5 nam và 7 nữ được chọn từ 12 nam và 15 nữ. Có bao nhiêu cách lập hội đồng?
+
+**Lời giải.** Hai bước độc lập: chọn tập 5 nam trong 12 ($C_{12}^5 = 792$), rồi tập 7 nữ trong 15 ($C_{15}^7 = 6435$). Quy tắc nhân: $792 \cdot 6435 = 5\,096\,520$ cách. (Đây là tử số của xác suất siêu bội.)
+
+</ViDu>
+
+<ViDu tieu_de="xếp sách theo nhóm">
+
+Có 15 cuốn sách Toán, 12 cuốn Vật lý và 16 cuốn Hoá học, đôi một khác nhau, xếp lên một kệ thành một hàng. Có bao nhiêu cách xếp nếu (a) tuỳ ý; (b) sách cùng môn đứng liền nhau; (c) sách cùng môn đứng liền nhau và khối Toán không kề khối Hoá?
+
+**Lời giải.** (a) Hoán vị 43 cuốn: $43!$ cách.
+
+(b) Coi mỗi môn là một **khối**. Bước 1: xếp thứ tự 3 khối, $3! = 6$ cách. Bước 2: xếp bên trong từng khối, $15!$, $12!$, $16!$ cách. Quy tắc nhân: $3! \cdot 15! \cdot 12! \cdot 16!$.
+
+(c) Toán và Hoá không kề nhau khi và chỉ khi khối Vật lý đứng giữa: thứ tự khối chỉ còn T–L–H hoặc H–L–T (2 cách). Số cách: $2 \cdot 15! \cdot 12! \cdot 16!$.
+
+</ViDu>
+
+<ViDu tieu_de="đường đi trên lưới">
+
+Trên lưới ô vuông, đi từ $O(0, 0)$ tới $B(5, 3)$, mỗi bước sang phải hoặc lên trên một đơn vị. (a) Có bao nhiêu đường? (b) Có bao nhiêu đường đi qua $A(2, 1)$?
+
+**Lời giải.** (a) Mọi đường đều có đúng 8 bước, trong đó 5 bước sang phải và 3 bước lên. Đường đi được xác định hoàn toàn bởi **vị trí** của 3 bước lên trong 8 bước: $C_8^3 = 56$ đường.
+(b) Từ $O$ tới $A$: $C_3^1 = 3$ đường; từ $A$ tới $B$: 3 bước phải, 2 bước lên, $C_5^2 = 10$ đường. Quy tắc nhân: $3 \cdot 10 = 30$ đường. Bạn có thể kiểm tra cả hai số bằng minh hoạ lưới ở trên (đặt $m = 5$, $n = 3$).
+
+</ViDu>
+
+<ViDu tieu_de="hệ số trong khai triển">
+
+Tìm hệ số của $x^3$ trong khai triển $(2x - 1)^5$.
+
+**Lời giải.** Áp dụng nhị thức với $a = 2x$, $b = -1$: số hạng tổng quát $C_5^k (2x)^k (-1)^{5-k}$. Số hạng chứa $x^3$ ứng với $k = 3$: $C_5^3 \cdot 2^3 \cdot (-1)^2 = 10 \cdot 8 = 80$.
+
+</ViDu>
+
+<ViDu tieu_de="một hằng đẳng thức chứng minh bằng đếm">
+
+Chứng minh $\displaystyle\sum_{k=0}^{n} \left(C_n^k\right)^2 = C_{2n}^{n}$.
+
+**Lời giải.** Vì $C_n^k = C_n^{n-k}$, vế trái bằng $\sum_k C_n^k C_n^{n-k}$, chính là Vandermonde với $m = n$, $r = n$. Diễn đạt bằng lời: chọn $n$ người từ $n$ nam và $n$ nữ, chia theo số nam $k$ được chọn. Kiểm tra $n = 6$: $1 + 36 + 225 + 400 + 225 + 36 + 1 = 924 = C_{12}^6$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Có bao nhiêu cách xếp 6 bạn ngồi vào một hàng 6 ghế?
+
+<DapSo gia_tri="720" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi cách xếp là một hoán vị của 6 bạn.
+
+**Bước 2.** $P_6 = 6! = 720$ cách.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Lớp có 10 bạn; cần chọn 3 bạn đi trực nhật (không phân công việc riêng). Có bao nhiêu cách chọn?
+
+<DapSo gia_tri="120" />
+
+<LoiGiai>
+
+**Bước 1.** Ba bạn không có vai trò riêng nên chỉ quan tâm tập 3 bạn: tổ hợp chập 3 của 10.
+
+**Bước 2.** $C_{10}^3 = \dfrac{10 \cdot 9 \cdot 8}{3!} = \dfrac{720}{6} = 120$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Có bao nhiêu xâu nhị phân độ dài 10 có đúng 4 bit 1?
+
+<DapSo gia_tri="210" />
+
+<LoiGiai>
+
+**Bước 1.** Một xâu như vậy được xác định hoàn toàn bởi tập 4 vị trí (trong 10 vị trí) mang bit 1; các vị trí còn lại là 0. Đây là song ánh giữa các xâu cần đếm và các tập con 4 phần tử của $\{1, \dots, 10\}$.
+
+**Bước 2.** Số xâu: $C_{10}^4 = \dfrac{10 \cdot 9 \cdot 8 \cdot 7}{24} = 210$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm hệ số của $x^4 y^3$ trong khai triển $(x + 2y)^7$.
+
+<DapSo gia_tri="280" />
+
+<LoiGiai>
+
+**Bước 1.** Số hạng tổng quát: $C_7^k x^{7-k} (2y)^k = C_7^k 2^k x^{7-k} y^k$.
+
+**Bước 2.** Cần $y^3$ nên $k = 3$ (khi đó $x^{4}$ đúng như yêu cầu).
+
+**Bước 3.** Hệ số: $C_7^3 \cdot 2^3 = 35 \cdot 8 = 280$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một đa giác lồi có 10 đỉnh. Có bao nhiêu đường chéo?
+
+<DapSo gia_tri="35" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi đoạn thẳng nối hai đỉnh ứng với một tập con 2 đỉnh: $C_{10}^2 = 45$ đoạn.
+
+**Bước 2.** Trong đó có 10 cạnh của đa giác; các đoạn còn lại là đường chéo: $45 - 10 = 35$.
+
+**Kiểm tra.** Mỗi đỉnh nối với $10 - 3 = 7$ đỉnh không kề (trừ chính nó và hai đỉnh kề); $10 \cdot 7 = 70$ đếm mỗi đường chéo hai lần (từ hai đầu), quy tắc chia cho $70 / 2 = 35$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Từ 6 nam và 4 nữ, chọn một đội 5 người có **ít nhất một nữ**. Có bao nhiêu cách?
+
+<DapSo gia_tri="246" />
+
+<LoiGiai>
+
+**Bước 1.** Số đội 5 người bất kỳ: $C_{10}^5 = 252$.
+
+**Bước 2.** Phần bù "không có nữ" là đội toàn nam: $C_6^5 = 6$.
+
+**Bước 3.** Quy tắc trừ: $252 - 6 = 246$.
+
+**Kiểm tra bằng chia trường hợp theo số nữ $j = 1, \dots, 4$:** $C_4^1 C_6^4 + C_4^2 C_6^3 + C_4^3 C_6^2 + C_4^4 C_6^1 = 60 + 120 + 60 + 6 = 246$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Xếp 5 nam và 3 nữ (8 người khác nhau) thành một hàng sao cho **không có hai nữ nào đứng cạnh nhau**. Có bao nhiêu cách?
+
+<DapSo gia_tri="14400" />
+
+<LoiGiai>
+
+**Bước 1 (xếp nam trước).** Xếp 5 nam thành hàng: $5! = 120$ cách. Khi đó có 6 "khe": trước người đầu, giữa các cặp liền nhau (4 khe) và sau người cuối.
+
+**Bước 2 (chèn nữ vào khe).** Hai nữ không cạnh nhau khi và chỉ khi mỗi khe chứa nhiều nhất một nữ. Chọn khe cho nữ thứ nhất, thứ hai, thứ ba (khác nhau, có thứ tự vì các nữ khác nhau): $A_6^3 = 6 \cdot 5 \cdot 4 = 120$ cách.
+
+**Bước 3.** Quy tắc nhân: $120 \cdot 120 = 14\,400$ cách.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Dùng đẳng thức $k\,C_n^k = n\,C_{n-1}^{k-1}$, chứng minh $\displaystyle\sum_{k=0}^{n} k\,C_n^k = n\,2^{n-1}$ với $n \ge 1$, rồi tính tổng khi $n = 10$.
+
+<DapSo gia_tri="5120" />
+
+<LoiGiai>
+
+**Bước 1.** Số hạng $k = 0$ bằng 0. Với $1 \le k \le n$, thay $k\,C_n^k = n\,C_{n-1}^{k-1}$:
+
+$$
+\sum_{k=1}^{n} k\,C_n^k = n \sum_{k=1}^{n} C_{n-1}^{k-1} = n \sum_{j=0}^{n-1} C_{n-1}^{j} = n\,2^{n-1}.
+$$
+
+**Bước 2 (đếm hai cách, kiểm tra).** Đếm các cặp (đội khác rỗng, đội trưởng thuộc đội) từ $n$ người: theo cỡ đội $k$ được $\sum_k k\,C_n^k$; chọn đội trưởng trước ($n$ cách) rồi một tập con bất kỳ của $n - 1$ người còn lại làm đội viên ($2^{n-1}$ cách) được $n\,2^{n-1}$.
+
+**Bước 3.** $n = 10$: $10 \cdot 2^9 = 5120$.
+
+**Ý nghĩa.** Chia hai vế cho $2^n$: $\sum_k k \cdot C_n^k / 2^n = n/2$. Đó là kỳ vọng của số mặt ngửa khi tung $n$ đồng xu cân đối (phân phối nhị thức với $p = 1/2$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng chỉnh hợp khi thứ tự không quan trọng">
+
+"Chọn 3 bạn trực nhật từ 10 bạn: $10 \cdot 9 \cdot 8 = 720$ cách" là sai: cách đếm này coi (An, Bình, Chi) và (Chi, An, Bình) là khác nhau, nên mỗi nhóm bị đếm $3! = 6$ lần. Đáp số đúng $720 / 6 = 120$. Trước khi chọn công thức, hãy hỏi: đổi chỗ hai phần tử đã chọn có tạo ra cách mới không?
+
+</SaiLam>
+
+<SaiLam tieu_de="'chọn một nữ trước rồi chọn tự do' để đếm 'ít nhất một nữ'">
+
+Đếm đội 5 người có ít nhất một nữ bằng $C_4^1 \cdot C_9^4 = 4 \cdot 126 = 504$ là sai (lớn hơn cả $C_{10}^5 = 252$): đội có hai nữ bị đếm hai lần, một lần cho mỗi nữ được coi là "nữ chọn trước". Hãy đếm phần bù hoặc chia trường hợp theo số nữ (Bài tập 6).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm số mũ trong nhị thức">
+
+Trong $(a + b)^n$, số hạng ứng với $C_n^k$ là $a^k b^{n-k}$ (hoặc $a^{n-k} b^k$, cùng hệ số vì $C_n^k = C_n^{n-k}$), tổng hai số mũ luôn bằng $n$. Với $(2x - 1)^5$, đừng quên lũy thừa cả hệ số 2 và dấu trừ: hệ số của $x^3$ là $C_5^3 \cdot 2^3 \cdot (-1)^2$, không phải $C_5^3$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên 0! = 1 và các trường hợp biên">
+
+$C_n^0 = C_n^n = 1$ (có đúng một tập con rỗng và một tập con là cả tập), $A_n^0 = 1$ và $C_n^k = 0$ khi $k > n$. Các quy ước này không tuỳ tiện: chúng làm cho Pascal, Vandermonde và nhị thức Newton đúng không cần ngoại lệ.
+
+</SaiLam>

@@ -1,0 +1,357 @@
+---
+mo_ta: Đếm mà không liệt kê – chia trường hợp thì cộng, chia giai đoạn thì nhân; quy tắc trừ (đếm phần bù), quy tắc chia; số ánh xạ, số tập con, số xâu nhị phân.
+thoi_luong: 70
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3c
+    vi_tri: "Chương 3C, mục 3C.1 Qui tắc đếm (quy tắc nhân, quy tắc cộng, nhận xét về nguyên lý bù trừ)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đếm, mục Cơ sở của phép đếm"
+cap_nhat: 2026-12-06
+---
+
+import CayLuaChon from '../../../../components/tuong-tac/cau-truc-roi-rac/CayLuaChon.astro';
+
+## Trực giác
+
+Muốn biết có bao nhiêu mật khẩu 8 ký tự, bao nhiêu cấu hình siêu tham số, bao nhiêu tập con đặc trưng, ta không thể ngồi liệt kê. Phép đếm là nghệ thuật **chẻ nhỏ** việc đếm thành những phần đếm được dễ, rồi ráp lại. Chỉ có hai cách chẻ cơ bản.
+
+- **Chia trường hợp** ("hoặc cách này, hoặc cách kia"): đi từ nhà đến trường bằng xe buýt (3 tuyến) **hoặc** xe đạp (2 đường). Hai nhóm cách không chung nhau, nên có $3 + 2 = 5$ cách. Đây là **quy tắc cộng**.
+- **Chia giai đoạn** ("làm bước này, rồi làm bước kia"): chọn một áo (3 cái) **rồi** chọn một quần (2 cái). Mỗi áo đi được với cả 2 quần, nên có $3 \cdot 2 = 6$ bộ. Đây là **quy tắc nhân**.
+
+Hình dung quy tắc nhân bằng một **cây lựa chọn**: gốc là lúc chưa chọn gì, mỗi tầng là một bước, mỗi nhánh là một lựa chọn. Mỗi lá ứng với đúng một cách hoàn thành công việc, và nếu tầng thứ $i$ luôn phân $n_i$ nhánh thì số lá là $n_1 n_2 \cdots n_k$.
+
+Hai cạm bẫy đi kèm: cộng hai nhóm **có chung** phần tử thì đếm trùng (phải trừ phần chung), và nhân khi **số cách** ở bước sau thay đổi theo lựa chọn bước trước thì sai (phải chia trường hợp trước). Gần như mọi lời giải đếm trong chương này đều là tổ hợp khéo léo của cộng, nhân, trừ và chia.
+
+## Minh hoạ tương tác
+
+Bắt đầu với 2 bước, 3 cách rồi 2 cách: đếm lá và so với tích. Tăng số bước, đổi số cách ở từng bước, rồi bấm một lá để thấy nó là một **bộ** lựa chọn (mỗi bước một thành phần). Sau đó chọn kiểu "không lặp": số nhánh giảm dần $n, n-1, \dots$ vì phần tử đã chọn không được chọn lại, nhưng ở mỗi tầng **số** nhánh vẫn như nhau, nên quy tắc nhân vẫn dùng được.
+
+<CayLuaChon cac_buoc={[3, 2]} />
+
+## Định nghĩa
+
+Trong bài, $|A|$ là số phần tử của tập hữu hạn $A$. "Một công việc có $n$ cách thực hiện" nghĩa là tập các cách thực hiện có $n$ phần tử; mọi quy tắc dưới đây là phát biểu về lực lượng của tập hợp.
+
+### Quy tắc cộng
+
+<DinhLy tieu_de="quy tắc cộng">
+
+Nếu $A_1, A_2, \dots, A_k$ là các tập hữu hạn **đôi một rời nhau** ($A_i \cap A_j = \varnothing$ khi $i \ne j$) thì
+
+$$
+|A_1 \cup A_2 \cup \dots \cup A_k| = |A_1| + |A_2| + \dots + |A_k|.
+$$
+
+Phát biểu theo công việc: nếu một việc được làm theo **một trong** $k$ phương án, phương án $i$ có $n_i$ cách, và không cách nào thuộc hai phương án, thì có $n_1 + \dots + n_k$ cách làm việc đó.
+
+</DinhLy>
+
+Với $k = 2$ đây là định nghĩa của phép cộng số tự nhiên: ghép hai đống rời nhau thì số phần tử cộng lại. Trường hợp tổng quát chứng minh bằng quy nạp theo $k$: $A_1 \cup \dots \cup A_k = (A_1 \cup \dots \cup A_{k-1}) \cup A_k$, hai tập này rời nhau vì $A_k$ rời từng $A_i$.
+
+### Quy tắc nhân
+
+<DinhLy tieu_de="quy tắc nhân (dạng tích Descartes)">
+
+Với các tập hữu hạn $A_1, \dots, A_k$:
+
+$$
+|A_1 \times A_2 \times \dots \times A_k| = |A_1| \cdot |A_2| \cdots |A_k|.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Với $k = 2$: $A_1 \times A_2 = \bigcup_{a \in A_1} \{a\} \times A_2$, các tập $\{a\} \times A_2$ đôi một rời nhau và mỗi tập có $|A_2|$ phần tử, nên theo quy tắc cộng $|A_1 \times A_2| = |A_1| \cdot |A_2|$. Với $k$ tổng quát, quy nạp theo $k$ nhờ song ánh $A_1 \times \dots \times A_k \to (A_1 \times \dots \times A_{k-1}) \times A_k$. $\square$
+
+<DinhLy tieu_de="quy tắc nhân (dạng các bước liên tiếp)">
+
+Giả sử một công việc gồm $k$ bước làm lần lượt, và với **mọi** cách làm các bước trước, bước thứ $i$ luôn có đúng $n_i$ cách (tập các cách có thể thay đổi, nhưng **số** cách thì không). Khi đó công việc có $n_1 n_2 \cdots n_k$ cách thực hiện.
+
+</DinhLy>
+
+**Chứng minh.** Quy nạp theo $k$; $k = 1$ hiển nhiên. Giả sử đúng với $k - 1$ bước. Chia các cách làm theo lựa chọn ở bước 1: có $n_1$ nhóm rời nhau. Trong mỗi nhóm, các bước $2, \dots, k$ thoả giả thiết với $k - 1$ bước nên nhóm có $n_2 \cdots n_k$ phần tử. Quy tắc cộng cho tổng $n_1 \cdot (n_2 \cdots n_k)$. $\square$
+
+<LuuY tieu_de="khi nào không nhân được">
+
+Điều kiện "số cách ở bước $i$ không phụ thuộc các bước trước" là thiết yếu. Đếm số chẵn có 4 chữ số khác nhau: nếu chọn chữ số hàng đơn vị trước thì số cách chọn chữ số hàng nghìn là 9 hay 8 tuỳ chữ số hàng đơn vị có bằng 0 hay không. Khi đó phải **chia trường hợp** (cộng) rồi mới nhân trong từng trường hợp (Ví dụ 2).
+
+</LuuY>
+
+### Quy tắc trừ và quy tắc chia
+
+<TinhChat tieu_de="quy tắc trừ (đếm phần bù và bù trừ hai tập)">
+
+Với các tập hữu hạn $A, B \subseteq U$:
+
+1. $|U \setminus A| = |U| - |A|$;
+2. $|A \cup B| = |A| + |B| - |A \cap B|$.
+
+</TinhChat>
+
+**Chứng minh.** (1) $U = A \cup (U \setminus A)$ là hợp rời. (2) $A \cup B = A \cup (B \setminus A)$ là hợp rời và $B = (B \setminus A) \cup (A \cap B)$ là hợp rời, nên $|A \cup B| = |A| + |B| - |A \cap B|$. $\square$
+
+Ý (2) là trường hợp hai tập của **nguyên lý bù trừ**, được tổng quát ở <LienKetBai id="cau-truc-roi-rac/dem/bao-ham-loai-tru" />. Ý (1) rất hay dùng khi đề có chữ "ít nhất một", "không": đếm phần bù thường dễ hơn.
+
+<TinhChat tieu_de="quy tắc chia">
+
+Nếu $f : A \to B$ là toàn ánh và mỗi phần tử của $B$ có đúng $d$ tạo ảnh ($|f^{-1}(b)| = d$ với mọi $b \in B$) thì $|B| = |A| / d$.
+
+Phát biểu theo công việc: nếu một cách đếm đếm mỗi đối tượng **đúng $d$ lần** thì số đối tượng bằng kết quả đếm chia $d$.
+
+</TinhChat>
+
+**Chứng minh.** $A$ là hợp rời của các tập $f^{-1}(b)$, $b \in B$, mỗi tập $d$ phần tử; quy tắc cộng cho $|A| = d\,|B|$. $\square$
+
+### Ba hệ quả nền tảng
+
+<HeQua tieu_de="số ánh xạ, số xâu, số tập con">
+
+Cho $|A| = m$, $|B| = n$.
+
+1. Có $n^m$ ánh xạ từ $A$ vào $B$.
+2. Có $2^m$ xâu nhị phân độ dài $m$; tổng quát, có $n^m$ xâu độ dài $m$ trên bảng chữ $n$ ký tự.
+3. Tập $A$ có đúng $2^m$ tập con: $|\mathcal{P}(A)| = 2^{|A|}$.
+
+</HeQua>
+
+**Chứng minh.** (1) Liệt kê $A = \{a_1, \dots, a_m\}$; xác định ánh xạ là chọn lần lượt $f(a_1), \dots, f(a_m)$, mỗi bước $n$ cách. (2) Một xâu độ dài $m$ chính là một ánh xạ từ $\{1, \dots, m\}$ vào bảng chữ. (3) Ánh xạ $S \mapsto \chi_S$, với $\chi_S(a) = 1$ nếu $a \in S$ và $0$ nếu không, là song ánh từ $\mathcal{P}(A)$ lên tập các ánh xạ $A \to \{0, 1\}$; theo (1) tập này có $2^m$ phần tử. $\square$
+
+Song ánh "tập con ↔ vectơ chỉ báo 0/1" ở (3) là đúng cách máy tính lưu một tập con (mặt nạ bit) và cũng là cách mã hoá **one-hot / multi-hot** trong học máy.
+
+## Ví dụ
+
+<ViDu tieu_de="biển số xe">
+
+Một biển số gồm dãy 3 chữ cái (26 chữ) rồi dãy 3 chữ số (10 chữ số). Có bao nhiêu biển số nếu (a) chữ cái và chữ số được trùng nhau; (b) ba chữ cái đôi một khác nhau và ba chữ số đôi một khác nhau?
+
+**Lời giải.** Biển số được xác định bởi 6 bước chọn ký tự từ trái sang phải.
+
+(a) Mỗi chữ cái có 26 cách, mỗi chữ số có 10 cách: $26^3 \cdot 10^3 = 17\,576\,000$ biển số.
+
+(b) Chữ cái thứ nhất 26 cách, thứ hai 25 (khác chữ thứ nhất), thứ ba 24; tương tự chữ số $10 \cdot 9 \cdot 8$. Số cách ở mỗi bước không phụ thuộc cụ thể đã chọn gì, nên nhân được: $26 \cdot 25 \cdot 24 \cdot 10 \cdot 9 \cdot 8 = 15\,600 \cdot 720 = 11\,232\,000$.
+
+</ViDu>
+
+<ViDu tieu_de="số chẵn có 4 chữ số khác nhau – phải chia trường hợp">
+
+Có bao nhiêu số tự nhiên chẵn có 4 chữ số đôi một khác nhau?
+
+**Lời giải.** Gọi số là $\overline{abcd}$, $a \ne 0$, $d$ chẵn. Chọn $d$ trước vì nó bị ràng buộc nhiều; nhưng số cách chọn $a$ còn tuỳ $d = 0$ hay không, nên chia hai trường hợp rời nhau.
+
+- $d = 0$: $a$ có 9 cách (1–9), $b$ có 8 cách, $c$ có 7 cách: $9 \cdot 8 \cdot 7 = 504$.
+- $d \in \{2, 4, 6, 8\}$ (4 cách): $a \ne 0$ và $a \ne d$ nên 8 cách; $b$ khác $a, d$ nên 8 cách (được bằng 0); $c$ có 7 cách: $4 \cdot 8 \cdot 8 \cdot 7 = 1792$.
+
+Quy tắc cộng: $504 + 1792 = 2296$ số.
+
+**Kiểm tra bằng cách khác.** Số có 4 chữ số khác nhau: $9 \cdot 9 \cdot 8 \cdot 7 = 4536$. Số lẻ trong đó: $d$ lẻ 5 cách, $a$ khác 0 và $d$: 8 cách, $b$: 8, $c$: 7, được $5 \cdot 8 \cdot 8 \cdot 7 = 2240$. Số chẵn: $4536 - 2240 = 2296$. Khớp.
+
+</ViDu>
+
+<ViDu tieu_de="quy tắc trừ – xâu nhị phân">
+
+Có bao nhiêu xâu nhị phân độ dài 8 bắt đầu bằng bit 1 **hoặc** kết thúc bằng hai bit 00?
+
+**Lời giải.** Gọi $A$ là tập xâu bắt đầu bằng 1: 7 bit còn lại tự do, $|A| = 2^7 = 128$. Gọi $B$ là tập xâu kết thúc bằng 00: $|B| = 2^6 = 64$. $A \cap B$: cố định 3 bit, $|A \cap B| = 2^5 = 32$. Hai tập có chung phần tử nên không cộng thẳng được:
+
+$$
+|A \cup B| = 128 + 64 - 32 = 160.
+$$
+
+</ViDu>
+
+<ViDu tieu_de="quy tắc chia – xếp người quanh bàn tròn">
+
+Có bao nhiêu cách xếp 5 người ngồi quanh một bàn tròn 5 ghế, nếu hai cách xếp coi là như nhau khi cách này xoay thành cách kia (chỉ quan tâm ai ngồi cạnh ai, theo chiều kim đồng hồ)?
+
+**Lời giải.** Đánh số ghế 1–5 và xếp người vào ghế như xếp hàng: $5 \cdot 4 \cdot 3 \cdot 2 \cdot 1 = 120$ cách. Mỗi cách xếp quanh bàn tròn ứng với đúng 5 cách xếp có đánh số ghế (5 phép xoay, cho 5 cách xếp ghế khác nhau vì 5 người khác nhau). Theo quy tắc chia: $120 / 5 = 24$ cách.
+
+</ViDu>
+
+<ViDu tieu_de="lưới siêu tham số và chọn đặc trưng">
+
+(a) Một mô hình có 3 siêu tham số: tốc độ học thử 4 giá trị, độ sâu thử 5 giá trị, có hoặc không chuẩn hoá dữ liệu (2). Tìm kiếm lưới (grid search) với kiểm định chéo 5 phần phải huấn luyện bao nhiêu lần?
+(b) Có 20 đặc trưng. Chọn đặc trưng bằng cách thử **mọi** tập con khác rỗng thì phải thử bao nhiêu tập?
+
+**Lời giải.** (a) Một cấu hình là một phần tử của tích Descartes ba tập giá trị: $4 \cdot 5 \cdot 2 = 40$ cấu hình; mỗi cấu hình huấn luyện 5 lần: $40 \cdot 5 = 200$ lần.
+(b) Số tập con của tập 20 phần tử là $2^{20} = 1\,048\,576$, bỏ tập rỗng còn $1\,048\,575$. Mỗi đặc trưng thêm vào nhân đôi số tập con: đó là lý do tìm kiếm vét cạn bị thay bằng các chiến lược tham lam (thêm dần, bớt dần) hay điều chuẩn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Một quán có 4 món chính, 3 loại đồ uống và 2 món tráng miệng. Một suất ăn gồm đúng một món chính, một đồ uống và một món tráng miệng. Có bao nhiêu suất ăn khác nhau?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Lập suất ăn gồm ba bước: chọn món chính (4 cách), chọn đồ uống (3 cách), chọn tráng miệng (2 cách); số cách ở mỗi bước không phụ thuộc bước trước.
+
+**Bước 2.** Quy tắc nhân: $4 \cdot 3 \cdot 2 = 24$ suất ăn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trên giá có 5 cuốn sách Toán, 7 cuốn Vật lý và 3 cuốn Hoá học, các cuốn đôi một khác nhau. Có bao nhiêu cách chọn **một** cuốn sách?
+
+<DapSo gia_tri="15" />
+
+<LoiGiai>
+
+**Bước 1.** Cuốn được chọn là sách Toán, hoặc Vật lý, hoặc Hoá học: ba trường hợp rời nhau (một cuốn không thuộc hai môn).
+
+**Bước 2.** Quy tắc cộng: $5 + 7 + 3 = 15$ cách.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Một **hàm Boole** ba biến là một ánh xạ $f : \{0, 1\}^3 \to \{0, 1\}$. Có bao nhiêu hàm Boole ba biến khác nhau?
+
+<DapSo gia_tri="256" />
+
+<LoiGiai>
+
+**Bước 1.** Tập nguồn $\{0, 1\}^3$ có $2^3 = 8$ phần tử (quy tắc nhân: mỗi biến 2 giá trị).
+
+**Bước 2.** Số ánh xạ từ tập 8 phần tử vào tập 2 phần tử là $2^8 = 256$. Mỗi hàm ứng với một cột giá trị 8 dòng trong bảng chân trị.
+
+**Kết luận.** 256 hàm. Tổng quát có $2^{2^n}$ hàm Boole $n$ biến; con số này tăng cực nhanh, là lý do cần các dạng chuẩn để biểu diễn hàm Boole (chương Đại số Boole).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Mật khẩu dài đúng 6 ký tự, mỗi ký tự là chữ thường (26 chữ) hoặc chữ số (10 chữ số), và phải chứa **ít nhất một chữ số**. Có bao nhiêu mật khẩu?
+
+<DapSo gia_tri="1867866560" />
+
+<LoiGiai>
+
+**Bước 1.** Đếm trực tiếp "ít nhất một chữ số" phải chia nhiều trường hợp (1, 2, …, 6 chữ số). Đếm phần bù dễ hơn.
+
+**Bước 2.** Mọi xâu 6 ký tự trên bảng 36 ký tự: $36^6 = 2\,176\,782\,336$.
+
+**Bước 3.** Xâu không có chữ số nào (chỉ chữ thường): $26^6 = 308\,915\,776$.
+
+**Bước 4.** Quy tắc trừ: $36^6 - 26^6 = 1\,867\,866\,560$ mật khẩu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Có bao nhiêu số nguyên từ 1 đến 1000 chia hết cho 3 **hoặc** cho 5?
+
+<DapSo gia_tri="467" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $A$, $B$ là tập các số trong $\{1, \dots, 1000\}$ chia hết cho 3, cho 5. Số bội của $d$ không vượt quá $1000$ là $\lfloor 1000/d \rfloor$, nên $|A| = 333$, $|B| = 200$.
+
+**Bước 2.** $A \cap B$ là tập các số chia hết cho cả 3 và 5, tức chia hết cho 15: $|A \cap B| = \lfloor 1000/15 \rfloor = 66$.
+
+**Bước 3.** Quy tắc trừ: $|A \cup B| = 333 + 200 - 66 = 467$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Có bao nhiêu số tự nhiên **lẻ** có 3 chữ số đôi một khác nhau?
+
+<DapSo gia_tri="320" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi số là $\overline{abc}$. Chọn theo thứ tự ràng buộc nhiều nhất trước: $c$ lẻ, rồi $a \ne 0$, rồi $b$.
+
+**Bước 2.** $c \in \{1, 3, 5, 7, 9\}$: 5 cách. $a \ne 0$ và $a \ne c$: vì $c \ne 0$ nên $a$ có $9 - 1 = 8$ cách, **dù $c$ là số nào**. $b$ khác $a$ và $c$: $10 - 2 = 8$ cách.
+
+**Bước 3.** Quy tắc nhân: $5 \cdot 8 \cdot 8 = 320$.
+
+**Lưu ý.** Nếu chọn $a$ trước rồi mới chọn $c$ thì số cách chọn $c$ (4 hay 5) phụ thuộc $a$ lẻ hay chẵn, không nhân thẳng được. Thứ tự chọn khéo giúp tránh chia trường hợp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Số 360 có bao nhiêu ước số nguyên dương?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Phân tích $360 = 2^3 \cdot 3^2 \cdot 5$.
+
+**Bước 2.** Theo định lý cơ bản của số học, mỗi ước dương của 360 có dạng duy nhất $2^a 3^b 5^c$ với $0 \le a \le 3$, $0 \le b \le 2$, $0 \le c \le 1$, và ngược lại mọi bộ $(a, b, c)$ như vậy cho một ước. Đây là song ánh giữa tập ước và tích Descartes $\{0..3\} \times \{0..2\} \times \{0, 1\}$.
+
+**Bước 3.** Quy tắc nhân: $4 \cdot 3 \cdot 2 = 24$ ước.
+
+**Tổng quát.** $n = p_1^{e_1} \cdots p_r^{e_r}$ có $(e_1 + 1) \cdots (e_r + 1)$ ước dương.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho tập $X$ có $n$ phần tử. Có bao nhiêu cặp có thứ tự $(A, B)$ gồm hai tập con của $X$ thoả $A \subseteq B$? Tính kết quả khi $n = 5$.
+
+<DapSo gia_tri="243" />
+
+<LoiGiai>
+
+**Bước 1 (đổi góc nhìn).** Thay vì chọn $B$ rồi chọn $A \subseteq B$ (số cách chọn $A$ phụ thuộc $|B|$, không nhân thẳng được), ta quyết định **từng phần tử** $x \in X$ thuộc vùng nào.
+
+**Bước 2.** Vì $A \subseteq B$, mỗi $x$ rơi vào đúng một trong ba vùng: $x \in A$ (khi đó $x \in B$), $x \in B \setminus A$, hoặc $x \notin B$. Ngược lại, gán mỗi phần tử vào một vùng thì xác định duy nhất một cặp $(A, B)$ với $A \subseteq B$. Vậy các cặp cần đếm tương ứng một–một với các ánh xạ $X \to \{1, 2, 3\}$.
+
+**Bước 3.** Số ánh xạ là $3^n$. Với $n = 5$: $3^5 = 243$.
+
+**Kiểm tra bằng cách thứ hai.** Chọn $B$ có $k$ phần tử ($C_n^k$ cách, xem bài sau), rồi $A \subseteq B$ ($2^k$ cách): tổng $\sum_k C_n^k 2^k = (1 + 2)^n = 3^n$ theo nhị thức Newton. Với $n = 5$: $1 + 10 + 40 + 80 + 80 + 32 = 243$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="cộng khi hai nhóm có phần chung">
+
+"Lớp có 60 bạn thi Toán và 75 bạn thi Ngoại ngữ, vậy có $135$ bạn thi ít nhất một môn" là sai nếu có bạn thi cả hai: những bạn đó bị đếm hai lần. Quy tắc cộng chỉ dùng cho các nhóm **rời nhau**; nếu không, trừ đi phần chung: $|A \cup B| = |A| + |B| - |A \cap B|$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân khi số cách ở bước sau phụ thuộc bước trước">
+
+Đếm số chẵn có 4 chữ số khác nhau bằng "hàng đơn vị 5 cách, hàng nghìn 8 cách, …" là sai: nếu hàng đơn vị là 0 thì hàng nghìn có 9 cách, nếu không thì 8. Khi số cách thay đổi theo lựa chọn trước, hãy chia trường hợp (Ví dụ 2) hoặc đổi thứ tự chọn (Bài tập 6).
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm 'chọn ra' với 'xếp vào'">
+
+Số ánh xạ từ tập $m$ phần tử vào tập $n$ phần tử là $n^m$ (mỗi phần tử **nguồn** chọn một ảnh), không phải $m^n$. Hãy luôn hỏi: bước nào được lặp lại, và mỗi bước có bao nhiêu lựa chọn? Ở đây có $m$ bước (mỗi phần tử của tập nguồn), mỗi bước $n$ lựa chọn.
+
+</SaiLam>
+
+<SaiLam tieu_de="đếm 'ít nhất một' bằng cách cố định một phần tử">
+
+"Mật khẩu 6 ký tự có ít nhất một chữ số: chọn vị trí chữ số (6 cách), chọn chữ số (10 cách), 5 ký tự còn lại tự do ($36^5$)" cho $60 \cdot 36^5$, lớn hơn đáp số đúng $36^6 - 26^6$. Mật khẩu có hai chữ số trở lên bị đếm nhiều lần (một lần cho mỗi chữ số được coi là "chữ số được chọn"). Với "ít nhất một", hãy đếm phần bù.
+
+</SaiLam>

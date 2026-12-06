@@ -1,0 +1,337 @@
+---
+mo_ta: Khi phần tử được lặp lại – hoán vị lặp (xâu có chữ trùng), tổ hợp lặp (chọn có lặp, không thứ tự) bằng phương pháp sao và vạch; đếm nghiệm nguyên của phương trình có cận dưới, cận trên đơn.
+thoi_luong: 80
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3c
+    vi_tri: "Chương 3C, mục 3C.2 Các công thức về giải tích tổ hợp"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đếm, mục Hoán vị và tổ hợp suy rộng (có lặp)"
+cap_nhat: 2026-12-06
+---
+
+import SaoVach from '../../../../components/tuong-tac/cau-truc-roi-rac/SaoVach.astro';
+
+## Trực giác
+
+Bài trước chọn các phần tử **khác nhau, không lặp lại**. Đời thực thường có lặp:
+
+- Sắp xếp các chữ cái của từ BANANA: có ba chữ A giống nhau, đổi chỗ hai chữ A không tạo ra xâu mới. Đó là **hoán vị lặp**.
+- Mua 6 cái bánh từ 4 loại, mỗi loại còn rất nhiều: chỉ quan tâm mỗi loại bao nhiêu cái. Đó là **tổ hợp lặp**.
+- Chia 20 viên bi **giống nhau** cho 10 đứa trẻ: chỉ quan tâm mỗi trẻ được mấy viên, tức là đếm nghiệm nguyên không âm của $x_1 + \dots + x_{10} = 20$.
+
+Ý tưởng chung của hai trường hợp sau là **sao và vạch**: xếp các viên bi thành hàng (sao $\star$) và dùng $k - 1$ vạch để cắt hàng thành $k$ phần; phần thứ $i$ là số bi của người thứ $i$. Mỗi cách chia ứng với đúng một dãy gồm sao và vạch, và một dãy như vậy được xác định bởi **vị trí các vạch**. Bài toán khó (đếm nghiệm) đổi thành bài toán dễ (chọn vị trí), đúng tinh thần "tìm một song ánh tới thứ mình đã biết đếm".
+
+## Minh hoạ tương tác
+
+Với $n = 5$ viên kẹo và $k = 3$ em, bấm vào các ngôi sao để dời vạch và đọc nghiệm $(x_1, x_2, x_3)$ tương ứng. Thử tạo nghiệm $(0, 5, 0)$: hai vạch đứng sát nhau ở đầu và cuối đoạn sao. Sau đó bật "Mỗi biến ≥ 1": mỗi em được phát trước một viên, chỉ phần còn lại được chia tự do, và số nghiệm giảm từ $C_7^2$ xuống $C_4^2$.
+
+<SaoVach n={5} k={3} />
+
+## Định nghĩa
+
+### Bốn kiểu chọn
+
+Chọn $k$ phần tử từ $n$ **loại** (hoặc $n$ phần tử khác nhau), hai câu hỏi cho bốn trường hợp:
+
+| | Có thứ tự | Không thứ tự |
+|---|---|---|
+| **Không lặp** ($k \le n$) | chỉnh hợp $A_n^k = \dfrac{n!}{(n-k)!}$ | tổ hợp $C_n^k = \dfrac{n!}{k!(n-k)!}$ |
+| **Có lặp** | chỉnh hợp lặp $n^k$ | tổ hợp lặp $C_{n+k-1}^{k}$ |
+
+Chỉnh hợp lặp chập $k$ của $n$ là một xâu độ dài $k$ trên bảng $n$ ký tự, có $n^k$ cái (quy tắc nhân, xem <LienKetBai id="cau-truc-roi-rac/dem/nguyen-ly-dem" />). Bài này bổ sung ô còn lại và hoán vị lặp.
+
+### Hoán vị lặp
+
+<DinhNghia tieu_de="hoán vị lặp">
+
+Cho $n$ đối tượng gồm $k$ loại, loại $i$ có $n_i$ đối tượng **giống hệt nhau** ($n_1 + \dots + n_k = n$). Mỗi cách xếp $n$ đối tượng thành một hàng (hai cách chỉ khác nhau bởi việc đổi chỗ các đối tượng cùng loại coi là một) gọi là một **hoán vị lặp**.
+
+</DinhNghia>
+
+<DinhLy tieu_de="số hoán vị lặp (hệ số đa thức)">
+
+Số hoán vị lặp là
+
+$$
+\frac{n!}{n_1!\, n_2! \cdots n_k!} = C_n^{n_1}\, C_{n - n_1}^{n_2} \cdots C_{n_k}^{n_k}.
+$$
+
+</DinhLy>
+
+**Chứng minh 1 (chọn vị trí).** Có $n$ vị trí trong hàng. Chọn $n_1$ vị trí cho loại 1 ($C_n^{n_1}$ cách), rồi $n_2$ trong $n - n_1$ vị trí còn lại cho loại 2, … Quy tắc nhân cho tích các tổ hợp; rút gọn các giai thừa được vế trái.
+
+**Chứng minh 2 (quy tắc chia).** Dán nhãn tạm cho các đối tượng cùng loại để chúng khác nhau: có $n!$ cách xếp. Mỗi hoán vị lặp ứng với đúng $n_1! n_2! \cdots n_k!$ cách xếp có nhãn (hoán vị nhãn bên trong từng loại). Chia ra được công thức. $\square$
+
+<HeQua tieu_de="định lý đa thức">
+
+$$
+(x_1 + \dots + x_k)^n = \sum_{n_1 + \dots + n_k = n} \frac{n!}{n_1! \cdots n_k!}\, x_1^{n_1} \cdots x_k^{n_k},
+$$
+
+tổng lấy trên mọi bộ số tự nhiên $(n_1, \dots, n_k)$ có tổng $n$. Lý do giống nhị thức Newton: hệ số của $x_1^{n_1} \cdots x_k^{n_k}$ là số cách chọn từ mỗi thừa số một biến sao cho biến $x_i$ được chọn đúng $n_i$ lần, tức là số xâu có $n_i$ chữ $x_i$.
+
+</HeQua>
+
+### Tổ hợp lặp
+
+<DinhNghia tieu_de="tổ hợp lặp">
+
+Một **tổ hợp lặp chập $k$ của $n$ loại** là một cách chọn $k$ phần tử từ $n$ loại, mỗi loại được chọn nhiều lần, **không** xét thứ tự. Nói cách khác, đó là một bộ $(x_1, \dots, x_n)$ các số tự nhiên với $x_1 + \dots + x_n = k$, trong đó $x_i$ là số phần tử loại $i$ được chọn. (Về mặt tập hợp, đó là một **đa tập** cỡ $k$ trên tập $n$ phần tử.)
+
+</DinhNghia>
+
+<DinhLy tieu_de="số tổ hợp lặp – sao và vạch">
+
+Số tổ hợp lặp chập $k$ của $n$ loại, cũng là số nghiệm nguyên không âm của $x_1 + x_2 + \dots + x_n = k$, bằng
+
+$$
+C_{n+k-1}^{k} = C_{n+k-1}^{n-1}.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Cho nghiệm $(x_1, \dots, x_n)$ tương ứng với xâu gồm $x_1$ dấu $\star$, một vạch $|$, $x_2$ dấu $\star$, một vạch, …, $x_n$ dấu $\star$. Xâu có đúng $k$ sao và $n - 1$ vạch, độ dài $n + k - 1$. Ngược lại, mỗi xâu độ dài $n + k - 1$ gồm $k$ sao và $n - 1$ vạch cho lại đúng một nghiệm (đếm số sao trước vạch đầu, giữa hai vạch liên tiếp, sau vạch cuối). Vậy đây là song ánh. Xâu được xác định bởi tập vị trí của $n - 1$ vạch trong $n + k - 1$ vị trí, có $C_{n+k-1}^{n-1}$ cách. $\square$
+
+Ví dụ $n = 3$, $k = 5$: nghiệm $(2, 0, 3) \leftrightarrow \star\star||\star\star\star$; nghiệm $(0, 5, 0) \leftrightarrow |\star\star\star\star\star|$.
+
+### Phương trình nghiệm nguyên có điều kiện
+
+<TinhChat tieu_de="ba kỹ thuật đưa về sao và vạch">
+
+Xét $x_1 + \dots + x_n = k$ với $x_i$ nguyên.
+
+1. **Cận dưới** $x_i \ge a_i$ (kể cả $a_i$ âm): đặt $y_i = x_i - a_i \ge 0$, được $y_1 + \dots + y_n = k - (a_1 + \dots + a_n)$, có $C_{k - \sum a_i + n - 1}^{n-1}$ nghiệm (bằng 0 nếu $k - \sum a_i < 0$). Riêng $x_i \ge 1$ với mọi $i$: $C_{k-1}^{n-1}$ nghiệm.
+2. **Bất phương trình** $x_1 + \dots + x_n \le k$ ($x_i \ge 0$): thêm **biến bù** $x_{n+1} = k - (x_1 + \dots + x_n) \ge 0$, được phương trình $n + 1$ ẩn có tổng $k$: $C_{n+k}^{n}$ nghiệm.
+3. **Một cận trên** $x_j \le b$: đếm phần bù. Số nghiệm có $x_j \le b$ bằng (số nghiệm không có cận trên) trừ (số nghiệm có $x_j \ge b + 1$, dùng kỹ thuật 1).
+
+</TinhChat>
+
+Mỗi phép đặt ẩn mới ở trên là một **song ánh** giữa hai tập nghiệm (có ánh xạ ngược $x_i = y_i + a_i$), nên số nghiệm được bảo toàn. Khi có **nhiều** cận trên, phần bù là hợp của nhiều tập vi phạm có thể giao nhau: cần nguyên lý bù trừ ở <LienKetBai id="cau-truc-roi-rac/dem/bao-ham-loai-tru" />.
+
+## Ví dụ
+
+<ViDu tieu_de="xâu có chữ trùng">
+
+Có bao nhiêu xâu khác nhau tạo bởi tất cả các chữ cái của từ MISSISSIPPI?
+
+**Lời giải.** 11 chữ cái gồm M (1), I (4), S (4), P (2). Số hoán vị lặp:
+
+$$
+\frac{11!}{1!\,4!\,4!\,2!} = \frac{39\,916\,800}{1152} = 34\,650.
+$$
+
+Kiểm tra bằng chọn vị trí: $C_{11}^1 C_{10}^4 C_6^4 C_2^2 = 11 \cdot 210 \cdot 15 \cdot 1 = 34\,650$.
+
+</ViDu>
+
+<ViDu tieu_de="mua bánh – tổ hợp lặp">
+
+Tiệm có 4 loại bánh, mỗi loại còn nhiều. (a) Có bao nhiêu cách mua 6 cái bánh? (b) Bao nhiêu cách nếu mỗi loại có ít nhất một cái?
+
+**Lời giải.** Gọi $x_i$ là số bánh loại $i$; một cách mua là một nghiệm của $x_1 + x_2 + x_3 + x_4 = 6$.
+(a) $x_i \ge 0$: $C_{6+4-1}^{3} = C_9^3 = 84$ cách.
+(b) $x_i \ge 1$: mỗi loại "phát trước" một cái, còn 2 cái chọn tự do: $C_{2+3}^3 = C_5^3 = 10$ cách. Kiểm tra: hai cái còn lại cùng loại (4 cách) hoặc khác loại ($C_4^2 = 6$ cách), tổng 10.
+
+</ViDu>
+
+<ViDu tieu_de="bất phương trình – biến bù">
+
+Có bao nhiêu bộ số tự nhiên $(x_1, x_2, x_3)$ thoả $x_1 + x_2 + x_3 \le 10$?
+
+**Lời giải.** Đặt $x_4 = 10 - x_1 - x_2 - x_3 \ge 0$. Mỗi bộ $(x_1, x_2, x_3)$ thoả bất phương trình ứng với đúng một nghiệm tự nhiên của $x_1 + x_2 + x_3 + x_4 = 10$, có $C_{13}^3 = 286$ nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="cận dưới, cận dưới âm và một cận trên">
+
+Đếm nghiệm nguyên của $x_1 + x_2 + x_3 + x_4 = 12$ với $x_1 \ge 1$, $x_2 \ge -2$, $x_3 \ge 0$ và $0 \le x_4 \le 3$.
+
+**Lời giải.** Đặt $y_1 = x_1 - 1$, $y_2 = x_2 + 2$: $y_1 + y_2 + x_3 + x_4 = 12 - 1 + 2 = 13$, các ẩn không âm, còn điều kiện $x_4 \le 3$.
+Không xét cận trên: $C_{16}^3 = 560$. Vi phạm $x_4 \ge 4$: đặt $y_4 = x_4 - 4$, tổng còn $9$, có $C_{12}^3 = 220$.
+Kết quả: $560 - 220 = 340$. Kiểm tra theo $x_4 = 0, 1, 2, 3$: $C_{15}^2 + C_{14}^2 + C_{13}^2 + C_{12}^2 = 105 + 91 + 78 + 66 = 340$.
+
+</ViDu>
+
+<ViDu tieu_de="đếm đặc trưng đa thức trong học máy">
+
+Biến đổi đặc trưng đa thức bậc 2 trên $n = 10$ đặc trưng $x_1, \dots, x_{10}$ tạo ra mọi đơn thức $x_1^{e_1} \cdots x_{10}^{e_{10}}$ với $e_1 + \dots + e_{10} = 2$ (cả $x_i^2$ và $x_i x_j$). Có bao nhiêu đơn thức bậc đúng 2? Bậc từ 0 đến 2?
+
+**Lời giải.** Một đơn thức bậc 2 ứng với một nghiệm tự nhiên của $e_1 + \dots + e_{10} = 2$: $C_{11}^2 = 55$ (gồm 10 bình phương và $C_{10}^2 = 45$ tích chéo). Bậc $\le 2$: thêm biến bù, $C_{12}^2 = 66$ (gồm cả hằng số và 10 số hạng bậc 1). Số đặc trưng tăng theo $C_{n+d}^{d}$, khoảng $n^d / d!$, nên bậc cao nhanh chóng không khả thi với $n$ lớn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Có bao nhiêu xâu khác nhau tạo bởi tất cả các chữ cái của từ BANANA?
+
+<DapSo gia_tri="60" />
+
+<LoiGiai>
+
+**Bước 1.** 6 chữ cái gồm A (3), N (2), B (1).
+
+**Bước 2.** Số hoán vị lặp: $\dfrac{6!}{3!\,2!\,1!} = \dfrac{720}{12} = 60$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Có bao nhiêu cách chọn 5 quả từ ba loại táo, cam, lê (mỗi loại có nhiều quả giống nhau)?
+
+<DapSo gia_tri="21" />
+
+<LoiGiai>
+
+**Bước 1.** Một cách chọn là một nghiệm tự nhiên của $x_1 + x_2 + x_3 = 5$ ($x_i$ là số quả loại $i$).
+
+**Bước 2.** Số nghiệm: $C_{5+3-1}^{2} = C_7^2 = 21$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Phương trình $x_1 + x_2 + x_3 + x_4 = 10$ có bao nhiêu nghiệm nguyên không âm?
+
+<DapSo gia_tri="286" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi nghiệm ứng với một xâu gồm 10 sao và 3 vạch (độ dài 13).
+
+**Bước 2.** Chọn vị trí 3 vạch: $C_{13}^3 = 286$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Phương trình $x_1 + x_2 + x_3 = 15$ có bao nhiêu nghiệm nguyên thoả $x_1 \ge 2$, $x_2 \ge 3$, $x_3 \ge 0$?
+
+<DapSo gia_tri="66" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $y_1 = x_1 - 2$, $y_2 = x_2 - 3$: $y_1 + y_2 + x_3 = 10$ với các ẩn không âm.
+
+**Bước 2.** Số nghiệm: $C_{12}^2 = 66$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Chia 12 chiếc kẹo giống nhau cho 4 em sao cho mỗi em được ít nhất 2 chiếc. Có bao nhiêu cách?
+
+<DapSo gia_tri="35" />
+
+<LoiGiai>
+
+**Bước 1.** Gọi $x_i$ là số kẹo của em $i$: $x_1 + x_2 + x_3 + x_4 = 12$, $x_i \ge 2$.
+
+**Bước 2.** Phát trước mỗi em 2 chiếc ($y_i = x_i - 2 \ge 0$), còn $12 - 8 = 4$ chiếc: $y_1 + y_2 + y_3 + y_4 = 4$.
+
+**Bước 3.** Số cách: $C_{4+3}^{3} = C_7^3 = 35$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Có bao nhiêu bộ số tự nhiên $(x_1, x_2, x_3)$ thoả $x_1 + x_2 + x_3 \le 8$?
+
+<DapSo gia_tri="165" />
+
+<LoiGiai>
+
+**Bước 1.** Thêm biến bù $x_4 = 8 - x_1 - x_2 - x_3 \ge 0$; đây là song ánh giữa nghiệm của bất phương trình và nghiệm tự nhiên của $x_1 + x_2 + x_3 + x_4 = 8$.
+
+**Bước 2.** Số nghiệm: $C_{11}^{3} = 165$.
+
+**Kiểm tra.** Cộng theo tổng $s = 0, \dots, 8$: $\sum_{s=0}^{8} C_{s+2}^{2} = 1 + 3 + 6 + 10 + 15 + 21 + 28 + 36 + 45 = 165$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Phương trình $x_1 + x_2 + x_3 + x_4 = 12$ có bao nhiêu nghiệm nguyên không âm thoả $x_1 \ge 1$ và $x_2 \le 3$?
+
+<DapSo gia_tri="244" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $y_1 = x_1 - 1$: $y_1 + x_2 + x_3 + x_4 = 11$, các ẩn không âm, còn điều kiện $x_2 \le 3$.
+
+**Bước 2.** Không xét cận trên: $C_{14}^{3} = 364$.
+
+**Bước 3.** Phần bù $x_2 \ge 4$: đặt $y_2 = x_2 - 4$, tổng còn $7$, có $C_{10}^{3} = 120$.
+
+**Bước 4.** Số nghiệm: $364 - 120 = 244$.
+
+**Kiểm tra.** Theo $x_2 = 0, 1, 2, 3$: ba ẩn còn lại có tổng $11 - x_2$: $C_{13}^2 + C_{12}^2 + C_{11}^2 + C_{10}^2 = 78 + 66 + 55 + 45 = 244$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng số đơn thức $x_1^{e_1} x_2^{e_2} \cdots x_n^{e_n}$ có bậc **không quá** $d$ (gồm cả hằng số 1) bằng $C_{n+d}^{d}$. Áp dụng: biến đổi đặc trưng đa thức bậc $\le 3$ trên 5 đặc trưng tạo ra bao nhiêu đặc trưng (kể cả hằng số)?
+
+<DapSo gia_tri="56" />
+
+<LoiGiai>
+
+**Bước 1.** Đơn thức bậc $\le d$ ứng một–một với bộ số tự nhiên $(e_1, \dots, e_n)$ thoả $e_1 + \dots + e_n \le d$ (hai đơn thức bằng nhau khi và chỉ khi cùng bộ số mũ).
+
+**Bước 2.** Thêm biến bù $e_{n+1} = d - (e_1 + \dots + e_n) \ge 0$: song ánh tới nghiệm tự nhiên của $e_1 + \dots + e_{n+1} = d$.
+
+**Bước 3.** Theo sao và vạch ($n + 1$ ẩn, tổng $d$): $C_{d + n}^{n} = C_{n+d}^{d}$.
+
+**Bước 4.** $n = 5$, $d = 3$: $C_8^3 = 56$.
+
+**Kiểm tra bằng cách thứ hai.** Cộng số đơn thức bậc đúng $j$: $\sum_{j=0}^{3} C_{j+4}^{4} = 1 + 5 + 15 + 35 = 56$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng luỹ thừa hay tổ hợp thường cho bài chia vật giống nhau">
+
+Chia 5 viên kẹo **giống nhau** cho 3 em không phải $3^5$ (đó là số cách khi 5 viên kẹo **khác nhau**: mỗi viên chọn một em) và không phải $C_5^3$. Vật giống nhau thì chỉ có số lượng mỗi em nhận là quan trọng: $C_{5+2}^{2} = 21$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm số vạch hoặc tổng độ dài">
+
+$n$ ẩn cần $n - 1$ vạch (không phải $n$), và xâu dài $k + n - 1$. Kiểm tra nhanh với trường hợp nhỏ: $x_1 + x_2 = 2$ có 3 nghiệm $(0,2), (1,1), (2,0)$, đúng bằng $C_3^1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên trừ cận dưới khỏi vế phải">
+
+Với $x_i \ge 1$ mọi $i$, phải đếm nghiệm của tổng $k - n$ chứ không phải $k$: chia 20 bi cho 10 trẻ, mỗi trẻ ít nhất một viên, có $C_{19}^{9}$ cách (không phải $C_{29}^{9}$). Cận dưới âm thì vế phải **tăng**: $x_2 \ge -2$ cộng 2 vào vế phải.
+
+</SaiLam>
+
+<SaiLam tieu_de="xử lý cận trên bằng phép đặt ẩn tuỳ tiện">
+
+Điều kiện $x_j \le b$ không biến mất khi đặt ẩn mới: đặt $y_j = b - x_j \ge 0$ làm đổi dấu $x_j$ trong phương trình, không còn dạng sao và vạch. Cách đúng: đếm tất cả rồi trừ số nghiệm vi phạm $x_j \ge b + 1$. Có nhiều cận trên thì các tập vi phạm có thể giao nhau, phải dùng bù trừ.
+
+</SaiLam>

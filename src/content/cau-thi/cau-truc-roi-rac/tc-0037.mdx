@@ -1,0 +1,39 @@
+---
+bai: [cau-truc-roi-rac/dem/to-hop-lap]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 5
+diem: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Cho phương trình $x_1 + x_2 + x_3 + x_4 = 11$.
+
+a. Phương trình có bao nhiêu nghiệm nguyên không âm thỏa mãn $x_1 \ge 2$?
+
+b. Phương trình có bao nhiêu nghiệm nguyên không âm thỏa mãn $x_1 \ge 2$ và $x_3 < 2$?
+
+<LoiGiai>
+
+Nhắc lại: số nghiệm nguyên không âm của $y_1 + \dots + y_k = m$ là số tổ hợp lặp chập $m$ của $k$, bằng $C_{m+k-1}^{k-1}$.
+
+**Câu a.**
+
+**Bước 1.** Đặt $y_1 = x_1 - 2 \ge 0$. Phương trình thành $y_1 + x_2 + x_3 + x_4 = 9$ với mọi ẩn nguyên không âm; phép đặt này là song ánh giữa hai tập nghiệm.
+
+**Bước 2.** Số nghiệm: $C_{9+4-1}^{4-1} = C_{12}^{3} = 220$.
+
+**Câu b.**
+
+**Bước 1.** Điều kiện $x_3 < 2$ là cận trên, ta đếm phần bù: lấy số nghiệm có $x_1 \ge 2$ (câu a) trừ số nghiệm có $x_1 \ge 2$ **và** $x_3 \ge 2$.
+
+**Bước 2.** Với $x_1 \ge 2$, $x_3 \ge 2$: đặt $y_1 = x_1 - 2$, $y_3 = x_3 - 2$, được $y_1 + x_2 + y_3 + x_4 = 7$, có $C_{10}^{3} = 120$ nghiệm.
+
+**Bước 3.** Số nghiệm cần tìm: $220 - 120 = 100$.
+
+**Kiểm tra bằng cách thứ hai.** Chia theo giá trị của $x_3$. Nếu $x_3 = 0$: $y_1 + x_2 + x_4 = 9$, có $C_{11}^{2} = 55$ nghiệm. Nếu $x_3 = 1$: $y_1 + x_2 + x_4 = 8$, có $C_{10}^{2} = 45$ nghiệm. Tổng $55 + 45 = 100$.
+
+**Kết luận.** a) 220 nghiệm; b) 100 nghiệm.
+
+</LoiGiai>

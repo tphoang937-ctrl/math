@@ -1,0 +1,359 @@
+---
+mo_ta: Đếm hợp của các tập giao nhau bằng cộng – trừ xen kẽ; chứng minh qua hệ số nhị thức; dạng phần bù (sàng); ba ứng dụng kinh điển – số toàn ánh, số mất thứ tự, nghiệm nguyên có nhiều cận trên – và hàm Euler.
+thoi_luong: 90
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3c
+    vi_tri: "Chương 3C, mục 3C.1, Nhận xét 1.1 (Nguyên lý bù trừ) và Ví dụ 1.4"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Các kỹ thuật đếm nâng cao, mục Nguyên lý bù trừ và Ứng dụng của nguyên lý bù trừ"
+cap_nhat: 2026-12-06
+---
+
+import BuTruBaTap from '../../../../components/tuong-tac/cau-truc-roi-rac/BuTruBaTap.astro';
+
+## Trực giác
+
+Hỏi 100 người dùng: 63 người dùng Python, 27 dùng R, 54 dùng SQL. Có bao nhiêu người dùng ít nhất một công cụ? Cộng $63 + 27 + 54 = 144$ thì vượt cả 100: ai dùng hai công cụ bị đếm hai lần, ai dùng cả ba bị đếm ba lần.
+
+Sửa bằng cách **trừ đi các giao đôi một**: người dùng đúng hai công cụ giờ được đếm $2 - 1 = 1$ lần, đúng. Nhưng người dùng cả ba bị trừ ba lần (họ nằm trong cả ba giao đôi một), từ 3 lần còn $3 - 3 = 0$ lần: **thiếu**. Vậy phải **cộng lại** giao ba tập. Cộng, trừ, cộng… xen kẽ: đó là nguyên lý bù trừ.
+
+Câu hỏi then chốt cho mọi chứng minh: **một phần tử thuộc đúng $r$ tập được đếm bao nhiêu lần?** Câu trả lời là $C_r^1 - C_r^2 + C_r^3 - \dots = 1$, nhờ nhị thức Newton. Phần lớn ứng dụng dùng nguyên lý ở **dạng phần bù**: muốn đếm các đối tượng **không** có tính chất "xấu" nào, đếm tất cả rồi trừ hợp các tập "xấu". Đếm toàn ánh, đếm hoán vị không có điểm cố định, đếm nghiệm có cận trên đều theo khuôn đó.
+
+## Minh hoạ tương tác
+
+Kéo thanh "Bước" từ 0 đến 3. Ở mỗi miền của biểu đồ Venn, số lớn là số phần tử của miền, số trong ô tròn là **số lần miền đó đã được đếm** sau bước hiện tại (xanh: đúng 1 lần, đỏ: 0 lần, màu nhấn: thừa). Quan sát miền giữa (thuộc cả ba tập): 3 lần, rồi 0 lần, rồi 1 lần. Các miền thuộc đúng hai tập: 2 lần rồi 1 lần, và giữ nguyên ở bước 3.
+
+<BuTruBaTap mien={[20, 5, 15, 8, 25, 4, 10]} ten={['P', 'R', 'S']} />
+
+## Định nghĩa
+
+Trong bài, các tập đều hữu hạn. Với tập chỉ số $I \subseteq \{1, \dots, n\}$ khác rỗng, viết $A_I = \bigcap_{i \in I} A_i$.
+
+### Hai và ba tập
+
+<DinhLy tieu_de="bù trừ cho hai và ba tập">
+
+$$
+|A \cup B| = |A| + |B| - |A \cap B|,
+$$
+
+$$
+|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Công thức hai tập đã chứng minh ở <LienKetBai id="cau-truc-roi-rac/dem/nguyen-ly-dem" />. Với ba tập, áp dụng công thức hai tập cho $A \cup B$ và $C$:
+$|A \cup B \cup C| = |A \cup B| + |C| - |(A \cup B) \cap C|$. Theo luật phân phối, $(A \cup B) \cap C = (A \cap C) \cup (B \cap C)$, và $(A \cap C) \cap (B \cap C) = A \cap B \cap C$, nên
+$|(A \cup B) \cap C| = |A \cap C| + |B \cap C| - |A \cap B \cap C|$. Thay vào và khai triển $|A \cup B|$ được công thức. $\square$
+
+### Dạng tổng quát
+
+<DinhLy tieu_de="nguyên lý bù trừ">
+
+Với các tập hữu hạn $A_1, \dots, A_n$:
+
+$$
+\left| \bigcup_{i=1}^n A_i \right| = \sum_{i} |A_i| - \sum_{i < j} |A_i \cap A_j| + \sum_{i < j < k} |A_i \cap A_j \cap A_k| - \dots + (-1)^{n+1} |A_1 \cap \dots \cap A_n|,
+$$
+
+viết gọn: $\displaystyle \left| \bigcup_{i=1}^n A_i \right| = \sum_{\varnothing \ne I \subseteq \{1, \dots, n\}} (-1)^{|I|+1} |A_I|$.
+
+</DinhLy>
+
+**Chứng minh (đếm số lần mỗi phần tử được đếm).** Vế phải là tổng, trên mọi phần tử $x$, của số lần $x$ được tính. Phần tử $x$ không thuộc tập nào thì không được tính ở cả hai vế. Giả sử $x$ thuộc đúng $r \ge 1$ tập trong số $A_1, \dots, A_n$. Khi đó $x \in A_I$ khi và chỉ khi $I$ là tập con khác rỗng của $r$ chỉ số đó; có $C_r^i$ tập $I$ như vậy với $|I| = i$. Số lần $x$ được tính ở vế phải là
+
+$$
+\sum_{i=1}^{r} (-1)^{i+1} C_r^i = 1 - \sum_{i=0}^{r} (-1)^{i} C_r^i = 1 - (1 - 1)^r = 1,
+$$
+
+theo nhị thức Newton. Vậy mỗi phần tử của hợp được đếm đúng một lần ở vế phải, đúng như vế trái. $\square$
+
+### Dạng phần bù (sàng)
+
+<HeQua tieu_de="đếm các phần tử không có tính chất nào">
+
+Cho $A_1, \dots, A_n \subseteq U$ (tập $A_i$ gồm các phần tử có "tính chất xấu" thứ $i$). Quy ước $A_\varnothing = U$. Số phần tử không thuộc tập nào là
+
+$$
+\left| U \setminus \bigcup_{i=1}^n A_i \right| = \sum_{I \subseteq \{1, \dots, n\}} (-1)^{|I|} |A_I| = |U| - \sum_i |A_i| + \sum_{i<j} |A_i \cap A_j| - \dots
+$$
+
+Nếu $|A_I|$ chỉ phụ thuộc $|I| = i$, đặt $N_i = |A_I|$, công thức gọn thành $\displaystyle \sum_{i=0}^{n} (-1)^i C_n^i N_i$.
+
+</HeQua>
+
+### Ba ứng dụng kinh điển
+
+<HeQua tieu_de="số toàn ánh">
+
+Số toàn ánh từ tập $m$ phần tử lên tập $n$ phần tử là $\displaystyle \sum_{i=0}^{n} (-1)^i C_n^i (n - i)^m$.
+
+</HeQua>
+
+**Chứng minh.** $U$: mọi ánh xạ, $|U| = n^m$. $A_j$: các ánh xạ bỏ sót giá trị thứ $j$. Ánh xạ thuộc $A_I$ là ánh xạ vào tập $n - |I|$ giá trị còn lại: $N_i = (n - i)^m$. Áp dụng dạng phần bù. $\square$
+
+<HeQua tieu_de="số mất thứ tự">
+
+Số hoán vị $\sigma$ của $\{1, \dots, n\}$ **không có điểm cố định** ($\sigma(i) \ne i$ với mọi $i$) là
+
+$$
+D_n = \sum_{i=0}^{n} (-1)^i C_n^i (n - i)! = n! \sum_{i=0}^{n} \frac{(-1)^i}{i!}.
+$$
+
+</HeQua>
+
+**Chứng minh.** $U$: mọi hoán vị, $A_j$: các hoán vị giữ nguyên $j$. Hoán vị thuộc $A_I$ giữ nguyên mọi phần tử của $I$, tự do trên $n - i$ phần tử còn lại: $N_i = (n - i)!$. Áp dụng dạng phần bù và $C_n^i (n-i)! = n!/i!$. $\square$
+
+Vì $\sum_{i \ge 0} (-1)^i / i! = e^{-1}$, tỉ lệ $D_n / n!$ tiến rất nhanh tới $1/e \approx 0{,}368$: xếp ngẫu nhiên $n$ lá thư vào $n$ phong bì, xác suất không lá nào đúng chỗ gần như không phụ thuộc $n$.
+
+<HeQua tieu_de="nghiệm nguyên có nhiều cận trên">
+
+Số nghiệm tự nhiên của $x_1 + \dots + x_k = m$ với $x_j \le b_j$ ($j$ thuộc một tập chỉ số $J$) bằng $\displaystyle \sum_{I \subseteq J} (-1)^{|I|} C_{m - \sum_{j \in I}(b_j + 1) + k - 1}^{k-1}$, với quy ước số hạng bằng 0 khi $m - \sum_{j \in I}(b_j + 1) < 0$.
+
+</HeQua>
+
+**Chứng minh.** $A_j$: các nghiệm vi phạm $x_j \ge b_j + 1$. Nghiệm thuộc $A_I$ đếm bằng sao và vạch sau khi trừ $b_j + 1$ khỏi vế phải với mỗi $j \in I$ (xem <LienKetBai id="cau-truc-roi-rac/dem/to-hop-lap" />). $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="không chia hết cho 2, 3, 5">
+
+Có bao nhiêu số nguyên từ 1 đến 1000 không chia hết cho số nào trong ba số 2, 3, 5?
+
+**Lời giải.** $U = \{1, \dots, 1000\}$; $A_2, A_3, A_5$ là tập các bội của 2, 3, 5. Một số chia hết cho cả $a$ và $b$ nguyên tố cùng nhau khi và chỉ khi chia hết cho $ab$, nên $|A_2 \cap A_3| = \lfloor 1000/6 \rfloor$, v.v.
+
+- $|A_2| = 500$, $|A_3| = 333$, $|A_5| = 200$; tổng $1033$.
+- $|A_2 \cap A_3| = 166$, $|A_2 \cap A_5| = 100$, $|A_3 \cap A_5| = 66$; tổng $332$.
+- $|A_2 \cap A_3 \cap A_5| = \lfloor 1000/30 \rfloor = 33$.
+
+$|A_2 \cup A_3 \cup A_5| = 1033 - 332 + 33 = 734$; đáp số $1000 - 734 = 266$.
+
+</ViDu>
+
+<ViDu tieu_de="lá thư và phong bì – mất thứ tự">
+
+Bỏ ngẫu nhiên 5 lá thư vào 5 phong bì đã ghi địa chỉ (mỗi phong bì một lá). Có bao nhiêu cách để **không lá nào** vào đúng phong bì của nó?
+
+**Lời giải.** $D_5 = 5!\left(1 - 1 + \frac12 - \frac16 + \frac1{24} - \frac1{120}\right) = 120 - 120 + 60 - 20 + 5 - 1 = 44$. Tỉ lệ $44/120 \approx 0{,}367$, đã rất gần $1/e$.
+
+</ViDu>
+
+<ViDu tieu_de="phân công việc – số toàn ánh">
+
+Phân 6 công việc khác nhau cho 3 người, mỗi việc giao đúng một người, mỗi người nhận **ít nhất một** việc. Có bao nhiêu cách?
+
+**Lời giải.** Một cách phân công là một toàn ánh từ tập 6 việc lên tập 3 người:
+$3^6 - C_3^1 2^6 + C_3^2 1^6 - C_3^3 0^6 = 729 - 192 + 3 - 0 = 540$.
+
+**Liên hệ học máy.** Lấy mẫu ngẫu nhiên đều 6 điểm dữ liệu, mỗi điểm thuộc một trong 3 lớp với xác suất như nhau: xác suất mẫu có đủ cả 3 lớp là $540 / 3^6 \approx 0{,}74$. Với lớp hiếm, xác suất thiếu lớp còn lớn hơn: lý do người ta dùng lấy mẫu phân tầng (stratified).
+
+</ViDu>
+
+<ViDu tieu_de="nghiệm nguyên có cận hai phía">
+
+Đếm nghiệm nguyên của $x_1 + x_2 + x_3 + x_4 = 20$ với $1 \le x_i \le 7$.
+
+**Lời giải.** Đặt $y_i = x_i - 1 \in [0; 6]$: $y_1 + \dots + y_4 = 16$. Tính chất xấu $A_i$: $y_i \ge 7$. Do đối xứng, $N_i$ chỉ phụ thuộc số tập vi phạm $i$:
+$N_0 = C_{19}^3 = 969$; $N_1$: tổng còn $9$, $C_{12}^3 = 220$; $N_2$: tổng còn $2$, $C_5^3 = 10$; $N_3$: tổng còn $-5$, bằng 0.
+Số nghiệm $= 969 - 4 \cdot 220 + 6 \cdot 10 - 0 = 969 - 880 + 60 = 149$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm Euler">
+
+Có bao nhiêu số nguyên trong $\{1, \dots, 60\}$ nguyên tố cùng nhau với 60?
+
+**Lời giải.** $60 = 2^2 \cdot 3 \cdot 5$; một số nguyên tố cùng nhau với 60 khi và chỉ khi không chia hết cho 2, 3, 5. Bù trừ:
+$60 - (30 + 20 + 12) + (10 + 6 + 4) - 2 = 60 - 62 + 20 - 2 = 16$.
+Tổng quát, cùng lập luận cho $\varphi(n) = n \prod_{p \mid n} \left(1 - \frac1p\right)$; ở đây $60 \cdot \frac12 \cdot \frac23 \cdot \frac45 = 16$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $|A| = 25$, $|B| = 30$, $|A \cap B| = 10$. Tính $|A \cup B|$.
+
+<DapSo gia_tri="45" />
+
+<LoiGiai>
+
+**Bước 1.** Công thức hai tập: $|A \cup B| = |A| + |B| - |A \cap B|$.
+
+**Bước 2.** $25 + 30 - 10 = 45$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Lớp có 40 sinh viên: 25 bạn học thêm Toán, 20 bạn học thêm Tin, 8 bạn học cả hai. Có bao nhiêu bạn không học thêm môn nào?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Số bạn học ít nhất một môn: $25 + 20 - 8 = 37$.
+
+**Bước 2.** Số bạn không học thêm môn nào: $40 - 37 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Có bao nhiêu số nguyên từ 1 đến 100 chia hết cho ít nhất một trong các số 2, 3, 7?
+
+<DapSo gia_tri="72" />
+
+<LoiGiai>
+
+**Bước 1.** Số bội của $d$ trong $\{1, \dots, 100\}$ là $\lfloor 100/d \rfloor$. Ba số 2, 3, 7 đôi một nguyên tố cùng nhau, nên bội chung là bội của tích.
+
+**Bước 2.** Đơn: $50 + 33 + 14 = 97$. Đôi: $\lfloor 100/6 \rfloor + \lfloor 100/14 \rfloor + \lfloor 100/21 \rfloor = 16 + 7 + 4 = 27$. Ba: $\lfloor 100/42 \rfloor = 2$.
+
+**Bước 3.** $97 - 27 + 2 = 72$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Có bao nhiêu hoán vị của $\{1, 2, 3, 4, 5, 6\}$ mà các số 1, 2, 3 đều **không** đứng ở đúng vị trí của chính nó (số $i$ không ở vị trí $i$ với $i = 1, 2, 3$; các số 4, 5, 6 không ràng buộc)?
+
+<DapSo gia_tri="426" />
+
+<LoiGiai>
+
+**Bước 1.** $U$: mọi hoán vị, $|U| = 720$. $A_i$ ($i = 1, 2, 3$): các hoán vị giữ nguyên $i$.
+
+**Bước 2.** $|A_I| = (6 - |I|)!$: $N_1 = 120$, $N_2 = 24$, $N_3 = 6$.
+
+**Bước 3.** Dạng phần bù với 3 tính chất: $720 - C_3^1 \cdot 120 + C_3^2 \cdot 24 - C_3^3 \cdot 6 = 720 - 360 + 72 - 6 = 426$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Có bao nhiêu toàn ánh từ tập 5 phần tử lên tập 3 phần tử?
+
+<DapSo gia_tri="150" />
+
+<LoiGiai>
+
+**Bước 1.** Theo công thức số toàn ánh với $m = 5$, $n = 3$: $3^5 - C_3^1 2^5 + C_3^2 1^5 - C_3^3 0^5$.
+
+**Bước 2.** $243 - 96 + 3 - 0 = 150$.
+
+**Kiểm tra bằng cách thứ hai.** Kiểu cỡ các thớ (số tạo ảnh của 3 giá trị) là $\{3,1,1\}$ hoặc $\{2,2,1\}$. Kiểu $\{3,1,1\}$: chọn giá trị nhận 3 phần tử (3 cách), chọn 3 phần tử đó ($C_5^3 = 10$), gán 2 phần tử còn lại cho 2 giá trị còn lại ($2$ cách): $60$. Kiểu $\{2,2,1\}$: chọn giá trị nhận 1 phần tử (3), chọn phần tử đó (5), chia 4 phần tử còn lại thành hai cặp gán cho hai giá trị có thứ tự ($C_4^2 = 6$): $90$. Tổng $150$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Phương trình $x_1 + x_2 + x_3 = 15$ có bao nhiêu nghiệm nguyên thoả $0 \le x_i \le 6$ với $i = 1, 2, 3$?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Tính chất xấu $A_i$: $x_i \ge 7$. Không ràng buộc: $N_0 = C_{17}^2 = 136$.
+
+**Bước 2.** $N_1$: tổng còn $15 - 7 = 8$, $C_{10}^2 = 45$. $N_2$: tổng còn $1$, $C_3^2 = 3$. $N_3$: tổng còn $-6$, bằng 0.
+
+**Bước 3.** $136 - 3 \cdot 45 + 3 \cdot 3 - 0 = 136 - 135 + 9 = 10$.
+
+**Kiểm tra trực tiếp.** Đặt $z_i = 6 - x_i \in [0; 6]$: $z_1 + z_2 + z_3 = 3$, cận trên tự động thoả, có $C_5^2 = 10$ nghiệm. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Có bao nhiêu cách xếp các chữ cái A, A, B, B, C, C thành một hàng sao cho **không có hai chữ cái giống nhau đứng cạnh nhau**?
+
+<DapSo gia_tri="30" />
+
+<LoiGiai>
+
+**Bước 1.** $U$: mọi cách xếp, $|U| = \dfrac{6!}{2!\,2!\,2!} = 90$. Tính chất xấu $A_X$ ($X \in \{A, B, C\}$): hai chữ $X$ đứng cạnh nhau.
+
+**Bước 2.** $|A_X|$: dán hai chữ $X$ thành một khối, xếp 5 đối tượng gồm hai cặp chữ giống nhau: $\dfrac{5!}{2!\,2!} = 30$.
+
+**Bước 3.** $|A_X \cap A_Y|$: hai khối và hai chữ còn lại giống nhau: $\dfrac{4!}{2!} = 12$. $|A_A \cap A_B \cap A_C|$: ba khối khác nhau, $3! = 6$.
+
+**Bước 4.** Dạng phần bù: $90 - 3 \cdot 30 + 3 \cdot 12 - 6 = 30$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh rằng với $n \ge 1$, $D_n$ là số nguyên gần $n!/e$ nhất (tức $|D_n - n!/e| < \frac12$). Tính $D_7$.
+
+<DapSo gia_tri="1854" />
+
+<LoiGiai>
+
+**Bước 1.** Từ $e^{-1} = \sum_{i=0}^{\infty} (-1)^i / i!$ và $D_n = n! \sum_{i=0}^{n} (-1)^i / i!$:
+
+$$
+\frac{n!}{e} - D_n = n! \sum_{i=n+1}^{\infty} \frac{(-1)^i}{i!}.
+$$
+
+**Bước 2.** Đây là phần dư của một chuỗi đan dấu có số hạng giảm dần về 0, nên trị tuyệt đối không vượt quá số hạng đầu tiên bị bỏ:
+
+$$
+\left| \frac{n!}{e} - D_n \right| \le \frac{n!}{(n+1)!} = \frac{1}{n+1} \le \frac12,
+$$
+
+và bất đẳng thức là chặt vì các số hạng giảm ngặt. Vậy $D_n$ là số nguyên duy nhất cách $n!/e$ ít hơn $\frac12$.
+
+**Bước 3.** $7! = 5040$, $5040/e \approx 1854{,}11$, nên $D_7 = 1854$.
+
+**Kiểm tra bằng công thức.** $D_7 = 5040 - 5040 + 2520 - 840 + 210 - 42 + 7 - 1 = 1854$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dừng sau bước trừ giao đôi một">
+
+Với ba tập, $|A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C|$ bỏ sót hoàn toàn các phần tử thuộc cả ba tập (chúng được đếm $3 - 3 = 0$ lần). Phải cộng lại $|A \cap B \cap C|$. Kéo thanh Bước trong minh hoạ để thấy miền giữa về 0 ở bước 2.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng 'chỉ A và B' thay cho 'A và B'">
+
+Đề thường cho "$x$ người học cả A và B" nghĩa là $|A \cap B|$, **gồm cả** những người học thêm C. Nếu đề cho "chỉ học A và B" thì đó là miền $A \cap B \setminus C$, phải cộng thêm $|A \cap B \cap C|$ trước khi dùng công thức. Vẽ Venn và điền từ miền trong cùng ra ngoài để kiểm tra số liệu.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên số hạng bằng không hoặc sai dấu">
+
+Khi tổng còn lại âm (ví dụ $|A_2 \cap A_3| = 0$ vì vế phải âm), số hạng bằng 0 chứ không phải bị bỏ đi làm lệch dấu các số hạng sau. Dấu của số hạng chỉ phụ thuộc **số tập** trong giao: lẻ thì cộng, chẵn thì trừ (ở dạng hợp); ở dạng phần bù thì ngược lại.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân lực lượng cho giao các tập không độc lập">
+
+$|A_2 \cap A_3| = \lfloor 1000/6 \rfloor$ đúng vì 2 và 3 nguyên tố cùng nhau. Với bội của 4 và 6 thì giao là bội của $\mathrm{BCNN}(4, 6) = 12$, không phải 24. Giao luôn phải tính trực tiếp từ định nghĩa.
+
+</SaiLam>

@@ -1,0 +1,30 @@
+---
+bai: [cau-truc-roi-rac/dem/bao-ham-loai-tru]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-013
+thu_tu: 3
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d2
+---
+
+Trong tổng số 2504 sinh viên của khoa Công nghệ thông tin, có 1876 em học ngôn ngữ lập trình Pascal, 999 em học ngôn ngữ Fortran và 345 em học ngôn ngữ C. Ngoài ra biết rằng có 876 em học Pascal và Fortran, 232 em học Fortran và C, 290 em học Pascal và C, và 189 em theo học cả ba môn Pascal, Fortran và C. Hỏi có bao nhiêu sinh viên không học môn nào cả trong ba môn trên?
+
+<LoiGiai>
+
+**Bước 1.** Gọi $P, F, C$ lần lượt là tập sinh viên học Pascal, Fortran, C. Số sinh viên không học môn nào là $2504 - |P \cup F \cup C|$.
+
+**Bước 2.** Theo nguyên lý bù trừ cho ba tập:
+
+$$
+|P \cup F \cup C| = |P| + |F| + |C| - |P \cap F| - |F \cap C| - |P \cap C| + |P \cap F \cap C|.
+$$
+
+**Bước 3.** Thay số: $(1876 + 999 + 345) - (876 + 232 + 290) + 189 = 3220 - 1398 + 189 = 2011$.
+
+**Bước 4.** Số sinh viên không học môn nào: $2504 - 2011 = 493$.
+
+**Kiểm tra bằng các miền Venn.** Chỉ học P và F (không C): $876 - 189 = 687$; chỉ F và C: $232 - 189 = 43$; chỉ P và C: $290 - 189 = 101$; chỉ P: $1876 - 687 - 101 - 189 = 899$; chỉ F: $999 - 687 - 43 - 189 = 80$; chỉ C: $345 - 101 - 43 - 189 = 12$. Mọi miền đều không âm (số liệu nhất quán) và tổng bảy miền là $899 + 80 + 12 + 687 + 43 + 101 + 189 = 2011$.
+
+**Kết luận.** Có 493 sinh viên không học môn nào trong ba môn.
+
+</LoiGiai>
