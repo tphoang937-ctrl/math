@@ -96,7 +96,7 @@ $$P(T) = \frac35\cdot\frac59 + \frac25\cdot\frac49 = \frac{15 + 8}{45} = \frac{2
 
 <ViDu tieu_de="cập nhật Bayes nhiều lần">
 
-Tiếp Ví dụ 2: người đó làm xét nghiệm lần hai và lại dương tính. Giả sử với mỗi tình trạng (bệnh hay không), kết quả hai lần xét nghiệm độc lập với nhau. Tính xác suất người đó mắc bệnh.
+Tiếp ví dụ xét nghiệm với bệnh hiếm: người đó làm xét nghiệm lần hai và lại dương tính. Giả sử với mỗi tình trạng (bệnh hay không), kết quả hai lần xét nghiệm độc lập với nhau. Tính xác suất người đó mắc bệnh.
 
 **Lời giải.** Dùng hậu nghiệm sau lần một làm tiên nghiệm cho lần hai: $P(B) = \tfrac16$.
 $$P(B\mid ++) = \frac{\tfrac16\cdot0{,}99}{\tfrac16\cdot0{,}99 + \tfrac56\cdot0{,}05} = \frac{0{,}99}{0{,}99 + 0{,}25} \approx 0{,}7984.$$
@@ -140,13 +140,13 @@ Với hệ đầy đủ $H_1, \dots, H_n$ và $P(A) > 0$, đại lượng $\dfra
 
 <BaiTap id="bt-3" muc="thong-hieu">
 
-Với số liệu bài 1, biết $A$ đã xảy ra, tính $P(H_3\mid A)$ (làm tròn 4 chữ số thập phân). Nguyên nhân nào có khả năng nhất?
+Cho hệ đầy đủ $H_1, H_2, H_3$ với $P(H_1) = 0{,}5$, $P(H_2) = 0{,}3$, $P(H_3) = 0{,}2$ và $P(A\mid H_1) = 0{,}1$, $P(A\mid H_2) = 0{,}2$, $P(A\mid H_3) = 0{,}3$ (như bài tập đầu). Biết $A$ đã xảy ra, tính $P(H_3\mid A)$ (làm tròn 4 chữ số thập phân). Nguyên nhân nào có khả năng nhất?
 
 <DapSo gia_tri="0.3529" sai_so={0.0005} />
 
 <LoiGiai>
 
-**Bước 1.** Theo Bayes: $P(H_k\mid A) = \dfrac{P(H_k)P(A\mid H_k)}{P(A)}$ với $P(A) = 0{,}17$.
+**Bước 1.** Theo công thức toàn phần $P(A) = 0{,}05 + 0{,}06 + 0{,}06 = 0{,}17$. Theo Bayes: $P(H_k\mid A) = \dfrac{P(H_k)P(A\mid H_k)}{P(A)}$.
 
 **Bước 2.** $P(H_1\mid A) = \dfrac{0{,}05}{0{,}17} \approx 0{,}2941$, $P(H_2\mid A) = \dfrac{0{,}06}{0{,}17} \approx 0{,}3529$, $P(H_3\mid A) = \dfrac{0{,}06}{0{,}17} \approx 0{,}3529$.
 
