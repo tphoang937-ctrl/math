@@ -1,4 +1,4 @@
-import { Plot, Segment, Line, Point, Label } from '../../../../tuong-tac/core';
+import { Plot, Segment, Line, Point, Label } from '../../../core';
 import { toNumber, type PhanSo } from '../../lib/phan-so';
 
 const TONES = ['chinh', 'phu', 'tot', 'nhan', 'xau'] as const;

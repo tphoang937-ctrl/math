@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ps, cong, tru, nhan, chia, am, bang, laKhong, toNumber, toTex, toText, docPhanSo, nghichDao } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/phan-so';
+import { ps, cong, tru, nhan, chia, am, bang, laKhong, toNumber, toTex, toText, docPhanSo, nghichDao } from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/phan-so';
 
 describe('phân số chính xác', () => {
   it('tự rút gọn và đưa dấu lên tử', () => {

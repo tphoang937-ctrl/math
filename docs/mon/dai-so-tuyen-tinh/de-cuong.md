@@ -110,7 +110,7 @@ chéo hoá ───────────────────────
 
 ## Logic tính toán có test (TDD)
 
-Thư mục `src/components/mon/dai-so-tuyen-tinh/lib/`, test ở `tests/unit/dai-so-tuyen-tinh/`:
+Thư mục `src/components/tuong-tac/dai-so-tuyen-tinh/lib/`, test ở `tests/unit/dai-so-tuyen-tinh/`:
 
 - `phan-so.ts`: số hữu tỉ chính xác (cộng, trừ, nhân, chia, rút gọn, định dạng LaTeX).
 - `ma-tran.ts`: ma trận phân số; nhân, chuyển vị, định thức (khai triển và khử), hạng, nghịch đảo.

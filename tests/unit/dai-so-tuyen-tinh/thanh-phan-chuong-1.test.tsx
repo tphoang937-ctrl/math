@@ -1,9 +1,9 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
-import NhanMaTran from '../../../src/components/mon/dai-so-tuyen-tinh/tuong-tac/NhanMaTran';
-import KhuGauss from '../../../src/components/mon/dai-so-tuyen-tinh/tuong-tac/KhuGauss';
-import BienLuanThamSo from '../../../src/components/mon/dai-so-tuyen-tinh/tuong-tac/BienLuanThamSo';
+import NhanMaTran from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/NhanMaTran';
+import KhuGauss from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/KhuGauss';
+import BienLuanThamSo from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/BienLuanThamSo';
 
 afterEach(() => cleanup());
 

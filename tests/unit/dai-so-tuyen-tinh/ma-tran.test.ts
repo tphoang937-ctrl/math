@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { tuSo, sangSo, nhanMaTran, congMaTran, nhanVoiSo, chuyenVi, dinhThuc, hang, nghichDao, donVi, bangNhau, toTexMaTran } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/ma-tran';
-import { ps } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/phan-so';
+import { tuSo, sangSo, nhanMaTran, congMaTran, nhanVoiSo, chuyenVi, dinhThuc, hang, nghichDao, donVi, bangNhau, toTexMaTran } from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/ma-tran';
+import { ps } from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/phan-so';
 
 describe('phép toán ma trận', () => {
   // Đề giữa kỳ 2023-2024, câu 1 (giá trị kỳ vọng tính bằng SymPy)

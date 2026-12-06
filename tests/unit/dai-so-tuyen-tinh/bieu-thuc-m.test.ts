@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { docDaThuc, giaTri, daThucTex } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/bieu-thuc-m';
-import { ps, toText } from '../../../src/components/mon/dai-so-tuyen-tinh/lib/phan-so';
+import { docDaThuc, giaTri, daThucTex } from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/bieu-thuc-m';
+import { ps, toText } from '../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/phan-so';
 
 const tai = (s: string, m: number | [number, number]) => toText(giaTri(docDaThuc(s)!, Array.isArray(m) ? ps(m[0], m[1]) : ps(m)));
 

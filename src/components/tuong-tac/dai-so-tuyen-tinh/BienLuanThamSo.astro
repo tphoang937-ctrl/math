@@ -1,0 +1,7 @@
+---
+import C, { type BienLuanThamSoProps } from './minh-hoa/BienLuanThamSo';
+import './dstt.css';
+type Props = BienLuanThamSoProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="BienLuanThamSo"><C client:visible {...props} /></div>

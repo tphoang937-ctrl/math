@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Demo, Slider } from '../../../tuong-tac/core';
+import { Demo, Slider } from '../../core';
 import { ps, docPhanSo, toText, toNumber, type PhanSo } from '../lib/phan-so';
 import { dinhThuc, type MaTran } from '../lib/ma-tran';
 import { khuGauss, phanLoaiNghiem } from '../lib/khu-gauss';

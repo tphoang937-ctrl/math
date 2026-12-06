@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Demo } from '../../../tuong-tac/core';
+import { Demo } from '../../core';
 import { tuSo, nhanMaTran, co, type MaTran } from '../lib/ma-tran';
 import { toText } from '../lib/phan-so';
 import { BangMaTran } from './chung/BangMaTran';
@@ -10,7 +10,12 @@ import { chiSo, thuaSo } from './chung/chu';
  * nhân với cột nào của ma trận phải, và tổng các tích được cộng ra sao.
  * Nút "Đổi thứ tự" tính BA để thấy phép nhân không giao hoán (thậm chí khác cỡ).
  */
-export default function NhanMaTran({ A, B }: { A: number[][]; B: number[][] }) {
+export interface NhanMaTranProps {
+  A: number[][];
+  B: number[][];
+}
+
+export default function NhanMaTran({ A, B }: NhanMaTranProps) {
   const [dao, setDao] = useState(false);
   const [sel, setSel] = useState<[number, number] | null>(null);
   const [tenP, tenQ] = dao ? ['B', 'A'] : ['A', 'B'];
