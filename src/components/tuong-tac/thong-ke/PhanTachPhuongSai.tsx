@@ -1,6 +1,6 @@
 import { Fragment } from 'preact';
 import { useMemo, useState } from 'preact/hooks';
-import { Demo, Plot, Point, Segment, Label, Slider } from '../core';
+import { Demo, Plot, Point, Segment, Label, Slider, ticks } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { createRng, sampleNormal } from '../xac-suat/lib/ngau-nhien';
 import { anovaTuDuLieu } from './lib/so-sanh';
@@ -55,7 +55,10 @@ export default function PhanTachPhuongSai({ du_lieu = MAC_DINH, ten_nhom }: { du
       }
       note="Chấm: quan sát; vạch ngang đậm: trung bình nhóm; nét đứt: trung bình chung. SSB lớn khi các vạch ngang cách xa nét đứt; SSW lớn khi các chấm toả rộng quanh vạch của nhóm mình. Cùng khoảng cách giữa các trung bình, dữ liệu trong nhóm càng phân tán thì F càng nhỏ."
     >
-      <Plot x={[0.4, k + 0.6]} y={[lo, hi]} width={480} height={280} label="Dữ liệu theo nhóm" xLabel="" yLabel="giá trị">
+      <Plot x={[0.1, k + 0.6]} y={[lo, hi]} width={480} height={280} axes={false} label="Dữ liệu theo nhóm" xLabel="" yLabel="">
+        {ticks(lo, hi, 6).map((v) => (
+          <Label key={v} x={0.15} y={v} text={fmt(v)} anchor="start" tone="nhat" />
+        ))}
         <Segment from={[0.45, a.tb]} to={[k + 0.55, a.tb]} tone="nhat" dashed />
         {nhom.map((xs, i) => (
           <Fragment key={i}>

@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Demo, Plot, Segment, Point, Label, Slider } from '../core';
+import { Demo, Plot, Segment, Point, Label, Slider, ticks } from '../core';
 import { fmt } from '../../../lib/math/format';
 import { createRng, sampleNormal } from '../xac-suat/lib/ngau-nhien';
 import { tCap, sdHieu, tHaiMau } from './lib/so-sanh';
@@ -64,15 +64,18 @@ export default function CapTruocSau({
       }
       note={`Mỗi đoạn là một đối tượng, nối lần đo "${nhan1}" với "${nhan2}"; xanh là tăng, đỏ là giảm. Số liệu trong khung tính từ bảng tóm tắt (trung bình, độ lệch chuẩn, r); các đoạn là một mẫu minh hoạ có đúng tương quan đó. r càng lớn, các đoạn càng "song song", hiệu ít phân tán, S_d nhỏ và t lớn.`}
     >
-      <Plot x={[-0.4, 1.4]} y={[lo, hi]} width={420} height={260} label="Hai lần đo trên cùng đối tượng" xLabel="" yLabel="điểm">
+      <Plot x={[-0.45, 1.3]} y={[lo, hi]} width={420} height={260} axes={false} label="Hai lần đo trên cùng đối tượng" xLabel="" yLabel="">
+        {ticks(lo, hi, 5).map((v) => (
+          <Label key={v} x={-0.42} y={v} text={fmt(v)} anchor="start" tone="nhat" />
+        ))}
         {cap.map(([a, b], i) => (
           <Segment key={i} from={[0, a]} to={[1, b]} tone={b >= a ? 'tot' : 'xau'} width={1} />
         ))}
         <Point x={0} y={m1} r={6} tone="chinh" />
         <Point x={1} y={m2} r={6} tone="chinh" />
         <Segment from={[0, m1]} to={[1, m2]} tone="chinh" width={3} />
-        <Label x={0} y={hi - (hi - lo) * 0.04} text={nhan1} anchor="middle" />
-        <Label x={1} y={hi - (hi - lo) * 0.04} text={nhan2} anchor="middle" />
+        <Label x={0} y={hi - (hi - lo) * 0.04} text={nhan1} anchor="middle" tone="chinh" />
+        <Label x={1} y={hi - (hi - lo) * 0.04} text={nhan2} anchor="middle" tone="chinh" />
       </Plot>
     </Demo>
   );
