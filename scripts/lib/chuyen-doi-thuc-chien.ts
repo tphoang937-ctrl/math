@@ -25,9 +25,19 @@ const scalar = (v: unknown) => {
   return /^[\w.\-/]+$/.test(s) ? s : JSON.stringify(s);
 };
 
+/** ghi_chu cho biết thời gian là ghi tạm (đề gốc không ghi) → không giữ (không suy đoán). */
+export function thoiGianGhiTam(ghiChu: unknown): boolean {
+  const g = String(ghiChu ?? '');
+  return (
+    /tạm[^.;]*\d+\s*phút/i.test(g) ||
+    /\d+\s*phút[^.;]*(ước lượng|tạm)/i.test(g) ||
+    /(không ghi|thiếu)[^.;]*thời gian/i.test(g)
+  );
+}
+
 function setYaml(d: Obj): string {
   let s = '';
-  if (d.thoi_gian !== undefined) s += `thoi_gian: ${scalar(d.thoi_gian)}\n`;
+  if (d.thoi_gian !== undefined && !thoiGianGhiTam(d.ghi_chu)) s += `thoi_gian: ${scalar(d.thoi_gian)}\n`;
   if (d.giu_cho === true) s += 'giu_cho: true\n';
   if (d.tai_lieu !== undefined) s += `nguon_noi_bo: ${scalar(d.tai_lieu)}\n`;
   return s || 'giu_cho: false\n';

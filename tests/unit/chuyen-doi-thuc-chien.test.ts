@@ -62,6 +62,23 @@ describe('convertLegacy', () => {
       'de-thi:m/gk-2023-2024/cau-01': 'de-thi:m/tc-0005',
     });
   });
+  it('thời gian ghi tạm (đề gốc không có, ghi_chu nói "ghi tạm") thì bỏ, không suy đoán', () => {
+    const r = convertLegacy({
+      'src/content/de-thi/m/gk-2023-2024-hk1.yaml':
+        'mon: m\nloai_ky_thi: giua-ky\nnam_hoc: 2023-2024\nthoi_gian: 50\ntai_lieu: x\nghi_chu: "Đề không ghi mã đề và thời gian làm bài; ghi tạm 50 phút như đề khác."\n',
+      'src/content/de-thi/m/ck-2023-2024-hk1.yaml':
+        'mon: m\nloai_ky_thi: cuoi-ky\nnam_hoc: 2023-2024\nthoi_gian: 90\ntai_lieu: y\nghi_chu: "Đề không ghi học kỳ (ghi tạm học kỳ 1)."\n',
+    });
+    expect(r.write['src/content/de-thi/m/bo-002.yaml']).toBe('nguon_noi_bo: x\n');
+    expect(r.write['src/content/de-thi/m/bo-001.yaml']).toBe('thoi_gian: 90\nnguon_noi_bo: y\n');
+  });
+  it('thời gian "ước lượng" hoặc đề "không ghi … thời gian" cũng bỏ', async () => {
+    const { thoiGianGhiTam } = await import('../../scripts/lib/chuyen-doi-thuc-chien.ts');
+    expect(thoiGianGhiTam('Đề không ghi mã đề và thời gian (60 phút là ước lượng); câu 5 không ghi điểm.')).toBe(true);
+    expect(thoiGianGhiTam('Ảnh chụp phần đề, không ghi mã đề, học kỳ và thời gian; 45 phút là ước lượng để bấm giờ.')).toBe(true);
+    expect(thoiGianGhiTam('Đề thi số 1; sinh viên không được sử dụng tài liệu.')).toBe(false);
+    expect(thoiGianGhiTam('Đề không ghi học kỳ; ghi tạm học kỳ 1.')).toBe(false);
+  });
   it('chạy lại trên kết quả thì không đổi gì (idempotent)', () => {
     const after: Record<string, string> = { ...legacy() };
     for (const r of remove) delete after[r];
