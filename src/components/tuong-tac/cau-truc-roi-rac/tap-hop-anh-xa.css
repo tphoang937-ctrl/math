@@ -1,0 +1,9 @@
+/* Kiểu riêng cho minh hoạ chương Tập hợp và ánh xạ (chỉ dùng token màu của khung). */
+.ctrr-ghi { color: var(--chu-nhat); font-size: var(--co-chu-nho, 13px); }
+.ctrr-danh-sach-anh-xa { display: flex; flex-wrap: wrap; gap: 6px; max-height: 260px; overflow-y: auto; padding: 4px; }
+.ctrr-the-anh-xa { font: 0.9rem var(--font-mono, ui-monospace, monospace); padding: 4px 8px; min-height: var(--cham-nho, 36px); border-radius: 6px; border: 1px solid var(--vien-dieu-khien, var(--vien)); background: var(--nen); color: var(--chu); cursor: pointer; }
+.ctrr-the-anh-xa.don { border-color: var(--chinh); }
+.ctrr-the-anh-xa.toan { border-color: var(--nhan, var(--chinh)); border-style: dashed; }
+.ctrr-the-anh-xa.song { border-color: var(--tot); border-width: 2px; font-weight: 700; }
+.ctrr-the-anh-xa[aria-pressed='true'] { background: color-mix(in srgb, var(--chinh) 22%, transparent); }
+.ctrr-the-anh-xa:focus-visible { outline: 2px solid var(--vong-focus, var(--chinh)); outline-offset: 2px; }

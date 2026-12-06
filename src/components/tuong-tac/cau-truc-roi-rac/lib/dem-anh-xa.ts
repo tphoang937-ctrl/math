@@ -2,12 +2,13 @@
  * Liệt kê và đếm ánh xạ giữa hai tập hữu hạn (bài Đơn ánh, toàn ánh, song ánh).
  * Có test: tests/unit/cau-truc-roi-rac/dem-anh-xa.test.ts.
  */
-import { phanLoai } from './anh-xa';
+import { phanLoai } from "./anh-xa";
 
 /** Mọi ánh xạ {0..m−1} → {0..n−1}, mỗi ánh xạ là mảng f với f[x] = ảnh của x; thứ tự từ điển. */
 export function lietKeAnhXa(m: number, n: number): number[][] {
   let ds: number[][] = [[]];
-  for (let i = 0; i < m; i++) ds = ds.flatMap((f) => Array.from({ length: n }, (_, y) => [...f, y]));
+  for (let i = 0; i < m; i++)
+    ds = ds.flatMap((f) => Array.from({ length: n }, (_, y) => [...f, y]));
   return ds;
 }
 
