@@ -1,0 +1,389 @@
+---
+mo_ta: Mặt tham số và diện tích mặt, tích phân mặt loại một (khối lượng tấm mỏng cong, không phụ thuộc hướng), mặt định hướng và tích phân mặt loại hai (thông lượng của trường vectơ qua mặt), cách tính qua tham số hoá và qua hình chiếu.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 5, §2 Tích phân mặt: I. Định nghĩa tích phân mặt loại 1, II. Định nghĩa tích phân mặt loại 2, tr. 242–247"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 16, mục 16.6 Parametric Surfaces and Their Areas và 16.7 Surface Integrals (đối chiếu ý nghĩa thông lượng)"
+cap_nhat: 2026-12-06
+---
+
+import ThongLuongMat from '../../../../components/tuong-tac/giai-tich-2/ThongLuongMat.astro';
+
+## Trực giác
+
+Tích phân mặt là phiên bản "hai chiều cong" của tích phân đường, và cũng có hai loại.
+
+**Loại một: cộng một đại lượng vô hướng theo diện tích.** Một tấm tôn mỏng uốn cong có mật độ khối lượng $f$ (kg/m²) thay đổi theo vị trí. Chia tấm thành những mảnh nhỏ diện tích $\Delta S$, mỗi mảnh nặng khoảng $f\,\Delta S$; cộng lại được khối lượng $\iint_S f\,dS$. Không cần biết mặt nào là "mặt trên".
+
+**Loại hai: thông lượng.** Căng một tấm lưới trong dòng nước có vận tốc $F$. Lượng nước chảy qua một mảnh lưới nhỏ trong một đơn vị thời gian bằng thể tích hình hộp xiên đáy $\Delta S$, cạnh xiên $F$: chiều cao là thành phần của $F$ **vuông góc** với lưới, tức $F\cdot n$. Lưới song song với dòng chảy thì không có nước chảy qua; lưới vuông góc thì nhiều nhất. Cộng lại được **thông lượng** $\iint_S F\cdot n\,dS$. Ở đây phải chọn trước pháp tuyến $n$ chỉ phía nào là "chảy qua theo chiều dương": đổi phía thì thông lượng đổi dấu.
+
+Thông lượng có mặt khắp vật lý (lượng nhiệt, dòng điện, điện thông qua một mặt) và là nửa còn lại của công thức Gauss–Ostrogradski ở bài sau. Diện tích mặt cong cũng là một ví dụ: trong học máy, các phân phối xác suất trên mặt cầu (hướng, phép quay) cần chuẩn hoá bằng đúng tích phân mặt này.
+
+## Minh hoạ tương tác
+
+Xoay pháp tuyến $n$ của đĩa bằng hai góc $\theta$, $\varphi$ và quan sát thông lượng. Với **trường đều** $(0, 0, 1)$, thông lượng bằng $\cos\theta$ nhân diện tích: lớn nhất khi đĩa nằm ngang ($\theta = 0$), bằng $0$ khi đĩa dựng đứng ($\theta = 90°$), âm khi lật ngược. Chuyển sang **trường nguồn** hay **trường quay** để thấy thông lượng phụ thuộc cả vào vị trí của đĩa trong trường. Hai thanh dưới cùng chỉ xoay góc nhìn.
+
+<ThongLuongMat che_do="dia" truong="deu" />
+
+## Định nghĩa
+
+### Mặt tham số và diện tích mặt
+
+<DinhNghia tieu_de="mặt tham số trơn">
+
+Một **mặt tham số** là ánh xạ $\vec r: D \to \mathbb R^3$, $\vec r(u, v) = \big(x(u, v), y(u, v), z(u, v)\big)$, với $D$ là miền đóng bị chặn trong mặt phẳng $(u, v)$. Mặt gọi là **trơn** nếu $\vec r$ khả vi liên tục và $\vec r_u\times\vec r_v \ne 0$ tại mọi điểm trong của $D$; **trơn từng mảnh** nếu ghép được từ hữu hạn mảnh trơn.
+
+</DinhNghia>
+
+Tại mỗi điểm, $\vec r_u$ và $\vec r_v$ là hai vectơ tiếp xúc; $\vec r_u\times\vec r_v$ vuông góc với mặt. Một ô nhỏ $\Delta u\times\Delta v$ trong $D$ được $\vec r$ biến thành mảnh mặt xấp xỉ hình bình hành dựng trên $\vec r_u\Delta u$ và $\vec r_v\Delta v$, có diện tích $\lVert\vec r_u\times\vec r_v\rVert\,\Delta u\,\Delta v$. Từ đó:
+
+<DinhLy tieu_de="diện tích mặt">
+
+Diện tích của mặt trơn $S$ cho bởi $\vec r: D \to \mathbb R^3$ (đơn ánh trên phần trong của $D$) là
+
+$$
+S = \iint_D \lVert\vec r_u\times\vec r_v\rVert\,du\,dv, \qquad dS = \lVert\vec r_u\times\vec r_v\rVert\,du\,dv .
+$$
+
+Đặc biệt:
+- **Đồ thị** $z = g(x, y)$, $(x, y) \in D$: $dS = \sqrt{1 + g_x^2 + g_y^2}\,dx\,dy$.
+- **Mặt cầu** bán kính $a$, $\vec r = a(\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$: $dS = a^2\sin\theta\,d\theta\,d\varphi$.
+- **Mặt trụ** $x^2 + y^2 = a^2$, $\vec r = (a\cos\varphi, a\sin\varphi, z)$: $dS = a\,d\varphi\,dz$.
+
+</DinhLy>
+
+*Kiểm công thức cho đồ thị.* Tham số hoá $\vec r(x, y) = (x, y, g(x, y))$: $\vec r_x = (1, 0, g_x)$, $\vec r_y = (0, 1, g_y)$, $\vec r_x\times\vec r_y = (-g_x, -g_y, 1)$, có độ dài $\sqrt{1 + g_x^2 + g_y^2}$. Với mặt cầu: $\vec r_\theta\times\vec r_\varphi = a^2\sin\theta\,(\sin\theta\cos\varphi, \sin\theta\sin\varphi, \cos\theta)$, độ dài $a^2\sin\theta$ (với $\theta \in [0; \pi]$). Tổng diện tích mặt cầu: $\int_0^{2\pi}\!\int_0^\pi a^2\sin\theta\,d\theta\,d\varphi = 4\pi a^2$.
+
+### Tích phân mặt loại một
+
+<DinhNghia tieu_de="tích phân mặt loại một">
+
+Cho $f$ xác định trên mặt $S$. Chia $S$ thành các mảnh $S_1, \dots, S_n$ có diện tích $\Delta S_k$, chọn $M_k \in S_k$. Nếu tổng $\sum f(M_k)\Delta S_k$ có giới hạn khi đường kính lớn nhất của các mảnh dần tới $0$, không phụ thuộc cách chia và cách chọn điểm, thì giới hạn đó là **tích phân mặt loại một** $\iint_S f\,dS$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="cách tính loại một">
+
+Nếu $S$ là mặt trơn (từng mảnh) $\vec r: D \to \mathbb R^3$ và $f$ liên tục trên $S$ thì
+
+$$
+\iint_S f\,dS = \iint_D f\big(\vec r(u, v)\big)\,\lVert\vec r_u\times\vec r_v\rVert\,du\,dv ;
+$$
+
+với đồ thị $z = g(x, y)$: $\displaystyle\iint_S f\,dS = \iint_D f\big(x, y, g(x, y)\big)\sqrt{1 + g_x^2 + g_y^2}\,dx\,dy$.
+
+</DinhLy>
+
+Tích phân loại một **không phụ thuộc** cách định hướng mặt. $\iint_S 1\,dS$ là diện tích; với mật độ $\rho$ thì khối lượng tấm là $\iint_S\rho\,dS$ và trọng tâm $\bar z = \frac1m\iint_S z\rho\,dS$ (tương tự cho $\bar x$, $\bar y$).
+
+### Mặt định hướng
+
+<DinhNghia tieu_de="mặt định hướng">
+
+Mặt trơn $S$ gọi là **định hướng được** nếu có một trường pháp tuyến đơn vị $n$ biến thiên **liên tục** trên $S$. Chọn một trường như vậy là chọn một **hướng** (một phía) của $S$. Với mặt kín (biên của một khối), quy ước hướng dương là pháp tuyến **hướng ra ngoài**. Với đồ thị $z = g(x, y)$, phía trên ứng với $n = \dfrac{(-g_x, -g_y, 1)}{\sqrt{1 + g_x^2 + g_y^2}}$ (thành phần $z$ dương).
+
+</DinhNghia>
+
+Nếu $S$ được tham số hoá bởi $\vec r(u, v)$ thì $n = \dfrac{\vec r_u\times\vec r_v}{\lVert\vec r_u\times\vec r_v\rVert}$ là một hướng; đổi vai trò $u, v$ cho hướng ngược lại. Lá Möbius (dán hai đầu một băng giấy sau khi xoắn nửa vòng) là mặt **không** định hướng được: đi một vòng, pháp tuyến quay về chỉ ngược hướng ban đầu. Trên mặt như vậy không định nghĩa được thông lượng.
+
+### Tích phân mặt loại hai (thông lượng)
+
+<DinhNghia tieu_de="tích phân mặt loại hai">
+
+Cho mặt định hướng $S$ với pháp tuyến đơn vị $n = (\cos\alpha, \cos\beta, \cos\gamma)$ và trường $F = (P, Q, R)$ liên tục trên $S$. **Thông lượng** của $F$ qua $S$ theo hướng $n$ là
+
+$$
+\iint_S F\cdot n\,dS = \iint_S (P\cos\alpha + Q\cos\beta + R\cos\gamma)\,dS ,
+$$
+
+còn được viết là **tích phân mặt loại hai** $\displaystyle\iint_S P\,dy\,dz + Q\,dz\,dx + R\,dx\,dy$.
+
+</DinhNghia>
+
+Cách viết $dy\,dz$, $dz\,dx$, $dx\,dy$ ghi nhận rằng $\cos\gamma\,dS$ là diện tích **có dấu** của hình chiếu mảnh $dS$ xuống mặt phẳng $Oxy$ (dương nếu pháp tuyến hướng lên), và tương tự cho hai mặt phẳng toạ độ còn lại.
+
+<DinhLy tieu_de="cách tính loại hai">
+
+1. **Qua tham số hoá.** Nếu $\vec r: D \to \mathbb R^3$ tham số hoá $S$ và $\vec r_u\times\vec r_v$ cùng hướng với $n$, thì
+$$
+\iint_S F\cdot n\,dS = \iint_D F\big(\vec r(u, v)\big)\cdot(\vec r_u\times\vec r_v)\,du\,dv ;
+$$
+nếu ngược hướng thì thêm dấu trừ.
+2. **Đồ thị** $z = g(x, y)$, $(x, y) \in D$, hướng lên trên:
+$$
+\iint_S F\cdot n\,dS = \iint_D \big(-P g_x - Q g_y + R\big)\Big|_{z = g(x, y)}\,dx\,dy ;
+$$
+hướng xuống thì đổi dấu.
+3. **Từng số hạng qua hình chiếu.** $\displaystyle\iint_S R\,dx\,dy = \pm\iint_{D_{xy}} R\big(x, y, z(x, y)\big)\,dx\,dy$, lấy dấu $+$ nếu pháp tuyến hợp với $Oz$ góc nhọn; mảnh mặt song song với $Oz$ (mặt trụ đứng) cho đóng góp $0$ vào số hạng này.
+
+</DinhLy>
+
+*Chứng minh (1).* $n = \pm\dfrac{\vec r_u\times\vec r_v}{\lVert\vec r_u\times\vec r_v\rVert}$ và $dS = \lVert\vec r_u\times\vec r_v\rVert\,du\,dv$; hai độ dài triệt tiêu trong tích $F\cdot n\,dS$, rồi áp dụng cách tính tích phân loại một. (2) là (1) với $\vec r_x\times\vec r_y = (-g_x, -g_y, 1)$. $\square$
+
+<TinhChat tieu_de="loại hai">
+
+Tuyến tính theo $F$; cộng tính theo mảnh mặt; **đổi dấu khi đổi hướng**: $\iint_{-S} F\cdot n\,dS = -\iint_S F\cdot n\,dS$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="diện tích mặt paraboloid">
+
+Tính diện tích phần mặt $z = x^2 + y^2$ nằm dưới mặt phẳng $z = 2$.
+
+**Lời giải.** Hình chiếu là hình tròn $x^2 + y^2 \le 2$. $dS = \sqrt{1 + 4x^2 + 4y^2}\,dx\,dy$. Toạ độ cực:
+
+$$
+S = \int_0^{2\pi}\!\!\int_0^{\sqrt2}\sqrt{1 + 4r^2}\,r\,dr\,d\varphi = 2\pi\cdot\frac{1}{12}\Big[(1 + 4r^2)^{3/2}\Big]_0^{\sqrt2} = \frac{\pi}{6}(27 - 1) = \frac{13\pi}{3} \approx 13{,}6 .
+$$
+
+(So sánh: hình chiếu có diện tích $2\pi \approx 6{,}3$; mặt dốc dần ra ngoài nên diện tích lớn hơn hẳn.)
+
+</ViDu>
+
+<ViDu tieu_de="tích phân loại một trên nửa mặt cầu">
+
+Tính $\displaystyle\iint_S z\,dS$ với $S$ là nửa trên mặt cầu $x^2 + y^2 + z^2 = a^2$, $z \ge 0$. Suy ra trọng tâm của vỏ bán cầu đồng chất.
+
+**Lời giải.** Toạ độ cầu: $z = a\cos\theta$, $dS = a^2\sin\theta\,d\theta\,d\varphi$, $\theta \in [0; \tfrac\pi2]$:
+
+$$
+\iint_S z\,dS = \int_0^{2\pi}\!\!\int_0^{\pi/2} a^3\cos\theta\sin\theta\,d\theta\,d\varphi = 2\pi a^3\cdot\frac12 = \pi a^3 .
+$$
+
+Diện tích vỏ bán cầu là $2\pi a^2$, nên trọng tâm ở độ cao $\bar z = \dfrac{\pi a^3}{2\pi a^2} = \dfrac a2$ (trên trục đối xứng).
+
+Cách khác qua hình chiếu: $z = \sqrt{a^2 - x^2 - y^2}$, $dS = \dfrac{a}{z}\,dx\,dy$, nên $\iint_S z\,dS = \iint_{x^2 + y^2 \le a^2} a\,dx\,dy = \pi a^3$. Khớp.
+
+</ViDu>
+
+<ViDu tieu_de="thông lượng của trường nguồn qua mặt cầu">
+
+Tính thông lượng của $F = (x, y, z)$ qua mặt cầu $x^2 + y^2 + z^2 = a^2$, hướng ra ngoài.
+
+**Lời giải.** Pháp tuyến ngoài tại điểm $(x, y, z)$ của mặt cầu là $n = \dfrac{(x, y, z)}{a}$, nên $F\cdot n = \dfrac{x^2 + y^2 + z^2}{a} = a$ trên mặt. Thông lượng $= \iint_S a\,dS = a\cdot 4\pi a^2 = 4\pi a^3$. Để ý rằng con số này tỉ lệ với **thể tích** $\tfrac43\pi a^3$ (đúng bằng $3$ lần), vì $\operatorname{div}F = 3$: đó chính là công thức Gauss–Ostrogradski ở bài sau.
+
+</ViDu>
+
+<ViDu tieu_de="thông lượng qua đồ thị">
+
+Tính thông lượng của $F = (x, y, z)$ qua mặt $S: z = 1 - x^2 - y^2$, $z \ge 0$, hướng lên trên.
+
+**Lời giải.** $g = 1 - x^2 - y^2$, $g_x = -2x$, $g_y = -2y$, $D: x^2 + y^2 \le 1$. Theo công thức cho đồ thị hướng lên:
+
+$$
+-Pg_x - Qg_y + R = 2x^2 + 2y^2 + (1 - x^2 - y^2) = 1 + x^2 + y^2 .
+$$
+
+Vậy thông lượng $= \iint_D (1 + r^2)\,r\,dr\,d\varphi = 2\pi\left(\frac12 + \frac14\right) = \frac{3\pi}{2}$.
+
+</ViDu>
+
+<ViDu tieu_de="loại một trên mặt nón">
+
+Tính $\displaystyle\iint_S (x^2 + y^2)\,dS$ với $S$ là mặt nón $z = \sqrt{x^2 + y^2}$, $0 \le z \le 1$.
+
+**Lời giải.** $g_x = \dfrac xr$, $g_y = \dfrac yr$, nên $\sqrt{1 + g_x^2 + g_y^2} = \sqrt2$ (mặt nón nghiêng $45°$). Hình chiếu là hình tròn đơn vị:
+
+$$
+\iint_S (x^2 + y^2)\,dS = \sqrt2\int_0^{2\pi}\!\!\int_0^1 r^2\cdot r\,dr\,d\varphi = \sqrt2\cdot\frac{2\pi}{4} = \frac{\sqrt2\,\pi}{2} .
+$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính diện tích phần mặt phẳng $x + y + z = 1$ nằm trong góc phần tám thứ nhất ($x, y, z \ge 0$).
+
+<DapSo gia_tri="sqrt(3)/2" />
+
+<LoiGiai>
+
+**Bước 1.** $z = g(x, y) = 1 - x - y$, $g_x = g_y = -1$, $dS = \sqrt{1 + 1 + 1}\,dx\,dy = \sqrt3\,dx\,dy$.
+
+**Bước 2.** Hình chiếu là tam giác $x, y \ge 0$, $x + y \le 1$, diện tích $\tfrac12$.
+
+**Bước 3.** $S = \sqrt3\cdot\tfrac12 = \tfrac{\sqrt3}{2}$.
+
+**Kiểm lại.** Đó là tam giác đều có ba đỉnh $(1, 0, 0)$, $(0, 1, 0)$, $(0, 0, 1)$, cạnh $\sqrt2$: diện tích $\tfrac{\sqrt3}{4}\cdot 2 = \tfrac{\sqrt3}{2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với mặt $S$ là đồ thị $z = g(x, y)$ trên miền $D$ ($g$ khả vi liên tục), yếu tố diện tích $dS$ bằng
+
+<TracNghiem lua_chon={["√(1 + g_x² + g_y²) dx dy", "(1 + g_x² + g_y²) dx dy", "√(g_x² + g_y²) dx dy", "|g| dx dy"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Tham số hoá $\vec r = (x, y, g(x, y))$ cho $\vec r_x\times\vec r_y = (-g_x, -g_y, 1)$.
+
+**Bước 2.** $dS = \lVert\vec r_x\times\vec r_y\rVert\,dx\,dy = \sqrt{g_x^2 + g_y^2 + 1}\,dx\,dy$. Phương án thứ hai quên căn; phương án thứ ba quên số $1$ (cho $dS = 0$ với mặt phẳng nằm ngang, vô lý).
+
+Kết luận: chọn $\sqrt{1 + g_x^2 + g_y^2}\,dx\,dy$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\iint_S x\,dS$ với $S$ là phần mặt phẳng $x + y + z = 1$ trong góc phần tám thứ nhất.
+
+<DapSo gia_tri="sqrt(3)/6" />
+
+<LoiGiai>
+
+**Bước 1.** Như bài 1, $dS = \sqrt3\,dx\,dy$ trên tam giác $D: x, y \ge 0$, $x + y \le 1$.
+
+**Bước 2.** $\displaystyle\iint_D x\,dx\,dy = \int_0^1 x(1 - x)\,dx = \frac12 - \frac13 = \frac16$.
+
+**Bước 3.** $\iint_S x\,dS = \sqrt3\cdot\tfrac16 = \tfrac{\sqrt3}{6}$.
+
+**Kiểm lại bằng đối xứng.** Do đối xứng vai trò $x, y, z$: $\iint_S x\,dS = \tfrac13\iint_S (x + y + z)\,dS = \tfrac13\cdot 1\cdot\tfrac{\sqrt3}{2} = \tfrac{\sqrt3}{6}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính thông lượng của $F = (x, y, z)$ qua hình vuông $S = \{0 \le x \le 1,\ 0 \le y \le 1,\ z = 2\}$, hướng lên trên.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Pháp tuyến hướng lên của mặt phẳng $z = 2$ là $n = (0, 0, 1)$, nên $F\cdot n = z = 2$ trên $S$.
+
+**Bước 2.** Thông lượng $= \iint_S 2\,dS = 2\cdot 1 = 2$. Hai thành phần $x$, $y$ của $F$ song song với hình vuông nên không đóng góp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tính diện tích phần mặt paraboloid $z = x^2 + y^2$ nằm dưới mặt phẳng $z = 4$.
+
+<DapSo gia_tri="pi*(17*sqrt(17)-1)/6" />
+
+<LoiGiai>
+
+**Bước 1.** Hình chiếu: $x^2 + y^2 \le 4$. $dS = \sqrt{1 + 4r^2}\,dx\,dy$.
+
+**Bước 2.** $S = \displaystyle\int_0^{2\pi}\!\!\int_0^2 \sqrt{1 + 4r^2}\,r\,dr\,d\varphi$. Đặt $u = 1 + 4r^2$, $du = 8r\,dr$: $\int_0^2 \sqrt{1 + 4r^2}\,r\,dr = \frac18\cdot\frac23\Big[u^{3/2}\Big]_1^{17} = \frac{17\sqrt{17} - 1}{12}$.
+
+**Bước 3.** $S = 2\pi\cdot\dfrac{17\sqrt{17} - 1}{12} = \dfrac{\pi(17\sqrt{17} - 1)}{6} \approx 36{,}18$.
+
+**Kiểm lại thô.** Hình chiếu có diện tích $4\pi \approx 12{,}6$; ở mép $r = 2$, độ dốc $\lVert\nabla g\rVert = 4$ nên hệ số $\sqrt{17} \approx 4{,}1$; trung bình cỡ $2{,}9$ lần là hợp lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính thông lượng của $F = (x, y, z)$ qua mặt xung quanh của hình trụ $x^2 + y^2 = 1$, $0 \le z \le 2$, hướng ra xa trục $Oz$.
+
+<DapSo gia_tri="4*pi" />
+
+<LoiGiai>
+
+**Bước 1. Pháp tuyến.** Trên mặt trụ $x^2 + y^2 = 1$, pháp tuyến đơn vị hướng ra ngoài là $n = (x, y, 0)$.
+
+**Bước 2.** $F\cdot n = x^2 + y^2 + 0 = 1$ trên mặt.
+
+**Bước 3.** Thông lượng $= \iint_S 1\,dS = $ diện tích xung quanh $= 2\pi\cdot 1\cdot 2 = 4\pi$.
+
+**Kiểm bằng tham số hoá.** $\vec r = (\cos\varphi, \sin\varphi, z)$, $\vec r_\varphi\times\vec r_z = (\cos\varphi, \sin\varphi, 0)$ (hướng ra ngoài). $F\cdot(\vec r_\varphi\times\vec r_z) = \cos^2\varphi + \sin^2\varphi = 1$; tích phân trên $[0; 2\pi]\times[0; 2]$ bằng $4\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính thông lượng của $F = (y, -x, z^2)$ qua nửa trên mặt cầu đơn vị $x^2 + y^2 + z^2 = 1$, $z \ge 0$, hướng ra ngoài (lên trên).
+
+<DapSo gia_tri="pi/2" />
+
+<LoiGiai>
+
+**Bước 1.** Trên mặt cầu đơn vị, pháp tuyến ngoài $n = (x, y, z)$. $F\cdot n = yx - xy + z^3 = z^3$: phần quay $(y, -x, 0)$ tiếp xúc với mặt cầu nên không chảy qua.
+
+**Bước 2. Toạ độ cầu.** $z = \cos\theta$, $dS = \sin\theta\,d\theta\,d\varphi$, $\theta \in [0; \tfrac\pi2]$:
+
+$$
+\iint_S z^3\,dS = \int_0^{2\pi}\!\!\int_0^{\pi/2}\cos^3\theta\sin\theta\,d\theta\,d\varphi = 2\pi\cdot\Big[-\frac{\cos^4\theta}{4}\Big]_0^{\pi/2} = 2\pi\cdot\frac14 = \frac\pi2 .
+$$
+
+**Kiểm qua hình chiếu.** $z = \sqrt{1 - r^2}$, $dS = \frac{1}{z}dx\,dy$: $\iint z^3\,dS = \iint_{r \le 1} z^2\,dx\,dy = \int_0^{2\pi}\!\int_0^1 (1 - r^2)r\,dr\,d\varphi = 2\pi\cdot\frac14 = \frac\pi2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Một vỏ cầu mỏng bán kính $a$ có mật độ khối lượng tại mỗi điểm bằng khoảng cách từ điểm đó tới trục $Oz$. Tính khối lượng vỏ cầu khi $a = 1$.
+
+<DapSo gia_tri="pi^2" />
+
+<LoiGiai>
+
+**Bước 1. Mật độ.** Khoảng cách tới trục $Oz$ là $\rho = \sqrt{x^2 + y^2}$. Trong toạ độ cầu trên mặt cầu bán kính $a$: $\rho = a\sin\theta$ (với $\theta \in [0; \pi]$ thì $\sin\theta \ge 0$).
+
+**Bước 2.** $dS = a^2\sin\theta\,d\theta\,d\varphi$, nên
+
+$$
+m = \iint_S \sqrt{x^2 + y^2}\,dS = \int_0^{2\pi}\!\!\int_0^\pi a\sin\theta\cdot a^2\sin\theta\,d\theta\,d\varphi = a^3\cdot 2\pi\cdot\frac\pi2 = \pi^2 a^3 .
+$$
+
+**Bước 3.** Với $a = 1$: $m = \pi^2 \approx 9{,}87$.
+
+**Vì sao không làm qua hình chiếu cho gọn?** Mặt cầu không phải một đồ thị $z = g(x, y)$; phải tách hai nửa và hệ số $dS = \frac{a}{\lvert z\rvert}dx\,dy$ không bị chặn ở xích đạo (tích phân suy rộng, vẫn hội tụ nhưng rườm rà). Toạ độ cầu tránh được điều đó.
+
+**Kiểm lại thô.** Mật độ trung bình theo diện tích là $\dfrac{\pi^2 a^3}{4\pi a^2} = \dfrac{\pi a}{4} \approx 0{,}785a$: hợp lý vì phần lớn diện tích mặt cầu nằm gần xích đạo, nơi khoảng cách tới trục gần $a$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên hệ số diện tích">
+
+$\iint_S f\,dS \ne \iint_D f(x, y, g(x, y))\,dx\,dy$: còn thiếu $\sqrt{1 + g_x^2 + g_y^2}$. Chỉ với mảnh phẳng nằm ngang hệ số này mới bằng $1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="không chỉ rõ hướng khi tính thông lượng">
+
+Thông lượng đổi dấu khi đổi phía. Trước khi tính phải xác định $n$ (lên/xuống, ra ngoài/vào trong) và kiểm $\vec r_u\times\vec r_v$ có cùng hướng với $n$ không. Với mặt cầu, $\vec r_\varphi\times\vec r_\theta$ (đổi thứ tự) lại hướng vào trong.
+
+</SaiLam>
+
+<SaiLam tieu_de="chiếu một mặt không phải đồ thị lên Oxy">
+
+Chỉ chiếu xuống $Oxy$ khi mỗi đường thẳng đứng cắt mảnh mặt **nhiều nhất một lần**. Mặt cầu phải tách làm hai nửa; mặt trụ đứng chiếu xuống $Oxy$ thành một đường cong (diện tích $0$), nên phải chiếu lên mặt phẳng toạ độ khác hoặc dùng tham số hoá.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm dS với dx dy trong tích phân loại hai">
+
+Trong $\iint_S R\,dx\,dy$, ký hiệu $dx\,dy$ là diện tích hình chiếu **có dấu**, không phải $dS$. Khi chuyển sang tích phân kép thường phải thêm dấu theo hướng của pháp tuyến so với trục $Oz$.
+
+</SaiLam>

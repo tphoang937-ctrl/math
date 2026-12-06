@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/tich-phan-duong]
+muc: van-dung
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+
+Tính tích phân đường loại I sau
+
+$$
+I_3 = \int_C \sqrt{2y^2 + z^2}\,ds,
+$$
+
+trong đó $C$ là giao của mặt cầu $x^2 + y^2 + z^2 = a^2$ và mặt phẳng $x = y$.
+
+<LoiGiai>
+
+Giả sử $a > 0$ (nếu $a$ âm thì thay $a$ bằng $\lvert a\rvert$).
+
+**Bước 1. Rút gọn hàm dưới dấu tích phân trên $C$.** Trên $C$ có $x = y$, nên $2y^2 + z^2 = x^2 + y^2 + z^2 = a^2$. Vậy $\sqrt{2y^2 + z^2} = a$ tại mọi điểm của $C$.
+
+**Bước 2. Nhận dạng $C$.** Mặt phẳng $x = y$ đi qua tâm $O$ của mặt cầu, nên $C$ là một đường tròn lớn, bán kính $a$, độ dài $2\pi a$.
+
+**Bước 3.** Tích phân đường loại I của hằng số bằng hằng số nhân độ dài đường:
+
+$$
+I_3 = \int_C a\,ds = a\cdot 2\pi a = 2\pi a^2.
+$$
+
+**Kiểm lại bằng tham số hoá.** Hai vectơ đơn vị trực giao trong mặt phẳng $x = y$ là $\tfrac{1}{\sqrt2}(1, 1, 0)$ và $(0, 0, 1)$, nên $C$: $x = y = \tfrac{a}{\sqrt2}\cos t$, $z = a\sin t$, $t \in [0; 2\pi]$. Khi đó $\lVert r'(t)\rVert = \sqrt{\tfrac{a^2}{2}\sin^2 t\cdot 2 + a^2\cos^2 t} = a$ và $2y^2 + z^2 = a^2\cos^2 t + a^2\sin^2 t = a^2$. Do đó $I_3 = \int_0^{2\pi} a\cdot a\,dt = 2\pi a^2$.
+
+**Kết luận.** $I_3 = 2\pi a^2$.
+
+</LoiGiai>

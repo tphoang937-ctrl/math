@@ -1,0 +1,409 @@
+---
+mo_ta: Công thức Green nối tích phân đường trên biên với tích phân kép bên trong (đủ điều kiện, có chứng minh), dạng lưu số và dạng thông lượng, tính diện tích bằng tích phân đường, miền có lỗ, và bốn điều kiện tương đương để tích phân không phụ thuộc đường đi.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 5, §1 Tích phân đường: III. Bài toán tìm φ từ ∇φ (Định lý 3.1) và IV. Định lý Green, tr. 232–242"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 16, mục 16.3 (Conservative vector fields) và 16.4 Green's Theorem (đối chiếu dạng thông lượng)"
+cap_nhat: 2026-12-06
+---
+
+import GreenLuuSo from '../../../../components/tuong-tac/giai-tich-2/GreenLuuSo.astro';
+
+## Trực giác
+
+Chia một miền $D$ thành lưới ô vuông nhỏ. Quanh mỗi ô, đi một vòng ngược chiều kim đồng hồ và cộng $F\cdot d\vec r$: theo bài Trường vectơ, lưu số quanh một ô nhỏ xấp xỉ $(\text{rot } F)\times(\text{diện tích ô})$. Bây giờ cộng lưu số của **tất cả** các ô. Mỗi cạnh chung giữa hai ô kề nhau được đi hai lần theo hai chiều ngược nhau, nên triệt tiêu. Chỉ còn lại các cạnh nằm trên biên ngoài. Vậy:
+
+$$
+\oint_{\partial D} P\,dx + Q\,dy \;=\; \iint_D (Q_x - P_y)\,dx\,dy .
+$$
+
+Đó là **công thức Green**: tổng độ xoáy bên trong bằng lưu số dọc biên. Cùng lập luận với lượng chảy ra khỏi từng ô cho dạng thông lượng: tổng nguồn bên trong ($\iint\operatorname{div}F$) bằng lượng chảy qua biên ($\oint F\cdot n\,ds$).
+
+Hai hệ quả dùng nhiều: (1) muốn tính một tích phân đường khó trên đường kín, đổi sang tích phân kép thường dễ hơn (mọi câu Thực chiến của bài đều theo cách này); (2) chọn $Q = x$, $P = 0$ thì $\iint 1 = $ diện tích, nên **diện tích tính được chỉ từ biên**. Công thức "dây giày" tính diện tích đa giác từ toạ độ các đỉnh, dùng trong xử lý bản đồ số và thị giác máy tính, chính là công thức Green cho đường gấp khúc (bài tập 8).
+
+## Minh hoạ tương tác
+
+Chọn trường và miền, kéo tâm miền, đổi cỡ. Bảng số so hai vế: tích phân dọc biên (đi ngược chiều kim đồng hồ) và tích phân kép bên trong, ô màu là mật độ cần cộng. Đổi "Dạng" để so thông lượng với div. Chọn **Xoáy điểm**: khi miền chứa gốc, hai vế lệch nhau ($2\pi$ so với $0$) vì trường không xác định tại gốc; kéo miền ra xa gốc thì hai vế khớp trở lại.
+
+<GreenLuuSo truong="xoay-tat" mien="tron" />
+
+## Định nghĩa
+
+### Miền và hướng dương của biên
+
+<DinhNghia tieu_de="hướng dương của biên">
+
+Cho $D \subset \mathbb R^2$ là miền bị chặn mà biên $\partial D$ gồm hữu hạn đường cong kín, trơn từng khúc, rời nhau. Biên được định hướng **dương** nếu khi đi dọc biên theo hướng đó, miền $D$ luôn nằm **bên tay trái**. Với miền không có lỗ, đó là ngược chiều kim đồng hồ; với miền có lỗ, biên ngoài đi ngược chiều kim đồng hồ, các biên trong đi **cùng** chiều kim đồng hồ.
+
+Miền $D$ gọi là **đơn liên** nếu mọi đường cong kín trong $D$ đều co liên tục được về một điểm mà không ra khỏi $D$ (nói nôm na: $D$ không có lỗ).
+
+</DinhNghia>
+
+Ví dụ: hình tròn, hình chữ nhật, cả mặt phẳng là đơn liên; hình vành khăn $1 \le x^2 + y^2 \le 4$ và $\mathbb R^2\setminus\{0\}$ không đơn liên.
+
+### Công thức Green
+
+<DinhLy tieu_de="công thức Green">
+
+Cho $D$ là miền bị chặn trong $\mathbb R^2$, biên $\partial D$ gồm hữu hạn đường cong kín trơn từng khúc, định hướng dương, và $D$ chia được thành hữu hạn miền đơn giản theo cả hai trục (định nghĩa trong chứng minh). Nếu $P, Q$ có các đạo hàm riêng cấp một **liên tục trên một tập mở chứa $D\cup\partial D$**, thì
+
+$$
+\oint_{\partial D} P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)dx\,dy .
+$$
+
+</DinhLy>
+
+*Chứng minh.* **Bước 1: miền đơn giản theo $Oy$.** Giả sử $D = \{a \le x \le b,\ g_1(x) \le y \le g_2(x)\}$ với $g_1, g_2$ liên tục, khả vi từng khúc. Theo Fubini và Newton–Leibniz,
+
+$$
+\iint_D \frac{\partial P}{\partial y}\,dx\,dy = \int_a^b\Big(P\big(x, g_2(x)\big) - P\big(x, g_1(x)\big)\Big)\,dx .
+$$
+
+Biên dương của $D$ gồm: cạnh dưới $y = g_1(x)$ đi từ $x = a$ tới $b$, cạnh phải $x = b$ (đi lên), cạnh trên $y = g_2(x)$ đi từ $x = b$ về $a$, cạnh trái $x = a$ (đi xuống). Trên hai cạnh thẳng đứng $dx = 0$. Do đó
+
+$$
+\oint_{\partial D} P\,dx = \int_a^b P\big(x, g_1(x)\big)\,dx + \int_b^a P\big(x, g_2(x)\big)\,dx = -\iint_D \frac{\partial P}{\partial y}\,dx\,dy .
+$$
+
+**Bước 2: miền đơn giản theo $Ox$.** Nếu $D = \{c \le y \le d,\ h_1(y) \le x \le h_2(y)\}$, tương tự $\oint_{\partial D} Q\,dy = \iint_D \dfrac{\partial Q}{\partial x}\,dx\,dy$ (lần này dấu cộng, vì cạnh phải $x = h_2(y)$ được đi lên).
+
+**Bước 3.** Miền đơn giản theo cả hai trục (hình tròn, hình chữ nhật, tam giác, hình elip…) thoả cả hai đẳng thức; cộng lại được công thức Green.
+
+**Bước 4: ghép miền.** Nếu $D$ được chia thành $D_1, \dots, D_m$ đơn giản theo cả hai trục, viết công thức cho từng $D_k$ rồi cộng lại. Vế phải cộng thành $\iint_D$. Ở vế trái, mỗi đường cắt chung giữa hai miền con được đi hai lần ngược chiều nhau nên triệt tiêu, chỉ còn $\oint_{\partial D}$ với đúng hướng dương (kể cả biên trong của miền có lỗ). $\square$
+
+### Hệ quả: diện tích và dạng thông lượng
+
+<HeQua tieu_de="diện tích bằng tích phân đường">
+
+Với $D$ như trong công thức Green,
+
+$$
+S(D) = \oint_{\partial D} x\,dy = -\oint_{\partial D} y\,dx = \frac12\oint_{\partial D} x\,dy - y\,dx .
+$$
+
+</HeQua>
+
+*Chứng minh.* Áp dụng Green với $(P, Q) = (0, x)$, $(-y, 0)$, $\big(-\tfrac y2, \tfrac x2\big)$: cả ba có $Q_x - P_y = 1$. $\square$
+
+<HeQua tieu_de="dạng thông lượng (định lý divergence trong mặt phẳng)">
+
+Gọi $n$ là pháp tuyến đơn vị của $\partial D$ hướng **ra ngoài** $D$. Với $F = (P, Q)$ thoả giả thiết của công thức Green,
+
+$$
+\oint_{\partial D} F\cdot n\,ds = \oint_{\partial D} P\,dy - Q\,dx = \iint_D \operatorname{div}F\,dx\,dy .
+$$
+
+</HeQua>
+
+*Chứng minh.* Nếu tiếp tuyến đơn vị theo hướng dương là $T = (x', y')/\lVert\vec r\,'\rVert$ thì pháp tuyến ngoài là $T$ quay một góc vuông theo chiều kim đồng hồ: $n = (y', -x')/\lVert\vec r\,'\rVert$ (miền nằm bên trái nên bên ngoài nằm bên phải). Do đó $F\cdot n\,ds = P\,dy - Q\,dx$. Áp dụng Green cho cặp $(-Q, P)$: $\iint \big(P_x - (-Q)_y\big) = \iint (P_x + Q_y)$. $\square$
+
+Lấy $D$ là hình tròn bán kính $\varepsilon$ quanh $a$ và chia hai vế cho $\pi\varepsilon^2$, cho $\varepsilon \to 0$: ta được công thức giới hạn của div đã nêu ở bài Trường vectơ (bài tập 7 làm chặt điều này).
+
+### Tích phân không phụ thuộc đường đi
+
+<DinhLy tieu_de="bốn điều kiện tương đương">
+
+Cho $P, Q$ liên tục trên tập mở liên thông $D \subset \mathbb R^2$. Ba điều sau tương đương:
+
+1. $\oint_C P\,dx + Q\,dy = 0$ với mọi đường cong kín trơn từng khúc $C \subset D$;
+2. $\int_{AB} P\,dx + Q\,dy$ chỉ phụ thuộc $A, B$, không phụ thuộc đường cong trơn từng khúc nối $A$ với $B$ trong $D$;
+3. tồn tại hàm $\varphi$ khả vi liên tục trên $D$ với $\nabla\varphi = (P, Q)$, tức $d\varphi = P\,dx + Q\,dy$ (biểu thức $P\,dx + Q\,dy$ là **vi phân toàn phần**).
+
+Nếu thêm $P, Q$ thuộc lớp $C^1$ thì các điều trên kéo theo
+
+4. $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ trên $D$;
+
+và khi $D$ **đơn liên** thì 4 cũng kéo theo 1, 2, 3.
+
+</DinhLy>
+
+*Chứng minh.* (1 ⇔ 2) Hai đường $C_1, C_2$ cùng nối $A$ với $B$ ghép thành đường kín $C_1\cup(-C_2)$, và $\oint = \int_{C_1} - \int_{C_2}$.
+
+(3 ⇒ 2) là định lý cơ bản của tích phân đường (bài trước).
+
+(2 ⇒ 3) Cố định $A \in D$, đặt $\varphi(x, y) = \int_{A}^{(x, y)} P\,dx + Q\,dy$ (theo đường bất kỳ, định nghĩa tốt nhờ 2). Vì $D$ mở, có một hình tròn nhỏ quanh $(x, y)$ nằm trong $D$; với $\lvert h\rvert$ nhỏ, đi tới $(x, y)$ rồi theo đoạn nằm ngang tới $(x + h, y)$:
+
+$$
+\frac{\varphi(x + h, y) - \varphi(x, y)}{h} = \frac1h\int_x^{x + h} P(t, y)\,dt \xrightarrow[h \to 0]{} P(x, y)
+$$
+
+do $P$ liên tục. Vậy $\varphi_x = P$; tương tự (đoạn thẳng đứng) $\varphi_y = Q$, cả hai liên tục.
+
+(3 ⇒ 4) $P_y = \varphi_{xy} = \varphi_{yx} = Q_x$ theo định lý Schwarz.
+
+(4 ⇒ 1 khi $D$ đơn liên) Với đường cong kín đơn $C \subset D$ bao miền $\Omega$, tính đơn liên bảo đảm $\Omega \subset D$, nên theo Green $\oint_C = \pm\iint_\Omega (Q_x - P_y) = 0$. Trường hợp $C$ tự cắt được quy về hữu hạn đường kín đơn (chứng minh đầy đủ cho đường tổng quát dùng phép đồng luân, vượt khỏi phạm vi bài). $\square$
+
+Khi đã biết $P\,dx + Q\,dy$ là vi phân toàn phần trên một hình chữ nhật chứa $(x_0, y_0)$, có thể lấy tích phân theo đường gấp khúc song song với các trục:
+
+$$
+\varphi(x, y) = \int_{x_0}^{x} P(t, y_0)\,dt + \int_{y_0}^{y} Q(x, t)\,dt .
+$$
+
+<LuuY tieu_de="vì sao cần đơn liên">
+
+Trường xoáy điểm $P = \dfrac{-y}{x^2 + y^2}$, $Q = \dfrac{x}{x^2 + y^2}$ thoả $P_y = Q_x$ trên $\mathbb R^2\setminus\{0\}$ (đã tính ở bài Trường vectơ), nhưng trên đường tròn đơn vị $x = \cos t$, $y = \sin t$ thì $P\,dx + Q\,dy = (\sin^2 t + \cos^2 t)\,dt$, nên $\oint = 2\pi \ne 0$. Không thể dùng Green trên hình tròn vì $P, Q$ không xác định tại tâm. Hàm "thế" ở đây là góc cực $\theta$, chỉ xác định được trên miền không bao gốc (chẳng hạn mặt phẳng bỏ đi một tia).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="đổi tích phân đường thành tích phân kép">
+
+Tính $\displaystyle\oint_C -y^3\,dx + x^3\,dy$ với $C$ là đường tròn đơn vị, hướng dương.
+
+**Lời giải.** $P = -y^3$, $Q = x^3$ là đa thức, thuộc lớp $C^1$ trên $\mathbb R^2$. $Q_x - P_y = 3x^2 + 3y^2$. Theo Green, với $D$ là hình tròn đơn vị, dùng toạ độ cực:
+
+$$
+\oint_C -y^3\,dx + x^3\,dy = \iint_D 3(x^2 + y^2)\,dx\,dy = 3\int_0^{2\pi}\!\!\int_0^1 r^3\,dr\,d\varphi = \frac{3\pi}{2} .
+$$
+
+Kiểm trực tiếp: $x = \cos t$, $y = \sin t$ cho $-y^3\,dx = \sin^4 t\,dt$ và $x^3\,dy = \cos^4 t\,dt$, nên tích phân bằng $\int_0^{2\pi}(\sin^4 t + \cos^4 t)\,dt = \tfrac{3\pi}{4} + \tfrac{3\pi}{4} = \tfrac{3\pi}{2}$.
+
+</ViDu>
+
+<ViDu tieu_de="diện tích hình elip">
+
+Tính diện tích elip $\dfrac{x^2}{a^2} + \dfrac{y^2}{b^2} \le 1$ bằng tích phân đường.
+
+**Lời giải.** Biên dương: $x = a\cos t$, $y = b\sin t$, $t: 0 \to 2\pi$. Theo hệ quả,
+
+$$
+S = \frac12\oint x\,dy - y\,dx = \frac12\int_0^{2\pi}\big(a\cos t\cdot b\cos t + b\sin t\cdot a\sin t\big)\,dt = \frac12\cdot ab\cdot 2\pi = \pi ab .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="dạng thông lượng trên hình vuông">
+
+Tính thông lượng ra ngoài của $F = (x^2, y^2)$ qua biên hình vuông $[0; 1]^2$.
+
+**Lời giải.** Theo dạng thông lượng, $\oint F\cdot n\,ds = \iint_{[0;1]^2} (2x + 2y)\,dx\,dy = 1 + 1 = 2$.
+
+Kiểm trực tiếp: cạnh phải $x = 1$, $n = (1, 0)$: $\int_0^1 1\,dy = 1$; cạnh trên $y = 1$, $n = (0, 1)$: $\int_0^1 1\,dx = 1$; cạnh trái $x = 0$, $n = (-1, 0)$: $-x^2 = 0$; cạnh dưới: $-y^2 = 0$. Tổng $2$.
+
+</ViDu>
+
+<ViDu tieu_de="miền có lỗ: mọi đường bao gốc cho cùng một lưu số">
+
+Cho $C$ là đường cong kín, trơn, bao gốc toạ độ một lần, hướng dương. Tính $\displaystyle\oint_C \frac{x\,dy - y\,dx}{x^2 + y^2}$.
+
+**Lời giải.** Chọn $\varepsilon$ nhỏ để đường tròn $C_\varepsilon: x^2 + y^2 = \varepsilon^2$ nằm trong miền bao bởi $C$. Gọi $D$ là miền nằm giữa $C$ và $C_\varepsilon$; trên một lân cận của $D\cup\partial D$ (không chứa gốc), $P, Q$ thuộc lớp $C^1$ và $Q_x - P_y = 0$. Biên dương của $D$ là $C$ (ngược chiều kim đồng hồ) cùng $C_\varepsilon$ đi **cùng** chiều kim đồng hồ. Theo Green:
+
+$$
+\oint_C - \oint_{C_\varepsilon\,(\text{ngược chiều kim đồng hồ})} = \iint_D 0 = 0 .
+$$
+
+Vậy $\oint_C = \oint_{C_\varepsilon} = \int_0^{2\pi}\dfrac{\varepsilon^2(\cos^2 t + \sin^2 t)}{\varepsilon^2}\,dt = 2\pi$, với mọi đường $C$ như vậy, dù $C$ có hình dạng phức tạp đến đâu. Nếu $C$ không bao gốc thì tích phân bằng $0$ (Green áp dụng trực tiếp).
+
+</ViDu>
+
+<ViDu tieu_de="tìm hàm thế, tính tích phân không phụ thuộc đường đi">
+
+Tính $\displaystyle\int_{(0,0)}^{(1, \pi/2)} (e^x\sin y + 2x)\,dx + e^x\cos y\,dy$.
+
+**Lời giải.** $P_y = e^x\cos y = Q_x$ trên $\mathbb R^2$ (đơn liên), nên tích phân không phụ thuộc đường đi. Theo công thức đường gấp khúc từ $(0, 0)$: $\varphi(x, y) = \int_0^x (e^t\cdot 0 + 2t)\,dt + \int_0^y e^x\cos t\,dt = x^2 + e^x\sin y$. Kiểm: $\varphi_x = 2x + e^x\sin y$, $\varphi_y = e^x\cos y$. Vậy tích phân bằng $\varphi(1, \tfrac\pi2) - \varphi(0, 0) = 1 + e$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Dùng công thức Green tính $\displaystyle\oint_C -y\,dx + x\,dy$ với $C$ là đường tròn $x^2 + y^2 = 4$, hướng dương.
+
+<DapSo gia_tri="8*pi" />
+
+<LoiGiai>
+
+**Bước 1.** $P = -y$, $Q = x$ thuộc lớp $C^1$ trên $\mathbb R^2$; $Q_x - P_y = 1 - (-1) = 2$.
+
+**Bước 2.** $\oint_C = \iint_D 2\,dx\,dy = 2\cdot\pi\cdot 2^2 = 8\pi$.
+
+**Kiểm lại.** Theo hệ quả diện tích, $\oint x\,dy - y\,dx = 2S$, với $S = 4\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $D$ là miền bị chặn có biên $\partial D$ trơn từng khúc, định hướng dương, tích phân nào dưới đây bằng diện tích của $D$?
+
+<TracNghiem lua_chon={["∮ x dy", "∮ y dy", "∮ x dx", "∮ y dx"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Theo Green, $\oint P\,dx + Q\,dy = \iint (Q_x - P_y)$. Cần $Q_x - P_y = 1$.
+
+**Bước 2.** $\oint x\,dy$: $P = 0$, $Q = x$, $Q_x - P_y = 1$. Đúng.
+$\oint y\,dy$ và $\oint x\,dx$: là vi phân toàn phần, bằng $0$. $\oint y\,dx$: $P = y$, $Q_x - P_y = -1$, cho $-S$.
+
+Kết luận: chọn $\oint x\,dy$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\displaystyle\oint_C \big(3y - e^{\sin x}\big)\,dx + \big(7x + \sqrt{y^4 + 1}\big)\,dy$ với $C$ là đường tròn $x^2 + y^2 = 9$, hướng dương.
+
+<DapSo gia_tri="36*pi" />
+
+<LoiGiai>
+
+**Bước 1.** Tham số hoá trực tiếp sẽ gặp $\int e^{\sin(3\cos t)}\ldots$, không có nguyên hàm sơ cấp. Nhưng $P, Q$ thuộc lớp $C^1$ trên $\mathbb R^2$, nên dùng Green.
+
+**Bước 2.** $Q_x = 7$ (số hạng $\sqrt{y^4 + 1}$ không chứa $x$), $P_y = 3$ (số hạng $e^{\sin x}$ không chứa $y$). $Q_x - P_y = 4$.
+
+**Bước 3.** $\oint_C = 4\cdot\pi\cdot 9 = 36\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\oint_C x^2 y\,dx + x y^2\,dy$ với $C$ là biên hình chữ nhật $[0; 2]\times[0; 1]$, hướng dương.
+
+<DapSo gia_tri="-2" />
+
+<LoiGiai>
+
+**Bước 1.** $Q_x - P_y = y^2 - x^2$.
+
+**Bước 2.** $\displaystyle\iint_D (y^2 - x^2)\,dx\,dy = \int_0^2\!\!\int_0^1 y^2\,dy\,dx - \int_0^2\!\!\int_0^1 x^2\,dy\,dx = 2\cdot\frac13 - \frac83 = -2$.
+
+**Kiểm lại trên từng cạnh.** Cạnh dưới $y = 0$: $0$. Cạnh phải $x = 2$, $y: 0 \to 1$: $\int_0^1 2y^2\,dy = \tfrac23$. Cạnh trên $y = 1$, $x: 2 \to 0$: $\int_2^0 x^2\,dx = -\tfrac83$. Cạnh trái $x = 0$: $0$. Tổng $\tfrac23 - \tfrac83 = -2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Chứng minh tích phân $\displaystyle\int_{AB} (2xy^3 + 1)\,dx + (3x^2y^2 - \sin y)\,dy$ không phụ thuộc đường đi trong $\mathbb R^2$ và tính nó với $A(0, 0)$, $B(1, \pi)$.
+
+<DapSo gia_tri="pi^3-1" />
+
+<LoiGiai>
+
+**Bước 1. Điều kiện.** $P_y = 6xy^2 = Q_x$, $P, Q$ thuộc lớp $C^1$ trên $\mathbb R^2$ đơn liên. Theo định lý về bốn điều kiện tương đương, tích phân không phụ thuộc đường đi.
+
+**Bước 2. Hàm thế.** $\varphi(x, y) = \int_0^x P(t, 0)\,dt + \int_0^y Q(x, t)\,dt = \int_0^x 1\,dt + \int_0^y (3x^2t^2 - \sin t)\,dt = x + x^2y^3 + \cos y - 1$.
+
+**Bước 3. Kiểm.** $\varphi_x = 1 + 2xy^3 = P$, $\varphi_y = 3x^2y^2 - \sin y = Q$.
+
+**Bước 4.** $\varphi(1, \pi) - \varphi(0, 0) = (1 + \pi^3 - 1 - 1) - 0 = \pi^3 - 1 \approx 30{,}0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính diện tích miền giới hạn bởi đường astroid $x = \cos^3 t$, $y = \sin^3 t$, $t \in [0; 2\pi]$.
+
+<DapSo gia_tri="3*pi/8" />
+
+<LoiGiai>
+
+**Bước 1.** Tham số hoá đi ngược chiều kim đồng hồ (từ $(1, 0)$ qua $(0, 1)$), đúng hướng dương. Dùng $S = \tfrac12\oint x\,dy - y\,dx$.
+
+**Bước 2.** $dx = -3\cos^2 t\sin t\,dt$, $dy = 3\sin^2 t\cos t\,dt$.
+$x\,dy - y\,dx = 3\cos^4 t\sin^2 t\,dt + 3\sin^4 t\cos^2 t\,dt = 3\sin^2 t\cos^2 t\,dt$.
+
+**Bước 3.** $\sin^2 t\cos^2 t = \tfrac14\sin^2 2t$, và $\int_0^{2\pi}\sin^2 2t\,dt = \pi$. Do đó $S = \tfrac12\cdot 3\cdot\tfrac{\pi}{4} = \dfrac{3\pi}{8} \approx 1{,}178$.
+
+**Kiểm lại thô.** Astroid nằm trong hình vuông $\lvert x\rvert + \lvert y\rvert \le 1$ (diện tích $2$) và lõm vào trong, nên diện tích nhỏ hơn $2$; $1{,}18$ hợp lý.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\oint_C \frac{x\,dy - y\,dx}{x^2 + y^2}$ trong hai trường hợp, đều lấy hướng dương: (a) $C$ là elip $\dfrac{x^2}{4} + \dfrac{y^2}{9} = 1$; (b) $C$ là đường tròn $(x - 3)^2 + y^2 = 1$. Nhập kết quả câu (a).
+
+<DapSo gia_tri="2*pi" />
+
+<LoiGiai>
+
+**Bước 1. Nhận dạng.** $P = \dfrac{-y}{x^2 + y^2}$, $Q = \dfrac{x}{x^2 + y^2}$ là trường xoáy điểm: thuộc lớp $C^1$ và $Q_x - P_y = 0$ trên $\mathbb R^2\setminus\{0\}$.
+
+**Bước 2. (a)** Elip bao gốc. Theo ví dụ "miền có lỗ", tích phân bằng tích phân trên một đường tròn nhỏ quanh gốc, tức $2\pi$. (Tham số hoá elip trực tiếp, $x = 2\cos t$, $y = 3\sin t$: $\int_0^{2\pi}\dfrac{6\,dt}{4\cos^2 t + 9\sin^2 t} = 2\pi$, khớp.)
+
+**Bước 3. (b)** Hình tròn $(x - 3)^2 + y^2 \le 1$ không chứa gốc, nên $P, Q$ thuộc lớp $C^1$ trên một lân cận của nó. Theo Green, tích phân bằng $\iint 0 = 0$.
+
+**Kết luận.** (a) $2\pi$; (b) $0$. Con số $\tfrac{1}{2\pi}\oint_C$ đếm số vòng $C$ quấn quanh gốc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+**Công thức dây giày.** Cho đa giác $A_1A_2\dots A_n$ không tự cắt, các đỉnh $A_k(x_k, y_k)$ xếp theo chiều ngược kim đồng hồ, quy ước $A_{n+1} = A_1$. (a) Dùng $S = \tfrac12\oint x\,dy - y\,dx$, chứng minh
+
+$$
+S = \frac12\sum_{k=1}^{n}\big(x_k y_{k+1} - x_{k+1} y_k\big).
+$$
+
+(b) Áp dụng cho tứ giác $A_1(0, 0)$, $A_2(4, 0)$, $A_3(3, 2)$, $A_4(1, 3)$; nhập diện tích.
+
+<DapSo gia_tri="15/2" />
+
+<LoiGiai>
+
+**Bước 1. Một cạnh.** Cạnh $A_kA_{k+1}$: $x = x_k + t(x_{k+1} - x_k)$, $y = y_k + t(y_{k+1} - y_k)$, $t: 0 \to 1$. Đặt $\Delta x = x_{k+1} - x_k$, $\Delta y = y_{k+1} - y_k$:
+
+$$
+\int_{A_kA_{k+1}} x\,dy - y\,dx = \int_0^1 \big[(x_k + t\Delta x)\Delta y - (y_k + t\Delta y)\Delta x\big]\,dt = x_k\Delta y - y_k\Delta x,
+$$
+
+vì các số hạng chứa $t$ triệt tiêu ($t\Delta x\Delta y - t\Delta y\Delta x = 0$).
+
+**Bước 2.** $x_k\Delta y - y_k\Delta x = x_k y_{k+1} - x_k y_k - y_k x_{k+1} + y_k x_k = x_k y_{k+1} - x_{k+1} y_k$.
+
+**Bước 3.** Biên đa giác (hướng dương vì các đỉnh xếp ngược chiều kim đồng hồ) là hợp các cạnh, nên cộng lại và nhân $\tfrac12$ được công thức. Đa giác là miền chia được thành hữu hạn tam giác (miền đơn giản theo cả hai trục), nên công thức Green áp dụng được.
+
+**Bước 4. Áp dụng.** Các số hạng $x_k y_{k+1} - x_{k+1}y_k$:
+$A_1A_2$: $0\cdot 0 - 4\cdot 0 = 0$; $A_2A_3$: $4\cdot 2 - 3\cdot 0 = 8$; $A_3A_4$: $3\cdot 3 - 1\cdot 2 = 7$; $A_4A_1$: $1\cdot 0 - 0\cdot 3 = 0$. Tổng $15$, nên $S = \tfrac{15}{2} = 7{,}5$. (Các đỉnh $A_1 \to A_2 \to A_3 \to A_4$ đúng là đi ngược chiều kim đồng hồ; nếu xếp ngược lại, tổng đổi dấu.)
+
+**Kiểm bằng cách chia tam giác.** Tam giác $A_1A_2A_3$: $\tfrac12\lvert 4\cdot 2 - 0\cdot 3\rvert = 4$. Tam giác $A_1A_3A_4$: $\tfrac12\lvert 3\cdot 3 - 2\cdot 1\rvert = \tfrac72$. Tổng $\tfrac{15}{2}$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng Green khi trường có điểm kỳ dị trong miền">
+
+Công thức Green đòi $P, Q$ có đạo hàm riêng liên tục trên **cả** miền đóng $D\cup\partial D$. Với $\dfrac{x\,dy - y\,dx}{x^2 + y^2}$ trên đường tròn tâm $O$, kết luận "$Q_x - P_y = 0$ nên tích phân bằng $0$" là sai; đáp số đúng là $2\pi$. Phải khoét bỏ điểm kỳ dị như ví dụ 4.
+
+</SaiLam>
+
+<SaiLam tieu_de="sai hướng của biên">
+
+Green cho biên **hướng dương**. Đường kín đi theo chiều kim đồng hồ thì kết quả đổi dấu. Với miền có lỗ, quên rằng biên trong phải đi cùng chiều kim đồng hồ cũng dẫn tới sai dấu phần đóng góp của lỗ.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm Q_x − P_y thành P_y − Q_x hoặc P_x + Q_y">
+
+Dạng lưu số dùng $Q_x - P_y$ (đạo hàm của hệ số $dy$ theo $x$ trừ đạo hàm của hệ số $dx$ theo $y$). $P_x + Q_y$ là div, chỉ dùng cho dạng thông lượng $\oint P\,dy - Q\,dx$.
+
+</SaiLam>
+
+<SaiLam tieu_de="áp Green cho đường cong không kín">
+
+Green chỉ dùng cho đường **kín**. Với cung hở, có thể nối thêm một đoạn để được đường kín, dùng Green, rồi trừ đi tích phân trên đoạn đã thêm; không được bỏ qua đoạn thêm vào.
+
+</SaiLam>

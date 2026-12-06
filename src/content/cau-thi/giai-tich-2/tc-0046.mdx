@@ -1,0 +1,29 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/tich-phan-mat]
+muc: van-dung
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+
+Tính diện tích của phần mặt cầu $x^2 + y^2 + z^2 = 25$ được giới hạn bởi các mặt phẳng $z = 2$ và $z = 4$.
+
+<LoiGiai>
+
+**Bước 1. Biểu diễn mặt.** Phần mặt cầu cần tính nằm ở $z > 0$, là đồ thị $z = \sqrt{25 - x^2 - y^2}$. Hình chiếu xuống $Oxy$: $z = 4 \Leftrightarrow x^2 + y^2 = 9$, $z = 2 \Leftrightarrow x^2 + y^2 = 21$, nên hình chiếu là hình vành khăn $D: 9 \le x^2 + y^2 \le 21$.
+
+**Bước 2. Yếu tố diện tích.** $z_x = \dfrac{-x}{z}$, $z_y = \dfrac{-y}{z}$, nên
+
+$$
+dS = \sqrt{1 + z_x^2 + z_y^2}\,dx\,dy = \frac{\sqrt{x^2 + y^2 + z^2}}{z}\,dx\,dy = \frac{5}{\sqrt{25 - x^2 - y^2}}\,dx\,dy.
+$$
+
+**Bước 3. Toạ độ cực.**
+
+$$
+S = \int_0^{2\pi}\!\!\int_3^{\sqrt{21}} \frac{5r}{\sqrt{25 - r^2}}\,dr\,d\varphi = 2\pi\cdot 5\Big[-\sqrt{25 - r^2}\Big]_3^{\sqrt{21}} = 10\pi\,(-2 + 4) = 20\pi.
+$$
+
+**Kiểm lại.** Theo định lý Archimedes, diện tích đới cầu bằng $2\pi R h$ với $h$ là bề dày đới: $2\pi\cdot 5\cdot(4 - 2) = 20\pi$. Khớp.
+
+**Kết luận.** $S = 20\pi \approx 62{,}83$.
+
+</LoiGiai>

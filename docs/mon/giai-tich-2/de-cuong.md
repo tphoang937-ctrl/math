@@ -56,11 +56,11 @@ Thành phần tương tác riêng của môn: `src/components/tuong-tac/giai-tic
 
 | Bài (id) | Khái niệm | Phụ thuộc | Minh hoạ tương tác |
 |---|---|---|---|
-| `truong-vecto` Trường vectơ, divergence và rot | trường vectơ, trường gradient (thế vị), div, rot, ý nghĩa vật lý | theo hướng | `TruongVecto`: vẽ trường, thả hạt trôi theo trường, tô div/rot |
-| `tich-phan-duong` Tích phân đường loại một và loại hai | độ dài cung, tích phân đường loại một (khối lượng dây), loại hai (công), tham số hoá, hướng | trường vectơ, tích phân kép | `LuuSoTrenDuongCong`: hạt chạy dọc đường cong, cộng dồn $F \cdot dr$ |
-| `dinh-ly-green` Công thức Green và tích phân không phụ thuộc đường đi | công thức Green (đủ điều kiện), diện tích bằng tích phân đường, điều kiện $P_y = Q_x$ trên miền đơn liên, hàm thế | tích phân đường, đổi biến | `GreenLuuSo`: so lưu số dọc biên với tổng độ xoáy bên trong khi kéo giãn đường cong |
-| `tich-phan-mat` Tích phân mặt loại một và loại hai | diện tích mặt, tích phân mặt loại một, hướng của mặt, thông lượng | tích phân đường, bội ba | `ThongLuong`: xoay mảnh mặt trong trường, thông lượng thay đổi |
-| `dinh-ly-gauss-stokes` Công thức Gauss–Ostrogradski và công thức Stokes | Gauss–Ostrogradski, Stokes, quan hệ với Green | mặt, Green | dùng lại `ThongLuong` |
+| `truong-vecto` Trường vectơ, divergence và rot | trường vectơ, trường gradient (thế vị), div, rot, ý nghĩa vật lý | theo hướng | `TruongVecto`: lưới mũi tên, kéo điểm thả hạt (quỹ đạo Runge–Kutta), thả 25 hạt, tô màu theo div hoặc rot |
+| `tich-phan-duong` Tích phân đường loại một và loại hai | độ dài cung, tích phân đường loại một (khối lượng dây), loại hai (công), tham số hoá, hướng | trường vectơ, tích phân kép | `CongDocDuong`: hạt chạy dọc đường cong, cộng dồn $F \cdot dr$, đồ thị công tích luỹ; so hai đường cùng đầu mút |
+| `dinh-ly-green` Công thức Green và tích phân không phụ thuộc đường đi | công thức Green (đủ điều kiện), diện tích bằng tích phân đường, điều kiện $P_y = Q_x$ trên miền đơn liên, hàm thế | tích phân đường, đổi biến | `GreenLuuSo`: miền tròn/chữ nhật/elip kéo được, so hai vế dạng lưu số và dạng thông lượng bằng số, báo không khớp khi miền chứa điểm kỳ dị |
+| `tich-phan-mat` Tích phân mặt loại một và loại hai | diện tích mặt, tích phân mặt loại một, hướng của mặt, thông lượng | tích phân đường, bội ba | `ThongLuongMat` (che_do dia): xoay đĩa trong trường 3D, thông lượng thay đổi theo pháp tuyến |
+| `dinh-ly-gauss-stokes` Công thức Gauss–Ostrogradski và công thức Stokes | Gauss–Ostrogradski, Stokes, quan hệ với Green | mặt, Green | `ThongLuongMat` (che_do gauss: mặt cầu/hộp, so thông lượng với ∭ div; che_do stokes: lưu số dọc biên đĩa so với thông lượng của rot) |
 
 ## Câu thi gắn với bài (Thực chiến)
 

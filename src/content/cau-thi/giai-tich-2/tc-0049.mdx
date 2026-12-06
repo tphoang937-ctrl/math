@@ -1,0 +1,35 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/dinh-ly-gauss-stokes]
+muc: van-dung
+nguon_noi_bo: giai-tich-2-de-chia-se-1
+---
+
+Tính tích phân
+
+$$
+I = \iint_{(S)} 2x\,dy\,dz - y\,dz\,dx + 3z\,dx\,dy,
+$$
+
+trong đó $(S)$ là biên của vật thể $\Omega = \left\{(x, y, z) \in \mathbb R^3 : \sqrt{x^2 + y^2} \le z \le 4\right\}$, với chiều dương được định hướng ra phía ngoài.
+
+<LoiGiai>
+
+**Bước 1. Điều kiện Gauss–Ostrogradski.** $\vec F = (2x, -y, 3z)$ khả vi liên tục trên $\mathbb R^3$. $\Omega$ là khối nón đỉnh $O$, đáy là hình tròn bán kính $4$ ở độ cao $z = 4$; biên $(S)$ gồm mặt nón và đĩa đáy, trơn từng mảnh, định hướng ra ngoài.
+
+**Bước 2.** $\operatorname{div}\vec F = 2 - 1 + 3 = 4$.
+
+**Bước 3.** Thể tích khối nón: $V = \tfrac13\pi\cdot 4^2\cdot 4 = \tfrac{64\pi}{3}$. Do đó
+
+$$
+I = \iiint_\Omega 4\,dV = 4\cdot\frac{64\pi}{3} = \frac{256\pi}{3}.
+$$
+
+**Kiểm lại bằng tính trực tiếp.**
+- Đĩa đáy $z = 4$, pháp tuyến $+\vec k$: $\iint 3\cdot 4\,dx\,dy = 12\cdot 16\pi = 192\pi$.
+- Mặt nón $z = g(x, y) = \sqrt{x^2 + y^2}$, $r \le 4$, pháp tuyến hướng ra ngoài là hướng **xuống**, nên $\iint \vec F\cdot\vec n\,dS = \iint_D (P g_x + Q g_y - R)\,dx\,dy$ với $g_x = \tfrac{x}{r}$, $g_y = \tfrac{y}{r}$. Trong toạ độ cực: $P g_x + Q g_y - R = (2\cos^2\varphi - \sin^2\varphi)\,r - 3r$. Vì $\int_0^{2\pi}(2\cos^2\varphi - \sin^2\varphi)\,d\varphi = \pi$, ta được $(\pi - 6\pi)\int_0^4 r^2\,dr = -5\pi\cdot\tfrac{64}{3} = -\tfrac{320\pi}{3}$.
+
+Tổng $192\pi - \tfrac{320\pi}{3} = \tfrac{256\pi}{3}$. Khớp.
+
+**Kết luận.** $I = \dfrac{256\pi}{3} \approx 268{,}1$.
+
+</LoiGiai>

@@ -1,0 +1,366 @@
+---
+mo_ta: Trường vectơ trong mặt phẳng và không gian, đường dòng (quỹ đạo hạt trôi theo trường), trường gradient và hàm thế, divergence đo độ "toả ra", rot đo độ xoáy, các đồng nhất thức rot(∇f) = 0 và div(rot F) = 0.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 3, §6 Trường vectơ và trường vô hướng (I–VI: trường gradient, divergence, vectơ rot, trường thế và trường solenoidal), tr. 160–170"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 16, mục 16.1 Vector Fields và 16.5 Curl and Divergence (đối chiếu ý nghĩa vật lý)"
+cap_nhat: 2026-12-06
+---
+
+import TruongVecto from '../../../../components/tuong-tac/giai-tich-2/TruongVecto.astro';
+
+## Trực giác
+
+Bản đồ gió trên bản tin thời tiết vẽ ở mỗi điểm một mũi tên: hướng gió và tốc độ gió tại đó. Đó là một **trường vectơ**: mỗi điểm của mặt phẳng (hay không gian) được gán một vectơ. Dòng nước chảy trong sông, lực hấp dẫn quanh Trái Đất, từ trường quanh nam châm đều là trường vectơ.
+
+Thả một chiếc lá xuống dòng nước: lá trôi theo các mũi tên, vạch ra một **đường dòng**. Muốn hiểu một trường, ta hỏi hai câu tại từng điểm:
+
+- **Nước có đang "toả ra" hay "hút vào" ở đây không?** Đặt một vòng tròn nhỏ quanh điểm và đo lượng nước chảy ra trừ chảy vào, chia cho diện tích. Con số đó là **divergence** (độ phân kỳ) $\operatorname{div} F$. Vòi phun có div dương, lỗ thoát nước có div âm.
+- **Nước có làm quay một bánh xe nhỏ đặt ở đây không?** Con số (trong không gian là một vectơ: trục quay và tốc độ quay) đó là **rot** (độ xoáy) $\operatorname{rot} F$.
+
+Một loại trường đặc biệt quan trọng là **trường gradient** $F = \nabla f$: mũi tên chỉ hướng $f$ tăng nhanh nhất. Thuật toán hướng giảm gradient ở chương Tối ưu chính là cho một điểm "trôi" theo trường $-\nabla f$. Trường gradient không bao giờ xoáy: $\operatorname{rot}(\nabla f) = 0$. Điều này giải thích vì sao đi theo $-\nabla f$ không thể quay vòng mãi, còn những động lực học không phải gradient (chẳng hạn hai mạng đối kháng cùng cập nhật trong GAN) có thể xoay vòng quanh điểm cân bằng.
+
+## Minh hoạ tương tác
+
+Chọn một trường và kéo điểm $P$: đường cong là quỹ đạo của hạt thả tại $P$, bảng số cho $F(P)$, $\operatorname{div} F(P)$ và $\operatorname{rot} F(P)$. Bật "Tô màu theo rot" với **Dòng trượt** $(y, 0)$: các đường dòng đều thẳng mà rot vẫn khác $0$. Rồi chọn **Xoáy điểm**: các đường dòng là vòng tròn mà rot lại bằng $0$ (trừ tại gốc). Rot nói về sự quay **cục bộ**, không phải về hình dạng đường dòng.
+
+<TruongVecto preset="quay" />
+
+## Định nghĩa
+
+### Trường vectơ và đường dòng
+
+<DinhNghia tieu_de="trường vectơ">
+
+Cho $D \subset \mathbb R^n$. Một **trường vectơ** trên $D$ là một ánh xạ $F: D \to \mathbb R^n$, gán cho mỗi điểm $x \in D$ một vectơ $F(x)$. Trong mặt phẳng viết $F(x, y) = \big(P(x, y), Q(x, y)\big)$; trong không gian viết $F(x, y, z) = (P, Q, R)$, hay $F = P\vec i + Q\vec j + R\vec k$. Trường được gọi là liên tục, khả vi, thuộc lớp $C^k$ nếu mọi hàm thành phần như vậy.
+
+Để phân biệt, một hàm $f: D \to \mathbb R$ còn gọi là **trường vô hướng** (nhiệt độ, áp suất, độ cao).
+
+</DinhNghia>
+
+<DinhNghia tieu_de="đường dòng">
+
+Một đường cong $r(t)$ được gọi là **đường dòng** (đường sức, quỹ đạo) của trường $F$ nếu tại mỗi thời điểm vận tốc của nó bằng giá trị của trường tại chỗ nó đang đứng:
+
+$$
+r'(t) = F\big(r(t)\big).
+$$
+
+</DinhNghia>
+
+Đây là một hệ phương trình vi phân. Nếu $F$ thuộc lớp $C^1$ thì qua mỗi điểm có đúng một đường dòng (định lý tồn tại và duy nhất nghiệm, xem phần đọc thêm về phương trình vi phân của giáo trình). Minh hoạ ở trên giải gần đúng phương trình này bằng phương pháp Runge–Kutta.
+
+### Trường gradient và hàm thế
+
+<DinhNghia tieu_de="trường gradient, trường thế">
+
+Cho $f: D \to \mathbb R$ khả vi trên tập mở $D$. Trường $\nabla f = (f_x, f_y)$ (hoặc $(f_x, f_y, f_z)$) gọi là **trường gradient** của $f$. Một trường $F$ được gọi là **trường thế** (trường bảo toàn) trên $D$ nếu tồn tại hàm $\varphi$ khả vi liên tục trên $D$ sao cho $F = \nabla\varphi$; khi đó $\varphi$ gọi là một **hàm thế** của $F$.
+
+</DinhNghia>
+
+Nếu $\varphi$ là hàm thế thì $\varphi + C$ cũng vậy; trên tập mở liên thông, hai hàm thế chỉ sai khác nhau một hằng số (vì hiệu của chúng có gradient bằng $0$). Trong vật lý người ta hay dùng thế năng $U = -\varphi$, khi đó lực $F = -\nabla U$.
+
+### Divergence
+
+<DinhNghia tieu_de="divergence">
+
+Cho $F = (F_1, \dots, F_n)$ có các đạo hàm riêng cấp một tại $x$. **Divergence** của $F$ tại $x$ là số
+
+$$
+\operatorname{div} F(x) = \nabla\cdot F = \frac{\partial F_1}{\partial x_1}(x) + \dots + \frac{\partial F_n}{\partial x_n}(x).
+$$
+
+Trong không gian: $\operatorname{div} F = P_x + Q_y + R_z$.
+
+</DinhNghia>
+
+Div là tổng các phần tử trên đường chéo của ma trận Jacobi $J_F$, tức là **vết** $\operatorname{tr} J_F$. Ý nghĩa "lượng toả ra trên một đơn vị diện tích" được phát biểu chính xác ở bài công thức Green: nếu $F$ thuộc lớp $C^1$ thì
+
+$$
+\operatorname{div} F(a) = \lim_{\varepsilon \to 0^+} \frac{1}{\pi\varepsilon^2}\oint_{\lvert x - a\rvert = \varepsilon} F\cdot n\,ds,
+$$
+
+với $n$ là pháp tuyến đơn vị hướng ra ngoài của đường tròn nhỏ. Trường có $\operatorname{div} F = 0$ ở mọi nơi gọi là trường **không nguồn** (chất lỏng không nén được).
+
+### Rot
+
+<DinhNghia tieu_de="vectơ rot">
+
+Cho $F = (P, Q, R)$ có các đạo hàm riêng cấp một trên tập mở $D \subset \mathbb R^3$. **Rot** (vectơ xoáy, còn ký hiệu $\operatorname{curl} F$) của $F$ là
+
+$$
+\operatorname{rot} F = \nabla\times F = \begin{vmatrix} \vec i & \vec j & \vec k \\ \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z} \\ P & Q & R \end{vmatrix} = \big(R_y - Q_z,\ P_z - R_x,\ Q_x - P_y\big).
+$$
+
+Với trường phẳng $F = (P, Q)$, coi như $(P, Q, 0)$ không phụ thuộc $z$, thì $\operatorname{rot} F = (0, 0, Q_x - P_y)$; ta gọi số $Q_x - P_y$ là **rot vô hướng** của trường phẳng.
+
+</DinhNghia>
+
+Ý nghĩa: với chất lỏng có trường vận tốc $F$, một bánh xe nhỏ có trục theo hướng đơn vị $u$ quay với tốc độ góc bằng $\tfrac12\,\operatorname{rot} F\cdot u$; quay nhanh nhất khi trục theo hướng $\operatorname{rot} F$. Ví dụ, chuyển động quay đều quanh trục $Oz$ với tốc độ góc $\omega$ có vận tốc $F = \omega(-y, x, 0)$ và $\operatorname{rot} F = (0, 0, 2\omega)$. Trường có $\operatorname{rot} F = 0$ ở mọi nơi gọi là trường **không xoáy**.
+
+### Các đồng nhất thức cơ bản
+
+<DinhLy tieu_de="rot của gradient và div của rot">
+
+1. Nếu $f$ thuộc lớp $C^2$ trên tập mở $D \subset \mathbb R^3$ thì $\operatorname{rot}(\nabla f) = 0$. Với trường phẳng: $(f_y)_x - (f_x)_y = 0$.
+2. Nếu $F$ thuộc lớp $C^2$ trên $D$ thì $\operatorname{div}(\operatorname{rot} F) = 0$.
+3. $\operatorname{div}(\nabla f) = f_{xx} + f_{yy} + f_{zz} = \Delta f$ (toán tử Laplace).
+
+</DinhLy>
+
+*Chứng minh.* (1) Thành phần thứ nhất của $\operatorname{rot}\nabla f$ là $(f_z)_y - (f_y)_z = f_{zy} - f_{yz} = 0$ theo định lý Schwarz về đạo hàm hỗn hợp (bài Đạo hàm riêng cấp cao), hai thành phần còn lại tương tự. (2) $\operatorname{div}(\operatorname{rot}F) = (R_y - Q_z)_x + (P_z - R_x)_y + (Q_x - P_y)_z = (R_{yx} - R_{xy}) + (P_{zy} - P_{yz}) + (Q_{xz} - Q_{zx}) = 0$, cũng theo Schwarz. (3) là định nghĩa. $\square$
+
+<HeQua tieu_de="điều kiện cần của trường thế">
+
+Nếu $F = (P, Q, R)$ là trường thế với hàm thế thuộc lớp $C^2$ thì $\operatorname{rot} F = 0$, tức $R_y = Q_z$, $P_z = R_x$, $Q_x = P_y$. Trong mặt phẳng: $P_y = Q_x$.
+
+</HeQua>
+
+<LuuY tieu_de="điều ngược lại chỉ đúng khi miền không có lỗ">
+
+$\operatorname{rot} F = 0$ **chưa đủ** để $F$ là trường thế. Trường xoáy điểm $F = \left(\dfrac{-y}{x^2 + y^2}, \dfrac{x}{x^2 + y^2}\right)$ có $Q_x - P_y = 0$ trên $\mathbb R^2\setminus\{0\}$ nhưng không có hàm thế trên miền đó. Điều kiện đủ (miền đơn liên) được chứng minh ở bài công thức Green.
+
+</LuuY>
+
+<TinhChat tieu_de="quy tắc tích">
+
+Với $\varphi$ vô hướng và $F$ là trường vectơ, cùng khả vi: $\operatorname{div}(\varphi F) = \nabla\varphi\cdot F + \varphi\,\operatorname{div} F$.
+
+</TinhChat>
+
+*Chứng minh.* $\dfrac{\partial}{\partial x_i}(\varphi F_i) = \varphi_{x_i} F_i + \varphi\,\dfrac{\partial F_i}{\partial x_i}$; cộng theo $i$. $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="tính div và rot">
+
+Cho $F = (xy, yz, zx)$. Tính $\operatorname{div} F$ và $\operatorname{rot} F$.
+
+**Lời giải.** $P = xy$, $Q = yz$, $R = zx$. $\operatorname{div} F = P_x + Q_y + R_z = y + z + x$.
+
+$\operatorname{rot} F = (R_y - Q_z,\ P_z - R_x,\ Q_x - P_y) = (0 - y,\ 0 - z,\ 0 - x) = (-y, -z, -x)$.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm trường thế và tìm hàm thế">
+
+Chứng minh $F = (2x\cos y,\ -x^2\sin y)$ là trường thế trên $\mathbb R^2$ và tìm một hàm thế.
+
+**Lời giải.** Điều kiện cần: $P_y = -2x\sin y$, $Q_x = -2x\sin y$, bằng nhau. Tìm $\varphi$ với $\varphi_x = 2x\cos y$: lấy nguyên hàm theo $x$ (coi $y$ là hằng), $\varphi = x^2\cos y + g(y)$. Khi đó $\varphi_y = -x^2\sin y + g'(y)$ phải bằng $Q = -x^2\sin y$, nên $g' = 0$, chọn $g = 0$. Vậy $\varphi = x^2\cos y$ và $\nabla\varphi = F$ trên $\mathbb R^2$, nên $F$ là trường thế.
+
+</ViDu>
+
+<ViDu tieu_de="đường dòng của trường quay và trường nguồn">
+
+Tìm đường dòng của $F = (-y, x)$ và của $G = (x, y)$.
+
+**Lời giải.** Với $F$: $x' = -y$, $y' = x$. Khi đó $\frac{d}{dt}(x^2 + y^2) = 2x(-y) + 2y\,x = 0$, nên mỗi đường dòng nằm trên một đường tròn tâm $O$. Cụ thể $x = R\cos(t + t_0)$, $y = R\sin(t + t_0)$: hạt quay ngược chiều kim đồng hồ với tốc độ $R$. Ở đây $\operatorname{div} F = 0$, $\operatorname{rot} F = 2$.
+
+Với $G$: $x' = x$, $y' = y$ cho $x = x_0 e^t$, $y = y_0 e^t$: hạt chạy ra xa gốc theo tia $\overrightarrow{O M_0}$, càng xa càng nhanh. $\operatorname{div} G = 2$, $\operatorname{rot} G = 0$.
+
+</ViDu>
+
+<ViDu tieu_de="rot không phải là hình dạng đường dòng">
+
+So sánh trường trượt $S = (y, 0)$ và trường xoáy điểm $V = \dfrac{(-y, x)}{x^2 + y^2}$, $(x, y) \ne 0$.
+
+**Lời giải.** Đường dòng của $S$ là các đường thẳng nằm ngang ($y$ không đổi), nhưng $\operatorname{rot} S = 0 - 1 = -1$: lớp nước phía trên chảy nhanh hơn lớp dưới nên một bánh xe nhỏ bị xoay **cùng chiều kim đồng hồ**.
+
+Với $V$: $Q = \dfrac{x}{x^2 + y^2}$ có $Q_x = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}$; $P = \dfrac{-y}{x^2 + y^2}$ có $P_y = \dfrac{-(x^2 + y^2) + 2y^2}{(x^2 + y^2)^2} = \dfrac{y^2 - x^2}{(x^2 + y^2)^2}$. Vậy $\operatorname{rot} V = 0$ ở mọi điểm khác gốc, dù đường dòng là các vòng tròn. Tốc độ $\lvert V\rvert = 1/r$ giảm dần ra ngoài, đủ bù đúng phần quay do đường dòng cong.
+
+</ViDu>
+
+<ViDu tieu_de="hàm điều hoà">
+
+Cho $f(x, y) = \ln(x^2 + y^2)$ trên $\mathbb R^2\setminus\{0\}$. Tính $\operatorname{div}(\nabla f)$.
+
+**Lời giải.** $\nabla f = \left(\dfrac{2x}{x^2 + y^2}, \dfrac{2y}{x^2 + y^2}\right)$. $f_{xx} = \dfrac{2(x^2 + y^2) - 4x^2}{(x^2 + y^2)^2} = \dfrac{2(y^2 - x^2)}{(x^2 + y^2)^2}$, tương tự $f_{yy} = \dfrac{2(x^2 - y^2)}{(x^2 + y^2)^2}$. Vậy $\Delta f = 0$: trường $\nabla f$ (toả ra từ gốc như trường nguồn) lại **không nguồn** ở mọi điểm khác gốc, vì độ lớn $2/r$ giảm vừa đúng để lượng chảy qua mọi đường tròn tâm $O$ bằng nhau. Hàm có $\Delta f = 0$ gọi là **hàm điều hoà**.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $F(x, y) = (x^2 y,\ x y^2)$. Tính $\operatorname{div} F$ tại điểm $(1; 2)$.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $P = x^2 y$ nên $P_x = 2xy$; $Q = xy^2$ nên $Q_y = 2xy$.
+
+**Bước 2.** $\operatorname{div} F = P_x + Q_y = 4xy$. Tại $(1; 2)$: $4\cdot 1\cdot 2 = 8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính rot vô hướng $Q_x - P_y$ của trường phẳng $F = (3y - x^2,\ 5x + y^3)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $Q = 5x + y^3$ nên $Q_x = 5$; $P = 3y - x^2$ nên $P_y = 3$.
+
+**Bước 2.** $Q_x - P_y = 5 - 3 = 2$, không phụ thuộc điểm. Các số hạng $-x^2$ và $y^3$ không đóng góp gì vào rot.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $F = (yz,\ 2xz,\ 3xy)$. Tính thành phần thứ hai (theo $\vec j$) của $\operatorname{rot} F$ tại điểm $(1; 1; 1)$.
+
+<DapSo gia_tri="-2" />
+
+<LoiGiai>
+
+**Bước 1.** $P = yz$, $Q = 2xz$, $R = 3xy$.
+
+**Bước 2.** $\operatorname{rot} F = (R_y - Q_z,\ P_z - R_x,\ Q_x - P_y) = (3x - 2x,\ y - 3y,\ 2z - z) = (x,\ -2y,\ z)$.
+
+**Bước 3.** Tại $(1; 1; 1)$: $\operatorname{rot} F = (1, -2, 1)$, thành phần thứ hai bằng $-2$. (Để ý $\operatorname{div}(\operatorname{rot} F) = 1 - 2 + 1 = 0$, đúng như đồng nhất thức.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trường nào dưới đây **có thể** là trường gradient của một hàm $C^2$ trên $\mathbb R^2$?
+
+<TracNghiem lua_chon={["(2xy, x²)", "(y, −x)", "(x², xy)", "(−y, x)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện cần: $P_y = Q_x$ (rot bằng $0$).
+
+**Bước 2.** Kiểm từng phương án:
+- $(2xy, x^2)$: $P_y = 2x = Q_x$. Thoả, và thật vậy đây là $\nabla(x^2 y)$.
+- $(y, -x)$: $P_y = 1$, $Q_x = -1$. Không thoả.
+- $(x^2, xy)$: $P_y = 0$, $Q_x = y$. Không thoả.
+- $(-y, x)$: $P_y = -1$, $Q_x = 1$. Không thoả.
+
+Kết luận: chọn $(2xy, x^2)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Chứng minh $F = (2xy + z^3,\ x^2 + 2yz,\ y^2 + 3xz^2)$ có $\operatorname{rot} F = 0$ và tìm hàm thế $\varphi$ với $\varphi(0, 0, 0) = 0$. Nhập giá trị $\varphi(1, 1, 1)$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1. Rot.** $R_y - Q_z = 2y - 2y = 0$; $P_z - R_x = 3z^2 - 3z^2 = 0$; $Q_x - P_y = 2x - 2x = 0$.
+
+**Bước 2. Tích phân theo $x$.** $\varphi_x = 2xy + z^3 \Rightarrow \varphi = x^2 y + xz^3 + g(y, z)$.
+
+**Bước 3. So với $Q$.** $\varphi_y = x^2 + g_y = x^2 + 2yz \Rightarrow g_y = 2yz \Rightarrow g = y^2 z + h(z)$.
+
+**Bước 4. So với $R$.** $\varphi_z = 3xz^2 + y^2 + h'(z) = y^2 + 3xz^2 \Rightarrow h' = 0$. Với $\varphi(0, 0, 0) = 0$ thì $h = 0$.
+
+**Bước 5.** $\varphi = x^2 y + xz^3 + y^2 z$. Kiểm: $\nabla\varphi = (2xy + z^3,\ x^2 + 2yz,\ 3xz^2 + y^2) = F$. Vậy $\varphi(1, 1, 1) = 1 + 1 + 1 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm các đường dòng của trường $F = (x, -y)$ và mô tả hình dạng của chúng. Tính $\operatorname{div} F$, $\operatorname{rot} F$ và tìm một hàm thế của $F$.
+
+<LoiGiai>
+
+**Bước 1. Giải hệ.** $x' = x$, $y' = -y$ cho $x = x_0 e^{t}$, $y = y_0 e^{-t}$.
+
+**Bước 2. Khử $t$.** $xy = x_0 y_0$ không đổi. Vậy đường dòng nằm trên các hyperbol $xy = C$ (với $C = 0$: các nửa trục toạ độ). Hạt bị kéo ra xa theo phương $Ox$ và ép về $0$ theo phương $Oy$; gốc là điểm yên ngựa của dòng chảy.
+
+**Bước 3.** $\operatorname{div} F = 1 - 1 = 0$ (dòng chảy không nén: diện tích một mảnh nước được bảo toàn, chỉ bị kéo dài và ép dẹt). $\operatorname{rot} F = Q_x - P_y = 0 - 0 = 0$.
+
+**Bước 4. Hàm thế.** $\varphi_x = x \Rightarrow \varphi = \tfrac{x^2}{2} + g(y)$; $\varphi_y = g'(y) = -y \Rightarrow g = -\tfrac{y^2}{2}$. Vậy $\varphi = \tfrac{x^2 - y^2}{2}$: đường dòng đi theo hướng $\varphi$ tăng nhanh nhất và vuông góc với các đường mức $x^2 - y^2 = c$ (một họ hyperbol khác).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $f$ thuộc lớp $C^2$ trên $\mathbb R^3$ và $F = (P, Q, R)$ thuộc lớp $C^2$. Chứng minh $\operatorname{rot}(f F) = \nabla f\times F + f\,\operatorname{rot} F$. Áp dụng: với $f = x^2 + y^2 + z^2$ và $F = (-y, x, 0)$, tính $\operatorname{rot}(fF)$ tại $(1; 0; 1)$.
+
+<LoiGiai>
+
+**Bước 1. Thành phần thứ nhất.** $\big(\operatorname{rot}(fF)\big)_1 = (fR)_y - (fQ)_z = f_y R - f_z Q + f(R_y - Q_z)$. Thành phần thứ nhất của $\nabla f\times F$ là $f_y R - f_z Q$, của $f\operatorname{rot}F$ là $f(R_y - Q_z)$. Khớp.
+
+**Bước 2.** Hai thành phần còn lại làm tương tự (hoán vị vòng $x \to y \to z \to x$, $P \to Q \to R \to P$). Vậy đẳng thức đúng.
+
+**Bước 3. Áp dụng tại $(1; 0; 1)$.** $f = 2$, $\nabla f = (2x, 2y, 2z) = (2, 0, 2)$, $F = (0, 1, 0)$, $\operatorname{rot} F = (0, 0, 2)$.
+$\nabla f\times F = (0\cdot 0 - 2\cdot 1,\ 2\cdot 0 - 2\cdot 0,\ 2\cdot 1 - 0\cdot 0) = (-2, 0, 2)$; $f\operatorname{rot}F = (0, 0, 4)$.
+
+**Bước 4.** $\operatorname{rot}(fF)(1, 0, 1) = (-2, 0, 6)$.
+
+**Kiểm lại trực tiếp.** $fF = (-yf, xf, 0)$. Thành phần $x$: $0 - (xf)_z = -2xz = -2$. Thành phần $y$: $(-yf)_z - 0 = -2yz = 0$. Thành phần $z$: $(xf)_x - (-yf)_y = f + 2x^2 + f + 2y^2 = 2f + 2x^2 + 2y^2 = 4 + 2 = 6$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Trong $\mathbb R^3\setminus\{0\}$, đặt $\vec r = (x, y, z)$, $r = \lvert\vec r\rvert$. Tìm số thực $n$ sao cho trường $F = r^n\,\vec r$ không nguồn ($\operatorname{div} F = 0$) ở mọi điểm khác gốc.
+
+<DapSo gia_tri="-3" />
+
+<LoiGiai>
+
+**Bước 1. Quy tắc tích.** $\operatorname{div}(r^n\vec r) = \nabla(r^n)\cdot\vec r + r^n\operatorname{div}\vec r$.
+
+**Bước 2. Các thành phần.** $\operatorname{div}\vec r = 1 + 1 + 1 = 3$. $\dfrac{\partial r}{\partial x} = \dfrac{x}{r}$ nên $\nabla(r^n) = n r^{n-1}\dfrac{\vec r}{r} = n r^{n-2}\vec r$, suy ra $\nabla(r^n)\cdot\vec r = n r^{n-2} r^2 = n r^n$.
+
+**Bước 3.** $\operatorname{div} F = (n + 3)\,r^n$, bằng $0$ với mọi $r > 0$ khi và chỉ khi $n = -3$.
+
+**Ý nghĩa.** $F = \dfrac{\vec r}{r^3}$ có độ lớn $1/r^2$: đó là luật nghịch đảo bình phương của trường hấp dẫn và trường tĩnh điện Coulomb. Trong mặt phẳng, cùng lập luận cho $\operatorname{div}(r^n\vec r) = (n + 2)r^n$, nên số mũ là $-2$ (khớp với ví dụ hàm điều hoà $\ln(x^2 + y^2)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm div là vectơ, rot là số">
+
+$\operatorname{div} F$ là **số** (vô hướng), $\operatorname{rot} F$ trong không gian là **vectơ**. Viết "$\operatorname{div} F = (y, z, x)$" là sai kiểu. Chỉ với trường phẳng ta mới quy ước gọi số $Q_x - P_y$ là rot.
+
+</SaiLam>
+
+<SaiLam tieu_de="sai dấu hoặc sai thứ tự trong công thức rot">
+
+Thành phần thứ hai là $P_z - R_x$, **không** phải $R_x - P_z$. Cách nhớ chắc nhất là khai triển định thức hình thức theo hàng đầu, nhớ dấu trừ ở phần phụ đại số của $\vec j$.
+
+</SaiLam>
+
+<SaiLam tieu_de="rot bằng 0 thì kết luận ngay là trường thế">
+
+Điều kiện $P_y = Q_x$ chỉ là điều kiện **cần**. Phải có thêm giả thiết về miền (đơn liên, không có lỗ), hoặc tìm được hàm thế cụ thể trên cả miền. Trường xoáy điểm là phản ví dụ chuẩn.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhìn đường dòng để đoán rot">
+
+Đường dòng thẳng không có nghĩa là không xoáy (trường trượt có rot $-1$), đường dòng tròn không có nghĩa là xoáy (trường xoáy điểm có rot $0$ ngoài gốc). Rot đo sự quay của **một mẩu chất lỏng nhỏ quanh chính nó**, phải tính bằng đạo hàm.
+
+</SaiLam>

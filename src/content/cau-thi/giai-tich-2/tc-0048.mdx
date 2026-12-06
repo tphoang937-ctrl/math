@@ -1,0 +1,35 @@
+---
+bai: [giai-tich-2/tich-phan-duong-mat/dinh-ly-gauss-stokes]
+muc: thong-hieu
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+
+Sử dụng định lý Divergence (Gauss–Ostrogradski) để tính tích phân mặt loại II sau
+
+$$
+I_5 = \iint_S x^2\,dy\,dz + y^2\,dx\,dz + z^2\,dx\,dy,
+$$
+
+trong đó $S$ là sáu mặt của hình hộp chữ nhật $\Omega = [0, 1]\times[0, 2]\times[0, 3]$ với chiều dương hướng ra bên ngoài.
+
+<LoiGiai>
+
+Ở đây $y^2\,dx\,dz$ được hiểu là thành phần thứ hai $Q\,dz\,dx$ của trường $\vec F = (x^2, y^2, z^2)$ (cách viết thông dụng $P\,dy\,dz + Q\,dz\,dx + R\,dx\,dy$).
+
+**Bước 1. Điều kiện.** $\vec F$ có các thành phần khả vi liên tục trên $\mathbb R^3$; $S$ là mặt kín, trơn từng mảnh, bao khối $\Omega$, định hướng ra ngoài.
+
+**Bước 2.** $\operatorname{div}\vec F = 2x + 2y + 2z$.
+
+**Bước 3. Công thức Gauss–Ostrogradski:**
+
+$$
+I_5 = \iiint_\Omega (2x + 2y + 2z)\,dV = \int_0^1\!\!\int_0^2\!\!\int_0^3 (2x + 2y + 2z)\,dz\,dy\,dx.
+$$
+
+Tính từng số hạng (thể tích hộp bằng $6$): $\iiint 2x\,dV = 2\cdot\tfrac12\cdot 2\cdot 3 = 6$; $\iiint 2y\,dV = 2\cdot 1\cdot 2\cdot 3 = 12$; $\iiint 2z\,dV = 2\cdot 1\cdot 2\cdot\tfrac92 = 18$. Vậy $I_5 = 36$.
+
+**Kiểm lại bằng cách tính trực tiếp trên sáu mặt.** Trên mặt $x = 1$ (pháp tuyến $+\vec i$): $\iint 1\,dy\,dz = 6$; mặt $x = 0$: $x^2 = 0$. Mặt $y = 2$: $\iint 4\,dx\,dz = 4\cdot 3 = 12$; mặt $y = 0$: $0$. Mặt $z = 3$: $\iint 9\,dx\,dy = 9\cdot 2 = 18$; mặt $z = 0$: $0$. Tổng $36$. Khớp.
+
+**Kết luận.** $I_5 = 36$.
+
+</LoiGiai>
