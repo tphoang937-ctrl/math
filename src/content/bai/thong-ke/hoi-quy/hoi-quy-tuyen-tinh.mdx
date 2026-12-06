@@ -1,0 +1,364 @@
+---
+mo_ta: Hệ số tương quan Pearson và kiểm định ρ = 0; đường hồi quy bình phương nhỏ nhất ŷ = b₀ + b₁x, hệ số xác định R², kiểm định hệ số góc (t và F), khoảng tin cậy cho trung bình và khoảng dự báo; đọc bảng Correlations, Model Summary, ANOVA, Coefficients của SPSS.
+thoi_luong: 90
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương VII Phân tích tương quan và hồi quy: §1 Phân tích tương quan tuyến tính, tr. 214–223; §4 Phân tích hồi quy tuyến tính, tr. 234–242; Bài tập tr. 244"
+cap_nhat: 2026-12-06
+---
+
+import HoiQuyKeoDiem from '../../../../components/tuong-tac/thong-ke/HoiQuyKeoDiem.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Hai biến định lượng đo trên cùng đối tượng (số giờ tự học và điểm thi, chi phí quảng cáo và doanh số) vẽ thành một đám điểm. Hai câu hỏi:
+
+- **Tương quan**: đám điểm có nằm quanh một đường thẳng không, chặt đến đâu, cùng chiều hay ngược chiều? Đo bằng một số $r \in [-1; 1]$.
+- **Hồi quy**: đường thẳng nào "khớp nhất" để từ $x$ dự báo $y$? Ta chọn đường làm **tổng bình phương phần dư** (độ lệch đứng giữa điểm và đường) nhỏ nhất.
+
+Hồi quy cho biết $x$ tăng 1 đơn vị thì $y$ trung bình thay đổi bao nhiêu, và mô hình giải thích được bao nhiêu phần biến thiên của $y$. Nó **không** chứng minh $x$ gây ra $y$.
+
+## Minh hoạ tương tác
+
+Số liệu tự soạn: số giờ tự học trong tuần trước kỳ thi (x) và điểm thi thang 100 (y) của 8 học sinh. Kéo một điểm (chuột hoặc Tab rồi phím mũi tên) để thấy đường, $r$ và $R^2$ thay đổi. Bật "Tự kẻ đường thẳng" và chỉnh hai thanh: không cách nào làm SSE nhỏ hơn đường liền. Bật dải 95% và kéo $x_0$ ra xa $\bar x$: hai dải phình ra.
+
+<HoiQuyKeoDiem client:visible x={[1, 2, 3, 4, 5, 6, 7, 8]} y={[52, 55, 61, 60, 68, 70, 75, 79]} nhan_x="Giờ tự học" nhan_y="Điểm" x0={6.5} />
+
+**Bảng SPSS** (Analyze → Correlate → Bivariate và Analyze → Regression → Linear) cho cùng số liệu. Bấm từng ô để xem ý nghĩa và phép tính.
+
+<BangSPSS client:visible mau="correlations" so_lieu={{ ten_x: 'Giờ tự học', ten_y: 'Điểm', x: [1, 2, 3, 4, 5, 6, 7, 8], y: [52, 55, 61, 60, 68, 70, 75, 79] }} />
+
+<BangSPSS client:visible mau="regression" so_lieu={{ ten_x: 'Giờ tự học', ten_y: 'Điểm', x: [1, 2, 3, 4, 5, 6, 7, 8], y: [52, 55, 61, 60, 68, 70, 75, 79] }} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="các tổng bình phương">
+
+Với $n$ cặp $(x_i, y_i)$:
+
+$$
+S_{xx} = \sum (x_i - \bar x)^2, \quad S_{yy} = \sum (y_i - \bar y)^2, \quad S_{xy} = \sum (x_i - \bar x)(y_i - \bar y).
+$$
+
+Công thức tính nhanh: $S_{xy} = \sum x_iy_i - n\bar x\bar y$, $S_{xx} = \sum x_i^2 - n\bar x^2$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hệ số tương quan Pearson">
+
+$$
+r = \frac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}, \qquad -1 \le r \le 1.
+$$
+
+$r > 0$: cùng chiều; $r < 0$: ngược chiều; $\lvert r\rvert = 1$: mọi điểm nằm trên một đường thẳng; $r = 0$: không có quan hệ **tuyến tính** (có thể vẫn có quan hệ cong). $r$ không đổi khi đổi đơn vị đo và đối xứng giữa $x$ và $y$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="kiểm định hệ số tương quan">
+
+$H_0: \rho = 0$ (không tương quan tuyến tính), $H_1: \rho \ne 0$. Khi $(X, Y)$ có phân phối chuẩn hai chiều và $H_0$ đúng,
+
+$$
+T = \frac{r\sqrt{n - 2}}{\sqrt{1 - r^2}} \sim t(n - 2).
+$$
+
+Bác bỏ $H_0$ khi $\lvert T\rvert > t_{\alpha/2;\,n-2}$. SPSS in Sig. (2-tailed) và đánh dấu `*` (Sig. &lt; 0,05), `**` (Sig. &lt; 0,01).
+
+</DinhLy>
+
+<DinhNghia tieu_de="đường hồi quy bình phương nhỏ nhất">
+
+Mô hình $Y = \beta_0 + \beta_1 x + \varepsilon$, $\varepsilon \sim N(0; \sigma^2)$ độc lập. Ước lượng $b_0, b_1$ làm $\sum (y_i - b_0 - b_1x_i)^2$ nhỏ nhất:
+
+$$
+b_1 = \frac{S_{xy}}{S_{xx}}, \qquad b_0 = \bar y - b_1\bar x, \qquad \hat y = b_0 + b_1x.
+$$
+
+Đường luôn đi qua $(\bar x; \bar y)$. **Phần dư** $e_i = y_i - \hat y_i$ có tổng bằng 0.
+
+</DinhNghia>
+
+<TinhChat tieu_de="phân tích phương sai của hồi quy">
+
+$$
+\underbrace{\sum (y_i - \bar y)^2}_{SST} = \underbrace{\sum (\hat y_i - \bar y)^2}_{SSR} + \underbrace{\sum (y_i - \hat y_i)^2}_{SSE}, \qquad SSR = b_1S_{xy}.
+$$
+
+- Hệ số xác định $R^2 = \frac{SSR}{SST}$ là tỉ lệ biến thiên của $y$ được mô hình giải thích; với một biến độc lập $R^2 = r^2$.
+- $MSE = \frac{SSE}{n - 2}$; $s = \sqrt{MSE}$ là *Std. Error of the Estimate*.
+- $F = \frac{SSR/1}{MSE} \sim F(1; n - 2)$ khi $\beta_1 = 0$.
+
+</TinhChat>
+
+<DinhLy tieu_de="suy luận về hệ số góc">
+
+$$
+s_{b_1} = \frac{s}{\sqrt{S_{xx}}}, \qquad T = \frac{b_1}{s_{b_1}} \sim t(n - 2) \text{ khi } \beta_1 = 0, \qquad b_1 \pm t_{\alpha/2;\,n-2}\,s_{b_1}.
+$$
+
+Với một biến độc lập: $T^2 = F$, Sig. của $b_1$ trong *Coefficients* bằng Sig. trong *ANOVA*, và $T$ trùng thống kê kiểm định $\rho = 0$.
+
+</DinhLy>
+
+<DinhLy tieu_de="khoảng tin cậy và khoảng dự báo tại x₀">
+
+$$
+\hat y_0 \pm t_{\alpha/2;\,n-2}\, s\sqrt{\frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}} \quad \text{(cho trung bình } E(Y \mid x_0)\text{)},
+$$
+
+$$
+\hat y_0 \pm t_{\alpha/2;\,n-2}\, s\sqrt{1 + \frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}}} \quad \text{(cho một giá trị } Y \text{ tại } x_0\text{)}.
+$$
+
+Khoảng dự báo luôn rộng hơn; cả hai hẹp nhất tại $x_0 = \bar x$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Tính tay đường hồi quy và r">
+
+Giờ tự học $x$: 1, 2, 3, 4, 5, 6, 7, 8; điểm $y$: 52, 55, 61, 60, 68, 70, 75, 79.
+
+**Bước 1.** $\bar x = 4{,}5$; $\bar y = 520/8 = 65$.
+
+**Bước 2.** Độ lệch $x_i - \bar x$: $-3{,}5; -2{,}5; \dots; 3{,}5$, nên $S_{xx} = 2(3{,}5^2 + 2{,}5^2 + 1{,}5^2 + 0{,}5^2) = 42$. Độ lệch $y_i - \bar y$: $-13; -10; -4; -5; 3; 5; 10; 14$, nên $S_{yy} = 640$ và
+
+$$
+S_{xy} = 45{,}5 + 25 + 6 + 2{,}5 + 1{,}5 + 7{,}5 + 25 + 49 = 162.
+$$
+
+**Bước 3.** $b_1 = 162/42 = 3{,}857$; $b_0 = 65 - 3{,}857\cdot 4{,}5 = 47{,}643$. Đường hồi quy $\hat y = 47{,}643 + 3{,}857x$: mỗi giờ tự học thêm, điểm trung bình tăng khoảng 3,86.
+
+**Bước 4.** $r = \frac{162}{\sqrt{42\cdot 640}} = \frac{162}{163{,}95} = 0{,}988$; $R^2 = 0{,}976$: 97,6% biến thiên của điểm được giải thích bởi số giờ tự học (trong mẫu này).
+
+</ViDu>
+
+<ViDu tieu_de="2. Đọc bảng Model Summary, ANOVA, Coefficients">
+
+Dùng các bảng ở phần minh hoạ.
+
+**Bước 1 – Model Summary.** R $= 0{,}988$ ($= \lvert r\rvert$), R Square $= 0{,}976$, Adjusted R Square $= 1 - 0{,}024\cdot\frac{7}{6} = 0{,}972$, Std. Error of the Estimate $s = \sqrt{15{,}143/6} = 1{,}589$.
+
+**Bước 2 – ANOVA.** SSR $= b_1S_{xy} = 3{,}857\cdot 162 = 624{,}857$; SSE $= 640 - 624{,}857 = 15{,}143$; df $= 1$ và $6$; MSE $= 2{,}524$; $F = 624{,}857/2{,}524 = 247{,}585$, Sig. $= 0{,}000$: mô hình có ý nghĩa.
+
+**Bước 3 – Coefficients.** $s_{b_1} = 1{,}589/\sqrt{42} = 0{,}245$; $t = 3{,}857/0{,}245 = 15{,}735$ (và $15{,}735^2 = 247{,}6 = F$); Sig. $= 0{,}000 < 0{,}05$: bác bỏ $H_0: \beta_1 = 0$. Beta $= 0{,}988 = r$.
+
+**Bước 4 – khoảng tin cậy.** $t_{0{,}025;\,6} = 2{,}447$: $\beta_1 \in 3{,}857 \pm 2{,}447\cdot 0{,}245 = [3{,}257; 4{,}457]$. Khoảng không chứa 0, khớp với kết luận ở bước 3.
+
+</ViDu>
+
+<ViDu tieu_de="3. Kiểm định hệ số tương quan từ r và n">
+
+Khảo sát 20 nhân viên: tương quan giữa số năm kinh nghiệm và điểm đánh giá là $r = 0{,}45$. Có tương quan tuyến tính không, mức 5%?
+
+**Bước 1.** $H_0: \rho = 0$, $H_1: \rho \ne 0$; df $= 18$, $t_{0{,}025;\,18} = 2{,}101$.
+
+**Bước 2.** $T = \frac{0{,}45\sqrt{18}}{\sqrt{1 - 0{,}2025}} = \frac{1{,}909}{0{,}893} = 2{,}138$.
+
+**Bước 3.** $2{,}138 > 2{,}101$ (p-value $= 0{,}046$): bác bỏ $H_0$. Có tương quan tuyến tính dương, nhưng yếu: $r^2 = 0{,}20$, kinh nghiệm chỉ giải thích khoảng 20% biến thiên của điểm đánh giá.
+
+</ViDu>
+
+<ViDu tieu_de="4. Dự báo, khoảng dự báo và ngoại suy">
+
+Với mô hình ở ví dụ 1, dự báo điểm khi tự học 6,5 giờ.
+
+**Bước 1.** $\hat y_0 = 47{,}643 + 3{,}857\cdot 6{,}5 = 72{,}71$.
+
+**Bước 2.** $\frac1n + \frac{(x_0 - \bar x)^2}{S_{xx}} = \frac18 + \frac{4}{42} = 0{,}2202$. Sai số chuẩn cho trung bình: $1{,}589\sqrt{0{,}2202} = 0{,}746$; cho một giá trị: $1{,}589\sqrt{1{,}2202} = 1{,}755$.
+
+**Bước 3.** Khoảng tin cậy 95% cho điểm **trung bình** của những người học 6,5 giờ: $72{,}71 \pm 2{,}447\cdot 0{,}746 = [70{,}89; 74{,}54]$. Khoảng dự báo 95% cho **một** người: $72{,}71 \pm 2{,}447\cdot 1{,}755 = [68{,}42; 77{,}01]$.
+
+**Bước 4 – ngoại suy.** Thay $x = 20$ giờ: $\hat y = 124{,}8$, vượt thang điểm 100. Mô hình chỉ đáng tin trong miền dữ liệu (1–8 giờ).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hệ số tương quan giữa giá bán và lượng bán của một mặt hàng là $r = -0{,}9$. Phát biểu đúng là:
+
+<TracNghiem lua_chon={["Giá tăng làm lượng bán giảm 90%", "Quan hệ tuyến tính ngược chiều, khá chặt", "Hai biến gần như không liên quan", "90% số quan sát nằm trên đường thẳng"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Dấu âm: hai biến ngược chiều (giá cao thì lượng bán thường thấp).
+
+**Bước 2.** $\lvert r\rvert = 0{,}9$ gần 1: quan hệ tuyến tính chặt. $r$ không phải phần trăm thay đổi, cũng không phải tỉ lệ điểm nằm trên đường; và tương quan không chứng minh quan hệ nhân quả.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Đường hồi quy $\hat y = 12 + 2{,}5x$. Tính giá trị dự báo tại $x = 4$.
+
+<DapSo gia_tri="22" />
+
+<LoiGiai>
+
+**Bước 1.** Thay $x = 4$: $\hat y = 12 + 2{,}5\cdot 4$.
+
+**Bước 2.** $\hat y = 12 + 10 = 22$. Hệ số góc $2{,}5$ nghĩa là $x$ tăng 1 thì $y$ trung bình tăng 2,5.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Bảng Model Summary có R Square $= 0{,}640$; trong Coefficients, B của biến độc lập mang dấu âm. Tính hệ số tương quan $r$.
+
+<DapSo gia_tri="-0,8" />
+
+<LoiGiai>
+
+**Bước 1.** Một biến độc lập: $R^2 = r^2$, nên $\lvert r\rvert = \sqrt{0{,}64} = 0{,}8$.
+
+**Bước 2.** $r$ cùng dấu với hệ số góc $b_1$ (vì $b_1 = S_{xy}/S_{xx}$ và $r = S_{xy}/\sqrt{S_{xx}S_{yy}}$ cùng dấu $S_{xy}$). $b_1 < 0$ nên $r = -0{,}8$. Chú ý cột R của SPSS in $0{,}800$ (không dấu).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Hồi quy trên $n = 12$ quan sát; bảng Coefficients ghi cho biến $x$: B $= 1{,}25$, Std. Error $= 0{,}5$. Tính $t$ và kết luận ở mức 5% (biết $t_{0{,}025;\,10} = 2{,}228$).
+
+<DapSo gia_tri="2,5" />
+
+<LoiGiai>
+
+**Bước 1.** $t = \frac{b_1}{s_{b_1}} = \frac{1{,}25}{0{,}5} = 2{,}5$, df $= n - 2 = 10$.
+
+**Bước 2.** $\lvert t\rvert = 2{,}5 > 2{,}228$ (Sig. $\approx 0{,}031$): bác bỏ $H_0: \beta_1 = 0$; $x$ có ảnh hưởng tuyến tính có ý nghĩa đến $y$.
+
+**Bước 3.** Bảng ANOVA tương ứng có $F = 2{,}5^2 = 6{,}25$ với cùng Sig.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Năm cặp số liệu $x$: 1, 2, 3, 4, 5; $y$: 3, 5, 4, 7, 6. Tìm hệ số góc $b_1$ của đường hồi quy $y$ theo $x$ (và $b_0$, $r$ trong lời giải).
+
+<DapSo gia_tri="0,8" />
+
+<LoiGiai>
+
+**Bước 1.** $\bar x = 3$, $\bar y = 25/5 = 5$. Độ lệch $x$: $-2; -1; 0; 1; 2$; độ lệch $y$: $-2; 0; -1; 2; 1$.
+
+**Bước 2.** $S_{xx} = 4 + 1 + 0 + 1 + 4 = 10$; $S_{xy} = 4 + 0 + 0 + 2 + 2 = 8$; $S_{yy} = 4 + 0 + 1 + 4 + 1 = 10$.
+
+**Bước 3.** $b_1 = 8/10 = 0{,}8$; $b_0 = 5 - 0{,}8\cdot 3 = 2{,}6$; $\hat y = 2{,}6 + 0{,}8x$.
+
+**Bước 4.** $r = \frac{8}{\sqrt{10\cdot 10}} = 0{,}8$, $R^2 = 0{,}64$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Mẫu 18 cặp có $r = 0{,}5$. Tính thống kê kiểm định $T$ cho $H_0: \rho = 0$ (3 chữ số thập phân) và kết luận ở mức 5% ($t_{0{,}025;\,16} = 2{,}120$).
+
+<DapSo gia_tri="2,309" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** df $= 16$. $T = \frac{0{,}5\sqrt{16}}{\sqrt{1 - 0{,}25}} = \frac{2}{0{,}866} = 2{,}309$.
+
+**Bước 2.** $2{,}309 > 2{,}120$ (p-value $\approx 0{,}035$): bác bỏ $H_0$, có tương quan tuyến tính.
+
+**Bước 3 – so sánh.** Số liệu ở bài tập 5 có $r = 0{,}8$ lớn hơn nhưng $n = 5$: $T = \frac{0{,}8\sqrt3}{0{,}6} = 2{,}309$, cùng giá trị nhưng df $= 3$, $t_{0{,}025;\,3} = 3{,}182$, p-value $\approx 0{,}104$, **không** bác bỏ được. $r$ lớn chưa đủ, cần xét cả cỡ mẫu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Hồi quy trên 27 quan sát có SST $= 500$ và $R^2 = 0{,}64$. Hoàn thành bảng ANOVA và tính $F$ (2 chữ số thập phân).
+
+<DapSo gia_tri="44,44" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** SSR $= R^2\cdot SST = 0{,}64\cdot 500 = 320$; SSE $= 500 - 320 = 180$.
+
+**Bước 2.** df: Regression $1$, Residual $27 - 2 = 25$, Total $26$.
+
+**Bước 3.** MSR $= 320$; MSE $= 180/25 = 7{,}2$; $F = 320/7{,}2 = 44{,}44$.
+
+**Bước 4.** $F_{0{,}05;\,1;\,25} = 4{,}24 \ll 44{,}44$ (Sig. $= 0{,}000$): mô hình có ý nghĩa. Ngoài ra $s = \sqrt{7{,}2} = 2{,}683$ và $\lvert t\rvert = \sqrt{44{,}44} = 6{,}667$ cho hệ số góc.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Với số liệu bài tập 5, tìm cận trên của khoảng dự báo 95% cho **một** giá trị $Y$ tại $x_0 = 6$ (2 chữ số thập phân; $t_{0{,}025;\,3} = 3{,}182$). Nhận xét.
+
+<DapSo gia_tri="12,45" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat y_0 = 2{,}6 + 0{,}8\cdot 6 = 7{,}4$.
+
+**Bước 2.** SSE $= S_{yy} - b_1S_{xy} = 10 - 6{,}4 = 3{,}6$; $s = \sqrt{3{,}6/3} = \sqrt{1{,}2} = 1{,}095$.
+
+**Bước 3.** $\sqrt{1 + \frac15 + \frac{(6 - 3)^2}{10}} = \sqrt{2{,}1} = 1{,}449$; sai số chuẩn dự báo $= 1{,}095\cdot 1{,}449 = 1{,}587$.
+
+**Bước 4.** $7{,}4 \pm 3{,}182\cdot 1{,}587 = 7{,}4 \pm 5{,}05$, tức $[2{,}35; 12{,}45]$. Khoảng rất rộng vì mẫu chỉ 5 điểm, $x_0 = 6$ nằm ngoài miền dữ liệu (ngoại suy) và hệ số góc chưa có ý nghĩa (bài tập 6).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="tương quan là nhân quả">
+
+$r$ lớn chỉ nói hai biến đi cùng nhau; có thể do một biến thứ ba chi phối cả hai. Kết luận nhân quả cần thiết kế thí nghiệm.
+
+</SaiLam>
+
+<SaiLam tieu_de="r = 0 nghĩa là không liên quan">
+
+$r$ chỉ đo quan hệ **tuyến tính**. Đám điểm hình parabol có thể cho $r \approx 0$ dù $y$ phụ thuộc chặt vào $x$. Luôn vẽ biểu đồ phân tán.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc R của SPSS thành r có dấu">
+
+Cột R trong Model Summary là $\lvert r\rvert$; dấu của $r$ lấy theo dấu B (hoặc Beta) của biến độc lập.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm khoảng tin cậy cho trung bình với khoảng dự báo">
+
+Dự báo cho **một** đối tượng phải dùng khoảng dự báo (có thêm số 1 dưới căn), rộng hơn nhiều so với khoảng cho trung bình.
+
+</SaiLam>
+
+<SaiLam tieu_de="ngoại suy ngoài miền dữ liệu">
+
+Đường thẳng chỉ được kiểm chứng trong khoảng $x$ đã quan sát; ra ngoài, quan hệ có thể cong hoặc vô nghĩa (ví dụ 4).
+
+</SaiLam>
+
+<SaiLam tieu_de="đổi vai x và y">
+
+Hồi quy $y$ theo $x$ và $x$ theo $y$ cho hai đường khác nhau (trừ khi $\lvert r\rvert = 1$); $r$ thì như nhau.
+
+</SaiLam>
