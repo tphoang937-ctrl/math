@@ -1,0 +1,50 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung-cao
+diem: 3
+nguon_noi_bo: giai-tich-ham-de-ca-2
+---
+
+Cho $X = C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục trên $[0, 1]$ với chuẩn $\|\cdot\|_X : X \to \mathbb{R}$ được xác định bởi $\|x\|_X = \sup_{t \in [0,1]}|x(t)|$, với $x \in X$. Giả sử $L(X)$ là không gian định chuẩn gồm các ánh xạ tuyến tính liên tục từ $X$ vào $X$ với chuẩn $\|\cdot\| : L(X) \to \mathbb{R}$ được xác định bởi
+
+$$
+\|T\| = \sup_{x \ne 0}\frac{\|Tx\|_X}{\|x\|_X},
+$$
+
+với $T \in L(X)$. Xét toán tử $T : X \to X$ xác định bởi $Tx(t) = 8x(t) - 5\displaystyle\int_0^t x(1 - s)\,ds$.
+
+Chứng minh rằng:
+
+a) $T$ là một ánh xạ tuyến tính liên tục trên $X$.
+
+b) Tính $\|T\|$.
+
+<LoiGiai>
+
+**a) Bước 1 ($Tx \in X$).** $s \mapsto x(1 - s)$ liên tục trên $[0, 1]$, nên $t \mapsto \int_0^t x(1 - s)\,ds$ liên tục (thậm chí khả vi). Vậy $Tx$ liên tục.
+
+**Bước 2 (tuyến tính).** Cả $x \mapsto 8x$ và $x \mapsto \int_0^t x(1 - s)\,ds$ đều tuyến tính.
+
+**Bước 3 (bị chặn).** Với mọi $t \in [0, 1]$:
+
+$$
+|Tx(t)| \le 8|x(t)| + 5\int_0^t|x(1 - s)|\,ds \le 8\|x\|_X + 5t\|x\|_X \le 13\|x\|_X .
+$$
+
+Vậy $\|Tx\|_X \le 13\|x\|_X$: $T$ bị chặn, nên liên tục, và $\|T\| \le 13$.
+
+**b) Bước 4 (ý tưởng).** Dấu bằng ở Bước 3 cần $t = 1$, $x(1) = 1$ và $x(1 - s) = -1$ với gần như mọi $s$, tức $x \approx -1$ trên $[0, 1)$ nhưng $x(1) = 1$: không có hàm liên tục nào như vậy, nhưng có dãy tiến gần.
+
+**Bước 5 (dãy).** Với $n \ge 1$, đặt $x_n(u) = -1$ khi $0 \le u \le 1 - \frac1n$ và tuyến tính từ $-1$ lên $1$ trên $[1 - \frac1n, 1]$. Khi đó $x_n$ liên tục, $\|x_n\|_X = 1$, và (đổi biến $u = 1 - s$)
+
+$$
+\int_0^1 x_n(1 - s)\,ds = \int_0^1 x_n(u)\,du = -\Big(1 - \frac1n\Big) + 0 = -1 + \frac1n ,
+$$
+
+vì trên đoạn cuối $x_n$ tuyến tính từ $-1$ đến $1$ nên tích phân trên đoạn đó bằng 0.
+
+**Bước 6.** $Tx_n(1) = 8 \cdot 1 - 5\big(-1 + \frac1n\big) = 13 - \frac5n$. Vậy $\|T\| \ge \|Tx_n\|_X \ge 13 - \frac5n$ với mọi $n$, nên $\|T\| \ge 13$.
+
+**Kết luận.** $\|T\| = 13$, và sup không đạt tại hàm nào (Bước 4).
+
+</LoiGiai>
