@@ -1,0 +1,370 @@
+---
+mo_ta: Ý tưởng lấy trung bình có trọng số các độ dốc; họ Runge–Kutta bậc 2 (Heun, trung điểm, Ralston); phương pháp Runge–Kutta bậc 4 cổ điển (RK4); bậc chính xác, chi phí đánh giá hàm và bảng tính k₁, k₂, k₃, k₄.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần V, bài 50–52 Runge-Kutta methods (tr. 111–115)"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 6, mục 6.3–6.5 Runge-Kutta Methods và Error Analysis (tr. 215–242)"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 15, mục 15.3.4 Runge-Kutta Methods (tr. 315–316)"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 5, mục 5.4–5.5 The Midpoint Method và Runge-Kutta 4 (tr. 226–236)"
+cap_nhat: 2026-12-06
+---
+
+import SoSanhODE from '../../../../components/tuong-tac/giai-tich-so/SoSanhODE.tsx';
+
+## Trực giác
+
+Để đạt độ chính xác cao hơn Euler hiện, ta có hai lối đi:
+
+1. **Phương pháp Taylor bậc cao**: viết $y(t_n + h) = y(t_n) + h y' + \frac{h^2}{2} y'' + \dots$, nhưng điều này buộc ta phải tính hàng loạt đạo hàm riêng của $f(t, y)$ như $y'' = f_t + f_y f$. Khi $f$ phức tạp hay là kết quả của một mạng nơ-ron, tính đạo hàm riêng bậc cao rất tốn kém và dễ sai.
+2. **Phương pháp Runge–Kutta (RK)**: thay vì tính đạo hàm bậc cao, ta **thăm dò độ dốc $f(t, y)$ tại vài điểm bên trong bước $[t_n; t_{n+1}]$**, rồi lấy **trung bình có trọng số** của các độ dốc đó để bước một bước thật chuẩn.
+
+Cụ thể, phương pháp **Runge–Kutta bậc 4 (RK4)** lấy 4 mẫu độ dốc: một ở đầu trái ($k_1$), hai ở điểm giữa ($k_2, k_3$), và một ở đầu phải ($k_4$), rồi ghép theo tỉ lệ $1 : 2 : 2 : 1$ — hệt như **quy tắc Simpson** trong tích phân số! Điều kỳ diệu là dù chỉ đánh giá $f$ tại 4 điểm, sai số địa phương lại triệt tiêu đến tận bậc $h^5$, giúp sai số toàn cục giảm theo $h^4$: giảm bước lưới 10 lần thì sai số giảm **10 000 lần**.
+
+## Minh hoạ tương tác
+
+Chọn bài toán Cauchy, điều chỉnh bước lưới $h$ và bấm "Bước tiếp" để theo dõi đường RK4 (xanh lam) so với Heun (tím) và Euler (đỏ) ở đồ thị trên. Đồ thị dưới vẽ $\log_{10}|e(T)|$ theo $\log_{10} h$: quan sát ba đường thẳng có độ dốc lần lượt là **1, 2 và 4**, đúng bằng bậc chính xác của ba phương pháp.
+
+<SoSanhODE client:visible preset="phan-thuc" buoc={4} />
+
+## Định nghĩa
+
+### Họ phương pháp Runge–Kutta bậc 2 (RK2)
+
+<DinhNghia tieu_de="họ Runge–Kutta 2 nấc (RK2)">
+
+Với bước lưới $h$, phương pháp RK2 tường minh có dạng
+$$
+y_{n+1} = y_n + h\,(c_1 k_1 + c_2 k_2) ,
+$$
+trong đó hai độ dốc thử là
+$$
+k_1 = f(t_n, y_n), \qquad k_2 = f(t_n + \alpha h,\, y_n + \beta h k_1) .
+$$
+
+</DinhNghia>
+
+Để sai số cắt cụt địa phương đạt $O(h^3)$ (bậc chính xác 2), ta khai triển Taylor $y(t_n + h)$ và $k_2 = f(t_n + \alpha h, y_n + \beta h k_1)$ tới bậc $h^2$ rồi đồng nhất hệ số của $f$, $f_t$, $f_y f$:
+
+<DinhLy tieu_de="điều kiện bậc 2 cho họ RK2">
+
+Phương pháp RK2 đạt bậc chính xác 2 ($\tau_{n+1} = O(h^3)$, sai số toàn cục $O(h^2)$) khi và chỉ khi các tham số thoả hệ 3 phương trình:
+$$
+\begin{cases}
+c_1 + c_2 = 1, \\
+c_2 \alpha = \dfrac{1}{2}, \\
+c_2 \beta = \dfrac{1}{2}.
+\end{cases}
+$$
+Vì có 4 ẩn mà chỉ có 3 phương trình, ta được một **họ một tham số** ($\alpha = \beta = \frac{1}{2c_2}$). Ba biến thể kinh điển gồm:
+
+<CongThuc tieu_de="ba phương pháp RK2 thông dụng">
+
+- **Heun (Euler cải tiến)** ($c_1 = c_2 = \frac{1}{2}$, $\alpha = \beta = 1$): $y_{n+1} = y_n + \dfrac{h}{2}\big[k_1 + f(t_n + h, y_n + h k_1)\big]$
+- **Điểm giữa (Midpoint)** ($c_1 = 0, c_2 = 1$, $\alpha = \beta = \frac{1}{2}$): $y_{n+1} = y_n + h\,f\!\left(t_n + \dfrac{h}{2},\, y_n + \dfrac{h}{2}k_1\right)$
+- **Ralston** ($c_1 = \frac{1}{3}, c_2 = \frac{2}{3}$, $\alpha = \beta = \frac{3}{4}$): $y_{n+1} = y_n + \dfrac{h}{3}(k_1 + 2k_2)$ (tối thiểu hoá hằng số sai số của $O(h^3)$)
+
+</CongThuc>
+
+</DinhLy>
+
+*Chứng minh điều kiện RK2.* Ta có $y' = f$, $y'' = f_t + f_y f$, nên khai triển Taylor của nghiệm đúng là
+$$
+y(t_n + h) = y(t_n) + h f + \frac{h^2}{2}(f_t + f_y f) + O(h^3) .
+$$
+Mặt khác, khai triển $k_2 = f(t_n, y_n) + \alpha h f_t + \beta h k_1 f_y + O(h^2)$ thay vào $y_n + h(c_1 k_1 + c_2 k_2)$ cho:
+$$
+y_{n+1} = y_n + h(c_1 + c_2)f + h^2(c_2 \alpha\, f_t + c_2 \beta\, f_y f) + O(h^3) .
+$$
+Đồng nhất hai khai triển theo $h f$, $h^2 f_t$, $h^2 f_y f$ cho đúng hệ 3 phương trình nêu trên.
+
+### Phương pháp Runge–Kutta bậc 4 cổ điển (RK4)
+
+<DinhNghia tieu_de="phương pháp Runge–Kutta bậc 4 cổ điển (RK4)">
+
+Tại mỗi bước từ $(t_n, y_n)$ sang $t_{n+1} = t_n + h$, ta tính lần lượt bốn độ dốc:
+
+<CongThuc tieu_de="bốn độ dốc k₁, k₂, k₃, k₄ và bước cập nhật RK4">
+
+- $k_1 = f(t_n,\, y_n)$ (độ dốc tại đầu trái)
+- $k_2 = f\!\left(t_n + \dfrac{h}{2},\, y_n + \dfrac{h}{2}k_1\right)$ (độ dốc ở điểm giữa dự báo bằng $k_1$)
+- $k_3 = f\!\left(t_n + \dfrac{h}{2},\, y_n + \dfrac{h}{2}k_2\right)$ (độ dốc ở điểm giữa hiệu chỉnh bằng $k_2$)
+- $k_4 = f(t_n + h,\, y_n + h k_3)$ (độ dốc tại đầu phải dự báo bằng $k_3$)
+- Cập nhật nghiệm: $y_{n+1} = y_n + \dfrac{h}{6}\,(k_1 + 2k_2 + 2k_3 + k_4)$
+
+</CongThuc>
+
+</DinhNghia>
+
+<TinhChat tieu_de="bậc chính xác, cầu phương Simpson và chi phí tính toán">
+
+1. **Bậc chính xác 4**: nếu $f$ đủ trơn ($y \in C^5$), sai số cắt cụt địa phương là $\tau_{n+1} = O(h^5)$ và sai số toàn cục là $e_n = O(h^4)$. Giảm $h$ đi 2 lần thì sai số giảm khoảng $2^4 = 16$ lần.
+2. **Liên hệ với tích phân số**: khi $f(t, y) = g(t)$ chỉ phụ thuộc $t$, ta có $k_1 = g(t_n)$, $k_2 = k_3 = g(t_n + h/2)$, $k_4 = g(t_n + h)$, nên công thức RK4 rút gọn thành
+$$
+y_{n+1} = y_n + \frac{h}{6}\left[g(t_n) + 4g\!\left(t_n + \frac{h}{2}\right) + g(t_n + h)\right] ,
+$$
+chính xác là **quy tắc Simpson đơn** trên đoạn $[t_n; t_{n+1}]$.
+3. **Chi phí đánh giá hàm**: mỗi bước RK4 gọi hàm $f$ đúng $4$ lần (so với $1$ lần của Euler và $2$ lần của RK2). Dù đắt hơn 4 lần mỗi bước, nhưng vì sai số là $O(h^4)$, để đạt sai số $10^{-8}$ trên $[0; 1]$, RK4 chỉ cần $N \approx 100$ bước ($400$ lần gọi $f$), trong khi Euler cần $N \approx 10^8$ lần gọi $f$.
+
+</TinhChat>
+
+<LuuY tieu_de="hàng rào Butcher (từ bậc 5 trở lên)">
+
+Có một quy luật thú vị: số nấc tối thiểu để đạt bậc $p$ là $p$ với $p = 1, 2, 3, 4$; nhưng từ $p = 5$ trở đi, cần ít nhất **6 nấc** để đạt bậc 5 (chứ không phải 5 nấc!). Chính vì vậy **RK4** là "điểm ngọt" nổi tiếng nhất giữa chi phí và độ chính xác, còn các bộ giải thích nghi thực tế (như cặp Runge–Kutta–Fehlberg RK45 hay Dormand–Prince dùng trong `scipy.integrate.solve_ivp`) dùng 6–7 nấc để vừa có nghiệm bậc 5 vừa ước lượng được sai số bậc 4.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="bảng tính k₁, k₂, k₃, k₄ cho RK4">
+
+Dùng phương pháp RK4 với bước $h = 0{,}2$ để giải $y' = -2t y^2$, $y(0) = 1$ trên đoạn $[0; 0{,}6]$, rồi đối chiếu với nghiệm đúng $y(t) = \dfrac{1}{1 + t^2}$.
+
+**Bước 1 ($t_0 = 0 \to 0{,}2$, $y_0 = 1$).**
+- $k_1 = f(0; 1) = -2(0)(1)^2 = 0$.
+- $k_2 = f(0{,}1;\, 1 + 0{,}1\cdot 0) = -2(0{,}1)(1)^2 = -0{,}2$.
+- $k_3 = f(0{,}1;\, 1 + 0{,}1\cdot(-0{,}2)) = -2(0{,}1)(0{,}98)^2 = -0{,}19208$.
+- $k_4 = f(0{,}2;\, 1 + 0{,}2\cdot(-0{,}19208)) = -2(0{,}2)(0{,}961584)^2 \approx -0{,}369857$.
+$$
+y_1 = 1 + \frac{0{,}2}{6}\big[0 + 2(-0{,}2) + 2(-0{,}19208) - 0{,}369857\big] \approx 0{,}961533 .
+$$
+(Nghiệm đúng $y(0{,}2) = 1/1{,}04 \approx 0{,}961538$, sai số chỉ $5{,}8 \cdot 10^{-6}$!)
+
+Tiếp tục cho hai bước kế tiếp:
+
+| $n$ | $t_n$ | $y_n$ | $k_1$ | $k_2$ | $k_3$ | $k_4$ | Nghiệm đúng |
+|---|---|---|---|---|---|---|---|
+| 0 | 0,0 | 1,000000 | 0,000000 | −0,200000 | −0,192080 | −0,369857 | 1,000000 |
+| 1 | 0,2 | 0,961533 | −0,369818 | −0,512877 | −0,497128 | −0,594583 | 0,961538 |
+| 2 | 0,4 | 0,862052 | −0,594508 | −0,644169 | −0,636222 | −0,647931 | 0,862069 |
+| 3 | 0,6 | 0,735278 | | | | | 0,735294 |
+
+Với bước lưới khá lớn $h = 0{,}2$, tại $t = 0{,}6$ RK4 vẫn đạt 4–5 chữ số thập phân đúng (sai số $1{,}6 \cdot 10^{-5}$).
+
+</ViDu>
+
+<ViDu tieu_de="so sánh hai biến thể RK2 (Heun và điểm giữa) với RK4">
+
+Giải $y' = t + y$, $y(0) = 1$ với $h = 0{,}2$ trên $[0; 0{,}4]$. Nghiệm đúng là $y(t) = 2e^t - t - 1$, nên $y(0{,}2) \approx 1{,}2428055$ và $y(0{,}4) \approx 1{,}5836494$.
+
+- **RK2 Heun** và **RK2 điểm giữa**: vì $f(t, y) = t + y$ là hàm tuyến tính, cả hai biến thể đều cho cùng một giá trị tại bước 1:
+  - Heun: $k_1 = 1$, $k_2 = 0{,}2 + 1{,}2 = 1{,}4 \implies y_1 = 1 + 0{,}1(1 + 1{,}4) = 1{,}24$.
+  - Điểm giữa: $k_1 = 1$, $k_2 = 0{,}1 + (1 + 0{,}1\cdot 1) = 1{,}2 \implies y_1 = 1 + 0{,}2(1{,}2) = 1{,}24$.
+  Ở bước 2 đều cho $y_2 = 1{,}576800$ (sai số $6{,}85 \cdot 10^{-3}$).
+- **RK4**: tại bước 1 có $k_1 = 1$, $k_2 = 0{,}1 + 1{,}1 = 1{,}2$, $k_3 = 0{,}1 + 1{,}12 = 1{,}22$, $k_4 = 0{,}2 + 1{,}244 = 1{,}444$, nên
+  $y_1 = 1 + \frac{0{,}2}{6}(1 + 2{,}4 + 2{,}44 + 1{,}444) = 1{,}2428000$ (sai số $5{,}5 \cdot 10^{-6}$).
+  Tại $t = 0{,}4$: $y_2^{\text{RK4}} = 1{,}5836359$, sai số chỉ $1{,}35 \cdot 10^{-5}$, chính xác hơn RK2 khoảng **500 lần**.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh công bằng theo số lần gọi hàm f">
+
+Xét bài toán $y' = -y$, $y(0) = 1$ tại $t = 0{,}2$ (nghiệm đúng $e^{-0{,}2} \approx 0{,}8187308$). Giả sử ta chỉ được gọi hàm $f$ đúng **4 lần**:
+- **4 bước Euler** ($h = 0{,}05$): $y_4 = (1 - 0{,}05)^4 = 0{,}95^4 \approx 0{,}8145062$, sai số $4{,}22 \cdot 10^{-3}$.
+- **1 bước RK4** ($h = 0{,}2$): $k_1 = -1$, $k_2 = -0{,}9$, $k_3 = -0{,}91$, $k_4 = -0{,}818$, suy ra
+  $$
+  y_1 = 1 + \frac{0{,}2}{6}(-1 - 1{,}8 - 1{,}82 - 0{,}818) = 1 - \frac{0{,}2}{6}(5{,}438) \approx 0{,}8187333 .
+  $$
+  Sai số chỉ là $2{,}6 \cdot 10^{-6}$ — **chính xác hơn Euler hơn 1600 lần** với cùng một chi phí tính toán.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Áp dụng một bước phương pháp **RK2 điểm giữa (Midpoint)** với $h = 0{,}2$ cho $y' = y - t$, $y(0) = 2$ để tính gần đúng $y(0{,}2)$.
+
+<DapSo gia_tri="2,42" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $k_1 = f(0, 2) = 2 - 0 = 2$.
+
+**Bước 2.** $t_0 + \frac{h}{2} = 0{,}1$, $y_0 + \frac{h}{2}k_1 = 2 + 0{,}1 \cdot 2 = 2{,}2$, nên $k_2 = f(0{,}1;\, 2{,}2) = 2{,}2 - 0{,}1 = 2{,}1$.
+
+**Bước 3.** $y_1 = 2 + 0{,}2 \cdot 2{,}1 = 2{,}42$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Áp dụng một bước phương pháp **RK2 Heun** với $h = 0{,}2$ cho $y' = -y + t$, $y(0) = 1$ để tính gần đúng $y(0{,}2)$.
+
+<DapSo gia_tri="0,84" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $k_1 = f(0, 1) = -1 + 0 = -1$.
+
+**Bước 2.** $k_2 = f(0{,}2;\, 1 + 0{,}2(-1)) = f(0{,}2;\, 0{,}8) = -0{,}8 + 0{,}2 = -0{,}6$.
+
+**Bước 3.** $y_1 = 1 + \dfrac{0{,}2}{2}(-1 - 0{,}6) = 0{,}84$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Áp dụng 1 bước RK4 cho $y' = y$, $y(0) = 1$ với $h = 0{,}5$. Hãy tính $y_1 \approx e^{0{,}5}$ (làm tròn 6 chữ số thập phân) và nhận xét biểu thức giải tích của $y_1$ theo $h$.
+
+<DapSo gia_tri="1,648438" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1.** Tính bốn độ dốc:
+- $k_1 = 1$.
+- $k_2 = 1 + 0{,}25 \cdot 1 = 1{,}25$.
+- $k_3 = 1 + 0{,}25 \cdot 1{,}25 = 1{,}3125$.
+- $k_4 = 1 + 0{,}5 \cdot 1{,}3125 = 1{,}65625$.
+
+**Bước 2.** $y_1 = 1 + \dfrac{0{,}5}{6}(1 + 2\cdot 1{,}25 + 2\cdot 1{,}3125 + 1{,}65625) = 1 + \dfrac{0{,}5}{6}(7{,}78125) = 1{,}6484375 \approx 1{,}648438$.
+
+**Nhận xét.** Với $y' = y$, công thức RK4 rút gọn đúng bằng $y_1 = 1 + h + \frac{h^2}{2!} + \frac{h^3}{3!} + \frac{h^4}{4!}$, tức đa thức Taylor bậc 4 của $e^h$ (giá trị đúng $e^{0{,}5} \approx 1{,}648721$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng phương pháp RK4 với $h = 0{,}2$ tính một bước gần đúng nghiệm của $y' = t^2 + y$, $y(0) = 1$ tại $t = 0{,}2$ (6 chữ số thập phân).
+
+<DapSo gia_tri="1,224207" sai_so={0.000002} />
+
+<LoiGiai>
+
+**Bước 1.** $k_1 = 0^2 + 1 = 1$.
+
+**Bước 2.** $k_2 = (0{,}1)^2 + (1 + 0{,}1 \cdot 1) = 0{,}01 + 1{,}1 = 1{,}11$.
+
+**Bước 3.** $k_3 = (0{,}1)^2 + (1 + 0{,}1 \cdot 1{,}11) = 0{,}01 + 1{,}111 = 1{,}121$.
+
+**Bước 4.** $k_4 = (0{,}2)^2 + (1 + 0{,}2 \cdot 1{,}121) = 0{,}04 + 1{,}2242 = 1{,}2642$.
+
+**Bước 5.** $y_1 = 1 + \dfrac{0{,}2}{6}(1 + 2{,}22 + 2{,}242 + 1{,}2642) = 1 + \dfrac{0{,}2}{6}(6{,}7262) \approx 1{,}224207$. (Nghiệm đúng $3e^t - t^2 - 2t - 2$ tại $0{,}2$ là $1{,}224208$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Áp dụng một bước phương pháp **Ralston** ($c_1 = \frac{1}{3}, c_2 = \frac{2}{3}, \alpha = \beta = \frac{3}{4}$) với $h = 0{,}2$ cho $y' = -2y + t$, $y(0) = 1$ để tính gần đúng $y(0{,}2)$.
+
+<DapSo gia_tri="0,7" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $k_1 = f(0, 1) = -2$.
+
+**Bước 2.** Điểm thử ở $t_0 + \frac{3}{4}h = 0{,}15$ và $y_0 + \frac{3}{4}h k_1 = 1 + 0{,}15(-2) = 0{,}7$:
+$k_2 = f(0{,}15;\, 0{,}7) = -2(0{,}7) + 0{,}15 = -1{,}25$.
+
+**Bước 3.** $y_1 = 1 + 0{,}2\left(\dfrac{1}{3}(-2) + \dfrac{2}{3}(-1{,}25)\right) = 1 + 0{,}2(-1{,}5) = 0{,}7$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Giải gần đúng $y' = \cos t - y$, $y(0) = 0$ tại $t = 1$ bằng RK4 với hai bước lưới $h = 0{,}5$ và $h = 0{,}25$, biết nghiệm đúng là $y(1) = \frac{1}{2}(\sin 1 + \cos 1 - e^{-1}) \approx 0{,}5369316$. Nếu $h = 0{,}5$ cho sai số toàn cục $4{,}58 \cdot 10^{-4}$, hãy dự đoán và kiểm tra sai số khi $h = 0{,}25$.
+
+<LoiGiai>
+
+**Bước 1 (dự đoán lý thuyết).** Vì RK4 có bậc chính xác $4$, khi giảm $h$ đi $2$ lần, sai số toàn cục giảm khoảng $2^4 = 16$ lần:
+$$
+|e(0{,}25)| \approx \frac{4{,}58 \cdot 10^{-4}}{16} \approx 2{,}86 \cdot 10^{-5} .
+$$
+
+**Bước 2 (tính kiểm chứng bằng RK4 với $h = 0{,}5$).**
+- Bước $0 \to 0{,}5$: $k_1 = 1$, $k_2 = \cos(0{,}25) - 0{,}25 \approx 0{,}718912$, $k_3 = \cos(0{,}25) - 0{,}179728 \approx 0{,}789184$, $k_4 = \cos(0{,}5) - 0{,}394592 \approx 0{,}482990$.
+  Suy ra $y_1 \approx 0{,}408265$.
+- Bước $0{,}5 \to 1$: tính tương tự cho $y_2 \approx 0{,}5373895$, sai số thật $4{,}58 \cdot 10^{-4}$.
+
+**Bước 3.** Làm 4 bước với $h = 0{,}25$ thu được $y_4 \approx 0{,}5369564$, sai số thật là $2{,}48 \cdot 10^{-5}$, tỉ số giảm sai số là $4{,}58 \cdot 10^{-4} / 2{,}48 \cdot 10^{-5} \approx 18{,}5 \approx 2^4$, khớp đúng quy luật bậc 4.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Xét phương pháp RK2 có hệ số $c_1 = \frac{1}{4}$ và $c_2 = \frac{3}{4}$. Hãy xác định $\alpha, \beta$ để phương pháp đạt bậc chính xác 2, rồi viết đầy đủ công thức cho bước $y_{n+1}$.
+
+<LoiGiai>
+
+**Bước 1.** Kiểm tra điều kiện thứ nhất: $c_1 + c_2 = \frac{1}{4} + \frac{3}{4} = 1$ (thoả).
+
+**Bước 2.** Từ $c_2 \alpha = \frac{1}{2}$ và $c_2 \beta = \frac{1}{2}$ với $c_2 = \frac{3}{4}$:
+$$
+\alpha = \beta = \frac{1/2}{3/4} = \frac{2}{3} .
+$$
+
+**Bước 3.** Công thức RK2 tương ứng là
+$$
+k_1 = f(t_n, y_n), \qquad k_2 = f\!\left(t_n + \frac{2}{3}h,\, y_n + \frac{2}{3}h k_1\right), \qquad y_{n+1} = y_n + \frac{h}{4}\,(k_1 + 3k_2) .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Với một sơ đồ Runge–Kutta hai nấc thoả điều kiện bậc 2 ($c_1 + c_2 = 1$, $c_2 \alpha = c_2 \beta = \frac{1}{2}$), xét trường hợp phương trình tuyến tính $y' = \lambda y$. Chứng minh rằng **mọi** biến thể RK2 (Heun, điểm giữa, Ralston…) đều cho **cùng một** hệ thức $y_{n+1} = R(h\lambda)\,y_n$ và tìm đa thức $R(z)$.
+
+<LoiGiai>
+
+**Bước 1.** Với $f(t, y) = \lambda y$, ta có $k_1 = \lambda y_n$.
+
+**Bước 2.** Tính $k_2$:
+$$
+k_2 = \lambda\,(y_n + \beta h k_1) = \lambda\,(1 + \beta h \lambda)\,y_n .
+$$
+
+**Bước 3.** Thay vào công thức $y_{n+1} = y_n + h(c_1 k_1 + c_2 k_2)$:
+$$
+y_{n+1} = y_n + h\lambda\big[c_1 + c_2(1 + \beta h \lambda)\big]y_n = \Big[1 + (c_1 + c_2)h\lambda + (c_2 \beta)(h\lambda)^2\Big]y_n .
+$$
+
+**Bước 4.** Dùng điều kiện bậc 2 ($c_1 + c_2 = 1$ và $c_2 \beta = \frac{1}{2}$), mọi tham số tự do đều triệt tiêu, còn lại duy nhất:
+$$
+y_{n+1} = \left(1 + z + \frac{z^2}{2}\right)y_n, \qquad z = h\lambda .
+$$
+Đó cũng là đa thức Taylor bậc 2 của $e^z$. *(Vì vậy với bài toán tuyến tính thuần nhất $y' = \lambda y$, mọi biến thể RK2 đều có miền ổn định tuyệt đối giống hệt nhau.)*
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng giá trị yₙ cũ thay cho yₙ + (h/2)k₁ khi tính k₂, k₃">
+
+Trong RK4, điểm đánh giá $k_2$ và $k_3$ dịch cả hai biến: biến thời gian lên $t_n + \frac{h}{2}$, còn biến trạng thái lên $y_n + \frac{h}{2}k_1$ (cho $k_2$) và $y_n + \frac{h}{2}k_2$ (cho $k_3$). Khi tính $k_4$ phải bước đủ một bước $h$: $y_n + h k_3$ (không phải $\frac{h}{2}k_3$).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hệ số 2 ở k₂ và k₃ trong tổng trọng số">
+
+Tổng các trọng số trong công thức cập nhật phải bằng $1$: $\frac{1 + 2 + 2 + 1}{6} = 1$. Nhiều bạn chép nhầm thành $\frac{h}{4}(k_1 + k_2 + k_3 + k_4)$ hoặc quên chia cho $6$, làm nghiệm lệch ngay từ bước đầu.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng RK4 bậc cao nên luôn chạy được với bước h tuỳ ý">
+
+Bậc chính xác 4 chỉ nói về tốc độ hội tụ khi $h \to 0$. Nếu bước $h$ quá lớn so với tốc độ biến thiên của nghiệm (chẳng hạn bài toán cứng), RK4 vẫn mất ổn định và bùng nổ nhanh chóng — đây là chủ đề chính của bài tiếp theo.
+
+</SaiLam>

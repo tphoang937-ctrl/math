@@ -136,3 +136,21 @@
   so_huu: chu-du-an
   trang_thai: da-xac-minh
   ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."
+- id: giai-tich-so-hcmute-ppt-ck-2018-2019-hk1
+  ten: "Đề thi cuối kỳ HK1 2018–2019 môn Phương pháp tính (MATH121101), mã đề 101010, Khoa Khoa học Ứng dụng, ĐH Sư phạm Kỹ thuật TP.HCM, 75 phút – hcmute-ppt-cuoi-ky-hk1-2018-2019.pdf (kèm bảng đáp số)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai của khoa (thư mục Dethi_dapan trên fas.hcmute.edu.vn, nay lấy qua bản lưu web.archive.org). Giấy phép chưa rõ; đề gõ lại để luyện tập, lời giải tự soạn."
+- id: giai-tich-so-hcmute-ppt-ck-2019-2020-hk2
+  ten: "Đề thi cuối kỳ HK2 2019–2020 môn Phương pháp tính (MATH121101), mã đề MĐ01, Khoa Khoa học Ứng dụng, ĐH Sư phạm Kỹ thuật TP.HCM, thi 27/7/2020, 90 phút – hcmute-ppt-cuoi-ky-hk2-2019-2020-de-dap-an.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai của khoa (thư mục Dethi_dapan trên fas.hcmute.edu.vn, nay lấy qua bản lưu web.archive.org). Giấy phép chưa rõ; đề gõ lại để luyện tập, lời giải tự soạn."
+- id: giai-tich-so-umd-amsc460-ck-2019
+  ten: "AMSC/CMSC 460 Computational Methods, Final Exam (16/5/2019, 120 phút), University of Maryland – umd-amsc460-2019-final.pdf (bản dịch tiếng Việt)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."

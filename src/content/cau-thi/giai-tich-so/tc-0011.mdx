@@ -1,0 +1,48 @@
+---
+bai: [giai-tich-so/phuong-trinh-vi-phan/euler, giai-tich-so/noi-suy/noi-suy-da-thuc]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 2
+nguon_noi_bo: giai-tich-so-hcmute-tud-ck-2018-2019-hk1
+---
+
+Trong một mạch RL mắc nối tiếp, cường độ dòng điện $I(t)$ (Ampe) tại thời điểm $t$ (giây) thoả phương trình vi phân
+$$
+L\cdot I'(t) + RI = E ,
+$$
+trong đó $R$ (Ohm) là điện trở hằng, $L$ (Henry) là độ tự cảm hằng của mạch và $E$ (Volt) là suất điện động ở đầu mạch. Giả sử $I(0) = 0$ (Ampe). Với $R = 5$ (Ohm), $L = 1$ (Henry) và $E = 10$ (Volt),
+
+a) Áp dụng công thức Euler với bước nhảy $h = 0{,}1$ (giây), ta được $I(1) \approx$ (5).
+
+b) Với bảng giá trị ở câu a, dùng đa thức nội suy bậc 1 tính gần đúng $I(0{,}75)$ ta được $I(0{,}75) \approx$ (6), suy ra $I'(0{,}75) \approx$ (7).
+
+c) Áp dụng công thức Euler cải tiến với bước nhảy $h = 0{,}25$ (giây), ta được $I(0{,}75) \approx$ (8).
+
+<LoiGiai>
+
+Rút $I'(t)$ từ phương trình vi phân với $L = 1, R = 5, E = 10$:
+$$
+I'(t) = 10 - 5\,I(t), \qquad I(0) = 0 .
+$$
+
+**a) Phương pháp Euler ($h = 0{,}1$).** Công thức $I_{n+1} = I_n + 0{,}1(10 - 5I_n) = 1 + 0{,}5\,I_n$.
+Từ $I_0 = 0$: $I_1 = 1$, $I_2 = 1{,}5$, $I_3 = 1{,}75$, $I_4 = 1{,}875$, $I_5 = 1{,}9375$, $I_6 = 1{,}96875$,
+$I_7 = I(0{,}7) \approx 1{,}984375$, $I_8 = I(0{,}8) \approx 1{,}992188$, $I_9 \approx 1{,}996094$, $I_{10} = I(1) \approx 1{,}9980$.
+
+**b) Nội suy bậc 1.** Lấy hai mốc kẹp $0{,}75$ là $t_7 = 0{,}7$ ($I_7 = 1{,}984375$) và $t_8 = 0{,}8$ ($I_8 = 1{,}992188$):
+$$
+I(0{,}75) \approx \frac{1{,}984375 + 1{,}992188}{2} \approx 1{,}9883 .
+$$
+Thay vào phương trình vi phân được $I'(0{,}75) \approx 10 - 5 \cdot 1{,}9883 = 0{,}0585$.
+
+**c) Phương pháp Euler cải tiến ($h = 0{,}25$).** Có $3$ bước từ $t = 0$ tới $t = 0{,}75$:
+- Với $f(t, I) = 10 - 5I$: mỗi bước $k_1 = 10 - 5I_n$, $\tilde{I}_{n+1} = I_n + 0{,}25 k_1$, $k_2 = 10 - 5\tilde{I}_{n+1}$, $I_{n+1} = I_n + 0{,}125(k_1 + k_2)$.
+- Bước 1 ($0 \to 0{,}25$): $k_1 = 10$, $\tilde{I}_1 = 2{,}5$, $k_2 = -2{,}5 \implies I_1 = 0 + 0{,}125(10 - 2{,}5) = 0{,}9375$.
+- Bước 2 ($0{,}25 \to 0{,}5$): $k_1 = 5{,}3125$, $\tilde{I}_2 = 2{,}265625$, $k_2 = -1{,}328125 \implies I_2 = 1{,}435547$.
+- Bước 3 ($0{,}5 \to 0{,}75$): $k_1 = 2{,}822266$, $\tilde{I}_3 = 2{,}141113$, $k_2 = -0{,}705566 \implies I_3 \approx 1{,}7001$.
+
+Đáp số: (5) $1{,}998$; (6) $1{,}9883$; (7) $0{,}0585$; (8) $1{,}7001$.
+
+</LoiGiai>
