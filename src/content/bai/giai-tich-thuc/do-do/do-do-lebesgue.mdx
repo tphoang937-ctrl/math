@@ -1,0 +1,378 @@
+---
+mo_ta: Độ đo ngoài Lebesgue (phủ bằng đếm được khoảng), độ dài của đoạn, tập đếm được có độ đo 0, tập đo được theo Carathéodory, tập Cantor không đếm được mà độ đo 0, so sánh với thể tích Jordan.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 11, mục Construction of the Lebesgue Measure (11.6–11.12); chương 2, mục 2.44 (tập Cantor)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương về độ đo Lebesgue (chưa đối chiếu)"
+cap_nhat: 2026-12-06
+---
+
+import TapCantor from '../../../../components/tuong-tac/giai-tich-thuc/TapCantor.astro';
+import PhuHuuTi from '../../../../components/tuong-tac/giai-tich-thuc/PhuHuuTi.astro';
+
+## Trực giác
+
+Bài trước định nghĩa độ đo một cách trừu tượng. Bài này dựng độ đo quan trọng nhất: **độ dài** của tập con của
+$\mathbb{R}$, mở rộng $\ell([a; b]) = b - a$ cho các tập phức tạp như tập số hữu tỷ, tập Cantor.
+
+Ý tưởng là **phủ từ ngoài**: muốn biết tập $A$ "dài" bao nhiêu, phủ nó bằng các khoảng rồi cộng độ dài các khoảng; lấy cách phủ
+tiết kiệm nhất. Điểm then chốt là cho phép phủ bằng **đếm được** khoảng, không chỉ hữu hạn:
+
+- Phủ hữu hạn (cách của tích phân Riemann, gọi là thể tích Jordan): mọi phủ hữu hạn của các số hữu tỷ trong $[0; 1]$ đều có tổng độ
+  dài ít nhất $1$, nên tập đếm được này "dài như cả đoạn". Rất khó dùng.
+- Phủ đếm được (Lebesgue): liệt kê các số hữu tỷ $q_1, q_2, \dots$, phủ $q_k$ bằng khoảng dài $\varepsilon/2^k$; tổng độ dài $\le \varepsilon$,
+  nhỏ tuỳ ý. Tập hữu tỷ có độ dài $0$.
+
+Với xác suất: phân phối đều trên $[0; 1]$ chính là độ đo Lebesgue thu hẹp lên $[0; 1]$. "Xác suất một số chọn ngẫu nhiên đều trên
+$[0; 1]$ là số hữu tỷ" bằng $0$; biến ngẫu nhiên liên tục nhận mỗi giá trị riêng lẻ với xác suất $0$ cũng vì lẽ đó.
+
+## Minh hoạ tương tác
+
+### Phủ các số hữu tỷ
+
+Chỉnh $\varepsilon$ và số điểm $N$. Mỗi số hữu tỷ (chấm trên trục) được phủ bởi một khoảng (vạch ngang) dài $\varepsilon/2^k$.
+Tăng $N$ tới $60$: các khoảng phủ dày đặc trên đoạn, nhưng tổng độ dài vẫn không vượt $\varepsilon$.
+
+<PhuHuuTi />
+
+### Tập Cantor
+
+Tăng số bước $k$: mỗi bước bỏ một phần ba mở ở giữa của mọi đoạn còn lại. Số đoạn nhân đôi, tổng độ dài nhân $\tfrac23$.
+Quan sát tổng độ dài còn lại tiến về $0$ trong khi luôn còn rất nhiều điểm (mọi đầu mút không bao giờ bị bỏ).
+
+<TapCantor />
+
+## Định nghĩa
+
+### Độ đo ngoài Lebesgue
+
+<DinhNghia tieu_de="độ đo ngoài Lebesgue">
+
+Với $A \subset \mathbb{R}$ bất kỳ, **độ đo ngoài Lebesgue** của $A$ là
+
+$$
+\lambda^*(A) = \inf\left\{\sum_{k=1}^\infty \ell(I_k) : A \subset \bigcup_{k=1}^\infty I_k,\ I_k \text{ là khoảng mở}\right\} \in [0; +\infty],
+$$
+
+trong đó $\ell((a; b)) = b - a$. (Cho phép $I_k = \varnothing$, nên phủ hữu hạn cũng được tính.)
+
+</DinhNghia>
+
+<TinhChat tieu_de="tính chất của độ đo ngoài">
+
+1. $\lambda^*(\varnothing) = 0$; $A \subset B \Rightarrow \lambda^*(A) \le \lambda^*(B)$.
+2. (Cộng tính dưới đếm được) $\lambda^*\left(\bigcup_n A_n\right) \le \sum_n \lambda^*(A_n)$ với mọi dãy tập.
+3. (Bất biến tịnh tiến) $\lambda^*(A + x) = \lambda^*(A)$, với $A + x = \{a + x : a \in A\}$.
+4. Tập đếm được có độ đo ngoài $0$.
+
+</TinhChat>
+
+**Chứng minh.** (1) $\varnothing$ được phủ bởi khoảng rỗng; mọi phủ của $B$ cũng phủ $A$, nên inf trên tập lớn hơn thì nhỏ hơn.
+
+(2) Nếu vế phải bằng $+\infty$ thì xong. Cho $\varepsilon > 0$. Với mỗi $n$ chọn phủ $\{I_{n,k}\}_k$ của $A_n$ với
+$\sum_k \ell(I_{n,k}) \le \lambda^*(A_n) + \varepsilon/2^n$. Họ $\{I_{n,k}\}_{n,k}$ đếm được (tích của hai tập đếm được) và phủ $\bigcup_n A_n$, nên
+$\lambda^*\left(\bigcup A_n\right) \le \sum_n \left(\lambda^*(A_n) + \varepsilon/2^n\right) = \sum_n \lambda^*(A_n) + \varepsilon$. Cho $\varepsilon \to 0$.
+
+(3) $\{I_k\}$ phủ $A$ khi và chỉ khi $\{I_k + x\}$ phủ $A + x$, và tịnh tiến không đổi độ dài.
+
+(4) Một điểm $\{a\} \subset (a - \varepsilon; a + \varepsilon)$ nên $\lambda^*(\{a\}) \le 2\varepsilon$ với mọi $\varepsilon$, tức bằng $0$; rồi dùng (2). (Đây chính là minh hoạ phủ số hữu tỷ.)
+
+<DinhLy tieu_de="độ đo ngoài của một đoạn">
+
+Với $a \le b$: $\lambda^*([a; b]) = b - a$. Do đó mọi khoảng (đóng, mở, nửa mở) có độ đo ngoài bằng độ dài của nó.
+
+</DinhLy>
+
+**Chứng minh.** *Chiều ≤.* $[a; b] \subset (a - \varepsilon; b + \varepsilon)$, nên $\lambda^*([a; b]) \le b - a + 2\varepsilon$ với mọi $\varepsilon > 0$.
+
+*Chiều ≥.* Cho một phủ $[a; b] \subset \bigcup_k I_k$ bằng khoảng mở; cần chứng minh $\sum \ell(I_k) \ge b - a$.
+
+1. *Rút được phủ con hữu hạn.* Đặt $S = \{x \in [a; b] : [a; x] \text{ được phủ bởi hữu hạn } I_k\}$; $a \in S$, đặt $s = \sup S \le b$. Điểm $s$ nằm trong một $I_j = (c; d)$. Do $c < s$, có $x \in S$ với $x > c$; thêm $I_j$ vào phủ hữu hạn của $[a; x]$ thì phủ được $[a; y]$ với mọi $y < d$, $y \le b$. Nếu $s < b$ thì lấy $y \in (s; \min(d, b))$ được $y \in S$, $y > s$, mâu thuẫn. Vậy $s = b$, và lấy $y = b$: $[a; b]$ được phủ bởi hữu hạn $I_k$.
+2. *Xếp chuỗi.* Trong phủ hữu hạn đó, chọn $(a_1; b_1) \ni a$. Nếu $b_1 \le b$ thì $b_1 \in [a; b]$, chọn khoảng $(a_2; b_2) \ni b_1$ trong phủ; tiếp tục khi $b_i \le b$. Các $b_i$ tăng ngặt nên không lặp khoảng; phủ hữu hạn nên quá trình dừng ở một $n$ với $b_n > b$. Ta có $a_1 < a$, $a_{i+1} < b_i$.
+3. *Cộng.* $\sum_k \ell(I_k) \ge \sum_{i=1}^n (b_i - a_i) = b_n - (a_n - b_{n-1}) - \dots - (a_2 - b_1) - a_1 \ge b_n - a_1 > b - a$, vì mỗi $a_{i+1} - b_i < 0$.
+
+Với khoảng $J$ có hai đầu mút $a < b$: $[a + \varepsilon; b - \varepsilon] \subset J \subset [a; b]$ và tính đơn điệu cho $\lambda^*(J) = b - a$. Khoảng không bị chặn chứa đoạn dài tuỳ ý nên có độ đo ngoài $+\infty$.
+
+### Tập đo được Lebesgue
+
+<DinhNghia tieu_de="tập đo được Lebesgue (Carathéodory)">
+
+Tập $E \subset \mathbb{R}$ là **đo được Lebesgue** nếu nó "cắt" mọi tập một cách cộng tính:
+
+$$
+\lambda^*(A) = \lambda^*(A \cap E) + \lambda^*(A \setminus E) \quad \text{với mọi } A \subset \mathbb{R} .
+$$
+
+Ký hiệu $\mathcal{L}$ là họ các tập đo được Lebesgue, và $\lambda(E) = \lambda^*(E)$ với $E \in \mathcal{L}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="độ đo Lebesgue (Carathéodory)">
+
+1. $\mathcal{L}$ là một σ-đại số chứa mọi tập Borel, và $\lambda$ là một độ đo trên $\mathcal{L}$ với $\lambda(I) = \ell(I)$ cho mọi khoảng $I$. Nó là độ đo duy nhất trên $\mathcal{B}(\mathbb{R})$ có tính chất đó.
+2. (Đủ) Mọi tập $N$ có $\lambda^*(N) = 0$ đều đo được, và mọi tập con của nó cũng vậy.
+3. (Chính quy) $E \in \mathcal{L}$ khi và chỉ khi với mọi $\varepsilon > 0$ có tập mở $G \supset E$ với $\lambda^*(G \setminus E) < \varepsilon$.
+
+</DinhLy>
+
+Ta không chứng minh đầy đủ (phần kỹ thuật ngoài lộ trình): ý chính là kiểm tra trực tiếp điều kiện Carathéodory cho nửa đường $(a; +\infty)$, rồi chứng minh $\mathcal{L}$
+đóng với phần bù (điều kiện đối xứng theo $E$ và $X \setminus E$) và hợp đếm được. Ý 2 thì ngắn: với $N$ có $\lambda^*(N) = 0$ và $A$ bất kỳ,
+$\lambda^*(A \cap N) + \lambda^*(A \setminus N) \le 0 + \lambda^*(A)$, còn chiều $\ge$ luôn đúng do cộng tính dưới.
+
+<LuuY tieu_de="có tập không đo được">
+
+$\mathcal{L} \ne \mathcal{P}(\mathbb{R})$. Tập Vitali: chọn (bằng tiên đề chọn) từ mỗi lớp của quan hệ $x \sim y \iff x - y \in \mathbb{Q}$ đúng một đại diện trong $[0; 1]$. Các bản tịnh tiến của tập đó theo số hữu tỷ trong $[-1; 1]$ rời nhau, nằm trong $[-1; 2]$ và phủ $[0; 1]$; nếu nó đo được với độ đo $m$ thì tổng đếm được các bản sao bằng nhau phải vừa $\ge 1$ vừa $\le 3$, không thể với cả $m = 0$ lẫn $m > 0$. Trong thực hành không bao giờ gặp tập như vậy: mọi tập dựng được tường minh đều đo được.
+
+</LuuY>
+
+### Tập Cantor
+
+<DinhNghia tieu_de="tập Cantor">
+
+Đặt $C_0 = [0; 1]$; $C_{k+1}$ nhận được từ $C_k$ bằng cách bỏ khoảng mở một phần ba ở giữa của mỗi đoạn. $C_k$ là hợp $2^k$ đoạn rời nhau, mỗi đoạn dài $3^{-k}$. **Tập Cantor** là $C = \bigcap_{k \ge 0} C_k$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất của tập Cantor">
+
+1. $C$ compact, khác rỗng, và $\lambda(C) = 0$.
+2. $C$ gồm đúng các số $x \in [0; 1]$ có một khai triển tam phân $x = \sum_{i \ge 1} d_i 3^{-i}$ với mọi $d_i \in \{0, 2\}$.
+3. $C$ không đếm được (có cùng lực lượng với $\mathbb{R}$).
+
+</DinhLy>
+
+**Chứng minh.** (1) Mỗi $C_k$ đóng, bị chặn, chứa $0$; giao các tập đóng là đóng, nên $C$ compact và $0 \in C$. $C \subset C_k$ nên $\lambda(C) \le 2^k \cdot 3^{-k} = (2/3)^k \to 0$.
+
+(2) Bước $k$ giữ lại đúng những $x$ mà chữ số tam phân thứ $k$ có thể chọn khác $1$: đoạn thứ ba ở giữa bỏ đi là các số mà mọi khai triển đều có chữ số $1$ ở vị trí đó (đầu mút như $\tfrac13 = 0{,}1_3 = 0{,}0222\ldots_3$ vẫn có một khai triển hợp lệ).
+
+(3) Ánh xạ $(d_i) \mapsto \sum d_i 3^{-i}$ từ tập các dãy trong $\{0, 2\}$ vào $C$ là đơn ánh (hai dãy khác nhau ở vị trí đầu tiên $j$ cho hai số cách nhau ít nhất $2 \cdot 3^{-j} - \sum_{i > j} 2 \cdot 3^{-i} = 3^{-j} > 0$) và toàn ánh theo (2). Tập dãy $\{0, 2\}^{\mathbb{N}}$ không đếm được theo lập luận đường chéo (<LienKetBai id="co-so-toan/anh-xa/luc-luong" />).
+
+Vậy "độ đo $0$" và "đếm được" là hai khái niệm khác nhau: đếm được kéo theo độ đo $0$, chiều ngược lại sai.
+
+### So với thể tích Jordan
+
+<DinhNghia tieu_de="thể tích Jordan">
+
+**Thể tích (độ đo) Jordan ngoài** của tập bị chặn $A$ là $\overline{c}(A) = \inf \sum_{k=1}^{m} \ell(I_k)$ trên các phủ **hữu hạn** của $A$ bằng khoảng; thể tích trong $\underline{c}(A)$ là sup tổng độ dài của các họ hữu hạn khoảng rời nhau nằm trong $A$. $A$ có thể tích Jordan khi hai số bằng nhau. Đây là khái niệm nằm sau tích phân Riemann (và tích phân bội ở Giải tích 2).
+
+</DinhNghia>
+
+Luôn có $\underline{c}(A) \le \lambda(A) \le \lambda^*(A) \le \overline{c}(A)$ (phủ hữu hạn là phủ đếm được đặc biệt). Với $A = \mathbb{Q} \cap [0; 1]$: hợp hữu hạn khoảng đóng phủ $A$ là tập đóng chứa $A$, nên chứa bao đóng $[0; 1]$, do đó $\overline{c}(A) = 1$; còn $\underline{c}(A) = 0$ vì $A$ không chứa khoảng nào. $A$ không có thể tích Jordan, nhưng có độ đo Lebesgue $0$.
+
+## Ví dụ
+
+<ViDu tieu_de="độ đo của hợp các khoảng chồng nhau">
+
+Tính $\lambda(E)$ với $E = [0; 2] \cup [1; 3] \cup \{5\} \cup (4; 4{,}5)$.
+
+**Lời giải.**
+
+1. $[0; 2] \cup [1; 3] = [0; 3]$ (hai đoạn chồng nhau), độ đo $3$.
+2. $E = [0; 3] \cup (4; 4{,}5) \cup \{5\}$ là hợp ba tập rời nhau. Theo cộng tính: $\lambda(E) = 3 + 0{,}5 + 0 = 3{,}5$.
+
+Sai lầm hay gặp là cộng $2 + 2 = 4$ cho hai đoạn đầu: cộng tính chỉ dùng cho tập **rời nhau**; với tập chồng nhau dùng $\lambda(A \cup B) = \lambda(A) + \lambda(B) - \lambda(A \cap B) = 2 + 2 - 1 = 3$.
+
+</ViDu>
+
+<ViDu tieu_de="số vô tỷ chiếm trọn độ dài">
+
+Tính $\lambda(\mathbb{Q} \cap [0; 1])$ và $\lambda([0; 1] \setminus \mathbb{Q})$. Nếu $U$ có phân phối đều trên $[0; 1]$ thì $P(U \in \mathbb{Q}) = ?$
+
+**Lời giải.**
+
+1. $\mathbb{Q} \cap [0; 1]$ đếm được nên có độ đo $0$ (tính chất 4).
+2. $[0; 1] = (\mathbb{Q} \cap [0; 1]) \cup ([0; 1] \setminus \mathbb{Q})$ rời nhau, cả hai đo được (Borel). Vậy $\lambda([0; 1] \setminus \mathbb{Q}) = 1 - 0 = 1$.
+3. Phân phối đều: $P(U \in B) = \lambda(B \cap [0; 1])$. Do đó $P(U \in \mathbb{Q}) = 0$: hầu chắc chắn $U$ là số vô tỷ, dù số hữu tỷ dày đặc.
+
+</ViDu>
+
+<ViDu tieu_de="1/4 thuộc tập Cantor dù không là đầu mút">
+
+Chứng minh $\tfrac14 \in C$ nhưng $\tfrac14$ không phải là đầu mút của bất kỳ đoạn nào trong các bước dựng.
+
+**Lời giải.**
+
+1. Khai triển tam phân: $\tfrac14 = \sum_{j \ge 1} 2 \cdot 9^{-j} = 2 \cdot \frac{1/9}{1 - 1/9} = \tfrac14$, tức $\tfrac14 = 0{,}020202\ldots_3$. Mọi chữ số thuộc $\{0, 2\}$ nên $\tfrac14 \in C$.
+2. Đầu mút các đoạn ở bước $k$ là các số dạng $\tfrac{m}{3^k}$ (khai triển tam phân hữu hạn). $\tfrac14 = \tfrac{m}{3^k}$ kéo theo $3^k = 4m$, vô lý vì $3^k$ lẻ. Vậy $\tfrac14$ không phải đầu mút.
+
+Tập Cantor vì thế không chỉ gồm các đầu mút (tập đếm được); nó còn vô số điểm "ẩn" như $\tfrac14$.
+
+</ViDu>
+
+<ViDu tieu_de="tập Cantor béo: không chứa khoảng nào nhưng độ đo dương">
+
+Bắt đầu từ $[0; 1]$; ở bước $k \ge 1$ bỏ khoảng mở dài $4^{-k}$ ở chính giữa mỗi đoạn trong $2^{k-1}$ đoạn còn lại. Tính độ đo của tập $K$ còn lại sau mọi bước.
+
+**Lời giải.**
+
+1. Tổng độ dài bỏ đi: $\sum_{k \ge 1} 2^{k-1} \cdot 4^{-k} = \tfrac12 \sum_{k \ge 1} 2^{-k} = \tfrac12$. (Cần kiểm tra mỗi lần bỏ đều làm được: sau $k$ bước mỗi đoạn dài $\left(1 - \sum_{i \le k} 2^{i-1}4^{-i}\right)/2^k > 4^{-(k+1)}$.)
+2. Các khoảng bỏ đi rời nhau, nên $\lambda([0; 1] \setminus K) = \tfrac12$ và $\lambda(K) = \tfrac12$.
+3. $K$ không chứa khoảng nào: sau $k$ bước mỗi đoạn dài nhỏ hơn $2^{-k} \to 0$.
+
+Vậy một tập "toàn lỗ" theo nghĩa hình học vẫn có thể có độ dài dương. Đây là lý do tích phân Riemann gặp khó: hàm chỉ thị của $K$ không khả tích Riemann, nhưng khả tích Lebesgue với tích phân $\tfrac12$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\lambda\big([-1; 3) \cup \{7\}\big)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Hai tập rời nhau: $\lambda([-1; 3)) = 3 - (-1) = 4$ và $\lambda(\{7\}) = 0$.
+
+**Bước 2.** Cộng tính: $\lambda = 4 + 0 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tập nào sau đây có độ đo Lebesgue bằng $0$?
+
+<TracNghiem lua_chon={["Z (tập số nguyên)", "[0; 0,001]", "(0; 1) \\ Q", "R \\ Q"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\mathbb{Z}$ đếm được nên có độ đo $0$.
+
+**Bước 2.** $[0; 0{,}001]$ có độ đo $0{,}001 > 0$; $(0; 1) \setminus \mathbb{Q}$ có độ đo $1$ (ví dụ 2); $\mathbb{R} \setminus \mathbb{Q}$ có độ đo $+\infty$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính $\lambda\left(\bigcup_{n \ge 1} \left[n; n + 2^{-n}\right]\right)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (rời nhau).** $2^{-n} \le \tfrac12 < 1$ nên $[n; n + 2^{-n}] \subset [n; n + 1)$: các đoạn đôi một rời nhau.
+
+**Bước 2 (σ-cộng tính).** $\lambda = \sum_{n \ge 1} 2^{-n} = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Sau 4 bước dựng tập Cantor, tổng độ dài các khoảng đã bị bỏ đi là bao nhiêu?
+
+<DapSo gia_tri="65/81" />
+
+<LoiGiai>
+
+**Cách 1.** Còn lại $C_4$ có độ dài $(2/3)^4 = \tfrac{16}{81}$, bỏ đi $1 - \tfrac{16}{81} = \tfrac{65}{81}$.
+
+**Cách 2 (cộng từng bước).** Bước $k$ bỏ $2^{k-1}$ khoảng, mỗi khoảng dài $3^{-k}$: $\tfrac13 + \tfrac29 + \tfrac{4}{27} + \tfrac{8}{81} = \tfrac{27 + 18 + 12 + 8}{81} = \tfrac{65}{81}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chứng minh: nếu $\lambda^*(A) = 0$ thì $\lambda^*(A \cup B) = \lambda^*(B)$ với mọi $B$. Suy ra thêm hay bớt một tập đếm được không đổi độ đo ngoài.
+
+<LoiGiai>
+
+**Bước 1.** Đơn điệu: $B \subset A \cup B$ nên $\lambda^*(B) \le \lambda^*(A \cup B)$.
+
+**Bước 2.** Cộng tính dưới: $\lambda^*(A \cup B) \le \lambda^*(A) + \lambda^*(B) = \lambda^*(B)$.
+
+**Bước 3.** Tập đếm được $D$ có $\lambda^*(D) = 0$: thêm vào thì dùng bước 1–2; bớt đi thì áp dụng cho $B \setminus D$: $\lambda^*(B) = \lambda^*((B \setminus D) \cup (B \cap D)) = \lambda^*(B \setminus D)$ vì $\lambda^*(B \cap D) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $\tfrac34 \in C$ (tập Cantor) và $\tfrac12 \notin C$.
+
+<LoiGiai>
+
+**Bước 1.** $\tfrac34 = 1 - \tfrac14$. Ta có $1 = 0{,}2222\ldots_3$ và $\tfrac14 = 0{,}0202\ldots_3$, trừ từng chữ số (không có nhớ): $\tfrac34 = 0{,}2020\ldots_3$. Mọi chữ số thuộc $\{0, 2\}$ nên $\tfrac34 \in C$. Kiểm tra: $\sum_{j \ge 0} 2 \cdot 3^{-(2j+1)} = \tfrac23 \cdot \tfrac{1}{1 - 1/9} = \tfrac34$.
+
+**Bước 2.** $\tfrac12 \in \left(\tfrac13; \tfrac23\right)$, khoảng bị bỏ ở bước 1, nên $\tfrac12 \notin C$. (Khai triển tam phân $\tfrac12 = 0{,}1111\ldots_3$ là duy nhất và có chữ số $1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $E$ đo được Lebesgue. Đặt $\varphi(t) = \lambda\big(E \cap [0; t]\big)$ với $t \ge 0$. Chứng minh $|\varphi(t) - \varphi(s)| \le |t - s|$; suy ra $\varphi$ liên tục, và nếu $\lambda(E \cap [0; 1]) = 0{,}6$ thì có $t \in [0; 1]$ với $\lambda(E \cap [0; t]) = 0{,}3$.
+
+<LoiGiai>
+
+**Bước 1.** Với $0 \le s < t$: $E \cap [0; t] = (E \cap [0; s]) \cup (E \cap (s; t])$ rời nhau, nên $\varphi(t) - \varphi(s) = \lambda(E \cap (s; t]) \in [0; t - s]$ (đơn điệu: $E \cap (s; t] \subset (s; t]$).
+
+**Bước 2.** Vậy $\varphi$ tăng và Lipschitz với hằng số $1$, đặc biệt liên tục.
+
+**Bước 3.** $\varphi(0) = \lambda(E \cap \{0\}) = 0$ và $\varphi(1) = 0{,}6$. Theo định lý giá trị trung gian, có $t \in [0; 1]$ với $\varphi(t) = 0{,}3$.
+
+Ý nghĩa: độ đo Lebesgue "không có nguyên tử" (không dồn khối lượng vào một điểm), nên có thể chia một tập thành hai nửa có độ đo bằng nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh $\overline{c}(A) = 1$ và $\lambda^*(A) = 0$ với $A = \{1/n : n \ge 1\} \cup (\mathbb{Q} \cap [0; 1])$, rồi giải thích vì sao tập $B = \{1/n : n \ge 1\}$ lại có thể tích Jordan bằng $0$.
+
+<LoiGiai>
+
+**Bước 1 ($\lambda^*(A) = 0$).** $A = \mathbb{Q} \cap [0; 1]$ vì mọi $\tfrac1n$ hữu tỷ; $A$ đếm được nên $\lambda^*(A) = 0$.
+
+**Bước 2 ($\overline{c}(A) = 1$).** Cho phủ hữu hạn $A \subset I_1 \cup \dots \cup I_m$. Thay mỗi $I_k$ bằng bao đóng $\overline{I_k}$ (không đổi độ dài): hợp hữu hạn đoạn là tập đóng chứa $A$, nên chứa $\overline{A} = [0; 1]$. Do đó $\sum \ell(I_k) \ge \lambda^*([0; 1]) = 1$. Phủ $[0; 1] \subset (-\varepsilon; 1 + \varepsilon)$ cho $\overline{c}(A) \le 1 + 2\varepsilon$. Vậy $\overline{c}(A) = 1$.
+
+**Bước 3 ($\overline{c}(B) = 0$).** Cho $\varepsilon > 0$. Khoảng $\left[0; \tfrac\varepsilon2\right]$ chứa mọi $\tfrac1n$ với $n \ge N = \left\lceil \tfrac2\varepsilon \right\rceil$; còn lại hữu hạn điểm $1, \tfrac12, \dots, \tfrac1{N-1}$, phủ mỗi điểm bằng khoảng dài $\tfrac{\varepsilon}{2N}$. Tổng $\le \tfrac\varepsilon2 + \tfrac\varepsilon2 = \varepsilon$.
+
+**Giải thích.** Thể tích Jordan ngoài bằng thể tích Jordan ngoài của bao đóng. $\overline{B} = B \cup \{0\}$ "mỏng" (chỉ có một điểm tụ), còn $\overline{A} = [0; 1]$. Độ đo Lebesgue không nhìn bao đóng, chỉ nhìn chính tập.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="độ đo 0 thì đếm được">
+
+Tập Cantor có độ đo $0$ nhưng không đếm được. Chỉ có chiều: đếm được ⇒ độ đo $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="trù mật thì có độ đo dương">
+
+$\mathbb{Q}$ trù mật trong $\mathbb{R}$ nhưng có độ đo $0$. Ngược lại tập Cantor béo không trù mật ở đâu cả (không chứa khoảng nào) mà có độ đo $\tfrac12$. "Dày đặc" và "lớn về độ đo" là hai chuyện khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng độ đo của các tập chồng nhau">
+
+$\lambda([0; 2] \cup [1; 3]) = 3$, không phải $4$. Trước khi cộng, tách thành các mảnh rời nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="lẫn thể tích Jordan với độ đo Lebesgue">
+
+"Có thể tích bằng $0$" (phủ hữu hạn) mạnh hơn "có độ đo $0$" (phủ đếm được). $\mathbb{Q} \cap [0; 1]$ có độ đo $0$ nhưng thể tích Jordan ngoài bằng $1$.
+
+</SaiLam>
