@@ -28,7 +28,7 @@ chuong:
     ten: Bài toán đếm
     do_kho: 1
     bai:
-      - { id: nguyen-ly-dem, ten: Quy tắc cộng và quy tắc nhân, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop] }
+      - { id: nguyen-ly-dem, ten: Quy tắc cộng và quy tắc nhân, do_kho: 1, tien_quyet: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop, cau-truc-roi-rac/tap-hop-anh-xa/don-toan-song-anh] }
       - { id: hoan-vi-to-hop, ten: "Hoán vị, chỉnh hợp và tổ hợp", do_kho: 1, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }
       - { id: to-hop-lap, ten: "Hoán vị lặp, tổ hợp lặp và phương trình nghiệm nguyên", do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/hoan-vi-to-hop] }
       - { id: nguyen-ly-chuong-bo-cau, ten: Nguyên lý Dirichlet (chuồng bồ câu), do_kho: 2, tien_quyet: [cau-truc-roi-rac/dem/nguyen-ly-dem] }

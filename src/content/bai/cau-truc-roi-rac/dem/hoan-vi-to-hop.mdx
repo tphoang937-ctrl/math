@@ -42,7 +42,7 @@ Trong bài, $n, k$ là số tự nhiên và tập nguồn có $n$ phần tử **
 
 <DinhNghia tieu_de="hoán vị">
 
-Một **hoán vị** của tập $n$ phần tử là một cách sắp xếp tất cả $n$ phần tử theo một thứ tự, tức là một song ánh từ $\{1, 2, \dots, n\}$ lên tập đó. Số hoán vị ký hiệu $P_n$ (bài giảng viết $P(n)$).
+Một **hoán vị** của tập $n$ phần tử là một cách sắp xếp tất cả $n$ phần tử theo một thứ tự, tức là một song ánh từ $\{1, 2, \dots, n\}$ lên tập đó. Số hoán vị ký hiệu $P_n$ (một số tài liệu viết $P(n)$).
 
 </DinhNghia>
 
@@ -58,7 +58,7 @@ $P_n = n! = 1 \cdot 2 \cdots n$.
 
 <DinhNghia tieu_de="chỉnh hợp (không lặp)">
 
-Với $0 \le k \le n$, một **chỉnh hợp chập $k$ của $n$** phần tử là một bộ **có thứ tự** gồm $k$ phần tử **đôi một khác nhau** lấy từ tập đó. Số chỉnh hợp ký hiệu $A_n^k$ (bài giảng viết $P(n, k)$).
+Với $0 \le k \le n$, một **chỉnh hợp chập $k$ của $n$** phần tử là một bộ **có thứ tự** gồm $k$ phần tử **đôi một khác nhau** lấy từ tập đó. Số chỉnh hợp ký hiệu $A_n^k$ (một số tài liệu viết $P(n, k)$).
 
 </DinhNghia>
 
@@ -72,13 +72,13 @@ $$
 
 **Chứng minh.** Như hoán vị nhưng dừng sau $k$ vị trí: $n$ cách, $n - 1$ cách, …, $n - k + 1$ cách. $\square$
 
-Chỉnh hợp chập $k$ của tập $B$ chính là **đơn ánh** từ $\{1, \dots, k\}$ vào $B$; vì vậy số đơn ánh từ tập $k$ phần tử vào tập $n$ phần tử là $A_n^k$ (bằng 0 khi $k > n$).
+Chỉnh hợp chập $k$ của tập $B$ chính là **đơn ánh** từ $\{1, \dots, k\}$ vào $B$; vì vậy số đơn ánh từ tập $k$ phần tử vào tập $n$ phần tử là $A_n^k$ với $k \le n$; khi $k > n$ không có đơn ánh nào, và tích $n(n-1)\cdots(n-k+1)$ cũng bằng 0.
 
 ### Tổ hợp
 
 <DinhNghia tieu_de="tổ hợp (không lặp)">
 
-Với $0 \le k \le n$, một **tổ hợp chập $k$ của $n$** phần tử là một **tập con** gồm $k$ phần tử. Số tổ hợp ký hiệu $C_n^k$ hoặc $\binom{n}{k}$ (đọc "$n$ chọn $k$"; bài giảng viết $C(n, k)$). Quy ước $C_n^k = 0$ khi $k < 0$ hoặc $k > n$.
+Với $0 \le k \le n$, một **tổ hợp chập $k$ của $n$** phần tử là một **tập con** gồm $k$ phần tử. Số tổ hợp ký hiệu $C_n^k$ hoặc $\binom{n}{k}$ (đọc "$n$ chọn $k$"; một số tài liệu viết $C(n, k)$). Quy ước $C_n^k = 0$ khi $k < 0$ hoặc $k > n$.
 
 </DinhNghia>
 
@@ -362,7 +362,7 @@ $$
 
 <SaiLam tieu_de="'chọn một nữ trước rồi chọn tự do' để đếm 'ít nhất một nữ'">
 
-Đếm đội 5 người có ít nhất một nữ bằng $C_4^1 \cdot C_9^4 = 4 \cdot 126 = 504$ là sai (lớn hơn cả $C_{10}^5 = 252$): đội có hai nữ bị đếm hai lần, một lần cho mỗi nữ được coi là "nữ chọn trước". Hãy đếm phần bù hoặc chia trường hợp theo số nữ (Bài tập 6).
+Đếm đội 5 người có ít nhất một nữ bằng $C_4^1 \cdot C_9^4 = 4 \cdot 126 = 504$ là sai (lớn hơn cả $C_{10}^5 = 252$): đội có hai nữ bị đếm hai lần, một lần cho mỗi nữ được coi là "nữ chọn trước". Hãy đếm phần bù hoặc chia trường hợp theo số nữ (xem [Bài tập 6](#bt-6)).
 
 </SaiLam>
 
