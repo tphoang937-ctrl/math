@@ -8,7 +8,7 @@ import DieuKien from './DieuKien.astro';
 import { anchorCauThi } from '../../lib/on-tap';
 import { loadCurriculum } from '../../lib/curriculum';
 import { lessonHref } from '../../lib/url';
-import { TEN_MUC_DO } from '../../lib/levels';
+import { MUC_DO, TEN_MUC_DO } from '../../lib/levels';
 import { coBan } from '../mdx/co-ban';
 import LoiGiai from './LoiGiai.astro';
 import LoiGiaiTuSoan from './LoiGiaiTuSoan.astro';
@@ -19,8 +19,10 @@ interface Props {
   hienBai?: boolean;
   /** số thứ tự trong bộ luyện: nhãn thành "Câu k" thay cho mác "Thực chiến" */
   so?: number;
+  /** số thứ tự trong mục Thực chiến của bài học: "Thực chiến 2" */
+  stt?: number;
 }
-const { cau, hienBai = false, so } = Astro.props;
+const { cau, hienBai = false, so, stt } = Astro.props;
 // Điều kiện làm bài của bộ chứa câu: trên trang bộ luyện (so có giá trị) đã ghi một lần ở đầu trang.
 const mon = cau.id.split('/')[0];
 const bo = so === undefined && cau.data.bo_de ? await getEntry('deThi', `${mon}/${cau.data.bo_de}`) : undefined;
@@ -30,9 +32,9 @@ const components = { ...coBan, LoiGiai: cau.data.loai_loi_giai === 'tu-soan' ? L
 ---
 <section class="bai-tap cau-thi" id={anchorCauThi(cau.id)} data-bai-tap={`de-thi:${cau.id}`} data-muc={cau.data.muc}>
   <header>
-    <span class="nhan-bai-tap">{so !== undefined ? `Câu ${so}` : 'Thực chiến'}</span>
+    <span class="ten-bai-tap"><span class="nhan-bai-tap">{so !== undefined ? `Câu ${so}` : 'Thực chiến'}</span>{so === undefined && stt !== undefined && <span class="so-bai-tap">{stt}</span>}</span>
     {so !== undefined && cau.data.diem && <span class="diem">{cau.data.diem} điểm</span>}
-    <span class={`muc-do muc-${cau.data.muc}`}>{TEN_MUC_DO[cau.data.muc]}</span>
+    <span class={`muc-do muc-${cau.data.muc}`} data-bac={MUC_DO.indexOf(cau.data.muc) + 1} title={`Mức độ khó: ${MUC_DO.indexOf(cau.data.muc) + 1}/4`}>{TEN_MUC_DO[cau.data.muc]}</span>
     {cau.data.giu_cho && <span class="giu-cho" title="Dữ liệu giữ chỗ, không phải câu thật">GIỮ CHỖ</span>}
   </header>
   <DieuKien dieu_kien={bo?.data.dieu_kien} />

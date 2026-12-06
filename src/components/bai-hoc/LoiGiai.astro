@@ -1,7 +1,8 @@
 ---
 /**
  * Lời giải đầy đủ từng bước, ẩn mặc định, có nút bật/tắt ngay dưới đề bài.
- * Dùng <details>/<summary> nên hoạt động cả khi không có JavaScript.
+ * Dùng <details>/<summary> nên hoạt động cả khi không có JavaScript; script nhỏ đồng bộ aria-expanded
+ * cho nút (trình đọc màn hình báo rõ "đang mở / đang đóng"). Mở ra mượt bằng CSS, tắt khi giảm chuyển động.
  */
 import SelfAssess from './SelfAssess';
 interface Props {
@@ -18,3 +19,15 @@ const { ghi_chu } = Astro.props;
     <SelfAssess client:visible />
   </div>
 </details>
+<script>
+  const dongBo = (d: HTMLDetailsElement) => d.querySelector(':scope > summary')?.setAttribute('aria-expanded', String(d.open));
+  document.querySelectorAll<HTMLDetailsElement>('details.loi-giai').forEach(dongBo);
+  document.addEventListener(
+    'toggle',
+    (e) => {
+      const d = e.target;
+      if (d instanceof HTMLDetailsElement && d.classList.contains('loi-giai')) dongBo(d);
+    },
+    true,
+  );
+</script>

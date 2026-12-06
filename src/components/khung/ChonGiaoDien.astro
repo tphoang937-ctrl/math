@@ -1,0 +1,46 @@
+---
+/**
+ * Chọn giao diện: theo hệ thống (mặc định), sáng, tối. Ba nút bật/tắt (aria-pressed) trong một nhóm có nhãn.
+ * Lựa chọn áp dụng sớm bằng script trong <head> (src/layouts/Base.astro); ở đây chỉ đổi và lưu.
+ * Cần JavaScript: không có thì nhóm nút ẩn, trang theo hệ thống.
+ */
+const NUT = [
+  { v: 'he-thong', ten: 'Theo hệ thống', icon: '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/>' },
+  { v: 'sang', ten: 'Sáng', icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>' },
+  { v: 'toi', ten: 'Tối', icon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>' },
+];
+---
+<div class="chon-giao-dien" role="group" aria-label="Giao diện" data-chon-giao-dien hidden>
+  {NUT.map((n) => (
+    <button type="button" data-giao-dien={n.v} aria-pressed={n.v === 'he-thong' ? 'true' : 'false'} aria-label={n.ten} title={n.ten}>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" set:html={n.icon} />
+    </button>
+  ))}
+</div>
+<script>
+  import { apDungGiaoDien, docLuaChon, luuLuaChon, type LuaChonGiaoDien } from '../../lib/giao-dien';
+
+  const boNho = () => {
+    try {
+      return window.localStorage;
+    } catch {
+      return undefined;
+    }
+  };
+  for (const nhom of document.querySelectorAll<HTMLElement>('[data-chon-giao-dien]')) {
+    const nut = [...nhom.querySelectorAll<HTMLButtonElement>('button[data-giao-dien]')];
+    const ve = (v: LuaChonGiaoDien) => nut.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.giaoDien === v)));
+    // lựa chọn hiện tại: theo thuộc tính script sớm đã đặt (đúng cả khi localStorage bị chặn giữa chừng)
+    const t = document.documentElement.dataset.theme;
+    ve(t === 'dark' ? 'toi' : t === 'light' ? 'sang' : docLuaChon(boNho()));
+    nut.forEach((b) =>
+      b.addEventListener('click', () => {
+        const v = b.dataset.giaoDien as LuaChonGiaoDien;
+        apDungGiaoDien(document.documentElement, v);
+        luuLuaChon(boNho(), v);
+        ve(v);
+      }),
+    );
+    nhom.hidden = false;
+  }
+</script>

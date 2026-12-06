@@ -250,3 +250,39 @@ Không ghi tên riêng của người khác (tác giả bài giảng nội bộ,
 - 2026-12-06: thư mục thành phần riêng của môn thống nhất là `src/components/tuong-tac/<mon>/` (theo cách worker Giải tích 1 đã dùng), thay cho `src/components/mon/<mon>/` ghi trong bản nháp trước.
 - 2026-12-06: thanh mục lục bài học (mục 3). Id neo của đầu mục đổi từ dạng có dấu do Astro sinh (`#bài-tập`, công thức trong đầu mục làm id dài và đổi theo phiên bản KaTeX) sang dạng không dấu ổn định (`#bai-tap`). Trong repo không có liên kết nào tới id cũ; không cần sửa bài.
 - 2026-12-06: (quyết định của chủ dự án) cấm liên kết Google Drive/Docs ở mọi nơi trong repo, kể cả `lien_ket` của file chủ dự án; script kiểm tra báo lỗi. Thêm quy tắc chữ hiển thị không nhắc thông tin đề (mục 9).
+
+## 12. Hệ thiết kế (giao diện bài học)
+
+Kiểu dùng chung nằm ở `src/styles/global.css`, dựng theo nguyên tắc của Human Interface Guidelines áp dụng cho web: phân cấp bằng cỡ và độ đậm chữ, cột đọc vừa mắt, nhịp khoảng cách bội số 4px, màu ngữ nghĩa (một màu một nghĩa), tương phản AA ở cả hai giao diện, vùng chạm đủ lớn, chuyển động ngắn và tắt được. Phông là ngăn xếp phông hệ thống.
+
+### Token (biến CSS trên `:root`)
+
+| Nhóm | Token | Ghi chú |
+|---|---|---|
+| Nền | `--nen` (trang), `--nen-hop` (thẻ, hộp, minh hoạ), `--nen-2` (ô số liệu, mã) | |
+| Chữ | `--chu`, `--chu-nhat` (chữ phụ, vẫn ≥ 4,5:1) | |
+| Đường kẻ | `--vien` (phân cách), `--vien-dieu-khien` (ô nhập, nút, ≥ 3:1), `--nhat` (nét phụ đồ thị, ≥ 3:1) | |
+| Ngữ nghĩa | `--chinh` (nhấn, liên kết), `--tren-chinh` (chữ trên nền `--chinh`/`--tot`/`--xau`/`--phu`), `--tot` (đúng), `--xau` (sai), `--phu`, `--nhan` (màu thứ hai, ba của đồ thị), `--vong-focus` | Đừng tô chữ `#fff` trên nền token: dùng `--tren-chinh`. |
+| Loại khối | `--mau-dinh-nghia`, `--mau-dinh-ly` (cả Tính chất, Hệ quả), `--mau-vi-du`, `--mau-luu-y`, `--mau-sai-lam`, `--mau-thuc-chien` | |
+| Chữ | `--font`, `--font-mono`, `--co-chu-nho` 13px, `--co-chu-phu` 15px, `--co-chu` 17px, `--co-h3`, `--co-h2`, `--co-h1`, `--dong-chu` | Không dùng cỡ nhỏ hơn 13px cho chữ đọc. |
+| Khoảng cách | `--k-1` … `--k-8` = 4, 8, 12, 16, 24, 32, 48, 64px | |
+| Bán kính, bóng | `--bo-nho` 6px, `--bo` 10px, `--bo-lon` 14px, `--bo-tron`; `--bong-the`, `--bong-noi` | Bóng rất nhẹ; không dùng hiệu ứng kính mờ cho nội dung đọc. |
+| Bố cục | `--rong-doc` (cột đọc 44rem), `--cham` 44px (điều khiển chính), `--cham-nho` (36px, lên 44px trên màn cảm ứng) | |
+| Chuyển động | `--chuyen-dong` (200ms) | Bọc trong `@media (prefers-reduced-motion: no-preference)`. |
+
+- Mỗi token màu khai báo **một lần** dạng `--ten: light-dark(<sáng>, <tối>)`. Thêm token chữ mới thì thêm vào `tests/unit/tuong-phan.test.ts` (kiểm AA cả hai giao diện).
+- Không đổi tên token đã có: thành phần tương tác của các môn đọc thẳng `--chinh`, `--nen`… nên hưởng theo khi đổi giá trị.
+- Thành phần mới: chỉ dùng token, không viết mã màu cứng (trừ bảng màu phân loại cố định như màu các lớp trong một phân hoạch, khi đó tự kiểm tương phản).
+
+### Giao diện sáng/tối
+
+Một cơ chế: `:root { color-scheme: light dark }` theo hệ thống; người học chọn ở nhóm nút trên đầu trang (Theo hệ thống / Sáng / Tối) thì `<html data-theme="light|dark">` ghi đè. Lựa chọn lưu ở `localStorage` khoá `math-giao-dien` (`src/lib/giao-dien.ts`), áp dụng bằng script chạy sớm trong `<head>` nên không nháy sai màu. Thành phần không cần biết đang ở giao diện nào; nếu thật cần (vẽ canvas), đọc `getComputedStyle(document.documentElement).getPropertyValue('--chinh')` lúc vẽ.
+
+### Các khối trình bày (bài viết không phải làm gì thêm)
+
+- **Đầu bài** (tự sinh): môn › chương, nút Bài trước/Bài sau, tiêu đề, `mo_ta`, chip độ khó, thời lượng (`thoi_luong`), ngày cập nhật, trạng thái học, "Cần học trước".
+- **Hộp** `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>`: nhãn loại nhỏ có màu, `tieu_de` hiện như tiêu đề in đậm cạnh nhãn (viết ngắn, không cần ngoặc). `<ViDu>` tự đánh số "Ví dụ 1, 2…" theo thứ tự trong bài.
+- **Thẻ bài tập** `<BaiTap>`: tự đánh số "Bài tập 1, 2…", mức độ hiện bằng chữ kèm thang 4 vạch. Câu Thực chiến trong bài: "Thực chiến 1, 2…". Số do plugin `src/lib/rehype-danh-so.ts` điền; muốn số khác thì ghi `so="…"` (hiếm khi cần). Số không phải id: thêm, bớt bài tập làm đổi số nhưng không đổi `id`.
+- **Lời giải** `<LoiGiai>`: nút "Hiện/Ẩn lời giải" cao 44px, có `aria-expanded`, mở mượt (tắt khi giảm chuyển động), chạy cả khi không có JavaScript.
+- **Minh hoạ** dựng bằng `Demo` của lõi: khung bề mặt nâng, nhãn nhỏ "Tương tác" trên tiêu đề.
+- **Cuối bài** (tự sinh): nút Đánh dấu đã học, "Bài này mở đường cho", thẻ Bài trước / Bài sau.
