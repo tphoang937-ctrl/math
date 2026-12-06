@@ -224,7 +224,8 @@ export function checkContent(files: Files): Problem[] {
       continue;
     }
     exams.set(id, d);
-    for (const k of ['mon', 'loai_ky_thi', 'nam_hoc', 'hoc_ky', 'ma_de', 'thoi_gian', 'tai_lieu']) {
+    // hoc_ky, ma_de, thoi_gian tuỳ chọn: đề gốc không ghi thì bỏ trống, không suy đoán.
+    for (const k of ['mon', 'loai_ky_thi', 'nam_hoc', 'tai_lieu']) {
       if (d[k] === undefined) err(p, `đề thi thiếu ${k}`);
     }
     if (d.mon && String(d.mon) !== id.split('/')[0]) err(p, `mon "${String(d.mon)}" không khớp thư mục "${id.split('/')[0]}"`);

@@ -14,7 +14,9 @@ describe('ExamTimer', () => {
     render(<ExamTimer minutes={90} />);
     expect(screen.getByRole('timer').textContent).toContain('90:00');
     fireEvent.click(screen.getByText('Bắt đầu làm bài'));
-    act(() => vi.advanceTimersByTime(3000));
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
     expect(screen.getByRole('timer').textContent).toContain('89:57');
   });
 
@@ -23,7 +25,9 @@ describe('ExamTimer', () => {
     render(<ExamTimer />);
     expect(screen.getByRole('timer').textContent).toContain('00:00');
     fireEvent.click(screen.getByText('Bắt đầu làm bài'));
-    act(() => vi.advanceTimersByTime(65_000));
+    act(() => {
+      vi.advanceTimersByTime(65_000);
+    });
     expect(screen.getByRole('timer').textContent).toContain('01:05');
     expect(screen.queryByText('Hết giờ!')).toBeNull();
   });
@@ -34,7 +38,9 @@ describe('ExamTimer', () => {
     fireEvent.input(screen.getByLabelText(/Tự đặt thời gian/), { target: { value: '45' } });
     expect(screen.getByRole('timer').textContent).toContain('45:00');
     fireEvent.click(screen.getByText('Bắt đầu làm bài'));
-    act(() => vi.advanceTimersByTime(1000));
+    act(() => {
+      vi.advanceTimersByTime(1000);
+    });
     expect(screen.getByRole('timer').textContent).toContain('44:59');
   });
 });

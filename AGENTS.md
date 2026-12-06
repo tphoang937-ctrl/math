@@ -146,13 +146,15 @@ Thành phần Preact cần chạy phía trình duyệt thì bọc trong một fi
   mon: cau-truc-roi-rac
   loai_ky_thi: cuoi-ky        # giua-ky | cuoi-ky | kiem-tra | khac
   nam_hoc: 2024-2025
-  hoc_ky: 2                   # 1 | 2 | 3 (hè)
-  ma_de: "02"
-  thoi_gian: 90               # phút
+  hoc_ky: 2                   # tuỳ chọn: 1 | 2 | 3 (hè)
+  ma_de: "02"                 # tuỳ chọn
+  thoi_gian: 90               # tuỳ chọn, phút
   tai_lieu: cau-truc-roi-rac-de-ck-2024-2025   # id trong danh mục nguồn (tên file đề gốc, liên kết nếu được phép)
   giu_cho: false
   ```
   Đặt tên id đề: `<gk|ck>-<nam-hoc>-hk<k>-<ma-de>`, ví dụ `ck-2024-2025-hk2-02`.
+- Bắt buộc: `mon`, `loai_ky_thi`, `nam_hoc`, `tai_lieu`. **Thông tin không có trên bản gốc thì bỏ trống, không suy đoán**: `hoc_ky`, `ma_de`, `thoi_gian` là tuỳ chọn. Nhãn nguồn tự bỏ phần thiếu (không in giá trị giả); đề không ghi thời gian thì trang luyện đề đếm xuôi, người học có thể tự đặt số phút.
+- Id của đề thiếu thông tin: **bỏ hẳn phần không rõ** khỏi id, ví dụ `gk-2023-2024` (không rõ học kỳ, mã đề) thay vì `gk-2023-2024-hk1-01`; `ck-2024-2025-hk2` khi chỉ thiếu mã đề. Trùng id thì thêm hậu tố chữ `a`, `b`… (`gk-2023-2024a`, `gk-2023-2024b`).
 - Câu: `src/content/cau-thi/<mon>/<id-de>/cau-NN.mdx`
   ```mdx
   ---
@@ -176,7 +178,7 @@ Thành phần Preact cần chạy phía trình duyệt thì bọc trong một fi
   ```
 - Nhãn nguồn hiển thị tự sinh: "Cuối kỳ Cấu trúc rời rạc HK2 2024-2025, đề 02, câu 3". Lời giải `tu-soan` tự có dòng "Lời giải tự soạn (không phải đáp án chính thức…)".
 - Trong bài học, mục `## Thực chiến` chỉ cần `<ThucChien />`: câu được xếp từ dễ tới khó.
-- Trang `/de-thi/<mon>/<id-de>/` ghép các câu thành đề trọn vẹn, có đồng hồ đếm ngược.
+- Trang `/de-thi/<mon>/<id-de>/` ghép các câu thành đề trọn vẹn, có đồng hồ (đếm ngược theo `thoi_gian`, hoặc đếm xuôi khi đề không ghi).
 
 ### Quy trình tách đề (cho lượt sinh hàng loạt)
 
