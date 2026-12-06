@@ -3,6 +3,7 @@
 import { describe, expect, it, afterEach } from 'vitest';
 import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import BonCachLayMau from '../../../src/components/xac-suat/BonCachLayMau';
+import TanSuatHoiTu from '../../../src/components/xac-suat/TanSuatHoiTu';
 import LuoiXucXac from '../../../src/components/xac-suat/LuoiXucXac';
 
 afterEach(() => cleanup());
@@ -43,5 +44,26 @@ describe('LuoiXucXac', () => {
     fireEvent.change(screen.getByLabelText('Biến cố A'), { target: { value: 'tong-7' } });
     expect(readout(container)).toContain('độc lập');
     expect(readout(container)).not.toContain('không độc lập');
+  });
+});
+
+describe('TanSuatHoiTu', () => {
+  it('tung thêm làm tăng n, cùng hạt giống cho cùng kết quả', () => {
+    const r1 = render(<TanSuatHoiTu hat_giong={5} />);
+    expect(readout(r1.container)).toContain('n = 0');
+    fireEvent.click(screen.getByText('Tung thêm 100'));
+    const t1 = readout(r1.container);
+    expect(t1).toContain('n = 100');
+    cleanup();
+    const r2 = render(<TanSuatHoiTu hat_giong={5} />);
+    fireEvent.click(screen.getByText('Tung thêm 100'));
+    expect(readout(r2.container)).toBe(t1);
+    fireEvent.click(screen.getByText('Đặt lại'));
+    expect(readout(r2.container)).toContain('n = 0');
+  });
+  it('đổi phép thử sang xúc xắc thì xác suất lý thuyết là 1/6', () => {
+    const { container } = render(<TanSuatHoiTu hat_giong={1} />);
+    fireEvent.change(screen.getByLabelText('Phép thử'), { target: { value: 'xuc-xac' } });
+    expect(readout(container)).toContain('1/6');
   });
 });
