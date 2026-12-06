@@ -3,8 +3,8 @@ import { Demo, Slider, Tex } from '../core';
 import { daThucRangBuoc, demNghiem, lietKeNghiem, nhanDaThuc, texDaThuc, type RangBuoc } from './lib/ham-sinh';
 
 export interface NhanDaThucProps {
-  /** ràng buộc từng biến (2 … 5 biến); max = Infinity hoặc bỏ trống là không chặn trên */
-  bien?: RangBuoc[];
+  /** ràng buộc từng biến (2 … 5 biến); bỏ trống `max` là không chặn trên */
+  bien?: { min: number; max?: number | null; buoc?: number }[];
   /** vế phải N (0 … 20) */
   N?: number;
 }

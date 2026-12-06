@@ -1,0 +1,24 @@
+---
+bai: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 22
+nguon_noi_bo: cau-truc-roi-rac-de-ck-clc-2023-2024-hk1-d2
+---
+
+Tìm hệ thức truy hồi và điều kiện đầu để tính số hoán vị của $n$ phần tử.
+
+<LoiGiai>
+
+Gọi $P_n$ là số hoán vị (cách xếp thành hàng) của $n$ phần tử $x_1, x_2, \dots, x_n$.
+
+**Bước 1 (dựng hoán vị của $n$ phần tử từ hoán vị của $n - 1$ phần tử).** Với $n \ge 2$, bỏ $x_n$ khỏi một hoán vị của $n$ phần tử ta được một hoán vị của $x_1, \dots, x_{n-1}$. Ngược lại, từ mỗi hoán vị của $n - 1$ phần tử, chèn $x_n$ vào một trong $n$ vị trí (trước phần tử đầu, giữa hai phần tử liền nhau, sau phần tử cuối) cho $n$ hoán vị khác nhau của $n$ phần tử, và mọi hoán vị đều được tạo đúng một lần.
+
+**Bước 2 (hệ thức).** Theo quy tắc nhân: $P_n = n \cdot P_{n-1}$, $n \ge 2$.
+
+**Bước 3 (điều kiện đầu).** Một phần tử có đúng một cách xếp: $P_1 = 1$. (Có thể lấy $P_0 = 1$ và cho hệ thức với $n \ge 1$.)
+
+**Hệ quả.** $P_n = n(n - 1) \cdots 2 \cdot P_1 = n!$. Hệ thức này tuyến tính nhưng hệ số $n$ thay đổi, nên không giải bằng phương trình đặc trưng.
+
+</LoiGiai>

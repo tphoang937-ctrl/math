@@ -1,0 +1,30 @@
+---
+bai: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 21
+nguon_noi_bo: cau-truc-roi-rac-de-2025-2026-hk1
+---
+
+Xác định xem dãy $\{a_n\}$ với $a_n = 2^n$ có là nghiệm của hệ thức truy hồi này hay không?
+
+$$
+a_n = 4a_{n-1} - 4a_{n-2}, \quad n \ge 2.
+$$
+
+<LoiGiai>
+
+**Bước 1 (thay vào vế phải).** Với $n \ge 2$:
+
+$$
+4a_{n-1} - 4a_{n-2} = 4 \cdot 2^{n-1} - 4 \cdot 2^{n-2} = 2^{n+1} - 2^n = 2^n.
+$$
+
+**Bước 2 (so với vế trái).** Vế phải bằng $2^n = a_n$ với mọi $n \ge 2$.
+
+**Kết luận.** Dãy $a_n = 2^n$ là nghiệm của hệ thức.
+
+**Nhận xét.** Phương trình đặc trưng $r^2 - 4r + 4 = 0$ có nghiệm kép $r = 2$, nghiệm tổng quát $a_n = (\alpha + \beta n) 2^n$; dãy $2^n$ ứng với $\alpha = 1$, $\beta = 0$. Dãy $n \cdot 2^n$ cũng là nghiệm.
+
+</LoiGiai>
