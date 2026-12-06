@@ -38,7 +38,7 @@ Chọn một bài toán thể tích: miền dưới đồ thị quay quanh trụ
 $$
 S = \int_a^b |f(x)|\,dx .
 $$
-2. Miền giới hạn bởi $y = f(x)$, $y = g(x)$ và $x = a$, $x = b$ có diện tích
+2. Miền giới hạn bởi $y = f(x)$, $y = g(x)$ ($f$, $g$ khả tích) và $x = a$, $x = b$ có diện tích
 $$
 S = \int_a^b |f(x) - g(x)|\,dx .
 $$
@@ -51,7 +51,7 @@ Khi miền dễ mô tả theo $y$ hơn (giới hạn bởi $x = \varphi(y)$, $x 
 
 <LuuY tieu_de="đường cong tham số và toạ độ cực">
 
-- Đường cong $x = x(t)$, $y = y(t) \ge 0$, $t \in [\alpha; \beta]$, với $x(t)$ đơn điệu, cùng trục hoành giới hạn một miền có diện tích $S = \left|\int_\alpha^\beta y(t)\,x'(t)\,dt\right|$ (đổi biến $x = x(t)$ trong $\int y\,dx$).
+- Đường cong $x = x(t)$, $y = y(t) \ge 0$, $t \in [\alpha; \beta]$, với $x(t)$ đơn điệu, có đạo hàm liên tục, cùng trục hoành giới hạn một miền có diện tích $S = \left|\int_\alpha^\beta y(t)\,x'(t)\,dt\right|$ (đổi biến $x = x(t)$ trong $\int y\,dx$).
 - Trong toạ độ cực, hình quạt cong $0 \le r \le r(\varphi)$, $\alpha \le \varphi \le \beta$ có diện tích $S = \dfrac12\displaystyle\int_\alpha^\beta r(\varphi)^2\,d\varphi$ (phần tử là hình quạt tròn bán kính $r$, góc $d\varphi$, diện tích $\frac12r^2d\varphi$).
 
 </LuuY>
@@ -458,13 +458,13 @@ $\int_0^{2\pi}\sin x\,dx = 0$ nhưng diện tích bằng $4$. Phải tìm chỗ 
 
 <SaiLam tieu_de="thể tích vành khăn bằng bình phương của hiệu">
 
-Quay miền giữa $y = f(x)$ và $y = g(x)$ ($0 \le g \le f$) quanh $Ox$: $V = \pi\int(f^2 - g^2)$, **không** phải $\pi\int(f - g)^2$ (bài tập 11).
+Quay miền giữa $y = f(x)$ và $y = g(x)$ ($0 \le g \le f$) quanh $Ox$: $V = \pi\int(f^2 - g^2)$, **không** phải $\pi\int(f - g)^2$ (xem bài tập quay miền giữa $y = x$ và $y = x^2$).
 
 </SaiLam>
 
 <SaiLam tieu_de="nhầm công thức quay quanh Ox và Oy">
 
-$\pi\int_a^b f(x)^2\,dx$ là quay quanh $Ox$. Quay quanh $Oy$ dùng $2\pi\int_a^b xf(x)\,dx$ (vỏ trụ), hoặc đĩa theo biến $y$: $\pi\int_c^d x(y)^2\,dy$. Ví dụ 4 cho thấy hai thể tích khác hẳn nhau.
+$\pi\int_a^b f(x)^2\,dx$ là quay quanh $Ox$. Quay quanh $Oy$ dùng $2\pi\int_a^b xf(x)\,dx$ (vỏ trụ), hoặc đĩa theo biến $y$: $\pi\int_c^d x(y)^2\,dy$. Ví dụ quay miền dưới $y = \sin x$ quanh $Ox$ và quanh $Oy$ cho thấy hai thể tích khác hẳn nhau.
 
 </SaiLam>
 

@@ -64,9 +64,9 @@ $$
 
 | Biểu thức chứa | Đặt | Khoảng của $t$ |
 |---|---|---|
-| $\sqrt{a^2 - x^2}$ | $x = a\sin t$ | $\left[-\frac\pi2; \frac\pi2\right]$ |
+| $\sqrt{a^2 - x^2}$ | $x = a\sin t$ | $\left(-\frac\pi2; \frac\pi2\right)$ (khi $\lvert x\rvert < a$) |
 | $\sqrt{a^2 + x^2}$ | $x = a\tan t$ | $\left(-\frac\pi2; \frac\pi2\right)$ |
-| $\sqrt{x^2 - a^2}$ | $x = \dfrac{a}{\cos t}$ | $\left[0; \frac\pi2\right)$ (khi $x \ge a$) |
+| $\sqrt{x^2 - a^2}$ | $x = \dfrac{a}{\cos t}$ | $\left(0; \frac\pi2\right)$ (khi $x > a$) |
 | $\sqrt[n]{ax + b}$ | $t = \sqrt[n]{ax + b}$ | |
 
 ### Tích phân từng phần
@@ -76,7 +76,13 @@ $$
 Cho $u, v$ khả vi trên khoảng $I$ và $u'v$ có nguyên hàm trên $I$. Khi đó $uv'$ cũng có nguyên hàm và
 
 $$
-\int u\,dv = uv - \int v\,du, \qquad\text{tức là}\qquad \int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx .
+\int u\,dv = uv - \int v\,du,
+$$
+
+tức là
+
+$$
+\int u(x)v'(x)\,dx = u(x)v(x) - \int u'(x)v(x)\,dx .
 $$
 
 </DinhLy>
@@ -121,7 +127,7 @@ $$
 \int\frac{dx}{x - a} = \ln|x - a| + C, \qquad \int\frac{dx}{(x - a)^m} = \frac{-1}{(m - 1)(x - a)^{m - 1}} + C\ \ (m \ge 2) .
 $$
 
-Với $\dfrac{Bx + C}{x^2 + px + q}$: tách tử thành $\dfrac B2(2x + p) + \left(C - \dfrac{Bp}{2}\right)$. Phần thứ nhất là $\frac{B}{2}\cdot\frac{(x^2 + px + q)'}{x^2 + px + q}$, nguyên hàm $\frac B2\ln(x^2 + px + q)$. Phần thứ hai, sau khi viết $x^2 + px + q = \left(x + \frac p2\right)^2 + m^2$ với $m^2 = q - \frac{p^2}{4} > 0$, cho $\frac1m\arctan\frac{x + p/2}{m}$. Luỹ thừa cao $(x^2 + px + q)^k$ dùng công thức truy hồi (bài tập 11).
+Với $\dfrac{Bx + C}{x^2 + px + q}$: tách tử thành $\dfrac B2(2x + p) + \left(C - \dfrac{Bp}{2}\right)$. Phần thứ nhất là $\frac{B}{2}\cdot\frac{(x^2 + px + q)'}{x^2 + px + q}$, nguyên hàm $\frac B2\ln(x^2 + px + q)$. Phần thứ hai, sau khi viết $x^2 + px + q = \left(x + \frac p2\right)^2 + m^2$ với $m^2 = q - \frac{p^2}{4} > 0$, cho $\frac1m\arctan\frac{x + p/2}{m}$. Luỹ thừa cao $(x^2 + px + q)^k$ dùng công thức truy hồi (xem bài tập về $I_n$ ở cuối bài).
 
 ### Tích phân hàm lượng giác
 
@@ -156,9 +162,9 @@ Tính $\displaystyle\int \frac{\ln x}{x}\,dx$, $\displaystyle\int\frac{x\,dx}{x^
 
 <ViDu tieu_de="đổi biến dạng 2: đặt lượng giác">
 
-Tính $\displaystyle\int\sqrt{4 - x^2}\,dx$ trên $[-2; 2]$.
+Tính $\displaystyle\int\sqrt{4 - x^2}\,dx$ trên $(-2; 2)$.
 
-**Lời giải.** Đặt $x = 2\sin t$, $t \in \left[-\frac\pi2; \frac\pi2\right]$, khi đó $dx = 2\cos t\,dt$ và $\sqrt{4 - x^2} = 2|\cos t| = 2\cos t$ (vì $\cos t \ge 0$ trên khoảng này).
+**Lời giải.** Đặt $x = 2\sin t$, $t \in \left(-\frac\pi2; \frac\pi2\right)$ (trên khoảng này $x'(t) = 2\cos t > 0$), khi đó $dx = 2\cos t\,dt$ và $\sqrt{4 - x^2} = 2|\cos t| = 2\cos t$.
 
 $$
 \int\sqrt{4 - x^2}\,dx = \int 4\cos^2 t\,dt = \int 2(1 + \cos 2t)\,dt = 2t + \sin 2t + C .
@@ -170,7 +176,7 @@ $$
 \int\sqrt{4 - x^2}\,dx = 2\arcsin\frac x2 + \frac{x\sqrt{4 - x^2}}{2} + C .
 $$
 
-(Lấy giá trị tại $2$ trừ giá trị tại $-2$ được $2\pi$: đúng diện tích nửa hình tròn bán kính $2$.)
+(Nguyên hàm này liên tục trên cả $[-2; 2]$; lấy giá trị tại $2$ trừ giá trị tại $-2$ được $2\pi$: đúng diện tích nửa hình tròn bán kính $2$.)
 
 </ViDu>
 
@@ -548,7 +554,7 @@ $$
 
 <SaiLam tieu_de="quên trả về biến cũ">
 
-Kết quả của tích phân bất định theo $x$ phải là hàm của $x$. Sau khi tính $\int 2ue^u\,du = 2(u - 1)e^u + C$, phải thay $u = \arctan x$.
+Kết quả của tích phân bất định theo $x$ phải là hàm của $x$. Tính $\int\frac{2e^{\arctan x}\arctan x}{1 + x^2}\,dx$ bằng cách đặt $u = \arctan x$: sau khi được $\int 2ue^u\,du = 2(u - 1)e^u + C$, phải thay $u = \arctan x$.
 
 </SaiLam>
 
@@ -566,6 +572,6 @@ Với mẫu $x(x + 1)^2$, viết $\frac Ax + \frac{B}{(x + 1)^2}$ là thiếu $\
 
 <SaiLam tieu_de="quên điều kiện của phép đặt lượng giác">
 
-Đặt $x = 2\sin t$ thì $\sqrt{4 - x^2} = 2|\cos t|$. Chỉ bỏ được trị tuyệt đối khi đã chọn $t \in \left[-\frac\pi2; \frac\pi2\right]$, nơi $\cos t \ge 0$.
+Đặt $x = 2\sin t$ thì $\sqrt{4 - x^2} = 2|\cos t|$. Chỉ bỏ được trị tuyệt đối khi đã chọn $t$ trong $\left[-\frac\pi2; \frac\pi2\right]$, nơi $\cos t \ge 0$.
 
 </SaiLam>

@@ -63,10 +63,10 @@ Hiển nhiên $L(f, P) \le U(f, P)$. Phân hoạch $P'$ gọi là **mịn hơn**
 
 (2) Gọi $P = P_1 \cup P_2$ (gộp các điểm), mịn hơn cả hai. Theo (1): $L(f, P_1) \le L(f, P) \le U(f, P) \le U(f, P_2)$. $\square$
 
-Theo (2), tập các tổng dưới bị chặn trên bởi bất kỳ tổng trên nào. Do đó tồn tại
+Theo (2), tập các tổng dưới bị chặn trên bởi bất kỳ tổng trên nào. Do đó tồn tại tích phân dưới $\underline{I}$ và tích phân trên $\overline{I}$:
 
 $$
-\underline{I} = \sup_P L(f, P) \quad\text{(tích phân dưới)}, \qquad \overline{I} = \inf_P U(f, P) \quad\text{(tích phân trên)}, \qquad \underline I \le \overline I .
+\underline{I} = \sup_P L(f, P), \qquad \overline{I} = \inf_P U(f, P), \qquad \underline I \le \overline I .
 $$
 
 <DinhNghia tieu_de="hàm khả tích Riemann, tích phân xác định">
@@ -113,10 +113,10 @@ Vì $m_i \le f(\xi_i) \le M_i$ nên luôn có $L(f, P) \le S(f, P, \xi) \le U(f,
 
 <DinhLy tieu_de="tích phân là giới hạn của tổng Riemann">
 
-Hàm bị chặn $f$ khả tích trên $[a; b]$ và $\int_a^b f = I$ khi và chỉ khi
+Hàm bị chặn $f$ khả tích trên $[a; b]$ và $\int_a^b f = I$ khi và chỉ khi với mọi $\varepsilon > 0$ có $\delta > 0$ sao cho, với mọi phân hoạch $P$ và mọi cách chọn điểm $\xi_i$,
 
 $$
-\forall\varepsilon>0,\ \exists\delta>0:\ \lambda(P) < \delta \ \Longrightarrow\ |S(f, P, \xi) - I| < \varepsilon \ \text{ với mọi cách chọn } \xi_i .
+\lambda(P) < \delta \ \Longrightarrow\ |S(f, P, \xi) - I| < \varepsilon .
 $$
 
 </DinhLy>
