@@ -1,0 +1,421 @@
+---
+mo_ta: Công thức Gauss–Ostrogradski (thông lượng qua mặt kín bằng tích phân bội ba của divergence) và công thức Stokes (lưu số dọc biên bằng thông lượng của rot), phát biểu đủ điều kiện, chứng minh cho miền đơn giản, quan hệ với công thức Green, khối có lỗ và định luật Gauss, mặt hở bằng cách đóng mặt.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 5, §2 Tích phân mặt: III. Định lý Divergence, IV. Định lý Stokes, tr. 247–250"
+  - tai_lieu: giai-tich-2-stewart
+    vi_tri: "Chương 16, mục 16.8 Stokes' Theorem và 16.9 The Divergence Theorem (đối chiếu ý nghĩa vật lý)"
+cap_nhat: 2026-12-06
+---
+
+import ThongLuongMat from '../../../../components/tuong-tac/giai-tich-2/ThongLuongMat.astro';
+
+## Trực giác
+
+Công thức Green có hai dạng; mỗi dạng có một "người anh" trong không gian ba chiều.
+
+**Gauss–Ostrogradski (dạng thông lượng).** Chia một khối $V$ thành vô số hộp nhỏ. Lượng chất lỏng chảy ra khỏi mỗi hộp xấp xỉ $(\operatorname{div}F)\times(\text{thể tích hộp})$. Cộng lại: qua mỗi mặt chung giữa hai hộp kề nhau, cái chảy ra khỏi hộp này chính là cái chảy vào hộp kia, nên triệt tiêu. Chỉ còn lại các mặt nằm trên biên ngoài:
+
+$$
+\oiint_{\partial V} F\cdot n\,dS = \iiint_V \operatorname{div}F\,dV .
+$$
+
+Tổng nguồn bên trong bằng tổng lượng thoát ra qua vỏ. Đây là dạng toán học của mọi **định luật bảo toàn**: khối lượng, điện tích, năng lượng, và cả xác suất. Áp dụng cho mật độ xác suất $p$ trôi theo vận tốc $v$ cho phương trình liên tục $\partial_t p + \operatorname{div}(p\,v) = 0$; các mô hình sinh dữ liệu dạng dòng chảy liên tục và mô hình khuếch tán trong học máy dựa trên đúng phương trình này.
+
+**Stokes (dạng lưu số).** Phủ một mặt cong $S$ bằng các ô nhỏ. Lưu số quanh mỗi ô xấp xỉ $(\operatorname{rot}F\cdot n)\times(\text{diện tích ô})$. Cạnh chung bị đi hai lần ngược chiều nên triệt tiêu, chỉ còn đường biên của $S$:
+
+$$
+\oint_{\partial S} F\cdot d\vec r = \iint_S \operatorname{rot}F\cdot n\,dS .
+$$
+
+Điều bất ngờ: vế trái chỉ phụ thuộc **đường biên**, nên mọi mặt có chung một biên (một cái vợt bắt bướm phồng to hay xẹp phẳng) đều có cùng thông lượng của rot.
+
+Newton–Leibniz, định lý cơ bản của tích phân đường, Green, Gauss–Ostrogradski và Stokes đều cùng một ý: **tích phân của đạo hàm trên một miền bằng tích phân của hàm trên biên của miền đó**.
+
+## Minh hoạ tương tác
+
+**Gauss.** Chọn mặt kín và trường; bảng số so thông lượng qua mặt với tích phân của div bên trong. Với **trường nguồn** trên mặt cầu, kéo bán kính: thông lượng tăng theo $R^3$ (thể tích), không theo $R^2$ (diện tích). Với **trường không nguồn**, thông lượng qua mọi mặt kín đều bằng $0$, dù có chỗ chảy vào, chỗ chảy ra. Chọn hộp $[0; 1]\times[0; 2]\times[0; 3]$ với trường $(x^2, y^2, z^2)$ để kiểm đáp số của một câu Thực chiến.
+
+<ThongLuongMat che_do="gauss" truong="nguon" mat="cau" />
+
+**Stokes.** Nghiêng đĩa: lưu số dọc biên (mũi tên trên vành đĩa, theo quy tắc bàn tay phải đối với $n$) và thông lượng của rot qua đĩa luôn bằng nhau. Với **trường quay quanh $Oz$** (rot $= (0, 0, 2)$), cả hai bằng $2\pi R^2\cos\theta$.
+
+<ThongLuongMat che_do="stokes" truong="quay" />
+
+## Định nghĩa
+
+### Công thức Gauss–Ostrogradski
+
+<DinhLy tieu_de="công thức Gauss–Ostrogradski (định lý divergence)">
+
+Cho $V \subset \mathbb R^3$ là khối đóng, bị chặn, có biên $S = \partial V$ là một mặt kín trơn từng mảnh, định hướng bởi pháp tuyến **ngoài** $n$, và $V$ chia được thành hữu hạn khối đơn giản theo cả ba trục (định nghĩa trong chứng minh). Nếu $F = (P, Q, R)$ có các đạo hàm riêng cấp một **liên tục trên một tập mở chứa $V$**, thì
+
+$$
+\oiint_S P\,dy\,dz + Q\,dz\,dx + R\,dx\,dy = \iiint_V \left(\frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}\right)dx\,dy\,dz .
+$$
+
+</DinhLy>
+
+*Chứng minh.* Chỉ cần chứng minh riêng ba đẳng thức, chẳng hạn $\oiint_S R\,dx\,dy = \iiint_V R_z\,dV$; hai đẳng thức còn lại tương tự.
+
+**Khối đơn giản theo $Oz$:** $V = \{(x, y) \in D,\ z_1(x, y) \le z \le z_2(x, y)\}$ với $z_1 \le z_2$ liên tục trên miền phẳng $D$. Theo Fubini và Newton–Leibniz,
+
+$$
+\iiint_V R_z\,dV = \iint_D \Big(R\big(x, y, z_2(x, y)\big) - R\big(x, y, z_1(x, y)\big)\Big)\,dx\,dy .
+$$
+
+Biên $S$ gồm mặt trên $z = z_2$ (pháp tuyến ngoài hướng lên), mặt dưới $z = z_1$ (pháp tuyến ngoài hướng xuống) và có thể có mặt xung quanh song song với $Oz$. Theo cách tính tích phân loại hai qua hình chiếu: mặt trên cho $+\iint_D R(x, y, z_2)\,dx\,dy$, mặt dưới cho $-\iint_D R(x, y, z_1)\,dx\,dy$, mặt xung quanh có $\cos\gamma = 0$ nên cho $0$. Cộng lại đúng bằng vế phải.
+
+**Khối đơn giản theo cả ba trục** (hình hộp, hình cầu, khối nón, khối trụ…) thoả cả ba đẳng thức; cộng lại được công thức.
+
+**Ghép khối.** Chia $V$ thành các khối đơn giản. Mỗi mặt cắt chung giữa hai khối con xuất hiện hai lần với hai pháp tuyến ngoài ngược nhau, nên thông lượng qua nó triệt tiêu; còn lại thông lượng qua $\partial V$. $\square$
+
+<HeQua tieu_de="thể tích và ý nghĩa của div">
+
+1. Thể tích $\displaystyle\operatorname{vol}(V) = \frac13\oiint_{\partial V} x\,dy\,dz + y\,dz\,dx + z\,dx\,dy$ (lấy $F = \tfrac13(x, y, z)$, $\operatorname{div}F = 1$).
+2. Nếu $F$ thuộc lớp $C^1$ thì, với $B_\varepsilon$ là quả cầu tâm $a$ bán kính $\varepsilon$,
+$$
+\operatorname{div}F(a) = \lim_{\varepsilon \to 0^+}\frac{1}{\operatorname{vol}(B_\varepsilon)}\oiint_{\partial B_\varepsilon} F\cdot n\,dS ,
+$$
+nên div là "lượng thoát ra trên một đơn vị thể tích" và không phụ thuộc hệ toạ độ.
+
+</HeQua>
+
+*Chứng minh (2).* Theo Gauss, thương bằng giá trị trung bình của $\operatorname{div}F$ trên $B_\varepsilon$, nằm giữa giá trị nhỏ nhất và lớn nhất của $\operatorname{div}F$ trên $B_\varepsilon$; cả hai dần về $\operatorname{div}F(a)$ do tính liên tục. $\square$
+
+<LuuY tieu_de="khối có lỗ và mặt hở">
+
+- Nếu $V$ có các lỗ rỗng bên trong, $\partial V$ gồm mặt ngoài (pháp tuyến hướng ra) và các mặt trong (pháp tuyến hướng **vào lỗ**, tức vẫn ra khỏi $V$). Cách này dùng để "khoét" điểm kỳ dị, giống miền có lỗ trong công thức Green.
+- Với mặt **hở** $S$, có thể đóng nó lại bằng một mặt đơn giản $S'$ (thường là mảnh phẳng), áp Gauss cho mặt kín $S\cup S'$, rồi trừ thông lượng qua $S'$.
+
+</LuuY>
+
+### Công thức Stokes
+
+<DinhNghia tieu_de="hướng của biên phù hợp với hướng của mặt">
+
+Cho $S$ là mặt định hướng (pháp tuyến $n$) có biên $\partial S$ là đường cong kín trơn từng khúc. Biên được định hướng **phù hợp** với $n$ (quy tắc bàn tay phải) nếu khi đi dọc biên theo hướng đó, đầu hướng theo $n$, thì mặt $S$ nằm bên **tay trái**. Nói cách khác: nhìn từ phía đầu mũi tên $n$ xuống, biên đi ngược chiều kim đồng hồ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức Stokes">
+
+Cho $S$ là mặt định hướng, trơn từng mảnh, có biên $\partial S$ là đường cong kín trơn từng khúc, định hướng phù hợp với $S$. Nếu $F = (P, Q, R)$ có các đạo hàm riêng cấp một liên tục trên một tập mở chứa $S$, thì
+
+$$
+\oint_{\partial S} P\,dx + Q\,dy + R\,dz = \iint_S (R_y - Q_z)\,dy\,dz + (P_z - R_x)\,dz\,dx + (Q_x - P_y)\,dx\,dy ,
+$$
+
+tức $\displaystyle\oint_{\partial S} F\cdot d\vec r = \iint_S \operatorname{rot}F\cdot n\,dS$.
+
+</DinhLy>
+
+*Chứng minh cho mặt là đồ thị.* Giả sử $S: z = g(x, y)$, $(x, y) \in D$, $g$ thuộc lớp $C^2$, hướng lên trên, và $D$ thoả công thức Green với biên dương $\partial D$ tham số hoá bởi $(x(t), y(t))$, $t \in [a; b]$. Khi đó $\partial S$ được tham số hoá bởi $\big(x(t), y(t), g(x(t), y(t))\big)$, đúng hướng phù hợp. Xét riêng số hạng $P$ (hai số hạng kia tương tự).
+
+Vế trái: trên $\partial S$, $z$ là hàm của $(x, y)$ nên
+$$
+\oint_{\partial S} P\,dx = \oint_{\partial D} P\big(x, y, g(x, y)\big)\,dx .
+$$
+Áp Green cho cặp $\big(\tilde P, 0\big)$ với $\tilde P(x, y) = P(x, y, g(x, y))$: $\oint_{\partial D}\tilde P\,dx = -\iint_D \tilde P_y\,dx\,dy = -\iint_D (P_y + P_z g_y)\,dx\,dy$ (quy tắc dây chuyền).
+
+Vế phải: phần chứa $P$ của $\operatorname{rot}F$ là $(0, P_z, -P_y)$. Theo cách tính thông lượng qua đồ thị hướng lên, $\iint_S (0, P_z, -P_y)\cdot n\,dS = \iint_D \big(0\cdot(-g_x) + P_z\cdot(-g_y) - P_y\big)\,dx\,dy = -\iint_D (P_y + P_z g_y)\,dx\,dy$. Hai vế bằng nhau. $\square$
+
+Mặt tổng quát được chia thành hữu hạn mảnh, mỗi mảnh là đồ thị theo một trong ba trục; các cạnh chung bị đi hai lần ngược chiều nên triệt tiêu. Khi $S$ là miền phẳng trong $Oxy$ với $n = \vec k$, công thức Stokes trở thành công thức Green.
+
+<HeQua tieu_de="thông lượng của rot chỉ phụ thuộc biên">
+
+Nếu $S_1$, $S_2$ là hai mặt định hướng có cùng biên $C$ (với cùng hướng phù hợp) và $F$ thuộc lớp $C^1$ trên một tập mở chứa cả hai, thì $\iint_{S_1}\operatorname{rot}F\cdot n\,dS = \iint_{S_2}\operatorname{rot}F\cdot n\,dS = \oint_C F\cdot d\vec r$. Đặc biệt thông lượng của rot qua một **mặt kín** bằng $0$ (phù hợp với Gauss: $\operatorname{div}\operatorname{rot}F = 0$).
+
+</HeQua>
+
+<HeQua tieu_de="trường thế trong không gian">
+
+Cho $F$ thuộc lớp $C^1$ trên tập mở $D \subset \mathbb R^3$ **đơn liên** (mọi đường cong kín trong $D$ là biên của một mặt nằm trong $D$; ví dụ $\mathbb R^3$, quả cầu, hình hộp). Khi đó $F$ là trường thế trên $D$ khi và chỉ khi $\operatorname{rot}F = 0$ trên $D$.
+
+</HeQua>
+
+*Lý do.* Chiều thuận đã có ở bài Trường vectơ. Chiều ngược: với mọi đường cong kín $C$ trong $D$, chọn mặt $S \subset D$ có biên $C$; theo Stokes $\oint_C F\cdot d\vec r = \iint_S 0 = 0$, rồi lập luận như trong mặt phẳng để dựng hàm thế. $\square$
+
+### Bảng tóm tắt
+
+| Định lý | Vế "bên trong" | Vế "trên biên" |
+|---|---|---|
+| Newton–Leibniz | $\int_a^b f'(x)\,dx$ | $f(b) - f(a)$ |
+| Cơ bản của tích phân đường | $\int_C \nabla\varphi\cdot d\vec r$ | $\varphi(B) - \varphi(A)$ |
+| Green (lưu số) | $\iint_D (Q_x - P_y)\,dA$ | $\oint_{\partial D} P\,dx + Q\,dy$ |
+| Green (thông lượng) | $\iint_D \operatorname{div}F\,dA$ | $\oint_{\partial D} F\cdot n\,ds$ |
+| Stokes | $\iint_S \operatorname{rot}F\cdot n\,dS$ | $\oint_{\partial S} F\cdot d\vec r$ |
+| Gauss–Ostrogradski | $\iiint_V \operatorname{div}F\,dV$ | $\oiint_{\partial V} F\cdot n\,dS$ |
+
+## Ví dụ
+
+<ViDu tieu_de="Gauss trên quả cầu">
+
+Tính thông lượng của $F = (x^3, y^3, z^3)$ ra ngoài mặt cầu $x^2 + y^2 + z^2 = a^2$.
+
+**Lời giải.** $F$ là đa thức, mặt cầu là biên của quả cầu $V$. $\operatorname{div}F = 3(x^2 + y^2 + z^2)$. Toạ độ cầu ($x^2 + y^2 + z^2 = \rho^2$, $dV = \rho^2\sin\theta\,d\rho\,d\theta\,d\varphi$):
+
+$$
+\oiint_S F\cdot n\,dS = \int_0^{2\pi}\!\!\int_0^\pi\!\!\int_0^a 3\rho^2\cdot\rho^2\sin\theta\,d\rho\,d\theta\,d\varphi = 3\cdot\frac{a^5}{5}\cdot 2\cdot 2\pi = \frac{12\pi a^5}{5} .
+$$
+
+Tính trực tiếp phải lấy $\iint (x^4 + y^4 + z^4)/a\,dS$ trên mặt cầu, dài hơn nhiều.
+
+</ViDu>
+
+<ViDu tieu_de="Gauss trên khối trụ">
+
+Tính thông lượng ra ngoài của $F = (x, y, z^2)$ qua biên khối trụ $x^2 + y^2 \le 1$, $0 \le z \le 2$ (gồm mặt xung quanh, đáy dưới, đáy trên).
+
+**Lời giải.** $\operatorname{div}F = 1 + 1 + 2z$. Theo Gauss:
+
+$$
+\iiint_V (2 + 2z)\,dV = \iint_{x^2 + y^2 \le 1}\left(\int_0^2 (2 + 2z)\,dz\right)dx\,dy = \pi\cdot(4 + 4) = 8\pi .
+$$
+
+Kiểm từng mặt: xung quanh $n = (x, y, 0)$, $F\cdot n = 1$, diện tích $4\pi$; đáy trên $z = 2$, $n = \vec k$, $F\cdot n = 4$, diện tích $\pi$, cho $4\pi$; đáy dưới $z = 0$, $n = -\vec k$, $F\cdot n = -z^2 = 0$. Tổng $8\pi$.
+
+</ViDu>
+
+<ViDu tieu_de="mặt hở: đóng lại bằng một đĩa">
+
+Tính thông lượng của $F = (x, y, z)$ qua mặt paraboloid $S: z = 1 - x^2 - y^2$, $z \ge 0$, hướng lên trên.
+
+**Lời giải.** Đóng $S$ bằng đĩa $S'$: $z = 0$, $x^2 + y^2 \le 1$, hướng **xuống** (ra ngoài khối $V$ nằm dưới paraboloid). Trên $S'$: $F\cdot n = -z = 0$, nên thông lượng qua $S'$ bằng $0$. Theo Gauss, $\oiint_{S\cup S'} = \iiint_V 3\,dV = 3\operatorname{vol}(V)$, với
+
+$$
+\operatorname{vol}(V) = \iint_{r \le 1}(1 - r^2)\,dx\,dy = 2\pi\left(\frac12 - \frac14\right) = \frac\pi2 .
+$$
+
+Vậy thông lượng qua $S$ bằng $\tfrac{3\pi}{2} - 0 = \tfrac{3\pi}{2}$, trùng kết quả tính trực tiếp ở bài Tích phân mặt.
+
+</ViDu>
+
+<ViDu tieu_de="Stokes trên một tam giác">
+
+Tính $\displaystyle\oint_C y\,dx + z\,dy + x\,dz$ với $C$ là biên tam giác $A(1, 0, 0) \to B(0, 1, 0) \to C(0, 0, 1) \to A$.
+
+**Lời giải.** $F = (y, z, x)$, $\operatorname{rot}F = (R_y - Q_z, P_z - R_x, Q_x - P_y) = (0 - 1, 0 - 1, 0 - 1) = (-1, -1, -1)$. Mặt $S$ là tam giác nằm trên mặt phẳng $x + y + z = 1$; nhìn từ trên xuống, $A \to B \to C$ đi ngược chiều kim đồng hồ nên $n = \tfrac{1}{\sqrt3}(1, 1, 1)$ (hướng lên). Diện tích tam giác là $\tfrac{\sqrt3}{2}$ (bài Tích phân mặt). Theo Stokes:
+
+$$
+\oint_C F\cdot d\vec r = \iint_S (-1, -1, -1)\cdot\frac{(1, 1, 1)}{\sqrt3}\,dS = -\sqrt3\cdot\frac{\sqrt3}{2} = -\frac32 .
+$$
+
+Kiểm trực tiếp: trên $AB$, $\vec r = (1 - t, t, 0)$, $F\cdot\vec r\,' = (t, 0, 1 - t)\cdot(-1, 1, 0) = -t$, cho $-\tfrac12$; do tính đối xứng vòng của $F$ và tam giác, hai cạnh còn lại cũng cho $-\tfrac12$ mỗi cạnh. Tổng $-\tfrac32$.
+
+</ViDu>
+
+<ViDu tieu_de="cùng biên, cùng thông lượng của rot">
+
+Cho $F = (-y, x, xyz)$. Tính thông lượng của $\operatorname{rot}F$ qua nửa trên mặt cầu đơn vị, hướng ra ngoài.
+
+**Lời giải.** $\operatorname{rot}F = (xz - 0,\ 0 - yz,\ 1 + 1) = (xz, -yz, 2)$. Biên của nửa mặt cầu là đường xích đạo $x^2 + y^2 = 1$, $z = 0$, hướng phù hợp là ngược chiều kim đồng hồ nhìn từ trên. Theo Stokes, thông lượng bằng $\oint (-y\,dx + x\,dy + xyz\,dz)$ trên xích đạo; ở đó $z = 0$, $dz = 0$, còn lại $\oint -y\,dx + x\,dy = 2\pi$.
+
+Cách thứ ba: thay nửa mặt cầu bằng đĩa phẳng $z = 0$, $n = \vec k$ (cùng biên): $\iint \operatorname{rot}F\cdot\vec k\,dS = \iint 2\,dS = 2\pi$. Khớp.
+
+</ViDu>
+
+<ViDu tieu_de="định luật Gauss: khoét bỏ điểm kỳ dị">
+
+Cho $E = \dfrac{\vec r}{r^3}$ với $\vec r = (x, y, z)$, $r = \lvert\vec r\rvert$ (trường Coulomb của một điện tích điểm). Tính thông lượng ra ngoài của $E$ qua một mặt kín trơn $S$ bất kỳ bao gốc $O$.
+
+**Lời giải.** Theo bài tập 8 bài Trường vectơ, $\operatorname{div}E = 0$ khi $r \ne 0$, nhưng $E$ không xác định tại $O$ nên không áp Gauss trực tiếp cho khối bao bởi $S$. Chọn quả cầu nhỏ $B_\varepsilon$ tâm $O$ nằm trong $S$; gọi $V$ là khối nằm giữa $S$ và mặt cầu $\partial B_\varepsilon$. Trên $V$, $E$ thuộc lớp $C^1$, nên
+
+$$
+\oiint_S E\cdot n\,dS - \oiint_{\partial B_\varepsilon\,(\text{hướng ra xa } O)} E\cdot n\,dS = \iiint_V 0\,dV = 0 .
+$$
+
+Trên mặt cầu bán kính $\varepsilon$: $n = \vec r/\varepsilon$, $E\cdot n = \dfrac{\varepsilon^2}{\varepsilon^4} = \dfrac{1}{\varepsilon^2}$, nên thông lượng $= \dfrac{1}{\varepsilon^2}\cdot 4\pi\varepsilon^2 = 4\pi$. Vậy thông lượng qua $S$ bằng $4\pi$ với **mọi** mặt kín bao gốc, và bằng $0$ với mặt kín không bao gốc.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Dùng công thức Gauss–Ostrogradski tính thông lượng của $F = (x, y, z)$ ra ngoài biên hình lập phương $[0; 1]^3$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{div}F = 1 + 1 + 1 = 3$, $F$ là đa thức.
+
+**Bước 2.** Thông lượng $= \iiint_{[0;1]^3} 3\,dV = 3$.
+
+**Kiểm lại.** Ba mặt $x = 1$, $y = 1$, $z = 1$ mỗi mặt cho $F\cdot n = 1$ trên diện tích $1$; ba mặt qua gốc cho $F\cdot n = 0$. Tổng $3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $S$ là mặt định hướng có biên $\partial S$ định hướng phù hợp, $F$ thuộc lớp $C^1$. Theo công thức Stokes, $\oint_{\partial S} F\cdot d\vec r$ bằng
+
+<TracNghiem lua_chon={["∬_S rot F · n dS", "∭ div F dV", "∬_S F · n dS", "∬_S div F dS"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Stokes nối lưu số dọc biên của một mặt với thông lượng của **rot** qua mặt đó.
+
+**Bước 2.** $\iiint\operatorname{div}F$ thuộc công thức Gauss (cần một khối, không phải một mặt có biên); $\iint F\cdot n$ là thông lượng của chính $F$; $\iint\operatorname{div}F\,dS$ không xuất hiện trong định lý nào.
+
+Kết luận: chọn $\iint_S\operatorname{rot}F\cdot n\,dS$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tính thông lượng của $F = (x + y^2,\ y + z^2,\ z + x^2)$ ra ngoài mặt cầu $x^2 + y^2 + z^2 = 4$.
+
+<DapSo gia_tri="32*pi" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{div}F = 1 + 1 + 1 = 3$ (các số hạng $y^2$, $z^2$, $x^2$ không chứa biến được lấy đạo hàm).
+
+**Bước 2.** Theo Gauss, thông lượng $= 3\cdot\operatorname{vol}(B_2) = 3\cdot\tfrac43\pi\cdot 8 = 32\pi$.
+
+**Kiểm phần bậc hai.** Thông lượng của $(y^2, z^2, x^2)$ qua mặt cầu bằng $0$ (div bằng $0$); phần $(x, y, z)$ cho $4\pi a^3 = 32\pi$ như ví dụ ở bài Tích phân mặt.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dùng công thức Stokes tính $\displaystyle\oint_C -y\,dx + x\,dy + z^2\,dz$ với $C$ là đường tròn $x^2 + y^2 = 9$, $z = 1$, ngược chiều kim đồng hồ khi nhìn từ phía $z$ dương.
+
+<DapSo gia_tri="18*pi" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{rot}F = (R_y - Q_z, P_z - R_x, Q_x - P_y) = (0, 0, 2)$.
+
+**Bước 2.** Chọn $S$ là đĩa $x^2 + y^2 \le 9$, $z = 1$, pháp tuyến $\vec k$ (phù hợp với hướng của $C$).
+
+**Bước 3.** $\oint_C = \iint_S 2\,dS = 2\cdot 9\pi = 18\pi$.
+
+**Kiểm trực tiếp.** $x = 3\cos t$, $y = 3\sin t$, $z = 1$: $-y\,dx + x\,dy = 9\,dt$, $z^2\,dz = 0$; tích phân $= 18\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tính thông lượng của $F = (x^3, y^3, z)$ ra ngoài biên khối trụ $x^2 + y^2 \le 1$, $0 \le z \le 1$.
+
+<DapSo gia_tri="5*pi/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\operatorname{div}F = 3x^2 + 3y^2 + 1$.
+
+**Bước 2. Toạ độ trụ.** $\displaystyle\iiint_V (3r^2 + 1)\,dV = \int_0^{2\pi}\!\!\int_0^1\!\!\int_0^1 (3r^2 + 1)\,r\,dz\,dr\,d\varphi = 2\pi\left(\frac34 + \frac12\right) = \frac{5\pi}{2}$.
+
+**Kiểm từng mặt.** Đáy trên $z = 1$: $F\cdot\vec k = 1$, diện tích $\pi$, cho $\pi$. Đáy dưới $z = 0$: $F\cdot(-\vec k) = 0$. Mặt xung quanh, $n = (\cos\varphi, \sin\varphi, 0)$: $F\cdot n = \cos^4\varphi + \sin^4\varphi$, $dS = d\varphi\,dz$, tích phân $= \int_0^{2\pi}(\cos^4\varphi + \sin^4\varphi)\,d\varphi = \tfrac{3\pi}{2}$. Tổng $\pi + \tfrac{3\pi}{2} = \tfrac{5\pi}{2}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính thông lượng của $F = (y, x, z)$ qua nửa trên mặt cầu đơn vị $x^2 + y^2 + z^2 = 1$, $z \ge 0$, hướng ra ngoài, bằng cách đóng mặt.
+
+<DapSo gia_tri="2*pi/3" />
+
+<LoiGiai>
+
+**Bước 1. Đóng mặt.** Thêm đĩa $S'$: $z = 0$, $x^2 + y^2 \le 1$, hướng xuống. $S\cup S'$ bao nửa quả cầu $V$, định hướng ra ngoài.
+
+**Bước 2. Gauss.** $\operatorname{div}F = 0 + 0 + 1 = 1$, nên $\oiint_{S\cup S'} = \operatorname{vol}(V) = \tfrac{2\pi}{3}$.
+
+**Bước 3. Thông lượng qua đĩa.** Trên $S'$: $n = -\vec k$, $F\cdot n = -z = 0$. Vậy thông lượng qua $S$ bằng $\tfrac{2\pi}{3}$.
+
+**Kiểm trực tiếp.** $n = (x, y, z)$, $F\cdot n = 2xy + z^2$. $\iint 2xy\,dS = 0$ do đối xứng ($x \to -x$). $\iint z^2\,dS = \int_0^{2\pi}\!\int_0^{\pi/2}\cos^2\theta\sin\theta\,d\theta\,d\varphi = 2\pi\cdot\tfrac13$. Khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\oint_C -y^2\,dx + x\,dy + z^2\,dz$ với $C$ là giao tuyến của mặt phẳng $y + z = 2$ và mặt trụ $x^2 + y^2 = 1$, ngược chiều kim đồng hồ khi nhìn từ trên xuống.
+
+<DapSo gia_tri="pi" />
+
+<LoiGiai>
+
+**Bước 1. Rot.** $P = -y^2$, $Q = x$, $R = z^2$: $\operatorname{rot}F = (0 - 0,\ 0 - 0,\ 1 + 2y) = (0, 0, 1 + 2y)$.
+
+**Bước 2. Chọn mặt.** $S$ là phần mặt phẳng $z = 2 - y$ nằm trong mặt trụ, hướng lên (phù hợp với hướng của $C$). Hình chiếu $D: x^2 + y^2 \le 1$. Theo công thức cho đồ thị: $\operatorname{rot}F\cdot(-g_x, -g_y, 1) = 1 + 2y$.
+
+**Bước 3.** $\displaystyle\oint_C = \iint_D (1 + 2y)\,dx\,dy = \pi + 0 = \pi$ ($\iint_D y = 0$ do đối xứng).
+
+**Kiểm trực tiếp.** $x = \cos t$, $y = \sin t$, $z = 2 - \sin t$, $t: 0 \to 2\pi$. $-y^2\,dx = \sin^3 t\,dt$ (tích phân bằng $0$ trên một chu kỳ); $x\,dy = \cos^2 t\,dt$ (tích phân bằng $\pi$); $z^2\,dz$ là vi phân của $z^3/3$, tích phân trên đường kín bằng $0$. Tổng $\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $E = \dfrac{(x, y, z)}{(x^2 + y^2 + z^2)^{3/2}}$. Tính thông lượng ra ngoài của $E$ qua mặt elipxoit $\dfrac{x^2}{4} + \dfrac{y^2}{9} + z^2 = 1$.
+
+<DapSo gia_tri="4*pi" />
+
+<LoiGiai>
+
+**Bước 1. Div.** Theo bài tập 8 bài Trường vectơ ($n = -3$), $\operatorname{div}E = 0$ tại mọi điểm khác gốc.
+
+**Bước 2. Không áp Gauss trực tiếp được.** Elipxoit bao gốc, mà $E$ không xác định (và không bị chặn) tại gốc; nếu "áp Gauss" ta sẽ được $0$, sai.
+
+**Bước 3. Khoét quả cầu nhỏ.** Chọn $\varepsilon < 1$ (khi đó quả cầu $B_\varepsilon$ nằm trong elipxoit, vì bán trục nhỏ nhất bằng $1$). Trên khối $V$ giữa elipxoit $S$ và mặt cầu $\partial B_\varepsilon$, $E$ thuộc lớp $C^1$; biên ngoài của $V$ gồm $S$ (hướng ra ngoài) và $\partial B_\varepsilon$ hướng **về phía gốc**. Gauss cho:
+
+$$
+\oiint_S E\cdot n\,dS - \oiint_{\partial B_\varepsilon} E\cdot\frac{\vec r}{\varepsilon}\,dS = 0 .
+$$
+
+**Bước 4.** Trên $\partial B_\varepsilon$: $E\cdot\dfrac{\vec r}{\varepsilon} = \dfrac{1}{\varepsilon^2}$, nên tích phân thứ hai bằng $4\pi$.
+
+**Kết luận.** Thông lượng qua elipxoit bằng $4\pi$, không phụ thuộc hình dạng hay kích thước của mặt kín, chỉ cần nó bao gốc. Trong vật lý đây là định luật Gauss: điện thông qua một mặt kín tỉ lệ với điện tích nằm bên trong.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="áp Gauss cho mặt hở">
+
+Công thức Gauss–Ostrogradski chỉ dùng cho mặt **kín** bao một khối. Với mặt hở (nửa mặt cầu, mặt paraboloid, mặt nón không có đáy) phải đóng mặt bằng một mảnh phụ rồi trừ đi thông lượng qua mảnh đó.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện trường khả vi liên tục trong cả khối">
+
+Với $E = \vec r/r^3$, "div bằng $0$ nên thông lượng bằng $0$" là sai khi mặt bao gốc. Kiểm điểm kỳ dị trước khi dùng Gauss hay Stokes, như với công thức Green.
+
+</SaiLam>
+
+<SaiLam tieu_de="hướng biên không phù hợp với pháp tuyến trong Stokes">
+
+Hướng của $\partial S$ và pháp tuyến $n$ phải liên hệ theo quy tắc bàn tay phải. Chọn $n$ hướng lên mà biên lại đi cùng chiều kim đồng hồ (nhìn từ trên) thì kết quả sai dấu.
+
+</SaiLam>
+
+<SaiLam tieu_de="đóng mặt mà quên hướng ra ngoài của mảnh phụ">
+
+Khi đóng một mặt hở bằng đĩa đáy, đĩa phải lấy pháp tuyến hướng **ra ngoài** khối (thường là hướng xuống), và kết quả cuối là $\iiint\operatorname{div}F$ **trừ** thông lượng qua đĩa theo hướng đó.
+
+</SaiLam>
