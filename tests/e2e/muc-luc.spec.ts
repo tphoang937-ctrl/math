@@ -75,6 +75,13 @@ test.describe('máy tính để bàn (1280px)', () => {
     await expect(page.locator('h2#sai-lam-thuong-gap')).toBeInViewport();
     await page.goto(`${BAI}#nguon-tham-khao`);
     await expect(page.locator('h2#nguon-tham-khao')).toBeInViewport();
+    // mở liên kết sâu: nhảy thẳng tới mục (không cuộn mượt cả trang), đầu mục ngay dưới đầu trang
+    await page.goto('about:blank');
+    await page.goto(`${BAI}#bai-tap`);
+    await page.waitForTimeout(150);
+    const top = (await page.locator('#bai-tap').boundingBox())!.y;
+    expect(top).toBeGreaterThanOrEqual(await dayThanhDinh(page));
+    expect(top).toBeLessThan((await dayThanhDinh(page)) + 60);
   });
 
   test('tô sáng đổi theo vị trí cuộn', async ({ page }) => {
