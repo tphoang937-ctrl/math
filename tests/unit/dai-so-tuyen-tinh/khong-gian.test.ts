@@ -95,3 +95,21 @@ describe('cơ sở và số chiều', () => {
     ]);
   });
 });
+
+describe('viết tổ hợp tuyến tính dạng LaTeX', () => {
+  it('bỏ hệ số 0, hệ số 1 và −1 không ghi số, số âm dùng dấu trừ', async () => {
+    const { toHopTex } = await import('../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/khong-gian');
+    expect(toHopTex([ps(-1), ps(-1), ps(1)], ['v_1', 'v_2', 'v_3'])).toBe('-v_1 - v_2 + v_3');
+    expect(toHopTex([ps(2), ps(0), ps(-3, 2)], ['a', 'b', 'c'])).toBe('2a - \\frac{3}{2}c');
+    expect(toHopTex([ps(0), ps(0)], ['a', 'b'])).toBe('0');
+  });
+});
+
+describe('quy bộ hệ số về số nguyên', () => {
+  it('nhân bội chung nhỏ nhất của mẫu, chia ước chung lớn nhất của tử', async () => {
+    const { heSoNguyen } = await import('../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/khong-gian');
+    expect(so(heSoNguyen([ps(-1, 2), ps(-1, 2), ps(1)]))).toEqual([-1, -1, 2]);
+    expect(so(heSoNguyen([ps(2, 3), ps(4, 9), ps(0)]))).toEqual([3, 2, 0]);
+    expect(so(heSoNguyen([ps(4), ps(-6)]))).toEqual([2, -3]);
+  });
+});

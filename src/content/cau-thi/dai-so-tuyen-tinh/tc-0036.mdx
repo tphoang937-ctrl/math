@@ -1,0 +1,38 @@
+---
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-008
+thu_tu: 3
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2019-2020
+---
+
+Cho hệ phương trình tuyến tính
+
+$$
+\begin{cases} x_1 - 2x_2 + x_3 = 1 \\ 2x_1 - 3x_2 + 3x_3 = b \\ 3x_1 - 2x_2 + ax_3 = -9 \end{cases} \tag{1}
+$$
+
+b) Tìm $a$ và $b$ để hệ (1) có nghiệm.
+
+<LoiGiai>
+
+**Bước 1.** Khử ma trận bổ sung với $a, b$ tổng quát:
+
+$$
+\left(\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\ 2 & -3 & 3 & b \\ 3 & -2 & a & -9 \end{array}\right)
+\xrightarrow[h_3 - 3h_1]{h_2 - 2h_1}
+\left(\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\ 0 & 1 & 1 & b - 2 \\ 0 & 4 & a - 3 & -12 \end{array}\right)
+\xrightarrow{h_3 - 4h_2}
+\left(\begin{array}{ccc|c} 1 & -2 & 1 & 1 \\ 0 & 1 & 1 & b - 2 \\ 0 & 0 & a - 7 & -4b - 4 \end{array}\right).
+$$
+
+(Phần tử cuối: $-12 - 4(b - 2) = -4b - 4$.)
+
+**Bước 2 ($a \ne 7$).** Hạng ma trận hệ số bằng hạng ma trận bổ sung bằng $3$: hệ có nghiệm duy nhất, với mọi $b$.
+
+**Bước 3 ($a = 7$).** Hàng cuối thành $(0 \ 0 \ 0 \mid -4b - 4)$. Hệ có nghiệm $\iff -4b - 4 = 0 \iff b = -1$ (khi đó hạng cả hai ma trận bằng $2$, vô số nghiệm, như ở ý a). Nếu $a = 7$, $b \ne -1$ thì hạng ma trận hệ số là $2$, hạng ma trận bổ sung là $3$: vô nghiệm.
+
+**Kết luận.** Hệ (1) có nghiệm khi và chỉ khi $a \ne 7$ (với $b$ tuỳ ý), hoặc $a = 7$ và $b = -1$.
+
+</LoiGiai>

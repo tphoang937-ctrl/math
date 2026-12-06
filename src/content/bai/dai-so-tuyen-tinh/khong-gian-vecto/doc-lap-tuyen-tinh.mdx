@@ -1,0 +1,427 @@
+---
+mo_ta: Tổ hợp tuyến tính, không gian con sinh bởi một hệ, hệ sinh; độc lập và phụ thuộc tuyến tính, tiêu chuẩn "một vectơ là tổ hợp của các vectơ còn lại", kiểm tra bằng hạng và định thức.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 3, mục 3.1.2 (độc lập và phụ thuộc tuyến tính) và 3.2.2 (không gian con sinh bởi một hệ véc-tơ)"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 3, §3.4–3.5 (independence, basis and dimension)"
+cap_nhat: 2026-12-06
+---
+
+import ToHopTuyenTinh from '../../../../components/tuong-tac/dai-so-tuyen-tinh/ToHopTuyenTinh.astro';
+import KhongGianSinh3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhongGianSinh3D.astro';
+
+## Trực giác
+
+Có trong tay vài vectơ $v_1, \ldots, v_k$, ta "pha trộn" chúng: nhân mỗi vectơ với một hệ số rồi cộng lại, được $c_1v_1 + \cdots + c_kv_k$. Đó là một **tổ hợp tuyến tính**. Hai câu hỏi tự nhiên:
+
+1. **Với tới đâu?** Tập mọi tổ hợp có thể tạo ra gọi là **không gian sinh** bởi hệ. Hai vectơ không cùng phương trong mặt phẳng với tới mọi điểm; hai vectơ cùng phương chỉ với tới một đường thẳng.
+2. **Có vectơ nào thừa không?** Nếu một vectơ đã là tổ hợp của các vectơ còn lại thì bỏ nó đi, không gian sinh không đổi. Hệ như vậy gọi là **phụ thuộc tuyến tính**. Hệ không có vectơ thừa nào là **độc lập tuyến tính**.
+
+Trong dữ liệu, mỗi cột của bảng là một vectơ đặc trưng. Nếu cột "tổng điểm" bằng đúng tổng ba cột điểm thành phần thì các cột phụ thuộc tuyến tính: cột tổng không mang thêm thông tin nào. Trong hồi quy tuyến tính, tình huống này (gọi là **đa cộng tuyến**) làm hệ số hồi quy không còn xác định duy nhất; ta sẽ gặp lại ở bài Bình phương tối thiểu.
+
+## Minh hoạ tương tác
+
+Chỉnh $a$, $b$ để tổ hợp $a u + b v$ chạm điểm đích $w$, rồi bấm nút để máy tìm hệ số chính xác. Sau đó kéo $v$ về cùng phương với $u$: mọi tổ hợp chỉ còn nằm trên một đường thẳng, và $w$ ngoài đường đó không thể với tới.
+
+<ToHopTuyenTinh u={[2, 1]} v={[-1, 1.5]} w={[3, 4]} />
+
+Trong $\mathbb{R}^3$, nạp lần lượt ba hệ mẫu. Ba vectơ đồng phẳng thì không gian sinh chỉ là một mặt phẳng và minh hoạ chỉ ra một quan hệ cụ thể giữa chúng; sửa một toạ độ của $v_3$ cho nó "nhô" ra khỏi mặt phẳng là hệ thành độc lập và sinh ra cả $\mathbb{R}^3$.
+
+<KhongGianSinh3D he={[[2, 0, 1], [0, 2, 1], [1, 1, 1]]} />
+
+## Định nghĩa
+
+Trong cả bài, $V$ là một không gian vectơ trên $\mathbb{K}$ và $S = \{v_1, \ldots, v_k\}$ là một hệ hữu hạn vectơ của $V$ (cho phép lặp lại).
+
+<DinhNghia tieu_de="tổ hợp tuyến tính, không gian sinh, hệ sinh">
+
+1. Vectơ $v = c_1v_1 + c_2v_2 + \cdots + c_kv_k$ với $c_i \in \mathbb{K}$ gọi là một **tổ hợp tuyến tính** của hệ $S$; ta nói $v$ **biểu diễn tuyến tính** được qua $S$.
+2. Tập mọi tổ hợp tuyến tính của $S$ ký hiệu $\operatorname{span} S$ hay $\langle v_1, \ldots, v_k \rangle$, gọi là **không gian con sinh bởi** $S$. Quy ước $\operatorname{span} \varnothing = \{0\}$.
+3. Nếu $\operatorname{span} S = V$ thì $S$ gọi là một **hệ sinh** của $V$ ($S$ sinh ra $V$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="span là không gian con nhỏ nhất chứa hệ">
+
+$\operatorname{span} S$ là một không gian con của $V$, chứa mọi $v_i$, và nằm trong mọi không gian con chứa $S$.
+
+</DinhLy>
+
+*Chứng minh.* $0 = 0v_1 + \cdots + 0v_k \in \operatorname{span} S$. Nếu $x = \sum c_iv_i$ và $y = \sum d_iv_i$ thì $kx + ly = \sum (kc_i + ld_i)v_i \in \operatorname{span} S$. Mỗi $v_j$ là tổ hợp với $c_j = 1$, các hệ số khác bằng $0$. Một không gian con $W$ chứa mọi $v_i$ thì đóng với phép nhân số và phép cộng, nên chứa mọi tổng $\sum c_iv_i$. $\square$
+
+<DinhNghia tieu_de="độc lập và phụ thuộc tuyến tính">
+
+Hệ $S = \{v_1, \ldots, v_k\}$ gọi là **phụ thuộc tuyến tính** nếu có các số $c_1, \ldots, c_k$ **không đồng thời bằng 0** sao cho
+
+$$
+c_1v_1 + c_2v_2 + \cdots + c_kv_k = 0.
+$$
+
+Ngược lại, $S$ gọi là **độc lập tuyến tính**: đẳng thức $c_1v_1 + \cdots + c_kv_k = 0$ kéo theo $c_1 = c_2 = \cdots = c_k = 0$.
+
+</DinhNghia>
+
+Nói cách khác: $S$ độc lập khi và chỉ khi tổ hợp **tầm thường** (mọi hệ số bằng $0$) là cách **duy nhất** để được vectơ $0$.
+
+<DinhLy tieu_de="tiêu chuẩn phụ thuộc tuyến tính">
+
+Hệ $S = \{v_1, \ldots, v_k\}$ với $k \ge 2$ phụ thuộc tuyến tính khi và chỉ khi **có ít nhất một** vectơ $v_i$ là tổ hợp tuyến tính của các vectơ còn lại trong $S$.
+
+</DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) Có $c_1v_1 + \cdots + c_kv_k = 0$ với một $c_i \ne 0$. Chuyển các số hạng khác sang vế phải rồi chia cho $c_i$:
+
+$$
+v_i = -\frac{c_1}{c_i}v_1 - \cdots - \frac{c_{i-1}}{c_i}v_{i-1} - \frac{c_{i+1}}{c_i}v_{i+1} - \cdots - \frac{c_k}{c_i}v_k.
+$$
+
+($\Leftarrow$) Nếu $v_i = \sum_{j \ne i} d_jv_j$ thì $\sum_{j \ne i} d_jv_j + (-1)v_i = 0$ là một tổ hợp bằng $0$ có hệ số của $v_i$ là $-1 \ne 0$, nên $S$ phụ thuộc. $\square$
+
+<TinhChat tieu_de="các trường hợp nhỏ và hệ con">
+
+1. Hệ chứa vectơ $0$ thì phụ thuộc ($1 \cdot 0 = 0$ là tổ hợp không tầm thường).
+2. Hệ một vectơ $\{u\}$ độc lập $\iff u \ne 0$. Hệ hai vectơ $\{u, v\}$ phụ thuộc $\iff$ một vectơ là bội của vectơ kia (cùng phương).
+3. Thêm vectơ vào một hệ phụ thuộc thì vẫn phụ thuộc; bỏ bớt vectơ khỏi một hệ độc lập thì vẫn độc lập.
+4. Nếu $S$ độc lập và $S \cup \{v\}$ phụ thuộc thì $v \in \operatorname{span} S$.
+5. Nếu $v \in \operatorname{span} S$ thì $\operatorname{span}(S \cup \{v\}) = \operatorname{span} S$ (bỏ vectơ thừa không làm hẹp không gian sinh).
+
+</TinhChat>
+
+*Chứng minh (4).* Có $c_1v_1 + \cdots + c_kv_k + cv = 0$ với các hệ số không đồng thời bằng $0$. Nếu $c = 0$ thì $\sum c_iv_i = 0$ với các $c_i$ không đồng thời bằng $0$, trái với $S$ độc lập. Vậy $c \ne 0$ và $v = -\sum (c_i/c)v_i$. $\square$
+
+### Kiểm tra trong $\mathbb{K}^n$ bằng hạng
+
+Xếp các vectơ $v_1, \ldots, v_k \in \mathbb{K}^n$ thành **các cột** của ma trận $A = (v_1 \ \cdots \ v_k)$ cỡ $n \times k$. Khi đó $c_1v_1 + \cdots + c_kv_k = Ac$ với $c = (c_1, \ldots, c_k)^T$, nên mọi câu hỏi về tổ hợp tuyến tính trở thành câu hỏi về hệ phương trình.
+
+<DinhLy tieu_de="độc lập tuyến tính và hạng">
+
+1. $b \in \operatorname{span}\{v_1, \ldots, v_k\} \iff$ hệ $Ac = b$ có nghiệm $\iff r(A) = r(A \mid b)$.
+2. $\{v_1, \ldots, v_k\}$ độc lập $\iff$ hệ thuần nhất $Ac = 0$ chỉ có nghiệm tầm thường $\iff r(A) = k$.
+3. Khi $k = n$: $n$ vectơ của $\mathbb{K}^n$ độc lập $\iff \det A \ne 0$.
+4. Khi $k > n$: hệ **luôn** phụ thuộc (hệ thuần nhất có nhiều ẩn hơn phương trình thì có nghiệm không tầm thường).
+
+</DinhLy>
+
+*Giải thích.* (1) là định lý Kronecker–Capelli. (2): hệ thuần nhất $k$ ẩn có nghiệm duy nhất khi và chỉ khi số ẩn tự do $k - r(A)$ bằng $0$. (3): với $A$ vuông, $r(A) = n \iff \det A \ne 0$. (4): $r(A) \le n < k$. Vì $r(A) = r(A^T)$, có thể xếp các vectơ thành **hàng** khi chỉ cần biết hạng; nhưng muốn tìm **hệ số** $c$ thì phải xếp thành cột.
+
+## Ví dụ
+
+<ViDu tieu_de="một vectơ có thuộc không gian sinh không">
+
+Cho $v_1 = (1, 2, 1)$, $v_2 = (2, 1, -1)$. Hỏi $b = (0, 3, 3)$ và $b' = (1, 1, 1)$ có thuộc $\operatorname{span}\{v_1, v_2\}$ không?
+
+**Bước 1.** Tìm $c_1, c_2$ với $c_1v_1 + c_2v_2 = b$, tức giải hệ có ma trận bổ sung $(v_1 \ v_2 \mid b)$:
+
+$$
+\left(\begin{array}{cc|c} 1 & 2 & 0 \\ 2 & 1 & 3 \\ 1 & -1 & 3 \end{array}\right)
+\xrightarrow[h_3 - h_1]{h_2 - 2h_1}
+\left(\begin{array}{cc|c} 1 & 2 & 0 \\ 0 & -3 & 3 \\ 0 & -3 & 3 \end{array}\right)
+\xrightarrow{h_3 - h_2}
+\left(\begin{array}{cc|c} 1 & 2 & 0 \\ 0 & -3 & 3 \\ 0 & 0 & 0 \end{array}\right).
+$$
+
+Hệ có nghiệm $c_2 = -1$, $c_1 = 2$: $b = 2v_1 - v_2$. Kiểm tra: $2(1, 2, 1) - (2, 1, -1) = (0, 3, 3)$.
+
+**Bước 2.** Với $b' = (1, 1, 1)$, cùng các phép biến đổi cho cột vế phải $(1, 1 - 2, 1 - 1) = (1, -1, 0)$, rồi $h_3 - h_2$: $0 - (-1) = 1$. Hàng cuối thành $(0 \ 0 \mid 1)$: hệ vô nghiệm, $b' \notin \operatorname{span}\{v_1, v_2\}$.
+
+Hình học: $\operatorname{span}\{v_1, v_2\}$ là một mặt phẳng qua gốc trong $\mathbb{R}^3$; $b$ nằm trên mặt phẳng đó, $b'$ thì không.
+
+</ViDu>
+
+<ViDu tieu_de="xét độc lập tuyến tính trong ℝ³">
+
+**a)** $v_1 = (1, 2, 1)$, $v_2 = (2, 1, -1)$, $v_3 = (1, -1, -2)$. Xếp thành cột và khử:
+
+$$
+\begin{pmatrix} 1 & 2 & 1 \\ 2 & 1 & -1 \\ 1 & -1 & -2 \end{pmatrix}
+\to
+\begin{pmatrix} 1 & 2 & 1 \\ 0 & -3 & -3 \\ 0 & -3 & -3 \end{pmatrix}
+\to
+\begin{pmatrix} 1 & 2 & 1 \\ 0 & -3 & -3 \\ 0 & 0 & 0 \end{pmatrix}.
+$$
+
+Hạng bằng $2 < 3$: hệ **phụ thuộc**. Tìm quan hệ: $c_3 = t$ tự do, $-3c_2 - 3c_3 = 0 \Rightarrow c_2 = -t$, $c_1 + 2c_2 + c_3 = 0 \Rightarrow c_1 = t$. Lấy $t = 1$: $v_1 - v_2 + v_3 = 0$, tức $v_3 = v_2 - v_1$.
+
+**b)** $v_1 = (1, 2, 1)$, $v_2 = (2, 1, -1)$, $u = (1, -1, 0)$. Ba vectơ trong $\mathbb{R}^3$ nên dùng định thức:
+
+$$
+\begin{vmatrix} 1 & 2 & 1 \\ 2 & 1 & -1 \\ 1 & -1 & 0 \end{vmatrix} = 1(0 - 1) - 2(0 + 1) + 1(-2 - 1) = -6 \ne 0,
+$$
+
+nên $\{v_1, v_2, u\}$ **độc lập**. (Định thức của ma trận và của ma trận chuyển vị bằng nhau, nên xếp hàng hay cột đều được.)
+
+</ViDu>
+
+<ViDu tieu_de="hệ đa thức">
+
+Trong $\mathbb{R}_2[x]$, xét $p_1 = 1 + x$, $p_2 = x + x^2$, $p_3 = 1 + x^2$ và $q_3 = 1 - x^2$.
+
+**a)** $c_1p_1 + c_2p_2 + c_3p_3 = (c_1 + c_3) + (c_1 + c_2)x + (c_2 + c_3)x^2 = 0$ khi và chỉ khi mọi hệ số bằng $0$:
+
+$$
+c_1 + c_3 = 0,\quad c_1 + c_2 = 0,\quad c_2 + c_3 = 0.
+$$
+
+Cộng ba phương trình: $2(c_1 + c_2 + c_3) = 0$; kết hợp với từng phương trình được $c_1 = c_2 = c_3 = 0$. Hệ $\{p_1, p_2, p_3\}$ độc lập.
+
+**b)** $p_1 - p_2 = 1 - x^2 = q_3$, nên $\{p_1, p_2, q_3\}$ phụ thuộc với quan hệ $p_1 - p_2 - q_3 = 0$.
+
+Mẹo: đồng nhất hệ số đưa câu hỏi về $\mathbb{R}^3$ với các vectơ hệ số $(1, 1, 0)$, $(0, 1, 1)$, $(1, 0, 1)$; bài Cơ sở và số chiều sẽ giải thích vì sao làm vậy luôn đúng.
+
+</ViDu>
+
+<ViDu tieu_de="tham số làm hệ thành phụ thuộc">
+
+Tìm $m$ để $\{(1, 1, m), (1, m, 1), (m, 1, 1)\}$ phụ thuộc tuyến tính trong $\mathbb{R}^3$.
+
+**Bước 1.** Ba vectơ trong $\mathbb{R}^3$: phụ thuộc $\iff \det = 0$. Cộng hai cột sau vào cột đầu, mỗi phần tử cột đầu thành $m + 2$:
+
+$$
+\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ m & 1 & 1 \end{vmatrix} = (m + 2)\begin{vmatrix} 1 & 1 & m \\ 1 & m & 1 \\ 1 & 1 & 1 \end{vmatrix} = -(m + 2)(m - 1)^2.
+$$
+
+(Phép tính chi tiết ở bài tập 8 của bài Tính chất định thức.)
+
+**Bước 2.** $\det = 0 \iff m = 1$ hoặc $m = -2$. Với $m = 1$ ba vectơ trùng nhau; với $m = -2$ tổng ba vectơ là $(0, 0, 0)$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm số độc lập tuyến tính">
+
+Trong không gian các hàm $\mathbb{R} \to \mathbb{R}$, chứng minh $\{\sin x, \cos x\}$ độc lập, còn $\{1, \sin^2 x, \cos^2 x\}$ phụ thuộc.
+
+**a)** Giả sử $a\sin x + b\cos x = 0$ **với mọi** $x$ (đẳng thức giữa hai hàm). Thay $x = 0$: $b = 0$. Thay $x = \tfrac{\pi}{2}$: $a = 0$. Vậy hệ độc lập.
+
+**b)** $1 \cdot 1 - 1 \cdot \sin^2 x - 1 \cdot \cos^2 x = 0$ với mọi $x$, hệ số $(1, -1, -1)$ không đồng thời bằng $0$: hệ phụ thuộc.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hệ nào sau đây **phụ thuộc** tuyến tính?
+
+<TracNghiem lua_chon={["{(1, 2), (2, 1)}", "{(1, 0, 0), (0, 1, 0)}", "{(2, −4, 6), (−1, 2, −3)}", "{(1, 1, 0), (0, 1, 1), (1, 0, 1)}"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Hai vectơ phụ thuộc khi và chỉ khi tỉ lệ. $(2, -4, 6) = -2 \cdot (-1, 2, -3)$: phụ thuộc. $(1, 2)$ và $(2, 1)$ không tỉ lệ; $(1, 0, 0)$ và $(0, 1, 0)$ cũng vậy.
+
+**Bước 2.** Hệ cuối: $\det \begin{pmatrix} 1 & 1 & 0 \\ 0 & 1 & 1 \\ 1 & 0 & 1 \end{pmatrix} = 1(1 - 0) - 1(0 - 1) + 0 = 2 \ne 0$, độc lập.
+
+**Kết luận.** Phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Viết $w = (5, 1)$ dưới dạng $a(1, 1) + b(1, -1)$. Nhập giá trị của $a$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** So sánh từng toạ độ: $a + b = 5$ và $a - b = 1$.
+
+**Bước 2.** Cộng hai phương trình: $2a = 6$, $a = 3$; suy ra $b = 2$.
+
+**Kiểm tra.** $3(1, 1) + 2(1, -1) = (5, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Hệ $\{(1, 0, 2), (0, 1, -1), (2, 3, 1)\}$ độc lập hay phụ thuộc? Nếu phụ thuộc, chỉ ra một quan hệ tuyến tính.
+
+<LoiGiai>
+
+**Bước 1.** $\begin{vmatrix} 1 & 0 & 2 \\ 0 & 1 & -1 \\ 2 & 3 & 1 \end{vmatrix} = 1(1 + 3) - 0 + 2(0 - 2) = 4 - 4 = 0$: hệ phụ thuộc.
+
+**Bước 2.** Tìm $c_1, c_2$ với $c_1(1, 0, 2) + c_2(0, 1, -1) = (2, 3, 1)$: hai toạ độ đầu cho $c_1 = 2$, $c_2 = 3$; toạ độ thứ ba: $2 \cdot 2 + 3 \cdot (-1) = 1$, đúng.
+
+**Kết luận.** $2v_1 + 3v_2 - v_3 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm $m$ để $u = (1, m, 3)$ thuộc $\operatorname{span}\{(1, 1, 1), (1, 2, 3)\}$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $a, b$ với $a(1, 1, 1) + b(1, 2, 3) = (1, m, 3)$: $a + b = 1$, $a + 2b = m$, $a + 3b = 3$.
+
+**Bước 2.** Từ phương trình một và ba: $2b = 2$, $b = 1$, $a = 0$.
+
+**Bước 3.** Thay vào phương trình hai: $m = 0 + 2 = 2$. Với $m \ne 2$ hệ vô nghiệm.
+
+**Kết luận.** $m = 2$, khi đó $u = (1, 2, 3)$ chính là vectơ thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tìm mọi giá trị $m$ để hệ $\{(1, 1, 1), (1, 2, 4), (1, m, m^2)\}$ phụ thuộc tuyến tính.
+
+<DapSo gia_tri={["1", "2"]} />
+
+<LoiGiai>
+
+**Bước 1.** Ba vectơ của $\mathbb{R}^3$: phụ thuộc $\iff$ định thức bằng $0$. Trừ hàng 1 khỏi hàng 2 và hàng 3:
+
+$$
+\begin{vmatrix} 1 & 1 & 1 \\ 1 & 2 & 4 \\ 1 & m & m^2 \end{vmatrix} = \begin{vmatrix} 1 & 1 & 1 \\ 0 & 1 & 3 \\ 0 & m - 1 & m^2 - 1 \end{vmatrix} = (m^2 - 1) - 3(m - 1) = (m - 1)(m - 2).
+$$
+
+**Bước 2.** Định thức bằng $0 \iff m = 1$ hoặc $m = 2$. (Khi đó vectơ thứ ba trùng một trong hai vectơ đầu.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong $\mathbb{R}_3[x]$, chứng minh hệ $\{1, x - 1, (x - 1)^2, (x - 1)^3\}$ độc lập tuyến tính, và biểu diễn $x^3$ qua hệ này.
+
+<LoiGiai>
+
+**Bước 1 (độc lập).** Giả sử $c_0 + c_1(x - 1) + c_2(x - 1)^2 + c_3(x - 1)^3 = 0$ (đa thức không). Hệ số của $x^3$ ở vế trái chỉ đến từ số hạng cuối: $c_3 = 0$. Khi đó hệ số $x^2$ là $c_2 = 0$; rồi hệ số $x$ là $c_1 = 0$; cuối cùng $c_0 = 0$.
+
+**Bước 2 (biểu diễn).** Đặt $t = x - 1$, $x = t + 1$: $x^3 = (t + 1)^3 = 1 + 3t + 3t^2 + t^3$. Vậy
+
+$$
+x^3 = 1 + 3(x - 1) + 3(x - 1)^2 + (x - 1)^3.
+$$
+
+**Kiểm tra.** Tại $x = 2$: vế phải $1 + 3 + 3 + 1 = 8 = 2^3$. (Đây chính là khai triển Taylor của $x^3$ tại $x = 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $\{u, v, w\}$ là hệ độc lập tuyến tính trong $V$.
+
+a) Chứng minh $\{u + v, v + w, w + u\}$ độc lập tuyến tính.
+
+b) Chứng minh $\{u - v, v - w, w - u\}$ phụ thuộc tuyến tính.
+
+<LoiGiai>
+
+**Bước 1 (a).** Giả sử $a(u + v) + b(v + w) + c(w + u) = 0$, tức $(a + c)u + (a + b)v + (b + c)w = 0$.
+
+**Bước 2.** Vì $\{u, v, w\}$ độc lập, mọi hệ số bằng $0$: $a + c = 0$, $a + b = 0$, $b + c = 0$. Cộng lại: $a + b + c = 0$; trừ lần lượt từng phương trình: $b = 0$, $c = 0$, $a = 0$. Vậy hệ mới độc lập.
+
+**Bước 3 (b).** $(u - v) + (v - w) + (w - u) = 0$ với hệ số $(1, 1, 1)$ không đồng thời bằng $0$: hệ phụ thuộc.
+
+**Nhận xét.** Hai câu khác nhau ở ma trận hệ số $\begin{pmatrix} 1 & 0 & 1 \\ 1 & 1 & 0 \\ 0 & 1 & 1 \end{pmatrix}$ (định thức $2$) và $\begin{pmatrix} 1 & 0 & -1 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}$ (định thức $0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh hệ hàm $\{e^x, e^{2x}, e^{3x}\}$ độc lập tuyến tính trong không gian các hàm $\mathbb{R} \to \mathbb{R}$.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $ae^x + be^{2x} + ce^{3x} = 0$ với mọi $x$. Đặt $t = e^x > 0$: $at + bt^2 + ct^3 = 0$, chia cho $t$: $a + bt + ct^2 = 0$ với mọi $t > 0$.
+
+**Bước 2.** Một đa thức bậc không quá 2 có vô số nghiệm thì là đa thức không, nên $a = b = c = 0$.
+
+**Cách khác.** Thay $x = 0$, $\ln 2$, $\ln 3$ được hệ $\begin{cases} a + b + c = 0 \\ 2a + 4b + 8c = 0 \\ 3a + 9b + 27c = 0 \end{cases}$, định thức $\begin{vmatrix} 1 & 1 & 1 \\ 2 & 4 & 8 \\ 3 & 9 & 27 \end{vmatrix} = 12 \ne 0$, nên chỉ có nghiệm tầm thường.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $S = \{v_1, \ldots, v_k\}$ độc lập và $v \notin \operatorname{span} S$. Chứng minh $S \cup \{v\}$ độc lập. Từ đó giải thích vì sao trong $\mathbb{R}^3$, hai vectơ không cùng phương cộng với một vectơ nằm ngoài mặt phẳng chúng sinh ra luôn tạo thành hệ độc lập.
+
+<LoiGiai>
+
+**Bước 1.** Giả sử $c_1v_1 + \cdots + c_kv_k + cv = 0$.
+
+**Bước 2.** Nếu $c \ne 0$ thì $v = -\tfrac{1}{c}(c_1v_1 + \cdots + c_kv_k) \in \operatorname{span} S$, trái giả thiết. Vậy $c = 0$.
+
+**Bước 3.** Khi đó $c_1v_1 + \cdots + c_kv_k = 0$, mà $S$ độc lập nên $c_1 = \cdots = c_k = 0$. Mọi hệ số bằng $0$: $S \cup \{v\}$ độc lập.
+
+**Bước 4 (hình học).** Hai vectơ không cùng phương là hệ độc lập, sinh ra một mặt phẳng qua gốc; vectơ thứ ba ngoài mặt phẳng đó không thuộc span, nên ba vectơ độc lập. Đây đúng là thao tác "nhô $v_3$ ra khỏi mặt phẳng" trong minh hoạ 3D.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $A$ là ma trận thực cỡ $m \times n$. Chứng minh các khẳng định sau tương đương:
+
+(i) các cột của $A$ độc lập tuyến tính; (ii) $Ax = 0$ chỉ có nghiệm $x = 0$; (iii) $A^TA$ (vuông cấp $n$) khả nghịch.
+
+(Kết quả này là lý do hồi quy tuyến tính có nghiệm duy nhất khi các cột đặc trưng không đa cộng tuyến.)
+
+<LoiGiai>
+
+**Bước 1 ((i) $\iff$ (ii)).** Với $x = (x_1, \ldots, x_n)^T$, $Ax = x_1a_1 + \cdots + x_na_n$ ($a_j$ là cột $j$). Các cột độc lập nghĩa là tổ hợp này bằng $0$ chỉ khi mọi $x_j = 0$, chính là (ii).
+
+**Bước 2 ((ii) $\Rightarrow$ (iii)).** $A^TA$ vuông nên chỉ cần chứng minh $A^TAx = 0$ chỉ có nghiệm $x = 0$. Nếu $A^TAx = 0$ thì nhân trái với $x^T$:
+
+$$
+0 = x^TA^TAx = (Ax)^T(Ax) = \sum_{i=1}^{m} (Ax)_i^2.
+$$
+
+Tổng các bình phương số thực bằng $0$ nên mọi $(Ax)_i = 0$, tức $Ax = 0$; theo (ii), $x = 0$.
+
+**Bước 3 ((iii) $\Rightarrow$ (ii)).** Nếu $Ax = 0$ thì $A^TAx = A^T0 = 0$; $A^TA$ khả nghịch nên $x = 0$.
+
+**Ví dụ.** $A = \begin{pmatrix} 1 & 2 \\ 1 & 2 \\ 1 & 2 \end{pmatrix}$ có cột 2 bằng hai lần cột 1, và $A^TA = \begin{pmatrix} 3 & 6 \\ 6 & 12 \end{pmatrix}$ có định thức $36 - 36 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kiểm tra từng cặp không tỉ lệ rồi kết luận độc lập">
+
+Với ba vectơ trở lên, "không có hai vectơ nào cùng phương" **không** đủ. Ví dụ $(1, 0, 1)$, $(0, 1, 1)$, $(1, 1, 2)$ đôi một không tỉ lệ nhưng vectơ thứ ba là tổng hai vectơ đầu: ba vectơ đồng phẳng. Phải xét cả hệ (hạng hoặc định thức).
+
+</SaiLam>
+
+<SaiLam tieu_de="phụ thuộc thì vectơ nào cũng biểu diễn được qua các vectơ còn lại">
+
+Tiêu chuẩn chỉ nói **có ít nhất một** vectơ như vậy. Hệ $\{(1, 0), (2, 0), (0, 1)\}$ phụ thuộc, nhưng $(0, 1)$ không là tổ hợp của $(1, 0)$ và $(2, 0)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện hệ số không đồng thời bằng 0">
+
+Với **mọi** hệ, tổ hợp với mọi hệ số bằng $0$ đều cho vectơ $0$. Viết "$0v_1 + 0v_2 = 0$ nên hệ phụ thuộc" là sai; phụ thuộc đòi hỏi một tổ hợp **không tầm thường** bằng $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="xếp vectơ thành hàng rồi đọc hệ số biểu diễn">
+
+Hạng không đổi khi chuyển vị, nên để **xét độc lập** có thể xếp hàng. Nhưng để **tìm hệ số** $c$ trong $c_1v_1 + \cdots + c_kv_k = b$ thì các vectơ phải là **cột** của ma trận hệ số, $b$ là cột vế phải.
+
+</SaiLam>

@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Arrow, Demo, DraggablePoint, FunctionGraph, Plot, Point, Polygon, Segment, Select, Slider } from '../../core';
+import { Arrow, Demo, DraggablePoint, FunctionGraph, Label, Plot, Point, Polygon, Segment, Select, Slider } from '../../core';
 import { so } from './chung/chu';
 
 type V2 = [number, number];
@@ -142,6 +142,10 @@ export default function KiemTraKhongGianCon({ tap = 'duong-khong-qua-goc' }: Kie
         <Arrow to={ku} tone={coKu ? 'tot' : 'xau'} width={2} />
         <Arrow to={u} tone="chinh" />
         <Arrow to={v} tone="nhan" />
+        <Label x={tong[0] + 0.15} y={tong[1] + 0.25} text="u + v" tone={coTong ? 'tot' : 'xau'} />
+        <Label x={ku[0] + 0.15} y={ku[1] - 0.45} text="k·u" tone={coKu ? 'tot' : 'xau'} />
+        <Label x={u[0] - 0.45} y={u[1] + 0.2} text="u" tone="chinh" />
+        <Label x={v[0] + 0.2} y={v[1] - 0.4} text="v" tone="nhan" />
         <DraggablePoint x={u[0]} y={u[1]} label="Đầu vectơ u" tone="chinh" step={0.25} constrain={(x, y) => chieuVaoTap(t, [x, y])} onChange={(x, y) => setU([x, y])} />
         <DraggablePoint x={v[0]} y={v[1]} label="Đầu vectơ v" tone="nhan" step={0.25} constrain={(x, y) => chieuVaoTap(t, [x, y])} onChange={(x, y) => setV([x, y])} />
       </Plot>

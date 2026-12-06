@@ -1,0 +1,39 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-vecto/doc-lap-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 1
+bo_de: bo-008
+thu_tu: 1
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2019-2020
+---
+
+Cho $V$ là một $\mathbb{K}$-không gian vectơ, $S = \{u_1, \ldots, u_k\}$, $k \ge 2$, là một tập con của $V$. Chứng minh rằng $S$ phụ thuộc tuyến tính khi và chỉ khi tồn tại $u_i$, $1 \le i \le k$, là tổ hợp tuyến tính của các vectơ còn lại trong $S$.
+
+<LoiGiai>
+
+**Chiều thuận ($\Rightarrow$).** $S$ phụ thuộc tuyến tính nên có các vô hướng $c_1, \ldots, c_k \in \mathbb{K}$ **không đồng thời bằng 0** sao cho
+
+$$
+c_1u_1 + c_2u_2 + \cdots + c_ku_k = 0.
+$$
+
+Chọn chỉ số $i$ với $c_i \ne 0$. Chuyển các số hạng khác sang vế phải: $c_iu_i = -\sum_{j \ne i} c_ju_j$. Vì $c_i \ne 0$, nhân hai vế với $c_i^{-1}$:
+
+$$
+u_i = \sum_{j \ne i} \left(-\frac{c_j}{c_i}\right) u_j,
+$$
+
+tức $u_i$ là tổ hợp tuyến tính của các vectơ còn lại.
+
+**Chiều nghịch ($\Leftarrow$).** Giả sử $u_i = \sum_{j \ne i} d_ju_j$ với $d_j \in \mathbb{K}$. Khi đó
+
+$$
+d_1u_1 + \cdots + d_{i-1}u_{i-1} + (-1)u_i + d_{i+1}u_{i+1} + \cdots + d_ku_k = 0.
+$$
+
+Đây là một tổ hợp tuyến tính của $S$ bằng $0$ có hệ số của $u_i$ bằng $-1 \ne 0$, nên các hệ số không đồng thời bằng $0$. Vậy $S$ phụ thuộc tuyến tính.
+
+**Ghi chú.** Điều kiện $k \ge 2$ cần để "các vectơ còn lại" không rỗng. Lưu ý chiều thuận chỉ khẳng định **có một** $u_i$ như vậy (với $c_i \ne 0$), không phải mọi $u_i$: ví dụ $\{(1, 0), (2, 0), (0, 1)\}$ phụ thuộc nhưng $(0, 1)$ không là tổ hợp của hai vectơ đầu.
+
+</LoiGiai>

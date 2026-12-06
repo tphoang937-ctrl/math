@@ -1,0 +1,34 @@
+---
+bai: [dai-so-tuyen-tinh/khong-gian-vecto/khong-gian-vecto]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 4
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho $H = \{(a, b, c, d) : a - 2c = 0;\ b - c + 2d = 0\} \subset \mathbb{R}^4$.
+
+a) Chứng minh rằng $H$ là một không gian con của không gian vectơ $\mathbb{R}^4$.
+
+<LoiGiai>
+
+**Bước 1 (chứa vectơ không).** $(0, 0, 0, 0)$ thoả $0 - 2 \cdot 0 = 0$ và $0 - 0 + 2 \cdot 0 = 0$, nên $0 \in H$ (đặc biệt $H \ne \varnothing$).
+
+**Bước 2 (đóng với tổ hợp tuyến tính).** Lấy $u = (a_1, b_1, c_1, d_1)$, $v = (a_2, b_2, c_2, d_2)$ thuộc $H$ và $k, l \in \mathbb{R}$. Vectơ $ku + lv = (ka_1 + la_2,\ kb_1 + lb_2,\ kc_1 + lc_2,\ kd_1 + ld_2)$ có
+
+$$
+(ka_1 + la_2) - 2(kc_1 + lc_2) = k(a_1 - 2c_1) + l(a_2 - 2c_2) = k \cdot 0 + l \cdot 0 = 0,
+$$
+
+$$
+(kb_1 + lb_2) - (kc_1 + lc_2) + 2(kd_1 + ld_2) = k(b_1 - c_1 + 2d_1) + l(b_2 - c_2 + 2d_2) = 0.
+$$
+
+Vậy $ku + lv \in H$.
+
+**Kết luận.** Theo tiêu chuẩn không gian con, $H$ là không gian con của $\mathbb{R}^4$.
+
+**Cách nhìn khác.** $H$ là tập nghiệm của hệ thuần nhất $\begin{cases} a - 2c = 0 \\ b - c + 2d = 0 \end{cases}$, mà tập nghiệm của mọi hệ thuần nhất $n$ ẩn là không gian con của $\mathbb{R}^n$. Hệ có hạng $2$, nên $\dim H = 4 - 2 = 2$.
+
+</LoiGiai>

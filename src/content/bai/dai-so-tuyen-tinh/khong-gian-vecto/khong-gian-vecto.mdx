@@ -1,0 +1,425 @@
+---
+mo_ta: Không gian vectơ qua tám tiên đề và các ví dụ quen thuộc (bộ số, ma trận, đa thức, hàm số); không gian con, tiêu chuẩn kiểm tra, không gian nghiệm của hệ thuần nhất, giao và hợp của không gian con.
+thoi_luong: 60
+nguon:
+  - tai_lieu: dai-so-tuyen-tinh-bai-giang
+    vi_tri: "Chương 3, mục 3.1.1 (định nghĩa không gian véc-tơ) và 3.2 Không gian véc-tơ con (khái niệm; không gian nghiệm của hệ thuần nhất)"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 3, §3.1 Spaces of vectors"
+cap_nhat: 2026-12-06
+---
+
+import KiemTraKhongGianCon from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KiemTraKhongGianCon.astro';
+import KhongGianNghiem3D from '../../../../components/tuong-tac/dai-so-tuyen-tinh/KhongGianNghiem3D.astro';
+
+## Trực giác
+
+Ở các chương trước, "vectơ" là một cột số hoặc một mũi tên trong mặt phẳng. Nhưng những gì ta thực sự dùng chỉ là hai phép toán: **cộng hai vectơ** và **nhân vectơ với một số**, cùng các luật quen thuộc (giao hoán, kết hợp, phân phối…). Rất nhiều đối tượng khác cũng có đúng hai phép toán đó với đúng các luật đó:
+
+- một dòng dữ liệu gồm $n$ đặc trưng (tuổi, thu nhập, điểm…) là một vectơ của $\mathbb{R}^n$; trung bình của hai dòng là $\tfrac12(u + v)$;
+- các ma trận cùng cỡ: một ảnh xám $28 \times 28$ là một "vectơ" có $784$ toạ độ;
+- các đa thức bậc không quá $n$; các hàm số trên một đoạn (tín hiệu âm thanh là một hàm theo thời gian).
+
+Gom các luật đó thành một định nghĩa duy nhất, ta được **không gian vectơ**. Mọi định lý chứng minh chỉ từ các luật đó (về tổ hợp tuyến tính, cơ sở, số chiều…) sẽ đúng một lần cho tất cả các ví dụ trên.
+
+Bên trong một không gian vectơ, ta quan tâm tới những tập con **khép kín**: cộng hai phần tử hay nhân với một số đều không thoát ra ngoài. Đó là **không gian con**. Trong mặt phẳng, các không gian con chỉ là $\{0\}$, các đường thẳng **qua gốc** và cả mặt phẳng; trong không gian ba chiều có thêm các mặt phẳng qua gốc. Đường thẳng không qua gốc thì không khép kín: nó không chứa vectơ $0$, và tổng hai điểm trên nó rơi ra ngoài.
+
+## Minh hoạ tương tác
+
+Chọn một tập con $S$ của mặt phẳng, kéo $u$ và $v$ (luôn nằm trong $S$), đổi hệ số $k$ và quan sát $u + v$, $k u$ có còn ở trong $S$ không. Với mỗi tập không phải không gian con, hãy tự tìm một phản ví dụ trước khi đọc kết luận.
+
+<KiemTraKhongGianCon tap="duong-khong-qua-goc" />
+
+Trong không gian ba chiều, mỗi phương trình thuần nhất $ax + by + cz = 0$ là một mặt phẳng qua gốc. Thêm phương trình thứ hai: tập nghiệm thu hẹp thành giao tuyến, một đường thẳng qua gốc. Sửa hệ số để phương trình thứ ba là tổng hai phương trình đầu và xem tập nghiệm có thay đổi không.
+
+<KhongGianNghiem3D A={[[1, -2, 1], [1, 1, 1]]} />
+
+## Định nghĩa
+
+Trong bài, $\mathbb{K}$ là $\mathbb{R}$ (số thực) hoặc $\mathbb{C}$ (số phức); các ví dụ đều dùng $\mathbb{R}$. Phần tử của $\mathbb{K}$ gọi là **vô hướng**.
+
+<DinhNghia tieu_de="không gian vectơ">
+
+Tập $V \ne \varnothing$ cùng hai phép toán
+
+- phép cộng $V \times V \to V$, $(u, v) \mapsto u + v$,
+- phép nhân vô hướng $\mathbb{K} \times V \to V$, $(k, u) \mapsto k u$,
+
+gọi là một **không gian vectơ** trên $\mathbb{K}$ (hay $\mathbb{K}$-không gian vectơ) nếu với mọi $u, v, w \in V$ và mọi $k, l \in \mathbb{K}$:
+
+1. $u + v = v + u$;
+2. $(u + v) + w = u + (v + w)$;
+3. có phần tử $0 \in V$ (**vectơ không**) thoả $u + 0 = u$ với mọi $u$;
+4. với mỗi $u$ có phần tử $-u \in V$ (**vectơ đối**) thoả $u + (-u) = 0$;
+5. $k(u + v) = ku + kv$;
+6. $(k + l)u = ku + lu$;
+7. $(kl)u = k(lu)$;
+8. $1 \cdot u = u$.
+
+Phần tử của $V$ gọi là **vectơ**. Hai phép toán phải **đóng** trong $V$: kết quả luôn là phần tử của $V$.
+
+</DinhNghia>
+
+### Các ví dụ cơ bản
+
+1. $\mathbb{R}^n = \{(x_1, \ldots, x_n) : x_i \in \mathbb{R}\}$ với phép cộng và nhân theo từng toạ độ. Vectơ không là $(0, \ldots, 0)$.
+2. $M_{m \times n}(\mathbb{R})$ (còn viết $M(m \times n, \mathbb{R})$): các ma trận cỡ $m \times n$, cộng và nhân số như ở chương 1. Vectơ không là ma trận không.
+3. $\mathbb{R}_n[x]$: các đa thức hệ số thực bậc **không quá** $n$ (kể cả đa thức $0$), cộng và nhân số theo hệ số.
+4. $F(X)$: mọi hàm $f : X \to \mathbb{R}$ trên một tập $X$, với $(f + g)(x) = f(x) + g(x)$ và $(kf)(x) = k f(x)$. Vectơ không là hàm hằng $0$. Lấy $X = \{1, \ldots, n\}$ thì $F(X)$ chính là $\mathbb{R}^n$ (một hàm là một bộ $n$ giá trị).
+
+<TinhChat tieu_de="hệ quả trực tiếp của tám tiên đề">
+
+Trong mọi không gian vectơ $V$, với mọi $u \in V$, $k \in \mathbb{K}$:
+
+1. vectơ không và vectơ đối của $u$ là duy nhất;
+2. $0 \cdot u = 0$ và $k \cdot 0 = 0$;
+3. $(-1)u = -u$;
+4. $ku = 0 \implies k = 0$ hoặc $u = 0$.
+
+</TinhChat>
+
+*Chứng minh (2) và (3).* Theo tiên đề 6, $0 \cdot u = (0 + 0)u = 0 \cdot u + 0 \cdot u$; cộng vectơ đối của $0 \cdot u$ vào hai vế được $0 = 0 \cdot u$. Tương tự $k \cdot 0 = k(0 + 0) = k\cdot 0 + k \cdot 0$ cho $k \cdot 0 = 0$. Với (3): $u + (-1)u = 1 \cdot u + (-1)u = (1 - 1)u = 0 \cdot u = 0$, nên $(-1)u$ là vectơ đối của $u$; do vectơ đối duy nhất, $(-1)u = -u$. Với (4): nếu $k \ne 0$ thì $u = 1 \cdot u = (k^{-1}k)u = k^{-1}(ku) = k^{-1} \cdot 0 = 0$. $\square$
+
+<DinhNghia tieu_de="không gian con">
+
+Tập con $W$ của không gian vectơ $V$ gọi là **không gian (vectơ) con** của $V$ nếu $W$ cũng là một không gian vectơ với **chính hai phép toán của $V$** (hạn chế lên $W$).
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiêu chuẩn không gian con">
+
+Tập con $W \subseteq V$ là không gian con của $V$ khi và chỉ khi ba điều kiện sau đều đúng:
+
+1. $0 \in W$ (tương đương: $W \ne \varnothing$);
+2. $u, v \in W \implies u + v \in W$ (đóng với phép cộng);
+3. $u \in W,\ k \in \mathbb{K} \implies ku \in W$ (đóng với phép nhân vô hướng).
+
+Gộp 2 và 3: $W \ne \varnothing$ và $ku + lv \in W$ với mọi $u, v \in W$, $k, l \in \mathbb{K}$.
+
+</DinhLy>
+
+*Chứng minh.* Nếu $W$ là không gian con thì hai phép toán đóng trong $W$ (điều kiện 2, 3), và vectơ không của $W$ thoả $0_W + 0_W = 0_W$, cộng vectơ đối (trong $V$) được $0_W = 0_V$, nên $0 \in W$.
+
+Ngược lại, giả sử có 1, 2, 3. Hai phép toán đóng trong $W$. Các tiên đề 1, 2, 5–8 là đẳng thức đúng với **mọi** phần tử của $V$, nên đúng với phần tử của $W$. Tiên đề 3: $0 \in W$. Tiên đề 4: với $u \in W$, $-u = (-1)u \in W$ theo điều kiện 3. Vậy $W$ là không gian vectơ. (Nếu chỉ biết $W \ne \varnothing$: lấy $u \in W$ thì $0 = 0 \cdot u \in W$.) $\square$
+
+<DinhLy tieu_de="không gian nghiệm của hệ thuần nhất">
+
+Với $A \in M_{m \times n}(\mathbb{R})$, tập nghiệm $N(A) = \{x \in \mathbb{R}^n : Ax = 0\}$ của hệ thuần nhất là một không gian con của $\mathbb{R}^n$, gọi là **không gian nghiệm** của hệ.
+
+</DinhLy>
+
+*Chứng minh.* $A0 = 0$ nên $0 \in N(A)$. Nếu $Ax = 0$, $Ay = 0$ thì $A(kx + ly) = kAx + lAy = 0$, nên $kx + ly \in N(A)$. $\square$
+
+<LuuY tieu_de="hệ không thuần nhất">
+
+Với $b \ne 0$, tập nghiệm của $Ax = b$ **không** là không gian con: $A0 = 0 \ne b$ nên nó không chứa $0$. Hình học: đó là không gian nghiệm $N(A)$ bị tịnh tiến đi một nghiệm riêng $x_0$, tức $\{x_0 + y : y \in N(A)\}$, giống đường thẳng không qua gốc trong minh hoạ.
+
+</LuuY>
+
+<DinhLy tieu_de="giao và tổng của hai không gian con">
+
+Cho $U, W$ là không gian con của $V$. Khi đó
+
+1. $U \cap W$ là không gian con của $V$;
+2. $U + W = \{u + w : u \in U, w \in W\}$ là không gian con của $V$, và là không gian con nhỏ nhất chứa cả $U$ lẫn $W$.
+
+Hợp $U \cup W$ nói chung **không** là không gian con (ví dụ hợp hai trục toạ độ của $\mathbb{R}^2$).
+
+</DinhLy>
+
+*Chứng minh.* (1) $0 \in U$ và $0 \in W$ nên $0 \in U \cap W$; nếu $x, y \in U \cap W$ thì $kx + ly$ thuộc $U$ (vì $U$ đóng) và thuộc $W$, nên thuộc $U \cap W$.
+(2) $0 = 0 + 0 \in U + W$; với $x = u_1 + w_1$, $y = u_2 + w_2$ thì $kx + ly = (ku_1 + lu_2) + (kw_1 + lw_2) \in U + W$. Mọi không gian con chứa $U$ và $W$ phải chứa mọi tổng $u + w$, nên chứa $U + W$. $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="một mặt phẳng qua gốc trong ℝ³">
+
+Chứng minh $W = \{(x, y, z) \in \mathbb{R}^3 : x - 2y + z = 0\}$ là không gian con của $\mathbb{R}^3$.
+
+**Cách 1 (tiêu chuẩn).** $(0, 0, 0)$ thoả $0 - 0 + 0 = 0$ nên $0 \in W$. Lấy $u = (x_1, y_1, z_1)$, $v = (x_2, y_2, z_2)$ thuộc $W$ và $k, l \in \mathbb{R}$. Vectơ $ku + lv = (kx_1 + lx_2, ky_1 + ly_2, kz_1 + lz_2)$ có
+
+$$
+(kx_1 + lx_2) - 2(ky_1 + ly_2) + (kz_1 + lz_2) = k(x_1 - 2y_1 + z_1) + l(x_2 - 2y_2 + z_2) = k \cdot 0 + l \cdot 0 = 0,
+$$
+
+nên $ku + lv \in W$.
+
+**Cách 2.** $W$ là không gian nghiệm của hệ thuần nhất một phương trình $\begin{pmatrix} 1 & -2 & 1 \end{pmatrix} x = 0$, nên là không gian con theo định lý về không gian nghiệm. Đây chính là mặt phẳng trong minh hoạ 3D.
+
+</ViDu>
+
+<ViDu tieu_de="ba tập con của ℝ² không phải không gian con">
+
+Mỗi tập sau vi phạm một điều kiện; chỉ cần **một** phản ví dụ cụ thể.
+
+1. $S_1 = \{(x, y) : y = x + 1\}$: $(0, 0) \notin S_1$ vì $0 \ne 0 + 1$.
+2. $S_2 = \{(x, y) : x \ge 0\}$ (nửa mặt phẳng): chứa $0$ và đóng với phép cộng, nhưng $u = (1, 0) \in S_2$ còn $(-1)u = (-1, 0) \notin S_2$.
+3. $S_3 = \{(x, y) : xy = 0\}$ (hợp hai trục): chứa $0$ và đóng với phép nhân số, nhưng $(1, 0) + (0, 1) = (1, 1) \notin S_3$.
+
+Nhận xét: chứa $0$ là điều kiện **cần**, không đủ. $S_2$ và $S_3$ đều chứa $0$.
+
+</ViDu>
+
+<ViDu tieu_de="không gian con trong không gian ma trận và đa thức">
+
+**a)** Tập các ma trận đối xứng $W = \{A \in M_2(\mathbb{R}) : A^T = A\}$ là không gian con: $O^T = O$, và nếu $A^T = A$, $B^T = B$ thì $(kA + lB)^T = kA^T + lB^T = kA + lB$.
+
+**b)** Tập các ma trận khả nghịch cấp 2 **không** là không gian con: ma trận không $O$ không khả nghịch. (Nó cũng không đóng với phép cộng: $I + (-I) = O$.)
+
+**c)** Trong $\mathbb{R}_2[x]$, tập $U = \{p : p(1) = 0\}$ là không gian con: đa thức $0$ có $0(1) = 0$; nếu $p(1) = q(1) = 0$ thì $(kp + lq)(1) = kp(1) + lq(1) = 0$.
+
+**d)** Tập $\{p \in \mathbb{R}_2[x] : p(0) = 1\}$ không là không gian con vì đa thức $0$ có giá trị $0 \ne 1$ tại $x = 0$.
+
+**e)** Tập các đa thức bậc **đúng bằng** 2 không là không gian con: $(x^2 + x) + (-x^2) = x$ có bậc 1. Vì thế ta luôn dùng "bậc không quá $n$".
+
+</ViDu>
+
+<ViDu tieu_de="một tiên đề bị vi phạm">
+
+Trên $\mathbb{R}^2$ giữ phép cộng thông thường nhưng định nghĩa phép nhân số mới $k \odot (x, y) = (kx, 0)$. Kiểm tra xem $\mathbb{R}^2$ với hai phép toán này có là không gian vectơ không.
+
+**Lời giải.** Hai phép toán đều đóng, các tiên đề 1–4 đúng (chỉ liên quan phép cộng). Tiên đề 5: $k \odot (u + v) = (k(x_1 + x_2), 0) = k \odot u + k \odot v$, đúng. Tiên đề 6, 7 cũng đúng tương tự. Nhưng tiên đề 8: $1 \odot (0, 1) = (0, 0) \ne (0, 1)$. Vậy **không** phải không gian vectơ. Tiên đề $1 \cdot u = u$ trông hiển nhiên nhưng không suy ra được từ bảy tiên đề còn lại.
+
+</ViDu>
+
+<ViDu tieu_de="giao và tổng của hai mặt phẳng trong ℝ³">
+
+Cho $U = \{(x, y, z) : x + y + z = 0\}$ và $W = \{(x, y, z) : x - y = 0\}$. Tìm $U \cap W$ và $U + W$.
+
+**Bước 1.** $U \cap W$ là tập nghiệm của hệ $\begin{cases} x + y + z = 0 \\ x - y = 0 \end{cases}$. Từ phương trình hai $y = x$, thay vào phương trình một: $z = -2x$. Vậy $U \cap W = \{(t, t, -2t) : t \in \mathbb{R}\}$, đường thẳng qua gốc theo phương $(1, 1, -2)$.
+
+**Bước 2.** $U + W$ là một không gian con chứa mặt phẳng $U$. Nó cũng chứa $(1, 1, 0) \in W$, mà $(1, 1, 0) \notin U$ (vì $1 + 1 + 0 \ne 0$). Ở bài Cơ sở, số chiều và toạ độ ta sẽ thấy: một không gian con của $\mathbb{R}^3$ chứa thực sự một mặt phẳng qua gốc phải là cả $\mathbb{R}^3$. Vậy $U + W = \mathbb{R}^3$.
+
+Kiểm tra trực tiếp một vectơ, chẳng hạn $(1, 0, 0) = u + w$ với $u = (\tfrac12, -\tfrac12, 0) \in U$ và $w = (\tfrac12, \tfrac12, 0) \in W$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập nào sau đây là không gian con của $\mathbb{R}^2$?
+
+<TracNghiem lua_chon={["{(x, y) : y = 3x}", "{(x, y) : y = 3x + 1}", "{(x, y) : y ≥ 0}", "{(x, y) : y = x²}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\{y = 3x\}$ là không gian nghiệm của phương trình thuần nhất $3x - y = 0$, nên là không gian con (đường thẳng qua gốc).
+
+**Bước 2.** $\{y = 3x + 1\}$ không chứa $(0, 0)$. $\{y \ge 0\}$: $(0, 1)$ thuộc nhưng $(-1)(0, 1) = (0, -1)$ không thuộc. $\{y = x^2\}$: $(1, 1)$ thuộc nhưng $2(1, 1) = (2, 2)$ không thuộc vì $2 \ne 4$.
+
+**Kết luận.** Chỉ phương án thứ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong không gian vectơ $\mathbb{R}_2[x]$, vectơ đối của $p(x) = 3 - x + 2x^2$ là gì, và vectơ không là gì?
+
+<LoiGiai>
+
+**Bước 1.** Vectơ không là đa thức $0 = 0 + 0x + 0x^2$, vì $p + 0 = p$ với mọi $p$.
+
+**Bước 2.** Vectơ đối của $p$ là $(-1)p = -3 + x - 2x^2$; kiểm tra: $p + (-p) = 0$.
+
+**Lưu ý.** Vectơ không ở đây là một **đa thức**, không phải số $0$; trong $M_{2 \times 3}(\mathbb{R})$ nó là ma trận không cỡ $2 \times 3$. Mỗi không gian có vectơ không của riêng nó.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm giá trị của $m$ để $W = \{(x, y, z) \in \mathbb{R}^3 : x + 2y - z = m\}$ là không gian con của $\mathbb{R}^3$.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1 (điều kiện cần).** Không gian con phải chứa $(0, 0, 0)$, tức $0 + 0 - 0 = m$, nên $m = 0$.
+
+**Bước 2 (điều kiện đủ).** Với $m = 0$, $W$ là không gian nghiệm của phương trình thuần nhất $x + 2y - z = 0$, nên là không gian con.
+
+**Kết luận.** $m = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chứng minh $W = \{(a, b, a + b, a - b) : a, b \in \mathbb{R}\}$ là không gian con của $\mathbb{R}^4$, và viết $W$ dưới dạng không gian nghiệm của một hệ thuần nhất.
+
+<LoiGiai>
+
+**Bước 1.** Với $a = b = 0$ được $0 \in W$.
+
+**Bước 2.** Lấy $u = (a_1, b_1, a_1 + b_1, a_1 - b_1)$, $v = (a_2, b_2, a_2 + b_2, a_2 - b_2)$ và $k, l \in \mathbb{R}$. Đặt $a = ka_1 + la_2$, $b = kb_1 + lb_2$; khi đó
+
+$$
+ku + lv = (a, b, a + b, a - b) \in W.
+$$
+
+Vậy $W$ là không gian con.
+
+**Bước 3.** Một vectơ $(x_1, x_2, x_3, x_4)$ thuộc $W$ khi và chỉ khi $x_3 = x_1 + x_2$ và $x_4 = x_1 - x_2$, tức là nghiệm của hệ
+
+$$
+\begin{cases} x_1 + x_2 - x_3 = 0 \\ x_1 - x_2 - x_4 = 0. \end{cases}
+$$
+
+(Chiều ngược lại: nghiệm của hệ có dạng $(a, b, a + b, a - b)$ với $a = x_1$, $b = x_2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trong $M_2(\mathbb{R})$, xét $U = \{A : \operatorname{tr} A = 0\}$ (vết bằng $0$, tức $a_{11} + a_{22} = 0$) và $D = \{A : \det A = 0\}$. Tập nào là không gian con? Giải thích.
+
+<LoiGiai>
+
+**Bước 1 ($U$).** $\operatorname{tr} O = 0$. Vết là tuyến tính: $\operatorname{tr}(kA + lB) = (ka_{11} + lb_{11}) + (ka_{22} + lb_{22}) = k\operatorname{tr}A + l\operatorname{tr}B$. Nếu $\operatorname{tr}A = \operatorname{tr}B = 0$ thì $\operatorname{tr}(kA + lB) = 0$. Vậy $U$ là không gian con.
+
+**Bước 2 ($D$).** $D$ chứa $O$ và đóng với phép nhân số ($\det(kA) = k^2 \det A = 0$), nhưng không đóng với phép cộng:
+
+$$
+A = \begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix},\ B = \begin{pmatrix} 0 & 0 \\ 0 & 1 \end{pmatrix} \in D, \quad A + B = I,\ \det I = 1 \ne 0.
+$$
+
+**Kết luận.** $U$ là không gian con, $D$ thì không. Định thức không tuyến tính theo cả ma trận nên điều kiện "$\det = 0$" không cho không gian con.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong $\mathbb{R}_3[x]$, xét $U = \{p : p(1) = p(-1)\}$ và $T = \{p : p(1) \cdot p(-1) = 0\}$.
+
+a) Chứng minh $U$ là không gian con và mô tả các phần tử của $U$ qua hệ số.
+
+b) $T$ có phải không gian con không?
+
+<LoiGiai>
+
+**Bước 1 (a, không gian con).** Đa thức $0$ thoả $0 = 0$. Nếu $p(1) = p(-1)$ và $q(1) = q(-1)$ thì $(kp + lq)(1) = kp(1) + lq(1) = kp(-1) + lq(-1) = (kp + lq)(-1)$.
+
+**Bước 2 (a, hệ số).** Với $p = a_0 + a_1x + a_2x^2 + a_3x^3$: $p(1) - p(-1) = 2a_1 + 2a_3$. Vậy $p \in U \iff a_3 = -a_1$, tức $U = \{a_0 + a_1(x - x^3) + a_2x^2\}$.
+
+**Bước 3 (b).** $p = x - 1$ có $p(1) = 0$ nên $p \in T$; $q = x + 1$ có $q(-1) = 0$ nên $q \in T$. Nhưng $p + q = 2x$ có $(p + q)(1) \cdot (p + q)(-1) = 2 \cdot (-2) = -4 \ne 0$. Vậy $T$ không đóng với phép cộng, không phải không gian con. (Thực ra $T$ là hợp của hai không gian con $\{p(1) = 0\}$ và $\{p(-1) = 0\}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Gọi $V$ là tập các hàm $f : \mathbb{R} \to \mathbb{R}$ khả vi hai lần, với phép cộng và nhân số theo điểm. Chứng minh tập nghiệm $W = \{f \in V : f'' + f = 0\}$ là không gian con của $V$, và kiểm tra $\sin x$, $\cos x$, $2\sin x - 3\cos x$ đều thuộc $W$.
+
+<LoiGiai>
+
+**Bước 1.** Hàm $0$ có $0'' + 0 = 0$, nên $0 \in W$.
+
+**Bước 2.** Đạo hàm tuyến tính: $(kf + lg)'' = kf'' + lg''$. Nếu $f'' + f = 0$ và $g'' + g = 0$ thì
+
+$$
+(kf + lg)'' + (kf + lg) = k(f'' + f) + l(g'' + g) = 0.
+$$
+
+Vậy $W$ là không gian con (đây là "hệ thuần nhất" với ẩn là hàm số).
+
+**Bước 3.** $(\sin x)'' = -\sin x$ và $(\cos x)'' = -\cos x$, nên cả hai thuộc $W$; do $W$ đóng với tổ hợp tuyến tính, $2\sin x - 3\cos x \in W$ (kiểm tra trực tiếp: đạo hàm cấp hai là $-2\sin x + 3\cos x$, cộng với hàm ban đầu bằng $0$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Trên $\mathbb{R}^2$ định nghĩa phép cộng $(x, y) \oplus (x', y') = (x + x' - 1,\ y + y')$ và phép nhân $k \odot (x, y) = (kx - k + 1,\ ky)$. Biết đây là một không gian vectơ, tìm vectơ không và vectơ đối của $(x, y)$, rồi kiểm tra tiên đề $k \odot (u \oplus v) = k \odot u \oplus k \odot v$.
+
+<LoiGiai>
+
+**Bước 1 (vectơ không).** Cần $(a, b)$ với $(x, y) \oplus (a, b) = (x + a - 1, y + b) = (x, y)$ với mọi $x, y$: $a = 1$, $b = 0$. Vectơ không là $(1, 0)$, **không** phải $(0, 0)$.
+
+**Bước 2 (vectơ đối).** Cần $(x', y')$ với $(x + x' - 1, y + y') = (1, 0)$: $x' = 2 - x$, $y' = -y$. Đối chiếu: $(-1) \odot (x, y) = (-x + 1 + 1, -y) = (2 - x, -y)$, khớp với tính chất $(-1)u = -u$.
+
+**Bước 3 (tiên đề 5).** Với $u = (x, y)$, $v = (x', y')$:
+$k \odot (u \oplus v) = (k(x + x' - 1) - k + 1,\ k(y + y')) = (kx + kx' - 2k + 1,\ ky + ky')$.
+$k \odot u \oplus k \odot v = (kx - k + 1 + kx' - k + 1 - 1,\ ky + ky') = (kx + kx' - 2k + 1,\ ky + ky')$. Hai vế bằng nhau.
+
+**Nhận xét.** Đặt $x = 1 + s$: phép toán mới chỉ là phép toán thông thường trên $(s, y)$, với gốc dời về điểm $(1, 0)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $U, W$ là hai không gian con của $V$. Chứng minh $U \cup W$ là không gian con của $V$ khi và chỉ khi $U \subseteq W$ hoặc $W \subseteq U$.
+
+<LoiGiai>
+
+**Bước 1 (chiều ngược).** Nếu $U \subseteq W$ thì $U \cup W = W$ là không gian con; tương tự khi $W \subseteq U$.
+
+**Bước 2 (chiều thuận, phản chứng).** Giả sử $U \cup W$ là không gian con nhưng $U \not\subseteq W$ và $W \not\subseteq U$. Chọn $u \in U \setminus W$ và $w \in W \setminus U$.
+
+**Bước 3.** $u, w \in U \cup W$ nên $u + w \in U \cup W$. Nếu $u + w \in U$ thì $w = (u + w) - u \in U$, mâu thuẫn. Nếu $u + w \in W$ thì $u = (u + w) - w \in W$, mâu thuẫn.
+
+**Kết luận.** Điều giả sử sai, nên $U \subseteq W$ hoặc $W \subseteq U$. Đây chính là hiện tượng "hợp hai trục" trong minh hoạ: tổng của một vectơ trên trục này với một vectơ trên trục kia rơi ra ngoài cả hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Trong $\mathbb{R}^4$ cho $U = \{x : x_1 + x_2 = 0,\ x_3 - x_4 = 0\}$ và $W = \{x : x_1 - x_3 = 0,\ x_2 + x_4 = 0\}$. Tìm $U \cap W$. Có thể kết luận $U + W = \mathbb{R}^4$ không? (Gợi ý: một không gian con chứa bốn vectơ $e_1, e_2, e_3, e_4$ thì chứa mọi tổ hợp của chúng.)
+
+<LoiGiai>
+
+**Bước 1 ($U \cap W$).** Giải hệ bốn phương trình: $x_2 = -x_1$, $x_3 = x_1$, $x_4 = x_3 = x_1$, và $x_2 + x_4 = -x_1 + x_1 = 0$ luôn đúng. Vậy $U \cap W = \{(t, -t, t, t) : t \in \mathbb{R}\}$.
+
+**Bước 2 (phần tử của $U$, $W$).** $U = \{(a, -a, b, b)\}$, $W = \{(c, d, c, -d)\}$. Tổng có dạng $(a + c,\ -a + d,\ b + c,\ b - d)$.
+
+**Bước 3 (với tới $e_1$).** Cần $a + c = 1$, $-a + d = 0$, $b + c = 0$, $b - d = 0$. Từ ba phương trình cuối: $d = a$, $b = d = a$, $c = -b = -a$; thay vào phương trình đầu: $a - a = 0 \ne 1$. Hệ vô nghiệm, nên $e_1 \notin U + W$.
+
+**Kết luận.** $U \cap W$ là một đường thẳng qua gốc và $U + W \ne \mathbb{R}^4$. Ở bài Cơ sở và số chiều của không gian con ta sẽ có công thức $\dim(U + W) = \dim U + \dim W - \dim(U \cap W) = 2 + 2 - 1 = 3$, khớp với kết quả này.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chỉ kiểm tra vectơ không">
+
+Chứa $0$ là điều kiện cần nhưng không đủ: nửa mặt phẳng $\{x \ge 0\}$ và hợp hai trục đều chứa $0$ mà không phải không gian con. Phải kiểm tra cả hai phép toán đóng.
+
+</SaiLam>
+
+<SaiLam tieu_de="thử với vài vectơ cụ thể rồi kết luận là không gian con">
+
+Muốn chứng minh tính đóng phải lấy $u, v$ **tổng quát** thuộc $W$ (dùng điều kiện định nghĩa $W$) và $k$ bất kỳ. Ngược lại, muốn bác bỏ chỉ cần **một** phản ví dụ cụ thể, càng đơn giản càng tốt.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ tập nghiệm của mọi hệ tuyến tính đều là không gian con">
+
+Chỉ hệ **thuần nhất** $Ax = 0$. Tập nghiệm của $Ax = b$ với $b \ne 0$ không chứa $0$; nó là không gian nghiệm $N(A)$ tịnh tiến đi một nghiệm riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng đa thức bậc đúng bằng n">
+
+Tập các đa thức bậc đúng bằng $n$ không chứa đa thức $0$ và không đóng với phép cộng (các hệ số bậc cao có thể triệt tiêu). Không gian đúng là $\mathbb{R}_n[x]$: bậc **không quá** $n$.
+
+</SaiLam>
