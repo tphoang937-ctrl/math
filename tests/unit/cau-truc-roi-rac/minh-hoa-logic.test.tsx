@@ -106,3 +106,17 @@ describe('QuyNapDomino', () => {
     expect(screen.getByTestId('thong-bao').textContent).toMatch(/P\(1\) sai/);
   });
 });
+
+describe('sửa lỗi hiển thị', () => {
+  it('QuyNapDomino: nhãn số không nằm trong phần tử bị xoay khi quân đổ', () => {
+    const { container } = render(<QuyNapDomino preset="tong-n" den={5} />);
+    fireEvent.click(screen.getByRole('button', { name: /đẩy/i }));
+    expect(container.querySelectorAll('.domino.do').length).toBe(5);
+    expect(container.querySelectorAll('.domino.do text').length).toBe(0);
+  });
+
+  it('KiemTraSuyLuan: không đặt ngoặc quanh tiền đề là biến đơn', () => {
+    render(<KiemTraSuyLuan tien_de={['p → q', 'p']} ket_luan="q" />);
+    expect(screen.getByTestId('ket-qua-suy-luan').textContent).toMatch(/\(p → q\) ∧ p → q là hằng đúng/);
+  });
+});
