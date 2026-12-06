@@ -1,7 +1,7 @@
 ---
-/** Bảng chân trị tự sinh từ biểu thức nhập vào; chế độ so sánh hai biểu thức; kiểu Boole có dạng chính tắc. */
-import C from './BangChanTri';
+import C, { type BangChanTriProps } from './BangChanTri';
 import './ctrr.css';
-const props = Astro.props as Record<string, unknown>;
+type Props = BangChanTriProps;
+const props = Astro.props;
 ---
 <div class="tt-dao" data-thanh-phan="BangChanTri"><C client:visible {...props} /></div>

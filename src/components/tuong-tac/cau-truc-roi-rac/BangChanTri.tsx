@@ -16,7 +16,7 @@ import {
 
 const MAX_VARS = 5;
 
-interface Props {
+export interface BangChanTriProps {
   /** biểu thức ban đầu */
   bieu_thuc?: string;
   /** có thì bật chế độ so sánh với biểu thức thứ hai */
@@ -45,7 +45,7 @@ function tryParse(s: string): Parsed {
 
 const LOAI: Record<string, string> = { 'hang-dung': 'hằng đúng', 'hang-sai': 'hằng sai', 'thoa-duoc': 'thoả được (không hằng đúng, không hằng sai)' };
 
-export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'logic', cot_trung_gian = true, chinh_tac = false, goi_y = [], tieu_de }: Props) {
+export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'logic', cot_trung_gian = true, chinh_tac = false, goi_y = [], tieu_de }: BangChanTriProps) {
   const [src1, setSrc1] = useState(bieu_thuc);
   const [src2, setSrc2] = useState(so_sanh ?? '');
   const compare = so_sanh !== undefined;

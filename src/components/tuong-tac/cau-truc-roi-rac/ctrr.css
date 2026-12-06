@@ -36,9 +36,8 @@
 .ctrr-day-so .so.pvd { background: color-mix(in srgb, var(--xau) 35%, transparent); }
 .ctrr-cong-thuc { text-align: center; overflow-x: auto; }
 .ctrr-domino .nen { stroke: var(--vien); stroke-width: 2; }
-.ctrr-domino .domino rect { fill: var(--chinh); transition: transform 0.35s ease-in; }
-.ctrr-domino .domino.sai rect { fill: var(--xau); }
-.ctrr-domino .domino { transition: transform 0.35s ease-in; }
-.ctrr-domino .domino.do { transform: rotate(62deg); }
+.ctrr-domino rect.domino { fill: var(--chinh); transform-box: fill-box; transform-origin: 100% 100%; transition: transform 0.35s ease-in; }
+.ctrr-domino rect.domino.sai { fill: var(--xau); }
+.ctrr-domino rect.domino.do { transform: rotate(62deg); }
 .ctrr-domino text { font-size: 11px; }
 @media (prefers-reduced-motion: reduce) { .ctrr-domino .domino { transition: none; } }

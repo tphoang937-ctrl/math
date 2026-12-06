@@ -2,7 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { Demo, Select } from '../core';
 import { danhGia, LUONG_TU, PRESET_LUONG_TU, taoBang, type DangLuongTu } from './lib/luong-tu';
 
-interface Props {
+export interface LuongTuLuoiProps {
   /** id preset trong PRESET_LUONG_TU: nho-hon, nho-hon-bang, tong-bang-4, uoc-so, tu-do */
   preset?: string;
   tieu_de?: string;
@@ -17,7 +17,7 @@ const NGHIA: Record<DangLuongTu, string> = {
   '∃x∃y': 'có ít nhất một ô 1',
 };
 
-export default function LuongTuLuoi({ preset = 'tong-bang-4', tieu_de }: Props) {
+export default function LuongTuLuoi({ preset = 'tong-bang-4', tieu_de }: LuongTuLuoiProps) {
   const [id, setId] = useState(PRESET_LUONG_TU[preset] ? preset : 'tong-bang-4');
   const p = PRESET_LUONG_TU[id]!;
   const [bang, setBang] = useState(() => taoBang(p));

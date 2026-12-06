@@ -1,6 +1,7 @@
 ---
-import C from './LuongTuLuoi';
+import C, { type LuongTuLuoiProps } from './LuongTuLuoi';
 import './ctrr.css';
-const props = Astro.props as Record<string, unknown>;
+type Props = LuongTuLuoiProps;
+const props = Astro.props;
 ---
 <div class="tt-dao" data-thanh-phan="LuongTuLuoi"><C client:visible {...props} /></div>

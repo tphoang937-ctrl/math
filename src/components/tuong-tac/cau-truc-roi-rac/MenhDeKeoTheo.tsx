@@ -2,7 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { Demo, Select, Slider } from '../core';
 import { bonDang, VI_TU_SO } from './lib/keo-theo-so';
 
-interface Props {
+export interface MenhDeKeoTheoProps {
   p?: string;
   q?: string;
   N?: number;
@@ -11,7 +11,7 @@ interface Props {
 
 const OPTS = Object.entries(VI_TU_SO).map(([value, v]) => ({ value, label: v.ten }));
 
-export default function MenhDeKeoTheo({ p = 'chan', q = 'binh-phuong-chan', N = 30, tieu_de }: Props) {
+export default function MenhDeKeoTheo({ p = 'chan', q = 'binh-phuong-chan', N = 30, tieu_de }: MenhDeKeoTheoProps) {
   const [pi, setP] = useState(VI_TU_SO[p] ? p : 'chan');
   const [qi, setQ] = useState(VI_TU_SO[q] ? q : 'binh-phuong-chan');
   const [n, setN] = useState(N);

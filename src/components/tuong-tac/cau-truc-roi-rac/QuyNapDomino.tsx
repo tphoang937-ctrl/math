@@ -3,7 +3,7 @@ import katex from 'katex';
 import { Demo, Select, Slider } from '../core';
 import { dayDomino, PRESET_QUY_NAP } from './lib/quy-nap';
 
-interface Props {
+export interface QuyNapDominoProps {
   preset?: string;
   bat_dau?: number;
   den?: number;
@@ -22,7 +22,7 @@ const TEN: Record<string, string> = {
 
 const so = (x: number) => (Number.isInteger(x) ? String(x) : x.toFixed(4).replace('.', ','));
 
-export default function QuyNapDomino({ preset = 'tong-n', bat_dau, den = 10, tieu_de }: Props) {
+export default function QuyNapDomino({ preset = 'tong-n', bat_dau, den = 10, tieu_de }: QuyNapDominoProps) {
   const [id, setId] = useState(PRESET_QUY_NAP[preset] ? preset : 'tong-n');
   const p = PRESET_QUY_NAP[id]!;
   const [n0, setN0] = useState(bat_dau ?? p.n0);
@@ -81,8 +81,8 @@ export default function QuyNapDomino({ preset = 'tong-n', bat_dau, den = 10, tie
             const cx = 16 + i * w;
             const lop = `domino ${x.dung ? 'dung' : 'sai'} ${day && x.do ? 'do' : ''}`;
             return (
-              <g key={x.n} class={lop} style={{ transformOrigin: `${cx + 10}px 70px`, transitionDelay: `${i * 60}ms` }}>
-                <rect x={cx} y="22" width="10" height="48" rx="2" />
+              <g key={x.n}>
+                <rect class={lop} x={cx} y="22" width="10" height="48" rx="2" style={{ transitionDelay: `${i * 60}ms` }} />
                 <text x={cx + 5} y="86" text-anchor="middle">
                   {x.n}
                 </text>

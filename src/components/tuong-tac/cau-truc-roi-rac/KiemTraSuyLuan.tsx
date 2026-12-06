@@ -2,7 +2,7 @@ import { useMemo, useState } from 'preact/hooks';
 import { Demo, Toggle } from '../core';
 import { assignments, evaluate, format, parse, variables, type Expr } from './lib/logic';
 
-interface Props {
+export interface KiemTraSuyLuanProps {
   tien_de?: string[];
   ket_luan?: string;
   tieu_de?: string;
@@ -10,7 +10,7 @@ interface Props {
 
 const MAX_VARS = 5;
 
-export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 'q', tieu_de }: Props) {
+export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 'q', tieu_de }: KiemTraSuyLuanProps) {
   const [src, setSrc] = useState(tien_de.join('\n'));
   const [kl, setKl] = useState(ket_luan);
   const [chiHien, setChiHien] = useState(false);
@@ -39,6 +39,8 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
   }, [src, kl]);
 
   const b = (x: boolean) => (x ? '1' : '0');
+  /** in biểu thức, thêm ngoặc khi nó không phải biến, hằng hay phủ định của biến */
+  const boc = (e: Expr) => (e.k === 'var' || e.k === 'const' || (e.k === 'not' && e.a.k === 'var') ? format(e) : `(${format(e)})`);
   let readout;
   if ('err' in res) readout = <p role="alert" class="tt-bad">{res.err}</p>;
   else {
@@ -46,7 +48,7 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
     readout =
       pv.length === 0 ? (
         <p class="tt-ok" data-testid="ket-qua-suy-luan">
-          Suy luận hợp lệ: ở mọi dòng (tô xanh) mà các tiền đề cùng đúng, kết luận cũng đúng. Tức là ({res.prem.map((e) => format(e)).join(') ∧ (')}) → {format(res.c)} là hằng đúng.
+          Suy luận hợp lệ: ở mọi dòng (tô xanh) mà các tiền đề cùng đúng, kết luận cũng đúng. Tức là {res.prem.map(boc).join(' ∧ ')} → {boc(res.c)} là hằng đúng.
         </p>
       ) : (
         <p class="tt-bad" data-testid="ket-qua-suy-luan">
