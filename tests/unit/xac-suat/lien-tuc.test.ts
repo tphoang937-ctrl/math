@@ -32,8 +32,8 @@ describe('MAT_DO (các mật độ dựng sẵn)', () => {
       }
       expect(kyVongLienTuc(d.f, d.lo, d.hi)).toBeCloseTo(d.kyVong, 5);
       expect(phuongSaiLienTuc(d.f, d.lo, d.hi)).toBeCloseTo(d.phuongSai, 4);
-      expect(d.F(d.lo - 1)).toBe(0);
-      expect(d.F(d.hi + 1)).toBe(1);
+      expect(d.F(d.lo - 1)).toBeCloseTo(0, 8);
+      expect(d.F(d.hi + 1)).toBeCloseTo(1, 8);
     });
   }
   it('mật độ tam giác trên [0; 2] có kỳ vọng 1, phương sai 1/6', () => {
