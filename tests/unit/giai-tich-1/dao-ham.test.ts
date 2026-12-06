@@ -51,6 +51,9 @@ describe('định lý Lagrange: điểm c', () => {
     expect(cs[0]).toBeCloseTo(Math.PI / 2, 6);
     expect(cs[1]).toBeCloseTo((3 * Math.PI) / 2, 6);
   });
+  it('|x| trên [−1; 2]: không khả vi tại 0 nên không có c (không báo nhầm c ≈ 0)', () => {
+    expect(diemGiaTriTrungBinh(Math.abs, -1, 2)).toEqual([]);
+  });
   it('mọi điểm c nằm trong khoảng mở (a; b)', () => {
     const cs = diemGiaTriTrungBinh((x) => x ** 4 - 2 * x * x, -2, 2.5);
     for (const c of cs) {
@@ -59,6 +62,12 @@ describe('định lý Lagrange: điểm c', () => {
       const k = ((2.5 ** 4 - 2 * 2.5 ** 2) - (16 - 8)) / 4.5;
       expect(daoHamSo((x) => x ** 4 - 2 * x * x, c)).toBeCloseTo(k, 5);
     }
+  });
+});
+
+describe('id mẫu không mã hoá kỳ thi', () => {
+  it('không có id dạng gk23, ck24… (loại kỳ thi + năm)', () => {
+    for (const m of [...LOPITAL_MAU, ...TAYLOR_MAU]) expect(m.id).not.toMatch(/^(gk|ck)\d/);
   });
 });
 
@@ -78,8 +87,8 @@ describe('mẫu L’Hôpital', () => {
   it('có ít nhất một phản ví dụ: f′/g′ không có giới hạn nhưng f/g có', () => {
     expect(LOPITAL_MAU.some((m) => !m.tiSoDaoHamCoGioiHan)).toBe(true);
   });
-  it('có mẫu lấy từ đề cuối kỳ 2024–2025 câu 1b: (arctan x − x)/x³ → −1/3', () => {
-    const m = LOPITAL_MAU.find((p) => p.id === 'ck24')!;
+  it('có mẫu Thực chiến: (arctan x − x)/x³ → −1/3', () => {
+    const m = LOPITAL_MAU.find((p) => p.id === 'arctan-x3')!;
     expect(m.gioiHan).toBeCloseTo(-1 / 3, 12);
   });
 });
@@ -92,6 +101,23 @@ describe('điểm đặc biệt khi khảo sát', () => {
     expect(r.cucTri[1]!.x).toBeCloseTo(1, 6);
     expect(r.diemUon).toHaveLength(1);
     expect(r.diemUon[0]).toBeCloseTo(0, 5);
+  });
+  it('1/x: không có cực trị, không có điểm uốn (0 không thuộc tập xác định dù f″ đổi dấu)', () => {
+    const r = diemDacBiet((x) => 1 / x, -3, 3, 1200);
+    expect(r.cucTri).toEqual([]);
+    expect(r.diemUon).toEqual([]);
+  });
+  it('1/x²: f′ đổi dấu qua tiệm cận x = 0 nhưng đó không phải cực đại', () => {
+    expect(diemDacBiet((x) => 1 / (x * x), -3, 3, 1200).cucTri).toEqual([]);
+    expect(diemDacBiet((x) => 1 / (x * x), -2.9, 3.1, 1000).cucTri).toEqual([]);
+  });
+  it('|x| vẫn có cực tiểu tại 0 (f liên tục, f′ đổi dấu), ∛x vẫn có điểm uốn tại 0', () => {
+    const r = diemDacBiet(Math.abs, -3, 3, 1200);
+    expect(r.cucTri.map((p) => p.loai)).toEqual(['cuc-tieu']);
+    expect(r.cucTri[0]!.x).toBeCloseTo(0, 6);
+    const u = diemDacBiet(Math.cbrt, -2.9, 3.1, 1000).diemUon;
+    expect(u).toHaveLength(1);
+    expect(u[0]).toBeCloseTo(0, 4);
   });
   it('x⁴ có cực tiểu tại 0 nhưng không có điểm uốn', () => {
     const r = diemDacBiet((x) => x ** 4, -2, 2);
@@ -113,13 +139,13 @@ describe('đa thức Taylor', () => {
       expect(Math.abs(giaTriTaylor(m, 4, x) - f(x))).toBeLessThan(1e-9 * Math.max(1, Math.abs(f(x))));
     });
   }
-  it('các mẫu theo đề thi: x·e^{2x} (GK23), e^{2x} tại 1 (GK24), √(1 − x) (GK26)', () => {
-    const xe = TAYLOR_MAU.find((m) => m.id === 'gk23')!;
+  it('các mẫu Thực chiến: x·e^{2x}, e^{2x} tại 1, √(1 − x)', () => {
+    const xe = TAYLOR_MAU.find((m) => m.id === 'x-e2x')!;
     expect([0, 1, 2, 3].map((k) => xe.heSo(k))).toEqual([0, 1, 2, 2]);
-    const e2 = TAYLOR_MAU.find((m) => m.id === 'gk24')!;
+    const e2 = TAYLOR_MAU.find((m) => m.id === 'e2x-tai-1')!;
     expect(e2.x0).toBe(1);
     expect(e2.heSo(4)).toBeCloseTo((Math.exp(2) * 16) / 24, 12);
-    const can = TAYLOR_MAU.find((m) => m.id === 'gk26')!;
+    const can = TAYLOR_MAU.find((m) => m.id === 'can-1-tru-x')!;
     expect([0, 1, 2].map((k) => can.heSo(k))).toEqual([1, -0.5, -0.125]);
   });
 });
