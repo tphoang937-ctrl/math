@@ -1,0 +1,43 @@
+---
+bai: [thong-ke/so-sanh-trung-binh/t-theo-cap]
+muc: thong-hieu
+bo_de: bo-003
+thu_tu: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-on-tap-de-02
+---
+
+Để đánh giá hiệu quả của việc cải tiến quy trình đóng học phí, người ta khảo sát ý kiến đánh giá mức độ hài lòng của phụ huynh học sinh trước và sau khi cải tiến. Dưới đây là một phần kết quả nhận được khi phân tích số liệu bằng công cụ Paired-Samples T Test trên SPSS (biết giá trị kiểm định cặp Sig. (2-tailed) = .000):
+
+**Bảng 1. Paired Samples Statistics**
+
+| Pair 1 | Mean | N | Std. Deviation | Std. Error Mean |
+|---|---:|---:|---:|---:|
+| Trước khi cải tiến | 7.20 | 40 | 1.067 | .169 |
+| Sau khi cải tiến | 8.03 | 40 | 1.441 | .228 |
+
+a. Hãy giải thích thông tin của các số liệu trong bảng kết quả trên.
+
+b. Với mức ý nghĩa 5%, hãy đánh giá việc cải tiến quy trình đóng học phí có làm thay đổi mức độ hài lòng của phụ huynh hay không.
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- $N = 40$ phụ huynh đánh giá ở cả hai thời điểm (dữ liệu theo cặp).
+- Trước cải tiến: điểm hài lòng trung bình $7{,}20$, độ lệch chuẩn $1{,}067$, sai số chuẩn $1{,}067/\sqrt{40} \approx 0{,}169$.
+- Sau cải tiến: trung bình $8{,}03$, độ lệch chuẩn $1{,}441$ (ý kiến phân tán hơn trước), sai số chuẩn $1{,}441/\sqrt{40} \approx 0{,}228$.
+- Suy ra thêm được: chênh lệch trung bình $\bar d = 7{,}20 - 8{,}03 = -0{,}83$ điểm (sau cao hơn trước $0{,}83$ điểm) và bậc tự do của kiểm định cặp $\mathrm{df} = 40 - 1 = 39$.
+- **Không** suy ra được độ lệch chuẩn của hiệu $S_d$, sai số chuẩn của hiệu, giá trị $t$ hay khoảng tin cậy: $S_d^2 = S_1^2 + S_2^2 - 2rS_1S_2$ cần hệ số tương quan $r$ giữa hai lần đánh giá, bảng không cho.
+
+**b. Kiểm định hai phía.** Gọi $\mu_1$, $\mu_2$ là mức hài lòng trung bình trước và sau cải tiến.
+
+**Bước 1 – giả thuyết.** Đề hỏi "có làm **thay đổi**": $H_0: \mu_1 = \mu_2$; $H_1: \mu_1 \ne \mu_2$.
+
+**Bước 2 – điều kiện.** Hai lần đo trên cùng phụ huynh nên dùng kiểm định $t$ theo cặp (không dùng $t$ hai mẫu độc lập); $n = 40$ đủ lớn.
+
+**Bước 3 – so sánh.** Theo đề, Sig. (2-tailed) $= .000$, tức p-value $< 0{,}0005 < 0{,}05$.
+
+**Bước 4 – kết luận.** Bác bỏ $H_0$. Ở mức ý nghĩa 5%, việc cải tiến quy trình đóng học phí có làm thay đổi mức độ hài lòng của phụ huynh; vì điểm trung bình tăng từ 7,20 lên 8,03, sự thay đổi theo hướng **tăng** khoảng 0,83 điểm.
+
+</LoiGiai>
