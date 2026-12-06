@@ -1,0 +1,8 @@
+---
+import C, { type LuoiDuongDiProps } from './LuoiDuongDi';
+import './ctrr.css';
+import './dem.css';
+type Props = LuoiDuongDiProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="LuoiDuongDi"><C client:visible {...props} /></div>

@@ -100,7 +100,10 @@ describe('bù trừ: toàn ánh, mất thứ tự', () => {
       for (let code = 0; code < n ** m; code++) {
         const anh = new Set<number>();
         let c = code;
-        for (let i = 0; i < m; i++) (anh.add(c % n), (c = Math.floor(c / n)));
+        for (let i = 0; i < m; i++) {
+          anh.add(c % n);
+          c = Math.floor(c / n);
+        }
         if (anh.size === n) dem++;
       }
       expect(soToanAnh(m, n)).toBe(dem);
