@@ -1,0 +1,484 @@
+---
+mo_ta: PCA k chiều theo hai góc nhìn – cực đại phương sai giữ lại và cực tiểu sai số tái tạo – cùng chứng minh chúng tương đương; tính bằng SVD, chọn số thành phần, PCA trên dữ liệu chuẩn hoá, mẹo ma trận Gram khi số đặc trưng lớn hơn số mẫu, điểm số không tương quan.
+thoi_luong: 100
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 10, §10.1–10.6 (Maximum Variance Perspective, Projection Perspective, PCA in High Dimensions, Key Steps of PCA in Practice)"
+  - tai_lieu: dai-so-tuyen-tinh-strang
+    vi_tri: "Chương 7, §7.3 Principal component analysis"
+cap_nhat: 2026-12-06
+---
+
+import PcaHaiGocNhin from '../../../../components/tuong-tac/toan-cho-ml/PcaHaiGocNhin.astro';
+
+## Trực giác
+
+Bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" /> đã giới thiệu PCA: thành phần chính thứ nhất là hướng mà hình chiếu của dữ liệu trải rộng nhất, và đó là vectơ riêng ứng với trị riêng lớn nhất của ma trận hiệp phương sai $S$. Bài này đi tiếp ba câu hỏi mà người làm dữ liệu gặp ngay khi dùng PCA thật.
+
+**Một: vì sao lại là phương sai?** Muốn thay mỗi mẫu $p$ chiều bằng $k$ con số ($k$ nhỏ hơn nhiều) sao cho mất ít thông tin nhất. Một cách đo "mất mát" rất tự nhiên: chiếu mỗi điểm xuống một không gian $k$ chiều, dựng lại, rồi đo khoảng cách giữa điểm thật và điểm dựng lại. Hoá ra cực tiểu sai số dựng lại **chính là** cực đại phương sai giữ lại, nhờ định lý Pythagore: bình phương độ dài của mỗi điểm (đã định tâm) tách thành phần giữ lại cộng phần bị bỏ. Tổng không đổi, nên giữ được nhiều thì bỏ đi ít.
+
+**Hai: lấy bao nhiêu thành phần?** Các trị riêng $\lambda_1 \ge \lambda_2 \ge \dots$ cho biết mỗi thành phần mang bao nhiêu phương sai; tỉ lệ cộng dồn cho biết giữ $k$ thành phần thì còn bao nhiêu phần trăm.
+
+**Ba: khi nào PCA đánh lừa ta?** Khi các đặc trưng có đơn vị khác nhau: đổi mét sang centimét là đủ làm thành phần chính quay đi. Khi đó phải chuẩn hoá. Và khi số đặc trưng lớn hơn rất nhiều số mẫu (ảnh, dữ liệu gen), có một mẹo tính toán đưa bài toán về ma trận $n \times n$.
+
+## Minh hoạ tương tác
+
+Xoay hướng $w$ của đường thẳng qua tâm $\bar x$. Mỗi đoạn đỏ là phần dư của một điểm sau khi chiếu lên đường thẳng; thanh màu chia tổng phương sai $\operatorname{tr}S$ thành phần giữ lại $w^TSw$ (xanh) và sai số tái tạo trung bình (đỏ). Để ý tổng hai phần không đổi khi xoay: khi phần xanh lớn nhất thì phần đỏ nhỏ nhất, và đó là lúc $w$ trùng PC1. Sau đó kéo thanh **Đơn vị đặc trưng 1** (như đổi đơn vị đo) và bấm lại **Đặt w theo PC1**: hướng chính quay theo. Bật **Chuẩn hoá từng đặc trưng** để thấy kết quả không còn phụ thuộc đơn vị.
+
+<PcaHaiGocNhin goc={100} />
+
+## Định nghĩa
+
+Ký hiệu như bài <LienKetBai id="toan-cho-ml/dai-so-tuyen-tinh-ml/du-lieu-la-ma-tran" />: dữ liệu $X \in \mathbb R^{n \times p}$, trung bình $\bar x$, các mẫu đã định tâm $c_i = x_i - \bar x$ (hàng của $X_c$), ma trận hiệp phương sai $S = \frac{1}{n-1}X_c^TX_c$. Vì $S$ đối xứng nửa xác định dương, theo định lý phổ có ma trận trực giao $Q = (q_1 \cdots q_p)$ với
+
+$$
+S = Q\Lambda Q^T, \qquad \Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_p), \qquad \lambda_1 \ge \lambda_2 \ge \dots \ge \lambda_p \ge 0.
+$$
+
+Ta viết $Q_k = (q_1 \cdots q_k)$ cho $k$ vectơ riêng đầu. Nhắc lại vết: $\operatorname{tr}S = \sum_j s_{jj} = \lambda_1 + \dots + \lambda_p$ là **tổng phương sai** của dữ liệu.
+
+### Góc nhìn cực đại phương sai
+
+<DinhNghia tieu_de="chiếu xuống k chiều, phương sai giữ lại">
+
+Cho $W \in \mathbb R^{p \times k}$ có các cột trực chuẩn ($W^TW = I_k$). **Điểm số** của mẫu $i$ là $t_i = W^Tc_i \in \mathbb R^k$ (toạ độ của hình chiếu theo các cột của $W$). **Phương sai giữ lại** là
+
+$$
+V(W) = \frac{1}{n-1}\sum_{i=1}^{n}\|t_i\|^2 = \operatorname{tr}(W^TSW).
+$$
+
+</DinhNghia>
+
+Đẳng thức cuối: $\sum_i\|W^Tc_i\|^2 = \|X_cW\|_F^2 = \operatorname{tr}(W^TX_c^TX_cW)$. Với $k = 1$, $W = w$ là một vectơ đơn vị và $V(w) = w^TSw$ là phương sai của hình chiếu, như bài SVD.
+
+<DinhLy tieu_de="PCA cực đại phương sai giữ lại">
+
+Với mọi $W \in \mathbb R^{p \times k}$ có $W^TW = I_k$:
+
+$$
+\operatorname{tr}(W^TSW) \le \lambda_1 + \lambda_2 + \dots + \lambda_k,
+$$
+
+và dấu bằng xảy ra khi $W = Q_k$. Các cột của $Q_k$ là $k$ **thành phần chính** đầu tiên.
+
+</DinhLy>
+
+*Chứng minh.* Đặt $B = Q^TW \in \mathbb R^{p \times k}$. Vì $Q$ trực giao, $B^TB = W^TQQ^TW = W^TW = I_k$, và
+
+$$
+\operatorname{tr}(W^TSW) = \operatorname{tr}(W^TQ\Lambda Q^TW) = \operatorname{tr}(B^T\Lambda B) = \sum_{i=1}^{p}\lambda_i\,\gamma_i, \qquad \gamma_i = \sum_{j=1}^{k}b_{ij}^2,
+$$
+
+trong đó $\gamma_i$ là bình phương độ dài hàng $i$ của $B$. Ba nhận xét về các trọng số $\gamma_i$:
+
+- $\gamma_i \ge 0$;
+- $\sum_i\gamma_i = \sum_{i,j}b_{ij}^2 = \operatorname{tr}(B^TB) = k$;
+- $\gamma_i \le 1$: các cột của $B$ trực chuẩn nên bổ sung được thành một cơ sở trực chuẩn của $\mathbb R^p$, tức thành ma trận trực giao $(B\ B')$ cấp $p$. Các hàng của ma trận trực giao có độ dài 1, và hàng $i$ của $B$ là một phần của hàng $i$ đó, nên $\gamma_i \le 1$.
+
+Bây giờ so sánh với $\lambda_1 + \dots + \lambda_k$. Với $i \le k$ thì $\lambda_i \ge \lambda_k$ và $\gamma_i - 1 \le 0$; với $i \gt k$ thì $\lambda_i \le \lambda_k$ và $\gamma_i \ge 0$. Do đó
+
+$$
+\sum_{i=1}^{p}\lambda_i\gamma_i - \sum_{i=1}^{k}\lambda_i = \sum_{i \le k}\lambda_i(\gamma_i - 1) + \sum_{i \gt k}\lambda_i\gamma_i \le \lambda_k\sum_{i \le k}(\gamma_i - 1) + \lambda_k\sum_{i \gt k}\gamma_i = \lambda_k\Big(\sum_{i=1}^{p}\gamma_i - k\Big) = 0.
+$$
+
+Với $W = Q_k$ thì $B = Q^TQ_k$ gồm $k$ cột đầu của $I_p$, nên $\gamma_1 = \dots = \gamma_k = 1$, các $\gamma_i$ còn lại bằng 0, và tổng bằng đúng $\lambda_1 + \dots + \lambda_k$. $\square$
+
+<LuuY tieu_de="nghiệm duy nhất đến đâu">
+
+Nếu $W$ đạt cực đại thì $WR$ cũng đạt, với mọi ma trận trực giao $R$ cấp $k$ (vì $\operatorname{tr}(R^TW^TSWR) = \operatorname{tr}(W^TSW)$). Vậy điều PCA xác định là **không gian con** $\operatorname{span}(q_1, \dots, q_k)$, và không gian này duy nhất khi $\lambda_k \gt \lambda_{k+1}$. Từng vectơ $q_i$ chỉ xác định đến dấu (và đến phép quay nếu có trị riêng bội): hai phần mềm có thể cho thành phần chính ngược dấu nhau, cả hai đều đúng.
+
+</LuuY>
+
+### Góc nhìn phép chiếu
+
+<DinhNghia tieu_de="tái tạo và sai số tái tạo">
+
+Với $W$ như trên, **điểm tái tạo** của mẫu $i$ là $\hat x_i = \bar x + WW^Tc_i = \bar x + Wt_i$ (hình chiếu trực giao của $x_i$ lên tập phẳng $\bar x + \operatorname{span}(W)$). **Sai số tái tạo trung bình** là
+
+$$
+J(W) = \frac{1}{n-1}\sum_{i=1}^{n}\|x_i - \hat x_i\|^2.
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="hai góc nhìn là một">
+
+Với mọi $W \in \mathbb R^{p \times k}$ có $W^TW = I_k$:
+
+$$
+V(W) + J(W) = \operatorname{tr}S.
+$$
+
+Do đó $J(W) \ge \lambda_{k+1} + \dots + \lambda_p$, dấu bằng khi $W = Q_k$: cực tiểu sai số tái tạo và cực đại phương sai giữ lại có cùng nghiệm.
+
+</DinhLy>
+
+*Chứng minh.* Đặt $P = WW^T$. Ta có $P^T = P$ và $P^2 = W(W^TW)W^T = P$, nên $P$ là phép chiếu trực giao (lên $\operatorname{span}(W)$). Với mỗi $i$, $c_i = Pc_i + (I - P)c_i$ và hai phần vuông góc nhau:
+
+$$
+(Pc_i)^T(I - P)c_i = c_i^TP(I - P)c_i = c_i^T(P - P^2)c_i = 0.
+$$
+
+Theo định lý Pythagore $\|c_i\|^2 = \|Pc_i\|^2 + \|(I - P)c_i\|^2$. Ở đây $\|Pc_i\|^2 = c_i^TWW^TWW^Tc_i = \|W^Tc_i\|^2 = \|t_i\|^2$ và $(I - P)c_i = x_i - \hat x_i$. Cộng theo $i$ rồi chia $n - 1$:
+
+$$
+\frac{1}{n-1}\sum_i\|c_i\|^2 = V(W) + J(W).
+$$
+
+Vế trái là $\frac{1}{n-1}\operatorname{tr}(X_c^TX_c) = \operatorname{tr}S$. Kết hợp với định lý cực đại phương sai: $J(W) = \operatorname{tr}S - V(W) \ge (\lambda_1 + \dots + \lambda_p) - (\lambda_1 + \dots + \lambda_k)$, dấu bằng khi $W = Q_k$. $\square$
+
+Định lý chỉ xét các tập phẳng đi qua $\bar x$. Bài tập cuối chứng minh không mất gì: trong mọi tập phẳng $k$ chiều, tập tốt nhất luôn có thể chọn đi qua tâm dữ liệu.
+
+### Tính PCA bằng SVD
+
+<DinhLy tieu_de="PCA qua SVD của dữ liệu đã định tâm">
+
+Giả sử $X_c = U\Sigma V^T$ là SVD, các giá trị kỳ dị $\sigma_1 \ge \sigma_2 \ge \dots$. Khi đó có thể chọn:
+
+1. thành phần chính $q_i = v_i$ (cột của $V$), phương sai $\lambda_i = \dfrac{\sigma_i^2}{n - 1}$;
+2. ma trận điểm số $T = X_cV_k = U_k\Sigma_k$ (hàng $i$ là $t_i^T$);
+3. dữ liệu tái tạo (đã định tâm) $X_cV_kV_k^T = U_k\Sigma_kV_k^T$, chính là xấp xỉ hạng $k$ tốt nhất của $X_c$ (Eckart–Young), và $J(V_k) = \dfrac{1}{n-1}\sum_{i \gt k}\sigma_i^2$.
+
+</DinhLy>
+
+*Chứng minh.* (1) và (2) là định lý "PCA là trị riêng của $S$, là SVD của $X_c$" của bài <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/svd" />. (3): $X_cV_k = U\Sigma V^TV_k = U_k\Sigma_k$ vì $V^TV_k$ gồm $k$ cột đầu của $I$. Sai số: $J(V_k) = \operatorname{tr}S - V(V_k) = \sum_{i \gt k}\lambda_i = \frac{1}{n-1}\sum_{i \gt k}\sigma_i^2$. $\square$
+
+Thực hành luôn tính PCA bằng SVD của $X_c$ chứ không lập $X_c^TX_c$: lập tích làm bình phương số điều kiện, mất một nửa số chữ số chính xác.
+
+### Chọn số thành phần
+
+<DinhNghia tieu_de="tỉ lệ phương sai giải thích">
+
+Thành phần thứ $i$ **giải thích** tỉ lệ $\lambda_i / \operatorname{tr}S$ của tổng phương sai; giữ $k$ thành phần đầu thì giữ tỉ lệ cộng dồn
+
+$$
+\rho_k = \frac{\lambda_1 + \dots + \lambda_k}{\lambda_1 + \dots + \lambda_p}.
+$$
+
+</DinhNghia>
+
+Hai cách chọn $k$ phổ biến: lấy $k$ nhỏ nhất với $\rho_k$ vượt một ngưỡng (80%, 90%, 95% tuỳ mục đích), hoặc vẽ $\lambda_i$ theo $i$ (**biểu đồ khuỷu**, scree plot) và cắt ở chỗ đường gãy, sau đó các trị riêng nhỏ và gần nhau như nhiễu. Khi PCA là bước tiền xử lý cho một mô hình, cách đáng tin nhất là chọn $k$ theo sai số của mô hình trên tập kiểm định.
+
+### Chuẩn hoá và ma trận tương quan
+
+Nếu nhân đặc trưng $j$ với $c_j \gt 0$ (đổi đơn vị), dữ liệu thành $XC$ với $C = \operatorname{diag}(c_1, \dots, c_p)$ và ma trận hiệp phương sai thành $CSC$. Trị riêng và vectơ riêng của $CSC$ nói chung khác của $S$: **PCA trên ma trận hiệp phương sai phụ thuộc đơn vị đo**.
+
+<TinhChat tieu_de="PCA trên dữ liệu chuẩn hoá">
+
+PCA trên ma trận chuẩn hoá $Z$ là PCA với ma trận tương quan $R$ thay cho $S$, và không đổi khi đổi đơn vị của bất kỳ đặc trưng nào (nhân với hằng số dương). Tổng phương sai lúc đó bằng $\operatorname{tr}R = p$.
+
+</TinhChat>
+
+*Chứng minh.* Ma trận hiệp phương sai của $Z$ là $\frac{1}{n-1}Z^TZ = R$. Đổi đơn vị $X \mapsto XC$ làm độ lệch chuẩn thành $c_js_j$, nên $Z = X_cD^{-1} \mapsto X_cC(DC)^{-1} = X_cD^{-1}$: $Z$ không đổi. Các phần tử chéo của $R$ bằng 1 nên $\operatorname{tr}R = p$. $\square$
+
+Chuẩn hoá hay không là một lựa chọn mô hình: khi các đặc trưng cùng đơn vị và độ lớn có ý nghĩa (ví dụ cường độ các điểm ảnh) thì thường **không** chuẩn hoá; khi đơn vị khác nhau thì gần như luôn chuẩn hoá.
+
+### Khi số đặc trưng lớn hơn số mẫu
+
+Với 100 ảnh khuôn mặt, mỗi ảnh $1000 \times 1000$ điểm ảnh, $p = 10^6$: ma trận $S$ cỡ $10^6 \times 10^6$, không thể lập. Nhưng $X_c$ chỉ có hạng không quá $n - 1 = 99$.
+
+<DinhLy tieu_de="mẹo ma trận Gram">
+
+Nếu $X_cX_c^Tu = \mu u$ với $\mu \gt 0$, $u \ne 0$, thì $v = X_c^Tu$ khác 0, là vectơ riêng của $X_c^TX_c$ ứng với cùng trị riêng $\mu$, và $\|v\|^2 = \mu\|u\|^2$. Vậy các thành phần chính tìm được từ ma trận Gram $n \times n$ của dữ liệu đã định tâm: $q = X_c^Tu / \sqrt{\mu}$ (với $\|u\| = 1$), phương sai $\lambda = \mu/(n - 1)$.
+
+</DinhLy>
+
+*Chứng minh.* $X_c^TX_c\,v = X_c^T(X_cX_c^Tu) = X_c^T(\mu u) = \mu v$. Và $\|v\|^2 = u^TX_cX_c^Tu = \mu\|u\|^2 \gt 0$, nên $v \ne 0$ và là vectơ riêng. $\square$
+
+Bài toán trị riêng cỡ $10^6$ thành bài toán cỡ $100$: đây là cách tính "khuôn mặt riêng" (eigenfaces) trong nhận dạng khuôn mặt.
+
+<LuuY tieu_de="giới hạn của PCA">
+
+PCA chỉ tìm cấu trúc **tuyến tính** (tập phẳng); dữ liệu nằm trên một đường cong (xoắn ốc, vòng tròn) cần phương pháp phi tuyến. PCA nhạy với **ngoại lai**, vì sai số bình phương phóng to điểm xa. Và PCA không nhìn nhãn: hướng có phương sai lớn nhất chưa chắc là hướng giúp phân loại tốt nhất.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="chọn số thành phần, so với việc giữ một đặc trưng">
+
+Dữ liệu ba đặc trưng có $S = \begin{pmatrix} 3 & 1 & 0 \\ 1 & 3 & 0 \\ 0 & 0 & 1 \end{pmatrix}$. Tìm các thành phần chính, tỉ lệ phương sai cộng dồn, sai số tái tạo khi giữ $k = 1$. So với cách "giữ nguyên đặc trưng 1, bỏ hai đặc trưng kia".
+
+**Lời giải.** **Trị riêng.** Khối $\begin{pmatrix} 3 & 1 \\ 1 & 3 \end{pmatrix}$ có trị riêng $4$ (vectơ riêng $(1, 1)$) và $2$ (vectơ riêng $(1, -1)$); đặc trưng 3 tách riêng với phương sai $1$. Vậy $\lambda_1 = 4$, $q_1 = \frac{1}{\sqrt2}(1, 1, 0)$; $\lambda_2 = 2$, $q_2 = \frac{1}{\sqrt2}(1, -1, 0)$; $\lambda_3 = 1$, $q_3 = (0, 0, 1)$. Tổng phương sai $\operatorname{tr}S = 7$.
+
+**Tỉ lệ cộng dồn.** $\rho_1 = \frac47 \approx 57{,}1\%$, $\rho_2 = \frac67 \approx 85{,}7\%$, $\rho_3 = 100\%$.
+
+**Sai số khi $k = 1$.** $J(q_1) = \lambda_2 + \lambda_3 = 3$.
+
+**Giữ đặc trưng 1.** Đó là chọn $w = e_1$: phương sai giữ lại $e_1^TSe_1 = s_{11} = 3 \lt 4$, sai số $7 - 3 = 4 \gt 3$. Thành phần chính tốt hơn vì nó gộp hai đặc trưng tương quan (hiệp phương sai $1$) thành một tổng $\frac{1}{\sqrt2}(x_1 + x_2)$.
+
+</ViDu>
+
+<ViDu tieu_de="hai góc nhìn trên năm điểm">
+
+Năm điểm $(1; 1), (3; 3), (4; 3), (5; 5), (7; 3)$ của ví dụ PCA trong bài SVD có $\bar x = (4; 3)$, $S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$, $\lambda_1 = 6$, $\lambda_2 = 1$, $q_1 = \frac{1}{\sqrt5}(2; 1)$. Tính $V$ và $J$ cho $w = e_1$ và cho $w = q_1$; tính điểm tái tạo của $(7; 3)$ khi chiếu lên PC1.
+
+**Lời giải.** **Với $w = e_1$** (chiếu lên phương ngang): $V = s_{11} = 5$, $J = \operatorname{tr}S - V = 7 - 5 = 2$.
+
+**Với $w = q_1$:** $V = \lambda_1 = 6$, $J = \lambda_2 = 1$. Tổng vẫn là $7$.
+
+**Kiểm tra $J$ trực tiếp.** Phần dư của $c_i$ là thành phần theo $q_2 = \frac{1}{\sqrt5}(-1; 2)$, bình phương bằng $(c_i \cdot q_2)^2$. Với $c_i = (-3; -2), (-1; 0), (0; 0), (1; 2), (3; 0)$: $c_i\cdot q_2 = \frac{-1}{\sqrt5}, \frac{1}{\sqrt5}, 0, \frac{3}{\sqrt5}, \frac{-3}{\sqrt5}$, bình phương $0{,}2;\ 0{,}2;\ 0;\ 1{,}8;\ 1{,}8$, tổng $4$, chia $n - 1 = 4$ được $J = 1$. Khớp.
+
+**Tái tạo $(7; 3)$.** $c = (3; 0)$, điểm số $t = c\cdot q_1 = \frac{6}{\sqrt5}$, nên $\hat x = \bar x + t\,q_1 = (4; 3) + \frac65(2; 1) = (6{,}4;\ 4{,}2)$. Phần dư $x - \hat x = (0{,}6;\ -1{,}2)$, bình phương độ dài $1{,}8$, đúng như trên.
+
+</ViDu>
+
+<ViDu tieu_de="nhiều đặc trưng hơn mẫu: tính qua ma trận Gram">
+
+Ba mẫu, bốn đặc trưng, dữ liệu đã định tâm $X_c = \begin{pmatrix} 2 & 0 & 1 & 1 \\ -1 & 1 & -1 & 0 \\ -1 & -1 & 0 & -1 \end{pmatrix}$. Tìm hai thành phần chính và phương sai của chúng bằng ma trận Gram $3 \times 3$.
+
+**Lời giải.** **Ma trận Gram.** Tích vô hướng các hàng $r_1, r_2, r_3$:
+
+$$
+X_cX_c^T = \begin{pmatrix} 6 & -3 & -3 \\ -3 & 3 & 0 \\ -3 & 0 & 3 \end{pmatrix}.
+$$
+
+**Trị riêng của Gram.** Mỗi hàng có tổng 0 nên $\mathbf 1$ ứng với trị riêng $0$ (luôn có, vì dữ liệu đã định tâm). Thử $u_1 = (2; -1; -1)$: tích bằng $(18; -9; -9) = 9u_1$, nên $\mu_1 = 9$. Thử $u_2 = (0; 1; -1)$: tích bằng $(0; 3; -3) = 3u_2$, nên $\mu_2 = 3$. Kiểm tra vết: $9 + 3 + 0 = 12 = 6 + 3 + 3$.
+
+**Thành phần chính.** $v_1 = X_c^Tu_1 = 2r_1 - r_2 - r_3 = (6; 0; 3; 3)$, $\|v_1\|^2 = 54 = \mu_1\|u_1\|^2 = 9 \cdot 6$. Vậy $q_1 = \frac{1}{\sqrt6}(2; 0; 1; 1)$, $\lambda_1 = \frac{9}{n-1} = 4{,}5$. Tương tự $v_2 = X_c^Tu_2 = r_2 - r_3 = (0; 2; -1; 1)$, $\|v_2\|^2 = 6 = 3 \cdot 2$, $q_2 = \frac{1}{\sqrt6}(0; 2; -1; 1)$, $\lambda_2 = 1{,}5$.
+
+**Kiểm tra.** $q_1 \perp q_2$ (tích vô hướng $0 + 0 - 1 + 1 = 0$); $\operatorname{tr}S = \frac{1}{2}\|X_c\|_F^2 = \frac{6 + 3 + 3}{2} = 6 = \lambda_1 + \lambda_2$: hai thành phần giữ 100% phương sai, đúng với $\operatorname{rank} X_c \le n - 1 = 2$. PC1 giải thích $75\%$. Ta chỉ phải giải bài toán trị riêng $3 \times 3$ thay vì $4 \times 4$; với ảnh, chênh lệch là $100$ so với $10^6$.
+
+</ViDu>
+
+<ViDu tieu_de="chuẩn hoá làm thành phần chính quay">
+
+Hai đặc trưng: chiều cao (cm) và chiều dài bàn chân (cm), có $S = \begin{pmatrix} 100 & 10 \\ 10 & 4 \end{pmatrix}$. So PCA trên $S$ với PCA trên ma trận tương quan.
+
+**Lời giải.** **Trên $S$.** $\operatorname{tr}S = 104$, $\det S = 400 - 100 = 300$, nên $\lambda = 52 \pm \sqrt{52^2 - 300} = 52 \pm \sqrt{2404}$, tức $\lambda_1 \approx 101{,}03$, $\lambda_2 \approx 2{,}97$. Vectơ riêng của $\lambda_1$: $(10;\ \lambda_1 - 100) \approx (10;\ 1{,}03)$, nghiêng khoảng $5{,}9^\circ$ so với trục chiều cao. PC1 gần như chỉ là "chiều cao", giải thích $97{,}1\%$, chỉ vì chiều cao có số đo biến thiên lớn hơn.
+
+**Trên $R$.** $s_1 = 10$, $s_2 = 2$, $r_{12} = \frac{10}{10\cdot 2} = 0{,}5$, $R = \begin{pmatrix} 1 & 0{,}5 \\ 0{,}5 & 1 \end{pmatrix}$. Trị riêng $1{,}5$ (vectơ $(1; 1)/\sqrt2$) và $0{,}5$. PC1 là trung bình của hai đặc trưng chuẩn hoá ("cỡ người"), giải thích $75\%$.
+
+Hai câu trả lời khác hẳn nhau. Với hai đặc trưng cùng đơn vị cm, câu hỏi "có nên chuẩn hoá" phụ thuộc mục đích; nếu một đặc trưng đo bằng mét, PCA trên $S$ sẽ cho kết quả ngược lại hoàn toàn, nên chuẩn hoá là lựa chọn an toàn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ma trận hiệp phương sai có các trị riêng $5, 3, 2$. Thành phần chính thứ nhất giải thích bao nhiêu phần tổng phương sai? (Nhập dạng số thập phân hoặc phân số.)
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng phương sai $= \operatorname{tr}S = 5 + 3 + 2 = 10$.
+
+**Bước 2.** PC1 có phương sai $\lambda_1 = 5$, giải thích $\frac{5}{10} = 0{,}5$, tức $50\%$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Các trị riêng của $S$ là $6;\ 2;\ 1;\ 0{,}6;\ 0{,}4$. Cần giữ ít nhất bao nhiêu thành phần chính để giữ được tối thiểu $90\%$ tổng phương sai?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng phương sai $= 6 + 2 + 1 + 0{,}6 + 0{,}4 = 10$.
+
+**Bước 2.** Tỉ lệ cộng dồn: $\rho_1 = 60\%$, $\rho_2 = 80\%$, $\rho_3 = 90\%$.
+
+**Bước 3.** $k = 3$ là số nhỏ nhất đạt $90\%$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Dữ liệu có $n = 11$ mẫu. Giá trị kỳ dị lớn nhất của $X_c$ là $\sigma_1 = 10$. Phương sai theo thành phần chính thứ nhất bằng bao nhiêu?
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Theo định lý PCA qua SVD, $\lambda_1 = \dfrac{\sigma_1^2}{n - 1}$.
+
+**Bước 2.** $\lambda_1 = \dfrac{100}{10} = 10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $S = \begin{pmatrix} 2 & 0 \\ 0 & 5 \end{pmatrix}$. Thành phần chính thứ nhất và sai số tái tạo trung bình khi giữ một thành phần là:
+
+<TracNghiem lua_chon={["(1; 0) và 5", "(0; 1) và 2", "(0; 1) và 5", "(1; 0) và 2"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $S$ chéo nên vectơ riêng là các trục toạ độ: $e_1$ với $\lambda = 2$, $e_2$ với $\lambda = 5$.
+
+**Bước 2.** PC1 ứng với trị riêng lớn nhất: $q_1 = (0; 1)$, phương sai giữ lại $5$.
+
+**Bước 3.** Sai số tái tạo $J = \operatorname{tr}S - 5 = 7 - 5 = 2 = \lambda_2$.
+
+Chọn "(0; 1) và 2".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với $S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ và hướng chiếu $w = (0; 1)$ (chỉ giữ đặc trưng 2), tính sai số tái tạo trung bình $J(w)$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** Phương sai giữ lại $V(w) = w^TSw = s_{22} = 2$.
+
+**Bước 2.** Theo định lý hai góc nhìn, $J(w) = \operatorname{tr}S - V(w) = 7 - 2 = 5$.
+
+**So sánh.** Với PC1, $J = \lambda_2 = 1$: chọn sai hướng làm sai số gấp năm lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Dữ liệu có $\bar x = (1; 2)$, thành phần chính thứ nhất $q_1 = (0{,}6;\ 0{,}8)$. Tính bình phương sai số tái tạo $\|x - \hat x\|^2$ của mẫu $x = (4; 2)$ khi chỉ giữ PC1.
+
+<DapSo gia_tri="5.76" />
+
+<LoiGiai>
+
+**Bước 1.** $c = x - \bar x = (3; 0)$; điểm số $t = c\cdot q_1 = 1{,}8$.
+
+**Bước 2.** $\hat x = \bar x + t\,q_1 = (1 + 1{,}08;\ 2 + 1{,}44) = (2{,}08;\ 3{,}44)$.
+
+**Bước 3.** $x - \hat x = (1{,}92;\ -1{,}44)$, $\|x - \hat x\|^2 = 3{,}6864 + 2{,}0736 = 5{,}76$.
+
+**Kiểm tra bằng Pythagore.** $\|c\|^2 - t^2 = 9 - 3{,}24 = 5{,}76$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Hai mẫu trong $\mathbb R^3$ có dữ liệu đã định tâm $X_c = \begin{pmatrix} 1 & 2 & 2 \\ -1 & -2 & -2 \end{pmatrix}$. Dùng ma trận Gram $2 \times 2$, tìm thành phần chính thứ nhất và phương sai $\lambda_1$ của nó. Nhập $\lambda_1$.
+
+<DapSo gia_tri="18" />
+
+<LoiGiai>
+
+**Bước 1.** $X_cX_c^T = \begin{pmatrix} 9 & -9 \\ -9 & 9 \end{pmatrix}$, trị riêng $18$ (vectơ $u = (1; -1)$) và $0$ (vectơ $(1; 1)$).
+
+**Bước 2.** $v = X_c^Tu = (1; 2; 2) - (-1; -2; -2) = (2; 4; 4)$, $\|v\|^2 = 36 = 18 \cdot 2 = \mu\|u\|^2$. Thành phần chính $q_1 = \frac13(1; 2; 2)$.
+
+**Bước 3.** $\lambda_1 = \dfrac{\mu}{n - 1} = \dfrac{18}{1} = 18$.
+
+**Kiểm tra.** $S = X_c^TX_c$ (vì $n - 1 = 1$) có $\operatorname{tr}S = 2(1 + 4 + 4) = 18$: hai điểm luôn nằm trên một đường thẳng, PC1 giữ 100% phương sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Trong mặt phẳng, cho $S = \begin{pmatrix} a & b \\ b & c \end{pmatrix}$ với $b \ne 0$. Gọi $w(\theta) = (\cos\theta; \sin\theta)$. Chứng minh rằng phương sai hình chiếu $v(\theta) = w^TSw$ đạt cực trị khi $\tan 2\theta = \dfrac{2b}{a - c}$ (khi $a \ne c$). Áp dụng cho $S = \begin{pmatrix} 5 & 2 \\ 2 & 2 \end{pmatrix}$ và đối chiếu với $q_1 = \frac{1}{\sqrt5}(2; 1)$.
+
+<LoiGiai>
+
+**Bước 1.** $v(\theta) = a\cos^2\theta + 2b\sin\theta\cos\theta + c\sin^2\theta = \dfrac{a + c}{2} + \dfrac{a - c}{2}\cos2\theta + b\sin2\theta$ (công thức hạ bậc).
+
+**Bước 2.** $v'(\theta) = -(a - c)\sin2\theta + 2b\cos2\theta$. Điểm tới hạn: $(a - c)\sin2\theta = 2b\cos2\theta$. Nếu $\cos2\theta = 0$ thì $\sin2\theta = \pm1$ và phương trình cho $(a - c)(\pm1) = 0$, trái với $a \ne c$. Vậy $\cos2\theta \ne 0$, chia hai vế cho nó được $\tan2\theta = \dfrac{2b}{a - c}$.
+
+**Bước 3.** Trên một chu kỳ $[0; \pi)$ của $v$, phương trình có hai nghiệm cách nhau $\frac\pi2$: một cho cực đại (PC1), một cho cực tiểu (PC2). Giá trị lớn nhất của $v$ là $\frac{a + c}{2} + \sqrt{\left(\frac{a - c}{2}\right)^2 + b^2} = \lambda_1$.
+
+**Áp dụng.** $\tan2\theta = \frac{4}{3}$. Với $\theta_0 = \arctan\frac12$ (hướng $(2; 1)$): $\tan2\theta_0 = \frac{2\cdot\frac12}{1 - \frac14} = \frac43$, khớp. $v(\theta_0) = \frac72 + \frac32\cdot\frac35 + 2\cdot\frac45 = 3{,}5 + 0{,}9 + 1{,}6 = 6 = \lambda_1$. Nghiệm kia $\theta_0 + \frac\pi2$ (hướng $(-1; 2)$) cho $v = 3{,}5 - 0{,}9 - 1{,}6 = 1 = \lambda_2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Gọi $T = X_cQ_k$ là ma trận điểm số trên $k$ thành phần chính đầu. Chứng minh rằng các cột của $T$ có trung bình 0, và ma trận hiệp phương sai mẫu của chúng là $\operatorname{diag}(\lambda_1, \dots, \lambda_k)$: các điểm số trên những thành phần chính khác nhau **không tương quan**. Suy ra $T\Lambda_k^{-1/2}$ (khi $\lambda_k \gt 0$) có ma trận hiệp phương sai $I_k$ (dữ liệu được "làm trắng").
+
+<LoiGiai>
+
+**Bước 1 (trung bình).** $T^T\mathbf 1 = Q_k^TX_c^T\mathbf 1 = Q_k^T \cdot 0 = 0$, vì các cột của $X_c$ có tổng 0. Vậy mỗi cột của $T$ có trung bình 0, nên ma trận hiệp phương sai của $T$ là $\frac{1}{n-1}T^TT$ (không cần định tâm lại).
+
+**Bước 2 (hiệp phương sai).** $\frac{1}{n-1}T^TT = Q_k^T\left(\frac{1}{n-1}X_c^TX_c\right)Q_k = Q_k^TSQ_k$. Vì $Sq_j = \lambda_jq_j$ và $q_i^Tq_j = \delta_{ij}$: phần tử $(i, j)$ là $q_i^TSq_j = \lambda_jq_i^Tq_j$, bằng $\lambda_i$ khi $i = j$ và $0$ khi $i \ne j$. Vậy ma trận hiệp phương sai là $\Lambda_k = \operatorname{diag}(\lambda_1, \dots, \lambda_k)$.
+
+**Bước 3 (làm trắng).** Ma trận hiệp phương sai của $T\Lambda_k^{-1/2}$ là $\Lambda_k^{-1/2}\Lambda_k\Lambda_k^{-1/2} = I_k$: các đặc trưng mới không tương quan và cùng phương sai 1.
+
+**Ý nghĩa.** PCA không chỉ giảm chiều mà còn "gỡ" tương quan giữa các đặc trưng; nhiều thuật toán (ví dụ hướng giảm gradient trên hồi quy tuyến tính) chạy nhanh hơn hẳn trên dữ liệu đã làm trắng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Định lý hai góc nhìn chỉ xét tập phẳng qua $\bar x$. Chứng minh không mất tổng quát: với $W$ có cột trực chuẩn cố định và **mọi** điểm $m \in \mathbb R^p$, đặt $P = WW^T$,
+
+$$
+\sum_{i=1}^{n}\big\|(I - P)(x_i - m)\big\|^2 \ge \sum_{i=1}^{n}\big\|(I - P)(x_i - \bar x)\big\|^2,
+$$
+
+tức tập phẳng $m + \operatorname{span}(W)$ không bao giờ tốt hơn tập phẳng song song với nó đi qua $\bar x$. Khi nào có dấu bằng?
+
+<LoiGiai>
+
+**Bước 1.** Đặt $M = I - P$ (phép chiếu trực giao lên phần bù của $\operatorname{span}(W)$, nên $M^T = M = M^2$). Viết $x_i - m = (x_i - \bar x) + (\bar x - m)$.
+
+**Bước 2.** Khai triển:
+
+$$
+\sum_i\|M(x_i - m)\|^2 = \sum_i\|M(x_i - \bar x)\|^2 + 2\Big(\sum_i(x_i - \bar x)\Big)^TM^TM(\bar x - m) + n\|M(\bar x - m)\|^2.
+$$
+
+**Bước 3.** Số hạng giữa bằng 0 vì $\sum_i(x_i - \bar x) = 0$. Số hạng cuối không âm. Suy ra bất đẳng thức.
+
+**Bước 4 (dấu bằng).** Khi và chỉ khi $M(\bar x - m) = 0$, tức $\bar x - m \in \operatorname{span}(W)$: hai tập phẳng $m + \operatorname{span}(W)$ và $\bar x + \operatorname{span}(W)$ trùng nhau. Vậy tập phẳng tốt nhất (với hướng cho trước) là tập duy nhất chứa $\bar x$. Kết hợp với định lý hai góc nhìn: trong mọi tập phẳng $k$ chiều của $\mathbb R^p$, tập $\bar x + \operatorname{span}(q_1, \dots, q_k)$ cực tiểu tổng bình phương khoảng cách vuông góc từ các điểm dữ liệu. Đây là lý do PCA luôn **trừ trung bình trước**.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên trừ trung bình">
+
+Lấy SVD của $X$ thay vì $X_c$ thì vectơ kỳ dị đầu thường chỉ hướng từ gốc toạ độ tới tâm dữ liệu, chẳng nói gì về độ trải. Bài tập cuối cho thấy tập phẳng tốt nhất phải đi qua $\bar x$; luôn định tâm trước (các thư viện làm việc này tự động, nhưng khi tự viết bằng SVD thì phải nhớ).
+
+</SaiLam>
+
+<SaiLam tieu_de="chạy PCA trên đặc trưng khác đơn vị mà không chuẩn hoá">
+
+Đặc trưng có số đo lớn (thu nhập tính bằng đồng) sẽ chiếm trọn PC1 dù không quan trọng hơn đặc trưng khác (tuổi). Ví dụ chiều cao và bàn chân cho thấy chỉ đổi thang đo đã đủ làm thành phần chính quay gần $40^\circ$. Khi đơn vị khác nhau, làm PCA trên ma trận tương quan.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng thành phần chính là đặc trưng quan trọng nhất cho dự đoán">
+
+PCA chọn hướng theo phương sai của $X$, hoàn toàn không nhìn nhãn $y$. Thông tin phân biệt hai lớp có thể nằm đúng ở thành phần có phương sai nhỏ mà PCA bỏ đi. Dùng PCA làm bước tiền xử lý thì phải kiểm tra lại bằng sai số của mô hình.
+
+</SaiLam>
+
+<SaiLam tieu_de="so thành phần chính giữa hai lần chạy mà quên dấu">
+
+Vectơ riêng chỉ xác định đến dấu (và đến phép quay khi trị riêng bằng nhau). Hai phần mềm, hay hai lần chạy trên dữ liệu hơi khác, có thể cho $q_1$ và $-q_1$: điểm số đổi dấu, diễn giải "PC1 cao nghĩa là…" đảo ngược. Đó không phải lỗi; khi so sánh, chuẩn hoá dấu (ví dụ cho phần tử lớn nhất dương).
+
+</SaiLam>
+
+<SaiLam tieu_de="tính PCA trên cả tập kiểm tra">
+
+Trung bình, độ lệch chuẩn và các thành phần chính là "tham số học được": tính trên tập huấn luyện rồi áp dụng cho tập kiểm tra. Làm PCA trên toàn bộ dữ liệu trước khi chia là rò rỉ thông tin của tập kiểm tra vào mô hình.
+
+</SaiLam>

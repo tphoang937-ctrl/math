@@ -1,0 +1,18 @@
+/* Kiểu riêng cho minh hoạ môn Toán cho ML (tiền tố ml-). Chỉ dùng biến màu (token) của khung để hợp cả sáng và tối. */
+.ml-hai-cot { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: start; }
+.ml-hai-cot .tt-plot { max-width: 420px; }
+.ml-bang { border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 0.92rem; justify-self: start; }
+.ml-bang caption { text-align: left; font-weight: 600; padding-bottom: 4px; color: var(--chu-nhat); }
+.ml-bang th, .ml-bang td { padding: 3px 10px; border-bottom: 1px solid var(--vien); text-align: right; }
+.ml-bang thead th { color: var(--chu-nhat); font-weight: 600; }
+.ml-bang tbody th { text-align: left; }
+.ml-bang tr[data-duoc-chon='1'] td { background: color-mix(in srgb, var(--phu) 14%, transparent); }
+.ml-bang button { font: inherit; background: none; border: 1px dashed var(--vien); border-radius: 4px; padding: 1px 6px; cursor: pointer; color: inherit; }
+.ml-bang button[aria-pressed='true'] { border-style: solid; border-color: var(--phu); font-weight: 600; }
+
+.ml-thanh { display: block; width: 100%; max-width: 360px; height: auto; }
+.ml-thanh-pv { fill: var(--chinh); }
+.ml-thanh-ss { fill: var(--xau); opacity: 0.75; }
+.ml-cham { display: inline-block; width: 0.8em; height: 0.8em; border-radius: 2px; vertical-align: -0.05em; }
+.ml-cham-pv { background: var(--chinh); }
+.ml-cham-ss { background: var(--xau); opacity: 0.75; }
