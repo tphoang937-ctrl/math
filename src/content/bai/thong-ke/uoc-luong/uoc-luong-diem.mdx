@@ -1,0 +1,281 @@
+---
+mo_ta: Ước lượng điểm của trung bình, phương sai, tỉ lệ; ước lượng không chệch, vững, hiệu quả; sai số bình phương trung bình; vì sao phương sai mẫu chia n − 1; phương pháp mômen.
+thoi_luong: 60
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương III Ước lượng tham số, §1 Ước lượng điểm, tr. 67–72"
+  - tai_lieu: thong-ke-practical-statistics
+    vi_tri: "Chapter 1, Estimates of Variability (degrees of freedom, n or n − 1?)"
+cap_nhat: 2026-12-06
+---
+
+import ChechKhongChech from '../../../../components/tuong-tac/thong-ke/ChechKhongChech.tsx';
+
+## Trực giác
+
+Ta không biết $\mu$ (thời gian chờ trung bình của mọi khách) nên dùng một con số tính từ mẫu để "đoán" nó, chẳng hạn $\bar x = 44{,}2$ giây. Con số đó là một **ước lượng điểm**. Câu hỏi là: cách đoán nào tốt?
+
+Hình dung bắn bia: mỗi mẫu là một phát bắn, tâm bia là tham số thật.
+
+- **Không chệch**: các phát bắn phân bố quanh đúng tâm (trung bình của ước lượng qua mọi mẫu bằng tham số), không lệch hẳn về một phía.
+- **Hiệu quả**: các phát bắn chụm (phương sai nhỏ).
+- **Vững**: càng nhiều dữ liệu, phát bắn càng sát tâm.
+
+Phương sai mẫu chia $n - 1$ chứ không chia $n$ chính là để không chệch: các độ lệch được đo so với $\bar x$ (vốn nằm "giữa" dữ liệu), nên tổng bình phương độ lệch luôn hơi nhỏ hơn khi đo so với $\mu$ thật; chia cho số nhỏ hơn bù lại đúng phần thiếu đó.
+
+## Minh hoạ tương tác
+
+Máy tính lấy 3000 mẫu cỡ $n$ từ $N(0; 2^2)$ và lấy trung bình của hai cách tính phương sai. Đặt $n = 2$: chia cho $n$ chỉ được khoảng một nửa $\sigma^2 = 4$. Tăng dần $n$: cột đỏ tiến về 4 nhưng luôn thấp hơn đúng $\sigma^2/n$, còn cột xanh (chia $n - 1$) luôn ở quanh 4.
+
+<ChechKhongChech client:visible n={2} sigma={2} hat_giong={2026} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="ước lượng điểm và các tính chất">
+
+Cho tham số $\theta$ của tổng thể. Một **ước lượng (điểm)** của $\theta$ là một thống kê $\hat\theta = \hat\theta(X_1, \ldots, X_n)$.
+
+- $\hat\theta$ **không chệch** nếu $E(\hat\theta) = \theta$ với mọi giá trị của $\theta$; độ chệch là $b(\hat\theta) = E(\hat\theta) - \theta$.
+- $\hat\theta$ **vững** nếu $\hat\theta \to \theta$ theo xác suất khi $n \to \infty$.
+- Trong các ước lượng không chệch, ước lượng có **phương sai nhỏ nhất** gọi là **hiệu quả** (tốt nhất).
+- **Sai số bình phương trung bình**: $\mathrm{MSE}(\hat\theta) = E(\hat\theta - \theta)^2 = D(\hat\theta) + b(\hat\theta)^2$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các ước lượng thông dụng">
+
+Với mẫu ngẫu nhiên từ tổng thể có kỳ vọng $\mu$, phương sai $\sigma^2$:
+
+1. $\bar X$ là ước lượng không chệch và vững của $\mu$, $D(\bar X) = \sigma^2/n$; với tổng thể chuẩn nó là ước lượng hiệu quả.
+2. $S^2 = \frac{1}{n-1}\sum (X_i - \bar X)^2$ là ước lượng không chệch của $\sigma^2$; còn $\hat S^2 = \frac1n\sum (X_i - \bar X)^2$ có $E(\hat S^2) = \frac{n-1}{n}\sigma^2$ (chệch xuống).
+3. Tỉ lệ mẫu $\hat p = m/n$ ($m$ phần tử có tính chất) là ước lượng không chệch, vững của tỉ lệ $p$, $D(\hat p) = p(1-p)/n$.
+
+</DinhLy>
+
+<DinhNghia tieu_de="phương pháp mômen">
+
+Nếu $E(X) = g(\theta)$ thì **ước lượng mômen** của $\theta$ là nghiệm của phương trình $g(\hat\theta) = \bar x$ (cân bằng mômen lý thuyết với mômen mẫu). Khi có hai tham số, cân bằng thêm mômen bậc hai.
+
+</DinhNghia>
+
+<LuuY tieu_de="ước lượng điểm chưa đủ">
+
+Một con số $\bar x = 44{,}2$ không cho biết nó có thể sai bao nhiêu. Vì vậy luôn báo cáo kèm **sai số chuẩn** ($S/\sqrt n$ với trung bình, $\sqrt{\hat p(1-\hat p)/n}$ với tỉ lệ), hoặc tốt hơn là một **khoảng tin cậy** (bài sau).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="chứng minh S² không chệch">
+
+**Bước 1.** Viết $\sum (X_i - \bar X)^2 = \sum (X_i - \mu)^2 - n(\bar X - \mu)^2$ (khai triển $(X_i - \mu) - (\bar X - \mu)$ rồi dùng $\sum (X_i - \mu) = n(\bar X - \mu)$).
+
+**Bước 2.** Lấy kỳ vọng: $E\sum (X_i - \mu)^2 = n\sigma^2$ và $E\,n(\bar X - \mu)^2 = n\,D(\bar X) = \sigma^2$.
+
+**Bước 3.** Vậy $E\sum (X_i - \bar X)^2 = (n-1)\sigma^2$, suy ra $E(S^2) = \sigma^2$ còn $E(\hat S^2) = \frac{n-1}{n}\sigma^2$. Phần "mất" $\sigma^2$ chính là phương sai của $\bar X$ nhân $n$: đo độ lệch so với $\bar X$ thay vì $\mu$ làm mất một bậc tự do.
+
+</ViDu>
+
+<ViDu tieu_de="cùng không chệch, cái nào tốt hơn?">
+
+Ba ước lượng của $\mu$ từ mẫu cỡ $n = 10$: $T_1 = X_1$, $T_2 = \frac{X_1 + X_{10}}{2}$, $T_3 = \bar X$.
+
+**Không chệch.** $E(T_1) = \mu$, $E(T_2) = \frac{\mu + \mu}{2} = \mu$, $E(T_3) = \mu$: cả ba đều không chệch.
+
+**Phương sai.** $D(T_1) = \sigma^2$, $D(T_2) = \frac{2\sigma^2}{4} = \frac{\sigma^2}{2}$, $D(T_3) = \frac{\sigma^2}{10}$.
+
+**Kết luận.** $\bar X$ tốt nhất: dùng hết thông tin của mẫu nên phương sai nhỏ nhất. Không chệch là chưa đủ, còn phải chụm.
+
+</ViDu>
+
+<ViDu tieu_de="ước lượng điểm từ dữ liệu">
+
+Khảo sát 250 người dùng, 85 người dùng tính năng mới. Bảng SPSS về thời gian chờ ở quầy cho $n = 100$, Mean $= 44{,}20$, Std. Deviation $= 22{,}749$.
+
+- Ước lượng tỉ lệ người dùng tính năng mới: $\hat p = 85/250 = 0{,}34$, sai số chuẩn $\sqrt{0{,}34\cdot 0{,}66/250} \approx 0{,}030$.
+- Ước lượng thời gian chờ trung bình: $\bar x = 44{,}20$ giây, sai số chuẩn $22{,}749/\sqrt{100} \approx 2{,}275$ giây.
+- Ước lượng phương sai thời gian chờ: $S^2 = 22{,}749^2 \approx 517{,}5$ (giây²); độ lệch chuẩn ước lượng $22{,}749$ giây.
+
+</ViDu>
+
+<ViDu tieu_de="phương pháp mômen cho phân phối đều">
+
+Thời gian (phút) xe buýt tới kể từ lúc ra trạm có phân phối đều trên $[0; \theta]$. Quan sát 5 lần: $1{,}2;\ 3{,}5;\ 0{,}8;\ 2{,}9;\ 4{,}1$. Ước lượng $\theta$.
+
+**Mômen lý thuyết.** $E(X) = \theta/2$.
+
+**Cân bằng.** $\hat\theta/2 = \bar x = 12{,}5/5 = 2{,}5$, nên $\hat\theta = 5$ phút.
+
+**Tính chất.** $E(2\bar X) = \theta$ nên không chệch; $D(2\bar X) = 4\cdot\frac{\theta^2/12}{n} = \frac{\theta^2}{3n}$. Bài Hợp lý cực đại sẽ cho một ước lượng khác ($\max x_i = 4{,}1$): chệch nhưng phương sai nhỏ hơn nhiều khi $n$ lớn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Ước lượng nào là ước lượng **không chệch** của phương sai tổng thể $\sigma^2$?
+
+<TracNghiem lua_chon={["(1/n)·Σ(Xᵢ − X̄)²", "(1/(n − 1))·Σ(Xᵢ − X̄)²", "Độ lệch chuẩn mẫu S", "(1/(n + 1))·Σ(Xᵢ − X̄)²"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $E\sum (X_i - \bar X)^2 = (n-1)\sigma^2$ (ví dụ 1).
+
+**Bước 2.** Chia cho $n - 1$ cho kỳ vọng đúng bằng $\sigma^2$; chia cho $n$ hay $n + 1$ cho kỳ vọng nhỏ hơn $\sigma^2$.
+
+**Bước 3.** $S$ ước lượng $\sigma$ chứ không phải $\sigma^2$ (và thật ra $E(S) < \sigma$). Chọn phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Mẫu $4, 6, 9, 5, 6$. Ước lượng điểm của trung bình tổng thể bằng bao nhiêu?
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Ước lượng không chệch, hiệu quả của $\mu$ là $\bar x$.
+
+**Bước 2.** $\sum x_i = 4 + 6 + 9 + 5 + 6 = 30$, $\bar x = 30/5 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với mẫu $4, 6, 9, 5, 6$, tính ước lượng không chệch của $\sigma^2$.
+
+<DapSo gia_tri="3,5" />
+
+<LoiGiai>
+
+**Bước 1.** Độ lệch so với $\bar x = 6$: $-2, 0, 3, -1, 0$.
+
+**Bước 2.** Tổng bình phương $= 4 + 0 + 9 + 1 + 0 = 14$.
+
+**Bước 3.** $S^2 = 14/4 = 3{,}5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong 150 sản phẩm kiểm tra có 45 sản phẩm loại A. Tính sai số chuẩn của ước lượng tỉ lệ sản phẩm loại A (làm tròn 4 chữ số).
+
+<DapSo gia_tri="0,0374" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p = 45/150 = 0{,}3$.
+
+**Bước 2.** $\mathrm{SE}(\hat p) = \sqrt{\dfrac{\hat p(1 - \hat p)}{n}} = \sqrt{\dfrac{0{,}3\cdot 0{,}7}{150}} = \sqrt{0{,}0014} \approx 0{,}0374$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tổng thể có $\sigma^2 = 10$, lấy mẫu cỡ $n = 5$. Tính kỳ vọng của $\hat S^2 = \frac1n\sum (X_i - \bar X)^2$.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $E\sum (X_i - \bar X)^2 = (n-1)\sigma^2 = 4\cdot 10 = 40$.
+
+**Bước 2.** $E(\hat S^2) = 40/5 = 8$: chệch xuống $2 = \sigma^2/n$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+$T_1$ và $T_2$ là hai ước lượng không chệch, độc lập của $\theta$ với $D(T_1) = 4$, $D(T_2) = 1$. Xét $T = aT_1 + (1-a)T_2$. Tìm $a$ để $D(T)$ nhỏ nhất.
+
+<DapSo gia_tri="0,2" />
+
+<LoiGiai>
+
+**Bước 1.** $E(T) = a\theta + (1-a)\theta = \theta$: $T$ không chệch với mọi $a$.
+
+**Bước 2.** $D(T) = 4a^2 + (1-a)^2$ (độc lập nên phương sai cộng được).
+
+**Bước 3.** Đạo hàm theo $a$: $8a - 2(1-a) = 0 \Rightarrow a = 0{,}2$; khi đó $D(T) = 0{,}16 + 0{,}64 = 0{,}8$, nhỏ hơn cả $D(T_2) = 1$.
+
+**Nhận xét.** Trọng số tỉ lệ nghịch với phương sai ($a : (1-a) = \frac14 : 1$): ước lượng chính xác hơn được tin hơn. Đây là ý tưởng của phương sai gộp ở bài so sánh hai trung bình.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Thời gian giữa hai cuộc gọi tới tổng đài có phân phối mũ với tham số $\lambda$ ($E(X) = 1/\lambda$). Năm khoảng thời gian quan sát được có trung bình $\bar x = 2{,}5$ phút. Tìm ước lượng mômen của $\lambda$.
+
+<DapSo gia_tri="0,4" />
+
+<LoiGiai>
+
+**Bước 1.** Mômen lý thuyết $E(X) = 1/\lambda$.
+
+**Bước 2.** Cân bằng với mômen mẫu: $1/\hat\lambda = \bar x = 2{,}5$.
+
+**Bước 3.** $\hat\lambda = 1/2{,}5 = 0{,}4$ cuộc gọi mỗi phút.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Mẫu cỡ $n$ từ $N(\mu; \sigma^2)$. Xét các ước lượng $T_c = c\sum (X_i - \bar X)^2$ của $\sigma^2$. Biết $\sum (X_i - \bar X)^2 = \sigma^2 V$ với $V \sim \chi^2(n-1)$ ($E(V) = n - 1$, $D(V) = 2(n-1)$). Tìm $c$ làm $\mathrm{MSE}(T_c)$ nhỏ nhất khi $n = 9$.
+
+<DapSo gia_tri="0,1" />
+
+<LoiGiai>
+
+**Bước 1 – độ chệch và phương sai.** $E(T_c) = c(n-1)\sigma^2$, nên $b = (c(n-1) - 1)\sigma^2$; $D(T_c) = c^2\cdot 2(n-1)\sigma^4$.
+
+**Bước 2 – MSE.** $\mathrm{MSE}(c) = \sigma^4\big[2(n-1)c^2 + (c(n-1) - 1)^2\big]$.
+
+**Bước 3 – cực tiểu.** Đạo hàm: $4(n-1)c + 2(n-1)(c(n-1) - 1) = 0 \iff 2c + (n-1)c - 1 = 0 \iff c = \dfrac{1}{n+1}$.
+
+**Bước 4.** Với $n = 9$: $c = 1/10 = 0{,}1$.
+
+**Nhận xét.** Ước lượng có MSE nhỏ nhất (chia $n + 1$) lại **chệch**; không chệch ($c = \frac1{n-1}$) không đồng nghĩa với sai số nhỏ nhất. Đây là một dạng đánh đổi độ chệch – phương sai quen thuộc trong học máy.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nghĩ ước lượng không chệch thì luôn đúng">
+
+Không chệch là tính chất **trung bình qua mọi mẫu có thể**; với một mẫu cụ thể, $\bar x$ vẫn có thể lệch xa $\mu$. Mức độ lệch điển hình được đo bằng sai số chuẩn.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ S không chệch cho σ">
+
+$S^2$ không chệch cho $\sigma^2$ nhưng $S = \sqrt{S^2}$ hơi chệch xuống cho $\sigma$ (vì căn là hàm lõm). Với $n$ vừa và lớn, độ chệch này không đáng kể và thực hành vẫn dùng $S$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lẫn tham số với ước lượng trong lời văn">
+
+Viết "trung bình tổng thể là 44,2 giây" là sai; đúng là "trung bình **mẫu** là 44,2 giây, đây là ước lượng điểm của thời gian chờ trung bình $\mu$". Trong đề thi đọc bảng SPSS, câu giải thích cột Mean cần nói rõ đây là số của mẫu.
+
+</SaiLam>

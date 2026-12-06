@@ -1,0 +1,333 @@
+---
+mo_ta: Khoảng tin cậy cho trung bình (đã biết và chưa biết σ), cho tỉ lệ, cho phương sai; độ chính xác và cỡ mẫu cần thiết; ý nghĩa đúng của độ tin cậy; đọc khoảng tin cậy trong bảng SPSS.
+thoi_luong: 80
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương III, §2 Khoảng tin cậy cho kì vọng, §3 Khoảng tin cậy cho tỉ lệ, §4 Xác định kích thước mẫu, tr. 72–85; Chương IV, §6 Khoảng tin cậy về phương sai, tr. 120–124"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Bài thực hành / Bài 01 Ước lượng trung bình (khoảng 95% và 99%); Chỉ số / 10 Khoảng tin cậy 95 phần trăm"
+cap_nhat: 2026-12-06
+---
+
+import KhoangTinCay from '../../../../components/tuong-tac/thong-ke/KhoangTinCay.tsx';
+
+## Trực giác
+
+Ước lượng điểm $\bar x = 44{,}2$ giây gần như chắc chắn không trùng $\mu$. Thay vì một con số, ta đưa ra một **khoảng** kèm mức độ tin tưởng: "với độ tin cậy 95%, thời gian chờ trung bình nằm trong khoảng 39,7 tới 48,7 giây".
+
+Khoảng có dạng **ước lượng ± biên sai số**, với biên sai số $=$ (giá trị tới hạn) $\times$ (sai số chuẩn). Ba nút vặn quyết định độ rộng:
+
+- **Độ tin cậy** cao hơn ⇒ giá trị tới hạn lớn hơn ⇒ khoảng rộng hơn (muốn chắc chắn hơn thì phải nói kém chính xác hơn).
+- Dữ liệu **phân tán** hơn ($S$ lớn) ⇒ khoảng rộng hơn.
+- Mẫu **lớn** hơn ⇒ khoảng hẹp theo $1/\sqrt n$.
+
+Điều tinh tế: $\mu$ là một số cố định, còn khoảng mới là ngẫu nhiên (đổi mẫu thì đổi khoảng). "Độ tin cậy 95%" là tính chất của **phương pháp**: nếu lặp lại việc lấy mẫu và dựng khoảng rất nhiều lần thì khoảng 95% số khoảng chứa $\mu$.
+
+## Minh hoạ tương tác
+
+**Thay số.** Số liệu mặc định là thời gian chờ của 100 lượt khách ($\bar x = 44{,}2$, $S = 22{,}749$). Kéo độ tin cậy từ 0,95 lên 0,99 và đối chiếu với hai khoảng mà SPSS in ở ví dụ 2; giảm $n$ xuống 10 rồi bật "Đã biết σ" để thấy khoảng $t$ rộng hơn khoảng $z$ khi mẫu nhỏ.
+
+<KhoangTinCay client:visible xbar={44.2} s={22.749} n={100} do_tin_cay={0.95} />
+
+**Mô phỏng.** Mỗi đoạn ngang là khoảng tin cậy từ một mẫu của tổng thể $N(50; 10^2)$. Bấm "Mô phỏng 100 mẫu khác" nhiều lần: số khoảng trượt (đỏ) dao động quanh 5. Hạ độ tin cậy xuống 0,8 để thấy khoảng ngắn hơn nhưng trượt nhiều hơn.
+
+<KhoangTinCay client:visible che_do="mo-phong" mu={50} sigma={10} n={20} do_tin_cay={0.95} hat_giong={7} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="khoảng tin cậy">
+
+Khoảng $(\hat\theta_1; \hat\theta_2)$ với hai đầu mút là thống kê gọi là **khoảng tin cậy** của $\theta$ với **độ tin cậy** $1 - \alpha$ nếu $P(\hat\theta_1 < \theta < \hat\theta_2) = 1 - \alpha$. Nửa độ rộng $\varepsilon$ của khoảng đối xứng gọi là **độ chính xác** (biên sai số).
+
+</DinhNghia>
+
+<DinhLy tieu_de="khoảng tin cậy cho trung bình">
+
+1. **Đã biết $\sigma$** (tổng thể chuẩn, hoặc $n \ge 30$):
+$$
+\bar x \pm z_{\alpha/2}\,\frac{\sigma}{\sqrt n} .
+$$
+2. **Chưa biết $\sigma$**, tổng thể chuẩn (hoặc $n$ lớn):
+$$
+\bar x \pm t_{\alpha/2;\,n-1}\,\frac{S}{\sqrt n} .
+$$
+
+Chứng minh (trường hợp 2): $T = \frac{\bar X - \mu}{S/\sqrt n} \sim t(n-1)$, nên $P(|T| < t_{\alpha/2;\,n-1}) = 1 - \alpha$; giải bất đẳng thức theo $\mu$.
+
+</DinhLy>
+
+<DinhLy tieu_de="khoảng tin cậy cho tỉ lệ và phương sai">
+
+**Tỉ lệ** (khi $n\hat p \ge 5$, $n(1 - \hat p) \ge 5$):
+$$
+\hat p \pm z_{\alpha/2}\sqrt{\frac{\hat p(1-\hat p)}{n}} .
+$$
+
+**Phương sai** của tổng thể chuẩn:
+$$
+\left(\frac{(n-1)S^2}{\chi^2_{\alpha/2;\,n-1}};\ \frac{(n-1)S^2}{\chi^2_{1-\alpha/2;\,n-1}}\right).
+$$
+
+</DinhLy>
+
+<HeQua tieu_de="cỡ mẫu cần thiết">
+
+Muốn độ chính xác không quá $\varepsilon$ ở độ tin cậy $1 - \alpha$:
+
+$$
+n \ge \left(\frac{z_{\alpha/2}\,\sigma}{\varepsilon}\right)^2 \text{ (trung bình)}, \qquad
+n \ge \frac{z_{\alpha/2}^2\, p(1-p)}{\varepsilon^2} \text{ (tỉ lệ; chưa biết } p \text{ thì lấy } p = 0{,}5\text{)} .
+$$
+
+Làm tròn **lên**.
+
+</HeQua>
+
+<LuuY tieu_de="khoảng tin cậy trong bảng SPSS">
+
+- **Explore / Descriptives**: dòng *95% Confidence Interval for Mean* (Lower Bound, Upper Bound) là khoảng $t$ cho $\mu$; đổi mức ở ô *Confidence Interval for Mean*.
+- **One-Sample Test**: cột *95% Confidence Interval of the Difference* là khoảng cho **hiệu** $\mu - \mu_0$ (Test Value $= \mu_0$). Cộng $\mu_0$ vào hai đầu để được khoảng cho $\mu$. Với Test Value $= 0$, đó chính là khoảng cho $\mu$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="đã biết σ">
+
+Khối lượng gói mì có $\sigma = 20$ g. Cân 16 gói được $\bar x = 497$ g. Khoảng tin cậy 95% cho khối lượng trung bình?
+
+**Biên sai số.** $\varepsilon = z_{0{,}025}\,\frac{\sigma}{\sqrt n} = 1{,}96\cdot\frac{20}{4} = 9{,}8$ g.
+
+**Khoảng.** $(497 - 9{,}8;\ 497 + 9{,}8) = (487{,}2;\ 506{,}8)$ g. Khoảng chứa 500 nên dữ liệu chưa mâu thuẫn với khối lượng danh nghĩa.
+
+</ViDu>
+
+<ViDu tieu_de="khoảng 95% và 99% của bảng Explore">
+
+Thời gian chờ của 100 lượt khách: $\bar x = 44{,}20$ giây, $S = 22{,}749$, Std. Error $= 2{,}275$. SPSS in khoảng 95% là $(39{,}69;\ 48{,}71)$ và khoảng 99% là $(38{,}23;\ 50{,}17)$. Hãy kiểm lại.
+
+**Giá trị tới hạn** (df $= 99$): $t_{0{,}025;\,99} = 1{,}984$, $t_{0{,}005;\,99} = 2{,}626$.
+
+**95%.** $44{,}20 \pm 1{,}984\cdot 2{,}275 = 44{,}20 \pm 4{,}51 = (39{,}69;\ 48{,}71)$ ✓.
+
+**99%.** $44{,}20 \pm 2{,}626\cdot 2{,}275 = 44{,}20 \pm 5{,}97 = (38{,}23;\ 50{,}17)$ ✓, rộng hơn vì độ tin cậy cao hơn.
+
+**Kết luận bằng lời.** Với độ tin cậy 95%, thời gian chờ trung bình của một lượt khách nằm trong khoảng 39,69 tới 48,71 giây.
+
+</ViDu>
+
+<ViDu tieu_de="mẫu nhỏ">
+
+Số giờ tự học của 8 bạn: $\bar x = 14{,}5$, $S = 3{,}854$. Giả sử số giờ tự học có phân phối chuẩn, tìm khoảng tin cậy 95% cho $\mu$.
+
+**Tra bảng.** df $= 7$, $t_{0{,}025;\,7} = 2{,}365$ (so với $1{,}96$ của $z$).
+
+**Khoảng.** $\varepsilon = 2{,}365\cdot\frac{3{,}854}{\sqrt 8} = 2{,}365\cdot 1{,}3626 \approx 3{,}22$; khoảng $(11{,}28;\ 17{,}72)$ giờ. Nếu dùng nhầm $z$ sẽ được khoảng hẹp hơn, $(11{,}83;\ 17{,}17)$, và độ tin cậy thật thấp hơn 95%.
+
+</ViDu>
+
+<ViDu tieu_de="khoảng tin cậy cho tỉ lệ">
+
+Khảo sát 400 sinh viên năm nhất, 260 bạn có laptop. Khoảng tin cậy 95% cho tỉ lệ có laptop?
+
+**Ước lượng.** $\hat p = 0{,}65$; điều kiện $n\hat p = 260$, $n(1-\hat p) = 140$ đều $\ge 5$.
+
+**Biên sai số.** $\varepsilon = 1{,}96\sqrt{\frac{0{,}65\cdot 0{,}35}{400}} = 1{,}96\cdot 0{,}02385 \approx 0{,}0467$.
+
+**Khoảng.** $(0{,}603;\ 0{,}697)$. Khoảng nằm hoàn toàn dưới $0{,}7$: một báo cáo "70% có laptop" có vẻ quá cao. Chương 3 biến nhận xét này thành một kiểm định.
+
+</ViDu>
+
+<ViDu tieu_de="xác định cỡ mẫu">
+
+(a) Biết $\sigma \approx 15$ phút, cần ước lượng thời gian chờ trung bình với sai số không quá 2 phút, độ tin cậy 95%. (b) Cần ước lượng một tỉ lệ chưa biết với sai số không quá 3%.
+
+**(a)** $n \ge \left(\frac{1{,}96\cdot 15}{2}\right)^2 = 14{,}7^2 = 216{,}09$, chọn $n = 217$.
+
+**(b)** Chưa biết $p$, lấy $p = 0{,}5$: $n \ge \frac{1{,}96^2\cdot 0{,}25}{0{,}03^2} = 1067{,}1$, chọn $n = 1068$. Đây là lý do nhiều cuộc thăm dò dư luận khảo sát khoảng 1000 người.
+
+</ViDu>
+
+<ViDu tieu_de="đọc khoảng tin cậy của hiệu trong One-Sample Test">
+
+Bảng One-Sample Test với Test Value $= 40$ in: Mean Difference $= 4{,}200$, 95% Confidence Interval of the Difference: Lower $= -0{,}31$, Upper $= 8{,}71$.
+
+**Ý nghĩa.** Với độ tin cậy 95%, hiệu $\mu - 40$ nằm trong $(-0{,}31;\ 8{,}71)$ giây, tức $\mu \in (39{,}69;\ 48{,}71)$ giây, trùng khoảng ở ví dụ 2.
+
+**Nhìn trước kiểm định.** Khoảng của hiệu chứa 0, nên giá trị 40 giây vẫn "hợp lý" với dữ liệu ở mức 95%; kiểm định hai phía ở mức 5% sẽ không bác bỏ $\mu = 40$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Khoảng tin cậy 95% cho $\mu$ tính từ một mẫu là $(39{,}69;\ 48{,}71)$. Cách hiểu nào **đúng**?
+
+<TracNghiem lua_chon={["Xác suất μ nằm trong (39,69; 48,71) là 95%", "95% khách hàng chờ từ 39,69 tới 48,71 giây", "Nếu lặp lại việc lấy mẫu và dựng khoảng theo cùng cách nhiều lần, khoảng 95% số khoảng chứa μ", "Trung bình mẫu nằm trong khoảng với xác suất 95%"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $\mu$ là hằng số: một khoảng cụ thể hoặc chứa nó hoặc không, không có "xác suất 95%" cho khoảng đã tính. Phương án 1 sai.
+
+**Bước 2.** Khoảng nói về **trung bình** tổng thể, không phải về từng khách: phương án 2 sai. $\bar x$ luôn nằm giữa khoảng: phương án 4 vô nghĩa.
+
+**Bước 3.** Độ tin cậy là tính chất của phương pháp dựng khoảng: phương án 3 đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Biết $\sigma = 10$, $n = 25$. Tính độ chính xác $\varepsilon$ của khoảng tin cậy 95% cho $\mu$ (dùng $z_{0{,}025} = 1{,}96$).
+
+<DapSo gia_tri="3,92" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** Sai số chuẩn $\sigma/\sqrt n = 10/5 = 2$.
+
+**Bước 2.** $\varepsilon = z_{0{,}025}\cdot 2 = 1{,}96\cdot 2 = 3{,}92$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Mẫu 16 quan sát từ tổng thể chuẩn có $\bar x = 72$, $S = 6$. Tính **cận dưới** của khoảng tin cậy 95% cho $\mu$.
+
+<DapSo gia_tri="68,8" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** Chưa biết $\sigma$, mẫu nhỏ, tổng thể chuẩn: dùng $t$ với df $= 15$, $t_{0{,}025;\,15} = 2{,}131$.
+
+**Bước 2.** $\mathrm{SE} = 6/\sqrt{16} = 1{,}5$; $\varepsilon = 2{,}131\cdot 1{,}5 = 3{,}197$.
+
+**Bước 3.** Cận dưới $= 72 - 3{,}197 \approx 68{,}80$ (khoảng: $(68{,}80;\ 75{,}20)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong 300 khách được hỏi có 120 người hài lòng. Tính **cận trên** của khoảng tin cậy 95% cho tỉ lệ khách hài lòng (làm tròn 3 chữ số).
+
+<DapSo gia_tri="0,455" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p = 120/300 = 0{,}4$; $n\hat p = 120$, $n(1-\hat p) = 180$ đều lớn, dùng xấp xỉ chuẩn được.
+
+**Bước 2.** $\mathrm{SE} = \sqrt{0{,}4\cdot 0{,}6/300} = \sqrt{0{,}0008} \approx 0{,}02828$; $\varepsilon = 1{,}96\cdot 0{,}02828 \approx 0{,}0554$.
+
+**Bước 3.** Cận trên $= 0{,}4 + 0{,}0554 \approx 0{,}455$ (khoảng $(0{,}345;\ 0{,}455)$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Một báo cáo chỉ ghi khoảng tin cậy 95% cho thời gian chờ trung bình là $(39{,}69;\ 48{,}71)$ giây. Suy ra trung bình mẫu $\bar x$.
+
+<DapSo gia_tri="44,2" />
+
+<LoiGiai>
+
+**Bước 1.** Khoảng đối xứng quanh $\bar x$: $\bar x = \dfrac{39{,}69 + 48{,}71}{2}$.
+
+**Bước 2.** $\bar x = 88{,}40/2 = 44{,}2$ giây; độ chính xác $\varepsilon = (48{,}71 - 39{,}69)/2 = 4{,}51$ giây.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Biết $\sigma = 8$. Cần khảo sát ít nhất bao nhiêu người để ước lượng trung bình với sai số không quá $1{,}5$ ở độ tin cậy 99% ($z_{0{,}005} = 2{,}576$)?
+
+<DapSo gia_tri="189" />
+
+<LoiGiai>
+
+**Bước 1.** Cần $z_{0{,}005}\,\sigma/\sqrt n \le 1{,}5$, tức $n \ge \left(\dfrac{2{,}576\cdot 8}{1{,}5}\right)^2$.
+
+**Bước 2.** $\dfrac{2{,}576\cdot 8}{1{,}5} = 13{,}739$; bình phương $\approx 188{,}8$.
+
+**Bước 3.** Làm tròn lên: $n = 189$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Bảng Descriptives về thời gian ngủ (phút) của 120 sinh viên: Mean $= 410{,}23$, Std. Error $= 4{,}340$, nhưng dòng 95% Confidence Interval for Mean bị che. Tính **cận trên** của khoảng (biết $t_{0{,}025;\,119} = 1{,}980$).
+
+<DapSo gia_tri="418,82" sai_so={0.02} />
+
+<LoiGiai>
+
+**Bước 1.** Khoảng: $\bar x \pm t_{0{,}025;\,n-1}\cdot \mathrm{SE}$ với df $= 119$.
+
+**Bước 2.** $\varepsilon = 1{,}980\cdot 4{,}340 = 8{,}593$.
+
+**Bước 3.** Cận trên $= 410{,}23 + 8{,}59 = 418{,}82$; khoảng $(401{,}64;\ 418{,}82)$ phút. Khoảng nằm hẳn dưới 420 phút (7 giờ).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Số giờ tự học của 8 bạn (tổng thể chuẩn) có $S^2 = 14{,}857$. Tìm khoảng tin cậy 95% cho phương sai $\sigma^2$; cho $\chi^2_{0{,}025;\,7} = 16{,}013$, $\chi^2_{0{,}975;\,7} = 1{,}690$. Nhập **cận dưới**.
+
+<DapSo gia_tri="6,49" sai_so={0.02} />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{(n-1)S^2}{\sigma^2} \sim \chi^2(7)$, nên $P\!\left(1{,}690 < \frac{7S^2}{\sigma^2} < 16{,}013\right) = 0{,}95$.
+
+**Bước 2.** Giải theo $\sigma^2$: $\dfrac{7S^2}{16{,}013} < \sigma^2 < \dfrac{7S^2}{1{,}690}$, với $7S^2 = 104$.
+
+**Bước 3.** Khoảng $(104/16{,}013;\ 104/1{,}690) = (6{,}49;\ 61{,}5)$.
+
+**Nhận xét.** Khoảng **không đối xứng** quanh $S^2 = 14{,}857$ và rất rộng: với 8 quan sát, độ biến động được ước lượng rất kém chính xác. Khoảng cho $\sigma$: lấy căn hai đầu, $(2{,}55;\ 7{,}85)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nói 'xác suất μ thuộc khoảng này là 95%'">
+
+Sau khi đã tính ra $(39{,}69;\ 48{,}71)$, không còn gì ngẫu nhiên. Viết "với độ tin cậy 95%, $\mu$ nằm trong khoảng…" là cách diễn đạt chuẩn.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng z cho mẫu nhỏ chưa biết σ">
+
+$\sigma$ chưa biết thì dùng $t_{\alpha/2;\,n-1}$; chỉ dùng $z$ khi biết $\sigma$ hoặc khi $n$ lớn (lúc đó $t \approx z$). SPSS luôn dùng $t$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc khoảng của hiệu như khoảng của trung bình">
+
+Trong One-Sample Test, khoảng $(-0{,}31;\ 8{,}71)$ là cho $\mu - 40$, không phải cho $\mu$. Thời gian chờ âm là vô lý: dấu hiệu đang đọc nhầm cột.
+
+</SaiLam>
+
+<SaiLam tieu_de="làm tròn cỡ mẫu xuống">
+
+$n \ge 188{,}8$ thì phải chọn 189, không phải 188: làm tròn xuống làm độ chính xác không đạt yêu cầu.
+
+</SaiLam>
