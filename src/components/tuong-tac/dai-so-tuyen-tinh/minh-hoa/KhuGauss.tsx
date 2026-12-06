@@ -48,6 +48,7 @@ export default function KhuGauss({ maTran, soCotHeSo, rutGon = false, tieuDe }: 
   const phepVua = tuDong ? (k > 0 ? r.buoc[k - 1]!.phep : null) : (cuoiTuLam?.phep ?? null);
   const xong = tuDong ? k === N : laBacThang(hienTai);
   const kl = laHe ? phanLoaiNghiem(M0) : null;
+  const laNghichDao = soCotHeSo !== undefined && n === 2 * soCotHeSo && m === soCotHeSo;
   const truc = useMemo(() => {
     const s = new Set<string>();
     if (!laBacThang(hienTai)) return s;
@@ -185,6 +186,17 @@ export default function KhuGauss({ maTran, soCotHeSo, rutGon = false, tieuDe }: 
             </p>
           )}
           {xong && kl && <KetLuanNghiem k={kl} />}
+          {xong && laNghichDao && tuDong && (
+            <p>
+              {r.cotTruc.length === m ? (
+                <span class="tt-ok">Nửa trái đã thành I nên A khả nghịch; nửa phải chính là A⁻¹.</span>
+              ) : (
+                <span class="tt-bad">
+                  Nửa trái chỉ có {r.cotTruc.length} trụ (&lt; {m}), xuất hiện hàng 0 ở nửa trái: A không khả nghịch.
+                </span>
+              )}
+            </p>
+          )}
         </>
       }
       note={

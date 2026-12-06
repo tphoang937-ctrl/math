@@ -74,6 +74,18 @@ describe('KhuGauss', () => {
     fireEvent.click(screen.getByRole('button', { name: /Tới cuối/ }));
     expect(container.querySelectorAll('[data-to="truc"]').length).toBe(2);
   });
+  it('chế độ [A | I]: kết luận khả nghịch và đọc A⁻¹ ở nửa phải', () => {
+    const { container } = render(<KhuGauss maTran={[[1, 2, 3, 1, 0, 0], [0, 1, 4, 0, 1, 0], [5, 6, 0, 0, 0, 1]]} soCotHeSo={3} rutGon />);
+    fireEvent.click(screen.getByRole('button', { name: /Tới cuối/ }));
+    expect(container.textContent).toMatch(/A khả nghịch/);
+    const cells = [...container.querySelectorAll('[data-o]')].map((c) => c.textContent);
+    expect(cells.slice(3, 6)).toEqual(['−24', '18', '5']);
+  });
+  it('chế độ [A | I] với A suy biến: báo không khả nghịch', () => {
+    const { container } = render(<KhuGauss maTran={[[1, 2, 1, 0], [2, 4, 0, 1]]} soCotHeSo={2} rutGon />);
+    fireEvent.click(screen.getByRole('button', { name: /Tới cuối/ }));
+    expect(container.textContent).toMatch(/A không khả nghịch/);
+  });
   it('hệ hai ẩn: vẽ mỗi phương trình thành một đường thẳng', () => {
     const { container } = render(<KhuGauss maTran={[[1, 1, 3], [1, -1, 1]]} soCotHeSo={2} />);
     expect(container.querySelector('svg[aria-label*="đường thẳng"]')).toBeTruthy();
