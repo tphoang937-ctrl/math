@@ -1,0 +1,507 @@
+---
+mo_ta: Hàm đặc trưng φ_X(t) = E e^{itX}, các tính chất (bị chặn, liên tục đều, biến đổi tuyến tính, tổng độc lập thành tích), moment từ đạo hàm tại 0, bảng hàm đặc trưng, công thức ngược, định lý duy nhất và định lý liên tục Lévy; áp dụng cho tổng các biến độc lập và định lý Poisson.
+thoi_luong: 110
+nguon:
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 2, §2.2.1–2.2.2 Hàm đặc trưng và tính chất, tr. 68–77; §2.2.4 Định lý Poisson, tr. 83"
+  - tai_lieu: xac-suat-durrett-pte
+    vi_tri: "Chương 3, mục 3.3 Characteristic Functions, tr. 125–142"
+cap_nhat: 2026-12-06
+---
+
+import HamDacTrung from '../../../../components/tuong-tac/xac-suat/HamDacTrung.tsx';
+
+## Trực giác
+
+Muốn biết phân phối của tổng $X + Y$ hai biến độc lập, cách trực tiếp là **tích chập**: $P(X + Y = k) = \sum_j P(X = j)\, P(Y = k - j)$, hoặc tích phân tương ứng cho mật độ. Cộng ba, bốn, $n$ biến thì tích chập lồng nhau rất nhanh trở nên không tính nổi. Hàm đặc trưng là một "phép đổi toạ độ" biến tích chập thành **phép nhân**, giống như logarit biến phép nhân thành phép cộng:
+
+$$
+\varphi_{X+Y}(t) = \varphi_X(t)\, \varphi_Y(t) \qquad \text{khi } X, Y \text{ độc lập}.
+$$
+
+Hình dung như sau. Với mỗi $t$ cố định, số phức $e^{itX} = \cos tX + i \sin tX$ là một điểm trên **đường tròn đơn vị**, ở góc $tX$. Mỗi giá trị của $X$ cho một điểm, và $\varphi_X(t) = E\, e^{itX}$ là **trọng tâm** của các điểm đó, mỗi điểm mang khối lượng bằng xác suất của nó. Vì trọng tâm của các điểm trên đường tròn nằm trong hình tròn, $|\varphi_X(t)| \le 1$: hàm đặc trưng **luôn tồn tại**, kể cả khi $X$ không có kỳ vọng. Đây là ưu điểm so với hàm sinh moment $E\, e^{tX}$, có thể bằng $+\infty$.
+
+Hàm đặc trưng chứa **toàn bộ** thông tin về phân phối (định lý duy nhất), các moment nằm sẵn trong đạo hàm của nó tại $0$, và hội tụ theo phân phối tương đương với hội tụ từng điểm của hàm đặc trưng (định lý Lévy). Ba điều đó là cả bộ máy chứng minh định lý giới hạn trung tâm ở bài sau.
+
+Trong toán học, đây chính là **biến đổi Fourier** của phân phối. Trong học máy, phương pháp **đặc trưng Fourier ngẫu nhiên** (random Fourier features) xấp xỉ nhân Gauss $e^{-\|x - y\|^2/2}$ bằng trung bình của $\cos\big(w \cdot (x - y)\big)$ với $w$ chuẩn tắc, dựa đúng trên đẳng thức $E\, e^{i w \cdot u} = e^{-\|u\|^2/2}$: nhân Gauss là hàm đặc trưng của phân phối chuẩn.
+
+## Minh hoạ tương tác
+
+Chọn một phân phối cho $X$; đồ thị bên trái vẽ phần thực (đậm), phần ảo và môđun của $\varphi_Y(t)$ với $Y = aX + b$; bên phải là đường cong $t \mapsto \varphi_Y(t)$ trong mặt phẳng phức. Quan sát: đường cong luôn nằm trong đĩa đơn vị và đi qua $1$ tại $t = 0$. Kéo $b$: đường cong quay, môđun không đổi. Kéo $a$: đồ thị bị nén theo trục $t$. Chọn Cauchy: đồ thị có góc nhọn tại $0$, tương ứng với việc không có kỳ vọng. Dòng cuối đọc $E(Y)$, $E(Y^2)$ từ đạo hàm của $\varphi$ tại $0$.
+
+<HamDacTrung client:visible phan_phoi="bernoulli" t0={1} />
+
+## Định nghĩa
+
+Nhắc lại: với số thực $\theta$, $e^{i\theta} = \cos\theta + i\sin\theta$ có môđun $1$, và $e^{i\alpha}e^{i\beta} = e^{i(\alpha + \beta)}$. Một biến ngẫu nhiên phức $Z = U + iV$ ($U$, $V$ thực) có kỳ vọng $E(Z) = E(U) + i\,E(V)$ khi $E|Z| < \infty$. Kỳ vọng phức vẫn tuyến tính, và $|E(Z)| \le E|Z|$: viết $E(Z) = r e^{i\theta}$ với $r \ge 0$, thì $r = E\big(e^{-i\theta} Z\big) = E\big(\mathrm{Re}(e^{-i\theta}Z)\big) \le E|Z|$.
+
+### Hàm đặc trưng
+
+<DinhNghia tieu_de="hàm đặc trưng">
+
+**Hàm đặc trưng** của biến ngẫu nhiên $X$ là hàm $\varphi_X : \mathbb R \to \mathbb C$,
+
+$$
+\varphi_X(t) = E\, e^{itX} = E \cos(tX) + i\, E \sin(tX) .
+$$
+
+- $X$ rời rạc, $P(X = x_k) = p_k$: $\displaystyle \varphi_X(t) = \sum_k e^{itx_k} p_k$.
+- $X$ liên tục, mật độ $f$: $\displaystyle \varphi_X(t) = \int_{-\infty}^{+\infty} e^{itx} f(x)\, dx$.
+
+</DinhNghia>
+
+Kỳ vọng luôn tồn tại vì $|e^{itX}| = 1$. Bảng hàm đặc trưng của các phân phối đã học (các dòng được chứng minh trong mục Ví dụ hoặc Bài tập):
+
+| Phân phối | $\varphi_X(t)$ |
+|---|---|
+| Bernoulli $B(1; p)$ | $q + p\,e^{it}$, $q = 1 - p$ |
+| Nhị thức $B(n; p)$ | $(q + p\,e^{it})^n$ |
+| Poisson $\mathcal P(\lambda)$ | $e^{\lambda(e^{it} - 1)}$ |
+| Hình học (số lần thử tới lần thành công đầu) | $\dfrac{p\,e^{it}}{1 - q\,e^{it}}$ |
+| Đều $U[a; b]$ | $\dfrac{e^{itb} - e^{ita}}{it(b - a)}$ ($t \ne 0$); với $U[-1; 1]$: $\dfrac{\sin t}{t}$ |
+| Mũ $\mathrm{Exp}(\lambda)$ | $\dfrac{\lambda}{\lambda - it}$ |
+| Chuẩn $N(\mu; \sigma^2)$ | $e^{i\mu t - \sigma^2 t^2/2}$ |
+| Cauchy (mật độ $\frac{1}{\pi(1 + x^2)}$) | $e^{-\lvert t\rvert}$ |
+
+### Các tính chất cơ bản
+
+<DinhLy tieu_de="tính chất của hàm đặc trưng">
+
+Với mọi biến ngẫu nhiên $X$:
+
+1. $\varphi_X(0) = 1$ và $|\varphi_X(t)| \le 1$ với mọi $t$.
+2. $\varphi_X(-t) = \overline{\varphi_X(t)}$ (liên hợp phức).
+3. $\varphi_X$ liên tục đều trên $\mathbb R$.
+4. Với hằng số $a$, $b$: $\varphi_{aX + b}(t) = e^{itb}\, \varphi_X(at)$.
+5. Nếu $X$, $Y$ độc lập thì $\varphi_{X + Y}(t) = \varphi_X(t)\, \varphi_Y(t)$; tổng quát, $X_1, \dots, X_n$ độc lập thì $\varphi_{X_1 + \dots + X_n} = \prod_k \varphi_{X_k}$.
+6. Nếu $X$ đối xứng ($X$ và $-X$ cùng phân phối) thì $\varphi_X$ nhận giá trị thực.
+
+</DinhLy>
+
+**Chứng minh.**
+(1) $\varphi_X(0) = E(1) = 1$; $|\varphi_X(t)| = |E\, e^{itX}| \le E|e^{itX}| = 1$.
+(2) $e^{-itX} = \cos tX - i \sin tX = \overline{e^{itX}}$; lấy kỳ vọng.
+(3) $|\varphi_X(t + h) - \varphi_X(t)| = |E\, e^{itX}(e^{ihX} - 1)| \le E|e^{ihX} - 1|$. Vế phải không phụ thuộc $t$; khi $h \to 0$, biến $|e^{ihX} - 1|$ tiến về $0$ tại mọi kết quả và bị chặn bởi $2$, nên kỳ vọng của nó tiến về $0$ (định lý hội tụ bị chặn).
+(4) $e^{it(aX + b)} = e^{itb}\, e^{i(at)X}$; lấy kỳ vọng, $e^{itb}$ là hằng số.
+(5) $e^{itX}$ là hàm của $X$, $e^{itY}$ là hàm của $Y$, nên chúng độc lập. Khai triển phần thực và phần ảo, kỳ vọng của tích các biến thực độc lập bằng tích các kỳ vọng, do đó $E\big(e^{itX}e^{itY}\big) = E\, e^{itX} \cdot E\, e^{itY}$. Quy nạp cho $n$ biến.
+(6) $\varphi_X(t) = \varphi_{-X}(t) = \varphi_X(-t) = \overline{\varphi_X(t)}$ theo (4) và (2); số phức bằng liên hợp của nó thì là số thực.
+
+Chiều ngược của (6) cũng đúng (nhờ định lý duy nhất ở dưới). Chiều ngược của (5) thì **sai**: $\varphi_{X+Y} = \varphi_X\varphi_Y$ không suy ra được $X$, $Y$ độc lập (xem Sai lầm thường gặp).
+
+### Moment và đạo hàm tại 0
+
+<DinhLy tieu_de="moment từ hàm đặc trưng">
+
+Nếu $E|X|^n < \infty$ thì $\varphi_X$ có đạo hàm liên tục đến cấp $n$, và với $k \le n$
+
+$$
+\varphi_X^{(k)}(t) = E\big[(iX)^k e^{itX}\big], \qquad \varphi_X^{(k)}(0) = i^k\, E(X^k) .
+$$
+
+Nói riêng, $E(X) = \dfrac{\varphi_X'(0)}{i}$, $E(X^2) = -\varphi_X''(0)$, và khi $E(X^2) < \infty$ có khai triển Taylor
+
+$$
+\varphi_X(t) = 1 + it\,E(X) - \frac{t^2}{2}E(X^2) + o(t^2) \qquad (t \to 0) .
+$$
+
+</DinhLy>
+
+**Chứng minh (cấp 1; cấp cao hơn quy nạp y hệt).** Với $h \ne 0$:
+
+$$
+\frac{\varphi_X(t + h) - \varphi_X(t)}{h} = E\left[e^{itX}\, \frac{e^{ihX} - 1}{h}\right] .
+$$
+
+Vì $|e^{iu} - 1| \le |u|$ (dây cung không dài hơn cung), biến trong ngoặc có môđun không quá $|X|$, khả tích. Khi $h \to 0$, nó tiến về $iX e^{itX}$ tại mọi kết quả. Theo định lý hội tụ bị chặn, $\varphi_X'(t) = E\big[iX e^{itX}\big]$; tính liên tục của $\varphi_X'$ chứng minh như tính chất (3). Khai triển Taylor là hệ quả của việc $\varphi_X$ có đạo hàm cấp 2 tại $0$.
+
+Chiều ngược (thừa nhận): nếu $\varphi_X''(0)$ tồn tại thì $E(X^2) < \infty$, và khi đó $E(X^2) = -\varphi_X''(0)$. Với moment bậc lẻ thì chiều ngược không đúng: có biến không có kỳ vọng mà $\varphi_X'(0)$ vẫn tồn tại.
+
+Khai triển Taylor bậc hai này là "hạt nhân" của chứng minh định lý giới hạn trung tâm: với $E(X) = 0$, $D(X) = 1$ thì $\varphi_X(t) = 1 - \frac{t^2}{2} + o(t^2)$, giống hệt hai số hạng đầu của $e^{-t^2/2}$.
+
+### Duy nhất, công thức ngược, định lý Lévy
+
+<DinhLy tieu_de="định lý duy nhất – thừa nhận">
+
+Nếu $\varphi_X(t) = \varphi_Y(t)$ với mọi $t$ thì $X$ và $Y$ có cùng phân phối. Cụ thể, tại mọi điểm liên tục $a < b$ của hàm phân phối $F_X$ (công thức ngược Lévy):
+
+$$
+F_X(b) - F_X(a) = \lim_{T \to \infty} \frac{1}{2\pi} \int_{-T}^{T} \frac{e^{-ita} - e^{-itb}}{it}\, \varphi_X(t)\, dt .
+$$
+
+Nếu thêm $\int_{-\infty}^{+\infty} |\varphi_X(t)|\, dt < \infty$ thì $X$ có mật độ liên tục $f(x) = \dfrac{1}{2\pi}\displaystyle\int_{-\infty}^{+\infty} e^{-itx}\varphi_X(t)\, dt$.
+
+</DinhLy>
+
+Với biến nhận giá trị nguyên, công thức ngược đơn giản và chứng minh được ngay:
+
+<TinhChat tieu_de="công thức ngược cho biến nhận giá trị nguyên">
+
+Nếu $X$ chỉ nhận giá trị nguyên thì $\varphi_X$ tuần hoàn chu kỳ $2\pi$ và với mọi số nguyên $k$
+
+$$
+P(X = k) = \frac{1}{2\pi} \int_{-\pi}^{\pi} e^{-itk}\, \varphi_X(t)\, dt .
+$$
+
+</TinhChat>
+
+**Chứng minh.** $\varphi_X(t) = \sum_j p_j e^{itj}$ với $p_j = P(X = j)$, tuần hoàn vì $e^{i(t + 2\pi)j} = e^{itj}$. Chuỗi hội tụ đều (tổng các môđun bằng $\sum p_j = 1$) nên được tích phân từng số hạng:
+
+$$
+\frac{1}{2\pi}\int_{-\pi}^{\pi} e^{-itk}\varphi_X(t)\, dt = \sum_j p_j \cdot \frac{1}{2\pi}\int_{-\pi}^{\pi} e^{it(j - k)}\, dt = p_k ,
+$$
+
+vì $\int_{-\pi}^{\pi} e^{itm}\, dt$ bằng $2\pi$ khi $m = 0$ và bằng $0$ khi $m$ là số nguyên khác $0$. Hệ quả thực hành: nếu $\varphi_X(t)$ viết được thành tổng hữu hạn $\sum_k c_k e^{itk}$ thì $P(X = k) = c_k$ (hệ số của $e^{itk}$).
+
+<DinhLy tieu_de="định lý liên tục Lévy – thừa nhận">
+
+Cho dãy biến ngẫu nhiên $(X_n)$ và biến ngẫu nhiên $X$.
+
+1. $X_n \xrightarrow{d} X$ khi và chỉ khi $\varphi_{X_n}(t) \to \varphi_X(t)$ với mọi $t \in \mathbb R$.
+2. Nếu $\varphi_{X_n}(t) \to g(t)$ với mọi $t$ và $g$ **liên tục tại $0$** thì $g$ là hàm đặc trưng của một biến ngẫu nhiên $X$ nào đó và $X_n \xrightarrow{d} X$.
+
+</DinhLy>
+
+Như vậy, để chứng minh một dãy hội tụ theo phân phối, chỉ cần tính giới hạn của các hàm đặc trưng, thường là một giới hạn dạng $\left(1 + \frac{z}{n}\right)^n \to e^z$. Điều kiện liên tục tại $0$ trong phần 2 không bỏ được: với $X_n \sim N(0; n)$, $\varphi_{X_n}(t) = e^{-nt^2/2}$ tiến về hàm bằng $1$ tại $0$ và bằng $0$ ở mọi nơi khác, không liên tục; khối xác suất "chảy ra vô cùng" và $(X_n)$ không hội tụ theo phân phối.
+
+<LuuY tieu_de="hàm sinh moment">
+
+Nhiều giáo trình dùng **hàm sinh moment** $M_X(t) = E\, e^{tX}$ (số thực). Khi $M_X$ hữu hạn trên một khoảng quanh $0$, nó cũng xác định phân phối và cho moment: $M_X^{(k)}(0) = E(X^k)$, không có thừa số $i$. Nhưng $M_X$ có thể bằng $+\infty$ với mọi $t \ne 0$ (Cauchy, Student, log-chuẩn), còn $\varphi_X$ thì luôn tồn tại. Khi cả hai tồn tại, $\varphi_X(t) = M_X(it)$ theo nghĩa thác triển: ví dụ chuẩn tắc có $M(t) = e^{t^2/2}$ và $\varphi(t) = e^{-t^2/2}$.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="nhị thức và tổng các biến nhị thức">
+
+Biến Bernoulli $X_k$ có $\varphi(t) = q\,e^{it \cdot 0} + p\,e^{it \cdot 1} = q + p\,e^{it}$. Biến nhị thức $S \sim B(n; p)$ là tổng $n$ biến Bernoulli độc lập, nên theo tính chất (5):
+
+$$
+\varphi_S(t) = (q + p\,e^{it})^n .
+$$
+
+Nếu $S_1 \sim B(n_1; p)$, $S_2 \sim B(n_2; p)$ độc lập thì $\varphi_{S_1 + S_2}(t) = (q + p\,e^{it})^{n_1 + n_2}$, chính là hàm đặc trưng của $B(n_1 + n_2; p)$. Theo định lý duy nhất, $S_1 + S_2 \sim B(n_1 + n_2; p)$. Lưu ý điều kiện **cùng $p$**: với $p_1 \ne p_2$, tích $(q_1 + p_1 e^{it})^{n_1}(q_2 + p_2 e^{it})^{n_2}$ không có dạng $(q + pe^{it})^m$.
+
+</ViDu>
+
+<ViDu tieu_de="Poisson: hàm đặc trưng và moment">
+
+Với $X \sim \mathcal P(\lambda)$, dùng chuỗi $e^z = \sum_k \frac{z^k}{k!}$:
+
+$$
+\varphi_X(t) = \sum_{k=0}^{\infty} e^{itk}\, e^{-\lambda}\frac{\lambda^k}{k!} = e^{-\lambda} \sum_{k=0}^{\infty} \frac{(\lambda e^{it})^k}{k!} = e^{-\lambda}\, e^{\lambda e^{it}} = e^{\lambda(e^{it} - 1)} .
+$$
+
+Đạo hàm: $\varphi_X'(t) = \lambda i e^{it}\varphi_X(t)$, nên $\varphi_X'(0) = i\lambda$ và $E(X) = \lambda$. Tiếp tục, $\varphi_X''(t) = \lambda i e^{it}\big(i\varphi_X(t) + \varphi_X'(t)\big)$, nên $\varphi_X''(0) = \lambda i(i + i\lambda) = -(\lambda + \lambda^2)$. Vậy $E(X^2) = \lambda + \lambda^2$ và $D(X) = \lambda$, khớp với bài phân phối Poisson.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối chuẩn và tổng các biến chuẩn độc lập">
+
+**Chuẩn tắc.** Với $Z \sim N(0; 1)$, mật độ $f(x) = \frac{1}{\sqrt{2\pi}}e^{-x^2/2}$ chẵn nên $E \sin(tZ) = 0$ và $\varphi(t) = \int \cos(tx) f(x)\, dx$. Vì $E|Z| < \infty$, được đạo hàm dưới dấu tích phân; dùng $f'(x) = -x f(x)$ và tích phân từng phần:
+
+$$
+\varphi'(t) = -\int_{-\infty}^{+\infty} x \sin(tx) f(x)\, dx = \int_{-\infty}^{+\infty} \sin(tx) f'(x)\, dx = \Big[\sin(tx) f(x)\Big]_{-\infty}^{+\infty} - t\int_{-\infty}^{+\infty} \cos(tx) f(x)\, dx = -t\,\varphi(t) .
+$$
+
+Phương trình $\varphi' = -t\varphi$ với $\varphi(0) = 1$ có nghiệm duy nhất $\varphi(t) = e^{-t^2/2}$.
+
+**Tổng quát.** $X = \mu + \sigma Z \sim N(\mu; \sigma^2)$, theo tính chất (4): $\varphi_X(t) = e^{i\mu t}\, e^{-\sigma^2 t^2/2}$.
+
+**Tổng.** Nếu $X_1 \sim N(\mu_1; \sigma_1^2)$, $X_2 \sim N(\mu_2; \sigma_2^2)$ độc lập thì
+
+$$
+\varphi_{X_1 + X_2}(t) = e^{i\mu_1 t - \sigma_1^2 t^2/2}\, e^{i\mu_2 t - \sigma_2^2 t^2/2} = e^{i(\mu_1 + \mu_2)t - (\sigma_1^2 + \sigma_2^2)t^2/2},
+$$
+
+nên $X_1 + X_2 \sim N(\mu_1 + \mu_2;\ \sigma_1^2 + \sigma_2^2)$: chứng minh trọn vẹn tính chất đã thừa nhận ở bài phân phối chuẩn, không cần tính tích chập.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối Laplace và phân phối Cauchy">
+
+**Laplace.** Mật độ $f(x) = \frac12 e^{-|x|}$. Tách hai nửa trục:
+
+$$
+\varphi(t) = \frac12\int_0^{\infty} e^{(it - 1)x}\, dx + \frac12\int_0^{\infty} e^{-(it + 1)x}\, dx = \frac12\left(\frac{1}{1 - it} + \frac{1}{1 + it}\right) = \frac{1}{1 + t^2} .
+$$
+
+**Cauchy, bằng công thức ngược.** Hàm $\frac{1}{1 + t^2}$ khả tích trên $\mathbb R$, nên theo công thức ngược mật độ Laplace viết được là $\frac12 e^{-|x|} = \frac{1}{2\pi}\int e^{-itx}\frac{dt}{1 + t^2}$. Nhân hai vế với $2$ và đổi vai trò hai biến (đổi $t \leftrightarrow x$, rồi $t \to -t$):
+
+$$
+\int_{-\infty}^{+\infty} e^{itx}\, \frac{1}{\pi(1 + x^2)}\, dx = e^{-|t|} .
+$$
+
+Vế trái là hàm đặc trưng của phân phối Cauchy. Hàm $e^{-|t|}$ có góc nhọn tại $0$ (đạo hàm trái $1$, đạo hàm phải $-1$): không khả vi, phù hợp với việc Cauchy không có kỳ vọng.
+
+**Trung bình các biến Cauchy.** Nếu $X_1, \dots, X_n$ độc lập cùng phân phối Cauchy thì
+
+$$
+\varphi_{\overline X_n}(t) = \left[\varphi\!\left(\tfrac tn\right)\right]^n = \left(e^{-|t|/n}\right)^n = e^{-|t|} :
+$$
+
+$\overline X_n$ có đúng phân phối Cauchy như một quan sát, với mọi $n$. Đây là chứng minh cho nhận xét ở bài luật số lớn rằng giả thiết kỳ vọng hữu hạn không bỏ được.
+
+</ViDu>
+
+<ViDu tieu_de="định lý Poisson qua định lý Lévy">
+
+Cho $S_n \sim B\!\left(n; \frac{\lambda}{n}\right)$. Khi đó
+
+$$
+\varphi_{S_n}(t) = \left(1 - \frac{\lambda}{n} + \frac{\lambda}{n}e^{it}\right)^n = \left(1 + \frac{\lambda(e^{it} - 1)}{n}\right)^n \xrightarrow[n \to \infty]{} e^{\lambda(e^{it} - 1)},
+$$
+
+dùng $\left(1 + \frac{z}{n}\right)^n \to e^z$, đúng cả với $z$ phức. Giới hạn là hàm đặc trưng của $\mathcal P(\lambda)$, nên theo định lý Lévy $S_n \xrightarrow{d} \mathcal P(\lambda)$. Vì các biến nhận giá trị nguyên, điều này nghĩa là $P(S_n = k) \to e^{-\lambda}\frac{\lambda^k}{k!}$ với mọi $k$: định lý xấp xỉ Poisson ở bài phân phối Poisson, nay được chứng minh bằng một dòng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X$ nhận các giá trị $-1$ và $1$, mỗi giá trị với xác suất $\frac12$. Tìm hàm đặc trưng của $X$ và tính $\varphi_X\!\left(\frac{\pi}{3}\right)$.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\varphi_X(t) = \frac12 e^{-it} + \frac12 e^{it} = \frac12(\cos t - i\sin t) + \frac12(\cos t + i\sin t) = \cos t$.
+
+**Bước 2.** $\varphi_X\!\left(\frac\pi3\right) = \cos\frac\pi3 = \frac12$.
+
+**Nhận xét.** $X$ đối xứng nên $\varphi_X$ thực, đúng tính chất (6).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Biến ngẫu nhiên $X$ có hàm đặc trưng $\varphi_X(t) = e^{-2t^2}$. Tính $D(X)$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Cách 1 – nhận dạng.** $e^{-2t^2} = e^{i \cdot 0 \cdot t - \sigma^2 t^2/2}$ với $\frac{\sigma^2}{2} = 2$, tức $\sigma^2 = 4$. Theo định lý duy nhất, $X \sim N(0; 4)$, nên $D(X) = 4$.
+
+**Cách 2 – đạo hàm.** $\varphi'(t) = -4t\,e^{-2t^2}$, $\varphi'(0) = 0$ nên $E(X) = 0$. $\varphi''(t) = (-4 + 16t^2)e^{-2t^2}$, $\varphi''(0) = -4$ nên $E(X^2) = 4$. Vậy $D(X) = 4 - 0^2 = 4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+$X$ có hàm đặc trưng $\varphi_X(t) = e^{3it - 2t^2}$ và $Y = 2X - 1$. Viết hàm đặc trưng của $Y$ và tính $E(Y^2)$.
+
+<DapSo gia_tri="41" />
+
+<LoiGiai>
+
+**Bước 1 – hàm đặc trưng của $Y$.** Theo tính chất (4) với $a = 2$, $b = -1$:
+
+$$
+\varphi_Y(t) = e^{-it}\varphi_X(2t) = e^{-it}\, e^{6it - 8t^2} = e^{5it - 8t^2} .
+$$
+
+**Bước 2 – nhận dạng.** $e^{5it - 8t^2} = e^{i\mu t - \sigma^2 t^2/2}$ với $\mu = 5$, $\sigma^2 = 16$, nên $Y \sim N(5; 16)$.
+
+**Bước 3.** $E(Y^2) = D(Y) + [E(Y)]^2 = 16 + 25 = 41$.
+
+**Kiểm tra bằng cách khác.** $X \sim N(3; 4)$, nên $E(Y) = 2 \cdot 3 - 1 = 5$, $D(Y) = 4 \cdot 4 = 16$: khớp.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Biến ngẫu nhiên $X$ có hàm đặc trưng $\varphi_X(t) = \dfrac{1 + \cos t}{2}$. Tìm $P(X = 1)$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1 – viết thành tổng các $e^{itk}$.** $\cos t = \frac{e^{it} + e^{-it}}{2}$, nên
+
+$$
+\varphi_X(t) = \frac12 + \frac14 e^{it} + \frac14 e^{-it} .
+$$
+
+**Bước 2 – đọc phân phối.** Đây đúng là hàm đặc trưng của biến nhận $0$, $1$, $-1$ với xác suất $\frac12$, $\frac14$, $\frac14$ (các hệ số không âm, tổng bằng $1$). Theo định lý duy nhất (hoặc công thức ngược cho biến nhận giá trị nguyên), đó là phân phối của $X$.
+
+**Bước 3.** $P(X = 1) = \frac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X$ có phân phối hình học: $P(X = k) = q^{k-1}p$, $k = 1, 2, \dots$ ($q = 1 - p$). Tìm hàm đặc trưng của $X$, rồi dùng nó tính $E(X)$ khi $p = 0{,}25$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1 – tổng chuỗi hình học.** Với $|q e^{it}| = q < 1$:
+
+$$
+\varphi_X(t) = \sum_{k=1}^{\infty} e^{itk} q^{k-1} p = p\,e^{it}\sum_{j=0}^{\infty} (q e^{it})^j = \frac{p\,e^{it}}{1 - q\,e^{it}} .
+$$
+
+**Bước 2 – đạo hàm.** Đặt $u = e^{it}$, $\frac{du}{dt} = iu$, và $g(u) = \frac{pu}{1 - qu}$ có $g'(u) = \frac{p(1 - qu) + pqu}{(1 - qu)^2} = \frac{p}{(1 - qu)^2}$. Vậy $\varphi_X'(0) = g'(1) \cdot i = \frac{ip}{p^2} = \frac{i}{p}$.
+
+**Bước 3.** $E(X) = \frac{\varphi_X'(0)}{i} = \frac1p = 4$ khi $p = 0{,}25$, khớp công thức kỳ vọng của phân phối hình học.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+$X \sim B(2; 0{,}5)$ và $Y \sim B(3; 0{,}5)$ độc lập. Dùng hàm đặc trưng xác định phân phối của $X + Y$, rồi tính $P(X + Y = 2)$.
+
+<DapSo gia_tri="0.3125" />
+
+<LoiGiai>
+
+**Bước 1.** $\varphi_X(t) = (0{,}5 + 0{,}5e^{it})^2$, $\varphi_Y(t) = (0{,}5 + 0{,}5e^{it})^3$.
+
+**Bước 2 – độc lập nên nhân.** $\varphi_{X+Y}(t) = (0{,}5 + 0{,}5e^{it})^5$, là hàm đặc trưng của $B(5; 0{,}5)$. Theo định lý duy nhất, $X + Y \sim B(5; 0{,}5)$.
+
+**Bước 3.** $P(X + Y = 2) = C_5^2 \cdot 0{,}5^5 = \frac{10}{32} = 0{,}3125$.
+
+**Kiểm tra bằng tích chập.** $P(X + Y = 2) = \sum_{j=0}^{2} P(X = j)P(Y = 2 - j) = \frac14\cdot\frac38 + \frac12\cdot\frac38 + \frac14\cdot\frac18 = \frac{3 + 6 + 1}{32} = \frac{10}{32}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$X$ có phân phối Laplace, mật độ $f(x) = \frac12 e^{-|x|}$. Biết $\varphi_X(t) = \frac{1}{1 + t^2}$ (Ví dụ 4), dùng hàm đặc trưng tính $D(X)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1 – khai triển quanh 0.** Với $|t| < 1$: $\frac{1}{1 + t^2} = 1 - t^2 + t^4 - \dots$
+
+**Bước 2 – so với khai triển Taylor.** $\varphi_X(t) = 1 + it\,E(X) - \frac{t^2}{2}E(X^2) + o(t^2)$. Đồng nhất hệ số: $E(X) = 0$ (không có số hạng bậc 1) và $\frac{E(X^2)}{2} = 1$, tức $E(X^2) = 2$.
+
+**Bước 3.** $D(X) = 2 - 0 = 2$.
+
+**Kiểm tra trực tiếp.** $E(X^2) = \int_{-\infty}^{\infty} x^2 \cdot \frac12 e^{-|x|}dx = \int_0^\infty x^2 e^{-x}dx = 2! = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+$X_1, X_2, \dots$ độc lập, cùng phân phối mũ $\mathrm{Exp}(\lambda)$. Dùng hàm đặc trưng và định lý Lévy chứng minh $\overline X_n = \frac{X_1 + \dots + X_n}{n} \xrightarrow{d} \frac{1}{\lambda}$ (do đó cũng hội tụ theo xác suất).
+
+<LoiGiai>
+
+**Bước 1 – hàm đặc trưng của trung bình.** Theo (4) và (5):
+
+$$
+\varphi_{\overline X_n}(t) = \left[\varphi_{X_1}\!\left(\tfrac tn\right)\right]^n = \left(\frac{\lambda}{\lambda - it/n}\right)^n = \left(1 - \frac{it}{\lambda n}\right)^{-n} .
+$$
+
+**Bước 2 – giới hạn.** Vì $\left(1 + \frac zn\right)^n \to e^z$ với mọi số phức $z$, lấy $z = -\frac{it}{\lambda}$: $\left(1 - \frac{it}{\lambda n}\right)^n \to e^{-it/\lambda}$, nên $\varphi_{\overline X_n}(t) \to e^{it/\lambda}$.
+
+**Bước 3 – nhận dạng giới hạn.** $e^{it/\lambda} = E\, e^{it \cdot (1/\lambda)}$ là hàm đặc trưng của hằng số $\frac1\lambda$, liên tục tại $0$. Theo định lý Lévy, $\overline X_n \xrightarrow{d} \frac{1}{\lambda}$.
+
+**Bước 4.** Hội tụ theo phân phối tới **hằng số** kéo theo hội tụ theo xác suất (bài các dạng hội tụ), nên $\overline X_n \xrightarrow{P} \frac1\lambda$: một chứng minh luật yếu số lớn không dùng Chebyshev. Chứng minh này chỉ cần $\varphi$ khả vi tại $0$, tức về bản chất chỉ cần kỳ vọng hữu hạn (luật số lớn Khinchin).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Hàm nào dưới đây là hàm đặc trưng của một biến ngẫu nhiên?
+
+<TracNghiem lua_chon={["sin t", "cos²t + 0,6·cos t − 0,6", "e^(−t⁴)", "1/(1 + t²)"]} dung={3} />
+
+<LoiGiai>
+
+**$\sin t$: không.** $\sin 0 = 0 \ne 1$, vi phạm $\varphi(0) = 1$.
+
+**$\cos^2 t + 0{,}6\cos t - 0{,}6$: không**, dù nó bằng $1$ tại $0$, là số thực và có môđun không quá $1$ (đặt $x = \cos t \in [-1; 1]$: $x^2 + 0{,}6x - 0{,}6$ nằm trong $[-0{,}69; 1]$). Viết thành tổng các $e^{itk}$, dùng $\cos^2 t = \frac12 + \frac{e^{2it} + e^{-2it}}{4}$:
+
+$$
+\cos^2 t + 0{,}6\cos t - 0{,}6 = -0{,}1 + 0{,}3\left(e^{it} + e^{-it}\right) + 0{,}25\left(e^{2it} + e^{-2it}\right) .
+$$
+
+Hàm này tuần hoàn chu kỳ $2\pi$. Hàm đặc trưng tuần hoàn chu kỳ $2\pi$ thì $\varphi(2\pi) = 1$, tức $E\big(1 - \cos 2\pi X\big) = 0$, buộc $X$ nhận giá trị nguyên hầu chắc chắn. Khi đó công thức ngược cho $P(X = 0) = \frac{1}{2\pi}\int_{-\pi}^{\pi}\varphi(t)\,dt = -0{,}1 < 0$: vô lý.
+
+**$e^{-t^4}$: không.** Nếu $\varphi(t) = e^{-t^4} = 1 - t^4 + \dots$ là hàm đặc trưng của $X$ thì $\varphi$ khả vi vô hạn lần, $\varphi'(0) = \varphi''(0) = 0$. Từ $-\varphi''(0) = 0$ suy ra $E(X^2) = 0$ (dùng định lý: $\varphi''(0)$ tồn tại thì $E(X^2) < \infty$ và bằng $-\varphi''(0)$), nên $X = 0$ hầu chắc chắn và $\varphi \equiv 1$, mâu thuẫn.
+
+**$\frac{1}{1 + t^2}$: có**, là hàm đặc trưng của phân phối Laplace (Ví dụ 4).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $X$ là biến ngẫu nhiên và $X'$ độc lập với $X$, cùng phân phối với $X$.
+
+1. Chứng minh $|\varphi_X(t)|^2$ là hàm đặc trưng của $X - X'$.
+2. Chứng minh: nếu $\varphi_X(t)$ là số thực với mọi $t$ thì $X$ và $-X$ cùng phân phối.
+
+<LoiGiai>
+
+**Phần 1.** $X$ và $-X'$ độc lập, $\varphi_{-X'}(t) = \varphi_{X'}(-t) = \varphi_X(-t) = \overline{\varphi_X(t)}$ (tính chất 4 với $a = -1$, $b = 0$, rồi tính chất 2). Theo tính chất 5:
+
+$$
+\varphi_{X - X'}(t) = \varphi_X(t)\,\overline{\varphi_X(t)} = |\varphi_X(t)|^2 .
+$$
+
+(Phép "đối xứng hoá" này giải thích vì sao $|\varphi|^2$ luôn là hàm đặc trưng, của một phân phối đối xứng.)
+
+**Phần 2.** $\varphi_{-X}(t) = \varphi_X(-t) = \overline{\varphi_X(t)}$. Nếu $\varphi_X(t)$ thực thì $\overline{\varphi_X(t)} = \varphi_X(t)$, nên $\varphi_{-X} = \varphi_X$ với mọi $t$. Theo định lý duy nhất, $-X$ và $X$ cùng phân phối.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm hàm đặc trưng với hàm Laplace">
+
+Trong đề thi của môn, $\varphi(x)$ thường là **hàm Laplace** $\int_0^x \frac{1}{\sqrt{2\pi}}e^{-u^2/2}du$, còn hàm đặc trưng cũng hay được ký hiệu $\varphi$. Khi làm bài, ghi rõ chỉ số $\varphi_X(t)$ cho hàm đặc trưng để không nhầm. Hai hàm khác hẳn nhau: hàm Laplace là số thực trong $(-\frac12; \frac12)$, hàm đặc trưng nhận giá trị phức.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân hàm đặc trưng khi các biến không độc lập">
+
+$\varphi_{X+Y} = \varphi_X\varphi_Y$ cần $X$, $Y$ độc lập. Với $Y = X$ nhận $\pm 1$ xác suất $\frac12$: $\varphi_{2X}(t) = \cos 2t$, trong khi $\varphi_X(t)^2 = \cos^2 t$. Chiều ngược cũng sai: với $X$ Cauchy và $Y = X$, $\varphi_{2X}(t) = e^{-2|t|} = \varphi_X(t)^2$ mà $X$, $Y$ hoàn toàn phụ thuộc. Đẳng thức tích **không** dùng để kiểm tra tính độc lập.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên thừa số i khi lấy moment">
+
+$E(X) = \dfrac{\varphi_X'(0)}{i}$ và $E(X^2) = -\varphi_X''(0)$. Viết $E(X) = \varphi_X'(0)$ cho ra số ảo, viết $E(X^2) = \varphi_X''(0)$ cho ra số âm: cả hai đều là dấu hiệu đã quên $i^k$. Không có $i$ là công thức của hàm sinh moment.
+
+</SaiLam>
+
+<SaiLam tieu_de="biến đổi tuyến tính sai chỗ">
+
+$\varphi_{aX + b}(t) = e^{itb}\varphi_X(at)$: $b$ đi ra ngoài thành thừa số $e^{itb}$ (có $t$), $a$ đi vào đối số. Các dạng $\varphi_X(at + b)$, $e^{ib}\varphi_X(at)$ hay $a\,\varphi_X(t) + b$ đều sai; kiểm tra nhanh bằng điều kiện $\varphi(0) = 1$ và $|\varphi| \le 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận hội tụ theo phân phối khi giới hạn không liên tục tại 0">
+
+Định lý Lévy phần 2 cần giới hạn $g$ liên tục tại $0$. Với $X_n \sim N(0; n)$, $\varphi_{X_n}(t) = e^{-nt^2/2}$ hội tụ từng điểm tới hàm chỉ thị của $\{0\}$, không phải hàm đặc trưng nào: $(X_n)$ không hội tụ theo phân phối.
+
+</SaiLam>

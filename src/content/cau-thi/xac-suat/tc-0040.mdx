@@ -1,0 +1,38 @@
+---
+bai: [xac-suat/dinh-ly-gioi-han/hoi-tu-bien-ngau-nhien]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 8
+nguon_noi_bo: xac-suat-de-ck-2025-2026
+---
+
+Giả sử với mỗi $n \geqslant 1$, $X_n$ là biến ngẫu nhiên rời rạc có bảng phân phối xác suất
+
+| $X_n$ | $-n^2$ | $0$ | $n^2$ |
+|---|---|---|---|
+| $\mathbb P$ | $\dfrac{1}{2n^5}$ | $1 - \dfrac{1}{n^5}$ | $\dfrac{1}{2n^5}$ |
+
+Chứng minh rằng $X_n \xrightarrow{\mathcal L^2} 0$ và $X_n \not\xrightarrow{\mathcal L^3} 0$ khi $n \to \infty$.
+
+<LoiGiai>
+
+**Nhắc lại.** $X_n \xrightarrow{\mathcal L^p} 0$ nghĩa là $\mathbb E|X_n - 0|^p = \mathbb E|X_n|^p \to 0$ khi $n \to \infty$.
+
+**Bước 1 – bảng hợp lệ.** Các xác suất không âm và có tổng $\dfrac{1}{2n^5} + 1 - \dfrac{1}{n^5} + \dfrac{1}{2n^5} = 1$.
+
+**Bước 2 – moment bậc 2.** $|X_n|^2$ bằng $n^4$ với xác suất $\dfrac{1}{2n^5} + \dfrac{1}{2n^5} = \dfrac{1}{n^5}$ và bằng 0 trong trường hợp còn lại:
+
+$$\mathbb E|X_n|^2 = n^4 \cdot \frac{1}{n^5} = \frac1n \xrightarrow[n \to \infty]{} 0 .$$
+
+Vậy $X_n \xrightarrow{\mathcal L^2} 0$.
+
+**Bước 3 – moment bậc 3.** Tương tự, $|X_n|^3 = n^6$ với xác suất $\dfrac{1}{n^5}$:
+
+$$\mathbb E|X_n|^3 = n^6 \cdot \frac{1}{n^5} = n \xrightarrow[n \to \infty]{} +\infty .$$
+
+Dãy $\mathbb E|X_n|^3$ không dần tới 0, nên $X_n \not\xrightarrow{\mathcal L^3} 0$.
+
+**Nhận xét.** Tổng quát $\mathbb E|X_n|^p = n^{2p - 5}$, nên $X_n \to 0$ trong $\mathcal L^p$ khi và chỉ khi $p < \tfrac52$. Trong khi đó $\mathbb P(X_n \ne 0) = \dfrac{1}{n^5} \to 0$: dãy hội tụ theo xác suất (và cả hầu chắc chắn, vì $\sum 1/n^5 < \infty$). Giá trị $\pm n^2$ hiếm nhưng rất lớn: moment bậc càng cao càng nhạy với chúng.
+
+</LoiGiai>
