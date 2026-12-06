@@ -6,7 +6,7 @@ nguon:
     vi_tri: "Chương 7, mục 7.3 Convex Optimization (tập lồi, hàm lồi, epigraph, điều kiện bậc nhất và bậc hai)"
   - tai_lieu: toan-cho-ml-zhang
     vi_tri: "Phụ lục A. Basics of Convex Analysis (tính lồi mạnh, bất đẳng thức Jensen, tối ưu lồi)"
-cap_nhat: 2026-12-06
+cap_nhat: 2026-12-07
 ---
 
 import TapLoi from '../../../../components/tuong-tac/toan-cho-ml/TapLoi.astro';
@@ -110,11 +110,11 @@ $$
 f\!\left(\sum_{i=1}^m \lambda_i x_i\right) \le \sum_{i=1}^m \lambda_i f(x_i) .
 $$
 
-Tổng quát với biến ngẫu nhiên $X$ nhận giá trị trong $C$ (nếu $f(X)$ khả tích): $f(\mathbb E[X]) \le \mathbb E[f(X)]$.
+Tổng quát với biến ngẫu nhiên $X$ nhận giá trị trong $C$ (nếu $X$ và $f(X)$ khả tích): $f(\mathbb E[X]) \le \mathbb E[f(X)]$.
 
 </DinhLy>
 
-*Chứng minh (quy nạp theo $m$).* Với $m = 1, 2$ đúng trực tiếp theo định nghĩa. Giả sử đúng tới $m - 1$. Nếu $\lambda_m = 1$ thì các $\lambda_i$ còn lại bằng $0$, bất đẳng thức hiển nhiên. Với $\lambda_m \lt 1$, đặt $s = 1 - \lambda_m = \sum_{i=1}^{m-1}\lambda_i \gt 0$ và $y = \sum_{i=1}^{m-1}\frac{\lambda_i}{s} x_i \in C$ (do giả thiết quy nạp bảo đảm tổ hợp lồi nằm trong $C$). Dùng tính lồi cho hai điểm $y, x_m$ với trọng số $s, \lambda_m$, rồi áp dụng giả thiết quy nạp cho $y$:
+*Chứng minh (quy nạp theo $m$).* Với $m = 1, 2$ đúng trực tiếp theo định nghĩa. Giả sử đúng tới $m - 1$. Nếu $\lambda_m = 1$ thì các $\lambda_i$ còn lại bằng $0$, bất đẳng thức hiển nhiên. Với $\lambda_m \lt 1$, đặt $s = 1 - \lambda_m = \sum_{i=1}^{m-1}\lambda_i \gt 0$ và $y = \sum_{i=1}^{m-1}\frac{\lambda_i}{s} x_i$. Các trọng số $\frac{\lambda_i}{s}$ không âm và có tổng bằng $1$, nên $y$ là tổ hợp lồi của $m - 1$ điểm thuộc $C$, do đó $y \in C$ (tập lồi chứa mọi tổ hợp lồi hữu hạn các điểm của nó: quy nạp theo số điểm, vì tổ hợp của $m$ điểm bằng $s y + \lambda_m x_m$ với $y$ là tổ hợp của $m - 1$ điểm). Dùng tính lồi cho hai điểm $y, x_m$ với trọng số $s, \lambda_m$, rồi áp dụng giả thiết quy nạp cho $y$:
 
 $$
 f\!\left(\sum_{i=1}^m \lambda_i x_i\right) = f(s y + \lambda_m x_m) \le s f(y) + \lambda_m f(x_m) \le s \sum_{i=1}^{m-1} \frac{\lambda_i}{s} f(x_i) + \lambda_m f(x_m) = \sum_{i=1}^m \lambda_i f(x_i) .
@@ -125,7 +125,7 @@ Vậy bất đẳng thức đúng với mọi $m \ge 1$. $\square$
 <TinhChat tieu_de="các phép toán bảo toàn tính lồi của hàm số">
 
 - **Tổ hợp tuyến tính không âm**: nếu $f_1, f_2$ lồi và $\alpha, \beta \ge 0$ thì $\alpha f_1 + \beta f_2$ lồi.
-- **Giá trị lớn nhất từng điểm**: nếu $\{f_\alpha\}_{\alpha \in I}$ là họ các hàm lồi thì $g(x) = \sup_{\alpha \in I} f_\alpha(x)$ là hàm lồi (vì $\operatorname{epi}(g) = \bigcap_{\alpha \in I} \operatorname{epi}(f_\alpha)$ là giao các tập lồi).
+- **Giá trị lớn nhất từng điểm**: nếu $\{f_\alpha\}_{\alpha \in I}$ là họ các hàm lồi thì $g(x) = \sup_{\alpha \in I} f_\alpha(x)$ (giả sử hữu hạn tại mọi $x$) là hàm lồi (vì $\operatorname{epi}(g) = \bigcap_{\alpha \in I} \operatorname{epi}(f_\alpha)$ là giao các tập lồi).
 - **Hợp thành với ánh xạ affine**: nếu $f$ lồi thì $x \mapsto f(Ax + b)$ cũng là hàm lồi.
 
 </TinhChat>
@@ -156,7 +156,9 @@ Cho $t \to 0^+$, theo định nghĩa đạo hàm theo hướng của hàm khả 
 $$f(x) \ge f(z) + \nabla f(z)^T(x - z), \qquad f(y) \ge f(z) + \nabla f(z)^T(y - z) .$$
 Nhân bất đẳng thức thứ nhất với $(1 - \lambda) \ge 0$, nhân bất đẳng thức thứ hai với $\lambda \ge 0$ rồi cộng lại:
 $$(1 - \lambda)f(x) + \lambda f(y) \ge f(z) + \nabla f(z)^T\big((1 - \lambda)x + \lambda y - z\big) = f(z) ,$$
-vì $(1 - \lambda)x + \lambda y - z = 0$. Vậy $f$ lồi. Trường hợp $\mu$-lồi mạnh suy ra ngay bằng cách áp dụng tiêu chuẩn bậc nhất cho hàm $g(x) = f(x) - \frac{\mu}{2}\lVert x\rVert^2$ có $\nabla g(x) = \nabla f(x) - \mu x$. $\square$
+vì $(1 - \lambda)x + \lambda y - z = 0$. Vậy $f$ lồi. Trường hợp $\mu$-lồi mạnh suy ra ngay bằng cách áp dụng tiêu chuẩn bậc nhất cho hàm $g(x) = f(x) - \frac{\mu}{2}\lVert x\rVert^2$ có $\nabla g(x) = \nabla f(x) - \mu x$.
+
+Trường hợp lồi chặt: chiều ($\Leftarrow$) lặp lại lập luận trên với hai bất đẳng thức chặt (khi $x \ne y$ và $\lambda \in (0; 1)$ thì $x \ne z$, $y \ne z$). Chiều ($\Rightarrow$): với $x \ne y$, đặt $z = \frac{1}{2}(x + y)$; tính lồi chặt cho $f(z) \lt \frac{1}{2}f(x) + \frac{1}{2}f(y)$, còn tiêu chuẩn bậc nhất (không chặt) tại $x$ cho $f(z) \ge f(x) + \frac{1}{2}\nabla f(x)^T(y - x)$. Ghép hai bất đẳng thức rồi nhân $2$ được $f(y) \gt f(x) + \nabla f(x)^T(y - x)$. $\square$
 
 <DinhLy tieu_de="tiêu chuẩn bậc hai của hàm lồi">
 
@@ -175,7 +177,7 @@ Cho $C \subset \mathbb R^n$ là tập mở lồi và $f \in C^2(C)$ có ma trậ
   Theo tiêu chuẩn bậc nhất, $f$ lồi. Nếu $\nabla^2 f \succ 0$ trên $C$ thì với $y \ne x$ ($v \ne 0$) ta có $\varphi''(c) \gt 0$, suy ra bất đẳng thức chặt và $f$ lồi chặt. Tương tự, $\nabla^2 f \succeq \mu I$ kéo theo $\varphi''(c) \ge \mu \lVert v\rVert^2$, tức $\mu$-lồi mạnh.
 - ($\Rightarrow$) Ngược lại, giả sử $f$ lồi. Với mọi $x \in C$, $v \in \mathbb R^n$ và $t \gt 0$ đủ nhỏ sao cho $x + t v \in C$, theo tiêu chuẩn bậc nhất,
   $$\varphi(t) - \varphi(0) - t\varphi'(0) \ge 0 .$$
-  Mặt khác, khai triển Taylor bậc hai cho $\varphi$ tại $0$ cho $\varphi(t) = \varphi(0) + t\varphi'(0) + \frac{t^2}{2}\varphi''(0) + o(t^2)$. Chia cho $t^2 / 2 \gt 0$ rồi cho $t \to 0^+$ ta thu được $\varphi''(0) = v^T \nabla^2 f(x) v \ge 0$. Vì $v$ tuỳ ý nên $\nabla^2 f(x) \succeq 0$. $\square$
+  Mặt khác, khai triển Taylor bậc hai cho $\varphi$ tại $0$ cho $\varphi(t) = \varphi(0) + t\varphi'(0) + \frac{t^2}{2}\varphi''(0) + o(t^2)$. Chia cho $t^2 / 2 \gt 0$ rồi cho $t \to 0^+$ ta thu được $\varphi''(0) = v^T \nabla^2 f(x) v \ge 0$. Vì $v$ tuỳ ý nên $\nabla^2 f(x) \succeq 0$. Với (3), nếu $f$ là $\mu$-lồi mạnh thì $g(x) = f(x) - \frac{\mu}{2}\lVert x\rVert^2$ lồi, nên theo chiều vừa chứng minh $\nabla^2 g(x) = \nabla^2 f(x) - \mu I \succeq 0$. $\square$
 
 Chú ý: chiều ngược của (2) **không đúng** — hàm $f(x) = x^4$ lồi chặt trên $\mathbb R$ nhưng $f''(0) = 0$. Khái niệm ma trận đối xứng nửa xác định dương và xác định dương được trình bày kỹ ở <LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong" />.
 
@@ -355,7 +357,7 @@ $$\frac{3}{4}\cdot 6 + \frac{1}{4}\cdot 6 = 6 .$$
 
 **Bước 2.** Điểm trên đoạn là $x_\lambda = \frac{3}{4}(-1) + \frac{1}{4}\cdot 3 = 0$, và $f(0) = 3$.
 
-**Bước 3.** Suy ra $\Delta = 6 - 3 = 3 \ge 0$. (Kiểm tra bằng hằng đẳng thức cho hàm bậc hai $ax^2 + bx + c$: $\Delta = a\lambda(1 - \lambda)(b - a)^2 = 1 \cdot \frac{1}{4}\cdot\frac{3}{4}\cdot 4^2 = 3$.)
+**Bước 3.** Suy ra $\Delta = 6 - 3 = 3 \ge 0$. (Kiểm tra bằng hằng đẳng thức cho hàm bậc hai $f(x) = \alpha x^2 + \beta x + \gamma$: $\Delta = \alpha\lambda(1 - \lambda)(b - a)^2 = 1 \cdot \frac{1}{4}\cdot\frac{3}{4}\cdot 4^2 = 3$.)
 
 </LoiGiai>
 
@@ -436,7 +438,7 @@ $$f\big((1-\lambda)x + \lambda y\big) \le (1-\lambda)f(x) + \lambda f(y) \le (1-
 $$g\big((1-\lambda)x + \lambda y\big) \le (1-\lambda)g(x) + \lambda g(y) \le (1-\lambda)h(x) + \lambda h(y) .$$
 Vì cả $f$ và $g$ tại $(1-\lambda)x + \lambda y$ đều không vượt quá $(1-\lambda)h(x) + \lambda h(y)$, giá trị lớn hơn trong hai số, tức $h\big((1-\lambda)x + \lambda y\big)$, cũng không vượt quá vế phải. Vậy $h$ lồi. (Cách khác: $\operatorname{epi}(h) = \operatorname{epi}(f) \cap \operatorname{epi}(g)$ là giao của hai tập lồi nên lồi.)
 
-**Bước 2 (phản ví dụ cho tích).** Lấy $f(x) = x$ và $g(x) = -x$ trên $\mathbb R$. Cả hai là hàm tuyến tính nên đều lồi. Tuy nhiên $p(x) = f(x)g(x) = -x^2$ có $p''(x) = -2 \lt 0$, là hàm lõm chặt, không lồi. (Ngay cả khi $f, g \ge 0$, vẫn có thể lấy $f(x) = x^2$ và $g(x) = (x - 1)^2$ hay $f(x) = \max(0, x)$, $g(x) = \max(0, 1 - x)$: tích $f(x)g(x) = x(1 - x)$ trên $[0; 1]$ có đạo hàm cấp hai $-2 \lt 0$.)
+**Bước 2 (phản ví dụ cho tích).** Lấy $f(x) = x$ và $g(x) = -x$ trên $\mathbb R$. Cả hai là hàm tuyến tính nên đều lồi. Tuy nhiên $p(x) = f(x)g(x) = -x^2$ có $p''(x) = -2 \lt 0$, là hàm lõm chặt, không lồi. (Ngay cả khi $f, g \ge 0$ tích vẫn có thể không lồi: với $f(x) = x^2$, $g(x) = (x - 1)^2$, tích $x^2(x - 1)^2$ có đạo hàm cấp hai $12x^2 - 12x + 2$, bằng $-1 \lt 0$ tại $x = \frac{1}{2}$; với $f(x) = \max(0, x)$, $g(x) = \max(0, 1 - x)$, tích bằng $x(1 - x)$ trên $[0; 1]$, có đạo hàm cấp hai $-2 \lt 0$.)
 
 </LoiGiai>
 
@@ -477,7 +479,7 @@ Hàm $f(x) = e^x$ **lồi chặt** trên $\mathbb R$ ($f''(x) = e^x \gt 0$ khắ
 
 </SaiLam>
 
-<SaiLam tieu_de="quên giả thiết miền mở hoặc quên xét phần bù khi hợp hai tập lồi">
+<SaiLam tieu_de="tưởng hợp hai tập lồi là lồi, hoặc dùng ∇f = 0 khi có ràng buộc">
 
 **Hợp của hai tập lồi nói chung không phải tập lồi** (ví dụ hai đoạn thẳng rời nhau hoặc hình chữ thập); chỉ có **giao** của các tập lồi mới luôn bảo toàn tính lồi. Tương tự, định lý "hàm lồi khả vi có $\nabla f(x^*) = 0$ là cực tiểu" chỉ đúng cho bài toán không ràng buộc (hoặc $x^*$ nằm trong phần mở của tập ràng buộc); khi có ràng buộc biên $x \in C$, điểm cực tiểu thường có $\nabla f(x^*) \ne 0$ (như bài tập 8).
 

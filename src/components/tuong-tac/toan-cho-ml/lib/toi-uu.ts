@@ -441,7 +441,7 @@ export const MAU_GD: MauGD[] = [
     etaMin: 0.05,
     etaMax: 3.5,
     thanhPhan: LOGISTIC_THANH_PHAN,
-    ghiChu: 'Hàm mất mát thật của học máy (không phải đa thức bậc hai): L-trơn với L = 0,725 và 0,1-lồi mạnh; có thể thử SGD lô nhỏ trên 4 điểm dữ liệu.',
+    ghiChu: 'Hàm mất mát thật của học máy (không phải đa thức bậc hai): L-trơn với L = 0,725 (độ cong lớn nhất, đạt tại gốc) và 0,1-lồi mạnh; có thể thử SGD lô nhỏ trên 4 điểm dữ liệu. Ở đây 2/L không phải ngưỡng phân kỳ: gần x* độ cong nhỏ hơn L nhiều nên η > 2/L vẫn có thể hội tụ; lý thuyết chỉ bảo đảm f giảm mỗi bước khi η < 2/L.',
   },
   {
     id: 'rosenbrock',
@@ -572,7 +572,14 @@ export function phanLoaiQuyDao(q: Diem2[], mau: MauGD, { nguongPhanKy = 1e4, tol
     const d0y = q[k - 1]![1] - q[k - 2]![1];
     const nguocChieu = d1x * d0x + d1y * d0y < 0;
     if (fk > f0 * 4 + 100 && fk > fk1 && fk1 > fk2) return 'phan-ky';
-    if (nguocChieu && fk >= fk2 - 1e-9 * Math.max(1, Math.abs(fk2))) return 'dao-dong';
+    // Dao động: bước cuối đổi chiều và sai số f − f* gần như không giảm trên một cửa sổ vài bước.
+    // So trên cửa sổ (thay vì 2 bước) để: (i) η = 2/L, khi thành phần thoải tắt dần còn thành phần dốc
+    // đổi dấu mãi, vẫn nhận ra dao động; (ii) quán tính vọt qua đáy một bước mà vẫn giảm mạnh thì không bị coi là dao động.
+    const cuaSo = Math.min(k, 10);
+    const truoc = q[k - cuaSo]!;
+    const saiSoTruoc = mau.f(truoc[0], truoc[1]) - mau.fMin;
+    const saiSo = fk - mau.fMin;
+    if (nguocChieu && saiSo >= 0.95 * saiSoTruoc) return 'dao-dong';
   }
   return 'dang-giam';
 }

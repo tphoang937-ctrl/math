@@ -6,7 +6,7 @@ nguon:
     vi_tri: "Chương 7, mục 7.1 Optimization Using Gradient Descent (hướng giảm gradient, tốc độ học, momentum, SGD)"
   - tai_lieu: toan-cho-ml-zhang
     vi_tri: "Phụ lục A (hội tụ hàm lồi L-trơn và μ-lồi mạnh) và Mục 7.3 Stochastic Gradient Descent"
-cap_nhat: 2026-12-06
+cap_nhat: 2026-12-07
 ---
 
 import QuyDaoGD from '../../../../components/tuong-tac/toan-cho-ml/QuyDaoGD.astro';
@@ -215,17 +215,19 @@ Khi chọn lô $B \subset \{1, \dots, n\}$ cỡ $b$ đều ngẫu nhiên (có ho
 
 </TinhChat>
 
-*Chứng minh.* Trong trường hợp chọn không hoàn lại, có tất cả $C_n^b$ lô cỡ $b$ đồng khả năng, và số lô chứa một chỉ số $i$ cố định là $C_{n-1}^{b-1}$. Do đó $\mathbb P(i \in B) = \dfrac{C_{n-1}^{b-1}}{C_n^b} = \dfrac{b}{n}$. Viết $g_B(w) = \frac{1}{b}\sum_{i=1}^n \mathbf 1_{\{i \in B\}} \nabla f_i(w)$ rồi lấy kỳ vọng hai vế:
+*Chứng minh.* Trong trường hợp chọn không hoàn lại, có tất cả $C_n^b$ lô cỡ $b$ đồng khả năng, và số lô chứa một chỉ số $i$ cố định là $C_{n-1}^{b-1}$. Do đó $\mathbb P(i \in B) = \dfrac{C_{n-1}^{b-1}}{C_n^b} = \dfrac{b}{n}$. Viết $g_B(w) = \frac{1}{b}\sum_{i=1}^n \mathbf 1_{\{i \in B\}} \nabla f_i(w)$ rồi lấy kỳ vọng hai vế (trường hợp có hoàn lại xem ở cuối chứng minh):
 
 $$
-\mathbb E[g_B(w)] = \frac{1}{b}\sum_{i=1}^n \mathbb P(i \in B)\,\nabla f_i(w) = \frac{1}{b}\sum_{i=1}^n \frac{b}{n}\nabla f_i(w) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(w) = \nabla f(w) . \quad \square
+\mathbb E[g_B(w)] = \frac{1}{b}\sum_{i=1}^n \mathbb P(i \in B)\,\nabla f_i(w) = \frac{1}{b}\sum_{i=1}^n \frac{b}{n}\nabla f_i(w) = \frac{1}{n}\sum_{i=1}^n \nabla f_i(w) = \nabla f(w) .
 $$
+
+Trong trường hợp chọn có hoàn lại, lô là dãy $(I_1, \dots, I_b)$ với mỗi $I_j$ phân phối đều trên $\{1, \dots, n\}$ và $g_B(w) = \frac{1}{b}\sum_{j=1}^b \nabla f_{I_j}(w)$. Mỗi số hạng có $\mathbb E[\nabla f_{I_j}(w)] = \frac{1}{n}\sum_{i=1}^n \nabla f_i(w) = \nabla f(w)$, nên trung bình của chúng cũng có kỳ vọng $\nabla f(w)$. $\square$
 
 ## Ví dụ
 
 <ViDu tieu_de="hằng số L-trơn của hồi quy logistic có chính quy hoá">
 
-Cho tập dữ liệu $\{(x_i, y_i)\}_{i=1}^n$ với $x_i \in \mathbb R^p$, $y_i \in \{-1; +1\}$ và hàm mất mát hồi quy logistic L2 ($\lambda \gt 0$):
+Cho tập dữ liệu $\{(x_i, y_i)\}_{i=1}^n$ với $x_i \in \mathbb R^p$, $y_i \in \{-1; +1\}$ (ma trận dữ liệu $X \in \mathbb R^{n \times p}$ có hàng thứ $i$ là $x_i^T$) và hàm mất mát hồi quy logistic L2 ($\lambda \gt 0$):
 
 $$
 f(w) = \frac{1}{n}\sum_{i=1}^n \ln\big(1 + e^{-y_i w^T x_i}\big) + \frac{\lambda}{2}\lVert w\rVert_2^2 .
@@ -253,7 +255,7 @@ Một bài toán có hằng số $L = 10$ và điểm xuất phát cách nghiệ
 - **(a) Theo cận $O(1/k)$:** cần $\dfrac{L\lVert x_0 - x^*\rVert_2^2}{2k} = \dfrac{10 \cdot 4}{2k} = \dfrac{20}{k} \le 10^{-3}$, tức $k \ge 20\,000$ bước.
 - **(b) Theo cận lồi mạnh:** với $\eta = 1/L = 0{,}1$ và $\mu = 1$, hệ số co là $1 - \eta\mu = 0{,}9$. Cần
   $$\frac{L}{2}(1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2 = 5 \cdot 0{,}9^k \cdot 4 = 20 \cdot 0{,}9^k \le 10^{-3} \iff 0{,}9^k \le 5 \cdot 10^{-5} .$$
-  Lấy logarit hai vế: $k \ge \dfrac{\ln(20\,000)}{-\ln(0{,}9)} \approx \dfrac{9{,}9035}{0{,}10536} \approx 93{,}996$, tức chỉ cần **$k = 94$ bước** (kiểm tra trực tiếp: $20 \cdot 0{,}9^{93} \approx 1{,}11 \cdot 10^{-3} \gt 10^{-3}$, còn $20 \cdot 0{,}9^{94} \approx 9{,}996 \cdot 10^{-4} \le 10^{-3}$, nhanh hơn hơn $200$ lần so với $20\,000$ bước!).
+  Lấy logarit hai vế: $k \ge \dfrac{\ln(20\,000)}{-\ln(0{,}9)} \approx \dfrac{9{,}9035}{0{,}10536} \approx 93{,}996$, tức chỉ cần **$k = 94$ bước** (kiểm tra trực tiếp: $20 \cdot 0{,}9^{93} \approx 1{,}11 \cdot 10^{-3} \gt 10^{-3}$, còn $20 \cdot 0{,}9^{94} \approx 9{,}996 \cdot 10^{-4} \le 10^{-3}$, nhanh hơn $200$ lần so với $20\,000$ bước!).
 
 </ViDu>
 
@@ -449,7 +451,7 @@ $$\mathbb E\big[\lVert g_{B_k}\rVert_2^2 \mid w_k\big] = \lVert \nabla f(w_k)\rV
 Thay vào và dùng $\eta \le \frac{1}{L}$ (nên $-\eta + \frac{L\eta^2}{2} \le -\frac{\eta}{2}$):
 $$\mathbb E\big[f(w_{k+1}) \mid w_k\big] \le f(w_k) - \frac{\eta}{2}\lVert \nabla f(w_k)\rVert_2^2 + \frac{L\eta^2 \sigma^2}{2b} .$$
 
-**Ý nghĩa.** Số hạng nhiễu $\frac{L\eta^2\sigma^2}{2b}$ không tự biến mất nếu $\eta$ cố định: khi tới gần $w^*$ ($\nabla f$ nhỏ), $w_k$ sẽ dao động mãi trong một quả cầu quanh $w^*$ có bán kính tỉ lệ với $\eta\sigma^2/b$. Tăng $b$ làm giảm nhiễu nhưng tăng chi phí tính; muốn $w_k \to w^*$ chính xác, cần lịch giảm tốc độ học thoả $\sum \eta_k = \infty$ và $\sum \eta_k^2 \lt \infty$ (như $\eta_k = c/k$ hoặc $c/\sqrt{k}$).
+**Ý nghĩa.** Số hạng nhiễu $\frac{L\eta^2\sigma^2}{2b}$ không tự biến mất nếu $\eta$ cố định: khi tới gần nghiệm ($\nabla f$ nhỏ), phần giảm $\frac{\eta}{2}\lVert \nabla f(w_k)\rVert_2^2$ không còn bù được nhiễu, nên $w_k$ không hội tụ mà dao động mãi quanh nghiệm. Chẳng hạn khi $f$ còn $\mu$-lồi mạnh với cực tiểu $w^*$, lập luận tương tự cho thấy về lâu dài $\mathbb E\big[f(w_k)\big] - f^*$ cỡ $\frac{L\eta\sigma^2}{\mu b}$, tức bình phương khoảng cách trung bình tới $w^*$ tỉ lệ với $\frac{\eta\sigma^2}{b}$. Tăng $b$ làm giảm nhiễu nhưng tăng chi phí tính; muốn $w_k \to w^*$, cần lịch giảm tốc độ học thoả $\sum \eta_k = \infty$ và $\sum \eta_k^2 \lt \infty$ (như $\eta_k = \frac{c}{k + k_0}$). Lịch $\eta_k = c/\sqrt{k}$ cũng hay dùng nhưng **không** thoả điều kiện thứ hai (vì $\sum 1/k = \infty$); khi dùng nó người ta thường lấy trung bình các điểm lặp.
 
 </LoiGiai>
 
@@ -463,13 +465,13 @@ $$\mathbb E\big[f(w_{k+1}) \mid w_k\big] \le f(w_k) - \frac{\eta}{2}\lVert \nabl
 
 <SaiLam tieu_de="chọn η quá lớn vì nhầm 1/L với 2/L hoặc ước lượng thiếu L">
 
-Với hàm lồi $L$-trơn bất kỳ, bước an toàn chắc chắn làm $f$ giảm là $0 \lt \eta \le \frac{1}{L}$ (mở rộng tối đa với hàm bậc hai tới $\frac{2}{L}$). Nếu chỉ tính $L$ trên dữ liệu đã chuẩn hoá nhưng quên cập nhật khi thêm đặc trưng mới có thang đo lớn, $L$ tăng vọt mà $\eta$ giữ nguyên sẽ làm thuật toán phân kỳ chỉ sau vài bước.
+Với hàm $L$-trơn bất kỳ, bổ đề hướng giảm bảo đảm $f$ giảm sau mỗi bước khi $0 \lt \eta \lt \frac{2}{L}$ (vì khi đó $\eta(1 - \frac{L\eta}{2}) \gt 0$), còn các định lý tốc độ ở trên dùng $0 \lt \eta \le \frac{1}{L}$. Vượt $\frac{2}{L}$ thì không còn bảo đảm gì: với hàm bậc hai có $L = \lambda_{\max}(H)$, GD phân kỳ từ mọi điểm xuất phát có thành phần theo vectơ riêng ứng với $\lambda_{\max}$. Nếu chỉ tính $L$ trên dữ liệu đã chuẩn hoá nhưng quên cập nhật khi thêm đặc trưng mới có thang đo lớn, $L$ tăng vọt mà $\eta$ giữ nguyên sẽ làm thuật toán phân kỳ chỉ sau vài bước.
 
 </SaiLam>
 
 <SaiLam tieu_de="giữ tốc độ học cố định cho SGD mà mong hội tụ về đúng nghiệm">
 
-Với hướng giảm gradient đầy đủ (toàn bộ dữ liệu), $\nabla f(x^*) = 0$ nên bước $-\eta\nabla f$ tự thu nhỏ về $0$ khi gần đích. Với SGD lô nhỏ, từng gradient mẫu $\nabla f_i(w^*)$ nói chung **khác $0$** (chỉ có trung bình của chúng bằng $0$). Vì thế nếu giữ $\eta$ cố định, SGD không bao giờ đứng yên tại $w^*$ mà nhảy loanh quanh trong vùng bán kính tỉ lệ với $\eta\sigma^2/b$.
+Với hướng giảm gradient đầy đủ (toàn bộ dữ liệu), $\nabla f(x^*) = 0$ nên bước $-\eta\nabla f$ tự thu nhỏ về $0$ khi gần đích. Với SGD lô nhỏ, từng gradient mẫu $\nabla f_i(w^*)$ nói chung **khác $0$** (chỉ có trung bình của chúng bằng $0$). Vì thế nếu giữ $\eta$ cố định, SGD không bao giờ đứng yên tại $w^*$ mà nhảy loanh quanh trong một vùng quanh $w^*$; với hàm lồi mạnh, bình phương khoảng cách trung bình tới $w^*$ tỉ lệ với $\eta\sigma^2/b$ (bài tập 8).
 
 </SaiLam>
 

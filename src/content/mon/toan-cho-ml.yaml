@@ -20,8 +20,8 @@ chuong:
     ten: Tối ưu
     do_kho: 2
     bai:
-      - { id: ham-loi, ten: Tập lồi và hàm lồi, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien] }
-      - { id: gradient-descent, ten: Thuật toán hướng giảm gradient, do_kho: 2, tien_quyet: [toan-cho-ml/toi-uu/ham-loi, toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran] }
+      - { id: ham-loi, ten: Tập lồi và hàm lồi, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/cuc-tri-nhieu-bien, dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong] }
+      - { id: gradient-descent, ten: Thuật toán hướng giảm gradient, do_kho: 2, tien_quyet: [toan-cho-ml/toi-uu/ham-loi, toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran, giai-tich-2/toi-uu/gradient-descent] }
   - id: xac-suat-ml
     ten: Mô hình xác suất trong học máy
     do_kho: 3
