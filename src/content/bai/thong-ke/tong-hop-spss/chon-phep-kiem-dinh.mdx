@@ -1,0 +1,330 @@
+---
+mo_ta: Tổng hợp cả môn - nhận dạng bài toán để chọn đúng phép kiểm định, khung trình bày lời giải ba ý (giải thích bảng, nguồn gốc số liệu, kiểm định bốn bước), chuyển Sig. hai phía sang một phía, phân biệt số tính tay được và số chỉ phần mềm cho.
+thoi_luong: 75
+nguon:
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Tổng quan / Ba dạng yêu cầu cốt lõi, Quy trình kiểm định 4 bước, Bảng công thức cho ý b, Sơ đồ Pipeline xử lý dữ liệu; Đề thi / Đề 01, Đề 02 – Giải chi tiết"
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương IV Kiểm định giả thiết thống kê; Chương V Bài toán so sánh"
+cap_nhat: 2026-12-06
+---
+
+import SoDoChonKiemDinh from '../../../../components/tuong-tac/thong-ke/SoDoChonKiemDinh.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Một câu hỏi đọc bảng SPSS thường có ba ý: **(a)** giải thích các số trong bảng, **(b)** chỉ ra nguồn gốc các số tính được, **(c)** kiểm định một nhận định ở mức ý nghĩa cho trước. Bảng đã được cho sẵn, nên khó khăn chính là nhận ra **phép kiểm định nào** đang được dùng, giả thuyết của nó là gì, và đọc đúng cột.
+
+Hai câu hỏi phân loại gần như mọi bài:
+
+1. Biến cần phân tích là **định lượng** (đo được: thời gian, điểm, doanh thu) hay **định tính** (đếm số lượng: có/không, nhóm A/B/C)?
+2. Các nhóm **độc lập** (người khác nhau) hay **theo cặp** (cùng người đo hai lần)? Có mấy nhóm?
+
+Sau đó mới xét điều kiện (chuẩn, phương sai bằng nhau, tần số kỳ vọng) để chọn giữa kiểm định tham số và kiểm định theo hạng.
+
+## Minh hoạ tương tác
+
+**Sơ đồ chọn phép kiểm định.** Trả lời lần lượt các câu hỏi. Kết quả cho biết menu SPSS, các bảng cần đọc, giả thuyết và liên kết tới bài học để ôn. Thử đi hết các nhánh: có 15 kết quả.
+
+<SoDoChonKiemDinh client:visible />
+
+**Luyện tập: bảng bị che.** Hai lớp học cùng một học phần theo hai hình thức (số liệu tự soạn). Tự tính các ô có dấu “?” từ những ô còn lại rồi bấm để kiểm tra (lời giải đầy đủ ở ví dụ 2).
+
+<BangSPSS client:visible mau="independent-t" so_lieu={{ ten: 'Điểm', nhom1: 'Trực tiếp', nhom2: 'Trực tuyến', n1: 35, m1: 7.12, s1: 1.05, n2: 32, m2: 6.58, s2: 1.21, levene: { F: 1.204, sig: 0.277 } }} an={['se1', 'se2', 'md', 'g_se', 'g_t', 'g_df']} tieu_de="Luyện tập: tự điền các ô bị che" hang_sang={{ '1': 0 }} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="bảng nhận dạng phép kiểm định">
+
+| Tình huống | Phép kiểm định | Bảng SPSS chính |
+|---|---|---|
+| Mô tả một biến | Descriptives / Frequencies | Statistics |
+| Một trung bình so với $\mu_0$ | One-Sample T Test | One-Sample Test |
+| Một tỉ lệ so với $p_0$ | Binomial Test | Binomial Test |
+| Hai trung bình, cặp | Paired-Samples T Test | Paired Samples Test |
+| Hai trung bình, độc lập | Levene + Independent-Samples T Test | Independent Samples Test |
+| $k \ge 3$ trung bình | Levene + One-Way ANOVA + Tukey | ANOVA, Multiple Comparisons |
+| Hai tỉ lệ / hai biến định tính | Crosstabs + Chi-Square | Chi-Square Tests |
+| Không chuẩn, mẫu nhỏ | Mann–Whitney, Wilcoxon, Kruskal–Wallis | Ranks, Test Statistics |
+| Hai biến định lượng | Correlations, Linear Regression | Coefficients |
+
+</DinhNghia>
+
+<DinhNghia tieu_de="quy trình kiểm định bốn bước">
+
+1. **Giả thuyết**: viết $H_0$ (luôn có dấu bằng) và $H_1$ theo đúng nhận định của đề (khác, lớn hơn, nhỏ hơn).
+2. **Điều kiện**: tính chuẩn hoặc cỡ mẫu lớn; Levene; tần số kỳ vọng.
+3. **So sánh**: p-value với $\alpha$ (hoặc thống kê với giá trị tới hạn; hoặc khoảng tin cậy có chứa giá trị giả thuyết không).
+4. **Kết luận**: "bác bỏ $H_0$" hoặc "chưa đủ cơ sở bác bỏ $H_0$", rồi **diễn đạt lại bằng lời của bài toán**, có chiều nếu được hỏi.
+
+</DinhNghia>
+
+<TinhChat tieu_de="từ Sig. hai phía sang một phía">
+
+SPSS in Sig. (2-tailed) cho $t$ và $z$. Với $H_1$ một phía:
+
+- dấu của thống kê (hoặc chênh lệch mẫu) **đúng hướng** $H_1$: p một phía $= \text{Sig.}/2$;
+- **ngược hướng**: p một phía $= 1 - \text{Sig.}/2$, không thể bác bỏ $H_0$.
+
+Binomial Test thường in sẵn Exact Sig. (1-tailed); chú thích a cho biết phía của $H_1$. Fisher's Exact Test in cả hai.
+
+</TinhChat>
+
+<LuuY tieu_de="cái gì tính tay được">
+
+Ý (b) chỉ yêu cầu các số "có đủ thông tin": tổng, tỉ lệ, sai số chuẩn $s/\sqrt n$, chênh lệch trung bình, $t$, df, khoảng tin cậy (khi biết $t$ tới hạn), tần số kỳ vọng, $\chi^2$, MS và $F$. Còn Sig. chính xác, Levene, Shapiro–Wilk, tổng hạng thì cần dữ liệu gốc hoặc phần mềm: ghi rõ "không đủ thông tin để tính tay", và có thể đối chiếu bằng giá trị tới hạn tra bảng.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Nhận dạng nhanh">
+
+Chọn phép kiểm định cho từng tình huống.
+
+**(i)** Thời gian chờ trung bình của 100 lượt khách có bằng 40 giây như báo cáo? Biến định lượng, một mẫu so với $\mu_0$: **One-Sample T Test**.
+
+**(ii)** 182 trong 200 cựu học viên có việc làm; tỉ lệ có nhỏ hơn 95%? Một tỉ lệ so với $p_0$: **Binomial Test** (một phía).
+
+**(iii)** Tỉ lệ khỏi bệnh của thuốc A (200 người) và thuốc B (300 người)? Hai tỉ lệ, hai nhóm độc lập: **Crosstabs 2×2**, kiểm định một phía bằng $z$ hoặc Fisher.
+
+**(iv)** Điểm của cùng 30 người trước và sau khoá học, hiệu xấp xỉ chuẩn: **Paired-Samples T Test**; nếu 12 người và hiệu lệch mạnh: **Wilcoxon dấu hạng**.
+
+**(v)** Năng suất ở 4 phân xưởng: **One-Way ANOVA** (kèm Levene và Tukey).
+
+</ViDu>
+
+<ViDu tieu_de="2. Trình bày đủ ba ý: hai trung bình độc lập">
+
+Bảng ở phần minh hoạ: lớp học trực tiếp $n_1 = 35$, $\bar x_1 = 7{,}12$, $s_1 = 1{,}05$; lớp học trực tuyến $n_2 = 32$, $\bar x_2 = 6{,}58$, $s_2 = 1{,}21$; Levene $F = 1{,}204$, Sig. $= 0{,}277$; dòng Equal variances assumed: $t = 1{,}955$, df $= 65$, Sig. (2-tailed) $= 0{,}055$. Đề hỏi: (c1) điểm trung bình hai lớp có khác nhau? (c2) lớp trực tiếp có điểm cao hơn? Mức 5%.
+
+**(a) Giải thích.** Group Statistics: cỡ mẫu, trung bình, độ lệch chuẩn, sai số chuẩn của từng lớp. Independent Samples Test: Levene kiểm định $H_0: \sigma_1^2 = \sigma_2^2$; các cột $t$, df, Sig., Mean Difference, Std. Error Difference, khoảng tin cậy 95% của $\mu_1 - \mu_2$ ở hai dòng (giả định và không giả định phương sai bằng nhau).
+
+**(b) Nguồn gốc.** Std. Error Mean: $1{,}05/\sqrt{35} = 0{,}177$; $1{,}21/\sqrt{32} = 0{,}214$. Mean Difference $= 7{,}12 - 6{,}58 = 0{,}54$. Phương sai gộp
+
+$$
+s_p^2 = \frac{34\cdot 1{,}05^2 + 31\cdot 1{,}21^2}{65} = 1{,}275,
+$$
+
+Std. Error Difference $= \sqrt{1{,}275\left(\frac{1}{35} + \frac{1}{32}\right)} = 0{,}276$; $t = 0{,}54/0{,}276 = 1{,}955$; df $= 35 + 32 - 2 = 65$. Khoảng tin cậy: $0{,}54 \pm 1{,}997\cdot 0{,}276 = [-0{,}012;\ 1{,}092]$. Levene $F$ và các Sig.: không đủ thông tin để tính tay.
+
+**(c) Kiểm định.**
+
+**Bước 1 – điều kiện.** Levene Sig. $= 0{,}277 > 0{,}05$: chưa bác bỏ phương sai bằng nhau, đọc dòng **Equal variances assumed**.
+
+**Bước 2 – câu c1.** $H_0: \mu_1 = \mu_2$, $H_1: \mu_1 \ne \mu_2$. Sig. $= 0{,}055 > 0{,}05$ (khoảng tin cậy chứa 0): chưa đủ cơ sở kết luận hai lớp khác nhau.
+
+**Bước 3 – câu c2.** $H_1: \mu_1 > \mu_2$. $t = 1{,}955 > 0$ đúng hướng, p một phía $= 0{,}055/2 = 0{,}027 < 0{,}05$ (hoặc $1{,}955 > t_{0{,}05;\,65} = 1{,}669$): bác bỏ $H_0$, lớp trực tiếp có điểm trung bình cao hơn.
+
+**Bước 4 – nhận xét.** Hai câu hỏi trên cùng một bảng cho hai kết luận khác nhau: phải đọc kỹ nhận định cần kiểm định (khác hay lớn hơn).
+
+</ViDu>
+
+<ViDu tieu_de="3. Sig. hai phía, đối thiết một phía ngược hướng">
+
+One-Sample Test với Test Value $= 50$: $t = -1{,}85$, df $= 49$, Sig. (2-tailed) $= 0{,}070$.
+
+**Bước 1.** $H_1: \mu < 50$: $t < 0$ đúng hướng, p $= 0{,}070/2 = 0{,}035 < 0{,}05$: bác bỏ $H_0$, trung bình nhỏ hơn 50.
+
+**Bước 2.** $H_1: \mu > 50$: $t < 0$ ngược hướng, p $= 1 - 0{,}035 = 0{,}965$: không bác bỏ $H_0$. Mẫu còn nghiêng về phía "nhỏ hơn".
+
+**Bước 3.** $H_1: \mu \ne 50$: p $= 0{,}070 > 0{,}05$: chưa đủ cơ sở bác bỏ.
+
+**Bước 4.** Đối chiếu giá trị tới hạn: $t_{0{,}05;\,49} = 1{,}677$ và $t_{0{,}025;\,49} = 2{,}010$; $\lvert t\rvert = 1{,}85$ nằm giữa hai số này nên chỉ bác bỏ được ở kiểm định một phía đúng hướng.
+
+</ViDu>
+
+<ViDu tieu_de="4. Bảng ANOVA thiếu số: tính tay đến đâu">
+
+Bảng ANOVA (4 nhóm, 40 quan sát) chỉ còn: Between Groups SS $= 150$; Within Groups SS $= 480$. Hoàn thành bảng và kết luận ở mức 5%.
+
+**Bước 1 – df.** Between $k - 1 = 3$; Within $N - k = 36$; Total $39$. Total SS $= 150 + 480 = 630$.
+
+**Bước 2 – MS và F.** $MS_B = 150/3 = 50$; $MS_W = 480/36 = 13{,}333$; $F = 50/13{,}333 = 3{,}75$.
+
+**Bước 3 – Sig.** Không tính tay được chính xác (phần mềm cho $0{,}019$); dùng bảng: $F_{0{,}05;\,3;\,36} = 2{,}866 < 3{,}75$.
+
+**Bước 4 – kết luận.** Bác bỏ $H_0: \mu_1 = \dots = \mu_4$: có ít nhất hai nhóm có trung bình khác nhau. Muốn biết cặp nào, cần bảng Multiple Comparisons (Tukey); trước đó nên kiểm tra Levene.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+So sánh điểm trung bình của ba lớp độc lập, dữ liệu mỗi lớp xấp xỉ chuẩn. Phép kiểm định phù hợp là:
+
+<TracNghiem lua_chon={["Paired-Samples T Test", "One-Way ANOVA", "Chi-Square", "Binomial Test"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Biến điểm là định lượng; có 3 nhóm độc lập.
+
+**Bước 2.** Dữ liệu chuẩn: kiểm định tham số so sánh nhiều trung bình là One-Way ANOVA (kèm Levene, nếu bác bỏ $H_0$ thì xem Tukey).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Một cửa hàng khảo sát 150 khách xem tỉ lệ khách hài lòng có đạt 80% như mục tiêu không. Phép kiểm định phù hợp là:
+
+<TracNghiem lua_chon={["One-Sample T Test", "Binomial Test", "Independent-Samples T Test", "Mann–Whitney U"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Biến "hài lòng / không hài lòng" là định tính hai giá trị; ta quan tâm một tỉ lệ.
+
+**Bước 2.** So sánh một tỉ lệ với $p_0 = 0{,}8$: Binomial Test (Test Proportion $= 0{,}8$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Năng suất của cùng 14 nhân viên trước và sau đào tạo; Shapiro–Wilk của hiệu có Sig. $= 0{,}01$. Phép kiểm định phù hợp là:
+
+<TracNghiem lua_chon={["Paired-Samples T Test", "Mann–Whitney U", "Wilcoxon dấu hạng", "Kruskal–Wallis H"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Cùng nhân viên đo hai lần: dữ liệu **cặp**.
+
+**Bước 2.** Hiệu không chuẩn ($0{,}01 < 0{,}05$) và mẫu nhỏ (14): không dùng $t$ cặp; chọn kiểm định theo hạng cho mẫu cặp là Wilcoxon dấu hạng. Mann–Whitney dành cho hai nhóm độc lập.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+One-Sample Test cho $t = 1{,}76$, Sig. (2-tailed) $= 0{,}084$. Với $H_1: \mu > \mu_0$, p-value là bao nhiêu? Kết luận ở mức 5%.
+
+<DapSo gia_tri="0,042" />
+
+<LoiGiai>
+
+**Bước 1.** $t = 1{,}76 > 0$: cùng hướng với $H_1: \mu > \mu_0$.
+
+**Bước 2.** p một phía $= 0{,}084/2 = 0{,}042$.
+
+**Bước 3.** $0{,}042 < 0{,}05$: bác bỏ $H_0$, trung bình lớn hơn $\mu_0$. Kiểm định hai phía thì không bác bỏ được ($0{,}084 > 0{,}05$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Bảng Independent Samples Test: Levene Sig. $= 0{,}021$. Dòng Equal variances not assumed có Mean Difference $= 2{,}4$ và Std. Error Difference $= 0{,}96$. Tính $t$ của dòng cần đọc.
+
+<DapSo gia_tri="2,5" />
+
+<LoiGiai>
+
+**Bước 1.** Levene Sig. $= 0{,}021 < 0{,}05$: bác bỏ phương sai bằng nhau, đọc dòng **Equal variances not assumed** (Welch).
+
+**Bước 2.** $t = \frac{\text{Mean Difference}}{\text{Std. Error Difference}} = \frac{2{,}4}{0{,}96} = 2{,}5$.
+
+**Bước 3.** df của dòng này là số lẻ (công thức Welch–Satterthwaite), không phải $n_1 + n_2 - 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+One-Sample Statistics: $n = 25$, Mean $= 52{,}5$, Std. Deviation $= 12{,}5$; Test Value $= 50$. Tìm cận dưới của khoảng tin cậy 95% của chênh lệch (Lower) và kết luận về $H_0: \mu = 50$ ($t_{0{,}025;\,24} = 2{,}064$).
+
+<DapSo gia_tri="-2,66" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** Std. Error Mean $= 12{,}5/\sqrt{25} = 2{,}5$; Mean Difference $= 52{,}5 - 50 = 2{,}5$; $t = 2{,}5/2{,}5 = 1$, df $= 24$.
+
+**Bước 2.** Lower $= 2{,}5 - 2{,}064\cdot 2{,}5 = 2{,}5 - 5{,}16 = -2{,}66$; Upper $= 2{,}5 + 5{,}16 = 7{,}66$.
+
+**Bước 3.** Khoảng $[-2{,}66;\ 7{,}66]$ chứa 0 (và $\lvert t\rvert = 1 < 2{,}064$): chưa đủ cơ sở bác bỏ $H_0$, trung bình có thể bằng 50.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Bảng chéo $2\times2$: nhóm I có 30 người đồng ý, 20 không; nhóm II có 20 đồng ý, 30 không. Tính Pearson $\chi^2$, rồi giá trị Continuity Correction (Yates), và cho biết hai kết luận ở mức 5% ($\chi^2_{0{,}05;\,1} = 3{,}841$).
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng hàng 50 và 50, tổng cột 50 và 50, $N = 100$: mọi $E = \frac{50\cdot 50}{100} = 25$.
+
+**Bước 2.** $\lvert O - E\rvert = 5$ ở cả 4 ô: $\chi^2 = 4\cdot\frac{5^2}{25} = 4$. (Tương đương $z = \frac{0{,}6 - 0{,}4}{\sqrt{0{,}5\cdot 0{,}5\cdot 0{,}04}} = 2$, $z^2 = 4$.)
+
+**Bước 3.** Yates: $4\cdot\frac{(5 - 0{,}5)^2}{25} = 4\cdot 0{,}81 = 3{,}24$.
+
+**Bước 4.** Pearson $4 > 3{,}841$ (Sig. $\approx 0{,}046$): bác bỏ độc lập; Yates $3{,}24 < 3{,}841$ (Sig. $\approx 0{,}072$): không bác bỏ. Kết quả ở sát ranh giới: nên trình bày cả hai, nói rõ hiệu chỉnh Yates thận trọng hơn; với $E$ đều lớn (25), nhiều tài liệu dùng Pearson.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Bảng ANOVA cho 3 nhóm, tổng 33 quan sát, có Between Groups SS $= 84$ và Within Groups SS $= 360$. Tính $F$ và kết luận ở mức 5% ($F_{0{,}05;\,2;\,30} = 3{,}316$).
+
+<DapSo gia_tri="3,5" />
+
+<LoiGiai>
+
+**Bước 1.** df: Between $= 3 - 1 = 2$; Within $= 33 - 3 = 30$; Total $= 32$.
+
+**Bước 2.** $MS_B = 84/2 = 42$; $MS_W = 360/30 = 12$.
+
+**Bước 3.** $F = 42/12 = 3{,}5 > 3{,}316$ (Sig. $\approx 0{,}043$): bác bỏ $H_0$, có ít nhất hai nhóm khác nhau về trung bình.
+
+**Bước 4.** Kết luận chỉ hợp lệ khi điều kiện được đảm bảo (dữ liệu mỗi nhóm xấp xỉ chuẩn, Levene không bác bỏ); để biết cặp nào khác nhau cần thêm Tukey.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng kiểm định độc lập cho dữ liệu cặp">
+
+Cùng người đo hai lần phải dùng kiểm định cặp; xem như hai nhóm độc lập bỏ mất tương quan và thường làm mất ý nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc nhầm dòng sau Levene">
+
+Levene Sig. lớn thì đọc dòng Equal variances assumed; nhỏ thì dòng not assumed. Sig. của Levene không phải kết luận về trung bình.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Sig. hai phía cho câu hỏi một phía">
+
+"Cao hơn", "nhỏ hơn" là một phía: chia đôi Sig. khi đúng hướng, và phải kiểm tra hướng (dấu của $t$, $z$, Residual) trước khi kết luận.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận chấp nhận H₀">
+
+Không bác bỏ thì viết "chưa đủ cơ sở để bác bỏ $H_0$", không viết "$H_0$ đúng".
+
+</SaiLam>
+
+<SaiLam tieu_de="tự tính những số không đủ thông tin">
+
+Sig. chính xác, Levene, Shapiro–Wilk cần dữ liệu gốc; ở ý (b) ghi rõ không tính tay được thay vì bịa phép tính.
+
+</SaiLam>
