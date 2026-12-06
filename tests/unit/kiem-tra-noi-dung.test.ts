@@ -348,6 +348,14 @@ describe('điều kiện làm bài của bộ luyện (dieu_kien)', () => {
   });
 });
 
+describe('ký tự điều khiển trong nội dung', () => {
+  it('báo lỗi form feed / tab (thường do \\frac, \\to bị hiểu là ký tự thoát) kèm dòng', () => {
+    const f = base();
+    f['src/content/bai/mon-a/c1/b1.mdx'] += '\nNếu $\frac{1}{h} \to 0$ thì xong.\n';
+    expect(msgs(f).join('\n')).toMatch(/b1\.mdx: có ký tự điều khiển .*dòng \d+/);
+  });
+});
+
 describe('không lộ thông tin đề thi trong chữ hiển thị', () => {
   const lo = (m: string) => m.match(/nhắc thông tin đề thi/g)?.length ?? 0;
   it('bài học, câu Thực chiến và nhãn minh hoạ không ghi năm học, giữa/cuối kỳ, học kỳ, mã đề, số câu của đề', () => {

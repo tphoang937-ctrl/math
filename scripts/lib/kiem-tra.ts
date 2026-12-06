@@ -318,6 +318,14 @@ export function checkContent(files: Files): Problem[] {
     if (/[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/.test(s)) err(p, 'có địa chỉ email – không đưa email của bất kỳ ai vào repo');
     if (/(^|[\s"'`(])(\/Users\/|\/home\/[a-z]|[A-Z]:\\Users\\)/m.test(s)) err(p, 'có đường dẫn tuyệt đối trên máy – dùng đường dẫn tương đối hoặc mô tả');
     if (/(drive|docs)\.google\.com/.test(s)) err(p, 'có liên kết Google Drive/Docs – repo công khai, không ghi liên kết Drive ở bất kỳ đâu (kể cả file của chủ dự án)');
+    if (/\.(mdx?|ya?ml)$/.test(p)) {
+      const i = s.search(/[\x00-\x08\x0b\x0c\x0e-\x1f]/);
+      if (i >= 0) {
+        const dong = s.slice(0, i).split('\n').length;
+        const ten = s[i] === '\f' ? 'form feed' : s[i] === '\t' ? 'tab' : `U+${s.charCodeAt(i).toString(16).padStart(4, '0')}`;
+        err(p, `có ký tự điều khiển (${ten}) ở dòng ${dong} – thường do \\frac, \\to… bị hiểu là ký tự thoát khi sao chép; gõ lại dấu \\`);
+      }
+    }
     if (CHU_HIEN_THI.test(p)) {
       const m = thongTinDe(p.endsWith('.mdx') ? stripCode(s) : s);
       if (m) err(p, `nhắc thông tin đề thi ("${m}") – câu từ đề chỉ mang mác "Thực chiến", không ghi năm học, học kỳ, giữa/cuối kỳ, mã đề hay số câu trong đề (AGENTS.md mục 6)`);
