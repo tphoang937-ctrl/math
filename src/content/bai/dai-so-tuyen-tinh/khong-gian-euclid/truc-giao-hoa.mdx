@@ -85,7 +85,7 @@ So với bài cơ sở và toạ độ: ở đó tìm toạ độ phải **giả
 Với $W$ là không gian con của $V$, **phần bù trực giao** của $W$ là
 
 $$
-W^\perp = \{x \in V : \langle x, w \rangle = 0 \text{ với mọi } w \in W\}.
+W^\perp = \{x \in V : \langle x, w \rangle = 0\ \ \forall w \in W\}.
 $$
 
 </DinhNghia>
@@ -144,7 +144,7 @@ dấu bằng khi và chỉ khi $w = p$. $\blacksquare$
 Trong $\mathbb{R}^m$, nếu $W$ là không gian cột của ma trận $A$ cỡ $m \times n$ có các cột **độc lập** (không cần trực giao), thì $p = A\hat x$ với $\hat x$ là nghiệm của **phương trình chuẩn**
 
 $$
-A^TA\,\hat x = A^Tb, \qquad\text{tức}\qquad p = A(A^TA)^{-1}A^T b .
+A^TA\,\hat x = A^Tb \qquad\Longrightarrow\qquad p = A(A^TA)^{-1}A^T b .
 $$
 
 Lý do: $e = b - A\hat x$ phải trực giao với từng cột của $A$, tức $A^T(b - A\hat x) = 0$. (Ma trận $A^TA$ khả nghịch khi các cột độc lập; chứng minh ở bài sau.) Ma trận $P = A(A^TA)^{-1}A^T$ là **ma trận chiếu**: $P^2 = P$, $P^T = P$. Nếu các cột của $Q$ trực chuẩn thì $Q^TQ = I$ và $P = QQ^T$.
