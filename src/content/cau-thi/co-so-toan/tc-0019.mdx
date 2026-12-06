@@ -1,0 +1,39 @@
+---
+bai: [co-so-toan/quan-he/quan-he-tuong-duong]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-002
+thu_tu: 3
+nguon_noi_bo: co-so-toan-de-2016-2017
+---
+
+Trên tập hợp các số nguyên $\mathbb Z$ cho quan hệ hai ngôi $\mathcal R$ sau:
+$$\forall a, b \in \mathbb Z : a \mathcal R b \iff a - b = 4q, \quad \text{với } q \in \mathbb Z.$$
+
+a) Chứng minh $\mathcal R$ là quan hệ tương đương.
+
+b) Tìm tập thương $\mathbb Z / \mathcal R$.
+
+<LoiGiai>
+
+**a. Phản xạ.** Với mọi $a \in \mathbb Z$: $a - a = 0 = 4 \cdot 0$ với $0 \in \mathbb Z$, nên $a \mathcal R a$.
+
+**Đối xứng.** Giả sử $a \mathcal R b$: $a - b = 4q$ với $q \in \mathbb Z$. Khi đó $b - a = 4(-q)$ với $-q \in \mathbb Z$, nên $b \mathcal R a$.
+
+**Bắc cầu.** Giả sử $a \mathcal R b$ và $b \mathcal R c$: $a - b = 4q_1$, $b - c = 4q_2$ với $q_1, q_2 \in \mathbb Z$ (hai số nguyên có thể khác nhau). Cộng lại: $a - c = 4(q_1 + q_2)$ với $q_1 + q_2 \in \mathbb Z$, nên $a \mathcal R c$.
+
+Vậy $\mathcal R$ là quan hệ tương đương trên $\mathbb Z$.
+
+**b. Lớp tương đương.** Với $r \in \mathbb Z$:
+$$[r] = \{a \in \mathbb Z \mid a - r = 4q,\ q \in \mathbb Z\} = \{4q + r \mid q \in \mathbb Z\}.$$
+
+**Chỉ có bốn lớp.** Theo phép chia có dư, mọi $a \in \mathbb Z$ viết được duy nhất dạng $a = 4q + r$ với $q \in \mathbb Z$, $r \in \{0, 1, 2, 3\}$; khi đó $a - r = 4q$ nên $a \in [r]$. Do đó mọi lớp $[a]$ trùng với một trong $[0], [1], [2], [3]$.
+
+**Bốn lớp này phân biệt.** Với $r \ne s$ trong $\{0, 1, 2, 3\}$ thì $0 < |r - s| \le 3$, nên $r - s$ không chia hết cho $4$, tức $r$ và $s$ không có quan hệ và $[r] \ne [s]$.
+
+**Kết luận.**
+$$\mathbb Z / \mathcal R = \big\{[0], [1], [2], [3]\big\},$$
+với $[0] = \{\ldots, -4, 0, 4, 8, \ldots\}$, $[1] = \{\ldots, -3, 1, 5, 9, \ldots\}$, $[2] = \{\ldots, -2, 2, 6, 10, \ldots\}$, $[3] = \{\ldots, -1, 3, 7, 11, \ldots\}$.
+
+</LoiGiai>

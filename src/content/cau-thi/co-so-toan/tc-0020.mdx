@@ -1,0 +1,34 @@
+---
+bai: [co-so-toan/quan-he/quan-he-thu-tu, co-so-toan/quan-he/quan-he-hai-ngoi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-003
+thu_tu: 3
+nguon_noi_bo: co-so-toan-de-2018-2019
+---
+
+Trên tập hợp các số thực $\mathbb R$ cho quan hệ hai ngôi $\mathcal P$ sau:
+$$\forall a, b \in \mathbb R : a \mathcal P b \iff a^3 \le b^3.$$
+
+a) Chứng minh $\mathcal P$ là quan hệ thứ tự.
+
+b) $\mathcal P$ là quan hệ thứ tự toàn phần hay bộ phận?
+
+<LoiGiai>
+
+**a. Phản xạ.** Với mọi $a \in \mathbb R$: $a^3 \le a^3$, nên $a \mathcal P a$.
+
+**Phản xứng.** Giả sử $a \mathcal P b$ và $b \mathcal P a$: $a^3 \le b^3$ và $b^3 \le a^3$, nên $a^3 = b^3$. Ta có
+$$0 = a^3 - b^3 = (a - b)(a^2 + ab + b^2), \qquad a^2 + ab + b^2 = \left(a + \tfrac{b}{2}\right)^2 + \tfrac{3b^2}{4} \ge 0,$$
+và $a^2 + ab + b^2 = 0$ chỉ khi $b = 0$ và $a = 0$. Vậy hoặc $a - b = 0$, hoặc $a = b = 0$; trong cả hai trường hợp $a = b$.
+
+**Bắc cầu.** Giả sử $a \mathcal P b$ và $b \mathcal P c$: $a^3 \le b^3 \le c^3$, nên $a^3 \le c^3$, tức $a \mathcal P c$.
+
+Vậy $\mathcal P$ là quan hệ thứ tự trên $\mathbb R$.
+
+**b.** Với mọi $a, b \in \mathbb R$, hai số thực $a^3$, $b^3$ so sánh được: $a^3 \le b^3$ hoặc $b^3 \le a^3$, tức $a \mathcal P b$ hoặc $b \mathcal P a$. Vậy $\mathcal P$ là quan hệ thứ tự **toàn phần**.
+
+Lưu ý khi trình bày: tính chất thứ hai là **phản xứng** (phản đối xứng), không phải đối xứng; $\mathcal P$ không đối xứng vì $0 \mathcal P 1$ nhưng không có $1 \mathcal P 0$.
+
+</LoiGiai>
