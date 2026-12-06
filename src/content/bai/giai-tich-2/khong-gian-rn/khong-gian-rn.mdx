@@ -85,6 +85,8 @@ Mỗi điểm của $\mathbb R^n$ thuộc đúng một trong ba loại: điểm 
 
 </DinhLy>
 
+*Chứng minh ý 1.* Giả sử $D$ đóng và $x \notin D$. Điểm $x$ không phải điểm trong của $D$ (vì $x \notin D$), cũng không phải điểm biên (vì $\partial D \subset D$), nên là điểm ngoài: có $r > 0$ với $B(x, r) \cap D = \varnothing$, tức $B(x, r) \subset \mathbb R^n \setminus D$. Vậy phần bù mở. Ngược lại, giả sử phần bù mở và $a \in \partial D$. Nếu $a \notin D$ thì có quả cầu $B(a, r)$ nằm trong phần bù, không chứa điểm nào của $D$, trái với định nghĩa điểm biên. Vậy $a \in D$, tức $D$ đóng. Ý 2 chứng minh như bài tập về giao hai tập mở ở dưới (với hợp: điểm $x$ thuộc một tập mở $U_i$ nào đó thì quả cầu quanh $x$ nằm trong $U_i$, do đó nằm trong hợp). Ý 3 kiểm trực tiếp từ định nghĩa.
+
 <DinhNghia tieu_de="dãy điểm hội tụ">
 
 Dãy $x^{(k)} \in \mathbb R^n$ hội tụ về $a$, viết $x^{(k)} \to a$, nếu $d(x^{(k)}, a) \to 0$ khi $k \to \infty$.
@@ -100,6 +102,10 @@ Dãy $x^{(k)} \in \mathbb R^n$ hội tụ về $a$, viết $x^{(k)} \to a$, nế
 </DinhLy>
 
 Ý 1 suy ra từ bất đẳng thức $\lvert x_i - a_i\rvert \le d(x, a) \le \sqrt n\,\max_i \lvert x_i - a_i\rvert$: vế trái nhỏ thì vế phải nhỏ và ngược lại. Nhờ nó, mọi kết quả về giới hạn dãy số của Giải tích 1 dùng được ngay cho dãy điểm.
+
+*Chứng minh ý 2.* Giả sử $D$ đóng, $x^{(k)} \in D$ và $x^{(k)} \to a$. Nếu $a \notin D$ thì $a$ thuộc phần bù, là tập mở, nên có $B(a, r)$ không chứa điểm nào của $D$; nhưng $d(x^{(k)}, a) < r$ khi $k$ đủ lớn, mâu thuẫn. Ngược lại, giả sử điều kiện về dãy đúng và $a \in \partial D$. Với mỗi $k$, quả cầu $B(a, \frac1k)$ chứa một điểm $x^{(k)} \in D$; dãy này hội tụ về $a$ nên $a \in D$. Vậy $D$ chứa mọi điểm biên, tức $D$ đóng.
+
+*Ý 3* suy từ định lý Bolzano–Weierstrass cho dãy số: dãy $x^{(k)}$ bị chặn thì từng toạ độ bị chặn; trích dãy con để toạ độ thứ nhất hội tụ, từ đó trích tiếp để toạ độ thứ hai hội tụ, … sau $n$ lần được dãy con hội tụ theo mọi toạ độ, tức hội tụ (theo ý 1). Nếu $D$ còn đóng thì giới hạn thuộc $D$ (theo ý 2). Ngược lại, nếu $D$ không bị chặn thì có dãy $x^{(k)} \in D$ với $\lVert x^{(k)}\rVert > k$, không dãy con nào của nó hội tụ; nếu $D$ không đóng thì có điểm biên $a \notin D$ và (như chứng minh ý 2) một dãy trong $D$ hội tụ về $a$, nên mọi dãy con của nó cũng hội tụ về $a \notin D$.
 
 Cuối cùng, một tập $D$ gọi là **liên thông đường** nếu hai điểm bất kỳ của $D$ nối được bởi một đường cong liên tục nằm trong $D$. Tập mở và liên thông gọi là **miền**; miền hợp với biên của nó gọi là **miền đóng**.
 
@@ -226,7 +232,7 @@ Xét tập $\mathbb Z^2 = \{(m, n) : m, n \in \mathbb Z\}$ các điểm có to�
 
 <LoiGiai>
 
-**Không mở.** Quanh điểm $(0, 0)$, hình tròn bán kính $r$ bất kỳ chứa điểm $(r/2, 0) \notin \mathbb Z^2$ khi $r < 2$; vậy không điểm nào là điểm trong.
+**Không mở.** Quanh điểm $(0, 0)$, hình tròn bán kính $r$ bất kỳ chứa một điểm không nguyên: $(r/2, 0)$ khi $r < 2$, và $(\frac12, 0)$ khi $r \ge 2$. Vậy $(0, 0)$ không phải điểm trong; lập luận y hệt với mọi điểm nguyên khác.
 
 **Đóng.** Phần bù mở: với điểm $p \notin \mathbb Z^2$, khoảng cách $\delta$ từ $p$ tới điểm nguyên gần nhất dương (trong hình vuông đơn vị chứa $p$ chỉ có 4 điểm nguyên), và $B(p, \delta)$ không chứa điểm nguyên nào. Theo định lý, phần bù mở nên $\mathbb Z^2$ đóng. (Cũng có thể nói: mọi điểm của $\mathbb Z^2$ đều là điểm biên, và biên ấy nằm trong tập.)
 
@@ -325,8 +331,6 @@ Chứng minh: $D$ mở khi và chỉ khi $D$ không chứa điểm biên nào c�
 </BaiTap>
 
 ## Thực chiến
-
-Các đề thi hiện có của học phần chưa có câu nào kiểm tra riêng bài này; kiến thức về điểm trong, tập đóng và bị chặn được dùng trong các câu về giới hạn, cực trị và giá trị lớn nhất nhỏ nhất ở các bài sau.
 
 <ThucChien />
 

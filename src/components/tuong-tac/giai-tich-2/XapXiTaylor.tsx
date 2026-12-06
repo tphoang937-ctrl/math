@@ -7,7 +7,7 @@ import { fmt } from '../../../lib/math/format';
 import Mat3D from './Mat3D';
 import { MAT_MAU } from './lib/mat-mau';
 import { bienDichHam2, luoiMat, type Diem2, type Diem3 } from './lib/mat-cong';
-import { taylor } from './lib/vi-phan';
+import { taylor, khaViSo } from './lib/vi-phan';
 
 export default function XapXiTaylor({
   bieu_thuc,
@@ -42,11 +42,13 @@ export default function XapXiTaylor({
   const [quay, setQuay] = useState(-0.7);
   const [nghieng, setNghieng] = useState(0.5);
   const T = useMemo(() => taylor(f, [x0, y0], bac === '1' ? 1 : 2), [f, x0, y0, bac]);
+  // Tại điểm f không khả vi (đỉnh nón) không có xấp xỉ Taylor; sai phân sẽ cho số vô nghĩa.
+  const khaVi = useMemo(() => khaViSo(f, [x0, y0]), [f, x0, y0]);
   // lưới dây của mặt xấp xỉ trong ô vuông quanh P
   const r = Math.min(xr[1] - xr[0], yr[1] - yr[0]) * 0.35;
   const k = 8;
   const day: { diem: Diem3[]; tone: 'xau'; net: number }[] = [];
-  for (let i = 0; i <= k; i++) {
+  for (let i = 0; khaVi && i <= k; i++) {
     const a = -r + (2 * r * i) / k;
     day.push({ diem: Array.from({ length: 21 }, (_, j) => { const b = -r + (2 * r * j) / 20; return [x0 + a, y0 + b, T(x0 + a, y0 + b)] as Diem3; }), tone: 'xau', net: 1.2 });
     day.push({ diem: Array.from({ length: 21 }, (_, j) => { const b = -r + (2 * r * j) / 20; return [x0 + b, y0 + a, T(x0 + b, y0 + a)] as Diem3; }), tone: 'xau', net: 1.2 });
@@ -70,9 +72,16 @@ export default function XapXiTaylor({
         </>
       }
       readout={
-        <p>
-          Tại (x₀ + h; y₀ + h) = ({fmt(q[0], 2)}; {fmt(q[1], 2)}): f ≈ {fmt(fq, 4)}, T{bac === '1' ? '₁' : '₂'} ≈ {fmt(Tq, 4)}, sai số ≈ {fmt(Math.abs(fq - Tq), 4)}.
-        </p>
+        khaVi ? (
+          <p>
+            Tại (x₀ + h; y₀ + h) = ({fmt(q[0], 2)}; {fmt(q[1], 2)}): f ≈ {fmt(fq, 4)}, T{bac === '1' ? '₁' : '₂'} ≈ {fmt(Tq, 4)}, sai số ≈{' '}
+            {fmt(Math.abs(fq - Tq), 4)}.
+          </p>
+        ) : (
+          <p class="tt-bad">
+            f không khả vi tại P = ({fmt(x0, 2)}; {fmt(y0, 2)}): không có mặt phẳng tiếp xúc, nên cũng không có xấp xỉ Taylor tại đây. Dời P đi chỗ khác.
+          </p>
+        )
       }
       note="Lưới dây đỏ là mặt xấp xỉ. Giảm h một nửa: sai số bậc 1 giảm khoảng 4 lần (cỡ h²), sai số bậc 2 giảm khoảng 8 lần (cỡ h³)."
     >
@@ -87,7 +96,7 @@ export default function XapXiTaylor({
           setQuay(a);
           setNghieng(b);
         }}
-        lopPhu={{ duong: day, diem: [{ p: [x0, y0, f(x0, y0)], tone: 'xau', nhan: 'P' }, { p: [q[0], q[1], fq], tone: 'nhan' }] }}
+        lopPhu={{ duong: day, diem: [{ p: [x0, y0, f(x0, y0)], tone: 'xau', nhan: 'P' }, ...(khaVi ? [{ p: [q[0], q[1], fq] as Diem3, tone: 'nhan' as const }] : [])] }}
         nhan={`mặt z = ${bt} và xấp xỉ Taylor`}
         kichThuoc={420}
       />

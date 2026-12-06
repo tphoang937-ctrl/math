@@ -50,7 +50,11 @@ Cho $f$ lớp $C^2$ quanh điểm dừng $M_0$. Đặt $A = f_{xx}(M_0)$, $B = f
 
 </DinhLy>
 
-*Lý do.* Theo Taylor, $f(M_0 + v) - f(M_0) = \frac12(Ah^2 + 2Bhk + Ck^2) + o(h^2 + k^2)$. Khi $A \ne 0$: $Ah^2 + 2Bhk + Ck^2 = \frac{1}{A}\big[(Ah + Bk)^2 + \Delta k^2\big]$, nên với $\Delta > 0$ dạng toàn phương cùng dấu với $A$ và chỉ bằng 0 khi $v = 0$; với $\Delta \lt 0$ nó nhận cả hai dấu.
+*Chứng minh.* Đặt $v = (h, k)$ và $Q(v) = Ah^2 + 2Bhk + Ck^2$. Vì $df(M_0) = 0$, công thức Taylor bậc nhất với phần dư Lagrange (áp dụng cho $g(t) = f(M_0 + tv)$) cho $f(M_0 + v) - f(M_0) = \frac12 d^2 f(M_0 + \theta v)(v)$ với $\theta \in (0; 1)$. Các đạo hàm cấp hai liên tục tại $M_0$, nên $d^2 f(M_0 + \theta v)(v) - Q(v)$ là tổng của các số hạng (hiệu đạo hàm cấp hai, dần về 0) nhân với $h^2, hk, k^2$. Do đó $f(M_0 + v) - f(M_0) = \frac12 Q(v) + \varepsilon(v)\lVert v\rVert^2$ với $\varepsilon(v) \to 0$ khi $v \to 0$.
+
+- **Ý 1, 2.** Khi $\Delta > 0$ thì $A \ne 0$ và $Q(v) = \frac{1}{A}\big[(Ah + Bk)^2 + \Delta k^2\big]$, nên $Q(v)$ cùng dấu với $A$ và chỉ bằng 0 khi $v = 0$. Xét $A > 0$. Hàm liên tục $Q$ đạt giá trị nhỏ nhất $m$ trên đường tròn đơn vị (tập compact, định lý Weierstrass), và $m > 0$. Vì $Q(v) = \lVert v\rVert^2 Q\big(\frac{v}{\lVert v\rVert}\big)$ nên $Q(v) \ge m\lVert v\rVert^2$. Khi $\lVert v\rVert$ đủ nhỏ để $\lvert\varepsilon(v)\rvert < \frac m4$: $f(M_0 + v) - f(M_0) \ge \frac m2\lVert v\rVert^2 - \frac m4\lVert v\rVert^2 > 0$ với $v \ne 0$, tức cực tiểu chặt. Trường hợp $A \lt 0$ áp dụng cho $-f$.
+- **Ý 3.** Khi $\Delta \lt 0$, $Q$ nhận cả hai dấu: nếu $A \ne 0$ thì $Q(1, 0) = A$ còn $Q(-B, A) = A\Delta$ trái dấu với $A$; nếu $A = 0$ thì $B \ne 0$ và $Q(1, s) = 2Bs + Cs^2$ đổi dấu khi $s$ đổi dấu quanh 0. Lấy $w$ với $Q(w) > 0$: $f(M_0 + tw) - f(M_0) = t^2\big[\frac12 Q(w) + \varepsilon(tw)\lVert w\rVert^2\big] > 0$ khi $t \ne 0$ đủ nhỏ. Tương tự theo hướng có $Q < 0$ thì hiệu âm. Vậy mọi lân cận của $M_0$ có điểm $f$ lớn hơn và điểm $f$ nhỏ hơn $f(M_0)$.
+- **Ý 4.** Các ví dụ dưới đây cho thấy với $\Delta = 0$ có thể xảy ra mọi khả năng.
 
 <DinhLy tieu_de="trường hợp n biến (tiêu chuẩn Sylvester)">
 
@@ -332,12 +336,12 @@ $\Delta = 0$ không có nghĩa "không có cực trị", cũng không có nghĩa
 
 <SaiLam tieu_de="nhìn A và C mà quên B">
 
-$A > 0$, $C > 0$ chưa đủ cho cực tiểu (bài tập 2). Luôn tính $\Delta = AC - B^2$ trước, rồi mới nhìn dấu $A$.
+$A > 0$, $C > 0$ chưa đủ cho cực tiểu (bài tập với $A = 2$, $B = 3$, $C = 4$). Luôn tính $\Delta = AC - B^2$ trước, rồi mới nhìn dấu $A$.
 
 </SaiLam>
 
 <SaiLam tieu_de="nhầm cực trị địa phương với giá trị lớn nhất, nhỏ nhất">
 
-Cực trị là khái niệm **địa phương**. Một hàm có thể có cực tiểu mà không có giá trị nhỏ nhất (bài tập 5). Bài toán giá trị lớn nhất, nhỏ nhất trên một miền đóng còn phải xét biên, sẽ học ở chương sau.
+Cực trị là khái niệm **địa phương**. Một hàm có thể có cực tiểu mà không có giá trị nhỏ nhất (bài tập với $x^3 - 3x + y^2$). Bài toán giá trị lớn nhất, nhỏ nhất trên một miền đóng còn phải xét biên, sẽ học ở chương sau.
 
 </SaiLam>

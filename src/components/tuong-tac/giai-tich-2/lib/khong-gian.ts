@@ -20,6 +20,8 @@ export interface TapMau {
   thuoc: (p: Diem) => boolean;
   /** khoảng cách từ p tới biên của tập */
   khoangCachBien: (p: Diem) => number;
+  /** điểm trên biên gần p nhất */
+  chieuBien: (p: Diem) => Diem;
   mo: boolean;
   dong: boolean;
   biChan: boolean;
@@ -33,6 +35,26 @@ export const khoangCach = (a: Diem, b: Diem) => Math.hypot(a[0] - b[0], a[1] - b
 
 const vongTron = (r: number, n = 96): Diem[] =>
   Array.from({ length: n }, (_, i) => [r * Math.cos((2 * Math.PI * i) / n), r * Math.sin((2 * Math.PI * i) / n)] as Diem);
+
+/** Điểm trên đường tròn tâm O bán kính r gần p nhất (p = O thì lấy (r, 0)). */
+function chieuTron(p: Diem, r: number): Diem {
+  const d = Math.hypot(p[0], p[1]);
+  return d === 0 ? [r, 0] : [(r * p[0]) / d, (r * p[1]) / d];
+}
+
+/** Điểm trên biên hình chữ nhật [a, b] × [c, d] gần p nhất. */
+function chieuChuNhat(p: Diem, a: number, b: number, c: number, d: number): Diem {
+  const [x, y] = p;
+  if (x > a && x < b && y > c && y < d) {
+    const k = [x - a, b - x, y - c, d - y];
+    const m = Math.min(...k);
+    if (m === k[0]) return [a, y];
+    if (m === k[1]) return [b, y];
+    if (m === k[2]) return [x, c];
+    return [x, d];
+  }
+  return [Math.min(Math.max(x, a), b), Math.min(Math.max(y, c), d)];
+}
 
 /** Khoảng cách từ p tới biên hình chữ nhật [a, b] × [c, d]. */
 function kcBienChuNhat(p: Diem, a: number, b: number, c: number, d: number): number {
@@ -48,6 +70,7 @@ export const TAP_MAU: TapMau[] = [
     congThuc: 'x² + y² < 4',
     thuoc: ([x, y]) => x * x + y * y < 4,
     khoangCachBien: (p) => Math.abs(2 - Math.hypot(p[0], p[1])),
+    chieuBien: (p) => chieuTron(p, 2),
     mo: true,
     dong: false,
     biChan: true,
@@ -61,6 +84,7 @@ export const TAP_MAU: TapMau[] = [
     congThuc: 'x² + y² ≤ 4',
     thuoc: ([x, y]) => x * x + y * y <= 4,
     khoangCachBien: (p) => Math.abs(2 - Math.hypot(p[0], p[1])),
+    chieuBien: (p) => chieuTron(p, 2),
     mo: false,
     dong: true,
     biChan: true,
@@ -77,6 +101,7 @@ export const TAP_MAU: TapMau[] = [
       const r = Math.hypot(p[0], p[1]);
       return Math.min(Math.abs(2 - r), r);
     },
+    chieuBien: (p) => (Math.hypot(p[0], p[1]) < 1 ? [0, 0] : chieuTron(p, 2)),
     mo: true,
     dong: false,
     biChan: true,
@@ -93,6 +118,7 @@ export const TAP_MAU: TapMau[] = [
     congThuc: '−2 < x ≤ 2, −1 ≤ y < 1',
     thuoc: ([x, y]) => x > -2 && x <= 2 && y >= -1 && y < 1,
     khoangCachBien: (p) => kcBienChuNhat(p, -2, 2, -1, 1),
+    chieuBien: (p) => chieuChuNhat(p, -2, 2, -1, 1),
     mo: false,
     dong: false,
     biChan: true,
@@ -116,6 +142,7 @@ export const TAP_MAU: TapMau[] = [
     congThuc: 'y ≥ x',
     thuoc: ([x, y]) => y >= x,
     khoangCachBien: ([x, y]) => Math.abs(y - x) / Math.SQRT2,
+    chieuBien: ([x, y]) => [(x + y) / 2, (x + y) / 2],
     mo: false,
     dong: true,
     biChan: false,
@@ -140,4 +167,12 @@ export function phanLoaiDiem(tap: TapMau, p: Diem, tol = TOL): LoaiDiem {
 /** Quả cầu mở B(p, r) có nằm trọn trong tập không (các tập mẫu đều đủ "đơn giản" để điều kiện r ≤ d(p, biên) là chính xác). */
 export function quaCauNamTrong(tap: TapMau, p: Diem, r: number): boolean {
   return phanLoaiDiem(tap, p) === 'trong' && r <= tap.khoangCachBien(p) + TOL;
+}
+
+/**
+ * Kéo bằng chuột không bao giờ đặt điểm đúng lên biên. Điểm cách biên dưới `nguong` được đưa hẳn lên biên,
+ * để lời kết luận "là điểm biên" luôn đúng (không gọi một điểm trong sát biên là điểm biên).
+ */
+export function hutVeBien(tap: TapMau, p: Diem, nguong: number): Diem {
+  return tap.khoangCachBien(p) < nguong ? tap.chieuBien(p) : p;
 }

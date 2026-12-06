@@ -26,7 +26,7 @@ Hàm liên tục tại một điểm là hàm mà giới hạn tại đó tồn 
 
 Chọn một hàm và một họ đường đi về gốc, chỉnh tham số $k$ và kéo $t$ về gần $0$ để thấy giá trị $f$ dọc đường đó. Bấm "Ghi lại" để lưu giới hạn dọc đường hiện tại vào bảng; khi bảng có hai giá trị khác nhau, minh hoạ kết luận giới hạn không tồn tại.
 
-Thử: với $\dfrac{2xy}{x^2 + y^2}$, ghi lại với $k = 0$ và $k = 1$. Với $\dfrac{xy^2}{x^2 + y^4}$, thử nhiều đường thẳng rồi chuyển sang parabol $x = ky^2$. Với $\dfrac{x^2y}{x^2 + y^2}$, mọi đường đều cho 0, nhưng minh hoạ (đúng) không kết luận được: cần chứng minh như ví dụ 2.
+Thử: với $\dfrac{2xy}{x^2 + y^2}$, ghi lại với $k = 0$ và $k = 1$. Với $\dfrac{xy^2}{x^2 + y^4}$, thử nhiều đường thẳng rồi chuyển sang parabol $x = ky^2$. Với $\dfrac{x^2y}{x^2 + y^2}$, mọi đường đều cho 0, nhưng minh hoạ (đúng) không kết luận được: cần chứng minh bằng kẹp như ví dụ ngay sau phần định nghĩa.
 
 <GioiHanTheoDuong preset="2xy" />
 
@@ -51,6 +51,8 @@ Với hai biến, viết $\displaystyle\lim_{(x, y) \to (a, b)} f(x, y) = L$ và
 $\displaystyle\lim_{x \to a} f(x) = L$ khi và chỉ khi với **mọi** dãy $x^{(k)} \in D \setminus \{a\}$ hội tụ về $a$, ta có $f(x^{(k)}) \to L$.
 
 </DinhLy>
+
+*Chứng minh.* ($\Rightarrow$) Cho $\varepsilon > 0$, lấy $\delta$ theo định nghĩa. Vì $x^{(k)} \to a$ và $x^{(k)} \ne a$, từ một chỉ số nào đó trở đi $0 < d(x^{(k)}, a) < \delta$, nên $\lvert f(x^{(k)}) - L\rvert < \varepsilon$. ($\Leftarrow$) Nếu $f$ không dần tới $L$ thì có $\varepsilon_0 > 0$ sao cho với mỗi $k$ tồn tại $x^{(k)} \in D$, $0 < d(x^{(k)}, a) < \frac1k$ mà $\lvert f(x^{(k)}) - L\rvert \ge \varepsilon_0$. Dãy này hội tụ về $a$ nhưng $f(x^{(k)})$ không dần tới $L$, trái giả thiết.
 
 <HeQua tieu_de="quy tắc hai đường">
 
@@ -79,6 +81,8 @@ Giả sử giới hạn bội $\lim_{(x, y) \to (a, b)} f(x, y) = L$ tồn tại
 
 </DinhLy>
 
+*Chứng minh.* Đặt $g(x) = \lim_{y \to b} f(x, y)$. Cho $\varepsilon > 0$, lấy $\delta$ sao cho $\lvert f(x, y) - L\rvert < \varepsilon$ khi $0 < d((x, y), (a, b)) < \delta$. Cố định $x$ với $0 < \lvert x - a\rvert < \frac{\delta}{2}$. Với mọi $y$ mà $\lvert y - b\rvert < \frac\delta2$, điểm $(x, y)$ cách $(a, b)$ một khoảng dương (vì $x \ne a$) và nhỏ hơn $\delta$, nên $\lvert f(x, y) - L\rvert < \varepsilon$. Cho $y \to b$ được $\lvert g(x) - L\rvert \le \varepsilon$. Vậy $g(x) \to L$ khi $x \to a$. Đổi vai trò $x, y$ cho giới hạn lặp kia, rồi suy ra hệ quả.
+
 <DinhNghia tieu_de="hàm liên tục">
 
 $f$ **liên tục tại** $a \in D$ nếu $\displaystyle\lim_{x \to a} f(x) = f(a)$ (khi $a$ là điểm cô lập của $D$, quy ước $f$ liên tục tại $a$). $f$ liên tục trên $D$ nếu liên tục tại mọi điểm của $D$.
@@ -91,6 +95,8 @@ $f$ **liên tục tại** $a \in D$ nếu $\displaystyle\lim_{x \to a} f(x) = f(
 2. (**Weierstrass**) Hàm liên tục trên một tập **compact** (đóng và bị chặn) $K \subset \mathbb R^n$ thì bị chặn và đạt giá trị lớn nhất, giá trị nhỏ nhất trên $K$.
 
 </DinhLy>
+
+*Chứng minh ý 2.* Theo bài trước, mọi dãy trong $K$ có dãy con hội tụ về một điểm thuộc $K$. Nếu $f$ không bị chặn trên thì có $x^{(k)} \in K$ với $f(x^{(k)}) > k$; trích dãy con $x^{(k_j)} \to c \in K$, do $f$ liên tục tại $c$ nên $f(x^{(k_j)}) \to f(c)$, mâu thuẫn với $f(x^{(k_j)}) > k_j \to \infty$. Vậy $M = \sup_K f$ hữu hạn. Chọn $x^{(k)} \in K$ với $f(x^{(k)}) > M - \frac1k$, trích dãy con hội tụ về $c \in K$: $f(c) = \lim f(x^{(k_j)}) \ge M$, nên $f(c) = M$. Giá trị nhỏ nhất làm tương tự với $-f$. Hai giả thiết đều cần: trên $(0; 1]$ (không đóng) hay $[1; +\infty)$ (không bị chặn), hàm $1/x$ không đạt giá trị nhỏ nhất hoặc lớn nhất.
 
 ## Ví dụ
 
@@ -164,7 +170,7 @@ Xét $f(x, y) = \dfrac{x - y}{x + y}$ tại $(0, 0)$.
 
 <ViDu tieu_de="liên tục theo từng biến nhưng không liên tục">
 
-Cho $f(x, y) = \dfrac{2xy}{x^2 + y^2}$ khi $(x, y) \ne (0, 0)$ và $f(0, 0) = 0$. Các hàm một biến $x \mapsto f(x, 0) = 0$ và $y \mapsto f(0, y) = 0$ đều liên tục tại $0$. Nhưng theo ví dụ 3, $f$ không có giới hạn tại $(0, 0)$, nên $f$ **không liên tục** tại $(0, 0)$. Liên tục theo từng biến riêng rẽ chỉ kiểm tra hai hướng song song trục, không đủ.
+Cho $f(x, y) = \dfrac{2xy}{x^2 + y^2}$ khi $(x, y) \ne (0, 0)$ và $f(0, 0) = 0$. Các hàm một biến $x \mapsto f(x, 0) = 0$ và $y \mapsto f(0, y) = 0$ đều liên tục tại $0$. Nhưng theo ví dụ chứng minh giới hạn không tồn tại bằng hai đường, $f$ không có giới hạn tại $(0, 0)$, nên $f$ **không liên tục** tại $(0, 0)$. Liên tục theo từng biến riêng rẽ chỉ kiểm tra hai hướng song song trục, không đủ.
 
 </ViDu>
 
@@ -236,7 +242,7 @@ Với $f(x, y) = \dfrac{x^2 - y^2}{x^2 + y^2}$, khẳng định nào đúng về
 
 **Bước 1.** Dọc $y = kx$ ($x \ne 0$): $f(x, kx) = \dfrac{x^2(1 - k^2)}{x^2(1 + k^2)} = \dfrac{1 - k^2}{1 + k^2}$.
 
-**Bước 2.** $k = 0$ cho $1$, $k = 1$ cho $0$. Hai đường cho hai giá trị khác nhau nên giới hạn không tồn tại. Chọn phương án thứ ba. (Hai giới hạn lặp ở đây bằng $1$ và $-1$, cũng dẫn tới cùng kết luận.)
+**Bước 2.** $k = 0$ cho $1$, $k = 1$ cho $0$. Hai đường cho hai giá trị khác nhau nên giới hạn không tồn tại. Chọn C. (Hai giới hạn lặp ở đây bằng $1$ và $-1$, cũng dẫn tới cùng kết luận.)
 
 </LoiGiai>
 
@@ -356,15 +362,13 @@ Theo kẹp, số mũ dần tới $0$.
 
 ## Thực chiến
 
-Trong các đề hiện có, giới hạn và liên tục tại $(0, 0)$ xuất hiện như bước đầu của câu xét tính khả vi (gắn với bài khả vi, vi phân toàn phần ở chương sau).
-
 <ThucChien />
 
 ## Sai lầm thường gặp
 
 <SaiLam tieu_de="thử vài đường rồi kết luận giới hạn tồn tại">
 
-Mọi đường thẳng cho cùng một giá trị **không** chứng minh được giới hạn tồn tại (ví dụ $\frac{xy^2}{x^2 + y^4}$ và bài tập 7). Thử đường chỉ dùng để **bác bỏ**. Muốn khẳng định, phải có một đánh giá $\lvert f - L\rvert \le h \to 0$ đúng cho **mọi** điểm gần $a$.
+Mọi đường thẳng cho cùng một giá trị **không** chứng minh được giới hạn tồn tại (ví dụ $\frac{xy^2}{x^2 + y^4}$ và bài tập về $\frac{x^4y}{x^8 + y^2}$). Thử đường chỉ dùng để **bác bỏ**. Muốn khẳng định, phải có một đánh giá $\lvert f - L\rvert \le h \to 0$ đúng cho **mọi** điểm gần $a$.
 
 </SaiLam>
 

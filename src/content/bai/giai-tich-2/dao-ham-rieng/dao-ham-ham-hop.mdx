@@ -39,6 +39,14 @@ $$
 
 </DinhLy>
 
+*Chứng minh.* Cho $t$ số gia $\Delta t \ne 0$, đặt $\Delta x = x(t + \Delta t) - x(t)$, $\Delta y = y(t + \Delta t) - y(t)$. Vì $f$ khả vi tại $(x(t), y(t))$:
+
+$$
+\Delta z = f_x\,\Delta x + f_y\,\Delta y + \varepsilon(\Delta x, \Delta y)\sqrt{\Delta x^2 + \Delta y^2},
+$$
+
+với quy ước $\varepsilon(0, 0) = 0$ (để công thức đúng cả khi $\Delta x = \Delta y = 0$). Chia cho $\Delta t$ rồi cho $\Delta t \to 0$: $\frac{\Delta x}{\Delta t} \to x'(t)$, $\frac{\Delta y}{\Delta t} \to y'(t)$; $x, y$ khả vi nên liên tục, do đó $(\Delta x, \Delta y) \to (0, 0)$ và $\varepsilon \to 0$; còn $\frac{\sqrt{\Delta x^2 + \Delta y^2}}{\lvert\Delta t\rvert} \to \sqrt{x'^2 + y'^2}$ bị chặn. Vậy $\frac{\Delta z}{\Delta t} \to f_x x' + f_y y'$. Định lý tiếp theo suy ra bằng cách cố định một biến và áp dụng định lý này.
+
 <DinhLy tieu_de="quy tắc dây chuyền: hai biến độc lập">
 
 Nếu $x = x(u, v)$, $y = y(u, v)$ có đạo hàm riêng (khả vi) tại $(u, v)$ và $f$ khả vi tại $(x, y)$ tương ứng thì $z = f(x(u, v), y(u, v))$ có
@@ -54,8 +62,10 @@ $$
 Nếu $g : \mathbb R^n \to \mathbb R^m$ khả vi tại $a$ và $f : \mathbb R^m \to \mathbb R^p$ khả vi tại $g(a)$ thì $f\circ g$ khả vi tại $a$ và
 
 $$
-J_{f\circ g}(a) = J_f\big(g(a)\big)\; J_g(a) \qquad (\text{ma trận } p\times m \text{ nhân } m\times n).
+J_{f\circ g}(a) = J_f\big(g(a)\big)\; J_g(a) .
 $$
+
+Kích thước: ma trận $p\times m$ nhân ma trận $m\times n$ cho ma trận $p\times n$.
 
 </DinhLy>
 
@@ -85,7 +95,7 @@ Nếu $f$ khả vi và thuần nhất bậc $k$ thì $x f_x + y f_y = k f$.
 
 </DinhLy>
 
-Chứng minh là bài tập 9.
+Chứng minh nằm ở bài tập về định lý Euler cuối bài.
 
 ## Ví dụ
 
@@ -134,7 +144,7 @@ Cho $g(u, v) = (u^2 - v^2,\ 2uv)$ và $f(x, y) = (x + y,\ xy)$. Tính $J_{f\circ
 **Lời giải.** $g(1, 1) = (0, 2)$.
 
 $$
-J_g = \begin{bmatrix} 2u & -2v \\ 2v & 2u\end{bmatrix} = \begin{bmatrix} 2 & -2 \\ 2 & 2\end{bmatrix}, \quad J_f = \begin{bmatrix} 1 & 1 \\ y & x\end{bmatrix} = \begin{bmatrix} 1 & 1 \\ 2 & 0\end{bmatrix} \text{ tại } (0, 2).
+J_g = \begin{bmatrix} 2u & -2v \\ 2v & 2u\end{bmatrix} = \begin{bmatrix} 2 & -2 \\ 2 & 2\end{bmatrix}, \quad J_f(0, 2) = \begin{bmatrix} 1 & 1 \\ y & x\end{bmatrix}_{(0, 2)} = \begin{bmatrix} 1 & 1 \\ 2 & 0\end{bmatrix} .
 $$
 
 $$

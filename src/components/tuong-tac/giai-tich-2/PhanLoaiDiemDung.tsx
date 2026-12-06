@@ -46,7 +46,11 @@ export default function PhanLoaiDiemDung({ A: A0 = 1, B: B0 = 0, C: C0 = 1 }: { 
           <p>
             Δ = AC − B² = {fmt(A, 2)}·{fmt(C, 2)} − {fmt(B, 2)}² = {fmt(Math.abs(d) < 1e-9 ? 0 : d, 3)}.
           </p>
-          <p class={loai === 'yen-ngua' || loai === 'chua-ket-luan' ? 'tt-bad' : 'tt-ok'}>{TEN[loai]}</p>
+          <p class={loai === 'yen-ngua' || loai === 'chua-ket-luan' ? 'tt-bad' : 'tt-ok'}>
+            {A === 0 && B === 0 && C === 0
+              ? 'A = B = C = 0: phần bậc hai đồng nhất bằng 0 (mặt vẽ là mặt phẳng), chưa kết luận được gì; phải xét các số hạng bậc cao hơn hoặc xét trực tiếp.'
+              : TEN[loai]}
+          </p>
         </>
       }
       note="Mặt vẽ là z = ½(Ax² + 2Bxy + Cy²), phần bậc hai của khai triển Taylor tại một điểm dừng P (đặt ở gốc). Thử A = C = 1 rồi tăng dần B qua 1."

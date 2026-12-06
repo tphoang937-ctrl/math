@@ -114,3 +114,50 @@ export function daoHamDocDuong(
   const thanhPhan: Diem2 = [g[0] * v[0], g[1] * v[1]];
   return { so, congThuc: thanhPhan[0] + thanhPhan[1], thanhPhan };
 }
+
+/** Hệ số góc một phía (f(p + hu) − f(p))/h theo vectơ đơn vị u. */
+function thuongMotPhia(f: Ham2, p: Diem2, u: Diem2, h: number): number {
+  return (f(p[0] + h * u[0], p[1] + h * u[1]) - f(p[0], p[1])) / h;
+}
+
+/**
+ * Đạo hàm riêng theo x (i = 0) hoặc y (i = 1) tại p có tồn tại không (kiểm bằng số):
+ * hệ số góc phải và trái phải hữu hạn và gần nhau. Sai phân trung tâm che mất chỗ gãy
+ * (đỉnh nón cho "đạo hàm" 0), nên phải so hai phía trước khi tin nó.
+ */
+export function daoHamRiengTonTaiSo(f: Ham2, p: Diem2, i: 0 | 1, h = 1e-5, tol = 1e-3): boolean {
+  const e: Diem2 = i === 0 ? [1, 0] : [0, 1];
+  const phai = thuongMotPhia(f, p, e, h);
+  const trai = -thuongMotPhia(f, p, [-e[0], -e[1]], h);
+  return Number.isFinite(phai) && Number.isFinite(trai) && Math.abs(phai - trai) <= tol * Math.max(1, Math.abs(phai));
+}
+
+/**
+ * f có khả vi tại p không (kiểm bằng số): theo 16 hướng u, hệ số góc một phía phải khớp ∇f·u.
+ * Bắt được cả hàm có đủ đạo hàm riêng mà không khả vi (xy/√(x² + y²) tại gốc).
+ */
+export function khaViSo(f: Ham2, p: Diem2, h = 1e-5, tol = 1e-3): boolean {
+  if (!daoHamRiengTonTaiSo(f, p, 0, h, tol) || !daoHamRiengTonTaiSo(f, p, 1, h, tol)) return false;
+  const g = gradientSo(f, p, h);
+  const thang = Math.max(1, Math.hypot(g[0], g[1]));
+  for (let k = 0; k < 16; k++) {
+    const t = (2 * Math.PI * k) / 16;
+    const u: Diem2 = [Math.cos(t), Math.sin(t)];
+    const d = thuongMotPhia(f, p, u, h);
+    if (!Number.isFinite(d) || Math.abs(d - (g[0] * u[0] + g[1] * u[1])) > tol * thang) return false;
+  }
+  return true;
+}
+
+/**
+ * Đạo hàm theo hướng u theo định nghĩa lim_{t→0} (f(p + tu) − f(p))/t (hai phía), dùng được cả khi f không khả vi.
+ * NaN nếu hai phía khác nhau (giới hạn không tồn tại, như đỉnh nón).
+ */
+export function daoHamTheoHuongDinhNghiaSo(f: Ham2, p: Diem2, u: Diem2, h = 1e-6, tol = 1e-3): number {
+  const n = Math.hypot(u[0], u[1]);
+  const e: Diem2 = [u[0] / n, u[1] / n];
+  const phai = thuongMotPhia(f, p, e, h);
+  const trai = -thuongMotPhia(f, p, [-e[0], -e[1]], h);
+  if (!Number.isFinite(phai) || !Number.isFinite(trai) || Math.abs(phai - trai) > tol * Math.max(1, Math.abs(phai))) return NaN;
+  return (phai + trai) / 2;
+}

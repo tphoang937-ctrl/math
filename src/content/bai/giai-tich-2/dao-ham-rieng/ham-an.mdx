@@ -39,6 +39,8 @@ $$
 
 </DinhLy>
 
+*Ý chứng minh (phần tồn tại).* Giả sử $F_y(x_0, y_0) > 0$ (trường hợp $< 0$ thì xét $-F$). Do $F_y$ liên tục, có hình chữ nhật $\lvert x - x_0\rvert \le a$, $\lvert y - y_0\rvert \le b$ trên đó $F_y > 0$, nên với mỗi $x$ cố định, hàm $y \mapsto F(x, y)$ **tăng ngặt** trên $[y_0 - b; y_0 + b]$. Riêng tại $x_0$: $F(x_0, y_0 - b) < 0 < F(x_0, y_0 + b)$. Vì $F$ liên tục theo $x$, hai bất đẳng thức này còn đúng với mọi $x$ trong một khoảng $I = (x_0 - \delta; x_0 + \delta)$. Với mỗi $x \in I$, hàm tăng ngặt $y \mapsto F(x, y)$ đổi dấu trên $[y_0 - b; y_0 + b]$ nên có **đúng một** nghiệm $y(x)$ (định lý giá trị trung gian của Giải tích 1). Tính khả vi và công thức $y'$ chứng minh bằng định lý Lagrange; khi đã biết $y(x)$ khả vi, công thức suy ngay từ việc đạo hàm $F(x, y(x)) = 0$ như ở phần trực giác. Định lý cho hàm ẩn hai biến và cho hệ chứng minh theo cùng ý tưởng.
+
 <DinhLy tieu_de="hàm ẩn hai biến">
 
 Cho $F(x, y, z)$ có các đạo hàm riêng liên tục quanh $M_0(x_0, y_0, z_0)$, $F(M_0) = 0$ và $F_z(M_0) \ne 0$. Khi đó phương trình $F(x, y, z) = 0$ xác định duy nhất một hàm $z = z(x, y)$ trong lân cận của $(x_0, y_0)$, với $z(x_0, y_0) = z_0$, khả vi liên tục và
@@ -56,10 +58,10 @@ Mặt phẳng tiếp xúc của đồ thị $z = z(x, y)$ tại $M_0$ chính là
 Xét hệ $F(x, y, z) = 0$, $G(x, y, z) = 0$ với $F, G$ có đạo hàm riêng liên tục quanh $M_0$ thoả hệ. Nếu định thức Jacobi
 
 $$
-\frac{D(F, G)}{D(y, z)} = \begin{vmatrix} F_y & F_z \\ G_y & G_z\end{vmatrix} \ne 0 \text{ tại } M_0
+\frac{D(F, G)}{D(y, z)} = \begin{vmatrix} F_y & F_z \\ G_y & G_z\end{vmatrix}
 $$
 
-thì hệ xác định duy nhất hai hàm $y = y(x)$, $z = z(x)$ quanh $x_0$. Đạo hàm $y', z'$ tìm từ hệ tuyến tính
+khác 0 tại $M_0$ thì hệ xác định duy nhất hai hàm $y = y(x)$, $z = z(x)$ quanh $x_0$. Đạo hàm $y', z'$ tìm từ hệ tuyến tính
 
 $$
 F_x + F_y\,y' + F_z\,z' = 0, \qquad G_x + G_y\,y' + G_z\,z' = 0 .
@@ -105,7 +107,7 @@ $$
 y'' = -\frac{y - x y'}{y^2} = -\frac{y + \frac{x^2}{y}}{y^2} = -\frac{x^2 + y^2}{y^3} = -\frac{1}{y^3} .
 $$
 
-Nửa trên ($y > 0$) có $y'' < 0$: lồi lên trên (lõm), đúng hình dạng cung tròn trên.
+Nửa trên ($y > 0$) có $y'' < 0$: đồ thị lồi (cong xuống như cái nắp, theo quy ước của Giải tích 1), đúng hình dạng cung tròn trên.
 
 </ViDu>
 
@@ -257,7 +259,7 @@ Hệ $x + y + z = 0$, $x^2 + y^2 + z^2 = 1$ xác định $y(x)$, $z(x)$ quanh $x
 
 <LoiGiai>
 
-**Bước 1.** Như ví dụ 5: $y' = \dfrac{z - x}{y - z}$ (Jacobi $2(z - y) = -2\sqrt2 \ne 0$).
+**Bước 1.** Như ví dụ về hệ hàm ẩn: $y' = \dfrac{z - x}{y - z}$ (Jacobi $2(z - y) = -2\sqrt2 \ne 0$).
 
 **Bước 2.** Tại $x = 0$: $y - z = \sqrt2$, $z - x = -\frac{1}{\sqrt2}$, nên $y'(0) = -\frac{1}{\sqrt2\cdot\sqrt2} = -\frac12$.
 
@@ -295,7 +297,7 @@ Tìm các điểm trên lá Descartes $x^3 + y^3 = 3xy$ mà tại đó tiếp tu
 
 **Bước 2.** $y = x^2$. Thay vào phương trình: $x^3 + x^6 = 3x^3 \iff x^3(x^3 - 2) = 0 \iff x = 0$ hoặc $x = \sqrt[3]2$.
 
-**Bước 3.** $x = 0$ cho $(0, 0)$ nhưng tại đó $F_y = 0$ (điểm tự cắt): loại. $x = \sqrt[3]2$ cho $y = \sqrt[3]4$; kiểm tra $F_y = 3(\sqrt[3]{16} - \sqrt[3]2) = 3\sqrt[3]2(\sqrt[3]4 - 1) \ne 0$.
+**Bước 3.** $x = 0$ cho $(0, 0)$ nhưng tại đó $F_y = 0$ (điểm tự cắt): loại. $x = \sqrt[3]2$ cho $y = \sqrt[3]4$; kiểm tra $F_y = 3(\sqrt[3]{16} - \sqrt[3]2) = 3(2\sqrt[3]2 - \sqrt[3]2) = 3\sqrt[3]2 \ne 0$.
 
 **Kết luận.** Một điểm duy nhất $\left(\sqrt[3]2,\ \sqrt[3]4\right) \approx (1{,}26;\ 1{,}59)$.
 
@@ -323,7 +325,7 @@ $y' = -F_x/F_y$, không phải $F_x/F_y$ hay $-F_y/F_x$. Cách nhớ chắc ch�
 
 <SaiLam tieu_de="quên y phụ thuộc x khi lấy đạo hàm cấp hai">
 
-Khi đạo hàm $y' = -x/y$ thêm lần nữa, $y$ là hàm của $x$, nên đạo hàm của $y$ là $y'$, không phải 0. Cách an toàn: đạo hàm trực tiếp phương trình đã đạo hàm một lần (bài tập 6), rồi thay số.
+Khi đạo hàm $y' = -x/y$ thêm lần nữa, $y$ là hàm của $x$, nên đạo hàm của $y$ là $y'$, không phải 0. Cách an toàn: đạo hàm trực tiếp phương trình đã đạo hàm một lần (như bài tập tính $y''(1)$ trên elip), rồi thay số.
 
 </SaiLam>
 

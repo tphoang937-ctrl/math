@@ -54,7 +54,7 @@ Nếu $f$ khả vi tại $(x_0, y_0)$ thì:
 
 </DinhLy>
 
-*Chứng minh ý 2.* Cho $k = 0$ trong định nghĩa: $\dfrac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} = A + \varepsilon(h, 0)\dfrac{\lvert h\rvert}{h} \to A$. Tương tự cho $B$.
+*Chứng minh.* Ý 1: khi $(h, k) \to (0, 0)$, vế phải $Ah + Bk + \varepsilon(h, k)\sqrt{h^2 + k^2} \to 0$, nên $f(x_0 + h, y_0 + k) \to f(x_0, y_0)$. Ý 2: cho $k = 0$ trong định nghĩa: $\dfrac{f(x_0 + h, y_0) - f(x_0, y_0)}{h} = A + \varepsilon(h, 0)\dfrac{\lvert h\rvert}{h} \to A$. Tương tự cho $B$.
 
 <DinhNghia tieu_de="vectơ gradient">
 
@@ -68,7 +68,21 @@ Nếu các đạo hàm riêng $f_x, f_y$ tồn tại trong một lân cận củ
 
 </DinhLy>
 
-Điều kiện đủ không phải điều kiện cần: có hàm khả vi mà đạo hàm riêng không liên tục (bài tập 9).
+*Chứng minh.* Tách số gia thành hai bước, mỗi bước chỉ đổi một biến:
+
+$$
+\Delta f = \big[f(x_0 + h, y_0 + k) - f(x_0, y_0 + k)\big] + \big[f(x_0, y_0 + k) - f(x_0, y_0)\big] .
+$$
+
+Với $h, k$ đủ nhỏ, áp dụng định lý Lagrange cho hàm một biến $t \mapsto f(t, y_0 + k)$ (có đạo hàm $f_x$) trên đoạn từ $x_0$ tới $x_0 + h$: ngoặc thứ nhất bằng $f_x(x_0 + \theta h, y_0 + k)\,h$ với $\theta \in (0; 1)$. Tương tự, ngoặc thứ hai bằng $f_y(x_0, y_0 + \theta' k)\,k$. Vì $f_x, f_y$ liên tục tại $(x_0, y_0)$, ta viết $f_x(x_0 + \theta h, y_0 + k) = f_x(x_0, y_0) + \alpha$ và $f_y(x_0, y_0 + \theta' k) = f_y(x_0, y_0) + \beta$ với $\alpha, \beta \to 0$ khi $(h, k) \to (0, 0)$. Khi đó
+
+$$
+\big\lvert \Delta f - f_x(x_0, y_0)\,h - f_y(x_0, y_0)\,k \big\rvert = \lvert \alpha h + \beta k\rvert \le \big(\lvert\alpha\rvert + \lvert\beta\rvert\big)\sqrt{h^2 + k^2},
+$$
+
+và $\lvert\alpha\rvert + \lvert\beta\rvert \to 0$: đúng định nghĩa khả vi.
+
+Điều kiện đủ không phải điều kiện cần: có hàm khả vi mà đạo hàm riêng không liên tục (bài tập cuối với hàm $(x^2 + y^2)\sin\frac{1}{\sqrt{x^2 + y^2}}$).
 
 <DinhNghia tieu_de="mặt phẳng tiếp xúc và xấp xỉ tuyến tính">
 
@@ -188,7 +202,7 @@ Mặt phẳng tiếp xúc của mặt $z = xy$ tại điểm $(1, 2, 2)$ là
 
 **Bước 1.** $z_x = y = 2$, $z_y = x = 1$ tại $(1, 2)$.
 
-**Bước 2.** $z - 2 = 2(x - 1) + 1\cdot(y - 2)$, tức $z = 2x + y - 2$. Kiểm tra: tại $(1, 2)$ vế phải bằng $2$, đúng bằng $z_0$. Chọn phương án thứ nhất.
+**Bước 2.** $z - 2 = 2(x - 1) + 1\cdot(y - 2)$, tức $z = 2x + y - 2$. Kiểm tra: tại $(1, 2)$ vế phải bằng $2$, đúng bằng $z_0$. Chọn A.
 
 </LoiGiai>
 
@@ -220,9 +234,9 @@ Khẳng định nào **luôn đúng** với hàm hai biến $f$ tại điểm tr
 
 <LoiGiai>
 
-**Phương án thứ ba đúng** theo định lý điều kiện cần.
+**Phương án C đúng** theo định lý điều kiện cần.
 
-**Các phương án khác sai:** $\frac{xy}{\sqrt{x^2 + y^2}}$ có hai đạo hàm riêng và liên tục tại gốc nhưng không khả vi (bác bỏ phương án 1 và 2). Phương án 4 sai: hàm ở bài tập 9 khả vi tại gốc nhưng đạo hàm riêng không liên tục tại đó.
+**Các phương án khác sai:** $\frac{xy}{\sqrt{x^2 + y^2}}$ có hai đạo hàm riêng và liên tục tại gốc nhưng không khả vi (bác bỏ A và B). D sai: hàm $(x^2 + y^2)\sin\frac{1}{\sqrt{x^2 + y^2}}$ ở bài tập cuối khả vi tại gốc nhưng đạo hàm riêng không liên tục tại đó.
 
 </LoiGiai>
 
@@ -335,7 +349,7 @@ $$
 
 <SaiLam tieu_de="quên điều kiện liên tục khi dùng điều kiện đủ">
 
-"Các đạo hàm riêng tồn tại" chưa đủ; cần chúng **liên tục tại điểm đang xét**. Với hàm cho bởi hai công thức, tính $f_x$ bằng công thức ở các điểm khác và bằng định nghĩa ở điểm nối, rồi xét giới hạn của $f_x$; rất thường gặp trường hợp giới hạn không tồn tại (bài tập 9) và khi đó phải quay về định nghĩa khả vi.
+"Các đạo hàm riêng tồn tại" chưa đủ; cần chúng **liên tục tại điểm đang xét**. Với hàm cho bởi hai công thức, tính $f_x$ bằng công thức ở các điểm khác và bằng định nghĩa ở điểm nối, rồi xét giới hạn của $f_x$; rất thường gặp trường hợp giới hạn không tồn tại (bài tập cuối) và khi đó phải quay về định nghĩa khả vi.
 
 </SaiLam>
 
