@@ -1,0 +1,303 @@
+---
+mo_ta: So sánh hai tỉ lệ của hai tổng thể độc lập – kiểm định z với tỉ lệ gộp, khoảng tin cậy cho hiệu hai tỉ lệ, tương đương với χ² của bảng 2×2 (z² = χ²), hiệu chỉnh Yates và kiểm định chính xác Fisher khi mẫu nhỏ.
+thoi_luong: 70
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương V, §3 So sánh hai tỉ lệ, tr. 158–170"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Bài thực hành / Bài 12 So sánh hai tỉ lệ; Chỉ số / 12 Count và Expected Count, 13 Bảng Chi-Square Tests"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Phần bảng kết hợp (Crosstabs) và kiểm định Chi-bình phương"
+cap_nhat: 2026-12-06
+---
+
+import BangCheo from '../../../../components/tuong-tac/thong-ke/BangCheo.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Ca ngày có 14 trên 47 khách phải chờ từ một phút trở lên (29,8%), ca tối 17 trên 53 (32,1%). Chênh 2,3 điểm phần trăm có phải khác biệt thật?
+
+Giống so sánh hai trung bình: chia hiệu hai tỉ lệ mẫu cho sai số chuẩn của hiệu. Khác ở chỗ phương sai của tỉ lệ được quyết định bởi chính tỉ lệ ($p(1 - p)$). Khi $H_0: p_1 = p_2$ đúng, hai nhóm có chung một tỉ lệ $p$, nên ta ước lượng nó bằng **tỉ lệ gộp** của cả hai mẫu.
+
+SPSS không có lệnh riêng cho bài toán này: ta dựng **bảng chéo 2×2** (nhóm × có/không) và đọc dòng Pearson Chi-Square. Hai cách cho cùng kết quả vì $\chi^2 = z^2$.
+
+## Minh hoạ tương tác
+
+**Hai tỉ lệ trong một bảng 2×2.** Gõ để sửa các số đếm. Readout cho cả $z$ của kiểm định hai tỉ lệ và $\chi^2$: luôn có $z^2 = \chi^2$. Thử tăng số khách chờ lâu của ca tối lên 30 để thấy kết luận đổi; giảm mọi ô xuống dưới 10 để thấy cảnh báo về tần số kỳ vọng.
+
+<BangCheo client:visible bien_hang="Ca" bien_cot="Chờ từ 1 phút" ten_hang={['Ca ngày', 'Ca tối']} ten_cot={['Có', 'Không']} O={[[14, 33], [17, 36]]} />
+
+**Bảng SPSS tương ứng.** Bấm vào từng dòng của bảng Chi-Square Tests: Pearson, Continuity Correction (Yates), Likelihood Ratio, Fisher's Exact Test.
+
+<BangSPSS client:visible mau="crosstabs" so_lieu={{ bien_hang: 'Ca làm việc', bien_cot: 'Chờ từ 1 phút', ten_hang: ['Ca ngày', 'Ca tối'], ten_cot: ['Không', 'Có'], O: [[33, 14], [36, 17]] }} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kiểm định z cho hai tỉ lệ">
+
+Hai mẫu độc lập cỡ $n_1$, $n_2$ có $k_1$, $k_2$ phần tử mang tính chất $A$; $\hat p_1 = k_1/n_1$, $\hat p_2 = k_2/n_2$; tỉ lệ gộp $\bar p = \frac{k_1 + k_2}{n_1 + n_2}$. Nếu các tần số $n_i\bar p$, $n_i(1 - \bar p)$ đều từ 5 trở lên, khi $H_0: p_1 = p_2$ đúng
+
+$$
+Z = \frac{\hat p_1 - \hat p_2}{\sqrt{\bar p(1 - \bar p)\left(\frac{1}{n_1} + \frac{1}{n_2}\right)}} \approx N(0; 1).
+$$
+
+Miền bác bỏ như kiểm định $z$: $\lvert z\rvert > z_{\alpha/2}$, $z < -z_\alpha$ hoặc $z > z_\alpha$.
+
+</DinhLy>
+
+<DinhLy tieu_de="khoảng tin cậy cho hiệu hai tỉ lệ">
+
+$$
+(\hat p_1 - \hat p_2) \pm z_{\alpha/2}\sqrt{\frac{\hat p_1(1 - \hat p_1)}{n_1} + \frac{\hat p_2(1 - \hat p_2)}{n_2}} .
+$$
+
+Khoảng tin cậy dùng sai số **không gộp** (không giả định $H_0$).
+
+</DinhLy>
+
+<TinhChat tieu_de="liên hệ với bảng 2×2">
+
+Xếp số liệu thành bảng 2×2 (hàng: nhóm; cột: có/không tính chất $A$). Khi đó Pearson $\chi^2$ của bảng đúng bằng $z^2$, df $= 1$, và Sig. của $\chi^2$ bằng p-value **hai phía** của $z$.
+
+- **Continuity Correction (Yates)**: $\chi^2$ hiệu chỉnh liên tục, nhỏ hơn và thận trọng hơn.
+- **Fisher's Exact Test**: p-value chính xác theo phân phối siêu bội, dùng khi có ô kỳ vọng nhỏ hơn 5.
+- Kiểm định một phía: lấy Sig. của Pearson chia đôi nếu chiều chênh lệch của hai tỉ lệ mẫu đúng chiều $H_1$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Tính tay: ca ngày và ca tối">
+
+Ca ngày 14/47, ca tối 17/53 khách chờ từ một phút. Ở mức 5%, tỉ lệ chờ lâu của hai ca có khác nhau không?
+
+**Bước 1.** $H_0: p_1 = p_2$; $H_1: p_1 \ne p_2$.
+
+**Bước 2.** $\hat p_1 = 0{,}2979$, $\hat p_2 = 0{,}3208$, $\bar p = 31/100 = 0{,}31$. Điều kiện: $47\cdot 0{,}31 = 14{,}6$; $53\cdot 0{,}31 = 16{,}4$; các tần số "không" còn lớn hơn: đều $\ge 5$.
+
+**Bước 3.** $\mathrm{SE}_0 = \sqrt{0{,}31\cdot 0{,}69\left(\frac1{47} + \frac1{53}\right)} = 0{,}0927$; $z = \frac{0{,}2979 - 0{,}3208}{0{,}0927} = -0{,}247$; p-value $= 0{,}805$.
+
+**Bước 4.** Chưa đủ cơ sở bác bỏ $H_0$: ở mức 5%, tỉ lệ khách chờ lâu của hai ca như nhau. Đối chiếu bảng SPSS: Pearson $\chi^2 = 0{,}061 = (-0{,}247)^2$, Sig. $= 0{,}805$.
+
+</ViDu>
+
+<ViDu tieu_de="2. Một phía: thuốc mới có tốt hơn không">
+
+Thuốc mới chữa khỏi 45/60 bệnh nhân, thuốc cũ 36/60. Ở mức 5%, tỉ lệ khỏi của thuốc mới có **cao hơn** không?
+
+**Bước 1.** $H_0: p_1 = p_2$; $H_1: p_1 > p_2$ ($p_1$: thuốc mới).
+
+**Bước 2.** $\hat p_1 = 0{,}75$, $\hat p_2 = 0{,}60$, $\bar p = 81/120 = 0{,}675$; $\mathrm{SE}_0 = \sqrt{0{,}675\cdot 0{,}325\cdot\frac{2}{60}} = 0{,}0855$.
+
+**Bước 3.** $z = 0{,}15/0{,}0855 = 1{,}754 > z_{0{,}05} = 1{,}645$; p-value một phía $= 0{,}040$.
+
+**Bước 4.** Bác bỏ $H_0$: thuốc mới có tỉ lệ khỏi cao hơn ở mức 5%. Lưu ý: hai phía thì p-value $= 0{,}079 > 0{,}05$, không bác bỏ. Trên SPSS: Pearson Sig. $= 0{,}079$, chênh lệch đúng chiều nên p một phía $= 0{,}079/2 = 0{,}040$.
+
+</ViDu>
+
+<ViDu tieu_de="3. Khoảng tin cậy cho hiệu hai tỉ lệ">
+
+Khảo sát 200 người ở thành phố A có 120 người ủng hộ một chính sách, ở thành phố B có 95/200. Ước lượng chênh lệch tỉ lệ ủng hộ với độ tin cậy 95%.
+
+**Bước 1.** $\hat p_1 = 0{,}600$, $\hat p_2 = 0{,}475$, hiệu $0{,}125$.
+
+**Bước 2.** $\mathrm{SE} = \sqrt{\frac{0{,}6\cdot 0{,}4}{200} + \frac{0{,}475\cdot 0{,}525}{200}} = \sqrt{0{,}0012 + 0{,}001247} = 0{,}0495$.
+
+**Bước 3.** $0{,}125 \pm 1{,}96\cdot 0{,}0495 = 0{,}125 \pm 0{,}097 = (0{,}028;\ 0{,}222)$.
+
+**Bước 4.** Tỉ lệ ủng hộ ở A cao hơn B từ khoảng 2,8 tới 22,2 điểm phần trăm. Khoảng không chứa 0, khớp với kiểm định hai phía: $z = 2{,}507$, p-value $= 0{,}012$.
+
+</ViDu>
+
+<ViDu tieu_de="4. Mẫu nhỏ: Pearson và Fisher cho kết luận khác nhau">
+
+Thử nghiệm trên 20 người: nhóm dùng thuốc 8/10 người đỡ, nhóm giả dược 3/10. Bảng 2×2 $\begin{pmatrix} 8 & 2 \\ 3 & 7\end{pmatrix}$.
+
+**Bước 1.** Tần số kỳ vọng: $E = 5{,}5;\ 4{,}5;\ 5{,}5;\ 4{,}5$. Hai ô (50%) có $E < 5$: vi phạm điều kiện của $\chi^2$.
+
+**Bước 2.** Pearson $\chi^2 = 5{,}05$, Sig. $= 0{,}025$: "bác bỏ". Nhưng xấp xỉ không đáng tin.
+
+**Bước 3.** Fisher's Exact Test (2-sided) $= 0{,}070 > 0{,}05$: chưa đủ cơ sở bác bỏ.
+
+**Bước 4.** Dùng Fisher: với 20 người, chưa đủ bằng chứng thuốc tốt hơn giả dược ở mức 5%. Đây là lý do SPSS in thêm Fisher cho bảng 2×2 và ghi chú số ô có $E < 5$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Nhóm 1: 14/47, nhóm 2: 17/53 có tính chất A. Tính tỉ lệ gộp $\bar p$.
+
+<DapSo gia_tri="0,31" />
+
+<LoiGiai>
+
+**Bước 1.** $\bar p = \frac{k_1 + k_2}{n_1 + n_2}$: gộp hai mẫu thành một.
+
+**Bước 2.** $\bar p = \frac{14 + 17}{47 + 53} = \frac{31}{100} = 0{,}31$. (Không phải trung bình cộng của $0{,}298$ và $0{,}321$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trên SPSS, để so sánh tỉ lệ khách hài lòng của nam và nữ, ta dùng:
+
+<TracNghiem lua_chon={["One-Sample T Test", "Independent-Samples T Test trên biến hài lòng 0/1", "Crosstabs (Giới tính × Hài lòng) và đọc Pearson Chi-Square", "Binomial Test"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Hai nhóm độc lập (nam, nữ), biến kết quả định tính hai mức: bài toán so sánh hai tỉ lệ.
+
+**Bước 2.** SPSS thực hiện qua bảng chéo 2×2 và kiểm định $\chi^2$ (tương đương $z$ vì $z^2 = \chi^2$). Binomial Test chỉ so **một** tỉ lệ với một giá trị cho trước.
+
+**Kết luận.** Phương án thứ ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Thuốc mới khỏi 45/60, thuốc cũ 36/60. Tính $z$ của kiểm định hai tỉ lệ (3 chữ số thập phân).
+
+<DapSo gia_tri="1,754" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p_1 = 0{,}75$, $\hat p_2 = 0{,}6$, $\bar p = 81/120 = 0{,}675$.
+
+**Bước 2.** $\mathrm{SE}_0 = \sqrt{0{,}675\cdot 0{,}325\left(\frac1{60} + \frac1{60}\right)} = \sqrt{0{,}0073125} = 0{,}08551$.
+
+**Bước 3.** $z = 0{,}15/0{,}08551 = 1{,}754$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Bảng 2×2 có chú thích "2 cells (50.0%) have expected count less than 5". Nên đọc dòng nào để kết luận?
+
+<TracNghiem lua_chon={["Pearson Chi-Square", "Likelihood Ratio", "Fisher's Exact Test", "Linear-by-Linear Association"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện của $\chi^2$ xấp xỉ: không quá 20% số ô có $E < 5$. Ở đây 50%: vi phạm.
+
+**Bước 2.** Pearson và Likelihood Ratio đều dựa trên xấp xỉ $\chi^2$. Fisher tính p-value chính xác, không cần điều kiện này.
+
+**Kết luận.** Đọc Fisher's Exact Test.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Thành phố A: 120/200 người ủng hộ; thành phố B: 95/200. Tính cận dưới của khoảng tin cậy 95% cho $p_A - p_B$ (3 chữ số thập phân).
+
+<DapSo gia_tri="0,028" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $\hat p_A - \hat p_B = 0{,}6 - 0{,}475 = 0{,}125$.
+
+**Bước 2.** $\mathrm{SE} = \sqrt{\frac{0{,}6\cdot 0{,}4}{200} + \frac{0{,}475\cdot 0{,}525}{200}} = \sqrt{0{,}0024469} = 0{,}04947$.
+
+**Bước 3.** Cận dưới: $0{,}125 - 1{,}96\cdot 0{,}04947 = 0{,}125 - 0{,}097 = 0{,}028$; cận trên $0{,}222$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Bảng Count: Ca ngày (Không 33, Có 14), Ca tối (Không 36, Có 17). Tính Expected Count của ô "Ca tối – Có" (2 chữ số thập phân) và giải thích vì sao Pearson $\chi^2$ rất nhỏ.
+
+<DapSo gia_tri="16,43" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** Tổng hàng Ca tối $= 53$, tổng cột Có $= 31$, $N = 100$.
+
+**Bước 2.** $E = \frac{53\cdot 31}{100} = 16{,}43$.
+
+**Bước 3.** Count $= 17$ rất gần $E = 16{,}43$; tương tự các ô khác ($14$ so với $14{,}57$…). Các $(O - E)^2/E$ đều rất nhỏ, nên $\chi^2 = 0{,}061$, Sig. $= 0{,}805$: không có khác biệt.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Bảng 2×2 so sánh tỉ lệ đậu của lớp học thêm (nhóm 1) và không học thêm (nhóm 2) cho Pearson $\chi^2 = 4{,}2$, df $= 1$, Sig. $= 0{,}040$; tỉ lệ đậu mẫu của nhóm 1 cao hơn. Câu hỏi "học thêm có làm tỉ lệ đậu **cao hơn** không" ở mức 1%. Tính p-value phù hợp và kết luận; giá trị $\lvert z\rvert$ bằng bao nhiêu?
+
+<DapSo gia_tri="0,02" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0: p_1 = p_2$; $H_1: p_1 > p_2$ (một phía).
+
+**Bước 2.** Sig. của $\chi^2$ là p-value hai phía của $z$, $\lvert z\rvert = \sqrt{4{,}2} = 2{,}049$. Chênh lệch đúng chiều $H_1$ nên p một phía $= 0{,}040/2 = 0{,}020$.
+
+**Bước 3.** Mức 1%: $0{,}020 > 0{,}01$, chưa đủ cơ sở bác bỏ $H_0$ (dù ở mức 5% thì bác bỏ).
+
+**Bước 4.** Dữ liệu quan sát (không phân nhóm ngẫu nhiên) dù có bác bỏ cũng chưa kết luận được "học thêm **gây ra** tỉ lệ đậu cao hơn".
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Bảng 2×2 $\begin{pmatrix} 4 & 1 \\ 1 & 4 \end{pmatrix}$ (tổng hàng, tổng cột đều 5). Tính p-value hai phía của kiểm định Fisher (4 chữ số thập phân).
+
+<DapSo gia_tri="0,2063" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Cố định biên, ô góc trên trái $X$ có phân phối siêu bội: $P(X = x) = \frac{C_5^x C_5^{5-x}}{C_{10}^5}$, $C_{10}^5 = 252$.
+
+**Bước 2.** $P(0) = P(5) = \frac{1}{252} = 0{,}00397$; $P(1) = P(4) = \frac{25}{252} = 0{,}09921$; $P(2) = P(3) = \frac{100}{252} = 0{,}39683$.
+
+**Bước 3.** Bảng quan sát có $x = 4$, xác suất $0{,}09921$. Cộng các bảng có xác suất không lớn hơn: $x = 0, 1, 4, 5$: $p = 2(0{,}00397 + 0{,}09921) = 0{,}2063$.
+
+**Bước 4.** $0{,}2063 > 0{,}05$: chưa đủ cơ sở bác bỏ $H_0$, dù tỉ lệ mẫu là 80% so với 20%. Mẫu quá nhỏ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lấy trung bình cộng hai tỉ lệ làm tỉ lệ gộp">
+
+$\bar p = \frac{k_1 + k_2}{n_1 + n_2}$, chỉ bằng trung bình cộng khi $n_1 = n_2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng sai số gộp cho khoảng tin cậy">
+
+Kiểm định dùng $\bar p$ (giả định $H_0$); khoảng tin cậy dùng $\hat p_1$, $\hat p_2$ riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc Pearson khi tần số kỳ vọng nhỏ">
+
+Xem chú thích a: quá 20% số ô có $E < 5$ thì với bảng 2×2 đọc Fisher's Exact Test.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên rằng Sig. của χ² là hai phía">
+
+Câu hỏi "cao hơn", "thấp hơn": chia đôi Sig. khi chênh lệch mẫu đúng chiều.
+
+</SaiLam>

@@ -1,0 +1,319 @@
+---
+mo_ta: Kiểm định khi bình phương – kiểm định phù hợp (goodness of fit) và kiểm định tính độc lập của hai biến định tính trên bảng chéo r×c; tần số kỳ vọng, điều kiện áp dụng, Likelihood Ratio, Linear-by-Linear, mô tả xu hướng; đọc và tự tính bảng Crosstabs/Chi-Square của SPSS.
+thoi_luong: 90
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương IV, §5 Kiểm định giả thuyết về nhiều xác suất, tr. 113–120; Chương VI, §1 So sánh nhiều tỉ lệ, tr. 174–178; Chương VII, §2 Kiểm tra tính độc lập, tr. 223–234"
+  - tai_lieu: thong-ke-on-tap-lttk
+    vi_tri: "Dạng bài / Dạng 09 Kiểm định độc lập Crosstabs và Chi-Square; Bài thực hành / Bài 13, Bài 14; Chỉ số / 12, 13"
+  - tai_lieu: thong-ke-spss-tap-1
+    vi_tri: "Phần bảng kết hợp (Crosstabs) và kiểm định Chi-bình phương"
+cap_nhat: 2026-12-06
+---
+
+import BangCheo from '../../../../components/tuong-tac/thong-ke/BangCheo.tsx';
+import BangSPSS from '../../../../components/tuong-tac/thong-ke/BangSPSS.tsx';
+
+## Trực giác
+
+Có phải ca làm việc ảnh hưởng tới năng suất công nhân? Xếp 300 công nhân vào bảng: hàng là ca (sáng, chiều, tối), cột là mức năng suất (dưới 20, 20–30, trên 30 bình). Nếu ca **không** ảnh hưởng, mọi ca sẽ có cùng tỉ lệ các mức năng suất như toàn bộ 300 người. Từ đó tính được mỗi ô "đáng lẽ" có bao nhiêu người: **tần số kỳ vọng** $E$.
+
+So bảng thật ($O$) với bảng kỳ vọng ($E$): chênh lệch càng lớn, càng khó tin hai biến độc lập. Thước đo tổng hợp là
+
+$$
+\chi^2 = \sum \frac{(O - E)^2}{E},
+$$
+
+chia cho $E$ để một chênh lệch 10 người ở ô có $E = 20$ được tính nặng hơn ở ô có $E = 200$.
+
+Cùng ý tưởng dùng cho **kiểm định phù hợp**: so tần số quan sát của một biến với tần số kỳ vọng theo một phân phối cho trước.
+
+## Minh hoạ tương tác
+
+**Quan sát và kỳ vọng.** Kênh mua sắm ưa thích của 60 khách nam và 60 khách nữ. Mỗi ô ghi Count (gõ để sửa) và Expected Count; màu cho biết ô nhiều hơn (xanh) hay ít hơn (đỏ) mức độc lập. Sửa hàng nữ thành 20, 30, 10 (giống hàng nam) để thấy $\chi^2 = 0$.
+
+<BangCheo client:visible bien_hang="Giới tính" bien_cot="Kênh mua sắm" ten_hang={['Nam', 'Nữ']} ten_cot={['Cửa hàng', 'Siêu thị', 'Trực tuyến']} O={[[20, 30, 10], [10, 20, 30]]} />
+
+**Bảng Crosstabs/Chi-Square của SPSS.** Năng suất 300 công nhân theo ca. Bấm Expected Count, Pearson Chi-Square, Linear-by-Linear Association và chú thích a để xem từng số đến từ đâu.
+
+<BangSPSS client:visible mau="crosstabs" so_lieu={{ bien_hang: 'Ca làm việc', bien_cot: 'Năng suất', ten_hang: ['Ca sáng', 'Ca chiều', 'Ca tối'], ten_cot: ['Dưới 20 bình', 'Từ 20 đến 30', 'Trên 30 bình'], O: [[18, 46, 36], [38, 40, 22], [44, 36, 20]] }} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="kiểm định phù hợp (goodness of fit)">
+
+Biến định tính có $k$ mức, tần số quan sát $O_1, \dots, O_k$ ($\sum O_i = n$). Kiểm định $H_0: P(\text{mức } i) = p_i$ ($i = 1..k$, các $p_i$ cho trước). Đặt $E_i = np_i$. Khi $H_0$ đúng và các $E_i \ge 5$,
+
+$$
+\chi^2 = \sum_{i=1}^k \frac{(O_i - E_i)^2}{E_i} \approx \chi^2(k - 1).
+$$
+
+Bác bỏ $H_0$ khi $\chi^2 > \chi^2_{\alpha;\,k-1}$ (luôn một phía phải).
+
+</DinhLy>
+
+<DinhLy tieu_de="kiểm định tính độc lập trên bảng r × c">
+
+Hai biến định tính $X$ ($r$ mức), $Y$ ($c$ mức), $O_{ij}$ là số đối tượng có $X$ ở mức $i$ và $Y$ ở mức $j$. $H_0$: $X$ và $Y$ độc lập; $H_1$: $X$ và $Y$ có liên hệ.
+
+$$
+E_{ij} = \frac{(\text{tổng hàng } i)\cdot(\text{tổng cột } j)}{N}, \qquad \chi^2 = \sum_{i,j}\frac{(O_{ij} - E_{ij})^2}{E_{ij}} \approx \chi^2\big((r - 1)(c - 1)\big).
+$$
+
+Cũng dùng được để **so sánh nhiều tỉ lệ** (mỗi hàng là một tổng thể): độc lập ⇔ các hàng có cùng phân phối.
+
+</DinhLy>
+
+<LuuY tieu_de="điều kiện áp dụng (chú thích a của SPSS)">
+
+- Không quá 20% số ô có $E < 5$, và mọi $E \ge 1$.
+- Vi phạm: gộp các mức có ý nghĩa gần nhau để tăng $E$, hoặc với bảng 2×2 dùng Fisher.
+- Các đối tượng độc lập, mỗi đối tượng nằm ở đúng một ô (không dùng $\chi^2$ cho dữ liệu cặp).
+
+</LuuY>
+
+<TinhChat tieu_de="các dòng khác của bảng Chi-Square Tests">
+
+- **Likelihood Ratio** $G^2 = 2\sum O\ln(O/E)$: cùng giả thuyết, thường gần Pearson.
+- **Linear-by-Linear Association** $M^2 = (N - 1)r^2$, df $= 1$: kiểm định **xu hướng tuyến tính** khi cả hai biến là thứ bậc ($r$ là hệ số tương quan giữa mã hàng 1, 2, … và mã cột). Với biến định danh (giới tính, kênh mua sắm) dòng này không có ý nghĩa.
+- **Mô tả xu hướng** sau khi bác bỏ $H_0$: so Count với Expected Count, so "% within" giữa các hàng, xem ô nào đóng góp nhiều vào $\chi^2$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="1. Kiểm định phù hợp">
+
+100 sản phẩm lỗi trong một tuần được ghi theo ca phát hiện: sáng 18, chiều 46, tối 36. Ba ca có sản lượng như nhau. Lỗi có phân bố đều theo ca không, mức 5%?
+
+**Bước 1.** $H_0$: $p_1 = p_2 = p_3 = 1/3$; $H_1$: không phải tất cả bằng $1/3$.
+
+**Bước 2.** $E_i = 100/3 = 33{,}33$ mỗi ca, đều $\ge 5$.
+
+**Bước 3.** $\chi^2 = \frac{(18 - 33{,}33)^2 + (46 - 33{,}33)^2 + (36 - 33{,}33)^2}{33{,}33} = \frac{235{,}1 + 160{,}4 + 7{,}1}{33{,}33} = 12{,}08$, df $= 2$; $\chi^2_{0{,}05;\,2} = 5{,}991 < 12{,}08$ (p-value $= 0{,}0024$).
+
+**Bước 4.** Bác bỏ $H_0$: lỗi không phân bố đều; ca chiều nhiều lỗi hơn hẳn mức kỳ vọng, ca sáng ít hơn.
+
+</ViDu>
+
+<ViDu tieu_de="2. Tính tay bảng 2 × 3">
+
+Bảng ở minh hoạ thứ nhất: Nam (cửa hàng 20, siêu thị 30, trực tuyến 10), Nữ (10, 20, 30). Kênh mua sắm có phụ thuộc giới tính không, mức 5%?
+
+**Bước 1.** $H_0$: kênh mua sắm độc lập với giới tính. Tổng hàng 60, 60; tổng cột 30, 50, 40; $N = 120$.
+
+**Bước 2.** $E$: hàng nào cũng $\frac{60\cdot 30}{120} = 15$, $\frac{60\cdot 50}{120} = 25$, $\frac{60\cdot 40}{120} = 20$; đều $\ge 5$.
+
+**Bước 3.** Đóng góp: Nam $\frac{25}{15} + \frac{25}{25} + \frac{100}{20} = 1{,}667 + 1 + 5$; Nữ giống hệt. $\chi^2 = 15{,}333$, df $= (2 - 1)(3 - 1) = 2$; $\chi^2_{0{,}05;\,2} = 5{,}991$ (p-value $= 0{,}0005$).
+
+**Bước 4.** Bác bỏ $H_0$: kênh mua sắm phụ thuộc giới tính. Xu hướng: nữ chọn trực tuyến nhiều hơn kỳ vọng (30 so với 20), nam ít hơn; hai ô "trực tuyến" đóng góp nhiều nhất (mỗi ô 5).
+
+</ViDu>
+
+<ViDu tieu_de="3. Đọc trọn bộ bảng: ca làm việc và năng suất">
+
+Bảng ở minh hoạ thứ hai ($N = 300$, mỗi ca 100 người). Kết quả: Pearson $\chi^2 = 18{,}212$, df 4, Sig. $0{,}001$; Likelihood Ratio $19{,}031$; Linear-by-Linear $14{,}951$, Sig. $< 0{,}001$; chú thích: 0 ô có $E < 5$, $E$ nhỏ nhất $26{,}00$.
+
+**Nguồn gốc.** Tổng cột 100, 122, 78, nên $E = 33{,}3;\ 40{,}7;\ 26{,}0$ cho mọi ca. Đóng góp lớn nhất: ca sáng – dưới 20 bình $\frac{(18 - 33{,}33)^2}{33{,}33} = 7{,}05$; ca sáng – trên 30 $\frac{(36 - 26)^2}{26} = 3{,}85$; ca tối – dưới 20 $3{,}41$.
+
+**Bước 1 – điều kiện.** $E_{\min} = 26 \ge 5$: dùng được $\chi^2$.
+
+**Bước 2 – kết luận.** Sig. $= 0{,}001 < 0{,}05$: ca làm việc có ảnh hưởng tới năng suất.
+
+**Bước 3 – xu hướng.** Tỉ lệ năng suất trên 30 bình: ca sáng 36%, chiều 22%, tối 20%; dưới 20 bình: 18%, 38%, 44%. Hai biến đều thứ bậc (ca theo thời gian trong ngày, năng suất theo mức) và Linear-by-Linear có ý nghĩa: càng về ca muộn năng suất càng giảm; **ca sáng có năng suất cao nhất**.
+
+</ViDu>
+
+<ViDu tieu_de="4. Vi phạm điều kiện: gộp mức">
+
+Mức độ hài lòng (Rất hài lòng / Hài lòng / Không hài lòng) của khách ba chi nhánh, mỗi chi nhánh 20 khách: A (12, 5, 3), B (10, 8, 2), C (6, 9, 5).
+
+**Bước 1.** Cột "Không hài lòng" có tổng 10, $E = \frac{20\cdot 10}{60} = 3{,}33$ ở cả ba ô: 3/9 ô (33%) có $E < 5$, vi phạm điều kiện.
+
+**Bước 2.** Gộp "Hài lòng" với "Không hài lòng" thành "Chưa rất hài lòng": A (12, 8), B (10, 10), C (6, 14). Giờ $E = 9{,}33$ và $10{,}67$.
+
+**Bước 3.** $\chi^2 = 3{,}75$, df $= 2$, p-value $= 0{,}153 > 0{,}05$.
+
+**Bước 4.** Chưa đủ cơ sở kết luận mức độ hài lòng khác nhau giữa ba chi nhánh. Gộp mức phải có lý do về nội dung, không chọn cách gộp sau khi xem cách nào cho p-value nhỏ.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Bảng chéo 4 hàng × 3 cột. Bậc tự do của Pearson $\chi^2$ bằng bao nhiêu?
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Khi biết tổng hàng và tổng cột, chỉ cần điền tự do $(r - 1)$ hàng và $(c - 1)$ cột, các ô còn lại suy ra từ tổng. Vì vậy df $= (r - 1)(c - 1)$.
+
+**Bước 2.** df $= (4 - 1)(3 - 1) = 3\cdot 2 = 6$ (không phải $4\cdot 3 - 1 = 11$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trong bảng chéo có $N = 120$, một ô có tổng hàng 40 và tổng cột 30. Tính tần số kỳ vọng của ô đó.
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** $E = \frac{\text{tổng hàng}\cdot\text{tổng cột}}{N}$.
+
+**Bước 2.** $E = \frac{40\cdot 30}{120} = 10$. Ý nghĩa: nếu độc lập, tỉ lệ $30/120 = 25\%$ của cột áp cho 40 người của hàng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Theo lý thuyết di truyền, ba kiểu hình có tỉ lệ $1 : 2 : 1$. Quan sát 100 cá thể được 30, 52, 18. Tính $\chi^2$ của kiểm định phù hợp và kết luận ở mức 5%.
+
+<DapSo gia_tri="3,04" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $H_0$: tỉ lệ $0{,}25 : 0{,}5 : 0{,}25$. $E = 25;\ 50;\ 25$.
+
+**Bước 2.** $\chi^2 = \frac{25}{25} + \frac{4}{50} + \frac{49}{25} = 1 + 0{,}08 + 1{,}96 = 3{,}04$, df $= 2$.
+
+**Bước 3.** $3{,}04 < \chi^2_{0{,}05;\,2} = 5{,}991$ (p-value $\approx 0{,}22$): dữ liệu phù hợp với tỉ lệ $1 : 2 : 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Dòng Linear-by-Linear Association của bảng Chi-Square Tests có ý nghĩa khi nào?
+
+<TracNghiem lua_chon={["Khi bảng là 2×2", "Khi cả hai biến là định tính có thứ bậc, để kiểm định xu hướng tuyến tính", "Luôn luôn, nó thay cho Pearson", "Khi có ô kỳ vọng nhỏ hơn 5"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $M^2 = (N - 1)r^2$ dùng mã số 1, 2, … của các mức như số đo; chỉ có nghĩa khi thứ tự các mức có ý nghĩa.
+
+**Bước 2.** Nó trả lời "biến này tăng thì biến kia có xu hướng tăng/giảm không", bổ sung cho Pearson (chỉ nói có liên hệ). Với biến định danh, kết quả phụ thuộc cách mã hoá, vô nghĩa.
+
+**Kết luận.** Phương án thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tính Pearson $\chi^2$ cho bảng 2×3: hàng 1 (20, 30, 10), hàng 2 (10, 20, 30); cho biết df và kết luận ở mức 1% ($\chi^2_{0{,}01;\,2} = 9{,}21$).
+
+<DapSo gia_tri="15,333" sai_so={0.002} />
+
+<LoiGiai>
+
+**Bước 1.** Tổng hàng 60, 60; tổng cột 30, 50, 40; $N = 120$; $E = 15;\ 25;\ 20$ ở mỗi hàng.
+
+**Bước 2.** Hàng 1: $\frac{(20-15)^2}{15} + \frac{(30-25)^2}{25} + \frac{(10-20)^2}{20} = 1{,}667 + 1 + 5 = 7{,}667$; hàng 2 cho cùng giá trị.
+
+**Bước 3.** $\chi^2 = 15{,}333$, df $= 2$. $15{,}333 > 9{,}21$: bác bỏ độc lập ngay cả ở mức 1%.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong bảng ca làm việc × năng suất (mỗi ca 100 người; tổng cột 100, 122, 78), ca sáng có 18 người năng suất dưới 20 bình. Tính đóng góp của ô này vào $\chi^2$ (2 chữ số thập phân) và nêu ý nghĩa.
+
+<DapSo gia_tri="7,05" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $E = \frac{100\cdot 100}{300} = 33{,}33$.
+
+**Bước 2.** Đóng góp $= \frac{(18 - 33{,}33)^2}{33{,}33} = \frac{235{,}1}{33{,}33} = 7{,}05$.
+
+**Bước 3.** Đây là ô đóng góp lớn nhất (khoảng 39% của $\chi^2 = 18{,}21$): ca sáng có **ít** người năng suất thấp hơn hẳn mức độc lập, phù hợp kết luận ca sáng năng suất cao nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung-cao">
+
+Dùng bảng hài lòng ba chi nhánh ở ví dụ 4. Sau khi gộp hai cột thành bảng A (12, 8), B (10, 10), C (6, 14), tính $\chi^2$ và kết luận ở mức 5% ($\chi^2_{0{,}05;\,2} = 5{,}991$). Vì sao phải gộp?
+
+<DapSo gia_tri="3,75" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Bảng gốc có 3/9 ô với $E = 3{,}33 < 5$ (33% > 20%): vi phạm điều kiện, phải gộp.
+
+**Bước 2.** Bảng gộp: tổng cột 28, 32; $E = \frac{20\cdot 28}{60} = 9{,}33$ và $\frac{20\cdot 32}{60} = 10{,}67$.
+
+**Bước 3.** Đóng góp: A $\frac{2{,}667^2}{9{,}33} + \frac{2{,}667^2}{10{,}67} = 0{,}762 + 0{,}667$; B $0{,}048 + 0{,}042$; C $\frac{3{,}333^2}{9{,}33} + \frac{3{,}333^2}{10{,}67} = 1{,}190 + 1{,}042$. Tổng $\chi^2 = 3{,}75$.
+
+**Bước 4.** $3{,}75 < 5{,}991$: chưa đủ cơ sở bác bỏ $H_0$; chưa thấy khác biệt về mức độ hài lòng giữa ba chi nhánh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+$\chi^2$ tăng theo cỡ mẫu nên không đo **độ mạnh** của liên hệ. Hệ số Cramér $V = \sqrt{\dfrac{\chi^2}{N(\min(r, c) - 1)}}$ (từ 0 tới 1) khắc phục điều đó. Tính $V$ cho bảng ca × năng suất ($\chi^2 = 18{,}212$, $N = 300$, 3 × 3) và cho biết nếu nhân mọi ô lên 10 lần thì $\chi^2$, Sig. và $V$ thay đổi thế nào.
+
+<DapSo gia_tri="0,174" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** $\min(r, c) - 1 = 2$; $V = \sqrt{\frac{18{,}212}{300\cdot 2}} = \sqrt{0{,}03035} = 0{,}174$: liên hệ có ý nghĩa thống kê nhưng **yếu**.
+
+**Bước 2.** Nhân mọi ô lên 10 lần: mọi $O$, $E$ nhân 10, mỗi số hạng $\frac{(O - E)^2}{E}$ nhân 10, nên $\chi^2 = 182{,}12$, Sig. nhỏ hơn rất nhiều.
+
+**Bước 3.** $V = \sqrt{\frac{182{,}12}{3000\cdot 2}} = 0{,}174$: không đổi. Sig. nhỏ nói "chắc chắn có liên hệ", không nói "liên hệ mạnh".
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="tính E bằng cách chia đều N cho số ô">
+
+Trong kiểm định độc lập, $E_{ij}$ dựa trên tổng hàng và tổng cột, không phải $N/(rc)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra chú thích a">
+
+Quá 20% số ô có $E < 5$ thì kết luận theo $\chi^2$ không đáng tin; gộp mức hoặc dùng Fisher.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận nhân quả">
+
+$\chi^2$ chỉ cho biết hai biến có liên hệ. Với dữ liệu quan sát, "ảnh hưởng" cần thêm lập luận chuyên môn.
+
+</SaiLam>
+
+<SaiLam tieu_de="chỉ nói “có liên hệ” mà không mô tả xu hướng">
+
+Sau khi bác bỏ $H_0$, so Count với Expected Count và "% within" giữa các hàng để nói liên hệ theo chiều nào.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng tỉ lệ phần trăm thay cho số đếm">
+
+$\chi^2$ phải tính trên **số đếm**. Nhập phần trăm làm $\chi^2$ sai lệch theo cỡ mẫu.
+
+</SaiLam>

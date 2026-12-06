@@ -22,3 +22,10 @@
 .tk-giai-thich h4 { margin: 0 0 4px; font-size: 1rem; }
 .tk-giai-thich p { margin: 4px 0; }
 .tk-hang-sang td { background: color-mix(in srgb, var(--tot) 14%, transparent); }
+.tk-cheo { border-collapse: collapse; font-size: 0.86rem; font-variant-numeric: tabular-nums; }
+.tk-cheo th, .tk-cheo td { border: 1px solid var(--vien); padding: 3px 6px; text-align: center; }
+.tk-cheo th { font-weight: 600; }
+.tk-cheo-o input { width: 4.2em; text-align: right; font: inherit; border: 1px solid var(--vien); border-radius: 4px; background: var(--nen); color: inherit; padding: 1px 3px; }
+.tk-cheo-o small { display: block; opacity: 0.75; }
+.tk-cheo-chu { font-size: 0.8rem; opacity: 0.8; margin-top: 4px; }
+.tk-hang-diem { font-variant-numeric: tabular-nums; }
