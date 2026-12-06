@@ -6,6 +6,7 @@ import KhuGaussTru from '../../../src/components/tuong-tac/giai-tich-so/KhuGauss
 import KhuGaussTungBuoc from '../../../src/components/tuong-tac/giai-tich-so/KhuGaussTungBuoc';
 import PhanTichLU from '../../../src/components/tuong-tac/giai-tich-so/PhanTichLU';
 import NhieuSoDieuKien from '../../../src/components/tuong-tac/giai-tich-so/NhieuSoDieuKien';
+import LapJacobiSeidel from '../../../src/components/tuong-tac/giai-tich-so/LapJacobiSeidel';
 
 afterEach(() => cleanup());
 const q = (c: Element, k: string) => c.querySelector(`[data-ket-qua="${k}"]`)!.textContent!;
@@ -90,5 +91,27 @@ describe('NhieuSoDieuKien', () => {
   it('hai đường vuông góc hơn thì κ nhỏ', () => {
     const { container } = render(<NhieuSoDieuKien delta={1} eta={0.01} />);
     expect(Number(q(container, 'kappa').replace(',', '.'))).toBeLessThan(10);
+  });
+});
+
+describe('LapJacobiSeidel', () => {
+  it('hệ chéo trội: bảng có k + 1 hàng, cả hai phương pháp hội tụ, ρ(Seidel) = ρ(Jacobi)²', () => {
+    const { container } = render(<LapJacobiSeidel preset="cheo-troi" buoc={5} />);
+    expect(container.querySelectorAll('tbody tr[data-hang]')).toHaveLength(6);
+    expect(q(container, 'ket-luan-jacobi')).toMatch(/hội tụ/);
+    expect(q(container, 'ket-luan-seidel')).toMatch(/hội tụ/);
+    expect(q(container, 'rho-jacobi')).toBe('0,2887');
+    expect(q(container, 'rho-seidel')).toBe('0,0833');
+    expect(q(container, 'chuan-b')).toBe('0,3333');
+  });
+  it('hệ không chéo trội có ρ > 1: báo phân kỳ', () => {
+    const { container } = render(<LapJacobiSeidel preset="phan-ky" buoc={4} />);
+    expect(q(container, 'ket-luan-jacobi')).toMatch(/phân kỳ/);
+    expect(q(container, 'ket-luan-seidel')).toMatch(/phân kỳ/);
+  });
+  it('nút bước tiếp thêm một hàng', () => {
+    const { container } = render(<LapJacobiSeidel preset="cheo-troi" buoc={1} />);
+    fireEvent.click(screen.getByRole('button', { name: /bước tiếp/i }));
+    expect(container.querySelectorAll('tbody tr[data-hang]')).toHaveLength(3);
   });
 });
