@@ -9,6 +9,7 @@ import { tCap, sdHieu, tHaiMau, anova, tukey, qtukey } from './so-sanh';
 import { phanVi } from './bang-tra';
 import { bangCheo } from './dinh-tinh';
 import { mannWhitney, wilcoxon, kruskal } from './phi-tham-so';
+import { hoiQuy, kiemDinhR } from './hoi-quy';
 
 /** Một ô số: chuỗi hiển thị kiểu SPSS và khoá giải thích. */
 export interface O {
@@ -521,6 +522,117 @@ export function bangKruskal(o: { ten: string; nhom: { ten: string; x: number[] }
           { nhan: ['df'], o: [{ gt: String(k.df), id: 'df' }] },
           { nhan: ['Asymp. Sig.'], o: [{ gt: sigSpss(k.p), id: 'sig' }] },
         ],
+      },
+    ],
+  };
+}
+
+/** Correlations (Pearson) giữa hai biến. */
+export function bangCorrelations(o: { ten_x: string; ten_y: string; x: number[]; y: number[] }): KetQuaSpss {
+  const m = hoiQuy(o.x, o.y);
+  const k = kiemDinhR(m.r, m.n);
+  const sao = k.p < 0.01 ? '**' : k.p < 0.05 ? '*' : '';
+  const r = { gt: soSpss(m.r, 3) + sao, id: 'r' };
+  const g: Record<string, GiaiThich> = {
+    r1: { ten: 'Pearson Correlation = 1', y_nghia: 'Tương quan của một biến với chính nó luôn bằng 1 (đường chéo của ma trận).' },
+    r: {
+      ten: 'Pearson Correlation',
+      y_nghia: 'Hệ số tương quan tuyến tính r ∈ [−1; 1]: dấu cho chiều (cùng tăng hay ngược chiều), độ lớn cho mức độ chặt của quan hệ tuyến tính. Ma trận đối xứng nên số này in hai lần.',
+      cong_thuc: 'r = \\frac{S_{xy}}{\\sqrt{S_{xx}S_{yy}}}',
+      thay_so: `r = \\frac{${tx(m.Sxy, 3)}}{\\sqrt{${tx(m.Sxx, 3)}\\cdot ${tx(m.Syy, 3)}}} = ${tx(m.r, 4)}`,
+    },
+    sig: {
+      ten: 'Sig. (2-tailed)',
+      y_nghia: `${SIG_GT} H₀: ρ = 0 (hai biến không tương quan tuyến tính).`,
+      cong_thuc: 't = \\frac{r\\sqrt{n-2}}{\\sqrt{1-r^2}},\\ df = n - 2',
+      thay_so: `t = \\frac{${tx(m.r, 4)}\\sqrt{${m.n - 2}}}{\\sqrt{1 - ${tx(m.r, 4)}^2}} = ${tx(k.t, 3)},\\ p = ${tx(k.p, 4)}`,
+    },
+    n: { ten: 'N', y_nghia: 'Số cặp quan sát có đủ cả hai biến.' },
+  };
+  const khoi = (ten: string, laX: boolean) => [
+    { nhan: [ten, 'Pearson Correlation'], o: laX ? [{ gt: '1', id: 'r1' }, r] : [r, { gt: '1', id: 'r1' }] },
+    { nhan: ['', 'Sig. (2-tailed)'], o: laX ? [null, { gt: sigSpss(k.p), id: 'sig' }] : [{ gt: sigSpss(k.p), id: 'sig' }, null] },
+    { nhan: ['', 'N'], o: [{ gt: String(m.n), id: 'n' }, { gt: String(m.n), id: 'n' }] },
+  ];
+  const chu_thich = sao === '**' ? ['**. Correlation is significant at the 0.01 level (2-tailed).'] : sao === '*' ? ['*. Correlation is significant at the 0.05 level (2-tailed).'] : undefined;
+  return {
+    giai_thich: g,
+    bang: [{ tieu_de: 'Correlations', cot: [o.ten_x, o.ten_y], so_cot_nhan: 2, hang: [...khoi(o.ten_x, true), ...khoi(o.ten_y, false)], chu_thich }],
+  };
+}
+
+/** Linear Regression: Model Summary, ANOVA, Coefficients (một biến độc lập). */
+export function bangRegression(o: { ten_x: string; ten_y: string; x: number[]; y: number[] }): KetQuaSpss {
+  const m = hoiQuy(o.x, o.y);
+  const pred = `a. Predictors: (Constant), ${o.ten_x}`;
+  const g: Record<string, GiaiThich> = {
+    R: { ten: 'R', y_nghia: 'Hệ số tương quan bội giữa y và ŷ; với một biến độc lập, R = |r|.', thay_so: `R = |r| = ${tx(Math.abs(m.r), 4)}` },
+    r2: {
+      ten: 'R Square',
+      y_nghia: `Hệ số xác định: tỉ lệ biến thiên của ${o.ten_y} được mô hình giải thích. Ở đây mô hình giải thích ${fmt(m.r2 * 100, 1)}% biến thiên.`,
+      cong_thuc: 'R^2 = \\frac{SSR}{SST} = 1 - \\frac{SSE}{SST}',
+      thay_so: `R^2 = \\frac{${tx(m.SSR, 3)}}{${tx(m.SST, 3)}} = ${tx(m.r2, 4)}`,
+    },
+    r2hc: {
+      ten: 'Adjusted R Square',
+      y_nghia: 'R² hiệu chỉnh theo số biến độc lập k (ở đây k = 1); dùng khi so các mô hình có số biến khác nhau.',
+      cong_thuc: 'R^2_{hc} = 1 - (1 - R^2)\\frac{n-1}{n-k-1}',
+      thay_so: `1 - (1 - ${tx(m.r2, 4)})\\frac{${m.n - 1}}{${m.df}} = ${tx(m.r2hc, 4)}`,
+    },
+    s: {
+      ten: 'Std. Error of the Estimate',
+      y_nghia: 'Độ lệch chuẩn của phần dư: điểm thực tế lệch khỏi đường hồi quy trung bình khoảng chừng này.',
+      cong_thuc: 's = \\sqrt{MSE} = \\sqrt{\\frac{SSE}{n-2}}',
+      thay_so: `s = \\sqrt{\\frac{${tx(m.SSE, 3)}}{${m.df}}} = ${tx(m.s, 4)}`,
+    },
+    ssr: { ten: 'Sum of Squares – Regression (SSR)', y_nghia: 'Phần biến thiên được đường hồi quy giải thích.', cong_thuc: 'SSR = \\sum(\\hat y_i - \\bar y)^2 = b_1 S_{xy}', thay_so: `SSR = ${tx(m.b1, 4)}\\cdot ${tx(m.Sxy, 3)} = ${tx(m.SSR, 3)}` },
+    sse: { ten: 'Sum of Squares – Residual (SSE)', y_nghia: 'Phần biến thiên còn lại (tổng bình phương phần dư), đường bình phương nhỏ nhất làm số này bé nhất.', cong_thuc: 'SSE = \\sum(y_i - \\hat y_i)^2 = SST - SSR', thay_so: `SSE = ${tx(m.SST, 3)} - ${tx(m.SSR, 3)} = ${tx(m.SSE, 3)}` },
+    sst: { ten: 'Sum of Squares – Total (SST)', y_nghia: `Tổng biến thiên của ${o.ten_y} quanh trung bình.`, cong_thuc: 'SST = \\sum(y_i - \\bar y)^2 = S_{yy}', thay_so: `SST = ${tx(m.SST, 3)}` },
+    df: { ten: 'df', y_nghia: 'Regression: k = 1; Residual: n − 2; Total: n − 1.', thay_so: `1 + ${m.df} = ${m.n - 1}` },
+    ms: { ten: 'Mean Square', y_nghia: 'Tổng bình phương chia bậc tự do; MS Residual = MSE = s².', thay_so: `MSR = ${tx(m.SSR, 3)},\\ MSE = \\frac{${tx(m.SSE, 3)}}{${m.df}} = ${tx(m.mse, 3)}` },
+    F: { ten: 'F', y_nghia: 'Kiểm định mô hình có ý nghĩa (H₀: β₁ = 0). Với một biến độc lập, F = t² của hệ số góc.', cong_thuc: 'F = \\frac{MSR}{MSE}', thay_so: `F = \\frac{${tx(m.SSR, 3)}}{${tx(m.mse, 3)}} = ${tx(m.F, 3)} = ${tx(m.tB1, 3)}^2` },
+    sigF: { ten: 'Sig. (ANOVA)', y_nghia: `${SIG_GT} H₀: β₁ = 0 (mô hình không giải thích được ${o.ten_y}).`, thay_so: `P(F(1; ${m.df}) \\ge ${tx(m.F, 3)}) = ${tx(m.pF, 6)}` },
+    b0: { ten: 'B – (Constant)', y_nghia: `Hệ số chặn b₀: giá trị dự báo của ${o.ten_y} khi ${o.ten_x} = 0 (chỉ có nghĩa thực tế nếu 0 nằm trong miền dữ liệu).`, cong_thuc: 'b_0 = \\bar y - b_1\\bar x', thay_so: `b_0 = ${tx(m.ybar, 4)} - ${tx(m.b1, 4)}\\cdot ${tx(m.xbar, 4)} = ${tx(m.b0, 3)}` },
+    b1: { ten: `B – ${o.ten_x}`, y_nghia: `Hệ số góc b₁: khi ${o.ten_x} tăng 1 đơn vị, ${o.ten_y} trung bình thay đổi b₁ đơn vị.`, cong_thuc: 'b_1 = \\frac{S_{xy}}{S_{xx}}', thay_so: `b_1 = \\frac{${tx(m.Sxy, 3)}}{${tx(m.Sxx, 3)}} = ${tx(m.b1, 3)}` },
+    se0: { ten: 'Std. Error – (Constant)', y_nghia: 'Sai số chuẩn của b₀.', cong_thuc: 's_{b_0} = s\\sqrt{\\frac{1}{n} + \\frac{\\bar x^2}{S_{xx}}}', thay_so: `${tx(m.s, 4)}\\sqrt{\\frac{1}{${m.n}} + \\frac{${tx(m.xbar, 4)}^2}{${tx(m.Sxx, 3)}}} = ${tx(m.seB0, 3)}` },
+    se1: { ten: `Std. Error – ${o.ten_x}`, y_nghia: 'Sai số chuẩn của b₁.', cong_thuc: 's_{b_1} = \\frac{s}{\\sqrt{S_{xx}}}', thay_so: `\\frac{${tx(m.s, 4)}}{\\sqrt{${tx(m.Sxx, 3)}}} = ${tx(m.seB1, 3)}` },
+    beta: { ten: 'Standardized Coefficients Beta', y_nghia: 'Hệ số góc khi cả hai biến đã chuẩn hoá; với một biến độc lập, Beta = r.', cong_thuc: '\\beta = b_1\\frac{s_x}{s_y} = r', thay_so: `\\beta = ${tx(m.r, 3)}` },
+    t0: { ten: 't – (Constant)', y_nghia: 'Kiểm định H₀: β₀ = 0.', cong_thuc: 't = \\frac{b_0}{s_{b_0}}', thay_so: `t = \\frac{${tx(m.b0, 3)}}{${tx(m.seB0, 3)}} = ${tx(m.tB0, 3)}` },
+    t1: { ten: `t – ${o.ten_x}`, y_nghia: `Kiểm định H₀: β₁ = 0 (${o.ten_x} không ảnh hưởng tuyến tính tới ${o.ten_y}), df = n − 2.`, cong_thuc: 't = \\frac{b_1}{s_{b_1}}', thay_so: `t = \\frac{${tx(m.b1, 3)}}{${tx(m.seB1, 3)}} = ${tx(m.tB1, 3)}` },
+    sig0: { ten: 'Sig. – (Constant)', y_nghia: `${SIG_GT} Thường không quan tâm.`, thay_so: `p = ${tx(m.pB0, 6)}` },
+    sig1: { ten: `Sig. – ${o.ten_x}`, y_nghia: `${SIG_GT} Trùng Sig. của bảng ANOVA khi chỉ có một biến độc lập.`, thay_so: `2P(T \\ge ${tx(Math.abs(m.tB1), 3)}) = ${tx(m.pB1, 6)}` },
+  };
+  return {
+    giai_thich: g,
+    bang: [
+      {
+        tieu_de: 'Model Summary',
+        cot: ['R', 'R Square', 'Adjusted R Square', 'Std. Error of the Estimate'],
+        so_cot_nhan: 1,
+        hang: [{ nhan: ['1'], o: [{ gt: soSpss(Math.abs(m.r), 3) + 'ᵃ', id: 'R' }, { gt: soSpss(m.r2, 3), id: 'r2' }, { gt: soSpss(m.r2hc, 3), id: 'r2hc' }, { gt: soSpss(m.s, 5), id: 's' }] }],
+        chu_thich: [pred],
+      },
+      {
+        tieu_de: 'ANOVAᵃ',
+        cot: ['Sum of Squares', 'df', 'Mean Square', 'F', 'Sig.'],
+        so_cot_nhan: 2,
+        hang: [
+          { nhan: ['1', 'Regression'], o: [{ gt: soSpss(m.SSR, 3), id: 'ssr' }, { gt: '1', id: 'df' }, { gt: soSpss(m.SSR, 3), id: 'ms' }, { gt: soSpss(m.F, 3), id: 'F' }, { gt: sigSpss(m.pF) + 'ᵇ', id: 'sigF' }] },
+          { nhan: ['', 'Residual'], o: [{ gt: soSpss(m.SSE, 3), id: 'sse' }, { gt: String(m.df), id: 'df' }, { gt: soSpss(m.mse, 3), id: 'ms' }, null, null] },
+          { nhan: ['', 'Total'], o: [{ gt: soSpss(m.SST, 3), id: 'sst' }, { gt: String(m.n - 1), id: 'df' }, null, null, null] },
+        ],
+        chu_thich: [`a. Dependent Variable: ${o.ten_y}`, `b. Predictors: (Constant), ${o.ten_x}`],
+      },
+      {
+        tieu_de: 'Coefficientsᵃ',
+        phu_de: 'B, Std. Error: Unstandardized Coefficients; Beta: Standardized Coefficients',
+        cot: ['B', 'Std. Error', 'Beta', 't', 'Sig.'],
+        so_cot_nhan: 2,
+        hang: [
+          { nhan: ['1', '(Constant)'], o: [{ gt: soSpss(m.b0, 3), id: 'b0' }, { gt: soSpss(m.seB0, 3), id: 'se0' }, null, { gt: soSpss(m.tB0, 3), id: 't0' }, { gt: sigSpss(m.pB0), id: 'sig0' }] },
+          { nhan: ['', o.ten_x], o: [{ gt: soSpss(m.b1, 3), id: 'b1' }, { gt: soSpss(m.seB1, 3), id: 'se1' }, { gt: soSpss(m.r, 3), id: 'beta' }, { gt: soSpss(m.tB1, 3), id: 't1' }, { gt: sigSpss(m.pB1), id: 'sig1' }] },
+        ],
+        chu_thich: [`a. Dependent Variable: ${o.ten_y}`],
       },
     ],
   };
