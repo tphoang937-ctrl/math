@@ -32,7 +32,7 @@ Trong cả bài, $I$ là một **khoảng** (có thể là đoạn, nửa khoả
 Cho hàm $f$ xác định trên khoảng $I$. Hàm $F$ được gọi là một **nguyên hàm** của $f$ trên $I$ nếu $F$ khả vi trên $I$ và
 
 $$
-F'(x) = f(x) \quad \text{với mọi } x \in I .
+F'(x) = f(x), \quad \forall x \in I .
 $$
 
 </DinhNghia>
@@ -90,8 +90,8 @@ Mọi hàm **liên tục** trên khoảng $I$ đều có nguyên hàm trên $I$.
 
 Định lý này được chứng minh ở bài <LienKetBai id="giai-tich-1/tich-phan/dinh-ly-co-ban">Định lý cơ bản của giải tích</LienKetBai>: nguyên hàm là $F(x) = \int_a^x f(t)\,dt$. Hai lưu ý:
 
-- Liên tục là điều kiện **đủ**, không cần. Hàm $F(x) = x^2\sin\frac1x$ ($x \ne 0$), $F(0) = 0$ khả vi trên $\mathbb{R}$, nên $F'$ có nguyên hàm, dù $F'(x) = 2x\sin\frac1x - \cos\frac1x$ gián đoạn tại $0$.
-- Có nguyên hàm không có nghĩa là nguyên hàm viết được bằng **hàm sơ cấp**. Các hàm $e^{-x^2}$, $\frac{\sin x}{x}$, $\frac{1}{\ln x}$ liên tục (trên miền của chúng) nên có nguyên hàm, nhưng người ta đã chứng minh các nguyên hàm này không sơ cấp. Nguyên hàm của $e^{-x^2/2}$ chính là hàm phân phối của phân phối chuẩn, thứ phải tra bảng hoặc tính số trong thống kê.
+- Liên tục là điều kiện **đủ**, không phải điều kiện cần. Hàm $F(x) = x^2\sin\frac1x$ ($x \ne 0$), $F(0) = 0$ khả vi trên $\mathbb{R}$, nên $F'$ có nguyên hàm, dù $F'(x) = 2x\sin\frac1x - \cos\frac1x$ gián đoạn tại $0$.
+- Có nguyên hàm không có nghĩa là nguyên hàm viết được bằng **hàm sơ cấp**. Các hàm $e^{-x^2}$, $\frac{\sin x}{x}$, $\frac{1}{\ln x}$ liên tục (trên miền của chúng) nên có nguyên hàm, nhưng người ta đã chứng minh các nguyên hàm này không sơ cấp. Hàm phân phối $\Phi$ của phân phối chuẩn tắc là một nguyên hàm của $\frac{1}{\sqrt{2\pi}}e^{-x^2/2}$, thứ phải tra bảng hoặc tính số trong thống kê.
 
 <TinhChat tieu_de="của tích phân bất định">
 
@@ -210,7 +210,7 @@ Tìm hàm $F$ trên $\mathbb{R}$ thoả $F'(x) = 2x + \cos x$ và $F(0) = 1$.
 
 **Lời giải.** Mọi nguyên hàm có dạng $F(x) = x^2 + \sin x + C$ (định lý về hai nguyên hàm, vì $\mathbb{R}$ là một khoảng). Điều kiện $F(0) = 0 + 0 + C = 1$ cho $C = 1$. Vậy $F(x) = x^2 + \sin x + 1$, và đây là hàm **duy nhất** thoả cả hai điều kiện.
 
-Cùng ý tưởng đó: trong xác suất, hàm phân phối $F$ của một biến ngẫu nhiên là một nguyên hàm của hàm mật độ, và điều kiện $F(x) \to 0$ khi $x \to -\infty$ chọn ra đúng một hằng số.
+Cùng ý tưởng đó: trong xác suất, hàm phân phối $F$ của một biến ngẫu nhiên là một nguyên hàm của hàm mật độ (khi hàm mật độ liên tục), và điều kiện $F(x) \to 0$ khi $x \to -\infty$ chọn ra đúng một hằng số.
 
 </ViDu>
 
@@ -228,7 +228,7 @@ $\displaystyle\int (4x^3 - 2x + 5)\,dx$ bằng:
 
 **Bước 2.** Dùng $\int x^\alpha dx = \frac{x^{\alpha+1}}{\alpha+1} + C$: $4\cdot\frac{x^4}{4} - 2\cdot\frac{x^2}{2} + 5x + C = x^4 - x^2 + 5x + C$.
 
-**Kiểm tra.** $(x^4 - x^2 + 5x)' = 4x^3 - 2x + 5$. Phương án đầu là đạo hàm, không phải nguyên hàm.
+**Kiểm tra.** $(x^4 - x^2 + 5x)' = 4x^3 - 2x + 5$. Phương án A là đạo hàm, không phải nguyên hàm.
 
 </LoiGiai>
 
@@ -298,7 +298,7 @@ Trên $\mathbb{R}\setminus\{0\}$ xét $G(x) = \ln|x| + 1$ khi $x < 0$ và $G(x) 
 
 **Bước 2.** Vậy $G'(x) = \dfrac1x$ tại mọi điểm của $\mathbb{R}\setminus\{0\}$: $G$ là nguyên hàm.
 
-**Bước 3.** Định lý "hai nguyên hàm sai khác một hằng số" chỉ áp dụng trên **một khoảng**. Miền ở đây gồm hai khoảng, nên mỗi khoảng có hằng số riêng ($1$ và $-2$). Phương án đầu áp dụng sai định lý.
+**Bước 3.** Định lý "hai nguyên hàm sai khác một hằng số" chỉ áp dụng trên **một khoảng**. Miền ở đây gồm hai khoảng, nên mỗi khoảng có hằng số riêng ($1$ và $-2$). Phương án A áp dụng sai định lý.
 
 </LoiGiai>
 
@@ -426,7 +426,7 @@ Chứng minh hàm dấu $\operatorname{sgn} x$ ($= 1$ nếu $x > 0$, $= 0$ nếu
 
 <SaiLam tieu_de="quên hằng số C">
 
-$\int 2x\,dx = x^2$ là thiếu: kết quả là cả họ $x^2 + C$. Quên $C$ sẽ sai ngay khi có điều kiện ban đầu (ví dụ 5, bài tập 9).
+$\int 2x\,dx = x^2$ là thiếu: kết quả là cả họ $x^2 + C$. Quên $C$ sẽ sai ngay khi có điều kiện ban đầu (như ở ví dụ và bài tập tìm nguyên hàm thoả điều kiện ban đầu).
 
 </SaiLam>
 

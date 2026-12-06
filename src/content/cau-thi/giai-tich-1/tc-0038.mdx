@@ -7,22 +7,22 @@ thu_tu: 5
 nguon_noi_bo: giai-tich-1-de-ck-2023-2024
 ---
 
-Tính tích phân $\displaystyle I_1 = \int_0^{\sqrt3} \frac{(\arctan x - 1)^3}{x^2 + 1}\,dx$.
+Tính tích phân $\displaystyle I = \int_0^{\sqrt3} \frac{(\arctan x - 1)^3}{x^2 + 1}\,dx$.
 
 <LoiGiai>
 
 **Bước 1 (đổi biến, đổi cận).** Đặt $u = \arctan x - 1$, $du = \dfrac{dx}{1 + x^2}$. Khi $x = 0$: $u = -1$; khi $x = \sqrt3$: $u = \dfrac\pi3 - 1$.
 
 $$
-I_1 = \int_{-1}^{\pi/3 - 1} u^3\,du .
+I = \int_{-1}^{\pi/3 - 1} u^3\,du .
 $$
 
 **Bước 2 (Newton–Leibniz).**
 
 $$
-I_1 = \frac{u^4}{4}\Big|_{-1}^{\pi/3 - 1} = \frac{\left(\frac\pi3 - 1\right)^4 - 1}{4} .
+I = \frac{u^4}{4}\Big|_{-1}^{\pi/3 - 1} = \frac{\left(\frac\pi3 - 1\right)^4 - 1}{4} .
 $$
 
-**Kiểm tra số.** $\frac\pi3 - 1 \approx 0{,}0472$ nên $\left(\frac\pi3 - 1\right)^4 \approx 5\cdot10^{-6}$ và $I_1 \approx -0{,}24999$. Dấu âm hợp lý: trên $[0; \sqrt3]$ có $\arctan x \le \frac\pi3 < 1$ nên hàm dưới dấu tích phân âm.
+**Kiểm tra số.** $\frac\pi3 - 1 \approx 0{,}0472$ nên $\left(\frac\pi3 - 1\right)^4 \approx 5\cdot10^{-6}$ và $I \approx -0{,}24999$. Dấu âm hợp lý: $\arctan x < 1$ khi $x < \tan 1 \approx 1{,}557$, nên hàm dưới dấu tích phân âm trên gần hết đoạn $[0; \sqrt3]$; trên $[\tan 1; \sqrt3]$ nó dương nhưng không quá $\left(\frac\pi3 - 1\right)^3 \approx 10^{-4}$.
 
 </LoiGiai>

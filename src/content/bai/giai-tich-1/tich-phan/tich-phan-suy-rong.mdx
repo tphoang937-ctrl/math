@@ -18,7 +18,7 @@ Tích phân Riemann chỉ được định nghĩa cho hàm **bị chặn** trên
 
 Cách làm chung: tính tích phân trên phần "an toàn" $[a; b]$ hoặc $[\varepsilon; 1]$, rồi cho $b \to +\infty$ hoặc $\varepsilon \to 0^+$. Nếu giá trị ổn định về một số hữu hạn, ta nói tích phân **hội tụ**; nếu không, **phân kỳ**. Điều thú vị là diện tích của một miền **không bị chặn** vẫn có thể hữu hạn: chỉ cần đồ thị tiến về $0$ (hoặc vọt lên) **đủ nhanh**. Tích phân $\int dx/x^p$ là thước đo "đủ nhanh" đó.
 
-Trong xác suất, gần như mọi tích phân đều là tích phân suy rộng: điều kiện $\int_{-\infty}^{+\infty}f(x)\,dx = 1$ của hàm mật độ, kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x f(x)\,dx$, hàm Gamma trong phân phối Gamma và chi bình phương. Có những phân phối mà kỳ vọng **không tồn tại** vì tích phân phân kỳ (ví dụ 6).
+Trong xác suất, gần như mọi tích phân đều là tích phân suy rộng: điều kiện $\int_{-\infty}^{+\infty}f(x)\,dx = 1$ của hàm mật độ, kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x f(x)\,dx$, hàm Gamma trong phân phối Gamma và chi bình phương. Có những phân phối mà kỳ vọng **không tồn tại** vì tích phân phân kỳ (ví dụ về phân phối Cauchy).
 
 ## Minh hoạ tương tác
 
@@ -46,8 +46,10 @@ Nếu $G$ là một nguyên hàm của $f$ liên tục trên $[a; +\infty)$, th�
 
 <DinhLy tieu_de="tích phân mẫu loại 1">
 
+Tích phân $\displaystyle\int_1^{+\infty}\frac{dx}{x^p}$ hội tụ khi và chỉ khi $p > 1$, và khi đó
+
 $$
-\int_1^{+\infty}\frac{dx}{x^p}\ \text{ hội tụ} \iff p > 1, \qquad\text{và khi đó}\quad \int_1^{+\infty}\frac{dx}{x^p} = \frac{1}{p - 1} .
+\int_1^{+\infty}\frac{dx}{x^p} = \frac{1}{p - 1} .
 $$
 
 </DinhLy>
@@ -72,8 +74,10 @@ tồn tại hữu hạn, tích phân **hội tụ**; ngược lại **phân kỳ
 
 <DinhLy tieu_de="tích phân mẫu loại 2">
 
+Tích phân $\displaystyle\int_0^1\frac{dx}{x^p}$ hội tụ khi và chỉ khi $p < 1$, và khi đó
+
 $$
-\int_0^1\frac{dx}{x^p}\ \text{ hội tụ} \iff p < 1, \qquad\text{và khi đó}\quad \int_0^1\frac{dx}{x^p} = \frac{1}{1 - p} .
+\int_0^1\frac{dx}{x^p} = \frac{1}{1 - p} .
 $$
 
 Tổng quát hơn, $\displaystyle\int_a^b\frac{dx}{(x - a)^p}$ và $\displaystyle\int_a^b\frac{dx}{(b - x)^p}$ hội tụ khi và chỉ khi $p < 1$.
@@ -129,7 +133,7 @@ Nếu $\int_a^{+\infty}|f(x)|\,dx$ hội tụ thì $\int_a^{+\infty}f(x)\,dx$ h�
 
 **Chứng minh.** $0 \le f + |f| \le 2|f|$, nên theo tiêu chuẩn so sánh $\int_a^{+\infty}(f + |f|)$ hội tụ. Khi đó $f = (f + |f|) - |f|$ là hiệu của hai hàm có tích phân hội tụ, nên $\int_a^{+\infty}f$ hội tụ (giới hạn của hiệu). Bất đẳng thức có được bằng cách qua giới hạn trong $\left|\int_a^b f\right| \le \int_a^b|f|$. $\square$
 
-Các tiêu chuẩn so sánh chỉ dùng cho hàm **không âm**. Với hàm đổi dấu, trước hết xét $|f|$; nếu $\int|f|$ phân kỳ thì phải lập luận khác (bài tập 14 với $\frac{\sin x}{x}$).
+Các tiêu chuẩn so sánh chỉ dùng cho hàm **không âm**. Với hàm đổi dấu, trước hết xét $|f|$; nếu $\int|f|$ phân kỳ thì phải lập luận khác (xem bài tập cuối với $\frac{\sin x}{x}$).
 
 ## Ví dụ
 
@@ -191,7 +195,7 @@ Xét $\displaystyle\int_{-1}^{1}\frac{dx}{\sqrt[3]{x}}$ và $\displaystyle\int_{
 
 <ViDu tieu_de="phân phối Cauchy không có kỳ vọng">
 
-Hàm $p(x) = \dfrac{1}{\pi(1 + x^2)}$ là một hàm mật độ (theo ví dụ 2, $\int_{-\infty}^{+\infty}p = 1$). Kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x\,p(x)\,dx$ có tồn tại không?
+Hàm $p(x) = \dfrac{1}{\pi(1 + x^2)}$ là một hàm mật độ (theo ví dụ tính $\int_{-\infty}^{+\infty}\frac{dx}{1 + x^2} = \pi$, ta có $\int_{-\infty}^{+\infty}p = 1$). Kỳ vọng $E(X) = \int_{-\infty}^{+\infty}x\,p(x)\,dx$ có tồn tại không?
 
 **Lời giải.** Xét nửa phải: $\dfrac{x}{\pi(1 + x^2)} \sim \dfrac{1}{\pi x}$ khi $x \to +\infty$, nên $\int_0^{+\infty}\frac{x\,dx}{\pi(1 + x^2)}$ phân kỳ (trực tiếp: $\frac{1}{2\pi}\ln(1 + b^2) \to +\infty$). Vậy $E(X)$ **không tồn tại**, dù đồ thị đối xứng qua $0$.
 
@@ -373,7 +377,7 @@ Tính $\displaystyle\int_0^{+\infty}x^2e^{-x}\,dx$.
 
 <LoiGiai>
 
-**Bước 1.** Theo bài Phương pháp tính tích phân (bài tập 6), $\int x^2e^{-x}\,dx = -(x^2 + 2x + 2)e^{-x} + C$.
+**Bước 1.** Theo bài tập tính $\int x^2e^{-x}\,dx$ của bài Phương pháp tính tích phân, $\int x^2e^{-x}\,dx = -(x^2 + 2x + 2)e^{-x} + C$.
 
 **Bước 2.** $\displaystyle\int_0^b x^2e^{-x}\,dx = 2 - (b^2 + 2b + 2)e^{-b}$.
 
@@ -423,7 +427,7 @@ $$
 
 Khi $\varepsilon \to 0^+$, $b \to +\infty$: $\varepsilon^se^{-\varepsilon} \to 0$ (vì $s > 0$), $b^se^{-b} \to 0$. Do đó $\Gamma(s + 1) = s\,\Gamma(s)$.
 
-**Bước 5.** $\Gamma(1) = \int_0^{+\infty}e^{-x}\,dx = 1$. Quy nạp: $\Gamma(n + 1) = n\,\Gamma(n) = n\cdot(n - 1)! = n!$. (Kiểm tra: ví dụ 1 và bài tập 11 cho $\Gamma(2) = 1$, $\Gamma(3) = 2$.)
+**Bước 5.** $\Gamma(1) = \int_0^{+\infty}e^{-x}\,dx = 1$. Quy nạp: $\Gamma(n + 1) = n\,\Gamma(n) = n\cdot(n - 1)! = n!$. (Kiểm tra: ví dụ về hàm mũ và bài tập tính $\int_0^{+\infty}x^2e^{-x}\,dx$ cho $\Gamma(2) = 1$, $\Gamma(3) = 2$.)
 
 </LoiGiai>
 
@@ -489,6 +493,6 @@ $\frac1x \to 0$ khi $x \to +\infty$ nhưng $\int_1^{+\infty}\frac{dx}{x}$ phân 
 
 <SaiLam tieu_de="dùng tiêu chuẩn so sánh cho hàm đổi dấu">
 
-So sánh $\frac{\sin x}{x}$ với $\frac1x$ để kết luận phân kỳ là sai: tiêu chuẩn so sánh chỉ áp dụng cho hàm không âm. Với hàm đổi dấu, xét hội tụ tuyệt đối trước; nếu $\int|f|$ phân kỳ, cần lập luận riêng (bài tập 14).
+So sánh $\frac{\sin x}{x}$ với $\frac1x$ để kết luận phân kỳ là sai: tiêu chuẩn so sánh chỉ áp dụng cho hàm không âm. Với hàm đổi dấu, xét hội tụ tuyệt đối trước; nếu $\int|f|$ phân kỳ, cần lập luận riêng (xem bài tập cuối với $\frac{\sin x}{x}$).
 
 </SaiLam>
