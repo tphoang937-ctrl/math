@@ -62,7 +62,7 @@ export default function KhongGianNghiem3D({ A: A0 = [[1, -2, 1]], tieuDe }: Khon
           <div class="dstt-toa-do">
             {A.map((h, i) => (
               <fieldset key={i} class={`tt-${TONE[i]}`}>
-                <legend>Phương trình {i + 1}</legend>
+                <legend>Phương trình {i + 1}: hệ số của x, y, z</legend>
                 {(['x', 'y', 'z'] as const).map((an, j) => (
                   <NumberInput key={an} label={`PT ${i + 1}, hệ số của ${an}`} value={h[j]} step={1} onChange={(x) => sua(i, j, x)} />
                 ))}

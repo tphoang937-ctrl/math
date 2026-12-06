@@ -28,6 +28,11 @@ describe('tập con của R² (logic)', () => {
 });
 
 describe('KiemTraKhongGianCon', () => {
+  it('ghi nhãn u, v, u + v, k·u trên hình', () => {
+    const { container } = render(<KiemTraKhongGianCon tap="duong-qua-goc" />);
+    const nhan = [...container.querySelectorAll('svg .tt-label')].map((e) => e.textContent);
+    expect(nhan).toEqual(expect.arrayContaining(['u', 'v', 'u + v', 'k·u']));
+  });
   it('đường thẳng qua gốc: cả ba điều kiện đều thoả', () => {
     const { container } = render(<KiemTraKhongGianCon tap="duong-qua-goc" />);
     expect(container.querySelector('[data-ket-luan]')?.getAttribute('data-ket-luan')).toBe('la');

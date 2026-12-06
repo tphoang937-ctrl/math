@@ -104,3 +104,12 @@ describe('viết tổ hợp tuyến tính dạng LaTeX', () => {
     expect(toHopTex([ps(0), ps(0)], ['a', 'b'])).toBe('0');
   });
 });
+
+describe('quy bộ hệ số về số nguyên', () => {
+  it('nhân bội chung nhỏ nhất của mẫu, chia ước chung lớn nhất của tử', async () => {
+    const { heSoNguyen } = await import('../../../src/components/tuong-tac/dai-so-tuyen-tinh/lib/khong-gian');
+    expect(so(heSoNguyen([ps(-1, 2), ps(-1, 2), ps(1)]))).toEqual([-1, -1, 2]);
+    expect(so(heSoNguyen([ps(2, 3), ps(4, 9), ps(0)]))).toEqual([3, 2, 0]);
+    expect(so(heSoNguyen([ps(4), ps(-6)]))).toEqual([2, -3]);
+  });
+});

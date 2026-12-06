@@ -36,3 +36,4 @@
 .dstt-toa-do legend { font-weight: 700; color: var(--c); padding: 0 4px; }
 .dstt-toa-do .tt-number span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 .dstt-toa-do .tt-number input { width: 3.6em; }
+.tt-controls .dstt-toa-do { grid-column: 1 / -1; }

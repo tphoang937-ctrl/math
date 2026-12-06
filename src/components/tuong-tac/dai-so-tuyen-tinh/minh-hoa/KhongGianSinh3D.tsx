@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { Demo, NumberInput, Select, Tex } from '../../core';
 import { ps } from '../lib/phan-so';
-import { coSoTuHe, hangHe, quanHePhuThuoc, toHopTex } from '../lib/khong-gian';
+import { coSoTuHe, hangHe, heSoNguyen, quanHePhuThuoc, toHopTex } from '../lib/khong-gian';
 import { toNumber } from '../lib/phan-so';
 import { chiSo } from './chung/chu';
 import Khung3D, { type Tone } from './chung/Khung3D';
@@ -47,7 +47,8 @@ export default function KhongGianSinh3D({ he: he0 = MAU['dong-phang']!, tieuDe }
 
   const P = he.map((v) => v.map((x) => ps(x)));
   const r = hangHe(P);
-  const quanHe = quanHePhuThuoc(P);
+  const qh = quanHePhuThuoc(P);
+  const quanHe = qh && heSoNguyen(qh);
   const coSo = coSoTuHe(P).chiSo;
   const cs = coSo.map((i) => he[i]!);
   const loai =
@@ -92,7 +93,7 @@ export default function KhongGianSinh3D({ he: he0 = MAU['dong-phang']!, tieuDe }
           <div class="dstt-toa-do">
             {he.map((v, i) => (
               <fieldset key={i} class={`tt-${TONE[i]}`}>
-                <legend>{ten[i]}</legend>
+                <legend>{ten[i]} = (x; y; z)</legend>
                 {(['x', 'y', 'z'] as const).map((tr, j) => (
                   <NumberInput key={tr} label={`${ten[i]}, toạ độ ${tr}`} value={v[j]} step={1} onChange={(x) => sua(i, j, x)} />
                 ))}

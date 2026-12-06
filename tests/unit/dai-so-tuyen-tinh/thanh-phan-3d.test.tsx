@@ -46,6 +46,10 @@ describe('KhongGianSinh3D', () => {
     expect(container.querySelector('[data-quan-he]')?.getAttribute('data-quan-he')).toBe('-1,-1,1');
     expect(container.querySelectorAll('[data-mat-phang]')).toHaveLength(1);
   });
+  it('quan hệ phụ thuộc được quy về hệ số nguyên', () => {
+    const { container } = render(<KhongGianSinh3D he={[[2, 0, 1], [0, 2, 1], [1, 1, 1]]} />);
+    expect(container.querySelector('[data-quan-he]')?.getAttribute('data-quan-he')).toBe('-1,-1,2');
+  });
   it('hai vectơ cùng phương: span là đường thẳng', () => {
     const { container } = render(<KhongGianSinh3D he={[[1, 2, 3], [-2, -4, -6]]} />);
     expect(hang(container)).toBe('1');
