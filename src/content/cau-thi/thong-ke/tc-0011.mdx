@@ -1,0 +1,56 @@
+---
+bai: [thong-ke/kiem-dinh/kiem-dinh-trung-binh, thong-ke/tong-hop-spss/chon-phep-kiem-dinh]
+muc: van-dung
+bo_de: bo-001
+thu_tu: 3
+diem: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: thong-ke-de-tkud-ck-2024-2025
+---
+
+Tại một siêu thị, người ta thống kê về thời gian chờ tới lượt tính tiền (đơn vị: giây) của một số lượt khách hàng vào hai ngày cuối tuần. Dưới đây là các bảng kết quả nhận được khi phân tích số liệu bằng công cụ One-Sample T Test trên SPSS:
+
+**One-Sample Statistics**
+
+| | N | Mean | Std. Deviation | Std. Error Mean |
+|---|---:|---:|---:|---:|
+| Thời gian chờ | 100 | 46.10 | 22.060 | 2.206 |
+
+**One-Sample Test** (Test Value = 40)
+
+| | t | df | Sig. (2-tailed) | Mean Difference | 95% CI of the Difference – Lower | Upper |
+|---|---:|---:|---:|---:|---:|---:|
+| Thời gian chờ | 2.765 | 99 | .007 | 6.100 | 1.72 | 10.48 |
+
+a. Hãy giải thích thông tin của các số liệu trong hai bảng kết quả trên.
+
+b. Hãy chỉ ra nguồn gốc của các số liệu trong hai bảng kết quả (chỉ áp dụng đối với các số liệu có đủ thông tin).
+
+c. Người quản lý bộ phận tính tiền báo cáo rằng thời gian chờ trung bình của một lượt khách hàng là 40 giây. Với mức ý nghĩa 5%, số liệu trong báo cáo này có đáng tin không?
+
+<LoiGiai>
+
+**a. Giải thích.**
+
+- Bảng 1: mẫu $n = 100$ lượt khách; thời gian chờ trung bình $\bar x = 46{,}10$ giây; độ lệch chuẩn mẫu $s = 22{,}060$ giây; sai số chuẩn của trung bình $2{,}206$ giây.
+- Bảng 2: kiểm định trung bình với giá trị $\mu_0 = 40$ (Test Value). Thống kê $t = 2{,}765$ với $\mathrm{df} = 99$; p-value hai phía $0{,}007$; chênh lệch $\bar x - \mu_0 = 6{,}100$ giây; khoảng tin cậy 95% cho chênh lệch $\mu - 40$ là $[1{,}72;\ 10{,}48]$ giây.
+
+**b. Nguồn gốc số liệu.**
+
+- Std. Error Mean $= \dfrac{s}{\sqrt n} = \dfrac{22{,}060}{\sqrt{100}} = 2{,}206$.
+- Mean Difference $= 46{,}10 - 40 = 6{,}100$.
+- $t = \dfrac{\bar x - \mu_0}{s/\sqrt n} = \dfrac{6{,}100}{2{,}206} = 2{,}765$; $\mathrm{df} = n - 1 = 99$.
+- Sig. (2-tailed) $= 2P(T_{99} \ge 2{,}765) \approx 0{,}0068 \approx 0{,}007$ (cần bảng hoặc phần mềm).
+- Khoảng tin cậy: $6{,}100 \pm t_{0{,}025;\,99}\cdot 2{,}206 = 6{,}100 \pm 1{,}984\cdot 2{,}206 = 6{,}100 \pm 4{,}377$, tức $[1{,}72;\ 10{,}48]$. Cộng thêm 40 được khoảng tin cậy cho $\mu$: $[41{,}72;\ 50{,}48]$ giây.
+
+**c. Kiểm định.**
+
+**Bước 1 – giả thuyết.** $H_0: \mu = 40$ (báo cáo đúng); $H_1: \mu \ne 40$.
+
+**Bước 2 – điều kiện.** $n = 100$ lớn, nhờ định lý giới hạn trung tâm dùng được kiểm định $t$ dù không biết phân phối của thời gian chờ.
+
+**Bước 3 – so sánh.** Sig. $= 0{,}007 < 0{,}05$ (hoặc $\lvert t\rvert = 2{,}765 > 1{,}984$; hoặc khoảng tin cậy của chênh lệch không chứa 0).
+
+**Bước 4 – kết luận.** Bác bỏ $H_0$: với mức ý nghĩa 5%, số liệu 40 giây trong báo cáo không đáng tin. Vì Mean Difference dương và cả khoảng tin cậy nằm trên 0, thời gian chờ trung bình thực tế dài hơn 40 giây (khoảng 41,7 đến 50,5 giây).
+
+</LoiGiai>
