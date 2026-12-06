@@ -1,0 +1,48 @@
+---
+de_thi: cau-truc-roi-rac/ck-2025-2026-hk2-02
+so_cau: 1
+y: b
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/tap-hop]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+---
+
+Cho $A, B$ là hai tập hợp. Chứng minh rằng:
+
+$$
+(A \cup B) \setminus (A \cap B) = (A \setminus B) \cup (B \setminus A).
+$$
+
+<LoiGiai>
+
+**Cách 1: biến đổi bằng các luật.** Dùng $X \setminus Y = X \cap \overline{Y}$ (phần bù lấy trong một tập vũ trụ chứa $A, B$):
+
+$$
+\begin{aligned}
+(A \cup B) \setminus (A \cap B) &= (A \cup B) \cap \overline{A \cap B} = (A \cup B) \cap (\overline{A} \cup \overline{B}) && \text{(De Morgan)} \\
+&= \big(A \cap (\overline{A} \cup \overline{B})\big) \cup \big(B \cap (\overline{A} \cup \overline{B})\big) && \text{(phân phối)} \\
+&= (A \cap \overline{A}) \cup (A \cap \overline{B}) \cup (B \cap \overline{A}) \cup (B \cap \overline{B}) && \text{(phân phối)} \\
+&= \varnothing \cup (A \cap \overline{B}) \cup (B \cap \overline{A}) \cup \varnothing \\
+&= (A \setminus B) \cup (B \setminus A).
+\end{aligned}
+$$
+
+**Cách 2: hai bao hàm.**
+
+($\subseteq$) Lấy $x \in (A \cup B) \setminus (A \cap B)$: $x$ thuộc ít nhất một trong $A, B$ nhưng không thuộc cả hai. Nếu $x \in A$ thì $x \notin B$, nên $x \in A \setminus B$; nếu $x \in B$ thì $x \notin A$, nên $x \in B \setminus A$.
+
+($\supseteq$) Nếu $x \in A \setminus B$ thì $x \in A \subseteq A \cup B$ và $x \notin B$ nên $x \notin A \cap B$; trường hợp $x \in B \setminus A$ tương tự. Vậy $x \in (A \cup B) \setminus (A \cap B)$.
+
+**Kiểm tra bằng bảng thuộc tính** (1: thuộc, 0: không thuộc):
+
+| $x \in A$ | $x \in B$ | vế trái | vế phải |
+|:-:|:-:|:-:|:-:|
+| 1 | 1 | 0 | 0 |
+| 1 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 1 |
+| 0 | 0 | 0 | 0 |
+
+Hai cột trùng nhau. Cả hai vế đều là hiệu đối xứng $A \,\Delta\, B$.
+
+</LoiGiai>

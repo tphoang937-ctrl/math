@@ -1,0 +1,485 @@
+---
+mo_ta: Tập hợp, tập con, tập rỗng, tập luỹ thừa; các phép hợp, giao, hiệu, phần bù, hiệu đối xứng và các luật của chúng; tích Descartes; họ tập hợp; cách chứng minh một đẳng thức tập hợp.
+thoi_luong: 75
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3
+    vi_tri: "Chương 3, phần Lý thuyết tập hợp (khái niệm, tập con, các phép toán, tính chất, tích Descartes)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 2, mục Tập hợp và Các phép toán tập hợp"
+cap_nhat: 2026-12-06
+---
+
+import VennTuongTac from '../../../../components/tuong-tac/cau-truc-roi-rac/VennTuongTac.astro';
+
+## Trực giác
+
+Tập hợp là cách nói gọn "những thứ ta đang quan tâm" mà không cần để ý tới thứ tự hay số lần lặp:
+tập các sinh viên của một lớp, tập các số nguyên tố nhỏ hơn 20, tập các khách hàng đã mua hàng tháng này.
+Câu hỏi duy nhất với một tập hợp là: **một đối tượng có thuộc nó hay không**.
+
+Các phép toán tập hợp chỉ là các phép toán logic khoác áo mới.
+"$x$ thuộc $A \cup B$" nghĩa là "$x \in A$ **hoặc** $x \in B$"; "$x$ thuộc $A \cap B$" nghĩa là "$x \in A$ **và** $x \in B$";
+"$x$ thuộc phần bù của $A$" nghĩa là "**không** $x \in A$".
+Vì vậy mọi luật logic ở chương trước (De Morgan, phân phối, hấp thụ…) đều có bản sao cho tập hợp, và cách chứng minh cũng giống hệt.
+
+Trong lập trình, bạn gặp điều này hằng ngày: `WHERE a OR b` trong SQL là hợp hai tập bản ghi, `set1 & set2` trong Python là giao.
+Biểu đồ Venn giúp nhìn thấy tất cả: với ba tập $A, B, C$ có đúng $8$ vùng, mỗi biểu thức tập hợp tô một số vùng,
+và **hai biểu thức bằng nhau khi và chỉ khi chúng tô cùng những vùng đó**.
+
+## Minh hoạ tương tác
+
+Gõ một biểu thức tập hợp (hoặc bấm gợi ý) và xem những vùng được tô. Rê chuột lên một vùng để đọc tên vùng, ví dụ $A \cap \overline{B} \cap C$.
+Thử gõ `A ∪ B` rồi `A ∩ B`, `A \ B`, `A Δ B`, `(A ∪ B)'` để thấy mỗi phép toán tô những vùng nào.
+
+<VennTuongTac bieu_thuc="(A ∪ B) \ C" goi_y={['A ∪ B', 'A ∩ B', 'A \\ B', 'A Δ B', "(A ∪ B)'", "A' ∩ B'", 'A ∩ (B ∪ C)', '(A ∩ B) ∪ (A ∩ C)']} />
+
+Ở minh hoạ thứ hai, hai biểu thức được vẽ cạnh nhau. Sửa một trong hai biểu thức để xem chúng có bằng nhau không;
+nếu không, máy chỉ ra vùng làm chúng khác nhau (một vùng như vậy cho ta phản ví dụ). Thử thay vế phải bằng `(A \ B) ∩ (A \ C)` để thấy một "luật" sai.
+
+<VennTuongTac tieu_de="Kiểm tra một đẳng thức tập hợp" bieu_thuc="A \ (B ∩ C)" so_sanh="(A \ B) ∪ (A \ C)" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="tập hợp, phần tử, cách mô tả">
+
+**Tập hợp** là một khái niệm cơ bản, không định nghĩa qua khái niệm khác. Viết $x \in A$ nếu $x$ là **phần tử** của $A$, và $x \notin A$ nếu ngược lại.
+Hai cách mô tả một tập:
+
+- **liệt kê**: $A = \{1, 2, 3, 4\}$ (thứ tự và việc lặp lại không quan trọng: $\{1, 2, 2\} = \{2, 1\}$);
+- **nêu tính chất đặc trưng**: $A = \{x \in \mathbb{N} \mid 1 \le x \le 4\}$.
+
+Số phần tử của tập hữu hạn $A$ là **lực lượng** của $A$, ký hiệu $|A|$.
+**Tập rỗng** $\varnothing$ là tập không có phần tử nào. Khi làm việc trong một phạm vi cố định, ta gọi tập chứa mọi đối tượng đang xét là **tập vũ trụ** $U$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="tập con, tập bằng nhau, tập luỹ thừa">
+
+- $A \subseteq B$ ($A$ là **tập con** của $B$) nếu $\forall x\,(x \in A \to x \in B)$.
+- $A = B$ nếu $A \subseteq B$ và $B \subseteq A$, tức hai tập có cùng các phần tử.
+- $A \subsetneq B$ (**tập con thực sự**) nếu $A \subseteq B$ và $A \ne B$.
+- **Tập luỹ thừa** (tập các tập con) của $A$: $\mathcal{P}(A) = \{X \mid X \subseteq A\}$. Nếu $|A| = n$ thì $|\mathcal{P}(A)| = 2^n$.
+
+Với mọi tập $A$: $\varnothing \subseteq A$ và $A \subseteq A$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="các phép toán tập hợp">
+
+Cho $A, B$ là các tập con của tập vũ trụ $U$.
+
+| Phép toán | Ký hiệu | Định nghĩa | Phép logic tương ứng |
+|---|:-:|---|:-:|
+| Hợp | $A \cup B$ | $\{x \mid x \in A \lor x \in B\}$ | $\lor$ |
+| Giao | $A \cap B$ | $\{x \mid x \in A \land x \in B\}$ | $\land$ |
+| Hiệu | $A \setminus B$ | $\{x \mid x \in A \land x \notin B\}$ | $p \land \neg q$ |
+| Phần bù | $\overline{A}$ (hoặc $A'$, $A^c$) | $U \setminus A = \{x \in U \mid x \notin A\}$ | $\neg$ |
+| Hiệu đối xứng | $A \,\Delta\, B$ | $(A \setminus B) \cup (B \setminus A)$ | $\oplus$ |
+
+$A$ và $B$ **rời nhau** nếu $A \cap B = \varnothing$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="các luật của phép toán tập hợp">
+
+Với mọi tập $A, B, C \subseteq U$:
+
+| Tên luật | Dạng hợp | Dạng giao |
+|---|---|---|
+| Giao hoán | $A \cup B = B \cup A$ | $A \cap B = B \cap A$ |
+| Kết hợp | $(A \cup B) \cup C = A \cup (B \cup C)$ | $(A \cap B) \cap C = A \cap (B \cap C)$ |
+| Phân phối | $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |
+| De Morgan | $\overline{A \cup B} = \overline{A} \cap \overline{B}$ | $\overline{A \cap B} = \overline{A} \cup \overline{B}$ |
+| Đồng nhất | $A \cup \varnothing = A$ | $A \cap U = A$ |
+| Thống trị | $A \cup U = U$ | $A \cap \varnothing = \varnothing$ |
+| Luỹ đẳng | $A \cup A = A$ | $A \cap A = A$ |
+| Hấp thụ | $A \cup (A \cap B) = A$ | $A \cap (A \cup B) = A$ |
+| Phần bù | $A \cup \overline{A} = U$ | $A \cap \overline{A} = \varnothing$ |
+
+Ngoài ra: $\overline{\overline{A}} = A$ và $A \setminus B = A \cap \overline{B}$.
+Phép hiệu **không** giao hoán, **không** kết hợp.
+
+</TinhChat>
+
+<DinhNghia tieu_de="tích Descartes">
+
+**Tích Descartes** của $A$ và $B$ là tập các **cặp có thứ tự**:
+
+$$
+A \times B = \{(a, b) \mid a \in A,\ b \in B\}.
+$$
+
+$(a, b) = (c, d)$ khi và chỉ khi $a = c$ và $b = d$. Nếu $A, B$ hữu hạn thì $|A \times B| = |A| \cdot |B|$.
+Tổng quát, $A_1 \times \dots \times A_n$ là tập các bộ $n$ thành phần; $A^n = A \times \dots \times A$ ($n$ lần).
+Nói chung $A \times B \ne B \times A$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="họ tập hợp">
+
+Cho một tập chỉ số $I$ và với mỗi $i \in I$ một tập $A_i \subseteq X$. Khi đó
+
+$$
+\bigcup_{i \in I} A_i = \{x \mid \exists i \in I,\ x \in A_i\}, \qquad \bigcap_{i \in I} A_i = \{x \mid \forall i \in I,\ x \in A_i\}.
+$$
+
+Hợp ứng với lượng từ **tồn tại**, giao ứng với lượng từ **với mọi**. Luật De Morgan vẫn đúng cho họ tập:
+$X \setminus \bigcup_{i} A_i = \bigcap_{i} (X \setminus A_i)$ và $X \setminus \bigcap_{i} A_i = \bigcup_{i} (X \setminus A_i)$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="ba cách chứng minh đẳng thức tập hợp">
+
+1. **Hai bao hàm** (cách chuẩn, dùng được cho cả họ tập): lấy $x$ tuỳ ý thuộc vế trái, chứng minh $x$ thuộc vế phải; rồi làm chiều ngược lại.
+2. **Biến đổi bằng các luật** trong bảng trên, giống biến đổi tương đương logic.
+3. **Bảng thuộc tính** (hay xét đủ $8$ vùng Venn với ba tập): xét mọi khả năng $x$ thuộc hay không thuộc từng tập; hai vế phải có cùng cột kết quả.
+   Cách này chặt chẽ với số hữu hạn tập; một **hình vẽ minh hoạ với một ví dụ cụ thể** thì **không** phải chứng minh.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="tính các phép toán trên tập cụ thể">
+
+Cho $U = \{1, 2, 3, 4, 5, 6\}$, $A = \{1, 2, 3, 4\}$, $B = \{3, 4, 5\}$. Tính $A \cup B$, $A \cap B$, $A \setminus B$, $B \setminus A$, $A \,\Delta\, B$, $\overline{A}$, $\overline{A \cup B}$.
+
+**Lời giải.**
+
+- $A \cup B = \{1, 2, 3, 4, 5\}$; $A \cap B = \{3, 4\}$.
+- $A \setminus B = \{1, 2\}$; $B \setminus A = \{5\}$, nên $A \,\Delta\, B = \{1, 2, 5\}$. Kiểm tra lại: $A \,\Delta\, B = (A \cup B) \setminus (A \cap B) = \{1, 2, 5\}$.
+- $\overline{A} = \{5, 6\}$; $\overline{A \cup B} = \{6\}$. Đối chiếu De Morgan: $\overline{A} \cap \overline{B} = \{5, 6\} \cap \{1, 2, 6\} = \{6\}$, khớp.
+
+</ViDu>
+
+<ViDu tieu_de="tập luỹ thừa và phân biệt ∈ với ⊆">
+
+Cho $A = \{a, b, c\}$. Liệt kê $\mathcal{P}(A)$. Các khẳng định $a \in \mathcal{P}(A)$, $\{a\} \in \mathcal{P}(A)$, $\{a\} \subseteq \mathcal{P}(A)$, $\varnothing \in \mathcal{P}(A)$ đúng hay sai?
+
+**Lời giải.** $\mathcal{P}(A) = \{\varnothing, \{a\}, \{b\}, \{c\}, \{a, b\}, \{a, c\}, \{b, c\}, \{a, b, c\}\}$, có $2^3 = 8$ phần tử.
+Phần tử của $\mathcal{P}(A)$ là các **tập con** của $A$, nên:
+
+- $a \in \mathcal{P}(A)$: **sai** ($a$ là phần tử của $A$, không phải tập con của $A$);
+- $\{a\} \in \mathcal{P}(A)$: **đúng**;
+- $\{a\} \subseteq \mathcal{P}(A)$: **sai**, vì như thế cần $a \in \mathcal{P}(A)$;
+- $\varnothing \in \mathcal{P}(A)$: **đúng** ($\varnothing \subseteq A$). Ngoài ra $\varnothing \subseteq \mathcal{P}(A)$ cũng đúng.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh đẳng thức bằng hai cách">
+
+Chứng minh $A \setminus (B \cap C) = (A \setminus B) \cup (A \setminus C)$.
+
+**Cách 1: hai bao hàm.**
+
+($\subseteq$) Lấy $x \in A \setminus (B \cap C)$: $x \in A$ và $x \notin B \cap C$, tức $x \notin B$ hoặc $x \notin C$.
+Nếu $x \notin B$ thì $x \in A \setminus B$; nếu $x \notin C$ thì $x \in A \setminus C$. Cả hai trường hợp đều cho $x \in (A \setminus B) \cup (A \setminus C)$.
+
+($\supseteq$) Lấy $x \in (A \setminus B) \cup (A \setminus C)$. Nếu $x \in A \setminus B$ thì $x \in A$, $x \notin B$ nên $x \notin B \cap C$; tương tự nếu $x \in A \setminus C$.
+Vậy $x \in A$ và $x \notin B \cap C$, tức $x \in A \setminus (B \cap C)$.
+
+**Cách 2: biến đổi bằng luật.**
+
+$$
+A \setminus (B \cap C) = A \cap \overline{B \cap C} = A \cap (\overline{B} \cup \overline{C}) = (A \cap \overline{B}) \cup (A \cap \overline{C}) = (A \setminus B) \cup (A \setminus C).
+$$
+
+Các bước dùng: $X \setminus Y = X \cap \overline{Y}$, De Morgan, phân phối. Minh hoạ thứ hai ở trên cho thấy hai vế tô đúng cùng ba vùng.
+
+</ViDu>
+
+<ViDu tieu_de="hợp và giao của một họ vô hạn">
+
+Với $n = 1, 2, 3, \dots$ đặt $A_n = \left[0; 1 - \tfrac{1}{n}\right]$. Tìm $\bigcup_{n \ge 1} A_n$ và $\bigcap_{n \ge 1} A_n$.
+
+**Lời giải.** Các đoạn lồng nhau tăng dần: $A_1 = [0; 0] = \{0\}$, $A_2 = [0; \tfrac12]$, $A_3 = [0; \tfrac23]$, …
+
+- **Giao**: $A_1 = \{0\}$ và $0 \in A_n$ với mọi $n$, nên $\bigcap_{n} A_n = \{0\}$.
+- **Hợp**: mọi $A_n \subseteq [0; 1)$. Ngược lại, với $x \in [0; 1)$ thì $1 - x > 0$, chọn $n > \frac{1}{1 - x}$ được $x \le 1 - \frac1n$, tức $x \in A_n$.
+  Số $1$ không thuộc $A_n$ nào. Vậy $\bigcup_{n} A_n = [0; 1)$.
+
+Lưu ý: hợp của các đoạn đóng có thể là một nửa khoảng: hợp vô hạn không giữ tính "đóng".
+
+</ViDu>
+
+<ViDu tieu_de="tích Descartes">
+
+Cho $A = \{1, 2\}$, $B = \{x, y, z\}$. Liệt kê $A \times B$ và so sánh với $B \times A$.
+
+**Lời giải.** $A \times B = \{(1, x), (1, y), (1, z), (2, x), (2, y), (2, z)\}$, có $2 \cdot 3 = 6$ phần tử.
+$B \times A = \{(x, 1), (x, 2), \dots, (z, 2)\}$ cũng có $6$ phần tử nhưng $(1, x) \in A \times B$ còn $(1, x) \notin B \times A$, nên $A \times B \ne B \times A$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tập $A$ có $5$ phần tử. Tập luỹ thừa $\mathcal{P}(A)$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="32" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi tập con của $A$ ứng với một cách quyết định, cho từng phần tử trong $5$ phần tử, "lấy" hay "không lấy".
+
+**Bước 2.** Theo quy tắc nhân có $2 \cdot 2 \cdot 2 \cdot 2 \cdot 2 = 2^5 = 32$ cách, gồm cả $\varnothing$ (không lấy gì) và chính $A$ (lấy hết).
+
+Kết luận: $|\mathcal{P}(A)| = 32$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $A = \{1, 2, 3, 4, 5, 6\}$, $B = \{2, 4, 6, 8\}$. Tập $A \,\Delta\, B$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $A \setminus B = \{1, 3, 5\}$, $B \setminus A = \{8\}$.
+
+**Bước 2.** $A \,\Delta\, B = \{1, 3, 5\} \cup \{8\} = \{1, 3, 5, 8\}$.
+
+**Kiểm tra bằng cách thứ hai.** $|A \cup B| = 7$ ($\{1, 2, 3, 4, 5, 6, 8\}$), $|A \cap B| = 3$ ($\{2, 4, 6\}$), $|A \,\Delta\, B| = 7 - 3 = 4$.
+
+Kết luận: $4$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $A = \{1, \{2\}\}$. Khẳng định nào **đúng**?
+
+<TracNghiem lua_chon={['2 ∈ A', '{2} ∈ A', '{2} ⊆ A', '∅ ∈ A']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $A$ có đúng hai phần tử: số $1$ và tập $\{2\}$.
+
+**Bước 2.** Xét từng phương án:
+
+- $2 \in A$: sai, $2$ không phải là $1$ cũng không phải là $\{2\}$.
+- $\{2\} \in A$: **đúng**, đó là phần tử thứ hai.
+- $\{2\} \subseteq A$: sai, vì cần $2 \in A$.
+- $\varnothing \in A$: sai ($\varnothing$ là tập con của $A$, nhưng không phải phần tử của $A$).
+
+Kết luận: chỉ $\{2\} \in A$ đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $A = \{1, 2, 3\}$, $B = \{2, 3, 4, 5\}$. Tập $(A \times B) \cap (B \times A)$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Cặp $(x, y)$ thuộc cả hai tích khi và chỉ khi $x \in A$, $y \in B$ **và** $x \in B$, $y \in A$, tức $x \in A \cap B$ và $y \in A \cap B$.
+
+**Bước 2.** Vậy $(A \times B) \cap (B \times A) = (A \cap B) \times (A \cap B)$, với $A \cap B = \{2, 3\}$.
+
+**Bước 3.** Tập đó là $\{(2, 2), (2, 3), (3, 2), (3, 3)\}$, có $2 \cdot 2 = 4$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trên biểu đồ Venn của ba tập $A, B, C$ (8 vùng), biểu thức $(A \cup B) \setminus C$ tô bao nhiêu vùng? (Có thể kiểm tra bằng minh hoạ đầu bài.)
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Một vùng được xác định bởi việc nó nằm trong hay ngoài từng tập. Vùng thuộc $(A \cup B) \setminus C$ khi nó nằm **ngoài** $C$ và nằm trong ít nhất một trong $A, B$.
+
+**Bước 2.** Ngoài $C$ có $4$ vùng ứng với ($A$, $B$) = (trong, trong), (trong, ngoài), (ngoài, trong), (ngoài, ngoài). Bỏ vùng (ngoài, ngoài).
+
+**Bước 3.** Còn $3$ vùng: $A \cap B \cap \overline{C}$, $A \cap \overline{B} \cap \overline{C}$, $\overline{A} \cap B \cap \overline{C}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tập nào bằng $\overline{A \cup B}$ với mọi $A, B$?
+
+<TracNghiem lua_chon={['A′ ∪ B′', 'A′ ∩ B′', 'A ∩ B′', 'U \\ (A ∩ B)']} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $x \in \overline{A \cup B} \iff \neg(x \in A \lor x \in B) \iff (x \notin A) \land (x \notin B) \iff x \in \overline{A} \cap \overline{B}$ (luật De Morgan của logic).
+
+**Bước 2.** Loại các phương án khác bằng phản ví dụ: lấy $U = \{1, 2\}$, $A = \{1\}$, $B = \varnothing$. Khi đó $\overline{A \cup B} = \{2\}$, nhưng
+$\overline{A} \cup \overline{B} = \{1, 2\}$, $A \cap \overline{B} = \{1\}$, $U \setminus (A \cap B) = \{1, 2\}$.
+
+Kết luận: $\overline{A \cup B} = \overline{A} \cap \overline{B}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh rằng với mọi tập $A, B, C$: $A \cap (B \setminus C) = (A \cap B) \setminus (A \cap C)$.
+
+<LoiGiai>
+
+**Cách 1: hai bao hàm.**
+
+($\subseteq$) Lấy $x \in A \cap (B \setminus C)$: $x \in A$, $x \in B$, $x \notin C$. Khi đó $x \in A \cap B$; và vì $x \notin C$ nên $x \notin A \cap C$. Vậy $x \in (A \cap B) \setminus (A \cap C)$.
+
+($\supseteq$) Lấy $x \in (A \cap B) \setminus (A \cap C)$: $x \in A$, $x \in B$ và $x \notin A \cap C$. Vì $x \in A$ mà $x \notin A \cap C$ nên $x \notin C$. Vậy $x \in B \setminus C$ và $x \in A$, tức $x \in A \cap (B \setminus C)$.
+
+**Cách 2: biến đổi.**
+
+$$
+(A \cap B) \setminus (A \cap C) = A \cap B \cap \overline{A \cap C} = A \cap B \cap (\overline{A} \cup \overline{C}) = (A \cap B \cap \overline{A}) \cup (A \cap B \cap \overline{C}) = \varnothing \cup (A \cap (B \setminus C)).
+$$
+
+Kết luận: đẳng thức đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+a) Chứng minh $(A \setminus B) \setminus C = A \setminus (B \cup C)$.
+
+b) Đẳng thức $(A \setminus B) \setminus C = A \setminus (B \setminus C)$ có đúng với mọi $A, B, C$ không?
+
+<LoiGiai>
+
+**Câu a.** Biến đổi:
+
+$$
+(A \setminus B) \setminus C = (A \cap \overline{B}) \cap \overline{C} = A \cap (\overline{B} \cap \overline{C}) = A \cap \overline{B \cup C} = A \setminus (B \cup C),
+$$
+
+dùng kết hợp và De Morgan.
+
+**Câu b.** Không. Lấy $A = B = C = \{1\}$:
+
+- $(A \setminus B) \setminus C = \varnothing \setminus \{1\} = \varnothing$;
+- $A \setminus (B \setminus C) = \{1\} \setminus \varnothing = \{1\}$.
+
+Hai vế khác nhau, nên phép hiệu **không** có tính kết hợp. (Trên biểu đồ Venn, hai vế khác nhau ở vùng $A \cap B \cap C$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Với mỗi số nguyên $n \ge 1$, đặt $A_n = \{k \in \mathbb{Z} \mid -n \le k \le n\}$ và $B_n = \left(\tfrac1n; 2\right]$.
+Tìm $\bigcap_{n \ge 1} A_n$, $\bigcup_{n \ge 1} A_n$, $\bigcup_{n \ge 1} B_n$. Nhập số phần tử của $\bigcap_{n \ge 1} A_n$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $A_1 = \{-1, 0, 1\} \subseteq A_2 \subseteq A_3 \subseteq \dots$ (họ tăng). Giao của một họ tăng là tập nhỏ nhất: $\bigcap_n A_n = A_1 = \{-1, 0, 1\}$, có $3$ phần tử.
+
+**Bước 2.** Mọi số nguyên $k$ thuộc $A_n$ khi $n \ge |k|$ (với $k = 0$ lấy $n = 1$), nên $\bigcup_n A_n = \mathbb{Z}$.
+
+**Bước 3.** Mọi $B_n \subseteq (0; 2]$. Với $x \in (0; 2]$, chọn $n > \frac1x$ thì $\frac1n < x$, tức $x \in B_n$. Số $0$ (và số âm) không thuộc $B_n$ nào. Vậy $\bigcup_n B_n = (0; 2]$.
+
+Kết luận: $\bigcap A_n = \{-1, 0, 1\}$ ($3$ phần tử), $\bigcup A_n = \mathbb{Z}$, $\bigcup B_n = (0; 2]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $U = \{1, 2, 3, 4\}$. Có bao nhiêu cặp có thứ tự $(A, B)$ gồm các tập con của $U$ thoả $A \subseteq B$?
+
+<DapSo gia_tri="81" />
+
+<LoiGiai>
+
+**Bước 1.** Với mỗi phần tử $x \in U$, điều kiện $A \subseteq B$ chỉ cấm trường hợp $x \in A$ mà $x \notin B$. Còn lại $3$ khả năng: $x \notin B$; $x \in B \setminus A$; $x \in A$ (khi đó $x \in B$).
+
+**Bước 2.** Các phần tử chọn độc lập với nhau, nên theo quy tắc nhân có $3^4 = 81$ cặp.
+
+**Kiểm tra bằng cách thứ hai.** Chọn $B$ có $k$ phần tử ($C_4^k$ cách), rồi chọn $A \subseteq B$ ($2^k$ cách):
+$\sum_{k=0}^{4} C_4^k 2^k = 1 + 8 + 24 + 32 + 16 = 81 = (1 + 2)^4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Chứng minh rằng nếu $A \,\Delta\, B = A \,\Delta\, C$ thì $B = C$.
+
+<LoiGiai>
+
+**Bước 1: các tính chất cần dùng.** Phép $\Delta$ ứng với phép logic $\oplus$ (thuộc đúng một trong hai tập), nên:
+
+- $\Delta$ có tính kết hợp: $(X \,\Delta\, Y) \,\Delta\, Z = X \,\Delta\, (Y \,\Delta\, Z)$ (cả hai vế đều là tập các phần tử thuộc một số **lẻ** trong ba tập);
+- $X \,\Delta\, X = \varnothing$ và $\varnothing \,\Delta\, X = X$.
+
+**Bước 2.** "Cộng" $A$ vào bên trái hai vế của $A \,\Delta\, B = A \,\Delta\, C$:
+
+$$
+A \,\Delta\, (A \,\Delta\, B) = A \,\Delta\, (A \,\Delta\, C).
+$$
+
+**Bước 3.** Vế trái $= (A \,\Delta\, A) \,\Delta\, B = \varnothing \,\Delta\, B = B$; tương tự vế phải $= C$. Vậy $B = C$.
+
+**Cách khác (theo phần tử).** Lấy $x \in B$. Nếu $x \in A$ thì $x \notin A \,\Delta\, B = A \,\Delta\, C$, mà $x \in A$ nên $x \in C$.
+Nếu $x \notin A$ thì $x \in A \,\Delta\, B = A \,\Delta\, C$, mà $x \notin A$ nên $x \in C$. Vậy $B \subseteq C$; đổi vai được $C \subseteq B$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm ∈ với ⊆">
+
+$x \in A$ nói về **phần tử**, $X \subseteq A$ nói về **tập con**. Với $A = \{1, 2\}$: $1 \in A$ đúng nhưng $1 \subseteq A$ vô nghĩa; $\{1\} \subseteq A$ đúng nhưng $\{1\} \in A$ sai.
+Khi phần tử của tập lại là tập (như trong $\mathcal{P}(A)$), phải đặc biệt cẩn thận.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi ∅ và {∅} là một">
+
+$\varnothing$ không có phần tử nào; $\{\varnothing\}$ có **một** phần tử (là tập rỗng). Ví dụ $\mathcal{P}(\varnothing) = \{\varnothing\}$ có $2^0 = 1$ phần tử.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết sai luật De Morgan">
+
+$\overline{A \cup B} = \overline{A} \cap \overline{B}$, **không** phải $\overline{A} \cup \overline{B}$: lấy bù thì phải đổi $\cup$ thành $\cap$ và ngược lại.
+Tương tự $A \setminus (B \cup C) = (A \setminus B) \cap (A \setminus C)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="chứng minh đẳng thức bằng một ví dụ hoặc một hình vẽ">
+
+Thử với $A = \{1, 2\}$, $B = \{2, 3\}$ thấy hai vế bằng nhau **không** chứng minh được đẳng thức đúng với mọi tập. Ngược lại, một ví dụ làm hai vế khác nhau là đủ để bác bỏ.
+Muốn chứng minh, dùng hai bao hàm, biến đổi bằng luật, hoặc xét **đủ mọi vùng** (bảng thuộc tính).
+
+</SaiLam>
+
+<SaiLam tieu_de="coi phép hiệu, tích Descartes có tính giao hoán">
+
+$A \setminus B \ne B \setminus A$ và $A \times B \ne B \times A$ nói chung. Phép hiệu cũng không kết hợp (bài tập 8b).
+
+</SaiLam>
