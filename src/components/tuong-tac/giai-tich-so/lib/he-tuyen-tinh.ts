@@ -161,10 +161,11 @@ export function phanTichPLU(A: Mat): { P: number[]; L: Mat; U: Mat } | null {
   const U = saoChep(A);
   const L = donVi(n);
   const P = Array.from({ length: n }, (_, i) => i);
+  const TOL = Number.EPSILON ** 2 * Math.max(1, ...A.flat().map(Math.abs));
   for (let k = 0; k < n; k++) {
     let p = k;
     for (let i = k + 1; i < n; i++) if (Math.abs(U[i]![k]!) > Math.abs(U[p]![k]!)) p = i;
-    if (Math.abs(U[p]![k]!) < 1e-14) return null;
+    if (Math.abs(U[p]![k]!) <= TOL) return null;
     if (p !== k) {
       [U[p], U[k]] = [U[k]!, U[p]!];
       [P[p], P[k]] = [P[k]!, P[p]!];
