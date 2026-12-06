@@ -107,7 +107,13 @@ $$
 \alpha_1 + \alpha_2 = a_0, \qquad \alpha_1 r_1 + \alpha_2 r_2 = a_1.
 $$
 
-Định thức $r_2 - r_1 \ne 0$ nên hệ có nghiệm duy nhất: $\alpha_1 = \dfrac{a_1 - a_0 r_2}{r_1 - r_2}$, $\alpha_2 = \dfrac{a_0 r_1 - a_1}{r_1 - r_2}$. Khi đó dãy $\alpha_1 r_1^n + \alpha_2 r_2^n$ và $(a_n)$ là hai nghiệm có cùng hai điều kiện đầu, nên trùng nhau theo định lý về tính duy nhất. $\blacksquare$
+Định thức $r_2 - r_1 \ne 0$ nên hệ có nghiệm duy nhất
+
+$$
+\alpha_1 = \frac{a_1 - a_0 r_2}{r_1 - r_2}, \qquad \alpha_2 = \frac{a_0 r_1 - a_1}{r_1 - r_2}.
+$$
+
+Khi đó dãy $\alpha_1 r_1^n + \alpha_2 r_2^n$ và $(a_n)$ là hai nghiệm có cùng hai điều kiện đầu, nên trùng nhau theo định lý về tính duy nhất. $\blacksquare$
 
 <DinhLy tieu_de="nghiệm kép">
 
@@ -147,7 +153,11 @@ Xét $a_n = c_1 a_{n-1} + \cdots + c_k a_{n-k} + F(n)$. Nếu $(p_n)$ là **mộ
 
 **Chứng minh.** Trừ hai đẳng thức của $(a_n)$ và $(p_n)$: $F(n)$ triệt tiêu, nên $h_n = a_n - p_n$ thoả hệ thức thuần nhất. Ngược lại $p_n + h_n$ hiển nhiên thoả hệ thức đầy đủ. $\blacksquare$
 
-Khi $F(n) = d$ là hằng số và $1$ không là nghiệm đặc trưng, thử nghiệm riêng hằng $p_n = p$: $p = (c_1 + \cdots + c_k) p + d$. Với $a_n = c\, a_{n-1} + d$ ($c \ne 1$) được $p = \dfrac{d}{1 - c}$ và $a_n = \alpha c^n + \dfrac{d}{1 - c}$.
+Khi $F(n) = d$ là hằng số và $1$ không là nghiệm đặc trưng, thử nghiệm riêng hằng $p_n = p$: $p = (c_1 + \cdots + c_k) p + d$. Với $a_n = c\, a_{n-1} + d$ ($c \ne 1$) được $p = \frac{d}{1 - c}$, và nghiệm tổng quát
+
+$$
+a_n = \alpha c^n + \frac{d}{1 - c}.
+$$
 
 ## Ví dụ
 
@@ -187,7 +197,7 @@ Giải $F_n = F_{n-1} + F_{n-2}$, $n \ge 2$, $F_0 = 0$, $F_1 = 1$.
 
 **Lời giải.**
 
-**Bước 1.** $r^2 - r - 1 = 0$ có hai nghiệm $\varphi = \dfrac{1 + \sqrt{5}}{2}$, $\psi = \dfrac{1 - \sqrt{5}}{2}$; chú ý $\varphi + \psi = 1$, $\varphi - \psi = \sqrt{5}$.
+**Bước 1.** $r^2 - r - 1 = 0$ có hai nghiệm $\varphi = \frac{1 + \sqrt{5}}{2}$, $\psi = \frac{1 - \sqrt{5}}{2}$; chú ý $\varphi + \psi = 1$, $\varphi - \psi = \sqrt{5}$.
 
 **Bước 2.** $F_n = \alpha_1 \varphi^n + \alpha_2 \psi^n$ với $\alpha_1 + \alpha_2 = 0$, $\alpha_1 \varphi + \alpha_2 \psi = 1$. Thế $\alpha_2 = -\alpha_1$: $\alpha_1 (\varphi - \psi) = 1$, $\alpha_1 = \dfrac{1}{\sqrt{5}}$.
 
