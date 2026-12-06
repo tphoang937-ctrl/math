@@ -59,3 +59,6 @@
 .ctrr-anh-xa .nut.trong-S circle { stroke: var(--chinh); stroke-width: 3; }
 .ctrr-anh-xa .nut.nghich circle { fill: color-mix(in srgb, var(--tot) 35%, transparent); }
 .ctrr-anh-xa .nut.loi circle { stroke: var(--xau); stroke-dasharray: 3 2; }
+.ctrr-anh-xa .nut.tat { cursor: not-allowed; opacity: 0.35; }
+.ctrr-anh-xa .nut.tat circle { stroke-dasharray: 2 3; }
+.ctrr-ghi-chu { color: var(--chu-nhat); font-size: var(--co-chu-nho); }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { kiemTraAnhXa, phanLoai, anh, nghichAnh, demAnhXa, demDonAnh, demToanAnh, demSongAnh } from '../../../src/components/tuong-tac/cau-truc-roi-rac/lib/anh-xa';
+import { kiemTraAnhXa, phanLoai, anh, nghichAnh, demAnhXa, demDonAnh, demToanAnh, demSongAnh, anhQuanHe, taoAnhQuanHe, xetTrenTapCon } from '../../../src/components/tuong-tac/cau-truc-roi-rac/lib/anh-xa';
 
 // quan hệ từ X = {0..m-1} tới Y = {0..n-1}: danh sách cặp [x, y]
 describe('kiểm tra một quan hệ có là ánh xạ', () => {
@@ -59,5 +59,54 @@ describe('đếm ánh xạ giữa tập hữu hạn', () => {
       }
       expect(demToanAnh(m, n)).toBe(c);
     }
+  });
+});
+
+describe('ảnh và tạo ảnh của quan hệ (chưa cần là ánh xạ)', () => {
+  const R: [number, number][] = [[0, 0], [0, 1], [2, 2]];
+  it('ảnh: mọi y được nối từ một phần tử của S', () => {
+    expect(anhQuanHe(R, [0])).toEqual([0, 1]);
+    expect(anhQuanHe(R, [1])).toEqual([]);
+    expect(anhQuanHe(R, [2, 0])).toEqual([0, 1, 2]);
+  });
+  it('tạo ảnh: mọi x có mũi tên rơi vào T', () => {
+    expect(taoAnhQuanHe(R, [1, 2])).toEqual([0, 2]);
+    expect(taoAnhQuanHe(R, [])).toEqual([]);
+  });
+  it('trùng với ảnh, nghịch ảnh của ánh xạ khi quan hệ là ánh xạ', () => {
+    const f = [0, 1, 1, 3];
+    const cap = f.map((y, x) => [x, y] as [number, number]);
+    expect(anhQuanHe(cap, [1, 2])).toEqual(anh(f, [1, 2]));
+    expect(taoAnhQuanHe(cap, [1])).toEqual(nghichAnh(f, [1]));
+  });
+});
+
+describe('xét quan hệ trên tập con các phần tử đang bật', () => {
+  // X = {0,1,2}, Y = {0,1,2}; phần tử 2 của X không có mũi tên
+  const cap: [number, number][] = [[0, 0], [1, 1]];
+  it('bật đủ: phần tử 2 thiếu ảnh nên chưa là ánh xạ', () => {
+    const r = xetTrenTapCon(cap, [0, 1, 2], [0, 1, 2]);
+    expect(r).toMatchObject({ laAnhXa: false, thieu: [2], thua: [] });
+  });
+  it('tắt phần tử 2 của X: thành ánh xạ, đơn ánh, không toàn ánh vì 2 ∈ Y không có tạo ảnh', () => {
+    const r = xetTrenTapCon(cap, [0, 1], [0, 1, 2]);
+    expect(r).toMatchObject({ laAnhXa: true, thieu: [], thua: [], donAnh: true, toanAnh: false, khongCoTaoAnh: [2] });
+    expect(r.f).toEqual({ 0: 0, 1: 1 });
+  });
+  it('mũi tên tới phần tử Y đang tắt bị bỏ qua', () => {
+    const r = xetTrenTapCon([[0, 0], [0, 2], [1, 1]], [0, 1], [0, 1]);
+    expect(r.cap).toEqual([[0, 0], [1, 1]]);
+    expect(r).toMatchObject({ laAnhXa: true, songAnh: true });
+  });
+  it('va chạm và tạo ảnh tính bằng chỉ số gốc', () => {
+    const r = xetTrenTapCon([[0, 2], [2, 2], [1, 0]], [0, 2], [0, 2]);
+    expect(r).toMatchObject({ laAnhXa: true, donAnh: false, vaCham: [[0, 2]], toanAnh: false, khongCoTaoAnh: [0] });
+  });
+  it('X rỗng: ánh xạ rỗng, đơn ánh; toàn ánh khi và chỉ khi Y rỗng', () => {
+    expect(xetTrenTapCon(cap, [], [0, 1])).toMatchObject({ laAnhXa: true, donAnh: true, toanAnh: false, cap: [] });
+    expect(xetTrenTapCon(cap, [], [])).toMatchObject({ laAnhXa: true, donAnh: true, toanAnh: true, songAnh: true });
+  });
+  it('Y rỗng, X khác rỗng: không là ánh xạ', () => {
+    expect(xetTrenTapCon(cap, [0], [])).toMatchObject({ laAnhXa: false, thieu: [0] });
   });
 });
