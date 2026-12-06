@@ -1,0 +1,28 @@
+---
+bai: [giai-tich-2/tich-phan-boi/tich-phan-kep]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+Tính tích phân bội hai sau
+
+$$
+I_2 = \iint_D y^3\,dA(x, y),
+$$
+
+trong đó $D$ là miền phẳng được giới hạn bởi $x + y = 2$, $x - 2y + 1 = 0$, $y = 2$.
+
+<LoiGiai>
+
+**Bước 1 (vẽ miền).** Viết các đường theo $x$: $x = 2 - y$ và $x = 2y - 1$. Hai đường này cắt nhau khi $2 - y = 2y - 1$, tức $y = 1$, tại điểm $(1, 1)$. Đường $y = 2$ cắt chúng tại $(0, 2)$ và $(3, 2)$. Vậy $D$ là tam giác đỉnh $(1, 1)$, $(0, 2)$, $(3, 2)$.
+
+**Bước 2 (chọn thứ tự).** Với $1 \le y \le 2$, đường ngang cắt $D$ theo đoạn từ $x = 2 - y$ (bên trái) tới $x = 2y - 1$ (bên phải; thật vậy $2y - 1 \ge 2 - y \iff y \ge 1$). Thứ tự $dx$ trước cho một mảnh; thứ tự $dy$ trước phải chia miền tại $x = 1$.
+
+**Bước 3 (tính).**
+$$
+I_2 = \int_1^2\!\int_{2 - y}^{2y - 1} y^3\,dx\,dy = \int_1^2 y^3(3y - 3)\,dy = 3\left[\frac{y^5}{5} - \frac{y^4}{4}\right]_1^2 = 3\left(\frac{31}{5} - \frac{15}{4}\right) = 3\cdot\frac{49}{20} = \frac{147}{20}.
+$$
+
+**Kết luận.** $I_2 = \dfrac{147}{20} = 7{,}35$.
+
+</LoiGiai>

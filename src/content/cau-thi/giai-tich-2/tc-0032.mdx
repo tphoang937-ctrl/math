@@ -1,0 +1,31 @@
+---
+bai: [giai-tich-2/tich-phan-boi/tich-phan-boi-ba]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1
+bo_de: bo-003
+thu_tu: 6
+nguon_noi_bo: giai-tich-2-ck-2025-2026
+---
+Trong không gian $\mathbb R^3$ cho vật thể:
+
+$$
+\Omega = \left\{(x, y, z) \in \mathbb R^3 : \sqrt{x^2 + y^2} \le z \le 4 - \sqrt{x^2 + y^2}\right\}
+$$
+
+có khối lượng riêng phân bố theo hàm $\rho(x, y, z) = x^2 + y^2$. Tính khối lượng của $\Omega$.
+
+<LoiGiai>
+
+**Bước 1 (hình dạng).** $\Omega$ nằm giữa hai mặt nón $z = \sqrt{x^2 + y^2}$ (mở lên) và $z = 4 - \sqrt{x^2 + y^2}$ (úp xuống). Toạ độ trụ: $r \le z \le 4 - r$, $dV = r\,dr\,d\varphi\,dz$.
+
+**Bước 2 (cận của $r$).** $r \le 4 - r \iff 0 \le r \le 2$.
+
+**Bước 3 (tích phân).** Mật độ $\rho = r^2$:
+$$
+m = \int_0^{2\pi}\!\int_0^2\!\int_r^{4-r} r^2\cdot r\,dz\,dr\,d\varphi = 2\pi\int_0^2 r^3(4 - 2r)\,dr = 2\pi\left[r^4 - \frac{2r^5}{5}\right]_0^2 = 2\pi\left(16 - \frac{64}{5}\right) = \frac{32\pi}{5}.
+$$
+
+**Kết luận.** $m = \dfrac{32\pi}{5} \approx 20{,}11$.
+
+</LoiGiai>

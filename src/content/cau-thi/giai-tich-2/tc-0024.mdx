@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-2/tich-phan-boi/doi-bien-tich-phan-boi]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 5
+nguon_noi_bo: giai-tich-2-ck-2023-2024
+---
+Dùng tích phân bội tính diện tích hình phẳng giới hạn bởi các đường:
+
+$$
+y = x; \qquad y = 4x; \qquad x = y^2 \quad \text{và} \quad x = 4y^2 .
+$$
+
+<LoiGiai>
+
+**Bước 1 (chọn biến mới).** Bốn đường biên là đường mức của $u = \dfrac{y}{x}$ (đường thẳng qua gốc) và $v = \dfrac{x}{y^2}$ (parabol $x = vy^2$). Miền $D$ nằm trong góc phần tư thứ nhất và được mô tả bởi
+$$
+1 \le u \le 4, \qquad 1 \le v \le 4 .
+$$
+Phép $(x, y) \mapsto (u, v)$ là song ánh từ góc phần tư mở thứ nhất lên $\{u, v > 0\}$, phép ngược là $x = \dfrac{1}{u^2 v}$, $y = \dfrac{1}{uv}$ (thử lại: $y/x = u$, $x/y^2 = v$).
+
+**Bước 2 (Jacobian).**
+$$
+\frac{\partial(u, v)}{\partial(x, y)} = \begin{vmatrix} -\dfrac{y}{x^2} & \dfrac1x \\[2mm] \dfrac{1}{y^2} & -\dfrac{2x}{y^3} \end{vmatrix} = \frac{2}{xy^2} - \frac{1}{xy^2} = \frac{1}{xy^2} = u^4 v^3,
+$$
+vì $xy^2 = \dfrac{1}{u^2v}\cdot\dfrac{1}{u^2v^2} = \dfrac{1}{u^4v^3}$. Do đó $\left|\dfrac{\partial(x, y)}{\partial(u, v)}\right| = \dfrac{1}{u^4 v^3}$.
+
+**Bước 3 (tính).**
+$$
+S(D) = \int_1^{4}\!\int_1^{4} \frac{du\,dv}{u^4 v^3} = \left[-\frac{1}{3u^3}\right]_1^{4}\cdot\left[-\frac{1}{2v^2}\right]_1^{4} = \frac13\cdot\frac{63}{64}\cdot\frac12\cdot\frac{15}{16} = \frac{21}{64}\cdot\frac{15}{32} = \frac{315}{2048}.
+$$
+
+**Kết luận.** $S(D) = \dfrac{315}{2048} \approx 0{,}1538$. *Kiểm tra:* đếm điểm trên lưới mịn của miền (bằng máy) cho $\approx 0{,}1539$.
+
+</LoiGiai>

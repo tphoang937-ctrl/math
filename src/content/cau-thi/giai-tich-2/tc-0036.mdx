@@ -1,0 +1,25 @@
+---
+bai: [giai-tich-2/tich-phan-boi/ung-dung-tich-phan-boi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-1
+---
+Mật độ dân số của một thành phố được cho bởi hàm $f(x, y) = 5000e^{-\frac{x^2 + y^2}{4}}$, tính theo mặt phẳng toạ độ $Oxy$ với gốc là trung tâm thành phố (đơn vị tính là số người/km$^2$). Tính số dân của thành phố trong khu vực có bán kính 5 km tính từ trung tâm thành phố. Mật độ dân số trung bình của khu vực trên là bao nhiêu?
+
+<LoiGiai>
+
+**Bước 1 (lập tích phân).** Số dân trong hình tròn $D: x^2 + y^2 \le 25$ là $N = \iint_D f\,dA$.
+
+**Bước 2 (toạ độ cực).** $dA = r\,dr\,d\varphi$, $0 \le r \le 5$, $0 \le \varphi \le 2\pi$:
+$$
+N = \int_0^{2\pi}\!\int_0^5 5000\,e^{-r^2/4}\,r\,dr\,d\varphi = 2\pi\cdot 5000\Big[-2e^{-r^2/4}\Big]_0^5 = 20000\pi\left(1 - e^{-25/4}\right).
+$$
+
+**Bước 3 (số).** $N \approx 62711$ người.
+
+**Bước 4 (mật độ trung bình).** Diện tích $S = 25\pi$ km$^2$:
+$$
+\bar f = \frac{N}{S} = 800\left(1 - e^{-25/4}\right) \approx 798{,}5 \text{ người/km}^2 .
+$$
+
+</LoiGiai>
