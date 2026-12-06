@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Demo, Select, Toggle, usePlayer, PlayerControls } from '../core';
-import Tex from './Tex';
+import { Tex } from '../core';
 import { fallen, CONG_THUC_QUY_NAP } from './lib/domino';
 import './co-so-toan.css';
 
@@ -82,7 +82,7 @@ export default function DominoQuyNap({ so_quan = 12, cong_thuc = 'tong-le' }: { 
       </svg>
       <div class="cst-hang" style="justify-content:center; margin-top:8px">
         <Select label="Kiểm công thức" value={ct} options={CONG_THUC_QUY_NAP.map((x) => ({ value: x.id, label: x.id }))} onChange={setCt} />
-        <Tex tex={c.tex} />
+        <Tex class="cst-tex" tex={c.tex} />
       </div>
       <div class="cst-cuon">
         <table class="cst-bang cst-kiem">

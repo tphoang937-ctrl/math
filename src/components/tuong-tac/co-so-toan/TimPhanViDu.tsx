@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { Demo, Select, Slider } from '../core';
-import Tex from './Tex';
+import { Tex } from '../core';
 import { GIA_THUYET, firstCounterexample } from './lib/chung-minh';
 import './co-so-toan.css';
 
@@ -85,7 +85,7 @@ export default function TimPhanViDu({ gia_thuyet = 'euler' }: { gia_thuyet?: str
       readout={readout}
     >
       <p style="text-align:center">
-        <Tex tex={g.tex} />
+        <Tex class="cst-tex" tex={g.tex} />
       </p>
       <div class="cst-truc">
         {from > g.n0 && <span class="tt-note">… {from - g.n0} trường hợp đầu đều đúng …</span>}

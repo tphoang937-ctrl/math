@@ -7,7 +7,7 @@ import { docDaThuc, giaTri, daThucTex, type DaThuc } from '../lib/bieu-thuc-m';
 import { BangMaTran } from './chung/BangMaTran';
 import { DuongThangHe } from './chung/DuongThangHe';
 import { KetLuanNghiem } from './chung/KetLuanNghiem';
-import { Tex } from './chung/Tex';
+import { Tex } from '../../core';
 
 export interface BienLuanThamSoProps {
   /** ma trận bổ sung [A | b], phần tử là đa thức theo m dạng chuỗi: "3", "m", "2m-1", "m^2" */

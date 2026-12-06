@@ -4,7 +4,7 @@ import { docPhanSo, laKhong, ps, toNumber, toTex, type PhanSo } from '../lib/pha
 import type { MaTran } from '../lib/ma-tran';
 import { goiYKhaiTrien, khaiTrien, type TheoDong } from '../lib/dinh-thuc';
 import { BangMaTran } from './chung/BangMaTran';
-import { Tex } from './chung/Tex';
+import { Tex } from '../../core';
 import { chiSo } from './chung/chu';
 
 export interface KhaiTrienLaplaceProps {

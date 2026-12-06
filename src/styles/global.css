@@ -52,6 +52,7 @@ h2 { margin-top: 2em; border-bottom: 1px solid var(--vien); padding-bottom: 4px;
 h3 { margin-top: 1.5em; }
 .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
 /* công thức dòng dài (src/lib/rehype-cong-thuc-dai.mjs): tự cuộn ngang thay vì đẩy rộng cả trang trên điện thoại */
+.tt-tex-khoi { display: block; overflow-x: auto; } /* Tex khối trong minh hoạ (core/Tex.tsx) */
 .cong-thuc-dai { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: middle; padding: 2px 0; }
 table { border-collapse: collapse; }
 /* bảng trong bài (số liệu lặp, bảng chân trị…) tự cuộn ngang trên màn hẹp thay vì đẩy rộng cả trang */

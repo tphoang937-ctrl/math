@@ -6,7 +6,7 @@ import { khuGauss, apDung, moTaPhep, laBacThang, laBacThangRutGon, phanLoaiNghie
 import { BangMaTran } from './chung/BangMaTran';
 import { DuongThangHe } from './chung/DuongThangHe';
 import { KetLuanNghiem } from './chung/KetLuanNghiem';
-import { Tex } from './chung/Tex';
+import { Tex } from '../../core';
 
 export interface KhuGaussProps {
   /** ma trận ban đầu; phần tử là số hoặc chuỗi phân số "3/2" */

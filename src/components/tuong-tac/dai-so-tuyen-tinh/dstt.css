@@ -16,7 +16,7 @@
 .dstt-gauss .tt-plot { max-width: 560px; }
 .dstt-tu-lam { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: end; }
 .dstt-tu-lam label { display: flex; flex-direction: column; font-size: 0.9rem; }
-.dstt-tex-khoi { display: block; overflow-x: auto; }
+/* công thức khối trong minh hoạ: .tt-tex-khoi (src/styles/global.css) */
 
 /* Chương 2: định thức */
 .dstt-mt td[data-to='dong'] { background: color-mix(in srgb, var(--chinh) 18%, transparent); }

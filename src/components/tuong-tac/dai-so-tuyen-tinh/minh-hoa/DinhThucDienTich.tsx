@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { Arrow, Demo, DraggablePoint, Label, Plot, Polygon, Segment, Toggle, clamp } from '../../core';
 import { dienTichCoDau } from '../lib/dinh-thuc';
 import { so, thuaSo } from './chung/chu';
-import { Tex } from './chung/Tex';
+import { Tex } from '../../core';
 
 type V2 = [number, number];
 

@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Demo, Slider, Toggle } from '../core';
 import { countSamples, listSamples, formulaLatex } from './lib/to-hop';
-import Tex from './Tex';
+import { Tex } from '../core';
+import './xac-suat.css';
 
 const GIOI_HAN = 210;
 
@@ -33,7 +34,7 @@ export default function BonCachLayMau({ n: n0 = 4, k: k0 = 2 }: { n?: number; k?
       readout={
         <p>
           <strong>{total.toLocaleString('vi-VN')} cách</strong> — {ordered ? (replace ? 'chỉnh hợp lặp' : 'chỉnh hợp') : replace ? 'tổ hợp lặp' : 'tổ hợp'}:{' '}
-          <Tex tex={formulaLatex(n, k, how)} />
+          <Tex class="xs-tex" tex={formulaLatex(n, k, how)} />
         </p>
       }
       note={
