@@ -5,6 +5,7 @@ import { render, fireEvent, screen, cleanup } from '@testing-library/preact';
 import KhuGaussTru from '../../../src/components/tuong-tac/giai-tich-so/KhuGaussTru';
 import KhuGaussTungBuoc from '../../../src/components/tuong-tac/giai-tich-so/KhuGaussTungBuoc';
 import PhanTichLU from '../../../src/components/tuong-tac/giai-tich-so/PhanTichLU';
+import NhieuSoDieuKien from '../../../src/components/tuong-tac/giai-tich-so/NhieuSoDieuKien';
 
 afterEach(() => cleanup());
 const q = (c: Element, k: string) => c.querySelector(`[data-ket-qua="${k}"]`)!.textContent!;
@@ -71,5 +72,23 @@ describe('PhanTichLU', () => {
   it('trụ bằng 0 thì báo phải đổi hàng (PA = LU)', () => {
     const { container } = render(<PhanTichLU preset="can-doi-hang" buoc={9} />);
     expect(container.textContent).toMatch(/đổi hàng/);
+  });
+});
+
+describe('NhieuSoDieuKien', () => {
+  it('hệ x + y = 2, x + 1,01y = 2,01: κ∞ = 404,01; nhiễu 0,01 ở vế phải đẩy nghiệm từ (1; 1) sang (0; 2)', () => {
+    const { container } = render(<NhieuSoDieuKien delta={0.01} eta={0.01} />);
+    expect(q(container, 'kappa')).toBe('404,01');
+    expect(q(container, 'nghiem-nhieu')).toBe('(0; 2)');
+    expect(q(container, 'khuech-dai')).toBe('201');
+  });
+  it('sai số tương đối của nghiệm không vượt quá κ nhân sai số tương đối của vế phải', () => {
+    const { container } = render(<NhieuSoDieuKien delta={0.2} eta={-0.05} />);
+    const so = (k: string) => Number(q(container, k).replace(',', '.').replace('−', '-'));
+    expect(so('sai-so-ra')).toBeLessThanOrEqual(so('can-tren') + 1e-9);
+  });
+  it('hai đường vuông góc hơn thì κ nhỏ', () => {
+    const { container } = render(<NhieuSoDieuKien delta={1} eta={0.01} />);
+    expect(Number(q(container, 'kappa').replace(',', '.'))).toBeLessThan(10);
   });
 });
