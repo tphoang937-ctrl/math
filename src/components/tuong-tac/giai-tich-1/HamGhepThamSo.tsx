@@ -5,10 +5,10 @@ import { fmt } from '../../../lib/math/format';
 import { HAM_GHEP_MAU, danhGiaHamGhep } from './lib/gioi-han';
 
 /**
- * Hàm ghép có tham số m (dạng hay gặp trong đề thi): kéo m, xem giới hạn trái/phải,
+ * Hàm ghép có tham số m (dạng hay gặp trong câu Thực chiến): kéo m, xem giới hạn trái/phải,
  * f(a), tính liên tục; bật "Xét đạo hàm một phía" để so hệ số góc hai nhánh tại a.
  */
-export default function HamGhepThamSo({ preset = 'ck23', presets }: { preset?: string; presets?: string[] }) {
+export default function HamGhepThamSo({ preset = 'binh-phuong-3', presets }: { preset?: string; presets?: string[] }) {
   const list = HAM_GHEP_MAU.filter((p) => !presets || presets.includes(p.id));
   const [id, setId] = useState(preset);
   const H = list.find((p) => p.id === id) ?? list[0]!;

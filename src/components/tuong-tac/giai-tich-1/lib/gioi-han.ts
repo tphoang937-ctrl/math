@@ -55,7 +55,7 @@ export interface HamGhepMau {
 
 export const HAM_GHEP_MAU: HamGhepMau[] = [
   {
-    id: 'ck23',
+    id: 'binh-phuong-3',
     label: '(x − 3)² nếu x ≥ 3; 2m + 1 nếu x < 3  (Thực chiến)',
     a: 3,
     trai: '2*m + 1',
@@ -69,7 +69,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
     note: 'Giới hạn phải bằng f(3) = 0; giới hạn trái bằng 2m + 1. Liên tục ⇔ 2m + 1 = 0 ⇔ m = −1/2. Khi đó hai nhánh đều có hệ số góc 0 tại 3, nên f′(3) = 0.',
   },
   {
-    id: 'gk23',
+    id: 'binh-phuong-2',
     label: '(x − 2)² nếu x ≥ 2; 2m nếu x < 2  (Thực chiến)',
     a: 2,
     trai: '2*m',
@@ -83,7 +83,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
     note: 'Khả vi thì phải liên tục: 2m = 0 ⇔ m = 0. Khi m = 0, đạo hàm trái (của hằng 0) và đạo hàm phải (của (x − 2)²) đều bằng 0.',
   },
   {
-    id: 'ck24',
+    id: 'binh-phuong-5',
     label: '(x − 5)² nếu x ≥ 5; 3m + 1 nếu x < 5  (Thực chiến)',
     a: 5,
     trai: '3*m + 1',
@@ -97,7 +97,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
     note: 'Liên tục ⇔ 3m + 1 = 0 ⇔ m = −1/3, và khi đó f′(5) = 0.',
   },
   {
-    id: 'gk24',
+    id: 'binh-phuong-2x',
     label: '(2x − 1)² nếu x ≥ 1/2; m nếu x < 1/2  (Thực chiến)',
     a: 0.5,
     trai: 'm',
@@ -111,7 +111,7 @@ export const HAM_GHEP_MAU: HamGhepMau[] = [
     note: 'Liên tục ⇔ m = 0; khi đó f′(1/2) = 0.',
   },
   {
-    id: 'gk26',
+    id: 'ln-4x',
     label: 'ln(1 + 4x)/(2x) nếu x ≠ 0; m² + 2 nếu x = 0  (Thực chiến)',
     a: 0,
     trai: 'ln(1 + 4*x)/(2*x)',
@@ -184,6 +184,9 @@ export function danhGiaHamGhep(H: HamGhepMau, m: number): KetQuaHamGhep {
 export function chiaDoi(f: (x: number) => number, a: number, b: number, n: number): { a: number; b: number }[] {
   if (f(a) * f(b) > 0) throw new Error('f(a) và f(b) cùng dấu: không bảo đảm có nghiệm trong đoạn');
   const out = [{ a, b }];
+  // Nghiệm nằm ngay ở đầu mút: giữ nó (nếu không, bước chọn nửa đoạn sẽ bỏ mất đầu mút này).
+  if (f(a) === 0) return [...out, { a, b: a }];
+  if (f(b) === 0) return [...out, { a: b, b }];
   for (let i = 0; i < n; i++) {
     const c = (a + b) / 2;
     const fc = f(c);
@@ -213,6 +216,6 @@ export const CHIA_DOI_MAU: ChiaDoiMau[] = [
   { id: 'can-2', label: 'x² − 2 trên [1; 2]', f: 'x^2 - 2', a: 1, b: 2, nghiem: Math.SQRT2, note: 'Nghiệm dương là √2 ≈ 1,414214. Mỗi bước, độ dài đoạn chứa nghiệm giảm một nửa.' },
   { id: 'cos', label: 'cos x − x trên [0; 1]', f: 'cos(x) - x', a: 0, b: 1, nghiem: 0.7390851332151607, note: 'Phương trình cos x = x không giải được bằng công thức, nhưng định lý giá trị trung gian bảo đảm có nghiệm trong (0; 1).' },
   { id: 'bac-3', label: 'x³ − x − 1 trên [1; 2]', f: 'x^3 - x - 1', a: 1, b: 2, nghiem: 1.3247179572447458, note: 'f(1) = −1 < 0 < 5 = f(2). Nghiệm là "số dẻo" ≈ 1,324718.' },
-  { id: 'gk26', label: '4x⁴ + 5x − 3 trên [0; 1] (Thực chiến, m = 0)', f: '4*x^4 + 5*x - 3', a: 0, b: 1, nghiem: 0.5346376009253879, note: 'f(0) = −3 < 0 < 6 = f(1). Với m bất kỳ, hệ số (m⁴ + 2)² > 0 vẫn giữ f(0) = −3 < 0 < f(1).' },
+  { id: 'bac-4', label: '4x⁴ + 5x − 3 trên [0; 1] (Thực chiến, m = 0)', f: '4*x^4 + 5*x - 3', a: 0, b: 1, nghiem: 0.5346376009253879, note: 'f(0) = −3 < 0 < 6 = f(1). Với m bất kỳ, hệ số (m⁴ + 2)² > 0 vẫn giữ f(0) = −3 < 0 < f(1).' },
   { id: 'exp', label: 'eˣ − 3 trên [0; 2]', f: 'exp(x) - 3', a: 0, b: 2, nghiem: Math.log(3), note: 'Nghiệm là ln 3 ≈ 1,098612.' },
 ];

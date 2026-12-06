@@ -5,17 +5,38 @@ import { fmt } from '../../../lib/math/format';
 import { HAM_NGUOC_MAU } from './lib/ham-nguoc';
 import { xetDonDieu } from './lib/day-so';
 
-/** Số giao điểm của đường ngang y = c với đồ thị f trên [a, b] (đếm số lần đổi dấu của f − c). */
+/**
+ * Số giao điểm của đường ngang y = c với đồ thị f trên [a, b]: đếm số lần f − c đổi dấu giữa hai điểm mẫu.
+ * Mỗi lần đổi dấu được chia đôi để định vị; nếu tại đó |f − c| không nhỏ dần (f nhảy qua c ở một điểm gián
+ * đoạn, như tiệm cận đứng của tan) thì không tính là giao điểm.
+ */
 export function soGiaoDiem(f: (x: number) => number, c: number, a: number, b: number, n = 2000): number {
-  let k = 0;
-  let prev = f(a) - c;
-  for (let i = 1; i <= n; i++) {
-    const cur = f(a + ((b - a) * i) / n) - c;
-    if (!Number.isFinite(prev) || !Number.isFinite(cur)) {
-      prev = cur;
-      continue;
+  const g = (x: number) => f(x) - c;
+  const laNghiem = (u: number, v: number, gu: number) => {
+    for (let i = 0; i < 60; i++) {
+      const m = (u + v) / 2;
+      const gm = g(m);
+      if (!Number.isFinite(gm)) return false;
+      if (gm === 0) return true;
+      if (gu * gm < 0) v = m;
+      else {
+        u = m;
+        gu = gm;
+      }
     }
-    if (prev === 0 || prev * cur < 0) k++;
+    return Math.abs(g((u + v) / 2)) < 1e-6 * Math.max(1, Math.abs(c));
+  };
+  let k = 0;
+  let xPrev = a;
+  let prev = g(a);
+  for (let i = 1; i <= n; i++) {
+    const x = a + ((b - a) * i) / n;
+    const cur = g(x);
+    if (Number.isFinite(prev) && Number.isFinite(cur)) {
+      if (prev === 0) k++;
+      else if (prev * cur < 0 && laNghiem(xPrev, x, prev)) k++;
+    }
+    xPrev = x;
     prev = cur;
   }
   return k;
