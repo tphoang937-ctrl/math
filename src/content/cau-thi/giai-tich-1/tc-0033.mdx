@@ -1,0 +1,24 @@
+---
+bai: [giai-tich-1/dao-ham/khai-niem-dao-ham]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 7
+nguon_noi_bo: giai-tich-1-de-gk-2026-2027
+---
+
+Tìm $m$ để hàm số $f$ khả vi tại $x = 0$, với
+$$f(x) = \begin{cases} \dfrac{\ln(1 + 4x)}{2x}, & x \neq 0, \\ m^2 + 2, & x = 0. \end{cases}$$
+
+<LoiGiai>
+
+**Bước 1 (điều kiện cần: liên tục).** Khi $x \to 0$, $\ln(1 + 4x) \sim 4x$ nên $\lim_{x\to0} f(x) = \lim\dfrac{4x}{2x} = 2$. Khả vi thì liên tục, nên cần $f(0) = m^2 + 2 = 2$, tức $m = 0$.
+
+**Bước 2 (tính đạo hàm với $m = 0$).** Theo định nghĩa,
+$$f'(0) = \lim_{x\to0}\frac{f(x) - 2}{x} = \lim_{x\to0}\frac{\ln(1 + 4x) - 4x}{2x^2}.$$
+
+**Bước 3.** Dạng $\frac00$. Dùng khai triển $\ln(1 + u) = u - \dfrac{u^2}{2} + o(u^2)$ với $u = 4x$: $\ln(1 + 4x) - 4x = -8x^2 + o(x^2)$. Do đó tỉ số tiến về $\dfrac{-8}{2} = -4$. (Cách khác: L'Hôpital, $\dfrac{\frac{4}{1+4x} - 4}{4x} = \dfrac{-16x}{4x(1+4x)} \to -4$.)
+
+**Kết luận.** $f$ khả vi tại $0$ khi và chỉ khi $m = 0$, và khi đó $f'(0) = -4$.
+
+</LoiGiai>

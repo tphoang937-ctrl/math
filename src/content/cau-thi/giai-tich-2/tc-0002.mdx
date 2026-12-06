@@ -1,0 +1,31 @@
+---
+bai: [giai-tich-2/dao-ham-rieng/ham-an]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: giai-tich-2-ck-2023-2024
+---
+Chứng minh rằng tồn tại hàm số $z = z(x, y)$ thoả mãn phương trình
+
+$$
+x^3 + y^3 + z^2 - xyz = 2,
+$$
+
+trong một lân cận của điểm $(1, 1)$. Tính các đạo hàm riêng $z_x$, $z_y$.
+
+<LoiGiai>
+
+**Bước 1. Giá trị $z_0$.** Tại $(1, 1)$: $2 + z^2 - z = 2 \iff z(z - 1) = 0$, nên $z_0 = 0$ hoặc $z_0 = 1$.
+
+**Bước 2.** $F = x^3 + y^3 + z^2 - xyz - 2$ có đạo hàm riêng liên tục: $F_x = 3x^2 - yz$, $F_y = 3y^2 - xz$, $F_z = 2z - xy$. Tại $(1, 1, z_0)$: $F_z = 2z_0 - 1 = -1$ (khi $z_0 = 0$) hoặc $1$ (khi $z_0 = 1$), luôn khác 0. Theo định lý hàm ẩn, với mỗi $z_0$ tồn tại hàm khả vi $z(x, y)$ trong lân cận $(1, 1)$, $z(1, 1) = z_0$.
+
+**Bước 3. Công thức tổng quát** (tại các điểm có $2z - xy \ne 0$):
+
+$$
+z_x = -\frac{F_x}{F_z} = \frac{yz - 3x^2}{2z - xy}, \qquad z_y = -\frac{F_y}{F_z} = \frac{xz - 3y^2}{2z - xy} .
+$$
+
+**Bước 4. Tại $(1, 1)$:** với $z_0 = 0$: $z_x = z_y = \dfrac{-3}{-1} = 3$; với $z_0 = 1$: $z_x = z_y = \dfrac{1 - 3}{1} = -2$.
+
+</LoiGiai>

@@ -1,0 +1,61 @@
+---
+bai: [giai-tich-so/sai-so/lan-truyen-sai-so, giai-tich-so/sai-so/sai-so]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2016-2017-hk1
+---
+
+Người ta tiến hành đo độ dài các đoạn $a, b$ (đơn vị mét) trong hình vẽ và được kết quả
+$a = 6{,}85 \pm 0{,}02$; $b = 12{,}25 \pm 0{,}04$. Giả sử chọn $\pi = 3{,}14$ và bỏ qua sai số của số $\pi$.
+
+*(Mô tả hình vẽ trong đề: miền gạch chéo gồm một nửa hình tròn đường kính $b$ và một tam giác vuông
+có cạnh huyền là đường kính đó, một cạnh góc vuông dài $a$; tam giác và nửa hình tròn nằm về hai
+phía của đường kính.)*
+
+a) Gọi $S$ là diện tích miền được gạch chéo như hình vẽ. Khi đó ta có $S =$ (17).
+
+b) Sai số tuyệt đối và sai số tương đối của diện tích $S$ lần lượt là $\Delta S \le$ (18) và
+$\delta S \le$ (19).
+
+c) Quy tròn diện tích $S$ với 2 chữ số không chắc ta được $S =$ (20).
+
+*Ghi chú của đề: trong các tính toán lấy kết quả với 4 chữ số thập phân.*
+
+<LoiGiai>
+
+**a) Công thức diện tích.** Nửa hình tròn đường kính $b$ có diện tích $\dfrac{\pi b^2}{8}$. Tam giác
+vuông có cạnh huyền $b$, một cạnh góc vuông $a$ thì cạnh góc vuông kia là $\sqrt{b^2 - a^2}$, diện tích
+$\dfrac12 a\sqrt{b^2 - a^2}$. Vậy
+$$
+S(a, b) = \frac{\pi b^2}{8} + \frac12 a \sqrt{b^2 - a^2}.
+$$
+Thay số: $b^2 - a^2 = 150{,}0625 - 46{,}9225 = 103{,}14$, $\sqrt{103{,}14} \approx 10{,}1558$;
+$\dfrac{3{,}14 \cdot 150{,}0625}{8} \approx 58{,}8995$; $\dfrac12 \cdot 6{,}85 \cdot 10{,}1558 \approx 34{,}7836$.
+$$
+S \approx 93{,}6831 \ \mathrm{m}^2 .
+$$
+
+**b) Sai số.** Dùng công thức $\Delta S \approx |S'_a|\,\Delta a + |S'_b|\,\Delta b$ (đặt $c = \sqrt{b^2-a^2}$):
+$$
+S'_a = \frac12\left(c - \frac{a^2}{c}\right) \approx \frac12(10{,}1558 - 4{,}6203) \approx 2{,}7678,
+\qquad
+S'_b = \frac{\pi b}{4} + \frac{ab}{2c} \approx 9{,}6163 + 4{,}1313 \approx 13{,}7475 .
+$$
+$$
+\Delta S \approx 2{,}7678 \cdot 0{,}02 + 13{,}7475 \cdot 0{,}04 \approx 0{,}0554 + 0{,}5499 = 0{,}6053 .
+$$
+Vậy $\Delta S \le 0{,}6053$ (làm tròn lên), và $\delta S = \dfrac{\Delta S}{S} \approx \dfrac{0{,}6053}{93{,}6831}
+\approx 0{,}0065 = 0{,}65\%$.
+
+**c) Quy tròn.** So $\Delta S \approx 0{,}61$ với $\tfrac12 10^i$: hàng chục ($\tfrac12 \cdot 10 = 5$) chắc;
+hàng đơn vị ($0{,}5 < 0{,}61$) không chắc. Vậy $S$ chỉ có một chữ số chắc là $9$. Giữ thêm 2 chữ số
+không chắc (hàng đơn vị và hàng phần mười): $S \approx 93{,}7\ \mathrm{m}^2$. Sau khi quy tròn, sai số
+là $0{,}6053 + |93{,}6831 - 93{,}7| \approx 0{,}62$, chữ số $9$ vẫn chắc.
+
+Đáp số: (17) $93{,}6831$; (18) $0{,}6053$; (19) $0{,}65\%$; (20) $93{,}7$. (Bảng đáp số công bố của
+đề ghi $93{,}6831$; $0{,}6052$; $0{,}65\%$; $93{,}7$, khác ở chữ số cuối của (18) do làm tròn trung gian.)
+
+</LoiGiai>

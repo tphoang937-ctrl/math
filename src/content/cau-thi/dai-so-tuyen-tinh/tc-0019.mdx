@@ -1,0 +1,38 @@
+---
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 2
+nguon_noi_bo: dai-so-tuyen-tinh-gk-2023-2024
+---
+
+Tính hạng của ma trận sau:
+
+$$
+A = \begin{pmatrix} 2 & 3 & -2 & 5 & -1 \\ 1 & -2 & 3 & 2 & 2 \\ 3 & 5 & -1 & 1 & 1 \end{pmatrix}.
+$$
+
+<LoiGiai>
+
+**Bước 1.** Đưa hàng có phần tử đầu bằng 1 lên trên ($h_1 \leftrightarrow h_2$), rồi khử cột 1:
+
+$$
+A \xrightarrow{h_1 \leftrightarrow h_2}
+\begin{pmatrix} 1 & -2 & 3 & 2 & 2 \\ 2 & 3 & -2 & 5 & -1 \\ 3 & 5 & -1 & 1 & 1 \end{pmatrix}
+\xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 2h_1}
+\begin{pmatrix} 1 & -2 & 3 & 2 & 2 \\ 0 & 7 & -8 & 1 & -5 \\ 0 & 11 & -10 & -5 & -5 \end{pmatrix}.
+$$
+
+**Bước 2.** Khử cột 2 mà không tạo phân số: thay hàng 3 bằng $7h_3 - 11h_2$ (nhân một hàng với số khác 0 rồi cộng bội hàng khác, hạng không đổi):
+
+$$
+\xrightarrow{h_3 \to 7h_3 - 11h_2}
+\begin{pmatrix} 1 & -2 & 3 & 2 & 2 \\ 0 & 7 & -8 & 1 & -5 \\ 0 & 0 & 18 & -46 & 20 \end{pmatrix}.
+$$
+
+(Hàng 3: $7 \cdot (11, -10, -5, -5) - 11 \cdot (7, -8, 1, -5) = (0, 18, -46, 20)$ ở các cột 2–5.)
+
+**Bước 3.** Ma trận bậc thang có 3 hàng khác 0, nên $r(A) = 3$. (Đây cũng là hạng lớn nhất có thể của ma trận 3 hàng.)
+
+</LoiGiai>

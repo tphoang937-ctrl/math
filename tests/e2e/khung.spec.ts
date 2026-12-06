@@ -29,7 +29,7 @@ function trackErrors(page: Page) {
 test('trang tổng quan lộ trình liệt kê các môn và đồ thị môn', async ({ page }) => {
   await page.goto('./');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Lộ trình');
-  await expect(page.locator('[data-mon-card]')).toHaveCount(11);
+  expect(await page.locator('[data-mon-card]').count()).toBeGreaterThanOrEqual(11);
   await expect(page.locator('svg.do-thi-phu-thuoc')).toBeVisible();
   await page.getByRole('link', { name: 'Giải tích hàm một biến' }).first().click();
   await expect(page).toHaveURL(/mon\/giai-tich-1\/$/);
@@ -114,23 +114,51 @@ test('bài tập: bật/tắt lời giải, chấm đáp số, ghi tiến độ,
   await expect(page.locator('[data-tien-do-bai="giai-tich-1/gioi-han/gioi-han-ham-so"]')).toContainText('Đã học');
 });
 
-test('mục Thực chiến hiển thị câu thi có nhãn nguồn và lời giải tự soạn', async ({ page }) => {
-  await page.goto(LESSON);
-  const q = page.locator('.thuc-chien .cau-thi').first();
-  await expect(q).toBeVisible();
-  await expect(q.locator('.nhan-bai-tap')).toContainText(/Cuối kỳ|Giữa kỳ/);
-  await expect(q.locator('.giu-cho')).toHaveText('GIỮ CHỖ');
+// Thực chiến và bộ luyện dùng dữ liệu fixture riêng của test (tests/fixtures/noi-dung, môn e2e-mau),
+// không phụ thuộc nội dung thật. Fixture chỉ có trong bản build e2e (NOI_DUNG_THU=1, xem playwright.config.ts).
+const FIXTURE_LESSON = 'bai/e2e-mau/chuong-mau/bai-mau/';
+/** Thông tin đề không được hiển thị ở đâu (quyết định của chủ dự án). */
+const THONG_TIN_DE = /Cuối kỳ|Giữa kỳ|HK\d|20\d\d-20\d\d|đề 0\d|Nguồn:|fixture\)\.pdf/;
+
+test('mục Thực chiến: chỉ mác Thực chiến, mức độ, lời giải tự soạn; xếp dễ tới khó; không lộ thông tin đề', async ({ page }) => {
+  await page.goto(FIXTURE_LESSON);
+  const qs = page.locator('.thuc-chien .cau-thi');
+  await expect(qs).toHaveCount(3);
+  await expect(qs.locator('.nhan-bai-tap')).toHaveText(['Thực chiến', 'Thực chiến', 'Thực chiến']);
+  await expect(qs.locator('.muc-do')).toHaveText(['Nhận biết', 'Thông hiểu', 'Vận dụng']);
+  await expect(qs.nth(0).locator('.giu-cho')).toHaveCount(0);
+  await expect(qs.nth(1).locator('.giu-cho')).toHaveText('GIỮ CHỖ');
+  const q = qs.first();
   await q.getByText('Hiện lời giải').click();
   await expect(q.getByText(/Lời giải tự soạn/)).toBeVisible();
+  expect(await page.locator('.thuc-chien').innerText()).not.toMatch(THONG_TIN_DE);
 });
 
-test('trang đề thi: danh sách đề, xem trọn đề với đồng hồ', async ({ page }) => {
-  await page.goto('de-thi/giai-tich-1/');
-  await page.locator('a[data-de-thi]').first().click();
-  await expect(page.getByRole('timer')).toBeVisible();
-  expect(await page.locator('.cau-thi').count()).toBeGreaterThanOrEqual(2);
+test('luyện đề: bộ luyện ẩn danh theo số thứ tự, đồng hồ đếm ngược theo thời gian của bộ', async ({ page }) => {
+  await page.goto('de-thi/e2e-mau/');
+  await expect(page.locator('a[data-de-thi]')).toHaveText(['Bộ luyện 1', 'Bộ luyện 2']);
+  expect(await page.locator('main').innerText()).not.toMatch(THONG_TIN_DE);
+  await page.locator('a[data-de-thi]', { hasText: 'Bộ luyện 1' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bộ luyện 1 – Môn mẫu e2e');
+  await expect(page.getByRole('timer')).toHaveText('90:00');
+  await expect(page.locator('.cau-thi .nhan-bai-tap')).toHaveText(['Câu 1', 'Câu 2']);
+  expect(await page.locator('main').innerText()).not.toMatch(THONG_TIN_DE);
   await page.getByRole('button', { name: 'Bắt đầu làm bài' }).click();
   await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeVisible();
+});
+
+test('bộ luyện không có thời gian: đồng hồ đếm xuôi, tự đặt được số phút', async ({ page }) => {
+  await page.goto('de-thi/e2e-mau/bo-002/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bộ luyện 2 – Môn mẫu e2e');
+  await expect(page.locator('body')).not.toContainText('undefined');
+  const timer = page.getByRole('timer');
+  await expect(timer).toHaveText('00:00');
+  await expect(page.locator('astro-island[ssr]:has(.dong-ho)')).toHaveCount(0); // chỉ chờ đảo đồng hồ (đảo trong <details> đóng không hydrate)
+  await page.getByRole('button', { name: 'Bắt đầu làm bài' }).click();
+  await expect(timer).toHaveText('00:01', { timeout: 3000 });
+  await page.getByRole('button', { name: 'Tạm dừng' }).click();
+  await page.getByLabel(/Tự đặt thời gian/).fill('45');
+  await expect(timer).toHaveText('45:00');
 });
 
 test('bài chưa viết hiển thị trang khung', async ({ page }) => {

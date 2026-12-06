@@ -73,12 +73,6 @@
   loai: sach
   so_huu: chia-se
   trang_thai: giu-cho
-- id: giu-cho-de-thi-giai-tich-1
-  mon: giai-tich-1
-  ten: "(giữ chỗ) Đề thi Giải tích hàm một biến – minh hoạ cấu trúc dữ liệu"
-  loai: de-thi
-  so_huu: chia-se
-  trang_thai: giu-cho
 - id: giu-cho-de-thi-xac-suat
   mon: xac-suat
   ten: "(giữ chỗ) Đề thi Lý thuyết xác suất – minh hoạ cấu trúc dữ liệu"

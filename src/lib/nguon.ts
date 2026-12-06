@@ -56,3 +56,11 @@ export function mergeSources(files: Record<string, string>): { entries: SourceEn
   }
   return { entries, errors };
 }
+
+/**
+ * Nguồn hiển thị trong mục "Nguồn tham khảo" của bài: bỏ tài liệu loại đề thi (tên file/ghi chú chứa năm học,
+ * học kỳ, mã đề, trường…, AGENTS.md mục 6). Câu từ đề thi chỉ hiện trong mục Thực chiến, không kèm nguồn.
+ */
+export function nguonHienThi<T extends { doc?: { data: { loai?: unknown } } | null }>(items: T[]): T[] {
+  return items.filter((i) => i.doc?.data.loai !== 'de-thi');
+}

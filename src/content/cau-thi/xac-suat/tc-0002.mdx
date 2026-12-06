@@ -1,0 +1,30 @@
+---
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: xac-suat-de-ck-2023-2024
+---
+
+b. Khối lượng của một con bò trưởng thành là một biến ngẫu nhiên có phân phối chuẩn với trung bình là 400 kg và độ lệch chuẩn là 50 kg. Tính xác suất để một con bò trưởng thành có khối lượng nằm trong khoảng từ 425 kg đến 475 kg.
+
+(Giá trị hàm Laplace: $\varphi(0{,}5) = 0{,}1915$; $\varphi(1{,}5) = 0{,}4332$; $\varphi(1{,}64) = 0{,}45$; $\varphi(1{,}96) = 0{,}475$.)
+
+<DapSo gia_tri="0.2417" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1 – chuẩn hoá hai đầu.** $X \sim N(400;\ 50^2)$:
+
+$$
+z_1 = \frac{425 - 400}{50} = 0{,}5, \qquad z_2 = \frac{475 - 400}{50} = 1{,}5 .
+$$
+
+**Bước 2 – tính.**
+
+$$
+\mathbb P(425 < X < 475) = \varphi(1{,}5) - \varphi(0{,}5) = 0{,}4332 - 0{,}1915 = 0{,}2417 .
+$$
+
+</LoiGiai>

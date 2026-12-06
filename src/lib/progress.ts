@@ -4,9 +4,12 @@
  * đều đọc/ghi qua module này. Đổi cấu trúc dữ liệu thì tăng VERSION và viết migrate().
  */
 import { newCard, review, type Grade, type ReviewCard } from './srs';
+// Bản đồ id câu Thực chiến cũ → mới, do scripts/chuyen-doi-thuc-chien.ts ghi khi chuyển dữ liệu đề thi.
+import DOI_ID_THUC_CHIEN from './doi-id-thuc-chien.json';
 
 export const STORAGE_KEY = 'math-tien-do';
-export const VERSION = 1;
+/** 2: id câu Thực chiến tự sinh (de-thi:<mon>/tc-NNNN), đổi từ id mã hoá thông tin đề. */
+export const VERSION = 2;
 
 export type LessonStatus = 'dang-hoc' | 'da-hoc';
 
@@ -37,16 +40,25 @@ function storage(): Storage | null {
   }
 }
 
-export function migrate(raw: unknown): ProgressState {
+function renameKeys<T>(rec: Record<string, T>, map: Record<string, string>, fix?: (v: T, id: string) => T) {
+  const out: Record<string, T> = {};
+  for (const [k, v] of Object.entries(rec)) {
+    const id = map[k] ?? k;
+    out[id] = fix && id !== k ? fix(v, id) : v;
+  }
+  return out;
+}
+
+export function migrate(raw: unknown, idMap: Record<string, string> = DOI_ID_THUC_CHIEN): ProgressState {
   if (!raw || typeof raw !== 'object') return emptyState();
   const s = raw as Partial<ProgressState>;
-  if (s.version !== VERSION) return { ...emptyState(), ...s, version: VERSION } as ProgressState;
-  return {
-    version: VERSION,
-    lessons: s.lessons ?? {},
-    exercises: s.exercises ?? {},
-    reviews: s.reviews ?? {},
-  };
+  let exercises = s.exercises ?? {};
+  let reviews = s.reviews ?? {};
+  if ((s.version ?? 0) < 2) {
+    exercises = renameKeys(exercises, idMap);
+    reviews = renameKeys(reviews, idMap, (c, id) => ({ ...c, id }));
+  }
+  return { version: VERSION, lessons: s.lessons ?? {}, exercises, reviews };
 }
 
 export function load(): ProgressState {

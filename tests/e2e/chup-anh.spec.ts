@@ -13,7 +13,7 @@ const SHOTS: [string, string, string][] = [
   ['bien-doi-tuyen-tinh', 'bai/dai-so-tuyen-tinh/anh-xa-tuyen-tinh/bien-doi-tuyen-tinh-2d/', '[data-thanh-phan="BienDoiTuyenTinh"]'],
   ['phan-phoi-nhi-thuc', 'bai/xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc/', '[data-thanh-phan="PhanPhoiNhiThuc"]'],
   ['bai-tap', 'bai/giai-tich-1/gioi-han/gioi-han-ham-so/', '#bt-4'],
-  ['thuc-chien', 'bai/giai-tich-1/gioi-han/gioi-han-ham-so/', '.thuc-chien'],
+  ['thuc-chien', 'bai/giai-tich-1/day-so/gioi-han-day-so/', '.thuc-chien'],
   ['do-thi-mon', 'mon/giai-tich-1/', '.khung-do-thi'],
 ];
 

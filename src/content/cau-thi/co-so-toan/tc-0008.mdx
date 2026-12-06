@@ -1,0 +1,29 @@
+---
+bai: [co-so-toan/logic/tuong-duong-logic]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-005
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2024-2025
+---
+
+Chứng minh đẳng thức sau bằng cách biến đổi tương đương:
+$$(p \Rightarrow q) \vee (p \Rightarrow r) = p \Rightarrow (q \vee r).$$
+
+<LoiGiai>
+
+Đề yêu cầu biến đổi tương đương nên không dùng bảng chân lí; mỗi bước ghi rõ luật.
+
+$$
+\begin{aligned}
+(p \Rightarrow q) \vee (p \Rightarrow r) &\equiv (\overline{p} \vee q) \vee (\overline{p} \vee r) &&\text{(khử kéo theo)}\\
+&\equiv (\overline{p} \vee \overline{p}) \vee (q \vee r) &&\text{(giao hoán, kết hợp của tuyển)}\\
+&\equiv \overline{p} \vee (q \vee r) &&\text{(luỹ đẳng)}\\
+&\equiv p \Rightarrow (q \vee r) &&\text{(khử kéo theo).}
+\end{aligned}
+$$
+
+Vậy $(p \Rightarrow q) \vee (p \Rightarrow r) \equiv p \Rightarrow (q \vee r)$.
+
+</LoiGiai>

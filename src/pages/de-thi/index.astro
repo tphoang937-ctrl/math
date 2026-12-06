@@ -4,23 +4,24 @@ import { getCollection } from 'astro:content';
 import { loadCurriculum } from '../../lib/curriculum';
 import { examHref } from '../../lib/url';
 const { subjects } = await loadCurriculum();
-const exams = await getCollection('deThi');
+const sets = await getCollection('deThi');
 const questions = await getCollection('cauThi');
+const monCua = (id: string) => id.split('/')[0];
 ---
-<Base title="Đề thi">
-  <h1>Luyện đề thi</h1>
-  <p>Từng câu của đề thi được gõ lại và gắn vào bài học nó kiểm tra (mục “Thực chiến” trong bài). Ở đây bạn ghép lại thành đề trọn vẹn để luyện có tính giờ. File đề gốc không lưu trong repo; đề thi thuộc về đơn vị ra đề.</p>
+<Base title="Luyện đề">
+  <h1>Luyện đề</h1>
+  <p>Câu lấy từ đề thi được gõ lại, gắn vào bài học nó kiểm tra (mục “Thực chiến” trong bài) và gom thành các bộ luyện để làm trọn có tính giờ. File đề gốc không lưu trong repo; đề thi thuộc về đơn vị ra đề.</p>
   <table class="bang">
-    <thead><tr><th>Môn</th><th>Số đề</th><th>Số câu</th></tr></thead>
+    <thead><tr><th>Môn</th><th>Số bộ luyện</th><th>Số câu Thực chiến</th></tr></thead>
     <tbody>
       {subjects.map((s) => {
-        const es = exams.filter((e) => e.data.mon === s.id);
-        const qs = questions.filter((q) => es.some((e) => e.id === q.data.de_thi));
+        const n = sets.filter((e) => monCua(e.id) === s.id).length;
+        const q = questions.filter((c) => monCua(c.id) === s.id).length;
         return (
           <tr>
-            <td>{es.length ? <a href={examHref(s.id)}>{s.data.ten}</a> : s.data.ten}</td>
-            <td>{es.length}</td>
-            <td>{qs.length}</td>
+            <td>{n ? <a href={examHref(s.id)}>{s.data.ten}</a> : s.data.ten}</td>
+            <td>{n}</td>
+            <td>{q}</td>
           </tr>
         );
       })}

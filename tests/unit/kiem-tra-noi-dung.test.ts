@@ -88,21 +88,19 @@ ${exercises}
 Sai lầm.
 ${extra}`;
 
-const DE = `mon: mon-a
-loai_ky_thi: cuoi-ky
-nam_hoc: 2024-2025
-hoc_ky: 1
-ma_de: "01"
-thoi_gian: 90
-tai_lieu: tl-de
+/** Bộ luyện (ẩn danh): id do `npm run them-thuc-chien` cấp, không mã hoá thông tin đề. */
+const BO = `thoi_gian: 90
+nguon_noi_bo: tl-de
 `;
 
+const P_CAU = 'src/content/cau-thi/mon-a/tc-0001.mdx';
+const P_BO = 'src/content/de-thi/mon-a/bo-001.yaml';
+
 const cau = (fm: string, body = `Đề bài câu 1.\n\n${SOL}`) => `---
-de_thi: mon-a/ck-2024-2025-hk1-01
-so_cau: 1
 bai: [mon-a/c1/b1]
 muc: thong-hieu
-loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 1
 ${fm}---
 
 ${body}
@@ -113,8 +111,8 @@ function base(): Files {
     'src/content/mon/mon-a.yaml': MON,
     'src/content/nguon/tai-lieu.yaml': TAI_LIEU,
     'src/content/bai/mon-a/c1/b1.mdx': lesson([ex('bt-1', 'nhan-biet'), ex('bt-2', 'thong-hieu'), ex('bt-3', 'van-dung')].join('\n\n')),
-    'src/content/de-thi/mon-a/ck-2024-2025-hk1-01.yaml': DE,
-    'src/content/cau-thi/mon-a/ck-2024-2025-hk1-01/cau-01.mdx': cau(''),
+    [P_BO]: BO,
+    [P_CAU]: cau(''),
   };
 }
 
@@ -123,28 +121,6 @@ const msgs = (files: Files) => checkContent(files).filter((p) => p.level === 'lo
 describe('bộ dữ liệu hợp lệ', () => {
   it('không có lỗi', () => {
     expect(msgs(base())).toEqual([]);
-  });
-});
-
-describe('đề thi thiếu thông tin', () => {
-  const DE_THIEU = `mon: mon-a\nloai_ky_thi: giua-ky\nnam_hoc: 2023-2024\ntai_lieu: tl-de\n`;
-  const cauCua = (id: string) => cau('').replace('mon-a/ck-2024-2025-hk1-01', `mon-a/${id}`);
-  it('không có hoc_ky, ma_de, thoi_gian và id rút gọn (kèm hậu tố a, b) vẫn hợp lệ', () => {
-    const f = base();
-    for (const id of ['gk-2023-2024', 'gk-2023-2024a', 'gk-2023-2024b']) {
-      f[`src/content/de-thi/mon-a/${id}.yaml`] = DE_THIEU;
-      f[`src/content/cau-thi/mon-a/${id}/cau-01.mdx`] = cauCua(id);
-    }
-    expect(msgs(f)).toEqual([]);
-  });
-  it('vẫn bắt buộc mon, loai_ky_thi, tai_lieu', () => {
-    const f = base();
-    f['src/content/de-thi/mon-a/gk-2023-2024.yaml'] = 'nam_hoc: 2023-2024\n';
-    const m = msgs(f).join('\n');
-    expect(m).toMatch(/thiếu mon/);
-    expect(m).toMatch(/thiếu loai_ky_thi/);
-    expect(m).toMatch(/thiếu tai_lieu/);
-    expect(m).not.toMatch(/hoc_ky|ma_de|thoi_gian/);
   });
 });
 
@@ -244,36 +220,79 @@ describe('bài tập', () => {
   });
 });
 
-describe('đề thi và câu thi', () => {
-  const P = 'src/content/cau-thi/mon-a/ck-2024-2025-hk1-01/cau-01.mdx';
-  it('câu thi không gắn vào bài nào hoặc gắn bài không tồn tại', () => {
+describe('câu Thực chiến và bộ luyện', () => {
+  const all = (f: Files) => msgs(f).join('\n');
+  it('câu không gắn vào bài nào hoặc gắn bài không tồn tại', () => {
     const f = base();
-    f[P] = cau('').replace('bai: [mon-a/c1/b1]', 'bai: []');
-    expect(msgs(f).join('\n')).toMatch(/không gắn với bài học nào/);
-    f[P] = cau('').replace('bai: [mon-a/c1/b1]', 'bai: [mon-a/c1/zz]');
-    expect(msgs(f).join('\n')).toMatch(/bài "mon-a\/c1\/zz" không tồn tại/);
+    f[P_CAU] = cau('').replace('bai: [mon-a/c1/b1]', 'bai: []');
+    expect(all(f)).toMatch(/không gắn với bài học nào/);
+    f[P_CAU] = cau('').replace('bai: [mon-a/c1/b1]', 'bai: [mon-a/c1/zz]');
+    expect(all(f)).toMatch(/bài "mon-a\/c1\/zz" không tồn tại/);
   });
-  it('câu thi thiếu lời giải, mức độ, loại lời giải', () => {
+  it('câu thiếu lời giải hoặc mức độ', () => {
     const f = base();
-    f[P] = cau('', 'Đề bài.');
-    expect(msgs(f).join('\n')).toMatch(/thiếu <LoiGiai>/);
-    f[P] = cau('').replace('muc: thong-hieu\n', '');
-    expect(msgs(f).join('\n')).toMatch(/thiếu mức độ/);
-    f[P] = cau('').replace('loai_loi_giai: tu-soan\n', '');
-    expect(msgs(f).join('\n')).toMatch(/loai_loi_giai/);
+    f[P_CAU] = cau('', 'Đề bài.');
+    expect(all(f)).toMatch(/thiếu <LoiGiai>/);
+    f[P_CAU] = cau('').replace('muc: thong-hieu\n', '');
+    expect(all(f)).toMatch(/thiếu mức độ/);
   });
-  it('câu thi thiếu nguồn: đề không tồn tại hoặc đề không có tài liệu', () => {
+  it('chỉ bắt buộc bài, mức độ, đề, lời giải: không cần bộ, nguồn, loại lời giải', () => {
     const f = base();
-    f[P] = cau('').replace('de_thi: mon-a/ck-2024-2025-hk1-01', 'de_thi: mon-a/khong-co');
-    expect(msgs(f).join('\n')).toMatch(/đề "mon-a\/khong-co" không tồn tại/);
+    f[P_CAU] = `---\nbai: [mon-a/c1/b1]\nmuc: van-dung\n---\n\nĐề bài.\n\n${SOL}\n`;
+    expect(msgs(f)).toEqual([]);
+    f[P_CAU] = cau('loai_loi_giai: sai\n');
+    expect(all(f)).toMatch(/loai_loi_giai/);
+  });
+  it('bộ luyện không cần trường nào (thời gian tuỳ chọn)', () => {
+    const f = base();
+    f[P_BO] = 'giu_cho: false\n';
+    expect(msgs(f)).toEqual([]);
+  });
+  it('id câu và bộ phải do công cụ cấp (tc-NNNN, bo-NNN), không mã hoá thông tin đề', () => {
+    const f = base();
+    delete f[P_CAU];
+    f['src/content/cau-thi/mon-a/ck-2024-2025-cau-1.mdx'] = cau('');
+    expect(all(f)).toMatch(/id câu .*tc-NNNN.*them-thuc-chien/);
     const g = base();
-    g['src/content/de-thi/mon-a/ck-2024-2025-hk1-01.yaml'] = DE.replace('tai_lieu: tl-de\n', '');
-    expect(msgs(g).join('\n')).toMatch(/thiếu tai_lieu/);
+    delete g[P_BO];
+    g['src/content/de-thi/mon-a/gk-2023-2024.yaml'] = BO;
+    g[P_CAU] = cau('').replace('bo_de: bo-001', 'bo_de: gk-2023-2024');
+    expect(all(g)).toMatch(/id bộ luyện .*bo-NNN.*them-thuc-chien/);
   });
-  it('trùng số câu trong một đề', () => {
+  it('dữ liệu dạng cũ (câu nằm trong thư mục đề) báo cần chạy lệnh chuyển đổi', () => {
     const f = base();
-    f['src/content/cau-thi/mon-a/ck-2024-2025-hk1-01/cau-01-ban-sao.mdx'] = cau('');
-    expect(msgs(f).join('\n')).toMatch(/trùng số câu 1/);
+    f['src/content/cau-thi/mon-a/ck-2024-2025-hk1-01/cau-01.mdx'] = cau('');
+    expect(all(f)).toMatch(/chuyen-doi-thuc-chien/);
+  });
+  it('bộ luyện phải thuộc một môn có thật; câu trỏ tới bộ không tồn tại', () => {
+    const f = base();
+    f['src/content/de-thi/mon-zz/bo-001.yaml'] = BO;
+    expect(all(f)).toMatch(/môn "mon-zz" không tồn tại/);
+    const g = base();
+    g[P_CAU] = cau('').replace('bo_de: bo-001', 'bo_de: bo-009');
+    expect(all(g)).toMatch(/bộ "bo-009" không tồn tại/);
+  });
+  it('trùng thứ tự trong một bộ', () => {
+    const f = base();
+    f['src/content/cau-thi/mon-a/tc-0002.mdx'] = cau('');
+    expect(all(f)).toMatch(/trùng thứ tự 1/);
+  });
+  it('nguon_noi_bo (truy vết nội bộ) nếu có phải nằm trong danh mục nguồn', () => {
+    const f = base();
+    f[P_CAU] = cau('nguon_noi_bo: khong-co\n');
+    expect(all(f)).toMatch(/"khong-co" không có trong danh mục nguồn/);
+    const g = base();
+    g[P_BO] = 'nguon_noi_bo: khong-co\n';
+    expect(all(g)).toMatch(/"khong-co" không có trong danh mục nguồn/);
+  });
+  it('trường thông tin đề cũ không còn dùng: chỉ cảnh báo, không lỗi', () => {
+    const f = base();
+    f[P_CAU] = cau('de_thi: mon-a/x\nso_cau: 3\n');
+    f[P_BO] = BO + 'nam_hoc: 2024-2025\nloai_ky_thi: cuoi-ky\n';
+    expect(msgs(f)).toEqual([]);
+    const warns = checkContent(f).filter((p) => p.level === 'canh-bao').map((p) => p.message).join('\n');
+    expect(warns).toMatch(/so_cau/);
+    expect(warns).toMatch(/nam_hoc/);
   });
 });
 

@@ -1,0 +1,28 @@
+---
+bai: [giai-tich-1/so-thuc/can-tren-can-duoi]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 9
+nguon_noi_bo: giai-tich-1-de-gk-2026-2027
+---
+
+Với dãy $x_n = \dfrac{e^n + \ln n}{4^n}$ ở câu a), tìm $\max A$, $\min A$, $\sup A$, $\inf A$ (nếu có) với
+$A = \{x_n \mid n \in \mathbb{N}\}$.
+
+<LoiGiai>
+
+**Bước 1 (max, sup).** Theo câu a) dãy giảm ngặt, nên $\max A = \sup A = x_1 = \dfrac{e + \ln 1}{4} = \dfrac e4$.
+
+**Bước 2 (chặn dưới).** $e^n > 0$, $\ln n \ge 0$ nên $x_n > 0$: $0$ là một chặn dưới.
+
+**Bước 3 (inf).** Cho $\varepsilon > 0$, cần $n$ với $x_n < \varepsilon$. Vì $\ln n < n \le e^n$:
+$$x_n < \frac{e^n + e^n}{4^n} = 2\left(\frac e4\right)^n.$$
+Vì $0 < \tfrac e4 < 1$, $2\left(\tfrac e4\right)^n < \varepsilon \iff n > \dfrac{\ln(\varepsilon/2)}{\ln(e/4)}$;
+số $n$ như vậy tồn tại (Archimedes). Vậy $\inf A = 0$.
+
+**Bước 4 (min).** $x_n > 0$ với mọi $n$, nên $0 \notin A$: $A$ không có phần tử nhỏ nhất.
+
+**Kết luận.** $\max A = \sup A = \dfrac e4$; $\inf A = 0$, không có $\min A$.
+
+</LoiGiai>

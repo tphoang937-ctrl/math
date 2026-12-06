@@ -1,0 +1,25 @@
+---
+bai: [co-so-toan/logic/luong-tu]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2014-2015
+---
+
+Cho hàm mệnh đề $\varphi(x)$: "$x$ là số lẻ" xác định trên $\mathbb N$. Tìm $E_{\varphi(x)}$ và giá trị chân lí của phủ định của mệnh đề $\forall x \in \mathbb N \,/\, \varphi(x)$.
+
+<LoiGiai>
+
+**Bước 1 (miền đúng).** Miền đúng là tập các $x \in \mathbb N$ làm $\varphi(x)$ đúng:
+$$E_{\varphi(x)} = \{x \in \mathbb N \mid x \text{ lẻ}\} = \{1, 3, 5, 7, \ldots\} = \{2k + 1 \mid k \in \mathbb N\}.$$
+
+**Bước 2 (phủ định).** Theo quy tắc phủ định lượng từ,
+$$\overline{\forall x \in \mathbb N \,/\, \varphi(x)} \equiv \exists x \in \mathbb N \,/\, \overline{\varphi(x)},$$
+tức là "Tồn tại số tự nhiên $x$ không là số lẻ" (tồn tại số tự nhiên chẵn).
+
+**Bước 3 (giá trị chân lí).** Chọn $x = 2 \in \mathbb N$: $2$ không lẻ, nên $\overline{\varphi(2)}$ đúng. Vậy mệnh đề phủ định **đúng** (giá trị chân lí $1$).
+
+Kiểm tra lại: mệnh đề gốc "mọi số tự nhiên đều lẻ" sai vì $E_{\varphi(x)} \ne \mathbb N$ (ví dụ $2 \notin E_{\varphi(x)}$), nên phủ định của nó đúng, khớp với bước 3.
+
+</LoiGiai>

@@ -1,0 +1,46 @@
+---
+bai: [cau-truc-roi-rac/logic/tuong-duong-logic]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-006
+thu_tu: 1
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk2-d2
+---
+
+Với mệnh đề dạng $p \Longrightarrow q$, xét mệnh đề phản đảo $\neg q \Longrightarrow \neg p$.
+
+i) Chứng tỏ rằng mệnh đề phản đảo nói trên là tương đương logic với mệnh đề $\neg p \lor q$.
+
+ii) Dựa vào ý i), viết mệnh đề phủ định của mệnh đề phản đảo nói trên.
+
+<LoiGiai>
+
+**Ý i), cách 1 (biến đổi).** Dùng $u \Rightarrow v \equiv \neg u \lor v$ với $u = \neg q$, $v = \neg p$:
+
+$$
+\neg q \Rightarrow \neg p \equiv \neg(\neg q) \lor \neg p \equiv q \lor \neg p \equiv \neg p \lor q .
+$$
+
+(lần lượt dùng luật phủ định kép và luật giao hoán).
+
+**Ý i), cách 2 (bảng chân trị).**
+
+| $p$ | $q$ | $\neg q$ | $\neg p$ | $\neg q \Rightarrow \neg p$ | $\neg p \lor q$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 0 | 0 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 1 | 1 | 1 |
+| 0 | 0 | 1 | 1 | 1 | 1 |
+
+Hai cột cuối trùng nhau ở mọi dòng nên hai mệnh đề tương đương logic.
+
+**Ý ii).** Từ i), phủ định của mệnh đề phản đảo là phủ định của $\neg p \lor q$. Theo De Morgan:
+
+$$
+\neg(\neg q \Rightarrow \neg p) \equiv \neg(\neg p \lor q) \equiv p \land \neg q .
+$$
+
+**Kết luận.** Phủ định của $\neg q \Rightarrow \neg p$ là $p \land \neg q$ ("có $p$ nhưng không có $q$"), cũng chính là phủ định của $p \Rightarrow q$.
+
+</LoiGiai>

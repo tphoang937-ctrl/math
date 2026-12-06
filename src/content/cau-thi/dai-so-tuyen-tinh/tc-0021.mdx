@@ -1,0 +1,47 @@
+---
+bai: [dai-so-tuyen-tinh/ma-tran/hang-ma-tran]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 4
+nguon_noi_bo: dai-so-tuyen-tinh-gk-2023-2024
+---
+
+Cho hệ phương trình
+
+$$
+\begin{cases} 3x_1 - 2x_2 + 2x_3 = 2 \\ x_1 + 4x_2 - x_3 = 5 \\ 3x_1 + mx_2 + x_3 = 1 \end{cases}
+$$
+
+trong đó $m$ là tham số.
+
+b) Xác định giá trị của $m$ để hệ phương trình trên có nghiệm.
+
+<LoiGiai>
+
+**Bước 1.** Đổi chỗ hai phương trình đầu để có hệ số 1 ở góc, rồi khử cột 1:
+
+$$
+\left(\begin{array}{ccc|c} 1 & 4 & -1 & 5 \\ 3 & -2 & 2 & 2 \\ 3 & m & 1 & 1 \end{array}\right)
+\xrightarrow[h_3 \to h_3 - 3h_1]{h_2 \to h_2 - 3h_1}
+\left(\begin{array}{ccc|c} 1 & 4 & -1 & 5 \\ 0 & -14 & 5 & -13 \\ 0 & m - 12 & 4 & -14 \end{array}\right).
+$$
+
+**Bước 2.** Khử cột 2 mà không chia cho biểu thức chứa $m$: thay $h_3$ bằng $14h_3 + (m - 12)h_2$ (hệ số của $h_3$ là $14 \ne 0$ nên đây là phép biến đổi tương đương):
+
+- cột 3: $14 \cdot 4 + 5(m - 12) = 5m - 4$;
+- cột vế phải: $14 \cdot (-14) - 13(m - 12) = -13m - 40$.
+
+$$
+\longrightarrow
+\left(\begin{array}{ccc|c} 1 & 4 & -1 & 5 \\ 0 & -14 & 5 & -13 \\ 0 & 0 & 5m - 4 & -13m - 40 \end{array}\right).
+$$
+
+**Bước 3 (biện luận).**
+
+- $m \ne \tfrac45$: $r(A) = r(\bar A) = 3$ bằng số ẩn, hệ có nghiệm duy nhất.
+- $m = \tfrac45$: hàng 3 thành $\left(0\ \ 0\ \ 0 \mid -\tfrac{52}{5} - 40\right) = \left(0\ \ 0\ \ 0 \mid -\tfrac{252}{5}\right)$, nên $r(A) = 2 < r(\bar A) = 3$: hệ vô nghiệm.
+
+**Kết luận.** Hệ có nghiệm khi và chỉ khi $m \ne \tfrac45$ (khi đó nghiệm duy nhất). Đối chiếu ý a: $m = 1 \ne \tfrac45$, hệ có nghiệm duy nhất, khớp với kết quả đã giải.
+
+</LoiGiai>

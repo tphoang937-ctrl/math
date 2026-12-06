@@ -1,0 +1,28 @@
+---
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-deu-mu, xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-007
+thu_tu: 4
+nguon_noi_bo: xac-suat-de-xstk-ck-2022-2023
+---
+
+Tuổi thọ (năm) của một thiết bị điện tử là đại lượng ngẫu nhiên có phân phối mũ với tuổi thọ trung bình là 6 năm.
+
+b) Chọn ngẫu nhiên 5 thiết bị điện tử. Tính xác suất để có 3 thiết bị có tuổi thọ hơn 3 năm.
+
+<DapSo gia_tri="0.3454" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1 – xác suất cho một thiết bị.** Theo câu a, $p = P(X > 3) = e^{-0{,}5} \approx 0{,}6065$.
+
+**Bước 2 – mô hình nhị thức.** Tuổi thọ các thiết bị độc lập. Gọi $Y$ là số thiết bị (trong 5) có tuổi thọ hơn 3 năm: $Y \sim B(5;\ p)$.
+
+**Bước 3 – tính.**
+
+$$
+P(Y = 3) = C_5^3\, p^3 (1 - p)^2 = 10 \cdot (0{,}6065)^3 \cdot (0{,}3935)^2 \approx 10 \cdot 0{,}22313 \cdot 0{,}15482 \approx 0{,}3454 .
+$$
+
+</LoiGiai>

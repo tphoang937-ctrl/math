@@ -1,0 +1,15 @@
+- id: e2e-mau-giao-trinh
+  ten: "Giáo trình mẫu (fixture).pdf"
+  loai: giao-trinh
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: e2e-mau-de-ck
+  ten: "Đề cuối kỳ mẫu (fixture).pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh
+- id: e2e-mau-de-gk
+  ten: "Đề giữa kỳ mẫu không ghi học kỳ, mã đề, thời gian (fixture).pdf"
+  loai: de-thi
+  so_huu: chia-se
+  trang_thai: chua-xac-minh

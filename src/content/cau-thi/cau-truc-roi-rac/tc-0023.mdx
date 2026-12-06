@@ -1,0 +1,35 @@
+---
+bai: [cau-truc-roi-rac/logic/menh-de]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-010
+thu_tu: 4
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2023-2024
+---
+
+Cho $x, y, z$ là các mệnh đề. Lập bảng giá trị của hàm mệnh đề sau đây:
+
+$$
+F(x, y, z) = (x \land y) \lor \bar z.
+$$
+
+<LoiGiai>
+
+**Bước 1.** Có 3 biến nên bảng có $2^3 = 8$ dòng. Lập thêm hai cột trung gian $x \land y$ và $\bar z$ (phủ định của $z$).
+
+**Bước 2.** $x \land y = 1$ chỉ khi $x = y = 1$; $\bar z = 1$ khi $z = 0$. Tuyển của hai cột bằng 1 khi ít nhất một cột bằng 1.
+
+| $x$ | $y$ | $z$ | $x \land y$ | $\bar z$ | $F$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 1 | 1 |
+| 1 | 0 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 0 | 1 | 1 |
+| 0 | 1 | 1 | 0 | 0 | 0 |
+| 0 | 1 | 0 | 0 | 1 | 1 |
+| 0 | 0 | 1 | 0 | 0 | 0 |
+| 0 | 0 | 0 | 0 | 1 | 1 |
+
+**Kết luận.** $F$ sai đúng ở ba dòng $(x, y, z) = (1, 0, 1), (0, 1, 1), (0, 0, 1)$: khi $z = 1$ mà $x, y$ không cùng đúng.
+
+</LoiGiai>
