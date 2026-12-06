@@ -5,23 +5,12 @@
 #                         KHÔNG ghi liên kết hay ID thư mục.
 # - trang_thai: da-xac-minh (đã đối chiếu với danh mục Drive) | chua-xac-minh | giu-cho
 #
-# Các mục "giu-cho" dưới đây là chỗ nối tạm: khi có danh mục Drive (DANH-MUC-DRIVE.md,
-# nằm ngoài repo), thay bằng tên file thật và đổi trang_thai. Xem AGENTS.md, mục "Nguồn".
-- id: giu-cho-co-so-toan
-  mon: co-so-toan
-  ten: "(giữ chỗ) Giáo trình Cơ sở toán / Cơ sở toán học hiện đại"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
+# Tài liệu của một môn ghi trong src/content/nguon/<mon>.yaml. File này chỉ còn ba mục giữ chỗ mà ba
+# bài mẫu của khung đang trích; khi worker môn đối chiếu được vị trí trong giáo trình thật của môn, đổi
+# nguon của bài sang mục trong <mon>.yaml rồi xoá mục ở đây. Xem AGENTS.md, mục 5.
 - id: giu-cho-giai-tich-1
   mon: giai-tich-1
   ten: "(giữ chỗ) Giáo trình Giải tích hàm một biến"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-giai-tich-2
-  mon: giai-tich-2
-  ten: "(giữ chỗ) Giáo trình Giải tích hàm nhiều biến"
   loai: giao-trinh
   so_huu: chia-se
   trang_thai: giu-cho
@@ -31,51 +20,9 @@
   loai: giao-trinh
   so_huu: chia-se
   trang_thai: giu-cho
-- id: giu-cho-cau-truc-roi-rac
-  mon: cau-truc-roi-rac
-  ten: "(giữ chỗ) Giáo trình Cấu trúc rời rạc"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
 - id: giu-cho-xac-suat
   mon: xac-suat
   ten: "(giữ chỗ) Giáo trình Lý thuyết xác suất / Xác suất thống kê"
   loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-thong-ke
-  mon: thong-ke
-  ten: "(giữ chỗ) Giáo trình Toán thống kê"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-giai-tich-so
-  mon: giai-tich-so
-  ten: "(giữ chỗ) Giáo trình Giải tích số"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-giai-tich-thuc
-  mon: giai-tich-thuc
-  ten: "(giữ chỗ) Giáo trình Giải tích hàm biến thực"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-giai-tich-ham
-  mon: giai-tich-ham
-  ten: "(giữ chỗ) Giáo trình Giải tích hàm"
-  loai: giao-trinh
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-toan-cho-ml
-  mon: toan-cho-ml
-  ten: "(giữ chỗ) Mathematics for Machine Learning / Essential Math for Data Science"
-  loai: sach
-  so_huu: chia-se
-  trang_thai: giu-cho
-- id: giu-cho-de-thi-xac-suat
-  mon: xac-suat
-  ten: "(giữ chỗ) Đề thi Lý thuyết xác suất – minh hoạ cấu trúc dữ liệu"
-  loai: de-thi
   so_huu: chia-se
   trang_thai: giu-cho
