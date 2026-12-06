@@ -19,7 +19,7 @@ Tích phân một biến $\int_a^b f(x)\,dx$ cộng $f$ dọc một đoạn th�
 
 **Loại hai: cộng phần lực dọc theo hướng đi.** Một hạt đi dọc đường cong trong trường lực $F$. Trên một bước nhỏ $\Delta\vec r$, lực sinh công $F\cdot\Delta\vec r$: chỉ phần lực **cùng phương** đường đi mới có tác dụng; lực vuông góc không sinh công, lực ngược chiều làm công âm. Cộng lại được công $\int_C F\cdot d\vec r = \int_C P\,dx + Q\,dy$. Đi ngược lại thì mọi bước $\Delta\vec r$ đổi dấu: loại hai **đổi dấu khi đổi hướng**.
 
-Với trường gradient $F = \nabla\varphi$, mỗi bước công bằng đúng độ thay đổi $\Delta\varphi$, nên tổng công chỉ là $\varphi(\text{cuối}) - \varphi(\text{đầu})$, không phụ thuộc đường đi. Đây cũng là nền tảng của phương pháp *integrated gradients* để giải thích mô hình học máy: lấy tích phân gradient của mô hình dọc đoạn thẳng từ một điểm mốc tới dữ liệu đầu vào, tổng các phần đóng góp đúng bằng độ chênh của đầu ra (bài tập 8).
+Với trường gradient $F = \nabla\varphi$, mỗi bước công bằng đúng độ thay đổi $\Delta\varphi$, nên tổng công chỉ là $\varphi(\text{cuối}) - \varphi(\text{đầu})$, không phụ thuộc đường đi. Đây cũng là nền tảng của phương pháp *integrated gradients* để giải thích mô hình học máy: lấy tích phân gradient của mô hình dọc đoạn thẳng từ một điểm mốc tới dữ liệu đầu vào, tổng các phần đóng góp đúng bằng độ chênh của đầu ra ([bài tập integrated gradients](#bt-8)).
 
 ## Minh hoạ tương tác
 
@@ -369,7 +369,7 @@ Với loại hai, cận dưới ứng với **điểm đầu**, cận trên ứn
 
 <SaiLam tieu_de="dùng công thức φ(B) − φ(A) khi chưa có hàm thế">
 
-Định lý cơ bản chỉ áp dụng khi $F = \nabla\varphi$ trên một miền chứa cả đường cong. Trường $(xy, x^2)$ trong ví dụ 3 cho hai kết quả khác nhau trên hai đường; trường xoáy điểm có hàm thế cục bộ (góc cực $\theta$) nhưng không có hàm thế trên một miền bao quanh gốc.
+Định lý cơ bản chỉ áp dụng khi $F = \nabla\varphi$ trên một miền chứa cả đường cong. Trường $(xy, x^2)$ trong ví dụ "cùng hai đầu mút, khác đường" cho hai kết quả khác nhau trên hai đường; trường xoáy điểm có hàm thế cục bộ (góc cực $\theta$) nhưng không có hàm thế trên một miền bao quanh gốc.
 
 </SaiLam>
 

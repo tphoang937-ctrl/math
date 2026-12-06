@@ -15,7 +15,7 @@ import ThongLuongMat from '../../../../components/tuong-tac/giai-tich-2/ThongLuo
 
 Công thức Green có hai dạng; mỗi dạng có một "người anh" trong không gian ba chiều.
 
-**Gauss–Ostrogradski (dạng thông lượng).** Chia một khối $V$ thành vô số hộp nhỏ. Lượng chất lỏng chảy ra khỏi mỗi hộp xấp xỉ $(\operatorname{div}F)\times(\text{thể tích hộp})$. Cộng lại: qua mỗi mặt chung giữa hai hộp kề nhau, cái chảy ra khỏi hộp này chính là cái chảy vào hộp kia, nên triệt tiêu. Chỉ còn lại các mặt nằm trên biên ngoài:
+**Gauss–Ostrogradski (dạng thông lượng).** Chia một khối $V$ thành vô số hộp nhỏ. Lượng chất lỏng chảy ra khỏi mỗi hộp xấp xỉ $\operatorname{div}F$ nhân thể tích hộp, $\operatorname{div}F\,\Delta V$. Cộng lại: qua mỗi mặt chung giữa hai hộp kề nhau, cái chảy ra khỏi hộp này chính là cái chảy vào hộp kia, nên triệt tiêu. Chỉ còn lại các mặt nằm trên biên ngoài:
 
 $$
 \oiint_{\partial V} F\cdot n\,dS = \iiint_V \operatorname{div}F\,dV .
@@ -23,7 +23,7 @@ $$
 
 Tổng nguồn bên trong bằng tổng lượng thoát ra qua vỏ. Đây là dạng toán học của mọi **định luật bảo toàn**: khối lượng, điện tích, năng lượng, và cả xác suất. Áp dụng cho mật độ xác suất $p$ trôi theo vận tốc $v$ cho phương trình liên tục $\partial_t p + \operatorname{div}(p\,v) = 0$; các mô hình sinh dữ liệu dạng dòng chảy liên tục và mô hình khuếch tán trong học máy dựa trên đúng phương trình này.
 
-**Stokes (dạng lưu số).** Phủ một mặt cong $S$ bằng các ô nhỏ. Lưu số quanh mỗi ô xấp xỉ $(\operatorname{rot}F\cdot n)\times(\text{diện tích ô})$. Cạnh chung bị đi hai lần ngược chiều nên triệt tiêu, chỉ còn đường biên của $S$:
+**Stokes (dạng lưu số).** Phủ một mặt cong $S$ bằng các ô nhỏ. Lưu số quanh mỗi ô xấp xỉ $\operatorname{rot}F\cdot n$ nhân diện tích ô, $(\operatorname{rot}F\cdot n)\,\Delta S$. Cạnh chung bị đi hai lần ngược chiều nên triệt tiêu, chỉ còn đường biên của $S$:
 
 $$
 \oint_{\partial S} F\cdot d\vec r = \iint_S \operatorname{rot}F\cdot n\,dS .
@@ -220,10 +220,10 @@ Cách thứ ba: thay nửa mặt cầu bằng đĩa phẳng $z = 0$, $n = \vec k
 
 Cho $E = \dfrac{\vec r}{r^3}$ với $\vec r = (x, y, z)$, $r = \lvert\vec r\rvert$ (trường Coulomb của một điện tích điểm). Tính thông lượng ra ngoài của $E$ qua một mặt kín trơn $S$ bất kỳ bao gốc $O$.
 
-**Lời giải.** Theo bài tập 8 bài Trường vectơ, $\operatorname{div}E = 0$ khi $r \ne 0$, nhưng $E$ không xác định tại $O$ nên không áp Gauss trực tiếp cho khối bao bởi $S$. Chọn quả cầu nhỏ $B_\varepsilon$ tâm $O$ nằm trong $S$; gọi $V$ là khối nằm giữa $S$ và mặt cầu $\partial B_\varepsilon$. Trên $V$, $E$ thuộc lớp $C^1$, nên
+**Lời giải.** Theo bài tập tìm số mũ $n$ để $r^n\vec r$ không nguồn ở bài Trường vectơ, $\operatorname{div}E = 0$ khi $r \ne 0$, nhưng $E$ không xác định tại $O$ nên không áp Gauss trực tiếp cho khối bao bởi $S$. Chọn quả cầu nhỏ $B_\varepsilon$ tâm $O$ nằm trong $S$; gọi $V$ là khối nằm giữa $S$ và mặt cầu $\partial B_\varepsilon$. Trên $V$, $E$ thuộc lớp $C^1$. Biên của $V$ gồm $S$ (pháp tuyến ra ngoài) và mặt cầu $\partial B_\varepsilon$ với pháp tuyến hướng **về phía** $O$ (ra khỏi $V$); viết $\oiint_{\partial B_\varepsilon}$ cho thông lượng theo pháp tuyến hướng ra xa $O$ thì
 
 $$
-\oiint_S E\cdot n\,dS - \oiint_{\partial B_\varepsilon\,(\text{hướng ra xa } O)} E\cdot n\,dS = \iiint_V 0\,dV = 0 .
+\oiint_S E\cdot n\,dS - \oiint_{\partial B_\varepsilon} E\cdot n\,dS = \iiint_V 0\,dV = 0 .
 $$
 
 Trên mặt cầu bán kính $\varepsilon$: $n = \vec r/\varepsilon$, $E\cdot n = \dfrac{\varepsilon^2}{\varepsilon^4} = \dfrac{1}{\varepsilon^2}$, nên thông lượng $= \dfrac{1}{\varepsilon^2}\cdot 4\pi\varepsilon^2 = 4\pi$. Vậy thông lượng qua $S$ bằng $4\pi$ với **mọi** mặt kín bao gốc, và bằng $0$ với mặt kín không bao gốc.
@@ -372,11 +372,11 @@ Cho $E = \dfrac{(x, y, z)}{(x^2 + y^2 + z^2)^{3/2}}$. Tính thông lượng ra n
 
 <LoiGiai>
 
-**Bước 1. Div.** Theo bài tập 8 bài Trường vectơ ($n = -3$), $\operatorname{div}E = 0$ tại mọi điểm khác gốc.
+**Bước 1. Div.** Theo bài tập tìm số mũ $n$ ở bài Trường vectơ ($n = -3$), $\operatorname{div}E = 0$ tại mọi điểm khác gốc.
 
 **Bước 2. Không áp Gauss trực tiếp được.** Elipxoit bao gốc, mà $E$ không xác định (và không bị chặn) tại gốc; nếu "áp Gauss" ta sẽ được $0$, sai.
 
-**Bước 3. Khoét quả cầu nhỏ.** Chọn $\varepsilon < 1$ (khi đó quả cầu $B_\varepsilon$ nằm trong elipxoit, vì bán trục nhỏ nhất bằng $1$). Trên khối $V$ giữa elipxoit $S$ và mặt cầu $\partial B_\varepsilon$, $E$ thuộc lớp $C^1$; biên ngoài của $V$ gồm $S$ (hướng ra ngoài) và $\partial B_\varepsilon$ hướng **về phía gốc**. Gauss cho:
+**Bước 3. Khoét quả cầu nhỏ.** Chọn $\varepsilon < 1$ (khi đó quả cầu $B_\varepsilon$ nằm trong elipxoit, vì bán trục nhỏ nhất bằng $1$). Trên khối $V$ giữa elipxoit $S$ và mặt cầu $\partial B_\varepsilon$, $E$ thuộc lớp $C^1$; biên của $V$, định hướng ra ngoài $V$, gồm $S$ (hướng ra ngoài) và $\partial B_\varepsilon$ hướng **về phía gốc**. Gauss cho:
 
 $$
 \oiint_S E\cdot n\,dS - \oiint_{\partial B_\varepsilon} E\cdot\frac{\vec r}{\varepsilon}\,dS = 0 .
