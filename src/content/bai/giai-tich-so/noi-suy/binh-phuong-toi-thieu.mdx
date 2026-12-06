@@ -1,0 +1,368 @@
+---
+mo_ta: Bài toán xấp xỉ theo bình phương tối thiểu với cơ sở hàm tuỳ ý; hệ phương trình chuẩn, tồn tại duy nhất và ý nghĩa phép chiếu; các dạng a + bx, a + bx + cx², a sin x + b; công thức thực nghiệm dạng mũ, luỹ thừa bằng tuyến tính hoá.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 2, mục Phương pháp bình phương bé nhất"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 4, mục 4.1–4.2 Least-squares approximation"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương Linear algebra, mục Least squares"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương Linear systems and the LU decomposition / Least squares"
+cap_nhat: 2026-12-06
+---
+
+import CongThucThucNghiem from '../../../../components/tuong-tac/giai-tich-so/CongThucThucNghiem.tsx';
+
+## Trực giác
+
+Nội suy đòi đường cong đi **đúng qua** mọi điểm. Với số liệu đo đạc thì đó là đòi hỏi sai: số liệu có sai số
+đo, và thường có rất nhiều điểm. Đi qua hết 50 điểm đo cần đa thức bậc 49, dao động dữ dội (bài sai số nội
+suy). Điều ta muốn là một **công thức đơn giản** (một đường thẳng, một hàm mũ…) với vài tham số, đi **gần** các
+điểm nhất có thể. Công thức như vậy gọi là **công thức thực nghiệm**.
+
+"Gần nhất" cần một thước đo. Với mỗi điểm, sai lệch là $r_i = y_i - f(x_i)$. Phương pháp **bình phương tối thiểu**
+chọn tham số làm nhỏ nhất tổng $S = \sum r_i^2$. Vì sao bình phương mà không phải trị tuyệt đối? Bình phương là
+hàm trơn của tham số, nên đặt đạo hàm bằng 0 được một **hệ phương trình tuyến tính** (hệ chuẩn) có nghiệm duy
+nhất, tính tay được; về thống kê, nếu sai số đo có phân phối chuẩn thì đây chính là ước lượng hợp lý cực đại.
+
+Đây là thuật toán quan trọng bậc nhất của khoa học dữ liệu: **hồi quy tuyến tính** là bình phương tối thiểu, và
+"tuyến tính" là tuyến tính theo **tham số**, nên cùng một cách làm khớp được đường thẳng, parabol, tổ hợp
+$\sin$, $\cos$. Góc nhìn đại số tuyến tính (nghiệm là phép chiếu vuông góc) có trong bài
+<LienKetBai id="dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu" /> của môn Đại số tuyến tính; bài này tập trung vào
+cách lập và giải hệ chuẩn, chọn dạng hàm và các công thức thực nghiệm phi tuyến.
+
+## Minh hoạ tương tác
+
+Chọn bộ dữ liệu và dạng hàm, kéo các điểm theo chiều dọc. Đoạn đỏ là sai lệch $r_i$; bình phương tối thiểu chọn
+hệ số làm tổng bình phương các đoạn đỏ nhỏ nhất. Bên dưới là hệ chuẩn tương ứng.
+
+- "4 điểm": đường thẳng $y = 1{,}5 + x$, $S = 1$. Kéo một điểm lên cao: cả đường thẳng bị kéo theo (điểm ngoại lai
+  ảnh hưởng mạnh vì sai lệch bị bình phương).
+- "Nhiệt độ cốc cà phê": so dạng $y = a + bx$ với dạng mũ $25 + Ae^{Bx}$ (định luật làm nguội Newton).
+- "Sản lượng áo": thử $y = a\sin x + b$ rồi $y = a + bx$; dữ liệu dao động nên không dạng nào khớp tốt.
+
+<CongThucThucNghiem client:visible preset="don-gian" dang="tuyen-tinh" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="bài toán bình phương tối thiểu">
+
+Cho $N$ điểm $(x_i; y_i)$, $i = 1, \ldots, N$, và $m$ hàm cơ sở $\varphi_1, \ldots, \varphi_m$ ($m \le N$). Tìm hệ số
+$c = (c_1, \ldots, c_m)$ của $f(x) = c_1\varphi_1(x) + \dots + c_m\varphi_m(x)$ làm nhỏ nhất
+$$
+S(c) = \sum_{i=1}^N \big(y_i - f(x_i)\big)^2 .
+$$
+Đặt ma trận $A$ cỡ $N \times m$ với $A_{ij} = \varphi_j(x_i)$ và $y = (y_1, \ldots, y_N)^T$, thì $S(c) = \|y - Ac\|^2$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hệ phương trình chuẩn">
+
+$c$ làm nhỏ nhất $S$ khi và chỉ khi $c$ là nghiệm của **hệ chuẩn**
+$$
+A^TA\,c = A^Ty, \qquad \text{tức là}\quad \sum_{k=1}^m\Big(\sum_{i=1}^N\varphi_j(x_i)\varphi_k(x_i)\Big)c_k = \sum_{i=1}^N\varphi_j(x_i)\,y_i, \quad j = 1, \ldots, m .
+$$
+Nếu các cột của $A$ độc lập tuyến tính (chẳng hạn với cơ sở $1, x, \ldots, x^{m-1}$ khi có ít nhất $m$ giá trị $x_i$ khác
+nhau) thì hệ chuẩn có nghiệm duy nhất.
+
+</DinhLy>
+
+**Chứng minh.** *Điều kiện cần.* $S$ là hàm bậc hai khả vi của $c$; tại điểm cực tiểu
+$\frac{\partial S}{\partial c_j} = -2\sum_i \varphi_j(x_i)\big(y_i - f(x_i)\big) = 0$, đó là phương trình thứ $j$ của hệ chuẩn
+(dạng ma trận: $A^T(y - Ac) = 0$).
+
+*Điều kiện đủ.* Nếu $A^T(y - Ac) = 0$ thì với mọi $v$,
+$$
+S(c + v) = \|(y - Ac) - Av\|^2 = S(c) - 2v^TA^T(y - Ac) + \|Av\|^2 = S(c) + \|Av\|^2 \ge S(c) .
+$$
+
+*Duy nhất.* Cột của $A$ độc lập nghĩa là $Av = 0 \Rightarrow v = 0$. Khi đó $v^TA^TAv = \|Av\|^2 > 0$ với $v \ne 0$, nên $A^TA$
+xác định dương, khả nghịch. Với cơ sở luỹ thừa: $Av = 0$ nghĩa là đa thức $\sum v_jx^{j-1}$ (bậc $\le m - 1$) có ít nhất
+$m$ nghiệm $x_i$ khác nhau, nên đồng nhất bằng 0. $\square$
+
+Đẳng thức $A^T(y - Ac) = 0$ nói rằng vectơ sai lệch $r = y - Ac$ **vuông góc** với mọi cột của $A$: $Ac$ là hình chiếu
+vuông góc của $y$ lên không gian sinh bởi các cột. Khi $N = m$ (và $A$ khả nghịch) thì $r = 0$: bình phương tối thiểu
+trở thành nội suy.
+
+<CongThuc tieu_de="hệ chuẩn của các dạng hay gặp (tổng lấy theo i = 1, …, N)">
+
+- $y = a + bx$: $\;Na + b\sum x_i = \sum y_i$ và $a\sum x_i + b\sum x_i^2 = \sum x_iy_i$
+- $y = a + bx + cx^2$: hàng thứ $j$ (với $j = 0, 1, 2$) là $a\sum x_i^j + b\sum x_i^{j+1} + c\sum x_i^{j+2} = \sum x_i^jy_i$
+- $y = ax$ (qua gốc toạ độ): $a = \dfrac{\sum x_iy_i}{\sum x_i^2}$
+- $y = a\sin x + b$: $\;a\sum\sin^2x_i + b\sum\sin x_i = \sum y_i\sin x_i$ và $a\sum\sin x_i + bN = \sum y_i$
+- Đường thẳng, dạng đóng: $b = \dfrac{N\sum x_iy_i - \sum x_i\sum y_i}{N\sum x_i^2 - (\sum x_i)^2}$, $a = \bar y - b\bar x$
+
+</CongThuc>
+
+<DinhNghia tieu_de="công thức thực nghiệm phi tuyến: tuyến tính hoá">
+
+Một số dạng phi tuyến theo tham số đưa được về dạng tuyến tính bằng phép đổi biến:
+
+- $y = ae^{bx}$ ($y > 0$): $\ln y = \ln a + bx$, khớp đường thẳng $Y = A + bx$ với $Y = \ln y$, rồi $a = e^A$;
+- $y = ax^b$ ($x, y > 0$): $\ln y = \ln a + b\ln x$, khớp đường thẳng theo $X = \ln x$, $Y = \ln y$;
+- $y = a + \frac bx$: đặt $X = \frac1x$, khớp $y = a + bX$ (vẫn tuyến tính theo tham số, không cần lấy log);
+- $y = C + ae^{bx}$ với $C$ đã biết (nhiệt độ môi trường): khớp dạng mũ cho $y - C$.
+
+</DinhNghia>
+
+<LuuY tieu_de="tuyến tính hoá không cho đúng nghiệm bình phương tối thiểu của dữ liệu gốc">
+
+Khi lấy log, ta làm nhỏ nhất $\sum(\ln y_i - \ln f(x_i))^2$ chứ không phải $\sum(y_i - f(x_i))^2$. Vì
+$\ln y - \ln f \approx \frac{y - f}{f}$, cách làm này đo sai lệch **tương đối**, điểm có $y$ nhỏ được coi trọng hơn. Kết quả
+thường đủ tốt, và là điểm xuất phát cho các phương pháp phi tuyến (Gauss–Newton) khi cần chính xác hơn.
+
+</LuuY>
+
+<LuuY tieu_de="về mặt số học">
+
+Ma trận $A^TA$ có số điều kiện bằng **bình phương** số điều kiện của $A$; với cơ sở $1, x, \ldots, x^m$ và $m$ lớn, hệ
+chuẩn rất nhạy với sai số làm tròn. Thư viện số giải bình phương tối thiểu bằng phân tích QR (trực giao hoá
+Gram–Schmidt) hoặc SVD thay vì lập $A^TA$. Tính tay vài tham số thì hệ chuẩn là đủ. Một mẹo đơn giản: dời gốc
+$x$ về gần giữa dữ liệu ($x - \bar x$) làm hệ chuẩn bớt nhạy và gọn số hơn.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="đường thẳng bằng bảng tổng">
+
+Khớp $y = a + bx$ cho $(0; 1)$, $(1; 3)$, $(2; 4)$, $(3; 4)$.
+
+| $x_i$ | $y_i$ | $x_i^2$ | $x_iy_i$ |
+|---|---|---|---|
+| 0 | 1 | 0 | 0 |
+| 1 | 3 | 1 | 3 |
+| 2 | 4 | 4 | 8 |
+| 3 | 4 | 9 | 12 |
+| **Tổng: 6** | **12** | **14** | **23** |
+
+Hệ chuẩn: $4a + 6b = 12$, $6a + 14b = 23$. Từ phương trình đầu $a = 3 - 1{,}5b$; thay vào: $18 + 5b = 23$, $b = 1$, $a = 1{,}5$.
+Vậy $y = 1{,}5 + x$. Sai lệch $-0{,}5;\ 0{,}5;\ 0{,}5;\ -0{,}5$ có tổng bằng 0 và $S = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="parabol bình phương tối thiểu">
+
+Khớp $y = a + bx + cx^2$ cho $x = -1, 0, 1, 2$ và $y = 2{,}1;\ 0{,}9;\ 2{,}2;\ 4{,}8$.
+
+Các tổng: $\sum 1 = 4$, $\sum x = 2$, $\sum x^2 = 6$, $\sum x^3 = 8$, $\sum x^4 = 18$, $\sum y = 10$, $\sum xy = 9{,}7$, $\sum x^2y = 23{,}5$. Hệ chuẩn:
+$$
+\begin{cases} 4a + 2b + 6c = 10 \\ 2a + 6b + 8c = 9{,}7 \\ 6a + 8b + 18c = 23{,}5 \end{cases}
+\;\Rightarrow\; a = 1{,}08,\; b = -0{,}01,\; c = 0{,}95 .
+$$
+Kiểm tra phương trình đầu: $4{,}32 - 0{,}02 + 5{,}7 = 10$. Vậy $y \approx 1{,}08 - 0{,}01x + 0{,}95x^2$ (dữ liệu tạo từ $x^2 + 1$ cộng nhiễu),
+$S = 0{,}072$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng mũ bằng tuyến tính hoá">
+
+Khớp $y = ae^{bx}$ cho $x = 0, 1, 2, 3$ và $y = 2{,}0;\ 2{,}7;\ 3{,}7;\ 5{,}0$.
+
+**Đổi biến** $Y = \ln y$: $0{,}693147;\ 0{,}993252;\ 1{,}308333;\ 1{,}609438$. Tổng $\sum Y = 4{,}604170$, $\sum xY = 8{,}438231$; $\sum x = 6$,
+$\sum x^2 = 14$.
+
+**Hệ chuẩn** cho $Y = A + bx$: $4A + 6b = 4{,}604170$, $6A + 14b = 8{,}438231$. Giải:
+$b = \frac{4\cdot 8{,}438231 - 6\cdot 4{,}604170}{4\cdot 14 - 36} = \frac{6{,}127906}{20} = 0{,}306395$, $A = \frac{4{,}604170 - 6b}{4} = 0{,}691449$.
+
+**Trở về** $a = e^{0{,}691449} = 1{,}99661$. Vậy $y \approx 1{,}9966\,e^{0{,}3064x}$.
+
+</ViDu>
+
+<ViDu tieu_de="dạng luỹ thừa: thang log–log">
+
+Khớp $y = ax^b$ cho $(1; 1{,}5)$, $(2; 4{,}1)$, $(4; 11{,}5)$, $(8; 32)$. Với $X = \ln x$, $Y = \ln y$: $\sum X = 4{,}158883$,
+$\sum X^2 = 6{,}726342$, $\sum Y = 7{,}724535$, $\sum XY = 11{,}570629$, $N = 4$.
+
+$b = \frac{4\cdot 11{,}570629 - 4{,}158883\cdot 7{,}724535}{4\cdot 6{,}726342 - 4{,}158883^2} = 1{,}4733$, $\ln a = \frac{7{,}724535 - 1{,}4733\cdot 4{,}158883}{4} = 0{,}39930$,
+$a = 1{,}4908$. Vậy $y \approx 1{,}4908\,x^{1{,}4733}$. Trên giấy log–log, dữ liệu dạng luỹ thừa nằm gần một đường
+thẳng có hệ số góc $b$: đó là cách nhận ra dạng hàm trước khi khớp.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Phương pháp bình phương tối thiểu chọn tham số của $f$ để làm nhỏ nhất đại lượng nào (với $r_i = y_i - f(x_i)$)?
+
+<TracNghiem lua_chon={["Σ rᵢ", "Σ |rᵢ|", "Σ rᵢ²", "max |rᵢ|"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Tên gọi nói lên tất cả: tổng **bình phương** các sai lệch, $S = \sum r_i^2$.
+
+**Bước 2.** $\sum r_i$ không dùng được (sai lệch âm, dương triệt tiêu nhau); $\sum|r_i|$ và $\max|r_i|$ là các tiêu chuẩn
+khác (hồi quy trung vị, xấp xỉ đều), không dẫn tới hệ tuyến tính.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Khớp đường thẳng $y = a + bx$ cho ba điểm $(1; 1)$, $(2; 2)$, $(3; 2)$. Tìm hệ số góc $b$.
+
+<DapSo gia_tri="0,5" />
+
+<LoiGiai>
+
+**Bước 1.** $N = 3$, $\sum x = 6$, $\sum x^2 = 14$, $\sum y = 5$, $\sum xy = 1 + 4 + 6 = 11$.
+
+**Bước 2.** Hệ chuẩn: $3a + 6b = 5$, $6a + 14b = 11$. Nhân phương trình đầu với 2 rồi trừ: $2b = 1$, $b = 0{,}5$, $a = \frac23$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Khớp $y = ax$ (đường thẳng qua gốc) cho $(1; 2)$, $(2; 3{,}9)$, $(3; 6{,}2)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="2,0286" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $S(a) = \sum(y_i - ax_i)^2$, $S'(a) = -2\sum x_i(y_i - ax_i) = 0$ cho $a = \dfrac{\sum x_iy_i}{\sum x_i^2}$.
+
+**Bước 2.** $\sum x_iy_i = 2 + 7{,}8 + 18{,}6 = 28{,}4$, $\sum x_i^2 = 14$, $a = 28{,}4/14 = 2{,}0286$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Khớp $y = ae^{bx}$ bằng tuyến tính hoá cho $(0; 3)$, $(1; 6)$, $(2; 12)$. Tìm $b$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0,6931" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $Y = \ln y$: $\ln 3$, $\ln 3 + \ln 2$, $\ln 3 + 2\ln 2$: ba điểm thẳng hàng trên mặt phẳng $(x; Y)$.
+
+**Bước 2.** Đường thẳng bình phương tối thiểu qua ba điểm thẳng hàng chính là đường thẳng đó (sai lệch bằng 0):
+$Y = \ln 3 + (\ln 2)x$. Vậy $b = \ln 2 \approx 0{,}6931$, $a = 3$: $y = 3\cdot 2^x$.
+
+**Bước 3 (kiểm tra bằng hệ chuẩn).** $\sum x = 3$, $\sum x^2 = 5$, $\sum Y = 3\ln 3 + 3\ln 2$, $\sum xY = 3\ln 3 + 5\ln 2$;
+$b = \frac{3(3\ln 3 + 5\ln 2) - 3(3\ln 3 + 3\ln 2)}{3\cdot 5 - 9} = \frac{6\ln 2}{6} = \ln 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Khớp $y = a + \dfrac bx$ cho $(1; 5)$, $(2; 3)$, $(4; 2)$. Tìm $b$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $X = 1/x$: $1;\ 0{,}5;\ 0{,}25$. Các tổng: $\sum X = 1{,}75$, $\sum X^2 = 1{,}3125$, $\sum y = 10$, $\sum Xy = 5 + 1{,}5 + 0{,}5 = 7$.
+
+**Bước 2.** Hệ chuẩn: $3a + 1{,}75b = 10$, $1{,}75a + 1{,}3125b = 7$. Định thức $3\cdot 1{,}3125 - 1{,}75^2 = 0{,}875$;
+$b = \frac{3\cdot 7 - 1{,}75\cdot 10}{0{,}875} = 4$, $a = \frac{10\cdot 1{,}3125 - 1{,}75\cdot 7}{0{,}875} = 1$.
+
+**Bước 3.** $y = 1 + \frac4x$ đi đúng qua cả ba điểm ($S = 0$): dữ liệu được tạo từ chính dạng này.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh: nếu mô hình có số hạng hằng (hàm cơ sở $\varphi \equiv 1$) thì tổng các sai lệch của nghiệm bình phương tối
+thiểu bằng 0. Suy ra đường thẳng bình phương tối thiểu luôn đi qua điểm trung bình $(\bar x; \bar y)$.
+
+<LoiGiai>
+
+**Bước 1.** Phương trình chuẩn ứng với $\varphi_j \equiv 1$ là $\sum_i 1\cdot(y_i - f(x_i)) = 0$, tức $\sum r_i = 0$.
+
+**Bước 2.** Với $f = a + bx$: $\sum(y_i - a - bx_i) = 0$, chia cho $N$: $\bar y = a + b\bar x$. Vậy $(\bar x; \bar y)$ nằm trên đường thẳng.
+
+**Bước 3.** Hệ quả thực hành: $a = \bar y - b\bar x$, nên chỉ cần tính $b$ (công thức trong khung).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Khớp $y = a + bx^2$ cho $(-1; 3)$, $(0; 1)$, $(1; 2)$, $(2; 9)$. Tìm $b$ (4 chữ số thập phân).
+
+<DapSo gia_tri="2,0556" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** Hai hàm cơ sở $1$ và $x^2$. Tổng: $N = 4$, $\sum x^2 = 1 + 0 + 1 + 4 = 6$, $\sum x^4 = 18$, $\sum y = 15$,
+$\sum x^2y = 3 + 0 + 2 + 36 = 41$.
+
+**Bước 2.** Hệ chuẩn: $4a + 6b = 15$, $6a + 18b = 41$. Nhân phương trình đầu với $1{,}5$: $6a + 9b = 22{,}5$; trừ: $9b = 18{,}5$,
+$b = 2{,}0556$, $a = (15 - 6b)/4 = 0{,}6667$.
+
+**Bước 3.** $y \approx 0{,}6667 + 2{,}0556x^2$. Lưu ý mô hình tuyến tính theo tham số $a, b$ dù phi tuyến theo $x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Khi khớp $y = ae^{bx}$ bằng cách khớp đường thẳng cho $\ln y$, ta làm nhỏ nhất $\tilde S = \sum(\ln y_i - \ln a - bx_i)^2$.
+Chứng minh rằng khi các sai lệch tương đối nhỏ, $\tilde S \approx \sum\left(\frac{y_i - f(x_i)}{f(x_i)}\right)^2$ với $f = ae^{bx}$, và đề xuất
+một tổng bình phương **có trọng số** cho dữ liệu đã lấy log để xấp xỉ tốt hơn $S = \sum(y_i - f(x_i))^2$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $\varepsilon_i = \frac{y_i - f_i}{f_i}$ với $f_i = f(x_i)$. Khi đó $\ln y_i - \ln f_i = \ln(1 + \varepsilon_i) = \varepsilon_i - \frac{\varepsilon_i^2}{2} + \dots \approx \varepsilon_i$
+khi $|\varepsilon_i|$ nhỏ. Vì $\ln f_i = \ln a + bx_i$, ta có $\tilde S = \sum(\ln y_i - \ln f_i)^2 \approx \sum \varepsilon_i^2$.
+
+**Bước 2.** Như vậy tuyến tính hoá đo sai lệch tương đối: điểm có $y$ lớn bị "coi nhẹ" so với $S$, vì
+$(y_i - f_i)^2 = f_i^2\varepsilon_i^2$.
+
+**Bước 3.** Để xấp xỉ $S$, nhân trọng số $w_i = f_i^2 \approx y_i^2$: làm nhỏ nhất $\sum y_i^2(\ln y_i - \ln a - bx_i)^2$. Đây vẫn là bài
+toán bình phương tối thiểu tuyến tính theo $(\ln a, b)$ với hệ chuẩn có trọng số
+$\sum w_i\varphi_j(x_i)\varphi_k(x_i)$, giải được bằng tay. Nghiệm của nó gần nghiệm của $S$ hơn, và thường dùng làm điểm
+xuất phát cho phương pháp Gauss–Newton.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm Σxᵢ² với (Σxᵢ)²">
+
+Trong hệ chuẩn và công thức của $b$ có cả $\sum x_i^2$ (tổng các bình phương) và $(\sum x_i)^2$ (bình phương của tổng). Lập
+bảng có cột $x_i^2$, $x_iy_i$ rồi cộng cột giúp tránh nhầm.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy log nhưng quên đổi ngược hệ số">
+
+Khớp $\ln y = A + bx$ cho $A = \ln a$, phải trả lời $a = e^A$. Với dạng $y = C + ae^{bx}$ (biết $C$), phải lấy log của
+$y - C$, không phải của $y$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng mô hình phi tuyến theo x thì không dùng được hệ chuẩn">
+
+$y = a\sin x + b$, $y = a + bx^2$, $y = a + b/x$ đều **tuyến tính theo tham số**: lập hệ chuẩn trực tiếp với các hàm cơ sở,
+không cần lấy log. Chỉ khi tham số nằm trong hàm mũ hay số mũ ($ae^{bx}$, $ax^b$) mới cần tuyến tính hoá.
+
+</SaiLam>
+
+<SaiLam tieu_de="chọn dạng hàm theo S nhỏ nhất">
+
+Thêm tham số (bậc cao hơn) luôn làm $S$ không tăng, đến khi bằng 0 (nội suy). $S$ nhỏ chưa chắc là mô hình tốt: hãy
+chọn dạng hàm theo hiểu biết về hiện tượng (làm nguội theo hàm mũ, dao động theo $\sin$) và kiểm tra bằng dữ liệu
+không dùng để khớp, đúng tinh thần kiểm định chéo trong học máy.
+
+</SaiLam>

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Demo, NumberInput, Select, Slider, Tex } from '../core';
-import { giaiTruyHoi, tinhDay, type LoaiNghiem } from './lib/truy-hoi';
+import { giaiTruyHoi, tinhDay, type LoaiNghiem, vietHeThuc } from './lib/truy-hoi';
 
 export interface DayTruyHoiProps {
   /** hệ số của a_{n-1} */
@@ -52,7 +52,7 @@ export default function DayTruyHoi({ c1 = 1, c2 = 1, a0 = 0, a1 = 1, so_hang = 1
     setC(moi);
     setMau('tu-chon');
   };
-  const hethuc = h2 === 0 ? `a_n = ${h1}a_{n-1}` : `a_n = ${h1}a_{n-1} ${h2 < 0 ? '-' : '+'} ${Math.abs(h2)}a_{n-2}`;
+  const hethuc = vietHeThuc(h1, h2);
 
   const controls = (
     <>

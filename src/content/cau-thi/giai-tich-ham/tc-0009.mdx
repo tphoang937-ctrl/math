@@ -1,0 +1,40 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung
+diem: 2.5
+nguon_noi_bo: giai-tich-ham-de-ck-1
+---
+
+Với $x \in C([0, 1], \mathbb{R})$ đặt $Tx$ là hàm cho bởi
+
+$$
+Tx(t) = \int_0^1 x(s)\cos(st)\,ds, \quad 0 \le t \le 1 .
+$$
+
+(a) Chứng tỏ $T$ là ánh xạ tuyến tính liên tục từ $C([0, 1], \mathbb{R})$ với $\|x\| = \sup_{t \in [0,1]}|x(t)|$ vào chính nó.
+
+(b) Ước lượng $\|T\|$.
+
+(c) Hãy tính chính xác $\|T\|$.
+
+<LoiGiai>
+
+**(a) Bước 1 ($Tx$ liên tục).** Với $t, t' \in [0, 1]$, theo định lý giá trị trung bình $|\cos(st) - \cos(st')| \le s|t - t'| \le |t - t'|$ (vì $s \in [0, 1]$). Do đó
+
+$$
+|Tx(t) - Tx(t')| \le \int_0^1 |x(s)|\,|\cos(st) - \cos(st')|\,ds \le \|x\|\,|t - t'| ,
+$$
+
+nên $Tx \in C([0, 1], \mathbb{R})$.
+
+**Bước 2 (tuyến tính).** Tích phân tuyến tính: $T(\alpha x + \beta y) = \alpha Tx + \beta Ty$.
+
+**Bước 3 (bị chặn).** $|Tx(t)| \le \int_0^1|x(s)|\,|\cos(st)|\,ds \le \|x\|\int_0^1 1\,ds = \|x\|$. Vậy $\|Tx\| \le \|x\|$: $T$ bị chặn nên liên tục.
+
+**(b)** Từ Bước 3: $\|T\| \le 1$.
+
+**(c)** Lấy $x_0 \equiv 1$, $\|x_0\| = 1$. Khi đó $Tx_0(0) = \int_0^1 1\,ds = 1$ (và $Tx_0(t) = \frac{\sin t}{t}$ với $t > 0$, luôn $\le 1$). Vậy $\|Tx_0\| = 1$, nên $\|T\| \ge 1$.
+
+**Kết luận.** $\|T\| = 1$.
+
+</LoiGiai>

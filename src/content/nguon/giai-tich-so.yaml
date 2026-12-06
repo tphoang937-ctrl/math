@@ -154,6 +154,12 @@
   so_huu: chu-du-an
   trang_thai: da-xac-minh
   ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."
+- id: giai-tich-so-umd-amsc460-gk2-2019
+  ten: "AMSC/CMSC 460 Computational Methods, Midterm 2 (18/4/2019, 75 phút), University of Maryland – umd-amsc460-2019-midterm2.pdf (bản dịch tiếng Việt)"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Đề công khai trên trang môn học https://math.umd.edu/~dlevy/classes/amsc460/exams.html ; giấy phép chưa rõ. Câu hỏi được dịch sang tiếng Việt; lời giải tự soạn."
 
 # ---------- Đề thi bổ sung cho chương Hệ phương trình (thư viện chia sẻ, thư mục "GIẢI TÍCH SỐ") ----------
 - id: giai-tich-so-sgu-ck-2022-2023-hk1-de02

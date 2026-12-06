@@ -1,0 +1,29 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-004
+thu_tu: 3
+nguon_noi_bo: giai-tich-thuc-de-do-do-3
+---
+
+Cho $(X, \mathcal{M}, \mu)$, $A_1, A_2 \in \mathcal{M}$. Đặt $\Phi(E) = 2\mu(E \cap A_1) + 3\mu(E \cap A_2)$, $\forall E \in \mathcal{M}$. Chứng minh $\Phi$ là một độ đo.
+
+<LoiGiai>
+
+**Bước 1 (thu hẹp là độ đo).** Với $A \in \mathcal{M}$ cố định, đặt $\mu_A(E) = \mu(E \cap A)$. Ta có $E \cap A \in \mathcal{M}$, $\mu_A(\varnothing) = \mu(\varnothing) = 0$. Nếu $E_n$ đôi một rời nhau thì các $E_n \cap A$ cũng rời nhau và $\left(\bigcup E_n\right) \cap A = \bigcup (E_n \cap A)$, nên
+
+$$
+\mu_A\left(\bigcup_n E_n\right) = \mu\left(\bigcup_n (E_n \cap A)\right) = \sum_n \mu(E_n \cap A) = \sum_n \mu_A(E_n) .
+$$
+
+Vậy $\mu_{A_1}$, $\mu_{A_2}$ là độ đo trên $(X, \mathcal{M})$.
+
+**Bước 2 (tổ hợp dương).** $\Phi = 2\mu_{A_1} + 3\mu_{A_2}$ nhận giá trị trong $[0; +\infty]$, $\Phi(\varnothing) = 0$, và với $E_n$ rời nhau, cộng hai chuỗi số hạng không âm:
+
+$$
+\Phi\left(\bigcup_n E_n\right) = 2\sum_n \mu_{A_1}(E_n) + 3\sum_n \mu_{A_2}(E_n) = \sum_n \Phi(E_n) .
+$$
+
+**Kết luận.** $\Phi$ là một độ đo trên $(X, \mathcal{M})$.
+
+</LoiGiai>

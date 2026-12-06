@@ -1,0 +1,27 @@
+---
+bai: [giai-tich-thuc/do-do/do-do-lebesgue]
+muc: van-dung
+nguon_noi_bo: giai-tich-thuc-de-gthbt-3
+---
+
+Hãy cho ví dụ (kèm chứng minh) một tập con $A$ trong $\mathbb{R}^2$ thoả mãn đồng thời các tính chất sau:
+
+a) $A$ là tập đếm được;
+
+b) $A$ có độ đo bằng $0$;
+
+c) $A$ có thể tích không bằng $0$.
+
+<LoiGiai>
+
+**Ví dụ.** $A = \{(x, y) \in [0, 1]^2 : x, y \in \mathbb{Q}\} = (\mathbb{Q} \cap [0, 1])^2$.
+
+**a) Đếm được.** $\mathbb{Q} \cap [0, 1]$ đếm được, và tích Descartes của hai tập đếm được là đếm được. Vậy $A = \{a_1, a_2, \dots\}$.
+
+**b) Độ đo 0.** Cho $\varepsilon > 0$. Phủ điểm $a_k$ bằng một hình vuông tâm $a_k$ có diện tích $\varepsilon / 2^k$. Tổng diện tích các hình vuông là $\sum_k \varepsilon/2^k = \varepsilon$. Vì $\varepsilon$ tuỳ ý, độ đo (Lebesgue, ngoài) của $A$ bằng $0$. (Cách khác: mỗi điểm có độ đo $0$, $A$ là hợp đếm được các điểm, dùng σ-cộng tính.)
+
+**c) Thể tích (Jordan) khác 0.** Thể tích ngoài dùng phủ **hữu hạn** bằng hình chữ nhật. Cho một phủ hữu hạn $A \subset R_1 \cup \dots \cup R_m$; thay mỗi $R_i$ bằng hình chữ nhật đóng $\overline{R_i}$ (không đổi diện tích). Hợp hữu hạn tập đóng là tập đóng chứa $A$, nên chứa bao đóng $\overline{A} = [0, 1]^2$ (điểm hữu tỷ trù mật trong hình vuông). Do đó tổng diện tích $\sum_i |R_i| \ge 1$, nên thể tích ngoài của $A$ bằng $1 \ne 0$. (Thể tích trong bằng $0$ vì $A$ không chứa hình chữ nhật nào; $A$ thậm chí không có thể tích Jordan.)
+
+**Ý nghĩa.** Độ đo Lebesgue cho phép phủ bằng **đếm được** hình chữ nhật nên "bỏ qua" mọi tập đếm được; thể tích Jordan (nền của tích phân Riemann) chỉ dùng phủ hữu hạn nên nhìn thấy cả bao đóng.
+
+</LoiGiai>

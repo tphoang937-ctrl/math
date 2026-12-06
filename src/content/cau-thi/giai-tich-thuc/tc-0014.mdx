@@ -1,0 +1,21 @@
+---
+bai: [giai-tich-thuc/do-do/do-do-lebesgue]
+muc: thong-hieu
+bo_de: bo-002
+thu_tu: 5
+nguon_noi_bo: giai-tich-thuc-de-do-do-1
+---
+
+Cho hàm $f(x) = 1/|\cos x|$ với $\cos x \ne 0$, $f(x) = 1$ với $\cos x \ne 0$, $g(x) = 2/|\cos x|$ với $\cos x \ne 0$, $g(x) = -3$ với $\cos x = 0$. Chứng minh $0 \le f \le g$ hầu khắp nơi theo độ đo Lebesgue.
+
+<LoiGiai>
+
+**Lưu ý về đề.** Vế thứ hai của định nghĩa $f$ phải hiểu là $f(x) = 1$ khi $\cos x = 0$ (đề gốc ghi lặp điều kiện $\cos x \ne 0$); kết luận không phụ thuộc giá trị đó.
+
+**Bước 1 (tập ngoại lệ).** $N = \{x : \cos x = 0\} = \left\{\tfrac\pi2 + k\pi : k \in \mathbb{Z}\right\}$ là tập đếm được. Mỗi điểm có độ đo Lebesgue $0$, nên theo σ-cộng tính $m(N) = \sum_k 0 = 0$.
+
+**Bước 2 (ngoài N).** Với $\cos x \ne 0$: $0 < |\cos x| \le 1$ nên $f(x) = \frac{1}{|\cos x|} > 0$ và $g(x) = \frac{2}{|\cos x|} = 2f(x) \ge f(x)$. Vậy $0 \le f(x) \le g(x)$.
+
+**Bước 3 (kết luận).** Tập các điểm mà "$0 \le f \le g$" sai nằm trong $N$ (thật vậy trên $N$: $g = -3 < 0 < 1 = f$, bất đẳng thức sai), và $m(N) = 0$. Vậy $0 \le f \le g$ hầu khắp nơi.
+
+</LoiGiai>

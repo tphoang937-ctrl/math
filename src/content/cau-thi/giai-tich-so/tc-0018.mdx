@@ -1,0 +1,46 @@
+---
+bai: [giai-tich-so/tich-phan-so/hinh-thang-simpson]
+muc: van-dung
+bo_de: bo-008
+thu_tu: 3
+diem: 1.5
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2019-2020-hk2
+---
+
+Cho hàm $g(x) = e^{-x^2}$ và các mốc giá trị của biến $x$ là: $x_0 = 0$; $x_1 = 0{,}2$; $x_2 = 0{,}4$; $x_3 = 0{,}6$;
+$x_4 = 0{,}8$; $x_5 = 1$; $x_6 = 1{,}2$.
+
+a) Áp dụng công thức hình thang 6 đoạn chia với 7 mốc giá trị nêu trên ta có $I = \displaystyle\int_0^{1{,}2} g(x)\,dx \approx I_H = \;$**(10)**
+với sai số tuyệt đối $|I - I_H| \le \;$**(11)**.
+
+b) Áp dụng công thức Simpson 6 đoạn chia với 7 mốc giá trị nêu trên ta có $I = \displaystyle\int_0^{1{,}2} g(x)\,dx \approx I_S = \;$**(12)**.
+
+<LoiGiai>
+
+**Bước 1: bảng giá trị** ($h = 0{,}2$):
+
+| $x_i$ | 0 | 0,2 | 0,4 | 0,6 | 0,8 | 1 | 1,2 |
+|---|---|---|---|---|---|---|---|
+| $g(x_i)$ | 1 | 0,9607894 | 0,8521438 | 0,6976763 | 0,5272924 | 0,3678794 | 0,2369278 |
+
+**Bước 2: ý (10), hình thang.**
+$$
+I_H = h\left[\frac{g_0 + g_6}{2} + g_1 + g_2 + g_3 + g_4 + g_5\right] = 0{,}2\left[0{,}6184639 + 3{,}4057814\right] = 0{,}8048490 .
+$$
+
+**Bước 3: ý (11), đánh giá sai số.** $g''(x) = (4x^2 - 2)e^{-x^2}$. Trên $[0; 1{,}2]$, đạo hàm của $g''$ là
+$g'''(x) = (12x - 8x^3)e^{-x^2} = 4x(3 - 2x^2)e^{-x^2} \ge 0$ nên $g''$ tăng từ $g''(0) = -2$ tới $g''(1{,}2) = 3{,}76\cdot 0{,}2369 \approx 0{,}891$.
+Do đó $M_2 = \max|g''| = 2$ và
+$$
+|I - I_H| \le \frac{M_2(b - a)h^2}{12} = \frac{2\cdot 1{,}2\cdot 0{,}04}{12} = 0{,}008 .
+$$
+
+**Bước 4: ý (12), Simpson** (6 đoạn, số đoạn chẵn):
+$$
+I_S = \frac{h}{3}\left[g_0 + g_6 + 4(g_1 + g_3 + g_5) + 2(g_2 + g_4)\right] = \frac{0{,}2}{3}\left[1{,}2369278 + 4\cdot 2{,}0263452 + 2\cdot 1{,}3794362\right] = 0{,}8067454 .
+$$
+Đối chiếu: $\int_0^{1{,}2} e^{-x^2}dx = \frac{\sqrt\pi}{2}\,\mathrm{erf}(1{,}2) = 0{,}8067448$; sai số thật của hình thang là $0{,}0019$ (dưới
+cận $0{,}008$), của Simpson chỉ khoảng $6\cdot 10^{-7}$.
+
+</LoiGiai>

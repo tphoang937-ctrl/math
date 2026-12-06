@@ -1,0 +1,22 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: thong-hieu
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ca-2
+---
+
+Cho $X, Y$ là hai không gian tuyến tính định chuẩn và $A : X \to Y$ là một toán tử cộng tính, tức là $A(x + y) = Ax + Ay$, với mọi $x, y \in X$.
+
+Chứng minh rằng: Nếu $A$ liên tục tại $0$ thì $A$ liên tục trên $X$.
+
+<LoiGiai>
+
+**Bước 1 ($A0 = 0$).** Từ cộng tính, $A0 = A(0 + 0) = A0 + A0$, nên $A0 = 0$. Cũng có $A(-x) = -Ax$ vì $Ax + A(-x) = A(x + (-x)) = A0 = 0$.
+
+**Bước 2 (dùng tiêu chuẩn dãy).** Lấy $x \in X$ và dãy $x_n \to x$ trong $X$. Khi đó $x_n - x \to 0$.
+
+**Bước 3.** $A$ liên tục tại 0 nên $A(x_n - x) \to A0 = 0$ trong $Y$. Theo cộng tính và Bước 1, $A(x_n - x) = Ax_n + A(-x) = Ax_n - Ax$. Vậy $\|Ax_n - Ax\| \to 0$, tức $Ax_n \to Ax$.
+
+**Kết luận.** $A$ liên tục tại mọi $x \in X$. Chỉ cần cộng tính, không cần thuần nhất $A(\lambda x) = \lambda Ax$.
+
+</LoiGiai>

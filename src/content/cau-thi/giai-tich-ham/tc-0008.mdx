@@ -1,0 +1,38 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung
+diem: 2.5
+nguon_noi_bo: giai-tich-ham-de-ck-2
+---
+
+Cho $X = C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục trên $[0, 1]$ với chuẩn $\|\cdot\|_X : X \to \mathbb{R}$ được xác định bởi $\|x\|_X = \max_{t \in [0,1]}|x(t)|$, với $x \in X$. Giả sử $L(X)$ là không gian định chuẩn gồm các ánh xạ tuyến tính liên tục từ $X$ vào $X$ với chuẩn $\|\cdot\| : L(X) \to \mathbb{R}$ được xác định bởi
+
+$$
+\|T\| = \sup_{x \ne 0}\frac{\|Tx\|_X}{\|x\|_X},
+$$
+
+với $T \in L(X)$. Xét toán tử $A : X \to X$ xác định bởi $Ax(t) = 2x(t) - 5tx(t)$, $t \in [0, 1]$.
+
+Chứng minh rằng:
+
+a) $A$ là một ánh xạ tuyến tính liên tục trên $X$.
+
+b) Tính $\|A\|$.
+
+<LoiGiai>
+
+Đặt $\varphi(t) = 2 - 5t$; khi đó $Ax(t) = \varphi(t)x(t)$ (toán tử nhân).
+
+**a) Bước 1 ($A$ đi vào $X$).** $\varphi$ và $x$ liên tục nên $Ax = \varphi x$ liên tục trên $[0, 1]$.
+
+**Bước 2 (tuyến tính).** $A(\alpha x + \beta y)(t) = \varphi(t)(\alpha x(t) + \beta y(t)) = \alpha Ax(t) + \beta Ay(t)$.
+
+**Bước 3 (bị chặn).** $\varphi$ tuyến tính, giảm từ $\varphi(0) = 2$ xuống $\varphi(1) = -3$, nên $\max_{[0,1]}|\varphi| = 3$. Với mọi $t$: $|Ax(t)| = |\varphi(t)|\,|x(t)| \le 3\|x\|_X$, nên $\|Ax\|_X \le 3\|x\|_X$. Vậy $A$ bị chặn, do đó liên tục.
+
+**b) Bước 4.** Từ Bước 3, $\|A\| \le 3$.
+
+**Bước 5 (đạt).** Với $x_0 \equiv 1$: $\|x_0\|_X = 1$, $Ax_0(t) = 2 - 5t$, $\|Ax_0\|_X = \max|2 - 5t| = 3$ (tại $t = 1$). Nên $\|A\| \ge 3$.
+
+**Kết luận.** $\|A\| = 3$. Lưu ý không lấy $\max(2 - 5t) = 2$: chuẩn dùng trị tuyệt đối.
+
+</LoiGiai>

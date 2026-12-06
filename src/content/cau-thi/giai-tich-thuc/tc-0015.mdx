@@ -1,0 +1,26 @@
+---
+bai: [giai-tich-thuc/tich-phan-lebesgue/ham-do-duoc]
+muc: nhan-biet
+bo_de: bo-002
+thu_tu: 6
+nguon_noi_bo: giai-tich-thuc-de-do-do-1
+---
+
+CMR hàm $f: \mathbb{R} \to \mathbb{R}$, $f(x) = 2e^x$ là đo được Borel trên $\mathbb{R}$. Có cách chứng minh nào khác không?
+
+<LoiGiai>
+
+Cần chứng minh: $f^{-1}(B)$ là tập Borel với mọi tập Borel $B$; đủ kiểm tra với một họ sinh $\mathcal{B}(\mathbb{R})$, chẳng hạn các nửa đường $(a; +\infty)$.
+
+**Cách 1 (tính trực tiếp $\{f > a\}$).**
+
+- Nếu $a < 0$ (hoặc $a = 0$): $2e^x > 0 \ge a$ với mọi $x$, nên $\{f > a\} = \mathbb{R}$.
+- Nếu $a > 0$: $2e^x > a \iff x > \ln\frac a2$, nên $\{f > a\} = \left(\ln\frac a2; +\infty\right)$.
+
+Cả hai đều là tập mở, nên Borel. Vậy $f$ đo được Borel.
+
+**Cách 2 (liên tục).** $f$ liên tục trên $\mathbb{R}$, nên nghịch ảnh mọi tập mở là tập mở (Borel). Họ $\{B : f^{-1}(B) \in \mathcal{B}(\mathbb{R})\}$ là một σ-đại số chứa mọi tập mở, nên chứa $\mathcal{B}(\mathbb{R})$.
+
+**Cách 3 (đơn điệu).** $f$ tăng ngặt, nên mỗi tập $\{f > a\}$ là một nửa đường $(c; +\infty)$, $[c; +\infty)$, $\mathbb{R}$ hoặc $\varnothing$, đều là tập Borel.
+
+</LoiGiai>

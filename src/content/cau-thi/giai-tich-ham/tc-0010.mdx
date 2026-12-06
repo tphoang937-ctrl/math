@@ -1,0 +1,22 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ca-6
+---
+
+Cho $X, Y$ là hai không gian định chuẩn và $A : X \to Y$ là một toán tử tuyến tính. Giả sử với mỗi dãy $\{x_n\} \subset X$, $x_n \to 0$ khi $n \to \infty$ thì $\{Ax_n\}$ là một dãy bị chặn. Chứng minh rằng $A$ là một toán tử liên tục.
+
+<LoiGiai>
+
+Chỉ cần chứng minh $A$ bị chặn (toán tử tuyến tính bị chặn thì liên tục). Phản chứng.
+
+**Bước 1.** Giả sử $A$ không bị chặn: với mọi $n \in \mathbb{N}$ không có bất đẳng thức $\|Ax\| \le n^2\|x\|$ cho mọi $x$, nên có $x_n \ne 0$ với $\|Ax_n\| > n^2\|x_n\|$.
+
+**Bước 2 (chuẩn hoá).** Đặt $y_n = \dfrac{x_n}{n\|x_n\|}$. Khi đó $\|y_n\| = \frac1n \to 0$, tức $y_n \to 0$.
+
+**Bước 3.** Theo tuyến tính, $\|Ay_n\| = \dfrac{\|Ax_n\|}{n\|x_n\|} > \dfrac{n^2\|x_n\|}{n\|x_n\|} = n$. Vậy $\{Ay_n\}$ không bị chặn, trái giả thiết.
+
+**Kết luận.** $A$ bị chặn, nên liên tục. Mấu chốt là chọn hệ số $n^2$: chia cho $n$ để $y_n \to 0$ mà ảnh vẫn còn lớn cỡ $n$.
+
+</LoiGiai>

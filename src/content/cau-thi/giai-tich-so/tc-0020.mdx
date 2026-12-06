@@ -1,0 +1,52 @@
+---
+bai: [giai-tich-so/noi-suy/spline]
+muc: van-dung
+bo_de: bo-010
+thu_tu: 1
+diem: 10
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-gk2-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+Tìm spline bậc ba $s(x)$ nội suy bảng
+
+| $x$ | $-1$ | $0$ | $1$ |
+|---|---|---|---|
+| $y$ | $1$ | $0$ | $1$ |
+
+trên $[-1; 1]$, biết $s''(-1) = s''(1) = 0$. Dùng các điểm nội suy làm mốc của spline.
+
+*Ghi chú: rất tiếc không thể giải bài này bằng cách đoán đáp số; cần tính toán.*
+
+<LoiGiai>
+
+**Cách 1: theo mômen.** Đây là spline tự nhiên, $h = 1$, $M_0 = M_2 = 0$. Phương trình cho $M_1$:
+$$
+4M_1 = 6\,(y_2 - 2y_1 + y_0) = 6(1 - 0 + 1) = 12 \;\Rightarrow\; M_1 = 3 .
+$$
+Trên $[0; 1]$, dùng công thức theo mômen với $x_i = 0$, $x_{i+1} = 1$, $M_i = 3$, $M_{i+1} = 0$:
+$$
+s(x) = 3\,\frac{(1 - x)^3}{6} + \left(0 - \frac{3}{6}\right)(1 - x) + (1 - 0)\,x = \frac{(1 - x)^3}{2} - \frac{1 - x}{2} + x .
+$$
+Khai triển: $\frac{1 - 3x + 3x^2 - x^3}{2} - \frac12 + \frac x2 + x = -\frac12x^3 + \frac32x^2$. Do đối xứng của dữ liệu, trên $[-1; 0]$:
+$s(x) = \frac12x^3 + \frac32x^2$.
+
+**Cách 2: hệ số trực tiếp.** Đặt $s_0(x) = a_0x^3 + b_0x^2 + c_0x + d_0$ trên $[-1; 0]$, $s_1(x) = a_1x^3 + b_1x^2 + c_1x + d_1$ trên $[0; 1]$.
+
+- $s(0) = 0$: $d_0 = d_1 = 0$.
+- Nối $s'$, $s''$ tại 0: $c_0 = c_1$, $b_0 = b_1$.
+- $s(-1) = 1$: $-a_0 + b_0 - c_0 = 1$; $s(1) = 1$: $a_1 + b_1 + c_1 = 1$.
+- $s''(-1) = -6a_0 + 2b_0 = 0$; $s''(1) = 6a_1 + 2b_1 = 0$.
+
+Đặt $b = b_0 = b_1$, $c = c_0 = c_1$: $a_0 = \frac b3$, $a_1 = -\frac b3$. Hai điều kiện nội suy: $-\frac b3 + b - c = 1$ và $-\frac b3 + b + c = 1$; trừ
+nhau được $c = 0$, rồi $\frac{2b}{3} = 1$, $b = \frac32$. Vậy $a_0 = \frac12$, $a_1 = -\frac12$.
+
+**Kết luận.**
+$$
+s(x) = \begin{cases} \frac12x^3 + \frac32x^2, & -1 \le x \le 0, \\ -\frac12x^3 + \frac32x^2, & 0 \le x \le 1. \end{cases}
+$$
+Kiểm tra: $s(\pm1) = 1$, $s''(x) = \pm 3x + 3$ bằng 0 tại $\mp 1$ và liên tục tại 0 (cùng bằng 3).
+
+</LoiGiai>

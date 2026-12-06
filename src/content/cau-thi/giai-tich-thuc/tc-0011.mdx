@@ -1,0 +1,28 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-002
+thu_tu: 2
+nguon_noi_bo: giai-tich-thuc-de-do-do-1
+---
+
+Cho $X = \{a, b, c, d\}$. Đặt $A = \{a, b\}$, $\mathcal{F} = \{A\}$. Hỏi (i) $\mathcal{F}$ có là σ-đại số không? (ii) Nếu $\mathcal{M}$ là một σ-đại số trên $X$ và $\mathcal{M} \supset \mathcal{F}$ thì $\mathcal{M}$ chứa các tập con nào? (iii) Tìm tất cả các σ-đại số chứa $\mathcal{F}$, (iv) σ-đại số nhỏ nhất $\sigma(\mathcal{F})$ là gì? (v) tập hợp $B = \{b, c\}$ có đo được theo $\sigma(\mathcal{F})$ không?
+
+<LoiGiai>
+
+**(i)** Không: $\mathcal{F} = \{\{a, b\}\}$ không chứa $X$ (cũng không chứa phần bù $\{c, d\}$).
+
+**(ii)** $\mathcal{M}$ chứa $X$, $\varnothing = X \setminus X$, $A = \{a, b\}$ và phần bù $X \setminus A = \{c, d\}$. Vậy $\mathcal{M} \supset \{\varnothing, \{a, b\}, \{c, d\}, X\}$.
+
+**(iii)** Trên tập hữu hạn, mỗi σ-đại số $\mathcal{M}$ ứng với một phân hoạch của $X$ thành các nguyên tử (tập khác rỗng nhỏ nhất của $\mathcal{M}$), và $\mathcal{M}$ gồm mọi hợp của nguyên tử. $\mathcal{M} \ni \{a, b\}$ khi và chỉ khi $\{a, b\}$ là hợp của nguyên tử, tức phân hoạch mịn hơn $\{\{a, b\}, \{c, d\}\}$. Mỗi khối $\{a, b\}$, $\{c, d\}$ hoặc giữ nguyên hoặc tách đôi, nên có $2 \times 2 = 4$ σ-đại số:
+
+- nguyên tử $\{a, b\}, \{c, d\}$: $\mathcal{M}_1 = \{\varnothing, \{a, b\}, \{c, d\}, X\}$;
+- nguyên tử $\{a\}, \{b\}, \{c, d\}$: $\mathcal{M}_2 = \{\varnothing, \{a\}, \{b\}, \{a, b\}, \{c, d\}, \{a, c, d\}, \{b, c, d\}, X\}$;
+- nguyên tử $\{a, b\}, \{c\}, \{d\}$: $\mathcal{M}_3 = \{\varnothing, \{c\}, \{d\}, \{c, d\}, \{a, b\}, \{a, b, c\}, \{a, b, d\}, X\}$;
+- bốn nguyên tử một điểm: $\mathcal{M}_4 = \mathcal{P}(X)$ (16 tập).
+
+**(iv)** $\sigma(\mathcal{F})$ là giao của mọi σ-đại số chứa $\mathcal{F}$, bằng $\mathcal{M}_1 = \{\varnothing, \{a, b\}, \{c, d\}, X\}$ (nó là σ-đại số, chứa $\mathcal{F}$ và theo (ii) nằm trong mọi σ-đại số chứa $\mathcal{F}$).
+
+**(v)** $B = \{b, c\} \notin \mathcal{M}_1$, nên $B$ không đo được theo $\sigma(\mathcal{F})$. ($B$ đo được theo $\mathcal{M}_4$, nhưng không theo $\mathcal{M}_2$, $\mathcal{M}_3$.)
+
+</LoiGiai>

@@ -1,0 +1,411 @@
+---
+mo_ta: Spline bậc ba; đếm điều kiện nối trơn; spline tự nhiên và spline kẹp; hệ ba đường chéo cho các mômen, tồn tại duy nhất nhờ chéo trội; sai số O(h⁴); tính chất độ cong cực tiểu.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 4, mục Cubic splines"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 3, mục 3.9 Spline interpolation"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Interpolation, bài Cubic spline interpolation"
+cap_nhat: 2026-12-06
+---
+
+import SplineBacBa from '../../../../components/tuong-tac/giai-tich-so/SplineBacBa.tsx';
+
+## Trực giác
+
+Bài trước cho thấy một đa thức bậc cao qua nhiều mốc dễ dao động mạnh. Cách làm của người vẽ kỹ thuật ngày
+trước gợi ý lối ra: họ dùng một **thước dẻo** (tiếng Anh *spline*), ghim cố định tại các điểm cho trước, để thước
+tự uốn. Thước chọn hình dạng ít tốn năng lượng uốn nhất, nên êm và không dao động thừa.
+
+Mô hình toán của thước dẻo: trên mỗi đoạn $[x_i; x_{i+1}]$ dùng **một đa thức bậc ba riêng**, và ghép các mảnh sao
+cho chỗ nối không thấy gãy: giá trị, độ dốc và độ cong (đạo hàm cấp hai) đều liên tục. Mỗi mảnh chỉ bậc ba
+nên không thể uốn lượn nhiều; mốc càng dày, spline càng sát hàm, sai số giảm như $h^4$ mà không bao giờ gặp
+hiện tượng Runge.
+
+Ẩn số tiện nhất là độ cong tại mốc $M_i = S''(x_i)$ (gọi là **mômen**, theo nghĩa cơ học của thước). Điều kiện
+nối trơn biến thành một hệ tuyến tính **ba đường chéo**, giải bằng khử Gauss trong $O(n)$ phép tính.
+
+Spline có mặt khắp nơi: đường cong trong phần mềm đồ hoạ và phông chữ, quỹ đạo robot, đường cong lãi suất
+trong tài chính; trong thống kê và học máy, hồi quy spline và mô hình cộng tính tổng quát (GAM) dùng cơ sở
+spline để học các quan hệ phi tuyến mà vẫn trơn.
+
+## Minh hoạ tương tác
+
+Kéo các mốc và so đường xanh (spline tự nhiên) với đường đỏ (đa thức nội suy một mảnh qua cùng các mốc).
+
+- "11 mốc đều của $1/(1 + 25x^2)$": đa thức bậc 10 sai tới gần $1{,}92$ ở hai đầu, spline chỉ sai khoảng $0{,}022$.
+- "7 mốc dạng bậc thang": đa thức nội suy vọt lên vọt xuống, spline chỉ hơi nhô ra gần chỗ nhảy.
+- Kéo một mốc ở giữa: spline thay đổi rõ ở gần mốc đó và tắt dần ra xa (các mômen giảm nhanh), còn đa thức nội
+  suy đổi trên cả đoạn.
+
+<SplineBacBa client:visible preset="runge" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="spline bậc ba nội suy">
+
+Cho lưới $a = x_0 < x_1 < \dots < x_n = b$ và giá trị $y_0, \ldots, y_n$. Hàm $S$ trên $[a; b]$ là **spline bậc ba nội suy**
+nếu
+
+1. trên mỗi đoạn $[x_i; x_{i+1}]$, $S$ trùng với một đa thức $S_i$ bậc không quá 3;
+2. $S \in C^2[a; b]$: tại mỗi mốc trong $x_1, \ldots, x_{n-1}$, hai mảnh kề nhau có cùng giá trị, cùng đạo hàm cấp
+   một và cùng đạo hàm cấp hai;
+3. $S(x_i) = y_i$, $i = 0, \ldots, n$.
+
+Thêm điều kiện biên:
+
+- **spline tự nhiên**: $S''(a) = S''(b) = 0$;
+- **spline kẹp**: $S'(a) = y'_0$, $S'(b) = y'_n$ cho trước (thường là $f'(a)$, $f'(b)$).
+
+</DinhNghia>
+
+**Đếm điều kiện.** $n$ mảnh bậc ba có $4n$ hệ số. Mỗi mảnh khớp hai đầu: $2n$ điều kiện; đạo hàm cấp một và cấp
+hai liên tục tại $n - 1$ mốc trong: $2(n - 1)$ điều kiện. Tổng $4n - 2$, thiếu đúng **hai**: đó là hai điều kiện
+biên.
+
+<DinhLy tieu_de="công thức theo mômen">
+
+Đặt $h_i = x_{i+1} - x_i$ và $M_i = S''(x_i)$. Trên $[x_i; x_{i+1}]$:
+$$
+S(x) = M_i\frac{(x_{i+1} - x)^3}{6h_i} + M_{i+1}\frac{(x - x_i)^3}{6h_i} + \left(\frac{y_i}{h_i} - \frac{M_ih_i}{6}\right)(x_{i+1} - x) + \left(\frac{y_{i+1}}{h_i} - \frac{M_{i+1}h_i}{6}\right)(x - x_i) .
+$$
+Các mômen thoả, với $i = 1, \ldots, n - 1$:
+$$
+h_{i-1}M_{i-1} + 2(h_{i-1} + h_i)M_i + h_iM_{i+1} = 6\left(\frac{y_{i+1} - y_i}{h_i} - \frac{y_i - y_{i-1}}{h_{i-1}}\right) .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Trên mỗi đoạn $S$ là bậc ba nên $S''$ là bậc nhất, và vì $S''$ liên tục với giá trị $M_i$ tại mốc,
+$S''(x) = M_i\frac{x_{i+1} - x}{h_i} + M_{i+1}\frac{x - x_i}{h_i}$. Lấy nguyên hàm hai lần được hai số hạng bậc ba trong công
+thức cộng một hàm bậc nhất $C(x_{i+1} - x) + D(x - x_i)$; điều kiện $S(x_i) = y_i$, $S(x_{i+1}) = y_{i+1}$ cho
+$C = \frac{y_i}{h_i} - \frac{M_ih_i}{6}$, $D = \frac{y_{i+1}}{h_i} - \frac{M_{i+1}h_i}{6}$. Công thức này tự đảm bảo $S$ và $S''$ liên tục. Còn lại
+điều kiện $S'$ liên tục tại $x_i$. Đạo hàm của mảnh $i$ tại đầu trái và mảnh $i - 1$ tại đầu phải:
+$$
+S'(x_i^+) = -\frac{M_ih_i}{3} - \frac{M_{i+1}h_i}{6} + \frac{y_{i+1} - y_i}{h_i}, \qquad S'(x_i^-) = \frac{M_{i-1}h_{i-1}}{6} + \frac{M_ih_{i-1}}{3} + \frac{y_i - y_{i-1}}{h_{i-1}} .
+$$
+Cho hai vế bằng nhau và nhân 6 được phương trình mômen. $\square$
+
+<CongThuc tieu_de="điều kiện biên và trường hợp mốc cách đều">
+
+- Spline tự nhiên: $M_0 = M_n = 0$, còn $n - 1$ phương trình cho $M_1, \ldots, M_{n-1}$
+- Spline kẹp, đầu trái: $2h_0M_0 + h_0M_1 = 6\left(\frac{y_1 - y_0}{h_0} - y'_0\right)$
+- Spline kẹp, đầu phải: $h_{n-1}M_{n-1} + 2h_{n-1}M_n = 6\left(y'_n - \frac{y_n - y_{n-1}}{h_{n-1}}\right)$
+- Mốc cách đều bước $h$: $M_{i-1} + 4M_i + M_{i+1} = \frac{6}{h^2}\left(y_{i+1} - 2y_i + y_{i-1}\right)$
+
+</CongThuc>
+
+<DinhLy tieu_de="tồn tại và duy nhất">
+
+Với mọi lưới và mọi dữ liệu, spline tự nhiên và spline kẹp tồn tại và duy nhất.
+
+</DinhLy>
+
+**Chứng minh.** Theo công thức theo mômen, spline xác định bởi các $M_i$, nên chỉ cần hệ phương trình mômen có
+nghiệm duy nhất. Ma trận hệ (cả hai loại biên) **chéo trội ngặt**: ở hàng trong, phần tử chéo $2(h_{i-1} + h_i)$ lớn
+hơn tổng trị tuyệt đối hai phần tử còn lại $h_{i-1} + h_i$; ở hai hàng biên của spline kẹp, $2h_0 > h_0$. Ma trận
+chéo trội ngặt khả nghịch: nếu $Am = 0$ với $m \ne 0$, chọn $k$ có $|m_k|$ lớn nhất, hàng $k$ cho
+$|a_{kk}||m_k| = \left|\sum_{j \ne k}a_{kj}m_j\right| \le \sum_{j \ne k}|a_{kj}|\,|m_k| < |a_{kk}||m_k|$, vô lý. $\square$
+
+Chéo trội ngặt còn bảo đảm khử Gauss không cần chọn trụ là ổn định, nên thuật toán Thomas (khử Gauss cho
+ma trận ba đường chéo) giải hệ với khoảng $8n$ phép tính.
+
+<DinhLy tieu_de="sai số của spline kẹp (phát biểu)">
+
+Nếu $f \in C^4[a; b]$, $h = \max h_i$ và $S$ là spline kẹp với $y'_0 = f'(a)$, $y'_n = f'(b)$ thì
+$$
+\max_{[a; b]}|f(x) - S(x)| \le \frac{5}{384}\,M_4\,h^4, \qquad M_4 = \max_{[a; b]}|f^{(4)}| .
+$$
+Spline tự nhiên áp $S''(a) = S''(b) = 0$ dù $f''$ ở hai đầu có thể khác 0, nên sai số gần hai đầu chỉ cỡ $h^2$; ở
+xa hai đầu nó vẫn gần như tốt bằng spline kẹp.
+
+</DinhLy>
+
+<DinhLy tieu_de="độ cong cực tiểu của spline tự nhiên">
+
+Trong mọi hàm $g \in C^2[a; b]$ có $g(x_i) = y_i$ với mọi $i$, spline tự nhiên $S$ làm nhỏ nhất "năng lượng uốn"
+$$
+\int_a^b g''(x)^2\,dx .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Đặt $e = g - S$, thì $e(x_i) = 0$ với mọi $i$ và
+$\int g''^2 = \int S''^2 + 2\int S''e'' + \int e''^2$. Tích phân từng phần trên từng đoạn, với $S'''$ là hằng số $c_i$ trên
+$(x_i; x_{i+1})$:
+$$
+\int_a^b S''e''\,dx = \Big[S''e'\Big]_a^b - \sum_{i=0}^{n-1} c_i\int_{x_i}^{x_{i+1}} e'\,dx = 0 - \sum_{i=0}^{n-1}c_i\big(e(x_{i+1}) - e(x_i)\big) = 0 ,
+$$
+vì $S''(a) = S''(b) = 0$ và $e$ bằng 0 tại mọi mốc. Vậy $\int g''^2 = \int S''^2 + \int e''^2 \ge \int S''^2$. $\square$
+
+Với độ cong nhỏ thì $\int g''^2$ xấp xỉ năng lượng uốn của thước, nên định lý giải thích vì sao thước dẻo tự uốn
+thành spline tự nhiên.
+
+## Ví dụ
+
+<ViDu tieu_de="spline tự nhiên qua ba mốc">
+
+Tìm spline tự nhiên qua $(1; 2)$, $(2; 3)$, $(3; 5)$ và tính $S(1{,}5)$.
+
+**Hệ mômen.** $h = 1$, $M_0 = M_2 = 0$, một phương trình: $4M_1 = 6\big((5 - 3) - (3 - 2)\big) = 6$, nên $M_1 = 1{,}5$.
+
+**Các mảnh.** Trên $[1; 2]$:
+$S_0(x) = 1{,}5\frac{(x - 1)^3}{6} + 2(2 - x) + \left(3 - \frac{1{,}5}{6}\right)(x - 1) = 0{,}25(x - 1)^3 + 2(2 - x) + 2{,}75(x - 1)$.
+Trên $[2; 3]$: $S_1(x) = 0{,}25(3 - x)^3 + 2{,}75(3 - x) + 5(x - 2)$.
+
+**Giá trị.** $S(1{,}5) = 0{,}25\cdot 0{,}125 + 2\cdot 0{,}5 + 2{,}75\cdot 0{,}5 = 2{,}40625$.
+
+**Kiểm tra nối trơn tại 2.** $S_0'(2) = 0{,}75 - 2 + 2{,}75 = 1{,}5$; $S_1'(2) = -0{,}75 - 2{,}75 + 5 = 1{,}5$. $S_0''(2) = 1{,}5 = S_1''(2)$.
+
+</ViDu>
+
+<ViDu tieu_de="bốn mốc: giải hệ hai ẩn">
+
+Spline tự nhiên qua $(0; 0)$, $(1; 1)$, $(2; 0)$, $(3; 1)$ (mốc cách đều, $h = 1$).
+
+$$
+\begin{cases} 4M_1 + M_2 = 6(0 - 2\cdot 1 + 0) = -12 \\ M_1 + 4M_2 = 6(1 - 2\cdot 0 + 1) = 12 \end{cases}
+\;\Rightarrow\; M_1 = -4,\; M_2 = 4 .
+$$
+Trên $[1; 2]$: $S(x) = -4\frac{(2 - x)^3}{6} + 4\frac{(x - 1)^3}{6} + \left(1 + \frac46\right)(2 - x) + \left(0 - \frac46\right)(x - 1)$, nên
+$S(1{,}5) = -\frac{4}{48} + \frac{4}{48} + \frac53\cdot 0{,}5 - \frac23\cdot 0{,}5 = 0{,}5$ (đúng như tính đối xứng của dữ liệu). Tương tự
+$S(0{,}5) = 0{,}75$. Dấu của mômen cho biết chỗ lồi lõm: cong xuống ở mốc 1 ($M_1 < 0$), cong lên ở mốc 2.
+
+</ViDu>
+
+<ViDu tieu_de="tự nhiên hay kẹp: dữ liệu của x²">
+
+Dữ liệu $(0; 0)$, $(0{,}5; 0{,}25)$, $(1; 1)$ của $f(x) = x^2$.
+
+**Spline tự nhiên.** $4M_1 = \frac{6}{0{,}25}(1 - 0{,}5 + 0) = 12$, $M_1 = 3$. Trên $[0; 0{,}5]$:
+$S(x) = 3\frac{x^3}{3} + \left(0{,}5 - \frac{3\cdot 0{,}5}{6}\right)x = x^3 + 0{,}25x$, nên $S(0{,}25) = 0{,}078125$ (đúng là $0{,}0625$).
+
+**Spline kẹp** với $S'(0) = f'(0) = 0$, $S'(1) = f'(1) = 2$. Ba phương trình (với $h = 0{,}5$):
+
+- $2\cdot 0{,}5M_0 + 0{,}5M_1 = 6(0{,}5 - 0) = 3$
+- $0{,}5M_0 + 2M_1 + 0{,}5M_2 = 6(1{,}5 - 0{,}5) = 6$
+- $0{,}5M_1 + 2\cdot 0{,}5M_2 = 6(2 - 1{,}5) = 3$
+
+Nghiệm $M_0 = M_1 = M_2 = 2$, tức $S''\equiv 2$ và $S = x^2$: spline kẹp **tái tạo đúng** mọi đa thức bậc ba khi cho
+đúng đạo hàm hai đầu, còn spline tự nhiên thì không (vì $f''(0) = 2 \ne 0$).
+
+</ViDu>
+
+<ViDu tieu_de="sai số giảm như h⁴">
+
+Spline kẹp của $\sin x$ trên $[0; \pi]$ với $n$ đoạn đều (tính bằng chương trình ở minh hoạ):
+
+| $n$ | 5 | 10 | 20 |
+|---|---|---|---|
+| sai số cực đại | $\approx 4{,}3\cdot 10^{-4}$ | $\approx 2{,}6\cdot 10^{-5}$ | $\approx 1{,}6\cdot 10^{-6}$ |
+
+Mỗi lần gấp đôi $n$, sai số giảm khoảng $16 = 2^4$ lần, khớp với cận $\frac{5}{384}h^4$ (với $M_4 = 1$, $n = 10$: cận
+$\frac{5}{384}(0{,}314)^4 \approx 1{,}27\cdot 10^{-4}$, sai số thật nhỏ hơn cận khoảng 5 lần).
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Spline bậc ba trên lưới có 5 mốc ($n = 4$ đoạn) có bao nhiêu hệ số cần tìm, và cần thêm bao nhiêu điều kiện
+biên ngoài các điều kiện nội suy và nối trơn?
+
+<TracNghiem lua_chon={["16 hệ số, thêm 2 điều kiện", "20 hệ số, thêm 2 điều kiện", "16 hệ số, thêm 4 điều kiện", "12 hệ số, không cần thêm"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** 4 đoạn, mỗi đoạn một đa thức bậc ba (4 hệ số): $16$ hệ số.
+
+**Bước 2.** Nội suy: $2\cdot 4 = 8$; nối $S'$, $S''$ tại 3 mốc trong: $6$. Tổng $14$, thiếu $2$: hai điều kiện biên.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hàm $S(x) = x^3$ trên $[-1; 0]$ và $S(x) = x^3 + 2x^2$ trên $[0; 1]$ có là spline bậc ba không?
+
+<TracNghiem lua_chon={["Có", "Không: S không liên tục tại 0", "Không: S′ không liên tục tại 0", "Không: S″ không liên tục tại 0"]} dung={3} />
+
+<LoiGiai>
+
+**Bước 1.** Tại $0$: hai mảnh cùng giá trị $0$; đạo hàm $3x^2$ và $3x^2 + 4x$ cùng bằng $0$.
+
+**Bước 2.** Đạo hàm cấp hai: $6x \to 0$ và $6x + 4 \to 4$. Khác nhau, nên $S \notin C^2$: không phải spline bậc ba.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm spline tự nhiên qua $(0; 0)$, $(1; 1)$, $(2; 0)$ và tính $S(0{,}5)$.
+
+<DapSo gia_tri="0,6875" />
+
+<LoiGiai>
+
+**Bước 1.** $h = 1$: $4M_1 = 6(0 - 2 + 0) = -12$, $M_1 = -3$; $M_0 = M_2 = 0$.
+
+**Bước 2.** Trên $[0; 1]$: $S(x) = -3\frac{x^3}{6} + 0\cdot(1 - x) + \left(1 + \frac36\right)x = -0{,}5x^3 + 1{,}5x$.
+
+**Bước 3.** $S(0{,}5) = -0{,}0625 + 0{,}75 = 0{,}6875$. Kiểm tra $S(1) = 1$, $S''(0) = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $S(x) = x^3 + x$ trên $[0; 1]$ và $S(x) = a + b(x - 1) + c(x - 1)^2 + d(x - 1)^3$ trên $[1; 2]$. Tìm $a, b, c, d$ để $S$
+là spline bậc ba thoả $S''(2) = 0$. Nhập $d$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Tại $x = 1$, mảnh đầu có $S(1) = 2$, $S'(1) = 3 + 1 = 4$, $S''(1) = 6$.
+
+**Bước 2.** Mảnh sau có giá trị, đạo hàm cấp một, cấp hai tại $1$ lần lượt là $a$, $b$, $2c$. Nối trơn: $a = 2$, $b = 4$, $c = 3$.
+
+**Bước 3.** $S''(2) = 2c + 6d = 6 + 6d = 0$ nên $d = -1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tìm spline tự nhiên qua $(0; 1)$, $(1; 0)$, $(2; 0)$, $(3; 1)$ và tính $S(1{,}5)$.
+
+<DapSo gia_tri="-0,15" />
+
+<LoiGiai>
+
+**Bước 1.** $h = 1$, $M_0 = M_3 = 0$:
+
+- $4M_1 + M_2 = 6(0 - 0 + 1) = 6$
+- $M_1 + 4M_2 = 6(1 - 0 + 0) = 6$
+
+Trừ hai phương trình: $M_1 = M_2$, rồi $5M_1 = 6$: $M_1 = M_2 = 1{,}2$.
+
+**Bước 2.** Trên $[1; 2]$, $y_1 = y_2 = 0$:
+$S(x) = 1{,}2\frac{(2 - x)^3}{6} + 1{,}2\frac{(x - 1)^3}{6} - 0{,}2(2 - x) - 0{,}2(x - 1)$.
+
+**Bước 3.** $S(1{,}5) = 0{,}2\cdot 0{,}125 + 0{,}2\cdot 0{,}125 - 0{,}1 - 0{,}1 = -0{,}15$. Spline võng xuống dưới trục hoành giữa hai mốc
+bằng 0, vì nó phải cong lên để tới hai mốc đầu, cuối.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tìm spline kẹp trên lưới chỉ có hai mốc $(0; 0)$, $(1; 1)$ với $S'(0) = S'(1) = 0$, và tính $S(0{,}25)$.
+
+<DapSo gia_tri="0,15625" />
+
+<LoiGiai>
+
+**Bước 1.** $n = 1$, $h = 1$. Hai phương trình biên:
+
+- $2M_0 + M_1 = 6(1 - 0) = 6$
+- $M_0 + 2M_1 = 6(0 - 1) = -6$
+
+nên $M_0 = 6$, $M_1 = -6$.
+
+**Bước 2.** $S(x) = 6\frac{(1 - x)^3}{6} - 6\frac{x^3}{6} + (0 - 1)(1 - x) + (1 + 1)x = (1 - x)^3 - x^3 - 1 + 3x$. Khai triển:
+$S(x) = 3x^2 - 2x^3$.
+
+**Bước 3.** $S(0{,}25) = 3\cdot 0{,}0625 - 2\cdot 0{,}015625 = 0{,}15625$. (Đây là đường cong "smoothstep" quen thuộc trong
+đồ hoạ máy tính.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Với mốc cách đều, viết hệ mômen của spline tự nhiên cho 5 mốc $x_i = i$ ($i = 0, \ldots, 4$) và dữ liệu $y = (0; 0; 1; 0; 0)$.
+Giải hệ và nhận xét độ lớn các mômen khi đi xa mốc $x_2$.
+
+<LoiGiai>
+
+**Bước 1.** $h = 1$, vế phải $6(y_{i+1} - 2y_i + y_{i-1})$: với $i = 1$: $6$; $i = 2$: $-12$; $i = 3$: $6$. Hệ:
+
+- $4M_1 + M_2 = 6$
+- $M_1 + 4M_2 + M_3 = -12$
+- $M_2 + 4M_3 = 6$
+
+**Bước 2.** Đối xứng nên $M_1 = M_3$. Từ phương trình đầu $M_2 = 6 - 4M_1$; thay vào phương trình giữa:
+$2M_1 + 4(6 - 4M_1) = -12$, $-14M_1 = -36$, $M_1 = \frac{18}{7} \approx 2{,}571$, $M_2 = 6 - \frac{72}{7} = -\frac{30}{7} \approx -4{,}286$.
+
+**Bước 3.** Nhận xét: $|M_1|/|M_2| = 0{,}6$, và ở hai đầu $M_0 = M_4 = 0$. Với lưới dài hơn, các mômen gây bởi một mốc
+lệch giảm theo cấp số nhân với công bội khoảng $2 - \sqrt3 \approx 0{,}27$ khi đi xa: ảnh hưởng của một số liệu chủ yếu
+**cục bộ**, trái với đa thức nội suy một mảnh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh: trong mọi hàm $g \in C^2[a; b]$ có $g(x_i) = y_i$ với mọi $i$ **và** $g'(a) = y'_0$, $g'(b) = y'_n$, spline kẹp $S$ (cùng
+dữ liệu và cùng đạo hàm hai đầu) làm nhỏ nhất $\int_a^b g''^2\,dx$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $e = g - S$: $e(x_i) = 0$ với mọi $i$, và $e'(a) = e'(b) = 0$ vì $g$, $S$ cùng đạo hàm ở hai đầu.
+
+**Bước 2.** $\int g''^2 = \int S''^2 + 2\int S''e'' + \int e''^2$.
+
+**Bước 3.** Tích phân từng phần, $S'''$ là hằng số $c_i$ trên $(x_i; x_{i+1})$:
+$$
+\int_a^b S''e''\,dx = S''(b)e'(b) - S''(a)e'(a) - \sum_i c_i\big(e(x_{i+1}) - e(x_i)\big) = 0 .
+$$
+Khác với spline tự nhiên, ở đây số hạng biên triệt tiêu nhờ $e'(a) = e'(b) = 0$ chứ không nhờ $S''(a) = S''(b) = 0$.
+
+**Bước 4.** Vậy $\int g''^2 = \int S''^2 + \int e''^2 \ge \int S''^2$, dấu bằng khi $e'' \equiv 0$, tức $e$ bậc nhất; mà $e(a) = e(b) = 0$ nên
+$e \equiv 0$, $g = S$. Spline kẹp là cực tiểu duy nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên điều kiện biên">
+
+Chỉ với điều kiện nội suy và nối trơn, hệ thiếu hai phương trình và có vô số spline. Phải nói rõ spline tự nhiên
+($M_0 = M_n = 0$) hay spline kẹp (cho $S'(a)$, $S'(b)$), và dùng đúng hai hàng biên tương ứng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hệ số 2 và 4 trên đường chéo">
+
+Hàng trong có đường chéo $2(h_{i-1} + h_i)$; chỉ khi mốc cách đều và chia cả hàng cho $h$ mới thành $4$ (với vế phải
+$\frac{6}{h^2}(y_{i+1} - 2y_i + y_{i-1})$). Quên chia vế phải cho $h^2$ là lỗi rất hay gặp khi $h \ne 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ spline tự nhiên là tốt nhất ở mọi nơi">
+
+"Tự nhiên" chỉ là tên gọi: điều kiện $S''(a) = S''(b) = 0$ là **giả định** về hàm. Khi $f''(a)$ hay $f''(b)$ khác 0, sai số
+gần hai đầu lớn hơn hẳn spline kẹp (ví dụ dữ liệu của $x^2$). Biết đạo hàm hai đầu thì dùng spline kẹp.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng spline để ngoại suy">
+
+Ngoài $[x_0; x_n]$, spline chỉ là phần kéo dài của mảnh bậc ba đầu hoặc cuối, không có cơ sở để tin. Spline là công cụ
+nội suy.
+
+</SaiLam>

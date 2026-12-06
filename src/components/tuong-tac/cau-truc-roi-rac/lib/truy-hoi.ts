@@ -252,3 +252,17 @@ export function giaiTruyHoi(heSo: number[], dau: number[]): LoiGiaiTruyHoi {
     congThuc: (n) => v[0]! * Math.pow(v[2]!, n) + v[1]! * Math.pow(v[3]!, n),
   };
 }
+
+/** TeX của hệ thức a_n = c1 a_{n-1} + c2 a_{n-2}: bỏ số hạng hệ số 0, không in hệ số ±1. */
+export function vietHeThuc(c1: number, c2: number): string {
+  const so = (c: number, a: string) => (Math.abs(c) === 1 ? a : `${Math.abs(c)}${a}`);
+  const hang: string[] = [];
+  for (const [c, a] of [
+    [c1, 'a_{n-1}'],
+    [c2, 'a_{n-2}'],
+  ] as const) {
+    if (c === 0) continue;
+    hang.push(hang.length === 0 ? `${c < 0 ? '-' : ''}${so(c, a)}` : `${c < 0 ? '-' : '+'} ${so(c, a)}`);
+  }
+  return `a_n = ${hang.length ? hang.join(' ') : '0'}`;
+}

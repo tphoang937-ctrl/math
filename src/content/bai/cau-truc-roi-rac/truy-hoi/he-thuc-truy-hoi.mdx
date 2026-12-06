@@ -159,6 +159,12 @@ $$
 a_n = \alpha c^n + \frac{d}{1 - c}.
 $$
 
+<LuuY tieu_de="vế phải dạng đa thức nhân luỹ thừa">
+
+Tổng quát, nếu $F(n) = P(n)\, s^n$ với $P$ là đa thức bậc $d$: khi $s$ không là nghiệm đặc trưng, tìm nghiệm riêng dạng $p_n = Q(n)\, s^n$ với $Q$ là đa thức bậc $d$; khi $s$ là nghiệm đặc trưng bội $m$, tìm $p_n = n^m Q(n)\, s^n$. Chẳng hạn $a_n = a_{n-1} + 3$ có $s = 1$ là nghiệm đặc trưng nên không có nghiệm riêng hằng; thử $p_n = pn$ được $pn = p(n - 1) + 3$, tức $p = 3$, và $a_n = a_0 + 3n$.
+
+</LuuY>
+
 ## Ví dụ
 
 <ViDu tieu_de="tháp Hà Nội">
@@ -227,7 +233,7 @@ Một câu Thực chiến của bài hỏi điều ngược lại (xâu **có** 
 
 </ViDu>
 
-<ViDu tieu_de="nghiệm kép với nghiệm giảm về 0">
+<ViDu tieu_de="nghiệm kép, dãy đổi dấu">
 
 Giải $a_n = 4a_{n-1} - 4a_{n-2}$, $n \ge 2$, $a_0 = 2$, $a_1 = 2$.
 
@@ -437,7 +443,7 @@ Gọi $a_n$ là số xâu nhị phân độ dài $n$ **có chứa** hai bít 1 l
 
 <LoiGiai>
 
-**Bước 1 (phần bù).** Mỗi xâu độ dài $n$ hoặc chứa $11$, hoặc không. Theo Ví dụ 4, số xâu không chứa $11$ là $b_n = F_{n+2}$ (với $n \ge 1$; $n = 0$: xâu rỗng, $b_0 = 1 = F_2$ cũng đúng). Vậy $a_n = 2^n - F_{n+2}$.
+**Bước 1 (phần bù).** Mỗi xâu độ dài $n$ hoặc chứa $11$, hoặc không. Theo ví dụ "xâu nhị phân không có hai bít 1 liên tiếp", số xâu không chứa $11$ là $b_n = F_{n+2}$ (với $n \ge 1$; $n = 0$: xâu rỗng, $b_0 = 1 = F_2$ cũng đúng). Vậy $a_n = 2^n - F_{n+2}$.
 
 **Bước 2.** $F_{12} = 144$ (dãy $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144$), nên $a_{10} = 1024 - 144 = 880$.
 

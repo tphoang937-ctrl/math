@@ -1,0 +1,405 @@
+---
+mo_ta: Công thức sai số nội suy và chứng minh bằng định lý Rolle; đánh giá sai số với mốc cách đều; ước lượng sai số qua tỷ sai phân; hiện tượng Runge; đa thức Chebyshev, tính chất cực tiểu và mốc Chebyshev.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 3, mục 3.7 The error in polynomial interpolation, 3.8 Interpolation at the Chebyshev points"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 4, mục 4.2 Error in interpolation, mục Chebyshev nodes"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Interpolation, bài Polynomial interpolation (Runge phenomenon)"
+  - tai_lieu: giai-tich-so-vimaru-bai-giang
+    vi_tri: "Chương 2, mục Sai số của phép nội suy"
+cap_nhat: 2026-12-06
+---
+
+import HienTuongRunge from '../../../../components/tuong-tac/giai-tich-so/HienTuongRunge.tsx';
+
+## Trực giác
+
+Đa thức nội suy khớp $f$ tại các mốc; giữa các mốc nó lệch bao nhiêu? Câu trả lời là một tích của hai thừa số
+có ý nghĩa rất khác nhau:
+$$
+f(x) - P_n(x) = \underbrace{\frac{f^{(n+1)}(\xi)}{(n+1)!}}_{\text{độ trơn của } f}\;\cdot\;\underbrace{(x - x_0)(x - x_1)\cdots(x - x_n)}_{\text{vị trí các mốc}} .
+$$
+Thừa số đầu do hàm quyết định: $f$ càng "êm" (đạo hàm cấp cao nhỏ) thì sai số càng nhỏ; với đa thức bậc
+$\le n$ nó bằng 0. Thừa số sau, $\omega(x)$, chỉ phụ thuộc **chỗ đặt mốc**, và ta được quyền chọn.
+
+Với mốc cách đều, $|\omega(x)|$ nhỏ ở giữa đoạn nhưng rất lớn gần hai đầu. Nếu thêm đạo hàm cấp cao của $f$ lớn
+nhanh, sai số ở hai đầu bùng lên khi tăng số mốc: đó là **hiện tượng Runge**, bất ngờ đầu tiên của môn này:
+**thêm số liệu, thêm bậc, lại tệ hơn**. Cách chữa: dồn mốc về hai đầu theo một quy luật tối ưu, gọi là mốc
+Chebyshev; hoặc bỏ ý dùng một đa thức bậc cao, chuyển sang ghép nhiều đa thức bậc thấp (spline, bài sau).
+
+Trong học máy, hiện tượng này là hình ảnh rõ nhất của **quá khớp**: mô hình đủ nhiều tham số để đi qua mọi
+điểm dữ liệu (sai số huấn luyện bằng 0) nhưng dao động dữ dội giữa các điểm.
+
+## Minh hoạ tương tác
+
+Chọn hàm Runge $1/(1 + 25x^2)$, tăng dần bậc $n$ bằng thanh trượt. Đường đỏ là nội suy với mốc cách đều, đường
+xanh là nội suy với mốc Chebyshev; đồ thị dưới vẽ $\log_{10}$ của sai số cực đại theo $n$.
+
+- Mốc đều: từ $n \approx 8$ đường đỏ bắt đầu vọt lên ở hai đầu; với $n = 20$ sai số cực đại gần $60$.
+- Mốc Chebyshev: sai số giảm đều khi $n$ tăng (khoảng $0{,}015$ ở $n = 20$).
+- Chọn $\sin(\pi x)$: cả hai loại mốc đều hội tụ rất nhanh, hàm trơn "dễ tính" cho mọi cách đặt mốc vừa phải.
+- Chọn $|x|$: hàm không khả vi tại 0, mốc Chebyshev hội tụ nhưng chậm, mốc đều thì phân kỳ.
+
+<HienTuongRunge client:visible ham="runge" n={10} />
+
+## Định nghĩa
+
+<DinhLy tieu_de="sai số nội suy">
+
+Cho $f \in C^{n+1}[a; b]$, các mốc $x_0, \ldots, x_n \in [a; b]$ đôi một khác nhau, $P_n$ là đa thức nội suy của $f$ và
+$\omega(x) = \prod_{i=0}^n (x - x_i)$. Với mỗi $x \in [a; b]$ tồn tại $\xi = \xi(x) \in (a; b)$ sao cho
+$$
+f(x) - P_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\,\omega(x) .
+$$
+Do đó, với $M_{n+1} = \max_{[a; b]}|f^{(n+1)}|$:
+$$
+|f(x) - P_n(x)| \le \frac{M_{n+1}}{(n+1)!}\,|\omega(x)| .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Nếu $x$ trùng một mốc thì hai vế đều bằng 0. Cố định $x$ khác mọi mốc, đặt
+$K = \dfrac{f(x) - P_n(x)}{\omega(x)}$ và xét hàm theo biến $t$:
+$$
+g(t) = f(t) - P_n(t) - K\,\omega(t) .
+$$
+$g \in C^{n+1}[a; b]$ và $g$ có $n + 2$ nghiệm phân biệt: $x_0, \ldots, x_n$ (vì $f = P_n$ và $\omega = 0$ tại mốc) và
+$t = x$ (theo cách chọn $K$). Áp dụng định lý Rolle giữa hai nghiệm liên tiếp: $g'$ có ít nhất $n + 1$ nghiệm; lặp
+lại $n + 1$ lần, $g^{(n+1)}$ có ít nhất một nghiệm $\xi \in (a; b)$. Vì $P_n^{(n+1)} \equiv 0$ và $\omega^{(n+1)} \equiv (n+1)!$
+($\omega$ là đa thức bậc $n + 1$ hệ số cao nhất 1):
+$$
+0 = g^{(n+1)}(\xi) = f^{(n+1)}(\xi) - K\,(n+1)! ,
+$$
+nên $K = f^{(n+1)}(\xi)/(n+1)!$, đó là điều phải chứng minh. $\square$
+
+<CongThuc tieu_de="đánh giá |ω| với mốc cách đều bước h">
+
+- Hai mốc ($n = 1$), $x \in [x_0; x_1]$: $\max|\omega| = \frac{h^2}{4}$ (tại trung điểm), nên $|f - P_1| \le \frac{M_2h^2}{8}$
+- Ba mốc ($n = 2$), $x \in [x_0; x_2]$: $\max|\omega| = \frac{2h^3}{3\sqrt3}$, nên $|f - P_2| \le \frac{M_3h^3}{9\sqrt3}$
+- Bốn mốc ($n = 3$), $x \in [x_0; x_3]$: $\max|\omega| = h^4$; riêng trên đoạn giữa $[x_1; x_2]$ chỉ còn $\dfrac{9h^4}{16}$
+- Đặt $x = x_0 + th$: $\omega(x) = h^{n+1}\,t(t - 1)\cdots(t - n)$
+
+</CongThuc>
+
+<TinhChat tieu_de="sai số qua tỷ sai phân">
+
+Coi $x$ như một mốc thêm vào, dạng Newton cho
+$$
+f(x) - P_n(x) = f[x_0, \ldots, x_n, x]\,\omega(x) .
+$$
+Khi không biết $f^{(n+1)}$ (hàm chỉ cho bằng bảng), thay $f[x_0, \ldots, x_n, x]$ bởi tỷ sai phân cấp $n + 1$ tính
+từ một mốc nữa của bảng: **sai số của $P_n$ xấp xỉ bằng số hạng kế tiếp trong dạng Newton.**
+
+</TinhChat>
+
+So hai biểu thức của sai số được $f[x_0, \ldots, x_n, x] = f^{(n+1)}(\xi)/(n+1)!$, đúng như tính chất của tỷ sai phân
+ở bài trước.
+
+### Hiện tượng Runge
+
+<DinhLy tieu_de="Runge (phát biểu, không chứng minh)">
+
+Với $f(x) = \dfrac{1}{1 + 25x^2}$ trên $[-1; 1]$ và $P_n$ nội suy tại $n + 1$ mốc **cách đều**,
+$\max_{[-1; 1]}|f(x) - P_n(x)| \to \infty$ khi $n \to \infty$. Sự phân kỳ xảy ra ở gần hai đầu mút ($0{,}726 < |x| \le 1$).
+
+</DinhLy>
+
+Lý do trực quan: $f$ trơn trên trục thực nhưng có "kỳ dị" phức tại $x = \pm i/5$, gần đoạn $[-1; 1]$, nên đạo hàm
+cấp cao lớn nhanh như $(n+1)!\,5^{n+1}$; trong khi $\max|\omega|$ với mốc đều chỉ giảm như $(2/e)^{n}$ (cỡ lớn hơn nhiều so
+với mốc Chebyshev ở hai đầu). Bảng sai số cực đại (tính trên lưới mịn):
+
+| $n$ | 5 | 10 | 15 | 20 |
+|---|---|---|---|---|
+| mốc cách đều | 0,433 | 1,916 | 2,108 | 59,8 |
+| mốc Chebyshev | 0,556 | 0,109 | 0,083 | 0,0153 |
+
+### Đa thức Chebyshev và mốc Chebyshev
+
+<DinhNghia tieu_de="đa thức Chebyshev">
+
+Với $x \in [-1; 1]$ đặt $x = \cos\theta$, $\theta \in [0; \pi]$, và $T_n(x) = \cos(n\theta)$. Từ
+$\cos((n+1)\theta) + \cos((n-1)\theta) = 2\cos\theta\cos(n\theta)$:
+$$
+T_0 = 1, \qquad T_1 = x, \qquad T_{n+1}(x) = 2x\,T_n(x) - T_{n-1}(x) .
+$$
+Vậy $T_n$ là đa thức bậc $n$ hệ số cao nhất $2^{n-1}$ ($n \ge 1$): $T_2 = 2x^2 - 1$, $T_3 = 4x^3 - 3x$. Trên $[-1; 1]$:
+$|T_n| \le 1$, $T_n$ đạt $\pm 1$ luân phiên tại $n + 1$ điểm $\cos(k\pi/n)$, và có $n$ nghiệm
+$$
+x_k = \cos\frac{(2k + 1)\pi}{2n}, \qquad k = 0, 1, \ldots, n - 1 .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="tính chất cực tiểu của đa thức Chebyshev">
+
+Trong mọi đa thức bậc $m \ge 1$ có hệ số cao nhất bằng 1, đa thức $2^{1-m}T_m$ có $\max_{[-1; 1]}|\cdot|$ nhỏ nhất, bằng
+$2^{1-m}$. Hệ quả: chọn $n + 1$ mốc nội suy là **các nghiệm của $T_{n+1}$** (mốc Chebyshev) thì
+$\omega = 2^{-n}T_{n+1}$ và
+$$
+\max_{[-1; 1]}|f(x) - P_n(x)| \le \frac{M_{n+1}}{2^n\,(n+1)!} ,
+$$
+nhỏ nhất có thể trong số các đánh giá dạng này.
+
+</DinhLy>
+
+**Chứng minh.** Giả sử có $q$ bậc $m$, hệ số cao nhất 1, với $\max_{[-1; 1]}|q| < 2^{1-m}$. Đặt $p = 2^{1-m}T_m - q$; hai
+hệ số cao nhất triệt tiêu nên $\deg p \le m - 1$. Tại $m + 1$ điểm $z_k = \cos(k\pi/m)$, $2^{1-m}T_m(z_k) = (-1)^k 2^{1-m}$
+mà $|q(z_k)| < 2^{1-m}$, nên $p(z_k)$ cùng dấu với $(-1)^k$: $p$ đổi dấu $m$ lần, có ít nhất $m$ nghiệm. Đa thức bậc
+$\le m - 1$ có $m$ nghiệm thì $p \equiv 0$, tức $q = 2^{1-m}T_m$, mâu thuẫn với $\max|q| < 2^{1-m}$. $\square$
+
+<LuuY tieu_de="mốc Chebyshev trên đoạn [a; b]">
+
+Đổi biến $x = \frac{a + b}{2} + \frac{b - a}{2}t$, $t \in [-1; 1]$:
+$x_k = \frac{a + b}{2} + \frac{b - a}{2}\cos\frac{(2k + 1)\pi}{2n + 2}$, $k = 0, \ldots, n$. Khi đó
+$\max_{[a; b]}|\omega| = 2\left(\frac{b - a}{4}\right)^{n+1}$. Với hàm đủ trơn (chẳng hạn khả vi liên tục, có
+đạo hàm bị chặn), nội suy tại mốc Chebyshev hội tụ đều khi $n \to \infty$; điều đó **không** đúng với mốc đều.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="đánh giá sai số khi tính ln 1,3">
+
+Bài trước tính $\ln 1{,}3 \approx 0{,}262918$ bằng nội suy bậc hai tại $1;\ 1{,}2;\ 1{,}4$. Đánh giá sai số.
+
+$f'''(x) = 2/x^3$ giảm trên $[1; 1{,}4]$ nên $M_3 = f'''(1) = 2$. $\omega(1{,}3) = 0{,}3\cdot 0{,}1\cdot(-0{,}1) = -0{,}003$. Do đó
+$$
+|\ln 1{,}3 - P_2(1{,}3)| \le \frac{2}{3!}\cdot 0{,}003 = 0{,}001 .
+$$
+Sai số thật $5{,}5\cdot 10^{-4}$ nằm trong cận. Dùng thêm $m_3 = \min f''' = 2/1{,}4^3 \approx 0{,}729$ còn có cận dưới
+$\frac{0{,}729}{6}\cdot 0{,}003 \approx 3{,}6\cdot 10^{-4}$, và vì $f''' > 0$, $\omega(1{,}3) < 0$ nên $P_2(1{,}3)$ **lớn hơn** giá trị đúng.
+
+</ViDu>
+
+<ViDu tieu_de="chọn bước bảng cho nội suy tuyến tính">
+
+Lập bảng $\sin x$ trên $[0; \pi/2]$ với bước $h$ đều. Chọn $h$ để nội suy tuyến tính giữa hai giá trị kề nhau có
+sai số không quá $10^{-6}$.
+
+$|f''| = |\sin x| \le 1 = M_2$. Theo khung công thức: $|f - P_1| \le \dfrac{h^2}{8} \le 10^{-6}$ khi
+$h \le \sqrt{8\cdot 10^{-6}} \approx 0{,}00283$. Chẳng hạn $h = 0{,}0025$, cần khoảng $\frac{\pi/2}{0{,}0025} \approx 629$ dòng.
+(Với nội suy bậc hai, $\frac{h^3}{9\sqrt3} \le 10^{-6}$ cho $h \le 0{,}025$: bảng ngắn hơn mười lần.)
+
+</ViDu>
+
+<ViDu tieu_de="mốc đều và mốc Chebyshev với 4 mốc">
+
+Trên $[-1; 1]$ so $\max|\omega|$ cho bốn mốc.
+
+**Mốc đều** $-1, -\frac13, \frac13, 1$: $\omega = (x^2 - 1)\left(x^2 - \frac19\right)$. Đặt $u = x^2 \in [0; 1]$,
+$\omega = u^2 - \frac{10}{9}u + \frac19$ đạt cực tiểu tại $u = \frac59$: $\omega = -\frac{4}{9}\cdot\frac49 = -\frac{16}{81}$; tại $u = 0$:
+$\frac19$; tại $u = 1$: $0$. Vậy $\max|\omega| = \frac{16}{81} \approx 0{,}198$, đạt ở $x = \pm\sqrt5/3 \approx \pm 0{,}745$.
+
+**Mốc Chebyshev** $\pm\cos\frac\pi8 \approx \pm 0{,}924$, $\pm\cos\frac{3\pi}8 \approx \pm 0{,}383$: $\omega = 2^{-3}T_4$, $\max|\omega| = \frac18 = 0{,}125$.
+
+Chỉ với 4 mốc, cận sai số đã giảm khoảng $37\%$; khoảng cách này tăng nhanh theo $n$.
+
+</ViDu>
+
+<ViDu tieu_de="ước lượng sai số từ bảng bằng số hạng kế tiếp">
+
+Với bảng $e^x$ tại $1{,}0;\ 1{,}1;\ 1{,}2;\ 1{,}3$ (bài trước), nội suy Newton tiến **bậc hai** tại $x = 1{,}05$ ($t = 0{,}5$):
+$t\,\Delta y_0 = 0{,}142942$ và $\frac{t(t-1)}{2}\Delta^2 y_0 = \frac{0{,}5\cdot(-0{,}5)}{2}\cdot 0{,}030067 = -0{,}003758$, nên
+$P_2 = 2{,}718282 + 0{,}142942 - 0{,}003758 = 2{,}857466$.
+
+Số hạng kế tiếp: $\frac{t(t-1)(t-2)}{6}\Delta^3 y_0 = \frac{0{,}5\cdot(-0{,}5)\cdot(-1{,}5)}{6}\cdot 0{,}003162 = 0{,}000198$. Đó là ước lượng
+sai số của $P_2(1{,}05)$; sai số thật là $e^{1{,}05} - P_2 = 2{,}857651 - 2{,}857466 = 0{,}000185$. Ước lượng không cần biết
+đạo hàm của hàm.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Trong công thức $f(x) - P_n(x) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\omega(x)$, thừa số nào thay đổi khi ta chọn lại vị trí các mốc
+nhưng giữ nguyên hàm $f$ và bậc $n$?
+
+<TracNghiem lua_chon={["Chỉ (n + 1)!", "Chỉ ω(x) (và ξ)", "Chỉ f⁽ⁿ⁺¹⁾", "Không thừa số nào"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** $(n+1)!$ chỉ phụ thuộc $n$; hàm $f^{(n+1)}$ chỉ phụ thuộc $f$.
+
+**Bước 2.** $\omega(x) = \prod(x - x_i)$ phụ thuộc trực tiếp vị trí mốc (điểm $\xi$ cũng có thể đổi, nhưng cận
+$M_{n+1}$ thì không). Vì vậy tối ưu vị trí mốc là tối ưu $\max|\omega|$: dẫn tới mốc Chebyshev.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Nội suy tuyến tính $e^x$ trên đoạn $[0; 0{,}1]$ (hai mốc là hai đầu mút). Tính cận sai số $\frac{M_2h^2}{8}$ (5 chữ số thập phân).
+
+<DapSo gia_tri="0,00138" sai_so={0.00001} />
+
+<LoiGiai>
+
+**Bước 1.** $f'' = e^x$ tăng nên $M_2 = e^{0{,}1} = 1{,}10517$; $h = 0{,}1$.
+
+**Bước 2.** $\frac{M_2h^2}{8} = \frac{1{,}10517\cdot 0{,}01}{8} = 0{,}00138$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Tìm ba mốc Chebyshev trên đoạn $[0; 4]$. Nhập mốc lớn nhất (4 chữ số thập phân).
+
+<DapSo gia_tri="3,7321" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** Ba mốc là nghiệm của $T_3 = 4t^3 - 3t$ trên $[-1; 1]$: $t = 0$, $t = \pm\frac{\sqrt3}{2}$ (cũng là
+$\cos\frac{(2k+1)\pi}{6}$, $k = 0, 1, 2$).
+
+**Bước 2.** Đổi biến $x = 2 + 2t$: các mốc $2 - \sqrt3 \approx 0{,}2679$, $2$, $2 + \sqrt3 \approx 3{,}7321$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Gọi $P_2$ là đa thức nội suy của $\sin x$ tại $0, \frac\pi4, \frac\pi2$. Dùng công thức sai số, đánh giá
+$|\sin\frac\pi8 - P_2(\frac\pi8)|$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0,0303" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $|f'''| = |\cos x| \le 1 = M_3$.
+
+**Bước 2.** $\omega(\frac\pi8) = \frac\pi8\left(\frac\pi8 - \frac\pi4\right)\left(\frac\pi8 - \frac\pi2\right) = \frac\pi8\cdot\left(-\frac\pi8\right)\cdot\left(-\frac{3\pi}8\right) = \frac{3\pi^3}{512} \approx 0{,}18168$.
+
+**Bước 3.** Cận: $\frac{1}{6}\cdot 0{,}18168 \approx 0{,}0303$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Lập bảng $e^x$ trên $[0; 1]$ với bước $h$ đều, dùng nội suy bậc hai qua ba mốc liên tiếp. Tìm $h$ lớn nhất (theo
+đánh giá sai số) để sai số nội suy không quá $10^{-6}$ (lấy 4 chữ số thập phân, làm tròn xuống).
+
+<DapSo gia_tri="0,0178" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $M_3 = \max_{[0; 1]} e^x = e$. Với ba mốc cách đều, $\max|\omega| = \frac{2h^3}{3\sqrt3}$.
+
+**Bước 2.** Cận sai số: $\frac{e}{6}\cdot\frac{2h^3}{3\sqrt3} = \frac{e\,h^3}{9\sqrt3} \le 10^{-6}$.
+
+**Bước 3.** $h^3 \le \frac{9\sqrt3}{e}\cdot 10^{-6} = \frac{15{,}588}{2{,}71828}\cdot 10^{-6} = 5{,}735\cdot 10^{-6}$, nên
+$h \le 0{,}01790$. Lấy $h = 0{,}0178$ (hoặc gọn hơn $h = 0{,}0125$ để $1/h$ nguyên).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh hai đánh giá đầu trong khung: với hai mốc $\max_{[x_0; x_1]}|\omega| = \frac{h^2}{4}$; với ba mốc cách đều
+$\max_{[x_0; x_2]}|\omega| = \frac{2h^3}{3\sqrt3}$.
+
+<LoiGiai>
+
+**Bước 1 (hai mốc).** Đặt $x = x_0 + th$, $t \in [0; 1]$: $|\omega| = h^2\,t(1 - t)$. Hàm $t(1 - t)$ đạt cực đại $\frac14$ tại
+$t = \frac12$. Vậy $\max|\omega| = \frac{h^2}{4}$.
+
+**Bước 2 (ba mốc).** Đặt $x = x_1 + sh$, $s \in [-1; 1]$: $\omega = h^3(s + 1)s(s - 1) = h^3(s^3 - s)$. Đạo hàm
+$3s^2 - 1 = 0$ tại $s = \pm\frac{1}{\sqrt3}$, tại đó $|s^3 - s| = \frac{1}{\sqrt3}\left(1 - \frac13\right) = \frac{2}{3\sqrt3}$; tại $s = \pm1$ và $s = 0$ thì
+bằng 0. Vậy $\max|\omega| = \frac{2h^3}{3\sqrt3} \approx 0{,}385h^3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Dùng bảng $y = \cos x$ tại $0;\ 0{,}1;\ 0{,}2;\ 0{,}3$ (bài trước: $\Delta y_0 = -0{,}004996$, $\Delta^2 y_0 = -0{,}009941$,
+$\Delta^3 y_0 = 0{,}000147$). Tính $P_2(0{,}05)$ bằng Newton tiến bậc hai, ước lượng sai số bằng số hạng kế tiếp, và
+so với cận lý thuyết $\frac{M_3}{3!}|\omega(0{,}05)|$.
+
+<LoiGiai>
+
+**Bước 1.** $t = 0{,}5$: $P_2 = 1 - 0{,}002498 + \frac{0{,}5\cdot(-0{,}5)}{2}(-0{,}009941) = 1 - 0{,}002498 + 0{,}0012426 = 0{,}9987446$.
+
+**Bước 2.** Số hạng kế tiếp: $\frac{0{,}5\cdot(-0{,}5)\cdot(-1{,}5)}{6}\cdot 0{,}000147 = 9{,}2\cdot 10^{-6}$. Sai số thật:
+$\cos 0{,}05 - P_2 = 0{,}9987503 - 0{,}9987446 = 5{,}7\cdot 10^{-6}$, cùng cỡ.
+
+**Bước 3.** Cận lý thuyết: $|f'''| = |\sin x| \le \sin 0{,}2 = 0{,}1987$ trên $[0; 0{,}2]$, và
+$|\omega(0{,}05)| = 0{,}05\cdot 0{,}05\cdot 0{,}15 = 0{,}000375$. Cận $= \frac{0{,}1987}{6}\cdot 0{,}000375 = 1{,}24\cdot 10^{-5}$. Cả ước lượng
+lẫn sai số thật đều nằm dưới cận. (Ước lượng hơi lớn hơn sai số thật vì $\Delta^3 y_0$ của bảng 6 chữ số đã bị
+làm tròn đáng kể.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh trực tiếp (không dùng định lý tổng quát): với mọi đa thức $q(x) = x^2 + bx + c$,
+$\max_{[-1; 1]}|q(x)| \ge \frac12$, dấu bằng chỉ khi $q(x) = x^2 - \frac12 = \frac12T_2(x)$. Từ đó: hai mốc nội suy tốt nhất trên
+$[-1; 1]$ (theo nghĩa cực tiểu $\max|\omega|$) là $\pm\frac{1}{\sqrt2}$.
+
+<LoiGiai>
+
+**Bước 1.** Xét ba điểm $-1, 0, 1$: $q(-1) = 1 - b + c$, $q(0) = c$, $q(1) = 1 + b + c$. Ta có
+$$
+q(1) - 2q(0) + q(-1) = 2 .
+$$
+
+**Bước 2.** Nếu $\max|q| < \frac12$ thì $|q(1) - 2q(0) + q(-1)| < \frac12 + 1 + \frac12 = 2$, mâu thuẫn. Vậy $\max|q| \ge \frac12$.
+
+**Bước 3 (dấu bằng).** Nếu $\max|q| = \frac12$ thì đẳng thức ở bước 2 buộc $q(1) = q(-1) = \frac12$, $q(0) = -\frac12$: suy ra
+$c = -\frac12$, $b = 0$, $q = x^2 - \frac12$. Ngược lại $x^2 - \frac12$ có $\max_{[-1; 1]}|\cdot| = \frac12$.
+
+**Bước 4.** Với hai mốc, $\omega = (x - x_0)(x - x_1)$ là đa thức bậc hai hệ số cao nhất 1; $\max|\omega|$ nhỏ nhất bằng
+$\frac12$ khi $\omega = x^2 - \frac12$, tức mốc $\pm\frac{1}{\sqrt2} = \cos\frac\pi4, \cos\frac{3\pi}{4}$: đúng là nghiệm của $T_2$. (So với mốc
+$\pm1$: $\max|x^2 - 1| = 1$, gấp đôi.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lấy M không đúng đoạn">
+
+$M_{n+1}$ là max của $|f^{(n+1)}|$ trên đoạn chứa **cả các mốc và điểm $x$**, không phải giá trị tại $x$. Lấy
+$|f^{(n+1)}(x)|$ có thể cho "cận" nhỏ hơn sai số thật.
+
+</SaiLam>
+
+<SaiLam tieu_de="tin rằng tăng bậc luôn giảm sai số">
+
+Hiện tượng Runge cho thấy với mốc cách đều, tăng bậc có thể làm sai số tăng vô hạn. Trong thực hành, nội suy
+bằng một đa thức bậc cao trên mốc đều hầu như không bao giờ được dùng: hoặc dùng mốc Chebyshev, hoặc ghép
+đa thức bậc thấp từng đoạn (spline).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên đổi biến khi dùng mốc Chebyshev trên [a; b]">
+
+$\cos\frac{(2k+1)\pi}{2n+2}$ là mốc trên $[-1; 1]$. Trên $[a; b]$ phải đổi $x = \frac{a + b}{2} + \frac{b - a}{2}t$, và cận $\max|\omega|$
+nhân thêm $\left(\frac{b - a}{2}\right)^{n+1}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm số mốc với bậc trong mốc Chebyshev">
+
+Đa thức nội suy bậc $n$ cần $n + 1$ mốc, là các nghiệm của $T_{n+1}$ (không phải $T_n$). Ví dụ nội suy bậc hai
+dùng ba nghiệm của $T_3$: $0, \pm\frac{\sqrt3}{2}$.
+
+</SaiLam>

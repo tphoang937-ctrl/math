@@ -1,0 +1,450 @@
+---
+mo_ta: Mỗi hàm mất mát là một log-hợp lý âm – nhiễu Gauss cho bình phương, Laplace cho trị tuyệt đối, Bernoulli cho entropy chéo nhị phân, softmax cho entropy chéo nhiều lớp; entropy chéo, độ phân kỳ KL và bất đẳng thức Gibbs; MLE là cực tiểu KL tới phân phối thực nghiệm; MAP và chính quy hoá L2, L1.
+thoi_luong: 90
+nguon:
+  - tai_lieu: toan-cho-ml-mml
+    vi_tri: "Chương 8, §8.2 Empirical Risk Minimization, §8.3 Parameter Estimation"
+  - tai_lieu: toan-cho-ml-understanding-ml
+    vi_tri: "Chương 2 (học bằng cực tiểu rủi ro thực nghiệm), chương 24 (mô hình sinh, hợp lý cực đại)"
+cap_nhat: 2026-12-06
+---
+
+import HopLyTheoThamSo from '../../../../components/tuong-tac/toan-cho-ml/HopLyTheoThamSo.astro';
+
+## Trực giác
+
+Học máy có cả một "vườn thú" hàm mất mát: bình phương sai số cho hồi quy, trị tuyệt đối khi dữ liệu có ngoại lai, entropy chéo cho phân loại… Nhìn qua tưởng mỗi cái là một lựa chọn tuỳ tiện. Thật ra hầu hết đều đến từ **một** nguyên lý đã học ở bài <LienKetBai id="thong-ke/uoc-luong/hop-ly-cuc-dai" />: chọn tham số làm dữ liệu quan sát được "có khả năng xảy ra nhất".
+
+Cách nối rất đơn giản. Giả sử mô hình không chỉ đưa ra một dự đoán $f_\theta(x)$ mà một **phân phối** cho nhãn: "nhãn thật bằng dự đoán cộng nhiễu Gauss", hay "nhãn là 1 với xác suất $\sigma(f_\theta(x))$". Khi đó cực đại hợp lý tương đương cực tiểu **log-hợp lý âm**, và log-hợp lý âm, viết ra, chính là một hàm mất mát quen thuộc. Chọn hàm mất mát nghĩa là chọn một giả thuyết về nhiễu:
+
+- nhiễu Gauss (đuôi mỏng, hiếm có điểm rất xa) cho bình phương sai số, và ước lượng vị trí là **trung bình**;
+- nhiễu Laplace (đuôi dày hơn) cho trị tuyệt đối, và ước lượng vị trí là **trung vị**, bền với ngoại lai.
+
+Nhìn theo cách này còn giải thích được **chính quy hoá**: thêm $\lambda\|w\|^2$ vào hàm mất mát là thêm một niềm tin tiên nghiệm rằng trọng số nhỏ.
+
+## Minh hoạ tương tác
+
+Năm điểm dữ liệu nằm trên trục số. Mỗi thanh dọc là mật độ mô hình tại một điểm; hợp lý là tích các thanh. Kéo $\mu$ và thang đo để làm cho tích đó lớn nhất (đường bên phải là log-hợp lý âm theo $\mu$, cực tiểu đánh dấu xanh), rồi bấm **Đặt tham số theo MLE** để so. Sau đó kéo điểm cuối cùng ra thật xa: với mô hình Gauss, $\hat\mu$ (trung bình) bị kéo theo; chuyển sang Laplace, $\hat\mu$ (trung vị) đứng yên.
+
+<HopLyTheoThamSo du_lieu={[2, 3.5, 4, 5, 6.5]} mu={1} />
+
+## Định nghĩa
+
+### Rủi ro thực nghiệm
+
+<DinhNghia tieu_de="hàm mất mát, rủi ro thực nghiệm">
+
+Cho mô hình $f_\theta$ với tham số $\theta$ và dữ liệu $(x_1, y_1), \dots, (x_n, y_n)$. Một **hàm mất mát** $\ell(\hat y, y) \ge 0$ đo độ sai khi dự đoán $\hat y$ cho nhãn thật $y$. **Rủi ro thực nghiệm** là
+
+$$
+\hat R(\theta) = \frac1n\sum_{i=1}^{n}\ell\big(f_\theta(x_i), y_i\big),
+$$
+
+và huấn luyện theo nguyên lý **cực tiểu rủi ro thực nghiệm** là tìm $\theta$ làm $\hat R$ nhỏ nhất.
+
+</DinhNghia>
+
+### Log-hợp lý âm là một hàm mất mát
+
+<DinhNghia tieu_de="mô hình xác suất có điều kiện, log-hợp lý âm">
+
+Một **mô hình xác suất có điều kiện** gán cho mỗi $x$ một phân phối (xác suất hay mật độ) $p(y \mid x; \theta)$ của nhãn. Giả sử các mẫu độc lập. **Log-hợp lý âm** là
+
+$$
+\mathrm{NLL}(\theta) = -\sum_{i=1}^{n}\log p(y_i \mid x_i; \theta),
+$$
+
+và ước lượng hợp lý cực đại (MLE) là $\hat\theta \in \arg\min_\theta\mathrm{NLL}(\theta)$.
+
+</DinhNghia>
+
+Vì $\log$ đồng biến, cực đại tích $\prod_i p(y_i \mid x_i; \theta)$ tương đương cực tiểu $\mathrm{NLL}$; lấy log còn biến tích thành tổng (tránh tràn số khi nhân hàng nghìn số nhỏ).
+
+<DinhLy tieu_de="bốn hàm mất mát là bốn log-hợp lý âm">
+
+1. **Gauss.** Nếu $y \mid x \sim N\big(f_\theta(x), \sigma^2\big)$ với $\sigma$ cố định thì $\mathrm{NLL}(\theta) = \dfrac{1}{2\sigma^2}\sum_i\big(y_i - f_\theta(x_i)\big)^2 + \dfrac n2\log(2\pi\sigma^2)$. MLE của $\theta$ là nghiệm cực tiểu tổng bình phương sai số.
+2. **Laplace.** Nếu $y \mid x$ có mật độ $\frac{1}{2b}e^{-\lvert y - f_\theta(x)\rvert/b}$ thì $\mathrm{NLL} = \dfrac1b\sum_i\big\lvert y_i - f_\theta(x_i)\big\rvert + n\log(2b)$: cực tiểu tổng trị tuyệt đối sai số.
+3. **Bernoulli.** Nếu $y \in \{0, 1\}$ và $P(y = 1 \mid x) = p_i = \sigma\big(f_\theta(x_i)\big)$ thì $\mathrm{NLL} = -\sum_i\big[y_i\log p_i + (1 - y_i)\log(1 - p_i)\big]$: **entropy chéo nhị phân** (hồi quy logistic khi $f_\theta(x) = w^Tx$).
+4. **Phân loại $K$ lớp.** Nếu $P(y = k \mid x) = \operatorname{softmax}\big(f_\theta(x)\big)_k$ thì $\mathrm{NLL} = -\sum_i\log\operatorname{softmax}\big(f_\theta(x_i)\big)_{y_i}$: **entropy chéo** với nhãn one-hot.
+
+</DinhLy>
+
+*Chứng minh.* (1) $\log p(y_i \mid x_i) = -\frac12\log(2\pi\sigma^2) - \frac{(y_i - f_\theta(x_i))^2}{2\sigma^2}$; đổi dấu và cộng. Số hạng $\frac n2\log(2\pi\sigma^2)$ và hệ số dương $\frac{1}{2\sigma^2}$ không phụ thuộc $\theta$, nên không đổi nghiệm cực tiểu. (2) Tương tự với $\log p = -\log(2b) - \lvert y - f\rvert/b$. (3) $p(y_i \mid x_i) = p_i^{y_i}(1 - p_i)^{1 - y_i}$ (bằng $p_i$ khi $y_i = 1$, bằng $1 - p_i$ khi $y_i = 0$); lấy log. (4) Xác suất của nhãn đúng là $\operatorname{softmax}(\cdot)_{y_i}$; lấy $-\log$. $\square$
+
+### Trung bình hay trung vị
+
+<DinhLy tieu_de="ước lượng vị trí theo hai hàm mất mát">
+
+Cho các số $x_1, \dots, x_n$.
+
+1. $\mu \mapsto \sum_i(x_i - \mu)^2$ có cực tiểu duy nhất tại trung bình $\bar x$.
+2. $\mu \mapsto \sum_i\lvert x_i - \mu\rvert$ đạt cực tiểu tại mọi trung vị: với $n$ lẻ là số đứng giữa (duy nhất); với $n$ chẵn là mọi điểm của đoạn giữa hai số đứng giữa.
+
+Do đó MLE vị trí của mô hình Gauss là trung bình, của mô hình Laplace là trung vị.
+
+</DinhLy>
+
+*Chứng minh.* (1) $\sum_i(x_i - \mu)^2 = \sum_i(x_i - \bar x)^2 + n(\bar x - \mu)^2$ (số hạng chéo $2(\bar x - \mu)\sum_i(x_i - \bar x) = 0$), nhỏ nhất khi và chỉ khi $\mu = \bar x$.
+
+(2) Hàm $g(\mu) = \sum_i\lvert x_i - \mu\rvert$ liên tục, tuyến tính trên mỗi khoảng giữa hai giá trị dữ liệu liên tiếp, với hệ số góc $g'(\mu) = \#\{i : x_i \lt \mu\} - \#\{i : x_i \gt \mu\}$ (mỗi số hạng có đạo hàm $+1$ nếu $x_i \lt \mu$, $-1$ nếu $x_i \gt \mu$). Hệ số góc âm khi bên phải $\mu$ có nhiều điểm hơn bên trái, dương khi ngược lại, nên $g$ giảm rồi tăng và nhỏ nhất ở chỗ hai phía cân bằng. Với $n$ lẻ, chỗ đó là điểm đứng giữa; với $n$ chẵn, hệ số góc bằng 0 trên cả đoạn giữa hai điểm đứng giữa. $\square$
+
+Ngoại lai $x_n \to \infty$ kéo $\bar x$ ra vô cùng nhưng không làm trung vị dịch chuyển: hàm mất mát trị tuyệt đối (và mô hình nhiễu Laplace) **bền** với ngoại lai.
+
+### Entropy chéo và độ phân kỳ KL
+
+<DinhNghia tieu_de="entropy, entropy chéo, độ phân kỳ KL">
+
+Cho hai phân phối rời rạc $p, q$ trên cùng tập giá trị, với $q(y) \gt 0$ mọi nơi $p(y) \gt 0$ (quy ước $0\log 0 = 0$):
+
+- **entropy** $H(p) = -\sum_yp(y)\log p(y)$;
+- **entropy chéo** $H(p, q) = -\sum_yp(y)\log q(y)$;
+- **độ phân kỳ Kullback–Leibler** $D_{KL}(p\,\|\,q) = \sum_yp(y)\log\dfrac{p(y)}{q(y)} = H(p, q) - H(p)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="bất đẳng thức Gibbs">
+
+$D_{KL}(p\,\|\,q) \ge 0$, dấu bằng khi và chỉ khi $p = q$. Tương đương: $H(p, q) \ge H(p)$.
+
+</DinhLy>
+
+*Chứng minh.* Dùng $\log t \le t - 1$ với mọi $t \gt 0$, dấu bằng khi và chỉ khi $t = 1$ (hàm $t - 1 - \log t$ có đạo hàm $1 - 1/t$, nhỏ nhất bằng 0 tại $t = 1$). Gọi $A = \{y : p(y) \gt 0\}$. Khi đó
+
+$$
+-D_{KL}(p\,\|\,q) = \sum_{y \in A}p(y)\log\frac{q(y)}{p(y)} \le \sum_{y \in A}p(y)\left(\frac{q(y)}{p(y)} - 1\right) = \sum_{y \in A}q(y) - 1 \le 0.
+$$
+
+Dấu bằng ở bất đẳng thức đầu cần $q(y) = p(y)$ với mọi $y \in A$; ở bất đẳng thức sau cần $\sum_{y \in A}q(y) = 1$, tức $q = 0$ ngoài $A$. Hai điều kiện cùng nói $q = p$. $\square$
+
+<DinhLy tieu_de="MLE là cực tiểu KL tới phân phối thực nghiệm">
+
+Cho dữ liệu $y_1, \dots, y_n$ (rời rạc) và mô hình $q_\theta$. Gọi $\hat p(y) = \frac1n\#\{i : y_i = y\}$ là **phân phối thực nghiệm**. Khi đó
+
+$$
+\frac1n\mathrm{NLL}(\theta) = H(\hat p, q_\theta) = D_{KL}(\hat p\,\|\,q_\theta) + H(\hat p).
+$$
+
+Vì $H(\hat p)$ không phụ thuộc $\theta$: MLE $\iff$ cực tiểu entropy chéo $\iff$ cực tiểu độ phân kỳ KL từ $\hat p$ tới mô hình.
+
+</DinhLy>
+
+*Chứng minh.* Gom các số hạng theo giá trị: $\frac1n\mathrm{NLL} = -\frac1n\sum_i\log q_\theta(y_i) = -\sum_y\frac{\#\{i : y_i = y\}}{n}\log q_\theta(y) = H(\hat p, q_\theta)$. Đẳng thức thứ hai là định nghĩa KL. $\square$
+
+Hệ quả: nếu họ mô hình chứa được chính $\hat p$ thì MLE **là** $\hat p$ (bất đẳng thức Gibbs). Đó là lý do MLE của phân phối nhiều lớp là các tần suất (bài tập cuối). Với mô hình có điều kiện $p(y \mid x)$, lập luận giống hệt cho từng $x$, và entropy chéo trong thư viện học máy chính là $\frac1n\mathrm{NLL}$.
+
+### MAP và chính quy hoá
+
+<DinhNghia tieu_de="ước lượng hậu nghiệm cực đại (MAP)">
+
+Cho tiên nghiệm $p(\theta)$ trên tham số. Theo công thức Bayes, $p(\theta \mid \text{dữ liệu}) \propto p(\text{dữ liệu} \mid \theta)\,p(\theta)$. **Ước lượng MAP** là
+
+$$
+\hat\theta_{\mathrm{MAP}} \in \arg\min_\theta\big[\mathrm{NLL}(\theta) - \log p(\theta)\big].
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiên nghiệm Gauss cho L2, Laplace cho L1">
+
+1. Nếu $\theta \sim N(0, \tau^2I)$ thì $-\log p(\theta) = \dfrac{1}{2\tau^2}\|\theta\|_2^2 + \text{hằng số}$. Với hồi quy nhiễu Gauss phương sai $\sigma^2$, MAP là cực tiểu $\sum_i(y_i - f_\theta(x_i))^2 + \lambda\|\theta\|_2^2$ với $\lambda = \sigma^2/\tau^2$ (**ridge**).
+2. Nếu các $\theta_j$ độc lập, mật độ $\frac{1}{2s}e^{-\lvert\theta_j\rvert/s}$, thì $-\log p(\theta) = \dfrac1s\|\theta\|_1 + \text{hằng số}$ (**lasso**).
+
+</DinhLy>
+
+*Chứng minh.* (1) $\log p(\theta) = -\frac{d}{2}\log(2\pi\tau^2) - \frac{\|\theta\|^2}{2\tau^2}$. Cộng với NLL Gauss: $\frac{1}{2\sigma^2}\sum_i(y_i - f_\theta(x_i))^2 + \frac{1}{2\tau^2}\|\theta\|^2 + \text{hằng}$; nhân với $2\sigma^2 \gt 0$ không đổi nghiệm, được $\sum_i(\cdots)^2 + \frac{\sigma^2}{\tau^2}\|\theta\|^2$. (2) $\log p(\theta) = \sum_j\big(-\log(2s) - \lvert\theta_j\rvert/s\big)$. $\square$
+
+Tiên nghiệm càng hẹp ($\tau$ nhỏ) thì $\lambda$ càng lớn, trọng số bị kéo về 0 càng mạnh. Khi $n \to \infty$, NLL tăng tỉ lệ với $n$ còn số hạng tiên nghiệm cố định: dữ liệu nhiều thì MAP gần MLE.
+
+### Gradient của entropy chéo logistic
+
+<DinhLy tieu_de="gradient và tính lồi của hồi quy logistic">
+
+Với $X \in \mathbb R^{n \times p}$, $y \in \{0, 1\}^n$, $p = \sigma(Xw)$ (áp dụng từng phần tử) và $L(w) = -\sum_i\big[y_i\log p_i + (1 - y_i)\log(1 - p_i)\big]$:
+
+$$
+\nabla L(w) = X^T\big(\sigma(Xw) - y\big), \qquad \nabla^2L(w) = X^TDX, \quad D = \operatorname{diag}\big(p_i(1 - p_i)\big).
+$$
+
+Hesse nửa xác định dương, nên $L$ lồi.
+
+</DinhLy>
+
+*Chứng minh.* Với một mẫu, đặt $z = w^Tx$: $\ell(z) = -y\log\sigma(z) - (1 - y)\log(1 - \sigma(z))$. Dùng $\sigma' = \sigma(1 - \sigma)$: $\frac{d}{dz}\log\sigma = 1 - \sigma$ và $\frac{d}{dz}\log(1 - \sigma) = -\sigma$, nên $\ell'(z) = -y(1 - \sigma) + (1 - y)\sigma = \sigma(z) - y$. Theo quy tắc dây chuyền (bài <LienKetBai id="toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran" />), $\nabla_w\ell = (\sigma(w^Tx) - y)x$; cộng theo các mẫu được $X^T(\sigma(Xw) - y)$. Đạo hàm tiếp: $\nabla^2_w\ell = \sigma'(z)xx^T = p(1 - p)xx^T$; cộng lại được $X^TDX$. Với mọi $v$, $v^TX^TDXv = \sum_ip_i(1 - p_i)(x_i^Tv)^2 \ge 0$. $\square$
+
+Gradient có cùng dạng "dự đoán trừ nhãn, nhân $X^T$" với hồi quy tuyến tính. Tính lồi (học kỹ ở chương Tối ưu, bài <LienKetBai id="toan-cho-ml/toi-uu/ham-loi" />) bảo đảm hướng giảm gradient không kẹt ở cực tiểu địa phương xấu.
+
+## Ví dụ
+
+<ViDu tieu_de="so hai mô hình nhiễu bằng log-hợp lý âm">
+
+Dữ liệu $1, 2, 3, 4, 10$. Tìm MLE và log-hợp lý âm nhỏ nhất của mô hình Gauss và mô hình Laplace. Mô hình nào giải thích dữ liệu tốt hơn?
+
+**Lời giải.** **Gauss.** $\hat\mu = \bar x = 4$, $\hat\sigma^2 = \frac{9 + 4 + 1 + 0 + 36}{5} = 10$ (chia $n$). Thay vào: tổng bình phương chia $2\hat\sigma^2$ bằng $\frac{50}{20} = 2{,}5 = \frac n2$, nên
+
+$$
+\mathrm{NLL} = \frac52\log(2\pi \cdot 10) + \frac52 \approx 2{,}5 \cdot 4{,}1405 + 2{,}5 \approx 12{,}85.
+$$
+
+**Laplace.** $\hat\mu = $ trung vị $= 3$, $\hat b = \frac{2 + 1 + 0 + 1 + 7}{5} = 2{,}2$ (MLE của $b$ là trung bình trị tuyệt đối độ lệch, bài tập 5). Tổng trị tuyệt đối chia $\hat b$ bằng $\frac{11}{2{,}2} = 5 = n$, nên $\mathrm{NLL} = 5\log 4{,}4 + 5 \approx 5 \cdot 1{,}4816 + 5 \approx 12{,}41$.
+
+**So sánh.** Hai mô hình cùng có hai tham số, Laplace có NLL nhỏ hơn: với điểm $10$ nằm xa, giả thuyết "đuôi dày" phù hợp dữ liệu hơn. Đây là cách chọn hàm mất mát có căn cứ thay vì đoán.
+
+</ViDu>
+
+<ViDu tieu_de="entropy chéo và KL trên dữ liệu rời rạc">
+
+Trong 10 lần quan sát, ba loại A, B, C xuất hiện $5, 3, 2$ lần. Mô hình $q = (0{,}4;\ 0{,}4;\ 0{,}2)$. Tính entropy chéo (log-hợp lý âm trung bình), $H(\hat p)$ và $D_{KL}(\hat p\,\|\,q)$.
+
+**Lời giải.** $\hat p = (0{,}5;\ 0{,}3;\ 0{,}2)$.
+
+- $H(\hat p, q) = -(0{,}5\ln0{,}4 + 0{,}3\ln0{,}4 + 0{,}2\ln0{,}2) = 0{,}8 \cdot 0{,}9163 + 0{,}2 \cdot 1{,}6094 \approx 1{,}0549$.
+- $H(\hat p) = -(0{,}5\ln0{,}5 + 0{,}3\ln0{,}3 + 0{,}2\ln0{,}2) \approx 0{,}3466 + 0{,}3612 + 0{,}3219 = 1{,}0297$.
+- $D_{KL} = 1{,}0549 - 1{,}0297 \approx 0{,}0253$.
+
+**Kiểm tra trực tiếp.** $0{,}5\ln\frac{0{,}5}{0{,}4} + 0{,}3\ln\frac{0{,}3}{0{,}4} + 0{,}2\ln1 \approx 0{,}1116 - 0{,}0863 + 0 = 0{,}0253$. Dương, đúng bất đẳng thức Gibbs. Mô hình $q = \hat p$ (MLE) sẽ cho KL bằng 0 và entropy chéo nhỏ nhất bằng $1{,}0297$.
+
+</ViDu>
+
+<ViDu tieu_de="một bước của hồi quy logistic">
+
+Dữ liệu một đặc trưng: $(x; y) = (0; 0), (1; 0), (2; 1), (3; 1)$; mô hình $P(y = 1) = \sigma(w_0 + w_1x)$. Tính entropy chéo và gradient tại $w = 0$.
+
+**Lời giải.** $X = \begin{pmatrix} 1 & 0 \\ 1 & 1 \\ 1 & 2 \\ 1 & 3 \end{pmatrix}$. Tại $w = 0$ mọi $p_i = \sigma(0) = \frac12$.
+
+**Mất mát.** Mỗi mẫu góp $-\log\frac12 = \ln2$, tổng $4\ln2 \approx 2{,}7726$.
+
+**Gradient.** $\sigma(Xw) - y = \left(\frac12;\ \frac12;\ -\frac12;\ -\frac12\right)$, nên
+
+$$
+\nabla L(0) = X^T\left(\tfrac12;\ \tfrac12;\ -\tfrac12;\ -\tfrac12\right) = \left(0;\ 0 + \tfrac12 - 1 - \tfrac32\right) = (0;\ -2).
+$$
+
+Gradient âm theo $w_1$: tăng hệ số góc làm mất mát giảm, đúng trực giác (nhãn 1 ở bên phải). Thành phần hệ số chặn bằng 0 vì hai lớp cân bằng.
+
+</ViDu>
+
+<ViDu tieu_de="MAP với tiên nghiệm Gauss là ridge">
+
+Mô hình $y = wx + \varepsilon$, $\varepsilon \sim N(0; 1)$, dữ liệu $(1; 1), (2; 3)$. So MLE của $w$ với MAP khi $w \sim N(0; 1)$.
+
+**Lời giải.** **MLE.** Cực tiểu $\sum(y_i - wx_i)^2$: đạo hàm $-2\sum x_i(y_i - wx_i) = 0$ cho $w = \frac{\sum x_iy_i}{\sum x_i^2} = \frac{1 + 6}{1 + 4} = \frac75 = 1{,}4$.
+
+**MAP.** Với $\sigma^2 = \tau^2 = 1$, $\lambda = 1$: cực tiểu $\sum(y_i - wx_i)^2 + w^2$, đạo hàm bằng 0 cho $w = \frac{\sum x_iy_i}{\sum x_i^2 + \lambda} = \frac76 \approx 1{,}167$.
+
+Tiên nghiệm "co" ước lượng về 0. Có thêm nhiều dữ liệu thì $\sum x_i^2$ lớn lên, $\lambda$ trở nên không đáng kể, MAP tiến về MLE.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Giả sử $y = f_\theta(x) + \varepsilon$ với $\varepsilon \sim N(0, \sigma^2)$, $\sigma$ đã biết. Cực đại hợp lý theo $\theta$ tương đương cực tiểu hàm mất mát nào?
+
+<TracNghiem lua_chon={["Tổng bình phương sai số", "Tổng trị tuyệt đối sai số", "Entropy chéo nhị phân", "Sai số lớn nhất"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $-\log p(y_i \mid x_i) = \frac{(y_i - f_\theta(x_i))^2}{2\sigma^2} + \frac12\log(2\pi\sigma^2)$.
+
+**Bước 2.** Cộng theo $i$; hằng số và hệ số dương không đổi nghiệm cực tiểu. Còn lại tổng bình phương sai số. Trị tuyệt đối ứng với nhiễu Laplace, entropy chéo ứng với nhãn Bernoulli.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Dữ liệu $2, 9, 4, 1, 5$, mô hình Laplace với tham số vị trí $\mu$. Tìm MLE của $\mu$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** MLE vị trí của mô hình Laplace cực tiểu $\sum\lvert x_i - \mu\rvert$, tức là trung vị.
+
+**Bước 2.** Sắp xếp: $1, 2, 4, 5, 9$; số đứng giữa là $4$. (Trung bình là $4{,}2$: điểm $9$ kéo trung bình lên nhưng không ảnh hưởng trung vị.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Mô hình phân loại dự đoán $P(y = 1) = 0{,}8$ cho một mẫu có nhãn $y = 1$. Entropy chéo nhị phân của mẫu này là:
+
+<TracNghiem lua_chon={["−ln 0,8 ≈ 0,223", "−ln 0,2 ≈ 1,609", "0,2", "0,04"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\ell = -[y\log p + (1 - y)\log(1 - p)]$ với $y = 1$ chỉ còn $-\log p$.
+
+**Bước 2.** $-\ln0{,}8 \approx 0{,}223$. Nếu mô hình chỉ cho $p = 0{,}2$ (đoán sai), mất mát là $-\ln0{,}2 \approx 1{,}609$, lớn gấp bảy lần; dự đoán sai mà tự tin bị phạt rất nặng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $D_{KL}(p\,\|\,q)$ với $p = \left(\frac12;\ \frac12\right)$ và $q = \left(\frac14;\ \frac34\right)$.
+
+<DapSo gia_tri="ln(4/3)/2" />
+
+<LoiGiai>
+
+**Bước 1.** $D_{KL} = \frac12\ln\frac{1/2}{1/4} + \frac12\ln\frac{1/2}{3/4} = \frac12\ln2 + \frac12\ln\frac23$.
+
+**Bước 2.** $= \frac12\ln\frac43 \approx 0{,}1438 \gt 0$.
+
+**Ghi chú.** $D_{KL}(q\,\|\,p) = \frac14\ln\frac12 + \frac34\ln\frac32 \approx 0{,}1308$: KL không đối xứng, nên không phải một khoảng cách theo nghĩa toán học.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với mô hình Laplace và $\mu$ cố định, chứng minh MLE của $b$ là $\hat b = \frac1n\sum_i\lvert x_i - \mu\rvert$. Áp dụng: với dữ liệu $1, 3, 5, 7$ và mô hình Gauss, tính MLE của $\sigma^2$.
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1 (Laplace).** $\mathrm{NLL}(b) = n\log(2b) + \frac Sb$ với $S = \sum\lvert x_i - \mu\rvert$. Đạo hàm $\frac nb - \frac{S}{b^2} = 0$ cho $b = S/n$; đạo hàm âm khi $b \lt S/n$ và dương khi $b \gt S/n$ nên đó là cực tiểu.
+
+**Bước 2 (Gauss, tương tự).** $\mathrm{NLL}(\sigma^2) = \frac n2\log(2\pi\sigma^2) + \frac{Q}{2\sigma^2}$ với $Q = \sum(x_i - \bar x)^2$, cực tiểu tại $\sigma^2 = Q/n$.
+
+**Bước 3.** $\bar x = 4$, $Q = 9 + 1 + 1 + 9 = 20$, $\hat\sigma^2 = \frac{20}{4} = 5$ (chia $n$, khác phương sai mẫu không chệch $\frac{20}{3}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Hồi quy logistic với $X = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$, $y = (1; 0)$. Tính gradient của entropy chéo tại $w = 0$; nhập thành phần thứ hai.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Tại $w = 0$: $\sigma(Xw) = \left(\frac12;\ \frac12\right)$, $\sigma(Xw) - y = \left(-\frac12;\ \frac12\right)$.
+
+**Bước 2.** $\nabla L = X^T\left(-\frac12;\ \frac12\right) = \left(-\frac12 + \frac12;\ -\frac12 - \frac12\right) = (0; -1)$.
+
+**Bước 3.** Thành phần thứ hai bằng $-1$: tăng $w_1$ làm mẫu $x = 1$ (nhãn 1) có xác suất cao hơn và mẫu $x = -1$ (nhãn 0) thấp hơn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Mô hình $y = wx + \varepsilon$, $\varepsilon \sim N(0; \sigma^2)$ với $\sigma^2 = 1$, tiên nghiệm $w \sim N(0; \tau^2)$ với $\tau^2 = 0{,}5$. Dữ liệu $(1; 2), (1; 1), (2; 3)$. Tìm ước lượng MAP của $w$.
+
+<DapSo gia_tri="9/8" />
+
+<LoiGiai>
+
+**Bước 1.** MAP cực tiểu $\frac{1}{2\sigma^2}\sum(y_i - wx_i)^2 + \frac{w^2}{2\tau^2}$, tức $\sum(y_i - wx_i)^2 + \lambda w^2$ với $\lambda = \sigma^2/\tau^2 = 2$.
+
+**Bước 2.** Đạo hàm bằng 0: $-2\sum x_i(y_i - wx_i) + 2\lambda w = 0$, nên $w = \dfrac{\sum x_iy_i}{\sum x_i^2 + \lambda}$.
+
+**Bước 3.** $\sum x_iy_i = 2 + 1 + 6 = 9$, $\sum x_i^2 = 1 + 1 + 4 = 6$, nên $w = \frac{9}{8} = 1{,}125$ (so với MLE $\frac96 = 1{,}5$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Hồi quy Poisson: $y_i \sim \mathrm{Poisson}(\lambda_i)$ với $\lambda_i = e^{wx_i}$. Viết log-hợp lý âm và gradient theo $w$. Áp dụng khi mọi $x_i = 1$ với dữ liệu $y = (2; 0; 4; 2)$: tìm MLE của $w$.
+
+<DapSo gia_tri="ln(2)" />
+
+<LoiGiai>
+
+**Bước 1.** $\log p(y_i) = y_i\log\lambda_i - \lambda_i - \log(y_i!) = y_iwx_i - e^{wx_i} - \log(y_i!)$. Do đó $\mathrm{NLL}(w) = \sum_i\big(e^{wx_i} - y_iwx_i\big) + \text{hằng số}$.
+
+**Bước 2.** $\mathrm{NLL}'(w) = \sum_ix_i\big(e^{wx_i} - y_i\big)$: lại là "dự đoán trừ nhãn" nhân đặc trưng. $\mathrm{NLL}''(w) = \sum_ix_i^2e^{wx_i} \gt 0$ nên hàm lồi chặt, điểm dừng là cực tiểu duy nhất.
+
+**Bước 3.** Với mọi $x_i = 1$: $\mathrm{NLL}' = 4e^w - 8 = 0$, nên $e^w = 2 = \bar y$ và $w = \ln2$, khớp với MLE $\hat\lambda = \bar y$ của bài hợp lý cực đại.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Biến định tính nhận $K$ giá trị, mô hình $q = (q_1, \dots, q_K)$ với $q_k \gt 0$, $\sum q_k = 1$. Dữ liệu có $n_k$ quan sát loại $k$. Dùng bất đẳng thức Gibbs (không dùng nhân tử Lagrange), chứng minh MLE là $\hat q_k = n_k/n$.
+
+<LoiGiai>
+
+**Bước 1.** $\mathrm{NLL}(q) = -\sum_kn_k\log q_k = n\,H(\hat p, q)$ với $\hat p_k = n_k/n$.
+
+**Bước 2.** Theo định lý MLE và KL, $H(\hat p, q) = D_{KL}(\hat p\,\|\,q) + H(\hat p)$.
+
+**Bước 3.** Theo bất đẳng thức Gibbs, $D_{KL}(\hat p\,\|\,q) \ge 0$ với dấu bằng khi và chỉ khi $q = \hat p$. (Nếu có $n_k = 0$ thì $\hat p_k = 0$; mô hình tốt nhất cũng cho $q_k \to 0$, nên trong miền $q_k \gt 0$ cực tiểu chỉ đạt khi mọi $n_k \gt 0$; khi đó $q = \hat p$ hợp lệ.)
+
+**Bước 4.** Vậy $\mathrm{NLL}(q) \ge n\,H(\hat p) = \mathrm{NLL}(\hat p)$, dấu bằng duy nhất khi $q = \hat p$: MLE là các tần suất $\hat q_k = n_k/n$. $\square$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Với tiên nghiệm Laplace, bài toán MAP một tham số có dạng $\min_w\ \frac12(w - z)^2 + \lambda\lvert w\rvert$ ($\lambda \gt 0$, $z$ cho trước). Chứng minh nghiệm là **ngưỡng mềm**
+
+$$
+\hat w = \operatorname{sign}(z)\max\big(\lvert z\rvert - \lambda,\ 0\big).
+$$
+
+Giải thích vì sao chính quy hoá L1 tạo ra trọng số bằng **đúng** 0, còn L2 thì không.
+
+<LoiGiai>
+
+**Bước 1.** $g(w) = \frac12(w - z)^2 + \lambda\lvert w\rvert$ liên tục, lồi chặt, tiến ra vô cùng khi $\lvert w\rvert \to \infty$, nên có cực tiểu duy nhất.
+
+**Bước 2 ($w \gt 0$).** $g'(w) = w - z + \lambda$, bằng 0 tại $w = z - \lambda$; điểm này dương khi và chỉ khi $z \gt \lambda$.
+
+**Bước 3 ($w \lt 0$).** $g'(w) = w - z - \lambda$, bằng 0 tại $w = z + \lambda$, âm khi và chỉ khi $z \lt -\lambda$.
+
+**Bước 4 ($\lvert z\rvert \le \lambda$).** Khi đó $g$ giảm trên $(-\infty; 0)$ (vì $g' = w - z - \lambda \lt -z - \lambda \le 0$) và tăng trên $(0; \infty)$ (vì $g' = w - z + \lambda \gt \lambda - z \ge 0$), nên cực tiểu tại $w = 0$. Gộp ba trường hợp được công thức ngưỡng mềm.
+
+**Bước 5 (so với L2).** Với $\frac12(w - z)^2 + \frac\lambda2w^2$, nghiệm là $w = \frac{z}{1 + \lambda}$: chỉ co lại, bằng 0 khi và chỉ khi $z = 0$. Với L1, mọi $z$ trong cả đoạn $[-\lambda; \lambda]$ cho $\hat w = 0$: "góc nhọn" của $\lvert w\rvert$ tại 0 giữ nghiệm ở đó. Vì vậy lasso chọn đặc trưng (nhiều trọng số bằng 0), ridge thì không.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng bình phương sai số khi dữ liệu có nhiều ngoại lai">
+
+Bình phương sai số tương đương giả thuyết nhiễu Gauss, rất hiếm điểm xa. Một ngoại lai với sai số 10 góp 100 vào tổng và kéo cả mô hình về phía nó. Khi dữ liệu có ngoại lai thật, dùng trị tuyệt đối (nhiễu Laplace) hoặc hàm Huber.
+
+</SaiLam>
+
+<SaiLam tieu_de="đưa nhãn vào entropy chéo sai thứ tự">
+
+Entropy chéo $H(p, q) = -\sum p\log q$ có $p$ là phân phối của **nhãn** (thực nghiệm) và $q$ là dự đoán của **mô hình**. Đảo thứ tự cho $-\sum q\log p$ với $\log 0 = -\infty$ ở các lớp không phải nhãn: vô nghĩa. KL cũng không đối xứng.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính log của sigmoid hay softmax trực tiếp">
+
+$\log\sigma(z)$ với $z = -800$ cho $\log 0 = -\infty$ trên máy, dù giá trị đúng là khoảng $-800$. Viết $\log\sigma(z) = -\log(1 + e^{-z})$ và tính log-sum-exp có trừ giá trị lớn nhất. Vì vậy thư viện có hàm entropy chéo nhận thẳng $z$ (logit) chứ không nhận xác suất.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng chính quy hoá là mẹo không có lý do">
+
+Hệ số $\lambda$ của ridge có nghĩa xác suất rõ ràng: $\lambda = \sigma^2/\tau^2$, tỉ số giữa phương sai nhiễu và phương sai tiên nghiệm của trọng số. Chọn $\lambda$ là nói mình tin trọng số nhỏ cỡ nào; trong thực hành chọn bằng kiểm định chéo.
+
+</SaiLam>

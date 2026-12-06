@@ -1,0 +1,19 @@
+---
+bai: [giai-tich-thuc/do-do/sigma-dai-so]
+muc: thong-hieu
+bo_de: bo-003
+thu_tu: 1
+nguon_noi_bo: giai-tich-thuc-de-do-do-2
+---
+
+Có tồn tại độ đo $\mu$ sao cho $\mu([0, n]) = \dfrac{n + 1}{n}$, $\forall n \in \mathbb{N}$, không?
+
+<LoiGiai>
+
+**Bước 1 (tính đơn điệu).** Mọi độ đo đều đơn điệu: $A \subset B$ thì $\mu(A) \le \mu(B)$ (vì $\mu(B) = \mu(A) + \mu(B \setminus A)$).
+
+**Bước 2 (mâu thuẫn).** $[0, 1] \subset [0, 2]$ nhưng theo yêu cầu $\mu([0, 1]) = 2 > \tfrac32 = \mu([0, 2])$. Tổng quát, dãy tập $[0, n]$ tăng trong khi $\frac{n + 1}{n} = 1 + \frac1n$ giảm ngặt.
+
+**Kết luận.** Không tồn tại độ đo như vậy (với $\mathbb{N} = \{1, 2, \dots\}$ để biểu thức có nghĩa).
+
+</LoiGiai>
