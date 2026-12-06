@@ -1,0 +1,418 @@
+---
+mo_ta: Ánh xạ giữa hai tập hợp, tập nguồn và tập đích, đồ thị của ánh xạ, hai ánh xạ bằng nhau; ảnh và nghịch ảnh của một tập con và cách chúng tương tác với hợp, giao, hiệu.
+thoi_luong: 70
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3b
+    vi_tri: "Chương 3B, phần định nghĩa ánh xạ, ảnh và ảnh ngược (nghịch ảnh)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương 2, mục Hàm"
+cap_nhat: 2026-12-06
+---
+
+import AnhXaMuiTen from '../../../../components/tuong-tac/cau-truc-roi-rac/AnhXaMuiTen.astro';
+
+## Trực giác
+
+Một ánh xạ là một **quy tắc gán**: mỗi đối tượng đầu vào nhận **đúng một** kết quả đầu ra.
+Mỗi sinh viên có đúng một mã số sinh viên; mỗi số nguyên $x$ có đúng một bình phương $x^2$; mỗi tệp có đúng một kích thước.
+Hai điều kiện cần nhớ: **không bỏ sót** đầu vào nào, và **không cho hai kết quả** cho cùng một đầu vào.
+Ngược lại thì không đòi hỏi gì: hai sinh viên có thể cùng điểm, và có những điểm không ai đạt.
+
+Trên sơ đồ mũi tên: vẽ tập nguồn $X$ bên trái, tập đích $Y$ bên phải. Một quan hệ là ánh xạ khi **mỗi điểm bên trái có đúng một mũi tên đi ra**.
+Điểm bên phải thì có thể nhận nhiều mũi tên hoặc không nhận mũi tên nào.
+
+Hai câu hỏi tự nhiên với một ánh xạ $f$:
+
+- cho một nhóm đầu vào $S$, các kết quả là những gì? Đó là **ảnh** $f(S)$;
+- cho một nhóm kết quả $T$, những đầu vào nào cho kết quả nằm trong $T$? Đó là **nghịch ảnh** $f^{-1}(T)$.
+  Ví dụ: "những sinh viên nào có điểm từ 8 trở lên" là nghịch ảnh của $[8; 10]$ qua ánh xạ "điểm".
+
+## Minh hoạ tương tác
+
+Bấm một phần tử của $X$ rồi bấm một phần tử của $Y$ để thêm mũi tên (bấm lại đúng cặp đó để xoá).
+Sơ đồ ban đầu **chưa** là ánh xạ: hãy đọc dòng kết luận, sửa cho đến khi được một ánh xạ.
+Sau đó tích chọn $S \subseteq X$ để xem ảnh $f(S)$ (các điểm bên phải được tô), và chọn $T \subseteq Y$ để xem nghịch ảnh $f^{-1}(T)$.
+Thử chọn $T$ chỉ gồm một điểm không nhận mũi tên nào: nghịch ảnh là $\varnothing$.
+
+<AnhXaMuiTen X={['1', '2', '3', '4']} Y={['a', 'b', 'c']} cap={[[0, 0], [1, 0], [1, 1], [3, 2]]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="ánh xạ">
+
+Cho hai tập khác rỗng $X$ và $Y$. Một **ánh xạ** $f$ từ $X$ vào $Y$, ký hiệu $f : X \to Y$, là một quy tắc cho tương ứng **mỗi** phần tử $x \in X$ với **duy nhất** một phần tử $y \in Y$, ký hiệu $y = f(x)$.
+
+- $X$ là **tập nguồn** (miền xác định), $Y$ là **tập đích**.
+- $f(x)$ là **ảnh** của $x$; $x$ là một **tạo ảnh** (ảnh ngược) của $y = f(x)$.
+
+Viết bằng lượng từ: $\forall x \in X,\ \exists!\, y \in Y,\ y = f(x)$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="đồ thị của ánh xạ, hai ánh xạ bằng nhau">
+
+**Đồ thị** của $f : X \to Y$ là tập $\Gamma_f = \{(x, f(x)) \mid x \in X\} \subseteq X \times Y$.
+Ngược lại, một tập con $R \subseteq X \times Y$ là đồ thị của một ánh xạ khi và chỉ khi mỗi $x \in X$ xuất hiện làm thành phần thứ nhất của **đúng một** cặp trong $R$.
+
+Hai ánh xạ $f, g$ **bằng nhau** khi chúng có **cùng tập nguồn, cùng tập đích** và $f(x) = g(x)$ với mọi $x$ thuộc tập nguồn.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="một số ánh xạ thường gặp">
+
+- **Ánh xạ đồng nhất** $\mathrm{id}_X : X \to X$, $\mathrm{id}_X(x) = x$.
+- **Ánh xạ hằng**: $f(x) = c$ với mọi $x$.
+- **Phần nguyên dưới (hàm sàn)** $\lfloor x \rfloor$: số nguyên lớn nhất $\le x$; **phần nguyên trên (hàm trần)** $\lceil x \rceil$: số nguyên nhỏ nhất $\ge x$. Ví dụ $\lfloor 2{,}7 \rfloor = 2$, $\lceil 2{,}1 \rceil = 3$, $\lfloor -1{,}5 \rfloor = -2$.
+- **Dãy số** $(u_n)$ là một ánh xạ $\mathbb{N} \to \mathbb{R}$, $n \mapsto u_n$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ảnh và nghịch ảnh của một tập con">
+
+Cho $f : X \to Y$, $S \subseteq X$ và $T \subseteq Y$.
+
+$$
+f(S) = \{f(x) \mid x \in S\} \subseteq Y, \qquad f^{-1}(T) = \{x \in X \mid f(x) \in T\} \subseteq X.
+$$
+
+$f(X)$ gọi là **tập ảnh** của $f$, ký hiệu $\operatorname{Im} f$. Với một phần tử $y$, viết gọn $f^{-1}(y)$ thay cho $f^{-1}(\{y\})$: đó là tập mọi tạo ảnh của $y$ (có thể rỗng, có thể có nhiều phần tử).
+
+Ký hiệu $f^{-1}(T)$ **luôn có nghĩa** với mọi ánh xạ $f$; nó không đòi hỏi $f$ có ánh xạ ngược.
+
+</DinhNghia>
+
+<TinhChat tieu_de="ảnh, nghịch ảnh với các phép toán tập hợp">
+
+Với $S_1, S_2 \subseteq X$ và $T_1, T_2, T \subseteq Y$:
+
+| Nghịch ảnh: giữ nguyên mọi phép toán | Ảnh: chỉ giữ được phép hợp |
+|---|---|
+| $f^{-1}(T_1 \cup T_2) = f^{-1}(T_1) \cup f^{-1}(T_2)$ | $f(S_1 \cup S_2) = f(S_1) \cup f(S_2)$ |
+| $f^{-1}(T_1 \cap T_2) = f^{-1}(T_1) \cap f^{-1}(T_2)$ | $f(S_1 \cap S_2) \subseteq f(S_1) \cap f(S_2)$ (có thể khác) |
+| $f^{-1}(T_1 \setminus T_2) = f^{-1}(T_1) \setminus f^{-1}(T_2)$ | $f(S_1) \setminus f(S_2) \subseteq f(S_1 \setminus S_2)$ (có thể khác) |
+| $f^{-1}(Y \setminus T) = X \setminus f^{-1}(T)$ | |
+
+Ngoài ra: $S \subseteq f^{-1}(f(S))$ và $f(f^{-1}(T)) \subseteq T$; hai bao hàm này có thể là thực sự.
+Nếu $S_1 \subseteq S_2$ thì $f(S_1) \subseteq f(S_2)$; nếu $T_1 \subseteq T_2$ thì $f^{-1}(T_1) \subseteq f^{-1}(T_2)$.
+
+Lý do nghịch ảnh "ngoan" hơn: $x \in f^{-1}(T)$ chỉ là mệnh đề "$f(x) \in T$", nên mọi phép toán trên $T$ chuyển nguyên vẹn thành phép logic trên mệnh đề đó.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="nhận biết ánh xạ">
+
+Cho $X = \{1, 2, 3\}$, $Y = \{a, b\}$. Quan hệ nào là (đồ thị của) một ánh xạ $X \to Y$?
+$R_1 = \{(1, a), (2, a), (3, b)\}$, $R_2 = \{(1, a), (2, b)\}$, $R_3 = \{(1, a), (1, b), (2, a), (3, a)\}$.
+Quy tắc "$f(x) = \sqrt{x}$" có xác định một ánh xạ $\mathbb{R} \to \mathbb{R}$ không?
+
+**Lời giải.**
+
+- $R_1$: mỗi phần tử $1, 2, 3$ có đúng một ảnh, nên là ánh xạ (dù $1$ và $2$ cùng ảnh $a$; điều đó được phép).
+- $R_2$: phần tử $3$ không có ảnh, nên **không** là ánh xạ.
+- $R_3$: phần tử $1$ có hai ảnh $a$ và $b$, nên **không** là ánh xạ.
+- $\sqrt{x}$ không xác định khi $x < 0$, nên không là ánh xạ $\mathbb{R} \to \mathbb{R}$; nhưng nó là ánh xạ $[0; +\infty) \to \mathbb{R}$.
+
+</ViDu>
+
+<ViDu tieu_de="tính ảnh và nghịch ảnh">
+
+Cho $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = x^2$. Tính $f(\{-2, -1, 0, 1, 2\})$, $f^{-1}(\{4\})$, $f^{-1}(\{-1\})$, $f^{-1}(\{0, 1, 2, 3\})$.
+
+**Lời giải.**
+
+- $f(\{-2, -1, 0, 1, 2\}) = \{4, 1, 0, 1, 4\} = \{0, 1, 4\}$ (năm phần tử nguồn nhưng chỉ ba ảnh).
+- $f^{-1}(\{4\}) = \{x \in \mathbb{Z} \mid x^2 = 4\} = \{-2, 2\}$.
+- $f^{-1}(\{-1\}) = \varnothing$, vì không số nguyên nào có bình phương âm.
+- $f^{-1}(\{0, 1, 2, 3\}) = \{x \mid x^2 \in \{0, 1, 2, 3\}\} = \{-1, 0, 1\}$ (không có số nguyên nào bình phương bằng $2$ hay $3$).
+
+</ViDu>
+
+<ViDu tieu_de="ảnh của phần giao có thể nhỏ hơn giao của các ảnh">
+
+Với $f(x) = x^2$ trên $\mathbb{Z}$, lấy $S_1 = \{-1\}$, $S_2 = \{1\}$.
+
+Ta có $S_1 \cap S_2 = \varnothing$ nên $f(S_1 \cap S_2) = \varnothing$; nhưng $f(S_1) \cap f(S_2) = \{1\} \cap \{1\} = \{1\}$.
+Nguyên nhân: hai phần tử khác nhau $-1$ và $1$ có cùng ảnh. Bài sau sẽ thấy: nếu $f$ là đơn ánh thì dấu bằng luôn xảy ra.
+
+Cũng với $f$ này và $T = \{1, 2\}$: $f^{-1}(T) = \{-1, 1\}$, $f(f^{-1}(T)) = \{1\} \subsetneq T$.
+
+</ViDu>
+
+<ViDu tieu_de="chứng minh một tính chất của nghịch ảnh">
+
+Chứng minh $f^{-1}(T_1 \cap T_2) = f^{-1}(T_1) \cap f^{-1}(T_2)$.
+
+**Lời giải.** Với mọi $x \in X$:
+
+$$
+x \in f^{-1}(T_1 \cap T_2) \iff f(x) \in T_1 \cap T_2 \iff f(x) \in T_1 \land f(x) \in T_2 \iff x \in f^{-1}(T_1) \land x \in f^{-1}(T_2) \iff x \in f^{-1}(T_1) \cap f^{-1}(T_2).
+$$
+
+Mọi bước đều là tương đương (chỉ dùng định nghĩa), nên hai tập bằng nhau.
+
+</ViDu>
+
+<ViDu tieu_de="nghịch ảnh qua hàm sàn">
+
+Cho $f : \mathbb{R} \to \mathbb{Z}$, $f(x) = \lfloor x \rfloor$. Tìm $f^{-1}(\{1\})$, $f^{-1}(\{0, 1, 2\})$ và $f([0; 2{,}5])$.
+
+**Lời giải.**
+
+- $\lfloor x \rfloor = 1 \iff 1 \le x < 2$, nên $f^{-1}(\{1\}) = [1; 2)$.
+- $f^{-1}(\{0, 1, 2\}) = [0; 1) \cup [1; 2) \cup [2; 3) = [0; 3)$ (nghịch ảnh của hợp là hợp các nghịch ảnh).
+- Với $x \in [0; 2{,}5]$, $\lfloor x \rfloor$ nhận các giá trị $0, 1, 2$ (lần lượt khi $x \in [0;1)$, $[1;2)$, $[2; 2{,}5]$), nên $f([0; 2{,}5]) = \{0, 1, 2\}$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Với $X = \{1, 2, 3\}$, $Y = \{a, b, c\}$, quan hệ nào là một ánh xạ từ $X$ vào $Y$?
+
+<TracNghiem lua_chon={['{(1, a), (2, b)}', '{(1, a), (1, b), (2, a), (3, b)}', '{(1, b), (2, b), (3, b)}', '{(1, a), (2, a), (2, c), (3, c)}']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Kiểm tra từng phần tử của $X$ có đúng một mũi tên đi ra không.
+
+**Bước 2.**
+
+- Phương án 1: phần tử $3$ không có ảnh.
+- Phương án 2: phần tử $1$ có hai ảnh $a, b$.
+- Phương án 3: mỗi phần tử có đúng một ảnh (là $b$): đây là **ánh xạ hằng**. Hợp lệ.
+- Phương án 4: phần tử $2$ có hai ảnh.
+
+Kết luận: phương án 3.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = x^2 - 2x$. Tập $f(\{0, 1, 2, 3\})$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f(0) = 0$, $f(1) = -1$, $f(2) = 0$, $f(3) = 3$.
+
+**Bước 2.** $f(\{0, 1, 2, 3\}) = \{0, -1, 0, 3\} = \{-1, 0, 3\}$: giá trị $0$ lặp lại chỉ tính một lần.
+
+**Kiểm tra.** $f(x) = (x - 1)^2 - 1$ đối xứng qua $x = 1$, nên $f(0) = f(2)$; đúng như trên.
+
+Kết luận: $3$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = \left\lfloor \frac{x}{2} \right\rfloor$. Tập $f^{-1}(\{3\})$ có bao nhiêu phần tử?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $\lfloor x/2 \rfloor = 3 \iff 3 \le \frac{x}{2} < 4 \iff 6 \le x < 8$.
+
+**Bước 2.** Các số nguyên thoả là $6$ và $7$: $f^{-1}(\{3\}) = \{6, 7\}$. Kiểm tra: $\lfloor 6/2 \rfloor = 3$, $\lfloor 7/2 \rfloor = \lfloor 3{,}5 \rfloor = 3$, $\lfloor 8/2 \rfloor = 4$.
+
+Kết luận: $2$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $X = \{1, 2, 3, 4, 5\}$, $Y = \{a, b, c, d\}$ và $f : X \to Y$ với $f(1) = a$, $f(2) = b$, $f(3) = a$, $f(4) = c$, $f(5) = b$.
+Tìm $f(\{1, 3\})$, $f^{-1}(\{a, d\})$, $f^{-1}(\{d\})$, $f(f^{-1}(\{a, d\}))$. Nhập số phần tử của $f^{-1}(\{a, b\})$.
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1.** $f(\{1, 3\}) = \{a\}$.
+
+**Bước 2.** Các phần tử có ảnh là $a$ hoặc $d$: $1, 3$. Vậy $f^{-1}(\{a, d\}) = \{1, 3\}$; $f^{-1}(\{d\}) = \varnothing$ vì không phần tử nào có ảnh $d$.
+
+**Bước 3.** $f(f^{-1}(\{a, d\})) = f(\{1, 3\}) = \{a\} \subsetneq \{a, d\}$: ví dụ cho $f(f^{-1}(T)) \ne T$.
+
+**Bước 4.** $f^{-1}(\{a, b\}) = \{1, 3\} \cup \{2, 5\} = \{1, 2, 3, 5\}$, có $4$ phần tử.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f : \mathbb{R} \to \mathbb{R}$, $f(x) = x^2$. Tìm $f^{-1}([1; 4])$ và $f([-1; 2])$. Nhập tổng độ dài các đoạn tạo thành $f^{-1}([1; 4])$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** $x \in f^{-1}([1; 4]) \iff 1 \le x^2 \le 4 \iff 1 \le |x| \le 2$.
+
+**Bước 2.** Vậy $f^{-1}([1; 4]) = [-2; -1] \cup [1; 2]$, tổng độ dài $1 + 1 = 2$.
+
+**Bước 3.** Khi $x$ chạy trên $[-1; 2]$, $x^2$ nhỏ nhất bằng $0$ (tại $x = 0$) và lớn nhất bằng $4$ (tại $x = 2$), và nhận mọi giá trị ở giữa (hàm liên tục). Vậy $f([-1; 2]) = [0; 4]$.
+Chú ý: không phải $[f(-1); f(2)] = [1; 4]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Có bao nhiêu ánh xạ từ tập $X$ gồm $3$ phần tử vào tập $Y$ gồm $4$ phần tử?
+
+<DapSo gia_tri="64" />
+
+<LoiGiai>
+
+**Bước 1.** Một ánh xạ được xác định khi chọn xong ảnh cho từng phần tử của $X$; mỗi phần tử có $4$ lựa chọn, độc lập nhau.
+
+**Bước 2.** Theo quy tắc nhân: $4 \cdot 4 \cdot 4 = 4^3 = 64$.
+
+Tổng quát: có $|Y|^{|X|}$ ánh xạ $X \to Y$ (vì thế tập các ánh xạ $X \to Y$ thường ký hiệu là $Y^X$). Chú ý chiều: số ánh xạ $Y \to X$ là $3^4 = 81$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh rằng với mọi ánh xạ $f : X \to Y$ và $S_1, S_2 \subseteq X$: $f(S_1 \cup S_2) = f(S_1) \cup f(S_2)$.
+
+<LoiGiai>
+
+**Bước 1 ($\subseteq$).** Lấy $y \in f(S_1 \cup S_2)$: tồn tại $x \in S_1 \cup S_2$ với $f(x) = y$. Nếu $x \in S_1$ thì $y \in f(S_1)$; nếu $x \in S_2$ thì $y \in f(S_2)$. Vậy $y \in f(S_1) \cup f(S_2)$.
+
+**Bước 2 ($\supseteq$).** Lấy $y \in f(S_1) \cup f(S_2)$, chẳng hạn $y \in f(S_1)$: tồn tại $x \in S_1 \subseteq S_1 \cup S_2$ với $f(x) = y$, nên $y \in f(S_1 \cup S_2)$. Trường hợp $y \in f(S_2)$ tương tự.
+
+Kết luận: hai tập bằng nhau. (Chú ý: lý luận này **không** lặp lại được cho phép giao, xem ví dụ 3.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh $S \subseteq f^{-1}(f(S))$ với mọi $S \subseteq X$, và cho ví dụ để bao hàm này là thực sự.
+
+<LoiGiai>
+
+**Bước 1.** Lấy $x \in S$. Khi đó $f(x) \in f(S)$ theo định nghĩa ảnh, nên $x \in f^{-1}(f(S))$ theo định nghĩa nghịch ảnh. Vậy $S \subseteq f^{-1}(f(S))$.
+
+**Bước 2: ví dụ.** $f : \mathbb{Z} \to \mathbb{Z}$, $f(x) = x^2$, $S = \{2\}$: $f(S) = \{4\}$, $f^{-1}(\{4\}) = \{-2, 2\} \supsetneq S$.
+
+Nhận xét: phần tử thừa $-2$ xuất hiện vì nó có cùng ảnh với một phần tử của $S$ mà bản thân nó không thuộc $S$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Cho $f : \mathbb{R}^2 \to \mathbb{R}$, $f(x, y) = x + y$. Mô tả hình học $f^{-1}(\{0\})$ và $f^{-1}([0; 1])$. Tìm $f(D)$ với $D = \{(x, y) \mid x^2 + y^2 \le 1\}$ và nhập đầu mút phải của $f(D)$.
+
+<DapSo gia_tri="sqrt(2)" />
+
+<LoiGiai>
+
+**Bước 1.** $f^{-1}(\{0\}) = \{(x, y) \mid x + y = 0\}$: đường thẳng $y = -x$.
+
+**Bước 2.** $f^{-1}([0; 1]) = \{(x, y) \mid 0 \le x + y \le 1\}$: dải mặt phẳng nằm giữa hai đường thẳng song song $y = -x$ và $y = 1 - x$, kể cả hai đường đó.
+
+**Bước 3.** Với $(x, y) \in D$, bất đẳng thức Bunhiacopxki cho $|x + y| \le \sqrt{2}\sqrt{x^2 + y^2} \le \sqrt{2}$. Giá trị $\pm\sqrt{2}$ đạt tại $\pm\left(\tfrac{1}{\sqrt2}, \tfrac{1}{\sqrt2}\right)$.
+
+**Bước 4.** Với $t \in [-\sqrt2; \sqrt2]$, điểm $\left(\tfrac{t}{2}, \tfrac{t}{2}\right)$ có $x^2 + y^2 = \tfrac{t^2}{2} \le 1$ và $x + y = t$. Vậy mọi giá trị trong đoạn đều đạt được: $f(D) = [-\sqrt2; \sqrt2]$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Cho $f : X \to Y$, $S \subseteq X$, $T \subseteq Y$. Chứng minh $f\big(S \cap f^{-1}(T)\big) = f(S) \cap T$.
+
+<LoiGiai>
+
+**Bước 1 ($\subseteq$).** Lấy $y \in f(S \cap f^{-1}(T))$: có $x \in S \cap f^{-1}(T)$ với $f(x) = y$.
+Vì $x \in S$ nên $y \in f(S)$; vì $x \in f^{-1}(T)$ nên $y = f(x) \in T$. Vậy $y \in f(S) \cap T$.
+
+**Bước 2 ($\supseteq$).** Lấy $y \in f(S) \cap T$: có $x \in S$ với $f(x) = y$, và $y \in T$.
+Khi đó $f(x) \in T$ nên $x \in f^{-1}(T)$. Vậy $x \in S \cap f^{-1}(T)$ và $y = f(x) \in f(S \cap f^{-1}(T))$.
+
+Kết luận: đẳng thức đúng với **mọi** ánh xạ (khác với $f(S_1 \cap S_2)$, ở đây một vế là nghịch ảnh nên không cần đơn ánh).
+Trường hợp $S = X$ cho $f(f^{-1}(T)) = \operatorname{Im} f \cap T$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Có bao nhiêu ánh xạ $f : \{1, 2, 3, 4\} \to \{a, b, c\}$ sao cho $f^{-1}(\{a\})$ có đúng $2$ phần tử?
+
+<DapSo gia_tri="24" />
+
+<LoiGiai>
+
+**Bước 1.** Chọn $2$ phần tử của $\{1, 2, 3, 4\}$ làm $f^{-1}(\{a\})$, tức chúng có ảnh là $a$: $C_4^2 = 6$ cách.
+
+**Bước 2.** Hai phần tử còn lại **không** được có ảnh $a$, nên mỗi phần tử chọn ảnh trong $\{b, c\}$: $2^2 = 4$ cách.
+
+**Bước 3.** Theo quy tắc nhân: $6 \cdot 4 = 24$ ánh xạ.
+
+**Kiểm tra bằng cách thứ hai.** Phân loại theo $k = |f^{-1}(\{a\})|$, số ánh xạ là $C_4^k 2^{4-k}$: $16, 32, 24, 8, 1$ với $k = 0, \dots, 4$. Tổng $81 = 3^4$, đúng bằng tổng số ánh xạ; giá trị ứng với $k = 2$ là $24$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="hiểu f⁻¹(T) là ánh xạ ngược">
+
+$f^{-1}(T)$ là **nghịch ảnh của một tập**, luôn xác định với mọi ánh xạ. Ánh xạ ngược $f^{-1}$ chỉ tồn tại khi $f$ là song ánh (bài sau).
+Với $f(x) = x^2$ trên $\mathbb{Z}$, $f^{-1}(\{4\}) = \{-2, 2\}$ có nghĩa, dù $f$ không có ánh xạ ngược.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết f(S₁ ∩ S₂) = f(S₁) ∩ f(S₂)">
+
+Chỉ có bao hàm $f(S_1 \cap S_2) \subseteq f(S_1) \cap f(S_2)$; dấu bằng có thể sai khi hai phần tử khác nhau có cùng ảnh (ví dụ 3).
+Với nghịch ảnh thì dấu bằng luôn đúng.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng f(f⁻¹(T)) = T hoặc f⁻¹(f(S)) = S">
+
+Nói chung chỉ có $f(f^{-1}(T)) \subseteq T$ (thiếu những phần tử của $T$ không có tạo ảnh) và $S \subseteq f^{-1}(f(S))$ (thừa những phần tử ngoài $S$ có cùng ảnh).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên tập nguồn và tập đích">
+
+"$f(x) = x^2$" chưa phải là một ánh xạ hoàn chỉnh khi chưa nói rõ tập nguồn, tập đích. $f : \mathbb{R} \to \mathbb{R}$ và $g : [0; +\infty) \to [0; +\infty)$ cùng công thức nhưng **khác nhau**, và (bài sau) $g$ là song ánh còn $f$ thì không.
+Tương tự, $\frac1x$ không là ánh xạ $\mathbb{R} \to \mathbb{R}$ vì không xác định tại $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="tính ảnh của một khoảng bằng ảnh hai đầu mút">
+
+$f([a; b])$ không nhất thiết là $[f(a); f(b)]$. Với $f(x) = x^2$: $f([-1; 2]) = [0; 4]$, không phải $[1; 4]$. Phải xét giá trị nhỏ nhất, lớn nhất trên cả khoảng.
+
+</SaiLam>

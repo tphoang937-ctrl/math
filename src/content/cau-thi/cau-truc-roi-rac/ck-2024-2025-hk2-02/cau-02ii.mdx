@@ -1,0 +1,43 @@
+---
+de_thi: cau-truc-roi-rac/ck-2024-2025-hk2-02
+so_cau: 2
+y: "(ii)"
+trang: "tr. 1"
+bai: [cau-truc-roi-rac/tap-hop-anh-xa/anh-xa]
+muc: van-dung
+loai_loi_giai: tu-soan
+---
+
+(Ký hiệu $f^{-1}(W) = \{x \in X \mid f(x) \in W\}$ như ở ý (i).)
+
+Cho ánh xạ $f : \mathbb{R}^2 \to \mathbb{R}$ xác định bởi $f(x, y) = 3 - \sqrt{x^2 + y^2}$. Hãy tìm tập hợp $f^{-1}([1, 2))$ và vẽ hình.
+
+<LoiGiai>
+
+**Bước 1: viết điều kiện.** Đặt $r = \sqrt{x^2 + y^2} \ge 0$ (khoảng cách từ điểm $(x, y)$ tới gốc $O$). Theo định nghĩa,
+
+$$
+(x, y) \in f^{-1}([1, 2)) \iff 1 \le 3 - r < 2.
+$$
+
+**Bước 2: giải bất phương trình.**
+
+- $3 - r \ge 1 \iff r \le 2$;
+- $3 - r < 2 \iff r > 1$.
+
+Vậy điều kiện là $1 < r \le 2$, tức $1 < x^2 + y^2 \le 4$ (bình phương hai vế không âm).
+
+**Bước 3: kết luận.**
+
+$$
+f^{-1}([1, 2)) = \{(x, y) \in \mathbb{R}^2 \mid 1 < x^2 + y^2 \le 4\}.
+$$
+
+**Hình vẽ.** Đó là **hình vành khăn** tâm $O$ giữa hai đường tròn bán kính $1$ và $2$:
+
+- đường tròn ngoài $x^2 + y^2 = 4$ **thuộc** tập (vẽ nét liền), vì tại đó $f = 1 \in [1, 2)$;
+- đường tròn trong $x^2 + y^2 = 1$ **không thuộc** tập (vẽ nét đứt), vì tại đó $f = 2 \notin [1, 2)$.
+
+Kiểm tra một điểm: $(1{,}5;\, 0)$ có $r = 1{,}5$, $f = 1{,}5 \in [1, 2)$, nằm trong vành khăn. Điểm $O$ có $f = 3$, không thuộc tập.
+
+</LoiGiai>

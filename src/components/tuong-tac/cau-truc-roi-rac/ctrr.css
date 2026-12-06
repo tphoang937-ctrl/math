@@ -39,3 +39,23 @@
 .ctrr-domino rect.domino { fill: var(--chinh); }
 .ctrr-domino rect.domino.sai { fill: var(--xau); }
 .ctrr-domino text { font-size: 11px; }
+.ctrr-venn .vu-tru { fill: none; stroke: var(--vien); stroke-width: 1.5; }
+.ctrr-venn [data-mien] rect { fill: transparent; transition: fill 0.15s; }
+.ctrr-venn [data-mien].to rect { fill: color-mix(in srgb, var(--chinh) 45%, transparent); }
+.ctrr-venn [data-mien]:hover rect { fill: color-mix(in srgb, var(--chinh) 20%, transparent); }
+.ctrr-venn [data-mien].to:hover rect { fill: color-mix(in srgb, var(--chinh) 60%, transparent); }
+.ctrr-venn .vien { fill: none; stroke: var(--chu); stroke-width: 1.6; pointer-events: none; }
+.ctrr-venn .ten-tap, .ctrr-anh-xa .ten-tap { font-weight: 700; font-size: 16px; }
+.ctrr-venn-doi { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+.ctrr-anh-xa .khung-tap { fill: var(--nen-2); stroke: var(--vien); }
+.ctrr-anh-xa .mui-ten { stroke: var(--chinh); stroke-width: 2; }
+.ctrr-anh-xa .mui-ten.loi { stroke: var(--xau); }
+.ctrr-anh-xa .mui { fill: var(--chinh); }
+.ctrr-anh-xa .nut { cursor: pointer; }
+.ctrr-anh-xa .nut circle { fill: var(--nen); stroke: var(--chu); stroke-width: 1.5; }
+.ctrr-anh-xa .nut:focus-visible { outline: none; }
+.ctrr-anh-xa .nut:focus-visible circle { stroke: var(--chinh); stroke-width: 3; }
+.ctrr-anh-xa .nut.chon circle { fill: color-mix(in srgb, var(--chinh) 40%, transparent); stroke-width: 3; }
+.ctrr-anh-xa .nut.trong-S circle { stroke: var(--chinh); stroke-width: 3; }
+.ctrr-anh-xa .nut.nghich circle { fill: color-mix(in srgb, var(--tot) 35%, transparent); }
+.ctrr-anh-xa .nut.loi circle { stroke: var(--xau); stroke-dasharray: 3 2; }
