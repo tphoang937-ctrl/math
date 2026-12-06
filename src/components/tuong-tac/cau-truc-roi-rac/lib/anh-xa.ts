@@ -61,3 +61,44 @@ export function demToanAnh(m: number, n: number) {
 export function demSongAnh(m: number, n: number) {
   return m === n ? demDonAnh(m, n) : 0;
 }
+
+/** Ảnh của S qua quan hệ (chưa cần là ánh xạ): mọi y có mũi tên từ một phần tử của S. */
+export function anhQuanHe(cap: [number, number][], S: number[]): number[] {
+  const s = new Set(S);
+  return [...new Set(cap.flatMap(([x, y]) => (s.has(x) ? [y] : [])))].sort((a, b) => a - b);
+}
+
+/** Tạo ảnh của T qua quan hệ: mọi x có ít nhất một mũi tên rơi vào T. */
+export function taoAnhQuanHe(cap: [number, number][], T: number[]): number[] {
+  const t = new Set(T);
+  return [...new Set(cap.flatMap(([x, y]) => (t.has(y) ? [x] : [])))].sort((a, b) => a - b);
+}
+
+/**
+ * Xét quan hệ chỉ trên các phần tử đang có mặt: X, Y là danh sách chỉ số (gốc) đang bật.
+ * Mũi tên có đầu mút bị tắt bị bỏ qua. Mọi chỉ số trả về là chỉ số gốc.
+ * X rỗng: ánh xạ rỗng (đơn ánh; toàn ánh khi và chỉ khi Y rỗng).
+ */
+export function xetTrenTapCon(cap: [number, number][], X: number[], Y: number[]) {
+  const coX = new Set(X);
+  const coY = new Set(Y);
+  const conLai = cap.filter(([x, y]) => coX.has(x) && coY.has(y));
+  const xs = [...X].sort((a, b) => a - b);
+  const ys = [...Y].sort((a, b) => a - b);
+  const dem = new Map(xs.map((x) => [x, 0]));
+  for (const [x] of conLai) dem.set(x, dem.get(x)! + 1);
+  const thieu = xs.filter((x) => dem.get(x) === 0);
+  const thua = xs.filter((x) => dem.get(x)! > 1);
+  const laAnhXa = thieu.length === 0 && thua.length === 0;
+  const coBan = { cap: conLai, laAnhXa, thieu, thua };
+  if (!laAnhXa) return { ...coBan, f: null };
+  const f: Record<number, number> = {};
+  for (const [x, y] of conLai) f[x] = y;
+  const taoAnh = new Map<number, number[]>(ys.map((y) => [y, []]));
+  for (const x of xs) taoAnh.get(f[x]!)!.push(x);
+  const vaCham = [...taoAnh.values()].filter((d) => d.length > 1).map((d) => d.slice(0, 2) as [number, number]);
+  const khongCoTaoAnh = ys.filter((y) => taoAnh.get(y)!.length === 0);
+  const donAnh = vaCham.length === 0;
+  const toanAnh = khongCoTaoAnh.length === 0;
+  return { ...coBan, f, donAnh, toanAnh, songAnh: donAnh && toanAnh, vaCham, khongCoTaoAnh };
+}
