@@ -263,6 +263,14 @@ export function checkContent(files: Files): Problem[] {
     }
     sets.add(`${mon}/${name}`);
     if (d.thoi_gian !== undefined && !(Number.isInteger(d.thoi_gian) && (d.thoi_gian as number) > 0)) err(p, 'thoi_gian phải là số phút nguyên dương');
+    if (d.dieu_kien !== undefined) {
+      if (!Array.isArray(d.dieu_kien) || !d.dieu_kien.every((x) => typeof x === 'string' && x.trim())) {
+        err(p, 'dieu_kien phải là danh sách câu chữ (mỗi dòng một điều kiện làm bài)');
+      } else {
+        const m = thongTinDe((d.dieu_kien as string[]).join('\n'));
+        if (m) err(p, `dieu_kien nhắc thông tin đề thi ("${m}") – chỉ ghi điều kiện làm bài trung tính (tài liệu, bảng giá trị cho sẵn, làm tròn)`);
+      }
+    }
     checkNguon(p, d);
     warnLegacy(p, d);
   }

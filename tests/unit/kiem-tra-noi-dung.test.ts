@@ -330,6 +330,24 @@ describe('quyền riêng tư và bản quyền', () => {
   });
 });
 
+describe('điều kiện làm bài của bộ luyện (dieu_kien)', () => {
+  it('danh sách câu chữ trung tính thì hợp lệ', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien:\n  - Không sử dụng tài liệu.\n  - "Cho φ(1,96) = 0,475."\n';
+    expect(msgs(f)).toEqual([]);
+  });
+  it('phải là danh sách chuỗi', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien: Không sử dụng tài liệu.\n';
+    expect(msgs(f).join('\n')).toMatch(/bo-001\.yaml: dieu_kien phải là danh sách/);
+  });
+  it('không được kèm thông tin nhận diện đề', () => {
+    const f = base();
+    f[P_BO] = BO + 'dieu_kien:\n  - Đề thi học kỳ 2, không sử dụng tài liệu.\n';
+    expect(msgs(f).join('\n')).toMatch(/bo-001\.yaml: dieu_kien nhắc thông tin đề thi/);
+  });
+});
+
 describe('không lộ thông tin đề thi trong chữ hiển thị', () => {
   const lo = (m: string) => m.match(/nhắc thông tin đề thi/g)?.length ?? 0;
   it('bài học, câu Thực chiến và nhãn minh hoạ không ghi năm học, giữa/cuối kỳ, học kỳ, mã đề, số câu của đề', () => {

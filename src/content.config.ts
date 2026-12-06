@@ -122,6 +122,8 @@ const deThi = defineCollection({
     thoi_gian: z.number().int().positive().optional(),
     /** truy vết nội bộ: id tài liệu trong danh mục nguồn; KHÔNG hiển thị */
     nguon_noi_bo: z.string().optional(),
+    /** điều kiện làm bài trung tính (được dùng tài liệu, bảng giá trị cho sẵn, số chữ số làm tròn); hiện cùng câu */
+    dieu_kien: z.array(z.string()).optional(),
     giu_cho: z.boolean().default(false),
   }),
 });

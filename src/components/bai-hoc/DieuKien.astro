@@ -1,0 +1,17 @@
+---
+/** Điều kiện làm bài của một bộ luyện (dieu_kien): tài liệu, bảng giá trị cho sẵn, làm tròn. Không có thì không hiện gì. */
+interface Props {
+  dieu_kien?: string[] | undefined;
+}
+const { dieu_kien } = Astro.props;
+---
+{dieu_kien && dieu_kien.length > 0 && (
+  <div class="dieu-kien">
+    <strong>Điều kiện làm bài:</strong>
+    <ul>{dieu_kien.map((d) => <li>{d}</li>)}</ul>
+  </div>
+)}
+<style>
+  .dieu-kien { font-size: 0.92em; margin: 0.4rem 0 0.6rem; padding: 0.4rem 0.7rem; border-left: 3px solid var(--vien); background: var(--nen-2); }
+  .dieu-kien ul { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+</style>
