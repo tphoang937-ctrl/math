@@ -1,0 +1,433 @@
+---
+mo_ta: Metric là cách đo khoảng cách thoả ba tiên đề; với nó ta nói được về hình cầu, tập mở, tập đóng, dãy hội tụ và ánh xạ liên tục trên mọi tập, từ Rⁿ tới không gian hàm.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-thuc-rudin-pma
+    vi_tri: "Chương 2, mục Metric Spaces (2.15–2.30)"
+  - tai_lieu: giai-tich-thuc-giu-cho-giao-trinh
+    vi_tri: "Chương 1 (chưa đối chiếu)"
+cap_nhat: 2026-12-06
+---
+
+import HinhCauMetric from '../../../../components/tuong-tac/giai-tich-thuc/HinhCauMetric.astro';
+
+## Trực giác
+
+Ở bài <LienKetBai id="giai-tich-2/khong-gian-rn/khong-gian-rn" /> ta đã đo khoảng cách trong $\mathbb{R}^n$ bằng
+công thức Euclid, rồi định nghĩa hình cầu, tập mở, tập đóng, dãy hội tụ. Nhìn kỹ lại, mọi chứng minh ở đó chỉ dùng
+**ba tính chất** của khoảng cách:
+
+- khoảng cách không âm, bằng $0$ đúng khi hai điểm trùng nhau;
+- khoảng cách từ $x$ tới $y$ bằng từ $y$ tới $x$;
+- đi vòng qua một điểm thứ ba không bao giờ ngắn hơn đi thẳng (bất đẳng thức tam giác).
+
+Ý tưởng của bài này: **lấy ba tính chất đó làm định nghĩa**. Mọi hàm hai biến thoả chúng đều xứng đáng gọi là
+"khoảng cách", và toàn bộ hình học của tập mở, tập đóng, hội tụ tự động đi theo. Lợi ích rất thực tế:
+
+- Trong học máy, "khoảng cách giữa hai điểm dữ liệu" có nhiều lựa chọn: $\ell_2$ (Euclid), $\ell_1$ (Manhattan, ít
+  nhạy với một toạ độ lệch lớn), $\ell_\infty$ (lệch lớn nhất, dùng khi nói về nhiễu đối kháng "mỗi pixel đổi không
+  quá $\varepsilon$"), khoảng cách sửa xâu cho văn bản. Thuật toán $k$ láng giềng gần nhất hay phân cụm $k$-means đổi
+  kết quả khi đổi metric.
+- Với hai hàm số $f, g$, "khoảng cách" $\max|f - g|$ đo sai số xấp xỉ **xấu nhất**. Hội tụ theo khoảng cách này
+  chính là hội tụ đều, và ta sẽ coi mỗi hàm như **một điểm** trong một không gian.
+
+## Minh hoạ tương tác
+
+Hình cầu đơn vị $B(0, 1) = \{x : d(x, 0) < 1\}$ trên $\mathbb{R}^2$ đổi hình dạng theo metric. Chọn metric ở ô
+**Metric**, kéo điểm $x$ và quan sát:
+
+- cùng một điểm $(0{,}6;\ 0{,}6)$ nằm trong hình tròn $d_2$ và hình vuông $d_\infty$ nhưng ngoài hình thoi $d_1$;
+- ba hình cầu lồng nhau theo thứ tự hình thoi ⊂ hình tròn ⊂ hình vuông, tức $d_\infty \le d_2 \le d_1$.
+
+<HinhCauMetric />
+
+## Định nghĩa
+
+### Metric và không gian metric
+
+<DinhNghia tieu_de="metric">
+
+Cho tập $X \ne \varnothing$. Một hàm $d: X \times X \to \mathbb{R}$ là một **metric** (khoảng cách) trên $X$ nếu với
+mọi $x, y, z \in X$:
+
+1. $d(x, y) \ge 0$, và $d(x, y) = 0 \iff x = y$;
+2. $d(x, y) = d(y, x)$ (đối xứng);
+3. $d(x, z) \le d(x, y) + d(y, z)$ (bất đẳng thức tam giác).
+
+Cặp $(X, d)$ gọi là một **không gian metric**. Nếu $Y \subset X$ thì thu hẹp của $d$ lên $Y \times Y$ là một metric
+trên $Y$ (metric cảm sinh).
+
+</DinhNghia>
+
+<CongThuc tieu_de="các metric hay gặp">
+
+- trên $\mathbb{R}^n$: $d_1(x, y) = \sum_{i=1}^n |x_i - y_i|$
+- trên $\mathbb{R}^n$: $d_2(x, y) = \left(\sum_{i=1}^n (x_i - y_i)^2\right)^{1/2}$ (Euclid)
+- trên $\mathbb{R}^n$: $d_\infty(x, y) = \max_{1 \le i \le n} |x_i - y_i|$
+- trên $\mathbb{R}^n$, $p \ge 1$: $d_p(x, y) = \left(\sum_{i=1}^n |x_i - y_i|^p\right)^{1/p}$ (bất đẳng thức tam giác là bất đẳng thức Minkowski)
+- trên tập $X$ bất kỳ: $d(x, y) = 0$ nếu $x = y$, $d(x, y) = 1$ nếu $x \ne y$ (metric rời rạc)
+- trên $C[a, b]$ (hàm liên tục trên $[a, b]$): $d_\infty(f, g) = \max_{t \in [a, b]} |f(t) - g(t)|$ (metric đều)
+- trên $C[a, b]$: $d_1(f, g) = \int_a^b |f(t) - g(t)|\,dt$
+
+</CongThuc>
+
+<TinhChat tieu_de="so sánh các metric trên Rⁿ">
+
+Với mọi $x, y \in \mathbb{R}^n$:
+
+$$
+d_\infty(x, y) \le d_2(x, y) \le d_1(x, y) \le n\, d_\infty(x, y) .
+$$
+
+</TinhChat>
+
+**Chứng minh.** Đặt $a_i = |x_i - y_i| \ge 0$ và $M = \max_i a_i$. Ta có $M^2 \le \sum a_i^2$ nên $d_\infty \le d_2$.
+Khai triển $\left(\sum a_i\right)^2 = \sum a_i^2 + 2\sum_{i < j} a_i a_j \ge \sum a_i^2$ nên $d_2 \le d_1$. Cuối cùng
+mỗi $a_i \le M$ nên $\sum a_i \le nM$.
+
+### Hình cầu, tập mở, tập đóng
+
+<DinhNghia tieu_de="hình cầu, điểm trong, tập mở, tập đóng">
+
+Cho $(X, d)$, $x_0 \in X$, $r > 0$ và $A \subset X$.
+
+- **Hình cầu mở** $B(x_0, r) = \{x \in X : d(x, x_0) < r\}$; **hình cầu đóng** $B'(x_0, r) = \{x \in X : d(x, x_0) \le r\}$.
+- $x$ là **điểm trong** của $A$ nếu có $\varepsilon > 0$ với $B(x, \varepsilon) \subset A$. Tập các điểm trong là
+  **phần trong** $A^\circ$.
+- $A$ là **tập mở** nếu mọi điểm của $A$ đều là điểm trong, tức $A = A^\circ$.
+- $A$ là **tập đóng** nếu $X \setminus A$ là tập mở.
+- $x$ là **điểm dính** của $A$ nếu mọi hình cầu $B(x, \varepsilon)$ đều cắt $A$. Tập các điểm dính là **bao đóng** $\overline{A}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hình cầu mở là tập mở">
+
+Trong mọi không gian metric, $B(x_0, r)$ là tập mở.
+
+</DinhLy>
+
+**Chứng minh.** Lấy $x \in B(x_0, r)$, đặt $\varepsilon = r - d(x, x_0) > 0$. Với $y \in B(x, \varepsilon)$, theo bất
+đẳng thức tam giác $d(y, x_0) \le d(y, x) + d(x, x_0) < \varepsilon + d(x, x_0) = r$, nên $y \in B(x_0, r)$. Vậy
+$B(x, \varepsilon) \subset B(x_0, r)$: $x$ là điểm trong.
+
+<DinhLy tieu_de="họ các tập mở">
+
+1. $\varnothing$ và $X$ là tập mở.
+2. Hợp của một họ **tuỳ ý** các tập mở là tập mở.
+3. Giao của **hữu hạn** tập mở là tập mở.
+
+Lấy phần bù (luật De Morgan): $\varnothing, X$ đóng; giao tuỳ ý các tập đóng là đóng; hợp hữu hạn tập đóng là đóng.
+
+</DinhLy>
+
+**Chứng minh.** (1) $X$ chứa mọi hình cầu; $\varnothing$ không có điểm nào để kiểm tra. (2) Nếu $x \in \bigcup_i U_i$
+thì $x \in U_j$ với một $j$, có $B(x, \varepsilon) \subset U_j \subset \bigcup_i U_i$. (3) Nếu $x \in U_1 \cap \dots \cap U_m$,
+chọn $\varepsilon_k$ với $B(x, \varepsilon_k) \subset U_k$ và $\varepsilon = \min_k \varepsilon_k > 0$ (lấy min của
+**hữu hạn** số dương mới dương); khi đó $B(x, \varepsilon)$ nằm trong mọi $U_k$.
+
+Giao vô hạn thì có thể hỏng: $\bigcap_{n \ge 1} \left(-\tfrac1n; \tfrac1n\right) = \{0\}$ không mở trong $\mathbb{R}$.
+
+<TinhChat tieu_de="phần trong và bao đóng">
+
+- $A^\circ$ là tập mở, và là tập mở **lớn nhất** chứa trong $A$ (chứng minh là một câu Thực chiến cuối bài).
+- $\overline{A}$ là tập đóng **nhỏ nhất** chứa $A$; $A$ đóng khi và chỉ khi $A = \overline{A}$.
+
+</TinhChat>
+
+### Dãy hội tụ và ánh xạ liên tục
+
+<DinhNghia tieu_de="dãy hội tụ">
+
+Dãy $(x_n)$ trong $(X, d)$ **hội tụ** về $x \in X$, viết $x_n \to x$, nếu $d(x_n, x) \to 0$ trong $\mathbb{R}$, tức
+$\forall \varepsilon > 0\ \exists N\ \forall n \ge N: d(x_n, x) < \varepsilon$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="giới hạn duy nhất và đặc trưng dãy của tập đóng">
+
+1. Một dãy có nhiều nhất một giới hạn.
+2. $x \in \overline{A}$ khi và chỉ khi có dãy $(x_n) \subset A$ với $x_n \to x$.
+3. $A$ đóng khi và chỉ khi: mọi dãy trong $A$ hội tụ trong $X$ đều có giới hạn thuộc $A$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Nếu $x_n \to x$ và $x_n \to y$ thì $0 \le d(x, y) \le d(x, x_n) + d(x_n, y) \to 0$, nên $d(x, y) = 0$,
+$x = y$.
+
+(2) Nếu $x \in \overline{A}$, mỗi hình cầu $B\left(x, \tfrac1n\right)$ cắt $A$; chọn $x_n$ trong giao thì $d(x_n, x) < \tfrac1n \to 0$.
+Ngược lại nếu $x_n \in A$, $x_n \to x$, thì với mọi $\varepsilon > 0$ có $x_n \in B(x, \varepsilon) \cap A$, nên $x \in \overline{A}$.
+
+(3) *(⇒)* Giả sử $A$ đóng, $x_n \in A$, $x_n \to x$ mà $x \notin A$. Do $X \setminus A$ mở nên có $B(x, \varepsilon) \subset X \setminus A$;
+nhưng $x_n \in B(x, \varepsilon)$ khi $n$ lớn, mâu thuẫn với $x_n \in A$. *(⇐)* Nếu $A$ không đóng thì $X \setminus A$ không mở: có
+$x \notin A$ mà mọi $B\left(x, \tfrac1n\right)$ đều cắt $A$. Chọn $x_n$ trong giao: $x_n \in A$, $x_n \to x \notin A$, trái giả thiết.
+
+<DinhNghia tieu_de="ánh xạ liên tục">
+
+Ánh xạ $f: (X, d) \to (Y, \rho)$ **liên tục tại** $x_0$ nếu
+$\forall \varepsilon > 0\ \exists \delta > 0\ \forall x: d(x, x_0) < \delta \Rightarrow \rho(f(x), f(x_0)) < \varepsilon$.
+Tương đương (chứng minh như ở Giải tích 1): mọi dãy $x_n \to x_0$ đều cho $f(x_n) \to f(x_0)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiêu chuẩn nghịch ảnh">
+
+$f: X \to Y$ liên tục tại mọi điểm khi và chỉ khi với mọi tập mở $V \subset Y$, nghịch ảnh $f^{-1}(V)$ là tập mở trong $X$.
+
+</DinhLy>
+
+**Chứng minh.** *(⇒)* Lấy $x_0 \in f^{-1}(V)$. Vì $V$ mở, có $\varepsilon$ với $B(f(x_0), \varepsilon) \subset V$; chọn $\delta$ theo
+định nghĩa liên tục thì $f(B(x_0, \delta)) \subset B(f(x_0), \varepsilon) \subset V$, tức $B(x_0, \delta) \subset f^{-1}(V)$.
+*(⇐)* Cho $x_0$ và $\varepsilon$. Tập $V = B(f(x_0), \varepsilon)$ mở nên $f^{-1}(V)$ mở và chứa $x_0$; có $\delta$ với
+$B(x_0, \delta) \subset f^{-1}(V)$, chính là điều kiện $\varepsilon$–$\delta$.
+
+Hệ quả hay dùng: với $g: X \to \mathbb{R}$ liên tục, tập $\{g < c\}$ mở và tập $\{g \le c\}$ đóng.
+
+<DinhNghia tieu_de="metric tương đương">
+
+Hai metric $d, d'$ trên cùng $X$ gọi là **tương đương (mạnh)** nếu có hằng số $c, C > 0$ với
+$c\, d(x, y) \le d'(x, y) \le C\, d(x, y)$ với mọi $x, y$. Khi đó chúng có cùng các dãy hội tụ, cùng các tập mở,
+tập đóng, cùng các dãy Cauchy (bài sau). Theo tính chất so sánh ở trên, $d_1, d_2, d_\infty$ trên $\mathbb{R}^n$ đôi một
+tương đương: hình cầu khác hình dạng nhưng "tôpô" như nhau.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="ba khoảng cách giữa hai điểm dữ liệu">
+
+Hai điểm dữ liệu $x = (1, 2, 3)$, $y = (4, 0, 3)$ trong $\mathbb{R}^3$. Tính $d_1, d_2, d_\infty$ và kiểm tra bất đẳng thức so sánh.
+
+**Lời giải.** Hiệu toạ độ có trị tuyệt đối $3, 2, 0$.
+
+- $d_1 = 3 + 2 + 0 = 5$;
+- $d_2 = \sqrt{9 + 4 + 0} = \sqrt{13} \approx 3{,}606$;
+- $d_\infty = \max(3, 2, 0) = 3$.
+
+Kiểm tra: $3 \le 3{,}606 \le 5 \le 3 \cdot 3 = 9$. Ba con số khác nhau nhưng đều nhỏ khi và chỉ khi mọi toạ độ gần nhau.
+
+</ViDu>
+
+<ViDu tieu_de="metric đều trên C[0, 1]">
+
+Chứng minh $d_\infty(f, g) = \max_{t \in [0,1]} |f(t) - g(t)|$ là metric trên $C[0, 1]$, và tính $d_\infty(f, g)$ với $f(t) = t$, $g(t) = t^2$.
+
+**Lời giải.**
+
+1. *Có nghĩa:* $|f - g|$ liên tục trên đoạn $[0, 1]$ nên đạt giá trị lớn nhất (định lý Weierstrass), $d_\infty$ là số thực $\ge 0$.
+2. *Bằng 0:* $d_\infty(f, g) = 0$ thì $|f(t) - g(t)| \le 0$ với mọi $t$, tức $f = g$. Đối xứng là hiển nhiên.
+3. *Tam giác:* với mỗi $t$, $|f(t) - h(t)| \le |f(t) - g(t)| + |g(t) - h(t)| \le d_\infty(f, g) + d_\infty(g, h)$. Vế phải
+   không phụ thuộc $t$, lấy max vế trái được $d_\infty(f, h) \le d_\infty(f, g) + d_\infty(g, h)$.
+4. *Tính:* $\varphi(t) = t - t^2 \ge 0$ trên $[0, 1]$, $\varphi'(t) = 1 - 2t = 0$ tại $t = \tfrac12$, $\varphi\left(\tfrac12\right) = \tfrac14$,
+   $\varphi(0) = \varphi(1) = 0$. Vậy $d_\infty(f, g) = \tfrac14$.
+
+So sánh: $d_1(f, g) = \int_0^1 (t - t^2)\,dt = \tfrac12 - \tfrac13 = \tfrac16$, nhỏ hơn: $d_1$ đo sai số trung bình, $d_\infty$ đo sai số xấu nhất.
+
+</ViDu>
+
+<ViDu tieu_de="metric rời rạc: mọi tập vừa mở vừa đóng">
+
+Trên tập $X$ bất kỳ với metric rời rạc, chứng minh mọi tập con đều vừa mở vừa đóng, và một dãy hội tụ khi và chỉ khi nó dừng
+(từ một chỉ số nào đó mọi số hạng bằng nhau).
+
+**Lời giải.**
+
+1. Với mọi $x$: $B\left(x, \tfrac12\right) = \{y : d(x, y) < \tfrac12\} = \{x\}$. Vậy với $A$ bất kỳ và $x \in A$, $B\left(x, \tfrac12\right) = \{x\} \subset A$: $A$ mở.
+2. $X \setminus A$ cũng là một tập con nên cũng mở; do đó $A$ đóng.
+3. Nếu $x_n \to x$, lấy $\varepsilon = \tfrac12$: có $N$ để $d(x_n, x) < \tfrac12$, tức $x_n = x$, với mọi $n \ge N$.
+   Ngược lại dãy dừng thì hiển nhiên hội tụ.
+
+Bài học: "mở" và "đóng" không phải hai khái niệm đối nhau; một tập có thể vừa mở vừa đóng, hoặc không mở cũng không đóng
+(như $[0; 1)$ trong $\mathbb{R}$).
+
+</ViDu>
+
+<ViDu tieu_de="dùng tiêu chuẩn nghịch ảnh để thấy một tập mở">
+
+Chứng minh $U = \{(x, y) \in \mathbb{R}^2 : x^2 + y < 1\}$ mở và $F = \{(x, y) : x^2 + y \le 1\}$ đóng trong $(\mathbb{R}^2, d_2)$.
+
+**Lời giải.** Hàm $g(x, y) = x^2 + y$ liên tục trên $\mathbb{R}^2$ (đa thức). $U = g^{-1}\big((-\infty; 1)\big)$ là nghịch ảnh
+của tập mở nên mở. $\mathbb{R}^2 \setminus F = g^{-1}\big((1; +\infty)\big)$ mở nên $F$ đóng. Vì $d_1, d_2, d_\infty$ tương đương,
+kết luận giữ nguyên với hai metric kia.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $x = (1, -2)$, $y = (4, 2)$ trong $\mathbb{R}^2$. Bộ ba $\big(d_1(x, y);\ d_2(x, y);\ d_\infty(x, y)\big)$ là:
+
+<TracNghiem lua_chon={["(7; 5; 4)", "(5; 7; 4)", "(7; 4; 5)", "(12; 5; 3)"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Hiệu toạ độ: $|1 - 4| = 3$, $|-2 - 2| = 4$.
+
+**Bước 2.** $d_1 = 3 + 4 = 7$, $d_2 = \sqrt{9 + 16} = 5$, $d_\infty = \max(3, 4) = 4$. Kiểm tra $4 \le 5 \le 7 \le 2 \cdot 4$. Đáp án $(7; 5; 4)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trên $\mathbb{R}$ với metric rời rạc, hình cầu mở $B(0, 1)$ và hình cầu đóng $B'(0, 1)$ lần lượt là:
+
+<TracNghiem lua_chon={["{0} và R", "(−1; 1) và [−1; 1]", "{0} và {0}", "∅ và {0}"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $B(0, 1) = \{y : d(0, y) < 1\}$. Khoảng cách chỉ nhận giá trị $0$ hoặc $1$, nên $d(0, y) < 1 \iff d(0, y) = 0 \iff y = 0$: $B(0, 1) = \{0\}$.
+
+**Bước 2.** $B'(0, 1) = \{y : d(0, y) \le 1\}$ chứa mọi $y$ vì $d \le 1$ luôn đúng: $B'(0, 1) = \mathbb{R}$.
+
+Chú ý: bao đóng của $B(0, 1) = \{0\}$ là chính $\{0\}$ (tập nào cũng đóng), khác hẳn $B'(0, 1)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f(t) = t$ và $g(t) = t^3$ trên $[0, 1]$. Tính $d_\infty(f, g) = \max_{t \in [0, 1]} |f(t) - g(t)|$ (làm tròn 4 chữ số thập phân).
+
+<DapSo gia_tri="0,3849" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** Trên $[0, 1]$: $t - t^3 = t(1 - t^2) \ge 0$, nên cần tìm max của $\varphi(t) = t - t^3$.
+
+**Bước 2.** $\varphi'(t) = 1 - 3t^2 = 0 \iff t = \tfrac{1}{\sqrt3}$. So sánh $\varphi(0) = \varphi(1) = 0$ với
+$\varphi\left(\tfrac{1}{\sqrt3}\right) = \tfrac{1}{\sqrt3} - \tfrac{1}{3\sqrt3} = \tfrac{2}{3\sqrt3} = \tfrac{2\sqrt3}{9}$.
+
+**Bước 3.** $d_\infty(f, g) = \tfrac{2\sqrt3}{9} \approx 0{,}3849$. (Kiểm tra số: $t = 0{,}577$ cho $0{,}577 - 0{,}1921 = 0{,}3849$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trên $\mathbb{R}$, xét $\rho(x, y) = (x - y)^2$. Chứng minh $\rho$ thoả hai tiên đề đầu của metric nhưng **không** là metric.
+
+<LoiGiai>
+
+**Bước 1.** $(x - y)^2 \ge 0$, bằng $0$ khi và chỉ khi $x = y$; và $(x - y)^2 = (y - x)^2$. Hai tiên đề đầu đúng.
+
+**Bước 2.** Bất đẳng thức tam giác hỏng: với $x = 0$, $y = 1$, $z = 2$ ta có $\rho(0, 2) = 4$ nhưng $\rho(0, 1) + \rho(1, 2) = 1 + 1 = 2 < 4$.
+
+**Kết luận.** $\rho$ không là metric. (Đây là lý do "tổng bình phương sai số" trong hồi quy không phải là một khoảng cách; căn bậc hai của nó, $d_2$, mới là.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Trong $\mathbb{R}$ với metric thường, cho $A = [0; 1) \cup \{2\}$. Phần trong $A^\circ$ và bao đóng $\overline{A}$ lần lượt là:
+
+<TracNghiem lua_chon={["(0; 1) và [0; 1] ∪ {2}", "[0; 1) và [0; 1] ∪ {2}", "(0; 1) ∪ {2} và [0; 2]", "(0; 1) và [0; 1]"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1 (phần trong).** Với $x \in (0; 1)$, chọn $\varepsilon = \min(x, 1 - x)$ thì $(x - \varepsilon; x + \varepsilon) \subset A$. Điểm $0$ không là điểm trong: mọi khoảng $(-\varepsilon; \varepsilon)$ chứa số âm, không thuộc $A$. Điểm $2$ cũng không: $(2 - \varepsilon; 2 + \varepsilon)$ chứa điểm khác $2$ không thuộc $A$ khi $\varepsilon < 1$. Vậy $A^\circ = (0; 1)$.
+
+**Bước 2 (bao đóng).** $1 = \lim \left(1 - \tfrac1n\right)$ với $1 - \tfrac1n \in A$, nên $1 \in \overline{A}$. Điểm $x \notin [0; 1] \cup \{2\}$ có một khoảng quanh nó không cắt $A$. Vậy $\overline{A} = [0; 1] \cup \{2\}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $(X, d)$ là không gian metric. Chứng minh $d'(x, y) = \dfrac{d(x, y)}{1 + d(x, y)}$ cũng là metric trên $X$, và $d' < 1$. Dãy $x_n \to x$ theo $d$ khi và chỉ khi $x_n \to x$ theo $d'$.
+
+<LoiGiai>
+
+**Bước 1.** Đặt $\varphi(t) = \frac{t}{1 + t} = 1 - \frac{1}{1 + t}$ trên $[0; +\infty)$: $\varphi(0) = 0$, $\varphi$ tăng ngặt, $0 \le \varphi < 1$. Vậy $d' = \varphi \circ d \ge 0$, $d' = 0 \iff d = 0 \iff x = y$; đối xứng hiển nhiên.
+
+**Bước 2 (φ cộng tính dưới).** Với $a, b \ge 0$:
+$\varphi(a + b) = \frac{a}{1 + a + b} + \frac{b}{1 + a + b} \le \frac{a}{1 + a} + \frac{b}{1 + b} = \varphi(a) + \varphi(b)$.
+
+**Bước 3 (tam giác).** $d(x, z) \le d(x, y) + d(y, z)$, $\varphi$ tăng nên
+$d'(x, z) = \varphi(d(x, z)) \le \varphi(d(x, y) + d(y, z)) \le d'(x, y) + d'(y, z)$.
+
+**Bước 4 (cùng dãy hội tụ).** $\varphi$ liên tục, $\varphi(0) = 0$, và có hàm ngược liên tục $t = \frac{s}{1 - s}$ trên $[0; 1)$. Do đó $d(x_n, x) \to 0 \iff \varphi(d(x_n, x)) \to 0$.
+
+Lưu ý: $d'$ **không** tương đương mạnh với $d$ khi $d$ không bị chặn (không có $C$ với $d \le C d'$ vì $d' < 1$), nhưng vẫn cho cùng các dãy hội tụ. Mẹo này biến mọi metric thành một metric bị chặn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trong $(C[0, 1], d_\infty)$, xét $f_n(t) = t^n$. Dãy $(f_n)$ có hội tụ không? (Gợi ý: nếu hội tụ về $f$ theo $d_\infty$ thì $f_n(t) \to f(t)$ với mọi $t$.)
+
+<LoiGiai>
+
+**Bước 1 (ứng viên duy nhất).** $d_\infty$-hội tụ kéo theo hội tụ tại từng điểm vì $|f_n(t) - f(t)| \le d_\infty(f_n, f)$. Tại từng điểm: $t^n \to 0$ khi $0 \le t < 1$ và $1^n = 1$. Giới hạn từng điểm là hàm $g$ bằng $0$ trên $[0; 1)$, bằng $1$ tại $1$.
+
+**Bước 2.** $g$ không liên tục nên $g \notin C[0, 1]$. Nếu $f_n \to f$ trong $C[0, 1]$ thì $f = g$ (do giới hạn từng điểm duy nhất), mâu thuẫn.
+
+**Bước 3 (kiểm tra trực tiếp).** Thậm chí so với $g$: $\sup_{t \in [0; 1)} |t^n - 0| = 1$ với mọi $n$, không tiến về $0$.
+
+**Kết luận.** $(f_n)$ không hội tụ trong $(C[0, 1], d_\infty)$. Trong khi đó $d_1(f_n, 0) = \int_0^1 t^n\,dt = \frac{1}{n + 1} \to 0$: theo $d_1$, dãy hội tụ về hàm $0$. Hai metric trên cùng một tập có thể cho kết luận hội tụ khác nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $(X, d)$ là không gian metric. Chứng minh $\overline{B(x_0, r)} \subset B'(x_0, r)$, và chỉ ra một không gian metric mà bao hàm này là ngặt.
+
+<LoiGiai>
+
+**Bước 1.** $B'(x_0, r) = g^{-1}\big((-\infty; r]\big)$ với $g(x) = d(x, x_0)$. Hàm $g$ liên tục vì $|g(x) - g(y)| = |d(x, x_0) - d(y, x_0)| \le d(x, y)$ (bất đẳng thức tam giác). Vậy $B'(x_0, r)$ đóng.
+
+**Bước 2.** $B'(x_0, r)$ là tập đóng chứa $B(x_0, r)$; bao đóng là tập đóng **nhỏ nhất** chứa $B(x_0, r)$, nên $\overline{B(x_0, r)} \subset B'(x_0, r)$. (Có thể chứng minh trực tiếp bằng dãy: $x_n \in B(x_0, r)$, $x_n \to x$ thì $d(x, x_0) = \lim d(x_n, x_0) \le r$.)
+
+**Bước 3 (ví dụ ngặt).** Metric rời rạc trên $X$ có ít nhất hai điểm, $r = 1$: $B(x_0, 1) = \{x_0\}$ là tập đóng nên $\overline{B(x_0, 1)} = \{x_0\}$, trong khi $B'(x_0, 1) = X \ne \{x_0\}$.
+
+Trong $(\mathbb{R}^n, d_2)$ thì có dấu bằng: điểm $x$ với $d(x, x_0) = r$ là giới hạn của $x_0 + \left(1 - \tfrac1k\right)(x - x_0) \in B(x_0, r)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="không mở thì đóng">
+
+Mở và đóng không phải hai khả năng loại trừ nhau. $[0; 1)$ trong $\mathbb{R}$ không mở cũng không đóng; $\varnothing$ và $X$ luôn vừa mở vừa đóng; với metric rời rạc mọi tập vừa mở vừa đóng. Muốn chứng minh "đóng", hãy chứng minh phần bù mở hoặc dùng đặc trưng dãy, đừng chứng minh "không mở".
+
+</SaiLam>
+
+<SaiLam tieu_de="quên kiểm tra d(x, y) = 0 kéo theo x = y">
+
+$\rho(f, g) = |f(0) - g(0)|$ trên $C[0, 1]$ thoả đối xứng và tam giác, nhưng $\rho(t, 0) = 0$ dù $t \ne 0$ là hai hàm khác nhau: $\rho$ chỉ là **giả metric**. Khi kiểm tra một metric, viết rõ cả ba tiên đề.
+
+</SaiLam>
+
+<SaiLam tieu_de="coi hình cầu đóng là bao đóng của hình cầu mở">
+
+Trong $\mathbb{R}^n$ hai tập đó trùng nhau, nhưng nói chung chỉ có $\overline{B(x_0, r)} \subset B'(x_0, r)$ (bài tập 8). Đừng dùng hình ảnh trong $\mathbb{R}^2$ như một chứng minh.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy giao vô hạn tập mở">
+
+Chứng minh "giao các tập mở là mở" chỉ đúng với **hữu hạn** tập: lấy $\varepsilon = \min$ của hữu hạn số dương. Với vô hạn tập, inf có thể bằng $0$, như $\bigcap \left(-\tfrac1n; \tfrac1n\right) = \{0\}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="hội tụ từng điểm thay cho hội tụ theo metric đều">
+
+Dãy hàm $t^n$ hội tụ từng điểm trên $[0, 1]$ nhưng không hội tụ theo $d_\infty$ (bài tập 7). Hội tụ trong $(C[a, b], d_\infty)$ là hội tụ đều, mạnh hơn hội tụ từng điểm.
+
+</SaiLam>
