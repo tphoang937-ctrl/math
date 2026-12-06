@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "kiem-tra-noi-dung": "node scripts/kiem-tra-noi-dung.ts",
-    "verify": "npm run kiem-tra-noi-dung && npm run lint && npm run check && npm test && npm run build"
+    "verify": "npm run kiem-tra-noi-dung && npm run lint && npm run check && npm test && npm run build",
+    "chup-anh": "CHUP_ANH=1 playwright test tests/e2e/chup-anh.spec.ts --workers=1"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",

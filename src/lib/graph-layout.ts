@@ -46,14 +46,28 @@ export function layoutGraph(nodes: GNode[], edges: [string, string][], dir: 'LR'
   });
   for (const [a, b] of edges) if (ids.has(a) && ids.has(b)) g.setEdge(a, b);
   dagre.layout(g);
-  const info = g.graph();
+  // dagre không tính điểm của cạnh vào kích thước đồ thị: tự lấy khung bao rồi dời về gốc.
+  const laidNodes = prepared.map((n) => {
+    const p = g.node(n.id);
+    return { ...n, x: p.x, y: p.y };
+  });
+  const laidEdges = g.edges().map((e) => ({ from: e.v, to: e.w, points: (g.edge(e).points ?? []).map((p) => ({ x: p.x, y: p.y })) }));
+  const M = 12;
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  for (const n of laidNodes) {
+    x0 = Math.min(x0, n.x - n.w / 2); x1 = Math.max(x1, n.x + n.w / 2);
+    y0 = Math.min(y0, n.y - n.h / 2); y1 = Math.max(y1, n.y + n.h / 2);
+  }
+  for (const e of laidEdges) for (const p of e.points) {
+    x0 = Math.min(x0, p.x); x1 = Math.max(x1, p.x); y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y);
+  }
+  if (!Number.isFinite(x0)) return { nodes: [], edges: [], width: 0, height: 0 };
+  const dx = M - x0;
+  const dy = M - y0;
   return {
-    nodes: prepared.map((n) => {
-      const p = g.node(n.id);
-      return { ...n, x: p.x, y: p.y };
-    }),
-    edges: g.edges().map((e) => ({ from: e.v, to: e.w, points: g.edge(e).points ?? [] })),
-    width: Math.ceil(info.width ?? 0),
-    height: Math.ceil(info.height ?? 0),
+    nodes: laidNodes.map((n) => ({ ...n, x: n.x + dx, y: n.y + dy })),
+    edges: laidEdges.map((e) => ({ ...e, points: e.points.map((p) => ({ x: p.x + dx, y: p.y + dy })) })),
+    width: Math.ceil(x1 - x0 + 2 * M),
+    height: Math.ceil(y1 - y0 + 2 * M),
   };
 }

@@ -33,7 +33,8 @@
   }
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+.tt-dao, .bai-tap, .khung-do-thi, .thuc-chien { scroll-margin-top: 72px; }
 body { margin: 0; background: var(--nen); color: var(--chu); font: 17px/1.65 var(--font); }
 a { color: var(--chinh); }
 .bo-qua { position: absolute; left: -999px; }

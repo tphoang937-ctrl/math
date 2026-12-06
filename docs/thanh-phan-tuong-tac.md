@@ -1,0 +1,67 @@
+# Thư viện thành phần tương tác
+
+Xem chạy thật ở trang `/thanh-phan/`. Mọi thành phần dưới đây dùng trực tiếp trong MDX bài học, **không cần import** (đăng ký tại `src/components/mdx/co-ban.ts`).
+
+## 1. Minh hoạ dựng sẵn
+
+| Thẻ MDX | Props | Preset (`preset=`) |
+|---|---|---|
+| `<GioiHanHamSo>` | `preset`, `presets` (mảng id cho phép chọn) | `lo-hong`, `sinx-x`, `nhay`, `dau`, `dao-dong`, `vo-cuc`, `can` |
+| `<EpsilonDelta>` | `preset`, `presets` | `tuyen-tinh`, `binh-phuong`, `lo-hong`, `sinx-x`, `nhay` |
+| `<GioiHanDaySo>` | `preset`, `presets` | `mot-chia-n`, `dan-dau`, `n-chia-n1`, `so-e`, `sin-n-chia-n`, `phan-ky` |
+| `<CatTuyenTiepTuyen>` | `preset`, `presets` | `x2`, `x3`, `sin`, `exp`, `abs` |
+| `<TongRiemann>` | `preset`, `presets` | `x2`, `sin`, `exp`, `bac3`, `nua-tron` |
+| `<BienDoiTuyenTinh>` | `preset` | `dong-nhat`, `quay-90`, `quay-30`, `truot`, `co-gian`, `doi-xung`, `chieu`, `doi-xung-2-1` |
+| `<PhanPhoiNhiThuc>` | `n`, `p` | – |
+
+Preset nằm ở `src/lib/math/presets.ts`. Thêm preset: ghi đúng giá trị chính xác (giới hạn, δ theo ε, N theo ε, đạo hàm, tích phân); `tests/unit/presets.test.ts` tự kiểm tra bằng số. Viết/chạy test trước khi thêm (TDD).
+
+## 2. Đồ thị tổng quát `<DoThiHam>`
+
+```mdx
+<DoThiHam
+  bieu_thuc={["a*sin(b*x)", "a"]}
+  tham_so={{ a: { min: 0, max: 2, value: 1 }, b: { min: 0.5, max: 3, value: 1, label: "tần số b" } }}
+  x={[-6, 6]} y={[-3, 3]}
+  diem                      {/* điểm kéo thả bám theo đồ thị thứ nhất */}
+  tieu_de="y = a·sin(bx)"
+  ghi_chu="Kéo thanh trượt để đổi biên độ và tần số."
+/>
+```
+
+Cú pháp biểu thức (`src/lib/expr.ts`): `+ - * / ^`, so sánh `< <= > >= == !=`, `&& ||`, điều kiện `c ? a : b` (hàm từng khúc), hàm `sin cos tan cot asin acos atan sinh cosh tanh exp ln log log2 sqrt cbrt abs sign floor ceil round min max pow`, hằng `pi e`. Phải viết dấu nhân: `2*x`.
+
+## 3. Bài tập và trình bày
+
+| Thẻ | Props | Ghi chú |
+|---|---|---|
+| `<BaiTap>` | `id` (bắt buộc), `muc` (bắt buộc: `nhan-biet`/`thong-hieu`/`van-dung`/`van-dung-cao`), `tieu_de` | Phải chứa `<LoiGiai>` |
+| `<LoiGiai>` | `ghi_chu` | Nút bật/tắt, ẩn mặc định; có nút tự đánh giá khi bài không chấm tự động |
+| `<DapSo>` | `gia_tri` (chuỗi/số hoặc mảng), `sai_so` (tương đối, mặc định 1e-6), `don_vi` | Nhận `1/2`, `0,5`, `sqrt(2)`, `pi/4`, `√2`, `π` |
+| `<TracNghiem>` | `lua_chon` (mảng chuỗi), `dung` (chỉ số từ 0) | |
+| `<CacBuoc tieu_de>` + `<Buoc>` | | Hiện từng bước, có nút "Bước tiếp" |
+| `<DinhNghia> <DinhLy> <TinhChat> <HeQua> <ViDu> <LuuY> <SaiLam>` | `tieu_de` | Hộp nội dung |
+| `<LienKetBai id="mon/chuong/bai">` | nội dung tuỳ chọn | Build lỗi nếu id không có |
+| `<ThucChien />` | `bai` (mặc định bài hiện tại) | Câu thi gắn với bài |
+
+## 4. Viết minh hoạ mới
+
+Khối lõi (`src/components/tuong-tac/core`, Preact, SVG):
+
+- `<Plot x={[a,b]} y={[c,d]} label="…">` – khung toạ độ; con bên trong dùng toạ độ toán qua `usePlot()`.
+- `<FunctionGraph f={fn} tone domain samples dashed>` – tự ngắt tại bước nhảy/tiệm cận (`samplePath`).
+- `<Point x y hollow tone label>`, `<Segment from to>`, `<Line x0 y0 m>`, `<HBand y0 y1>`, `<VBand x0 x1>`, `<Polygon points>`, `<Arrow from to>`, `<Label>`.
+- `<DraggablePoint x y onChange constrain step label>` – kéo bằng chuột/cảm ứng và **bàn phím** (mũi tên, Shift để nhanh). `constrain` dùng để bám trục hoặc bám đồ thị: `constrain={(x) => [x, f(x)]}`.
+- Điều khiển: `<Slider label value min max step log format onChange>`, `<Select>`, `<Toggle>`, `<NumberInput>`, khung `<Demo title controls readout note>`.
+- Hoạt ảnh: `const player = usePlayer({ duration, steps })` + `<PlayerControls player stepped />`; `player.t` chạy 0 → 1, `player.step` khi chia bước; tôn trọng `prefers-reduced-motion`.
+- Màu (`tone`): `chinh`, `phu`, `tot`, `xau`, `nhan`, `nhat` – tự đổi theo chế độ sáng/tối.
+
+Quy trình (TDD):
+
+1. Viết logic thuần trong `src/lib/math/*.ts` và test trong `tests/unit/` trước (ví dụ `findDeltaMax`, `riemannSum`).
+2. Viết test thành phần (`@testing-library/preact`, môi trường jsdom) – xem `tests/unit/components.test.tsx`.
+3. Viết TSX trong `src/components/tuong-tac/demos/`, chỉ nhận props tuần tự hoá được (số, chuỗi, mảng, object), hàm truyền dạng chuỗi biểu thức.
+4. Bọc `.astro` trong `src/components/mdx/` (`<C client:visible {...props} />` trong `<div class="tt-dao" data-thanh-phan="Ten">`), đăng ký trong `co-ban.ts`, thêm vào trang `/thanh-phan/` và bảng ở trên.
+5. Thêm kiểm tra e2e nếu minh hoạ có tương tác quan trọng.
+
+Thành phần chỉ một môn dùng: đặt ở `src/components/mon/<mon>/` và import trực tiếp trong MDX (xem AGENTS.md).
