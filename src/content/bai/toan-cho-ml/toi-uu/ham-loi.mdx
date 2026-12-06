@@ -235,9 +235,10 @@ Chứng minh $h(x) = \ln\!\left(\sum_{i=1}^n e^{x_i}\right)$ là hàm lồi trê
 
 **Lời giải.** Tính các đạo hàm riêng cấp một và cấp hai của $h$: đặt $S(x) = \sum_{j=1}^n e^{x_j}$ và $p_i = \dfrac{e^{x_i}}{S(x)} \gt 0$ (ta có $\sum_{i=1}^n p_i = 1$).
 
-- Đạo hàm cấp một: $\dfrac{\partial h}{\partial x_i} = \dfrac{e^{x_i}}{S(x)} = p_i$, tức $\nabla h(x) = p$.
-- Đạo hàm cấp hai: $\dfrac{\partial^2 h}{\partial x_i^2} = p_i - p_i^2$ và với $i \ne k$ thì $\dfrac{\partial^2 h}{\partial x_i \partial x_k} = -p_i p_k$. Do đó
-  $$\nabla^2 h(x) = \operatorname{diag}(p) - p p^T .$$
+- Đạo hàm cấp một: $\frac{\partial h}{\partial x_i} = \frac{e^{x_i}}{S(x)} = p_i$, tức $\nabla h(x) = p$.
+- Đạo hàm cấp hai:
+  $$\frac{\partial^2 h}{\partial x_i^2} = p_i - p_i^2, \qquad \frac{\partial^2 h}{\partial x_i \partial x_k} = -p_i p_k \quad (i \ne k),$$
+  nên $\nabla^2 h(x) = \operatorname{diag}(p) - p p^T$.
 - Kiểm tra nửa xác định dương: với mọi $v \in \mathbb R^n$,
   $$v^T \nabla^2 h(x) v = \sum_{i=1}^n p_i v_i^2 - \left(\sum_{i=1}^n p_i v_i\right)^2 .$$
   Theo bất đẳng thức Cauchy–Schwarz áp dụng cho hai vectơ $(\sqrt{p_1}, \dots, \sqrt{p_n})$ và $(\sqrt{p_1}v_1, \dots, \sqrt{p_n}v_n)$:
