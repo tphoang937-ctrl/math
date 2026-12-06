@@ -1,0 +1,312 @@
+---
+mo_ta: Quy tắc cộng, quy tắc nhân và bốn cách lấy mẫu (có/không thứ tự, có/không hoàn lại) – công cụ đếm cho xác suất cổ điển.
+thoi_luong: 60
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 1, mục 1.2 Permutations and Combinations và 1.2.1 More than two categories, tr. 7–12"
+cap_nhat: 2026-12-06
+---
+
+import BonCachLayMau from '../../../../components/tuong-tac/xac-suat/BonCachLayMau.tsx';
+
+## Trực giác
+
+Xác suất cổ điển là một phép chia: số kết quả thuận lợi chia cho số kết quả có thể. Muốn chia được thì phải **đếm** được, mà đếm bằng cách liệt kê thì chỉ làm nổi khi có vài chục kết quả. Giải tích tổ hợp là bộ quy tắc giúp đếm mà không cần liệt kê.
+
+Mọi bài đếm trong môn này quy về hai câu hỏi về cách lấy $k$ phần tử từ $n$ phần tử:
+
+1. **Thứ tự có quan trọng không?** Chọn ba người làm lớp trưởng, lớp phó, thủ quỹ thì thứ tự quan trọng (đổi vai là cách khác). Chọn ba người đi trực nhật thì không.
+2. **Có được lấy lại không?** Đặt mật khẩu 4 chữ số thì một chữ số dùng nhiều lần được (có hoàn lại). Bốc thăm 3 phiếu từ hộp thì phiếu đã bốc không quay lại hộp (không hoàn lại).
+
+Hai câu hỏi, mỗi câu hai đáp án, cho đúng bốn công thức. Phần lớn lỗi khi đếm là trả lời sai một trong hai câu này.
+
+## Minh hoạ tương tác
+
+Chọn $n$ nhỏ (chẳng hạn $n = 4$, $k = 2$), bật tắt hai công tắc và đếm các bộ được liệt kê. Hãy tự trả lời trước khi nhìn số: khi bỏ thứ tự, mỗi bộ có thứ tự bị gộp lại theo nhóm bao nhiêu? (Gợi ý: so số cách khi bật và tắt "Có phân biệt thứ tự" với $k!$.)
+
+<BonCachLayMau client:visible n={4} k={2} />
+
+Khi không hoàn lại mà $k > n$ thì không có cách nào; khi có hoàn lại thì $k$ lớn bao nhiêu cũng được.
+
+## Định nghĩa
+
+<DinhLy tieu_de="quy tắc cộng và quy tắc nhân">
+
+- **Quy tắc cộng.** Nếu một công việc được làm theo một trong hai phương án *không trùng nhau*, phương án I có $m$ cách, phương án II có $n$ cách, thì có $m + n$ cách làm công việc đó. Dạng tập hợp: nếu $A \cap B = \varnothing$ thì $|A \cup B| = |A| + |B|$.
+- **Quy tắc nhân.** Nếu một công việc gồm hai công đoạn liên tiếp, công đoạn I có $m$ cách và *ứng với mỗi cách đó* công đoạn II có $n$ cách, thì có $m \cdot n$ cách làm công việc. Dạng tập hợp: $|A \times B| = |A|\cdot|B|$.
+
+</DinhLy>
+
+Cho tập $E$ có $n$ phần tử và số nguyên $0 \le k$.
+
+<DinhNghia tieu_de="hoán vị, chỉnh hợp, tổ hợp (không lặp)">
+
+- Một **chỉnh hợp chập $k$ của $n$** ($k \le n$) là một bộ *có thứ tự* gồm $k$ phần tử *khác nhau* của $E$. Số chỉnh hợp:
+$$A_n^k = n(n-1)\cdots(n-k+1) = \frac{n!}{(n-k)!}.$$
+- Một **hoán vị** của $E$ là một chỉnh hợp chập $n$ của $n$: $P_n = A_n^n = n!$ (quy ước $0! = 1$).
+- Một **tổ hợp chập $k$ của $n$** ($k \le n$) là một *tập con* gồm $k$ phần tử của $E$ (không có thứ tự). Số tổ hợp:
+$$C_n^k = \binom{n}{k} = \frac{n!}{k!\,(n-k)!} = \frac{A_n^k}{k!}.$$
+
+</DinhNghia>
+
+Vì mỗi tập con $k$ phần tử sinh ra đúng $k!$ bộ có thứ tự (hoán vị $k$ phần tử của nó), ta có $A_n^k = k!\cdot C_n^k$. Đó là con số bạn thấy khi bật/tắt "thứ tự" trong minh hoạ.
+
+<DinhNghia tieu_de="các kiểu có lặp">
+
+- **Chỉnh hợp lặp chập $k$ của $n$**: bộ có thứ tự gồm $k$ phần tử của $E$, được lặp lại. Số lượng: $\overline{A}_n^k = n^k$.
+- **Tổ hợp lặp chập $k$ của $n$**: cách chọn $k$ phần tử từ $n$ loại, được lặp, không kể thứ tự (một "túi" $k$ phần tử). Số lượng: $\overline{C}_n^k = C_{n+k-1}^k$.
+- **Hoán vị lặp**: số cách xếp thành hàng $n$ đồ vật gồm $n_1$ đồ loại 1, …, $n_r$ đồ loại $r$ ($n_1 + \dots + n_r = n$), các đồ cùng loại giống hệt nhau:
+$$\frac{n!}{n_1!\,n_2!\cdots n_r!}.$$
+
+</DinhNghia>
+
+<TinhChat tieu_de="các đẳng thức tổ hợp">
+
+1. $C_n^k = C_n^{n-k}$ (chọn $k$ phần tử để lấy cũng là chọn $n-k$ phần tử để bỏ).
+2. Công thức Pascal: $C_n^k = C_{n-1}^{k-1} + C_{n-1}^{k}$ với $1 \le k \le n-1$.
+3. Nhị thức Newton: $(a+b)^n = \displaystyle\sum_{k=0}^{n} C_n^k a^k b^{n-k}$. Nói riêng $\sum_{k=0}^n C_n^k = 2^n$ (số tập con của tập $n$ phần tử).
+
+</TinhChat>
+
+**Bảng tóm tắt bốn cách lấy $k$ từ $n$:**
+
+| | Không hoàn lại | Có hoàn lại |
+|---|---|---|
+| **Có thứ tự** | $A_n^k = \dfrac{n!}{(n-k)!}$ | $n^k$ |
+| **Không thứ tự** | $C_n^k = \dfrac{n!}{k!(n-k)!}$ | $C_{n+k-1}^k$ |
+
+## Ví dụ
+
+<ViDu tieu_de="quy tắc nhân – tô đáp án trắc nghiệm">
+
+Một đề trắc nghiệm có 10 câu, mỗi câu có 4 phương án và chỉ chọn một. Có bao nhiêu cách tô phiếu trả lời? Một người tô ngẫu nhiên thì xác suất đúng cả 10 câu là bao nhiêu?
+
+**Lời giải.** Tô phiếu là 10 công đoạn liên tiếp, mỗi công đoạn 4 cách và số cách của công đoạn sau không phụ thuộc lựa chọn ở công đoạn trước. Theo quy tắc nhân có $4^{10} = 1\,048\,576$ cách (đây là chỉnh hợp lặp chập 10 của 4). Chỉ một cách tô đúng hết, và nếu tô ngẫu nhiên thì mọi cách đồng khả năng, nên xác suất là $\dfrac{1}{4^{10}} \approx 9{,}54\cdot 10^{-7}$.
+
+</ViDu>
+
+<ViDu tieu_de="chỉnh hợp hay tổ hợp">
+
+Lớp có 20 sinh viên. (a) Có bao nhiêu cách bầu ban cán sự gồm lớp trưởng, lớp phó và thủ quỹ (ba người khác nhau)? (b) Có bao nhiêu cách chọn 3 người đi dự hội nghị?
+
+**Lời giải.**
+
+(a) Vai trò khác nhau nên thứ tự quan trọng; một người không giữ hai chức nên không lặp. Số cách: $A_{20}^3 = 20\cdot 19\cdot 18 = 6840$.
+
+(b) Ba người dự hội nghị như nhau, không có thứ tự. Số cách: $C_{20}^3 = \dfrac{20\cdot19\cdot18}{3!} = 1140$.
+
+Kiểm tra: mỗi nhóm 3 người ở (b) phân vai được $3! = 6$ cách, và $1140 \cdot 6 = 6840$, khớp (a).
+
+</ViDu>
+
+<ViDu tieu_de="đếm theo nhóm – nền của phân phối siêu bội">
+
+Một lô có 10 sản phẩm, trong đó 3 phế phẩm. Lấy ngẫu nhiên đồng thời 4 sản phẩm. Có bao nhiêu cách lấy được đúng 1 phế phẩm? Xác suất của biến cố này?
+
+**Lời giải.** "Lấy đồng thời" nghĩa là không thứ tự, không hoàn lại. Tổng số cách: $C_{10}^4 = 210$.
+
+Lấy đúng 1 phế phẩm gồm hai công đoạn: chọn 1 trong 3 phế phẩm ($C_3^1 = 3$ cách) và chọn 3 trong 7 chính phẩm ($C_7^3 = 35$ cách). Quy tắc nhân cho $3\cdot 35 = 105$ cách.
+
+Mọi bộ 4 sản phẩm đồng khả năng nên xác suất là $\dfrac{105}{210} = 0{,}5$.
+
+</ViDu>
+
+<ViDu tieu_de="nhị thức Newton">
+
+Tìm hệ số của $x^3$ trong khai triển $(2x - 1)^5$.
+
+**Lời giải.** Số hạng tổng quát: $C_5^k (2x)^k (-1)^{5-k}$. Ứng với $x^3$ là $k = 3$: $C_5^3\cdot 2^3\cdot(-1)^2 = 10\cdot 8 = 80$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Có bao nhiêu cách xếp 5 bạn ngồi vào một hàng 5 ghế?
+
+<DapSo gia_tri="120" />
+
+<LoiGiai>
+
+Mỗi cách xếp là một hoán vị của 5 bạn (có thứ tự vì các ghế khác nhau, không lặp vì mỗi bạn ngồi một ghế).
+
+Số cách: $P_5 = 5! = 5\cdot4\cdot3\cdot2\cdot1 = 120$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Chọn 3 người từ một lớp 30 sinh viên để đi trực (ba người làm cùng một việc). Số cách chọn là
+
+<TracNghiem lua_chon={["Chỉnh hợp chập 3 của 30: 24360", "Tổ hợp chập 3 của 30: 4060", "30³ = 27000", "3³⁰"]} dung={1} />
+
+<LoiGiai>
+
+Ba người làm cùng một việc nên đổi thứ tự không tạo cách mới: không thứ tự. Một người không được chọn hai lần: không lặp.
+
+Vậy số cách là tổ hợp $C_{30}^3 = \dfrac{30\cdot29\cdot28}{6} = 4060$. Chọn B.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Mật khẩu gồm 4 chữ số, mỗi chữ số từ 0 đến 9. Có bao nhiêu mật khẩu có **ít nhất hai vị trí trùng chữ số**?
+
+<DapSo gia_tri="4960" />
+
+<LoiGiai>
+
+**Bước 1 – đếm tất cả.** Mỗi vị trí có 10 lựa chọn, được lặp: $10^4 = 10\,000$ mật khẩu.
+
+**Bước 2 – đếm phần bù.** "Có ít nhất hai vị trí trùng" là phủ định của "bốn chữ số đôi một khác nhau". Số mật khẩu có 4 chữ số khác nhau (có thứ tự, không lặp): $A_{10}^4 = 10\cdot9\cdot8\cdot7 = 5040$.
+
+**Bước 3.** Số cần tìm: $10\,000 - 5040 = 4960$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chia 10 viên kẹo giống hệt nhau cho 3 em bé (có em có thể không được viên nào). Có bao nhiêu cách chia?
+
+<DapSo gia_tri="66" />
+
+<LoiGiai>
+
+**Bước 1 – mô hình.** Một cách chia là một bộ $(x_1, x_2, x_3)$ số nguyên không âm với $x_1 + x_2 + x_3 = 10$. Tương đương: chọn 10 lần, mỗi lần một trong 3 em (được lặp, không thứ tự vì kẹo giống nhau). Đó là tổ hợp lặp chập 10 của 3.
+
+**Bước 2 – "sao và vạch".** Xếp 10 ngôi sao và 2 vạch ngăn thành một hàng 12 vị trí; số sao trước vạch thứ nhất là phần của em 1, giữa hai vạch là của em 2, sau vạch thứ hai là của em 3. Mỗi cách chia ứng với đúng một cách chọn vị trí cho 2 vạch.
+
+**Bước 3.** Số cách: $\overline{C}_3^{10} = C_{3+10-1}^{10} = C_{12}^{2} = 66$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Một hộp có 6 bi đỏ và 4 bi xanh. Lấy ngẫu nhiên đồng thời 3 bi. Tính số cách lấy được **ít nhất một bi xanh**, rồi suy ra xác suất của biến cố đó.
+
+<DapSo gia_tri="5/6" />
+
+<LoiGiai>
+
+**Bước 1.** Lấy đồng thời: không thứ tự, không hoàn lại. Tổng số cách: $C_{10}^3 = 120$.
+
+**Bước 2 – phần bù.** "Không có bi xanh nào" nghĩa là cả 3 bi đều đỏ: $C_6^3 = 20$ cách.
+
+**Bước 3.** Số cách có ít nhất một bi xanh: $120 - 20 = 100$.
+
+**Bước 4.** Các bộ 3 bi đồng khả năng nên xác suất là $\dfrac{100}{120} = \dfrac56 \approx 0{,}8333$.
+
+Kiểm tra bằng cách cộng các trường hợp rời nhau: đúng 1 xanh $C_4^1C_6^2 = 60$, đúng 2 xanh $C_4^2C_6^1 = 36$, đúng 3 xanh $C_4^3 = 4$; tổng $60+36+4 = 100$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Có bao nhiêu cách xếp 7 chữ cái của từ **XACSUAT** thành một dãy (các chữ A coi như giống nhau)?
+
+<DapSo gia_tri="2520" />
+
+<LoiGiai>
+
+**Bước 1.** Từ có 7 chữ cái: X, A, C, S, U, A, T. Chữ A xuất hiện 2 lần, các chữ còn lại mỗi chữ 1 lần.
+
+**Bước 2.** Nếu coi hai chữ A khác nhau thì có $7! = 5040$ cách. Mỗi dãy thực sự được đếm đúng $2!$ lần (đổi chỗ hai chữ A cho nhau không làm dãy thay đổi).
+
+**Bước 3.** Số dãy: $\dfrac{7!}{2!} = \dfrac{5040}{2} = 2520$ (hoán vị lặp).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Có bao nhiêu số tự nhiên **chẵn** gồm 4 chữ số **đôi một khác nhau**?
+
+<DapSo gia_tri="2296" />
+
+<LoiGiai>
+
+Viết số là $\overline{abcd}$ với $a \ne 0$, các chữ số khác nhau, $d$ chẵn. Chữ số 0 vừa bị cấm ở $a$ vừa là một khả năng của $d$, nên chia hai trường hợp rời nhau (quy tắc cộng).
+
+**Trường hợp 1: $d = 0$.** Khi đó $a, b, c$ là một chỉnh hợp chập 3 của 9 chữ số còn lại $\{1,\dots,9\}$ (không còn lo $a = 0$): $A_9^3 = 504$ số.
+
+**Trường hợp 2: $d \in \{2, 4, 6, 8\}$.** Chọn $d$: 4 cách. Chọn $a$: khác 0 và khác $d$ nên 8 cách. Chọn $b, c$: chỉnh hợp chập 2 của 8 chữ số còn lại: $A_8^2 = 56$. Quy tắc nhân: $4\cdot8\cdot56 = 1792$ số.
+
+**Kết luận.** $504 + 1792 = 2296$ số.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Phương trình $x_1 + x_2 + x_3 + x_4 = 10$ có bao nhiêu nghiệm nguyên không âm thoả mãn $x_1 \ge 2$?
+
+<DapSo gia_tri="165" />
+
+<LoiGiai>
+
+**Bước 1 – đổi biến.** Đặt $y_1 = x_1 - 2 \ge 0$. Phương trình thành $y_1 + x_2 + x_3 + x_4 = 8$ với mọi ẩn nguyên không âm. Phép đổi biến là song ánh giữa hai tập nghiệm.
+
+**Bước 2.** Số nghiệm nguyên không âm của tổng 4 ẩn bằng 8 là số tổ hợp lặp chập 8 của 4: $C_{4+8-1}^{8} = C_{11}^{3} = 165$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh bằng lập luận đếm (không biến đổi đại số) đẳng thức Vandermonde: với các số nguyên dương $m, n$ và $0 \le r \le m+n$,
+$$\sum_{k=0}^{r} C_m^k\, C_n^{r-k} = C_{m+n}^r,$$
+quy ước $C_a^b = 0$ khi $b > a$. Suy ra $\displaystyle\sum_{k=0}^{n} \left(C_n^k\right)^2 = C_{2n}^n$.
+
+<LoiGiai>
+
+**Bước 1 – đếm vế phải.** Xét một nhóm gồm $m$ nam và $n$ nữ. Số cách chọn một đội $r$ người là $C_{m+n}^r$.
+
+**Bước 2 – đếm vế trái theo số nam.** Phân loại các đội theo số nam $k$ trong đội ($0 \le k \le r$). Các loại đôi một không giao nhau và phủ hết mọi đội, nên theo quy tắc cộng, số đội bằng tổng số đội của từng loại. Đội có đúng $k$ nam: chọn $k$ trong $m$ nam ($C_m^k$ cách) rồi $r-k$ trong $n$ nữ ($C_n^{r-k}$ cách), quy tắc nhân cho $C_m^k C_n^{r-k}$ (bằng 0 nếu không đủ người, khớp quy ước).
+
+**Bước 3.** Hai cách đếm cùng một tập hợp nên bằng nhau: $\sum_{k=0}^r C_m^kC_n^{r-k} = C_{m+n}^r$.
+
+**Bước 4 – hệ quả.** Lấy $m = n = r$ và dùng $C_n^{n-k} = C_n^k$: $\sum_{k=0}^n C_n^k C_n^{n-k} = \sum_{k=0}^n (C_n^k)^2 = C_{2n}^n$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+Đề thi Lý thuyết xác suất thường không hỏi riêng phần đếm; kỹ năng đếm xuất hiện bên trong các câu tính xác suất cổ điển, chẳng hạn chọn 2 sản phẩm từ một kiện hàng.
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đếm trùng khi có “ít nhất”">
+
+Đếm số cách lấy 3 bi có ít nhất một bi xanh (6 đỏ, 4 xanh) bằng cách "chọn trước 1 bi xanh ($C_4^1$), rồi chọn 2 bi bất kỳ trong 9 bi còn lại ($C_9^2$)" cho $4\cdot36 = 144$, lớn hơn đáp số đúng $100$. Lý do: bộ $\{X_1, X_2, \text{Đ}\}$ bị đếm hai lần (một lần coi $X_1$ là bi "chọn trước", một lần coi $X_2$). Cách an toàn: đếm phần bù, hoặc chia trường hợp rời nhau theo *số* bi xanh.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm có thứ tự với không thứ tự">
+
+Bốc lần lượt từng phiếu và bốc đồng thời một nắm phiếu cho **cùng một xác suất** nếu đếm nhất quán: hoặc đếm có thứ tự ở cả tử và mẫu, hoặc không thứ tự ở cả hai. Lỗi là trộn lẫn, chẳng hạn mẫu dùng $C_n^k$ còn tử dùng $A$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện chữ số đầu khác 0">
+
+Khi lập số có nhiều chữ số, chữ số 0 vừa bị cấm ở hàng đầu vừa có thể bị dùng ở chỗ khác. Hãy xét riêng trường hợp chữ số 0 được dùng ở vị trí bị ràng buộc khác (như hàng đơn vị của số chẵn) để tránh đếm sai.
+
+</SaiLam>
