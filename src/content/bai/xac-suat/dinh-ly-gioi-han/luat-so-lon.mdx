@@ -86,7 +86,7 @@ Bài sau so sánh dạng hội tụ này với các dạng khác (hầu chắc c
 Cho $X_1, X_2, \dots$ là các biến ngẫu nhiên **đôi một không tương quan** (chẳng hạn độc lập) có cùng kỳ vọng $\mu$ và phương sai bị chặn đều: $D(X_i) \le C$ với mọi $i$. Đặt $\overline X_n = \dfrac{X_1 + \dots + X_n}{n}$. Khi đó với mọi $\varepsilon > 0$
 
 $$
-P\big(|\overline X_n - \mu| \ge \varepsilon\big) \le \frac{C}{n\varepsilon^2} \xrightarrow[n \to \infty]{} 0, \qquad \text{tức là} \qquad \overline X_n \xrightarrow{P} \mu .
+P\big(|\overline X_n - \mu| \ge \varepsilon\big) \le \frac{C}{n\varepsilon^2} \xrightarrow[n \to \infty]{} 0, \qquad \text{hay} \qquad \overline X_n \xrightarrow{P} \mu .
 $$
 
 </DinhLy>
@@ -115,14 +115,14 @@ $$
 
 Đây là cơ sở lý thuyết của định nghĩa xác suất theo tần suất: tần suất hội tụ theo xác suất về xác suất.
 
-<DinhLy tieu_de="luật mạnh số lớn (Kolmogorov) – thừa nhận">
+<DinhLy tieu_de="luật số lớn Khinchin và luật mạnh Kolmogorov – thừa nhận">
 
 1. (Khinchin) Nếu $X_1, X_2, \dots$ độc lập, cùng phân phối và $E|X_1| < \infty$ thì $\overline X_n \xrightarrow{P} \mu = E(X_1)$; không cần phương sai hữu hạn.
 2. (Kolmogorov) Với cùng giả thiết, $\overline X_n \to \mu$ **hầu chắc chắn**: $P\left(\lim_{n} \overline X_n = \mu\right) = 1$.
 
 </DinhLy>
 
-"Hầu chắc chắn" mạnh hơn "theo xác suất": gần như **mọi quỹ đạo** của dãy trung bình, như từng đường trong minh hoạ, đều hội tụ về $\mu$; còn hội tụ theo xác suất chỉ nói rằng tại mỗi $n$ lớn, phần lớn các quỹ đạo nằm trong dải. Chứng minh cần các công cụ ở mức sau đại học (bổ đề Borel–Cantelli, bất đẳng thức Kolmogorov).
+"Hầu chắc chắn" mạnh hơn "theo xác suất": gần như **mọi quỹ đạo** của dãy trung bình, như từng đường trong minh hoạ, đều hội tụ về $\mu$; còn hội tụ theo xác suất chỉ nói rằng tại mỗi $n$ lớn, phần lớn các quỹ đạo nằm trong dải. Chứng minh vượt khuôn khổ bài này (cần bổ đề Borel–Cantelli ở bài sau và bất đẳng thức Kolmogorov).
 
 <LuuY tieu_de="giả thiết kỳ vọng hữu hạn là cần thiết">
 
@@ -184,10 +184,10 @@ Gieo $10\,000$ lần thì cận giảm 10 lần, còn khoảng $0{,}0292$.
 
 Chọn điểm $(U_1, U_2)$ đều trong hình vuông $[0; 1]^2$; điểm rơi vào góc phần tư hình tròn đơn vị với xác suất $\frac\pi4$. Đặt $Y = 4 \cdot \mathbf 1_{\{U_1^2 + U_2^2 \le 1\}}$: $E(Y) = \pi$, $D(Y) = 16 \cdot \frac\pi4\left(1 - \frac\pi4\right) = \pi(4 - \pi) \approx 2{,}6968$.
 
-Lấy trung bình $\overline Y_n$ của $n$ điểm độc lập. Theo luật số lớn $\overline Y_n \to \pi$. Muốn sai số dưới $0{,}01$ với xác suất ít nhất $0{,}95$, Chebyshev đòi
+Lấy trung bình $\overline Y_n$ của $n$ điểm độc lập. Theo luật số lớn $\overline Y_n \to \pi$. Muốn sai số dưới $0{,}01$ với xác suất ít nhất $0{,}95$, Chebyshev đòi số điểm
 
 $$
-n \ge \frac{2{,}6968}{0{,}01^2 \cdot 0{,}05} \approx 539\,400 \text{ điểm}.
+n \ge \frac{2{,}6968}{0{,}01^2 \cdot 0{,}05} \approx 539\,400 .
 $$
 
 Sai số của Monte Carlo giảm như $\frac{1}{\sqrt n}$: muốn thêm một chữ số chính xác phải tăng số điểm lên 100 lần.

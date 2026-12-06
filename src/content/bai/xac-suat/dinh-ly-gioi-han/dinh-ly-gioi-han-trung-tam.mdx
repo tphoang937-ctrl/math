@@ -24,7 +24,7 @@ $$
 
 Vì sao lại là chuẩn? Một đại lượng là tổng của rất nhiều tác động nhỏ, độc lập (chiều cao do hàng nghìn gen và yếu tố môi trường, sai số đo do nhiều nguồn nhiễu, tổng tiền bồi thường của hàng nghìn hợp đồng) thì chi tiết của từng tác động bị "trung bình hoá" mất, chỉ còn lại kỳ vọng và phương sai. Trong các phân phối có phương sai hữu hạn, phân phối chuẩn là phân phối duy nhất "ổn định" dưới phép cộng rồi chuẩn hoá: cộng hai biến chuẩn độc lập rồi chuẩn hoá lại vẫn được chuẩn. Qua hàm đặc trưng, điều này còn rõ hơn: hàm đặc trưng của một số hạng đã chuẩn hoá là $1 - \frac{t^2}{2} + o(t^2)$, và luỹ thừa $n$ của $1 - \frac{t^2}{2n}$ tiến về $e^{-t^2/2}$.
 
-Định lý giới hạn trung tâm là nền móng của gần như mọi thủ tục thống kê với cỡ mẫu lớn: khoảng tin cậy, kiểm định giả thuyết, sai số chuẩn của trung bình, thử nghiệm A/B. Trong học máy, nó giải thích vì sao nhiễu của gradient ngẫu nhiên trên lô nhỏ xấp xỉ chuẩn với độ lớn giảm như $\frac{1}{\sqrt{\text{cỡ lô}}}$, và vì sao khởi tạo trọng số được chia tỉ lệ theo căn bậc hai số đầu vào.
+Định lý giới hạn trung tâm là nền móng của gần như mọi thủ tục thống kê với cỡ mẫu lớn: khoảng tin cậy, kiểm định giả thuyết, sai số chuẩn của trung bình, thử nghiệm A/B. Trong học máy, nó giải thích vì sao nhiễu của gradient ngẫu nhiên trên lô nhỏ xấp xỉ chuẩn với độ lớn giảm như $\frac{1}{\sqrt{B}}$ ($B$ là cỡ lô), và vì sao khởi tạo trọng số được chia tỉ lệ theo căn bậc hai số đầu vào.
 
 ## Minh hoạ tương tác
 
@@ -38,7 +38,7 @@ Vì sao lại là chuẩn? Một đại lượng là tổng của rất nhiều 
 
 ## Định nghĩa
 
-Trong cả bài, $X_1, X_2, \dots$ là các biến ngẫu nhiên, $S_n = X_1 + \dots + X_n$, $\overline X_n = \frac{S_n}{n}$, và $\Phi(x) = \int_{-\infty}^{x}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du$ là hàm phân phối chuẩn tắc. Đề thi trong nước hay dùng hàm Laplace $\varphi(x) = \Phi(x) - \frac12$ (bài phân phối chuẩn); mọi công thức dưới đây đổi sang hàm Laplace bằng đẳng thức đó.
+Trong cả bài, $X_1, X_2, \dots$ là các biến ngẫu nhiên, $S_n = X_1 + \dots + X_n$, $\overline X_n = \frac{S_n}{n}$, và $\Phi(x) = \int_{-\infty}^{x}\frac{1}{\sqrt{2\pi}}e^{-u^2/2}\,du$ là hàm phân phối chuẩn tắc. Nhiều giáo trình trong nước dùng hàm Laplace $\varphi(x) = \Phi(x) - \frac12$ (bài phân phối chuẩn); mọi công thức dưới đây đổi sang hàm Laplace bằng đẳng thức đó.
 
 ### Định lý Lindeberg–Lévy
 
@@ -148,7 +148,7 @@ với một hằng số tuyệt đối $C$; đánh giá tốt nhất hiện bi�
 
 </DinhLy>
 
-Hai bài học rút ra. Thứ nhất, sai số giảm như $\frac{1}{\sqrt n}$: muốn sai số giảm 10 lần phải tăng cỡ mẫu 100 lần. Thứ hai, hằng số phụ thuộc $\frac{\rho}{\sigma^3}$, lớn khi phân phối **lệch**. Với Bernoulli, $\frac{\rho}{\sigma^3} = \frac{p^2 + q^2}{\sqrt{pq}}$, bằng $1$ khi $p = \frac12$ nhưng khoảng $9{,}8$ khi $p = 0{,}01$. Vì vậy "quy tắc $n \ge 30$" chỉ là kinh nghiệm cho phân phối không quá lệch; với nhị thức nên kiểm tra $np \ge 5$ và $nq \ge 5$ (hoặc chặt hơn).
+Hai bài học rút ra. Thứ nhất, sai số giảm như $\frac{1}{\sqrt n}$: muốn sai số giảm 10 lần phải tăng cỡ mẫu 100 lần. Thứ hai, hằng số phụ thuộc $\frac{\rho}{\sigma^3}$, lớn khi phân phối **lệch**. Với Bernoulli, $\frac{\rho}{\sigma^3} = \frac{p^2 + q^2}{\sqrt{pq}}$, bằng $1$ khi $p = \frac12$ nhưng khoảng $9{,}9$ khi $p = 0{,}01$. Vì vậy "quy tắc $n \ge 30$" chỉ là kinh nghiệm cho phân phối không quá lệch; với nhị thức nên kiểm tra $np \ge 5$ và $nq \ge 5$ (hoặc chặt hơn).
 
 ### Biến không cùng phân phối
 
@@ -231,10 +231,10 @@ Hiệu chỉnh liên tục giảm sai số từ khoảng $0{,}011$ xuống dư�
 Ở bài luật số lớn, muốn tần suất lệch khỏi $p$ không quá $0{,}05$ với xác suất ít nhất $0{,}95$, Chebyshev đòi $n \ge 2000$. Với định lý giới hạn trung tâm:
 
 $$
-n \ge \frac{1{,}96^2}{4 \cdot 0{,}05^2} = 384{,}16, \qquad \text{tức } n = 385 .
+n \ge \frac{1{,}96^2}{4 \cdot 0{,}05^2} = 384{,}16 \quad\Longrightarrow\quad n_{\min} = 385 .
 $$
 
-Nhỏ hơn hơn 5 lần, vì ta dùng thêm hình dạng (chuẩn) của phân phối tần suất, trong khi Chebyshev phải đúng cho mọi phân phối. Đổi lại, kết quả là **xấp xỉ** (chính xác khi $n \to \infty$); cận Chebyshev thì đúng với mọi $n$. Đây là con số quen thuộc "khảo sát khoảng 400 người cho sai số $\pm 5\%$".
+Nhỏ hơn quá 5 lần, vì ta dùng thêm hình dạng (chuẩn) của phân phối tần suất, trong khi Chebyshev phải đúng cho mọi phân phối. Đổi lại, kết quả là **xấp xỉ** (chính xác khi $n \to \infty$); cận Chebyshev thì đúng với mọi $n$. Đây là con số quen thuộc "khảo sát khoảng 400 người cho sai số $\pm 5\%$".
 
 </ViDu>
 
@@ -486,7 +486,7 @@ Tổng $S_n$ có độ lệch chuẩn $\sigma\sqrt n$, trung bình $\overline X_
 
 <SaiLam tieu_de="áp dụng khi không có phương sai hữu hạn hoặc phụ thuộc mạnh">
 
-Với dữ liệu Cauchy, trung bình $\frac{S_n}{n}$ có đúng phân phối Cauchy với mọi $n$ (bài hàm đặc trưng): không có chuẩn hoá nào cho giới hạn chuẩn. Với dữ liệu phụ thuộc mạnh (chuỗi thời gian có tự tương quan, các bản sao của cùng một quan sát), phương sai của tổng không còn là $n\sigma^2$, nên sai số chuẩn $\frac{\sigma}{\sqrt n}$ đánh giá thấp độ bất định thật.
+Với dữ liệu Cauchy, trung bình $\frac{S_n}{n}$ có đúng phân phối Cauchy với mọi $n$ (bài hàm đặc trưng): không có chuẩn hoá nào cho giới hạn chuẩn. Với dữ liệu phụ thuộc mạnh (chuỗi thời gian có tự tương quan, các bản sao của cùng một quan sát), phương sai của tổng không còn là $n\sigma^2$, nên sai số chuẩn $\frac{\sigma}{\sqrt n}$ thường đánh giá thấp độ bất định thật (khi các quan sát tương quan dương).
 
 </SaiLam>
 
