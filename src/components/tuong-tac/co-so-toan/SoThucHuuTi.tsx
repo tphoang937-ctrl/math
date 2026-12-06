@@ -1,5 +1,5 @@
-import { useId, useState } from 'preact/hooks';
-import { Demo, Slider, Tex } from '../core';
+import { useId, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, KY_HIEU, Demo, Slider, Tex } from '../core';
 import { buocGanCan2, dauBinhPhuongTru2, docHuuTi, phanSoTrongKhoang, vietHuuTi, vietThapPhan, xapXiCan2, type HuuTi } from './lib/so-thuc';
 import './co-so-toan.css';
 
@@ -26,6 +26,7 @@ const CHU_SO_BINH_PHUONG = 8;
 
 function LoHong({ r0 }: { r0: string }) {
   const id = useId();
+  const oNhap = useRef<HTMLInputElement>(null);
   const [k, setK] = useState(3);
   const [chu, setChu] = useState(r0);
   const [day, setDay] = useState<HuuTi[]>([]);
@@ -51,6 +52,7 @@ function LoHong({ r0 }: { r0: string }) {
             <div class="cst-nhap">
               <label for={id}>Số hữu tỉ dương r</label>
               <input
+                ref={oNhap}
                 id={id}
                 type="text"
                 spellcheck={false}
@@ -69,6 +71,7 @@ function LoHong({ r0 }: { r0: string }) {
               Làm lại
             </button>
           </div>
+          <BanPhimKyHieu ky_hieu={[KY_HIEU.phanSo]} o_nhap={oNhap} />
         </>
       }
       readout={

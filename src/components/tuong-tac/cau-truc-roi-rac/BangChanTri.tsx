@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'preact/hooks';
-import { Demo } from '../core';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo } from '../core';
 import {
   parse,
   variables,
@@ -43,11 +43,15 @@ function tryParse(s: string): Parsed {
   }
 }
 
+const KY_HIEU_LOGIC = [...BO_KY_HIEU.logic.slice(0, 5), KY_HIEU.tuyenLoaiTru, ...BO_KY_HIEU.logic.slice(5)];
+
 const LOAI: Record<string, string> = { 'hang-dung': 'hằng đúng', 'hang-sai': 'hằng sai', 'thoa-duoc': 'thoả được (không hằng đúng, không hằng sai)' };
 
 export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'logic', cot_trung_gian = true, chinh_tac = false, goi_y = [], tieu_de }: BangChanTriProps) {
   const [src1, setSrc1] = useState(bieu_thuc);
   const [src2, setSrc2] = useState(so_sanh ?? '');
+  const o1 = useRef<HTMLInputElement>(null);
+  const o2 = useRef<HTMLInputElement>(null);
   const compare = so_sanh !== undefined;
   const style: Style = kieu === 'boole' ? 'boole' : 'logic';
   const order = kieu === 'boole' ? 'tang' : 'giam';
@@ -116,14 +120,15 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
         <>
           <label class="ctrr-input">
             <span>{compare ? 'Biểu thức thứ nhất' : 'Biểu thức'}</span>
-            <input value={src1} spellcheck={false} autocomplete="off" onInput={(e) => setSrc1((e.target as HTMLInputElement).value)} />
+            <input ref={o1} value={src1} spellcheck={false} autocomplete="off" onInput={(e) => setSrc1((e.target as HTMLInputElement).value)} />
           </label>
           {compare && (
             <label class="ctrr-input">
               <span>Biểu thức thứ hai</span>
-              <input value={src2} spellcheck={false} autocomplete="off" onInput={(e) => setSrc2((e.target as HTMLInputElement).value)} />
+              <input ref={o2} value={src2} spellcheck={false} autocomplete="off" onInput={(e) => setSrc2((e.target as HTMLInputElement).value)} />
             </label>
           )}
+          <BanPhimKyHieu ky_hieu={kieu === 'boole' ? BO_KY_HIEU.boole : KY_HIEU_LOGIC} o_nhap={[o1, o2]} nhac_go_tat />
           {goi_y.length > 0 && (
             <div class="tt-buttons" aria-label="Gợi ý">
               {goi_y.map((g) => (
@@ -136,11 +141,7 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
         </>
       }
       readout={err ? <p role="alert" class="tt-bad">{err}</p> : readout}
-      note={
-        kieu === 'boole'
-          ? "Gõ: xy hoặc x·y (nhân), x + y (cộng), x' hoặc ¬x (bù), ⊕ hoặc ^ (XOR). Dòng xếp theo thứ tự từ tối tiểu 0, 1, 2, …"
-          : 'Gõ: ¬ hoặc ! (phủ định), ∧ hoặc & (hội), ∨ hoặc | (tuyển), → hoặc -> (kéo theo), ↔ hoặc <-> (tương đương), ⊕ (tuyển loại trừ).'
-      }
+      note={kieu === 'boole' ? 'Dòng xếp theo thứ tự từ tối tiểu 0, 1, 2, …' : undefined}
     >
       {table ? (
         <div class="ctrr-scroll">

@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, Select, Toggle, NumberInput } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Select, Toggle, NumberInput } from '../core';
 import { Tex } from '../core';
 import {
   range,
@@ -67,6 +67,7 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
   const [q, setQ] = useState<Quant>(props.luong_tu);
   const [neg, setNeg] = useState(false);
   const inputId = useId();
+  const oNhap = useRef<HTMLInputElement>(null);
 
   const custom = id === 'tu-nhap';
   const parsed = useMemo((): { p?: Pred1; tex?: string; error?: string } => {
@@ -92,16 +93,17 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
         {custom && (
           <div class="cst-nhap">
             <label for={inputId}>P(x) =</label>
-            <input id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
+            <input ref={oNhap} id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
           </div>
         )}
       </div>
+      {custom && <BanPhimKyHieu ky_hieu={BO_KY_HIEU.dieuKien} o_nhap={oNhap} />}
       <div class="cst-hang">
         <MienSo a={a} b={b} setA={setA} setB={setB} />
         <Select<Quant> label="Lượng từ" value={q} options={QUANT_OPTS} onChange={setQ} />
         <Toggle label="Lấy phủ định" checked={neg} onChange={setNeg} />
       </div>
-      {custom && <p class="tt-note">Cú pháp: + − * / ^, so sánh &lt; &lt;= == !=, và &amp;&amp;, hoặc ||, mod(x, m) là số dư.</p>}
+      {custom && <p class="tt-note">Viết phép nhân bằng *; mod(x, m) là số dư.</p>}
     </>
   );
 

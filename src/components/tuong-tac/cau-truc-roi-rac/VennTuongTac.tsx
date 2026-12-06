@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo } from '../core';
 import { bangPhan, parseTapHop, tenMien } from './lib/tap-hop';
 
 export interface VennTuongTacProps {
@@ -81,6 +81,8 @@ function SoDo({ phan, n, nhan }: { phan: boolean[]; n: 2 | 3; nhan: string }) {
 export default function VennTuongTac({ bieu_thuc = 'A ∩ B', so_sanh, so_tap = 3, goi_y = [], tieu_de }: VennTuongTacProps) {
   const [s1, setS1] = useState(bieu_thuc);
   const [s2, setS2] = useState(so_sanh ?? '');
+  const o1 = useRef<HTMLInputElement>(null);
+  const o2 = useRef<HTMLInputElement>(null);
   const ss = so_sanh !== undefined;
   const n = so_tap;
   const p1 = useMemo(() => thu(s1), [s1]);
@@ -109,14 +111,15 @@ export default function VennTuongTac({ bieu_thuc = 'A ∩ B', so_sanh, so_tap = 
         <>
           <label class="ctrr-input">
             <span>{ss ? 'Biểu thức thứ nhất' : 'Biểu thức'}</span>
-            <input value={s1} spellcheck={false} autocomplete="off" onInput={(e) => setS1((e.target as HTMLInputElement).value)} />
+            <input ref={o1} value={s1} spellcheck={false} autocomplete="off" onInput={(e) => setS1((e.target as HTMLInputElement).value)} />
           </label>
           {ss && (
             <label class="ctrr-input">
               <span>Biểu thức thứ hai</span>
-              <input value={s2} spellcheck={false} autocomplete="off" onInput={(e) => setS2((e.target as HTMLInputElement).value)} />
+              <input ref={o2} value={s2} spellcheck={false} autocomplete="off" onInput={(e) => setS2((e.target as HTMLInputElement).value)} />
             </label>
           )}
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.tapHop} o_nhap={[o1, o2]} nhac_go_tat />
           {goi_y.length > 0 && (
             <div class="tt-buttons" aria-label="Gợi ý">
               {goi_y.map((g) => (
@@ -129,7 +132,7 @@ export default function VennTuongTac({ bieu_thuc = 'A ∩ B', so_sanh, so_tap = 
         </>
       }
       readout={loi ? <p role="alert" class="tt-bad">{loi}</p> : ketLuan}
-      note="Gõ: ∪ hoặc u (hợp), ∩ hoặc n (giao), \ hoặc - (hiệu), Δ (hiệu đối xứng), A' hoặc ¬A (phần bù), ∅, U. Rê chuột lên một vùng để xem tên vùng."
+      note="U là tập vũ trụ; phần bù cũng viết được ¬A. Rê chuột lên một vùng để xem tên vùng."
     >
       <div class={ss ? 'ctrr-venn-doi' : ''}>
         {b1 ? <SoDo phan={b1} n={n} nhan={s1} /> : <p class="tt-note">Sửa biểu thức để xem biểu đồ.</p>}

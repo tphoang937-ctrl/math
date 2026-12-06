@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'preact/hooks';
-import { Demo } from '../../core';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo } from '../../core';
 import { ps, docPhanSo, toNumber, type PhanSo } from '../lib/phan-so';
 import { co, type MaTran } from '../lib/ma-tran';
 import { khuGauss, apDung, moTaPhep, laBacThang, laBacThangRutGon, phanLoaiNghiem, type PhepBienDoi } from '../lib/khu-gauss';
@@ -39,6 +39,7 @@ export default function KhuGauss({ maTran, soCotHeSo, rutGon = false, tieuDe }: 
   const [hi, setHi] = useState(1);
   const [hj, setHj] = useState(0);
   const [hk, setHk] = useState('-1');
+  const oK = useRef<HTMLInputElement>(null);
   const [loi, setLoi] = useState('');
 
   const N = r.buoc.length;
@@ -143,9 +144,10 @@ export default function KhuGauss({ maTran, soCotHeSo, rutGon = false, tieuDe }: 
               {loai !== 'doi-cho' && (
                 <label>
                   <span>Hệ số k</span>
-                  <input aria-label="Hệ số k" value={hk} size={6} onInput={(e) => setHk((e.target as HTMLInputElement).value)} />
+                  <input ref={oK} aria-label="Hệ số k" value={hk} size={6} onInput={(e) => setHk((e.target as HTMLInputElement).value)} />
                 </label>
               )}
+              {loai !== 'doi-cho' && <BanPhimKyHieu ky_hieu={BO_KY_HIEU.phanSo} o_nhap={oK} />}
               <div class="tt-buttons">
                 <button type="button" onClick={apDungTay}>
                   Áp dụng

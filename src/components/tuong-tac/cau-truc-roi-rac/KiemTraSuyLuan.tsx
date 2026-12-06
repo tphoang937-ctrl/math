@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'preact/hooks';
-import { Demo, Toggle } from '../core';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Toggle } from '../core';
 import { assignments, evaluate, format, parse, variables, type Expr } from './lib/logic';
 
 export interface KiemTraSuyLuanProps {
@@ -14,6 +14,8 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
   const [src, setSrc] = useState(tien_de.join('\n'));
   const [kl, setKl] = useState(ket_luan);
   const [chiHien, setChiHien] = useState(false);
+  const oTienDe = useRef<HTMLTextAreaElement>(null);
+  const oKetLuan = useRef<HTMLInputElement>(null);
 
   const res = useMemo(() => {
     try {
@@ -64,19 +66,20 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
         <>
           <label class="ctrr-input">
             <span>Tiền đề (mỗi dòng một tiền đề)</span>
-            <textarea rows={4} value={src} spellcheck={false} onInput={(e) => setSrc((e.target as HTMLTextAreaElement).value)} />
+            <textarea ref={oTienDe} rows={4} value={src} spellcheck={false} onInput={(e) => setSrc((e.target as HTMLTextAreaElement).value)} />
           </label>
           <div>
             <label class="ctrr-input">
               <span>Kết luận</span>
-              <input value={kl} spellcheck={false} autocomplete="off" onInput={(e) => setKl((e.target as HTMLInputElement).value)} />
+              <input ref={oKetLuan} value={kl} spellcheck={false} autocomplete="off" onInput={(e) => setKl((e.target as HTMLInputElement).value)} />
             </label>
             <Toggle label="Chỉ hiện các dòng mọi tiền đề cùng đúng" checked={chiHien} onChange={setChiHien} />
           </div>
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.logic} o_nhap={[oTienDe, oKetLuan]} nhan="Chèn ký hiệu vào ô đang chọn" nhac_go_tat />
         </>
       }
       readout={readout}
-      note="Gõ: ¬ hoặc !, ∧ hoặc &, ∨ hoặc |, → hoặc ->, ↔ hoặc <->. Suy luận đúng đắn khi không có dòng nào tiền đề đều đúng mà kết luận sai."
+      note="Suy luận đúng đắn khi không có dòng nào tiền đề đều đúng mà kết luận sai."
     >
       {'err' in res ? (
         <p class="tt-note">Sửa biểu thức để xem bảng.</p>

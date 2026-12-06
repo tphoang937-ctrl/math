@@ -1,12 +1,16 @@
 ---
-/** Chấm tự động đáp số. gia_tri: một biểu thức ("7", "1/2", "sqrt(2)") hoặc mảng nhiều đáp số đúng. */
-import AnswerCheck from './AnswerCheck';
+/**
+ * Chấm tự động đáp số. gia_tri: một biểu thức ("7", "1/2", "sqrt(2)") hoặc mảng nhiều đáp số đúng.
+ * ky_hieu: hàng nút dưới ô, "dap-so" (mặc định: / − √ π ^ ngoặc), "phan-so" (/ −) hoặc "khong".
+ */
+import AnswerCheck, { type KyHieuDapSo } from './AnswerCheck';
 interface Props {
   gia_tri: string | number | (string | number)[];
   sai_so?: number;
   don_vi?: string;
+  ky_hieu?: KyHieuDapSo;
 }
-const { gia_tri, sai_so, don_vi } = Astro.props;
+const { gia_tri, sai_so, don_vi, ky_hieu } = Astro.props;
 const values = (Array.isArray(gia_tri) ? gia_tri : [gia_tri]).map(String);
 ---
-<AnswerCheck client:visible values={values} tol={sai_so} unit={don_vi} />
+<AnswerCheck client:visible values={values} tol={sai_so} unit={don_vi} ky_hieu={ky_hieu} />

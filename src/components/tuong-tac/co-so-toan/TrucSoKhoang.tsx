@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, Tex } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Tex } from '../core';
 import { bu, docTap, giao, hieu, hop, texTap, vietTap, type TapSo } from './lib/khoang';
 import './co-so-toan.css';
 
@@ -67,6 +67,8 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
   const [p, setP] = useState<PhepKhoang>(phep);
   const idA = useId();
   const idB = useId();
+  const oA = useRef<HTMLInputElement>(null);
+  const oB = useRef<HTMLInputElement>(null);
   const ra = useMemo(() => thu(sa), [sa]);
   const rb = useMemo(() => thu(sb), [sb]);
   const ph = PHEP.find((x) => x.id === p)!;
@@ -77,13 +79,14 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
       <div class="cst-hang">
         <div class="cst-nhap">
           <label for={idA}>Tập A</label>
-          <input id={idA} type="text" spellcheck={false} autocomplete="off" value={sa} onInput={(e) => setSa((e.target as HTMLInputElement).value)} />
+          <input ref={oA} id={idA} type="text" spellcheck={false} autocomplete="off" value={sa} onInput={(e) => setSa((e.target as HTMLInputElement).value)} />
         </div>
         <div class="cst-nhap">
           <label for={idB}>Tập B</label>
-          <input id={idB} type="text" spellcheck={false} autocomplete="off" value={sb} onInput={(e) => setSb((e.target as HTMLInputElement).value)} />
+          <input ref={oB} id={idB} type="text" spellcheck={false} autocomplete="off" value={sb} onInput={(e) => setSb((e.target as HTMLInputElement).value)} />
         </div>
       </div>
+      <BanPhimKyHieu ky_hieu={BO_KY_HIEU.khoang} o_nhap={[oA, oB]} nhan="Chèn ký hiệu vào ô đang chọn" />
       <div class="cst-goi-y" role="group" aria-label="Phép toán">
         {PHEP.map((x) => (
           <button type="button" key={x.id} class="cst-nut" aria-pressed={x.id === p} onClick={() => setP(x.id)}>
@@ -154,7 +157,7 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
           </p>
         </>
       }
-      note="Gõ bất phương trình theo x (x^2 - 7*x < 0, |x - 1| >= 2, dùng * cho phép nhân) hoặc tập viết bằng khoảng ([−3, 0] ∪ (2, +∞), {1}, R). Chấm đặc: đầu mút thuộc tập; chấm rỗng: không thuộc."
+      note="Nhập bất phương trình theo x (x^2 - 7*x < 0, |x - 1| >= 2, dùng * cho phép nhân) hoặc tập viết bằng khoảng ([−3, 0] ∪ (2, +∞), {1}, R). Chấm đặc: đầu mút thuộc tập; chấm rỗng: không thuộc."
     >
       <div class="cst-cuon">
         <svg class="cst-truc-so" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`A = ${vietTap(A)}, B = ${vietTap(B)}, ${ph.nhan} = ${vietTap(K)}`}>

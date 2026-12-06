@@ -1,5 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, NumberInput, Select } from '../core';
+import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, NumberInput, Select } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, lopTuongDuong, tuQuyTac } from './lib/quan-he';
 import { range } from './lib/luong-tu';
 import './co-so-toan.css';
@@ -26,6 +26,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
   const [src, setSrc] = useState(bieu_thuc);
   const [chon, setChon] = useState<number | null>(null);
   const inputId = useId();
+  const oNhap = useRef<HTMLInputElement>(null);
   const X = useMemo(() => range(tu, Math.min(den, tu + 39)), [tu, den]);
 
   const r = useMemo((): { f?: (a: number, b: number) => boolean; loi?: string } => {
@@ -54,8 +55,9 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
       {qt === 'tu-nhap' && (
         <div class="cst-nhap">
           <label for={inputId}>a R b khi</label>
-          <input id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
-          <p class="tt-note">Dùng a, b; mod(x, m) là số dư; so sánh == != &lt; &lt;=; và &amp;&amp;, hoặc ||.</p>
+          <input ref={oNhap} id={inputId} type="text" spellcheck={false} value={src} onInput={(e) => setSrc((e.target as HTMLInputElement).value)} />
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.dieuKien} o_nhap={oNhap} />
+          <p class="tt-note">Dùng a, b; viết phép nhân bằng *; mod(x, m) là số dư.</p>
         </div>
       )}
     </>
