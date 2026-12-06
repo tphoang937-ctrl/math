@@ -1,0 +1,527 @@
+---
+mo_ta: Hàm cận trên F(x) = ∫ₐˣ f(t) dt có đạo hàm bằng f, nên tích phân xác định tính được bằng một nguyên hàm bất kỳ (công thức Newton–Leibniz). Kèm đổi biến, từng phần cho tích phân xác định và đạo hàm của tích phân có cận là hàm.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 2, §1 mục 1.13 Các định lý: Định lý 2.1.20–2.1.24 (tr. 47–51)"
+cap_nhat: 2026-12-06
+---
+
+import HamTichLuy from '../../../../components/tuong-tac/giai-tich-1/HamTichLuy.astro';
+
+## Trực giác
+
+Hai bài trước dường như nói về hai chuyện khác nhau: **nguyên hàm** (phép ngược của đạo hàm) và **tích phân xác định** (giới hạn của tổng diện tích). Định lý cơ bản của giải tích nói rằng đó là một.
+
+Cố định cận dưới $a$ và cho cận trên $x$ chạy. Diện tích có dấu $F(x) = \int_a^x f(t)\,dt$ là một hàm của $x$. Khi $x$ tăng thêm một chút $h$, diện tích tăng thêm một dải hẹp gần như hình chữ nhật, cao $f(x)$, rộng $h$:
+
+$$
+F(x + h) - F(x) \approx f(x)\,h \qquad\Longrightarrow\qquad \frac{F(x + h) - F(x)}{h} \approx f(x) .
+$$
+
+Cho $h \to 0$: $F'(x) = f(x)$. Diện tích tích luỹ lớn lên với tốc độ đúng bằng chiều cao của đồ thị. Vậy $F$ là một nguyên hàm của $f$, và để tính $\int_a^b f$ chỉ cần **một** nguyên hàm $G$ bất kỳ: $\int_a^b f = G(b) - G(a)$. Một giới hạn của tổng Riemann (khó) được thay bằng việc tìm nguyên hàm (bài trước).
+
+Trong xác suất, đây chính là quan hệ giữa hàm mật độ $f$ và hàm phân phối $F(x) = P(X \le x) = \int_{-\infty}^x f(t)\,dt$: $F' = f$, và $P(a < X \le b) = F(b) - F(a)$.
+
+## Minh hoạ tương tác
+
+Kéo "Cận trên x": đồ thị trên tô diện tích có dấu từ $a$ tới $x$, đồ thị dưới là $F(x)$ cùng tiếp tuyến tại $x$. Quan sát: $F$ tăng khi $f > 0$, giảm khi $f < 0$, đạt cực trị đúng tại chỗ $f$ đổi dấu; hệ số góc tiếp tuyến của $F$ luôn bằng $f(x)$. Giảm "Bước h" để thấy thương $(F(x + h) - F(x))/h$ tiến về $f(x)$. Chọn "mật độ chuẩn": $F$ là hàm phân phối chuẩn, $F(1{,}96) \approx 0{,}975$.
+
+<HamTichLuy preset="sin" />
+
+## Định nghĩa
+
+### Hàm cận trên và định lý cơ bản
+
+<DinhNghia tieu_de="hàm cận trên (tích phân với cận trên biến thiên)">
+
+Cho $f$ khả tích trên $[a; b]$. Hàm
+
+$$
+F(x) = \int_a^x f(t)\,dt, \qquad x \in [a; b]
+$$
+
+gọi là **hàm cận trên** (hay hàm tích luỹ) của $f$. (Theo cộng tính, $f$ khả tích trên mọi $[a; x]$ nên $F$ xác định.)
+
+</DinhNghia>
+
+<DinhLy tieu_de="định lý cơ bản của giải tích, phần 1">
+
+Cho $f$ khả tích trên $[a; b]$ và $F(x) = \int_a^x f(t)\,dt$. Khi đó:
+
+1. $F$ liên tục trên $[a; b]$;
+2. nếu $f$ liên tục tại $x_0 \in [a; b]$ thì $F$ khả vi tại $x_0$ và $F'(x_0) = f(x_0)$ (đạo hàm một phía nếu $x_0$ là đầu mút).
+
+Đặc biệt, nếu $f$ liên tục trên $[a; b]$ thì $F$ là một nguyên hàm của $f$ trên $[a; b]$.
+
+</DinhLy>
+
+**Chứng minh.** (1) $f$ bị chặn: $|f| \le K$. Với $x, y \in [a; b]$, theo cộng tính và tính chất trị tuyệt đối,
+
+$$
+|F(y) - F(x)| = \left|\int_x^y f(t)\,dt\right| \le K\,|y - x| ,
+$$
+
+nên $F(y) \to F(x)$ khi $y \to x$.
+
+(2) Với $h \ne 0$ sao cho $x_0 + h \in [a; b]$:
+
+$$
+\frac{F(x_0 + h) - F(x_0)}{h} - f(x_0) = \frac1h\int_{x_0}^{x_0 + h}\big(f(t) - f(x_0)\big)\,dt .
+$$
+
+Cho $\varepsilon > 0$. Vì $f$ liên tục tại $x_0$, có $\delta > 0$ sao cho $|t - x_0| < \delta \Rightarrow |f(t) - f(x_0)| < \varepsilon$. Khi $0 < |h| < \delta$, mọi $t$ giữa $x_0$ và $x_0 + h$ thoả $|t - x_0| < \delta$, nên vế phải có trị tuyệt đối không quá $\frac{1}{|h|}\cdot\varepsilon|h| = \varepsilon$. Vậy thương sai phân tiến về $f(x_0)$. $\square$
+
+<HeQua tieu_de="hàm liên tục có nguyên hàm">
+
+Mọi hàm liên tục trên một khoảng $I$ đều có nguyên hàm trên $I$: chọn $a \in I$ tuỳ ý, $F(x) = \int_a^x f(t)\,dt$ là một nguyên hàm (với $x < a$ hiểu theo quy ước về cận).
+
+</HeQua>
+
+Đây là định lý tồn tại đã hứa ở bài <LienKetBai id="giai-tich-1/tich-phan/nguyen-ham">Nguyên hàm và tích phân bất định</LienKetBai>. Nó cũng cho cách **định nghĩa** những hàm mới không sơ cấp, như $\int_0^x e^{-t^2}\,dt$ hay $\ln x = \int_1^x \frac{dt}{t}$.
+
+<DinhLy tieu_de="định lý cơ bản của giải tích, phần 2: công thức Newton–Leibniz">
+
+Cho $f$ khả tích trên $[a; b]$ và $G$ liên tục trên $[a; b]$, khả vi trên $(a; b)$ với $G'(x) = f(x)$ tại mọi $x \in (a; b)$. Khi đó
+
+$$
+\int_a^b f(x)\,dx = G(b) - G(a) =: G(x)\Big|_a^b .
+$$
+
+Đặc biệt, điều này đúng khi $f$ liên tục trên $[a; b]$ và $G$ là một nguyên hàm bất kỳ của $f$.
+
+</DinhLy>
+
+**Chứng minh.** Lấy phân hoạch bất kỳ $P: a = x_0 < \dots < x_n = b$. Trên mỗi $[x_{i-1}; x_i]$, áp dụng định lý Lagrange cho $G$: có $\xi_i \in (x_{i-1}; x_i)$ với $G(x_i) - G(x_{i-1}) = G'(\xi_i)\Delta x_i = f(\xi_i)\Delta x_i$. Cộng lại, tổng lồng nhau cho
+
+$$
+G(b) - G(a) = \sum_{i=1}^n f(\xi_i)\,\Delta x_i ,
+$$
+
+một tổng Riemann, nên $L(f, P) \le G(b) - G(a) \le U(f, P)$ với **mọi** $P$. Suy ra $\sup_P L \le G(b) - G(a) \le \inf_P U$; vì $f$ khả tích, hai đầu bằng nhau và bằng $\int_a^b f$. $\square$
+
+Cách chứng minh này cho thấy vì sao công thức đúng: định lý giá trị trung bình chọn sẵn "điểm đại diện hoàn hảo" trên mỗi đoạn con, khiến tổng Riemann đúng **chính xác** bằng $G(b) - G(a)$.
+
+<DinhLy tieu_de="đạo hàm của tích phân có cận là hàm">
+
+Cho $f$ liên tục trên khoảng $J$, $u$ và $v$ khả vi trên khoảng $I$ với giá trị trong $J$. Khi đó
+
+$$
+\frac{d}{dx}\int_{u(x)}^{v(x)} f(t)\,dt = f\big(v(x)\big)\,v'(x) - f\big(u(x)\big)\,u'(x) .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Chọn $c \in J$ và đặt $\Phi(y) = \int_c^y f(t)\,dt$, có $\Phi' = f$ (phần 1). Khi đó $\int_{u(x)}^{v(x)} f = \Phi(v(x)) - \Phi(u(x))$; lấy đạo hàm theo quy tắc hàm hợp. $\square$
+
+### Đổi biến và từng phần cho tích phân xác định
+
+<DinhLy tieu_de="đổi biến trong tích phân xác định">
+
+Cho $u$ có đạo hàm liên tục trên $[\alpha; \beta]$, và $f$ liên tục trên một khoảng chứa $u([\alpha; \beta])$. Khi đó
+
+$$
+\int_\alpha^\beta f\big(u(t)\big)\,u'(t)\,dt = \int_{u(\alpha)}^{u(\beta)} f(x)\,dx .
+$$
+
+</DinhLy>
+
+**Chứng minh.** Gọi $\Phi$ là một nguyên hàm của $f$ (tồn tại vì $f$ liên tục). Theo quy tắc hàm hợp, $\Phi(u(t))$ là nguyên hàm của $f(u(t))u'(t)$, hàm liên tục trên $[\alpha; \beta]$. Áp dụng Newton–Leibniz cho cả hai vế: vế trái bằng $\Phi(u(\beta)) - \Phi(u(\alpha))$, vế phải cũng vậy. $\square$
+
+Hai điểm khác với tích phân bất định: **đổi cận cùng lúc với đổi biến**, nên không phải trả về biến cũ; và **không cần $u$ đơn điệu** (nhưng khi đặt $x = \varphi(t)$ theo chiều ngược lại, cần chọn $[\alpha; \beta]$ sao cho $\varphi$ chạy đúng từ $a$ tới $b$ và $f$ liên tục trên toàn bộ tập giá trị của $\varphi$).
+
+<DinhLy tieu_de="từng phần trong tích phân xác định">
+
+Cho $u, v$ có đạo hàm liên tục trên $[a; b]$. Khi đó
+
+$$
+\int_a^b u(x)\,v'(x)\,dx = u(x)v(x)\Big|_a^b - \int_a^b u'(x)\,v(x)\,dx .
+$$
+
+</DinhLy>
+
+**Chứng minh.** $(uv)' = u'v + uv'$ liên tục, nên theo Newton–Leibniz $\int_a^b (u'v + uv') = u(b)v(b) - u(a)v(a)$; tách tích phân theo tính tuyến tính. $\square$
+
+<TinhChat tieu_de="hàm chẵn, hàm lẻ, hàm tuần hoàn">
+
+Cho $f$ liên tục.
+
+1. Nếu $f$ lẻ trên $[-a; a]$ thì $\int_{-a}^a f(x)\,dx = 0$.
+2. Nếu $f$ chẵn trên $[-a; a]$ thì $\int_{-a}^a f(x)\,dx = 2\int_0^a f(x)\,dx$.
+3. Nếu $f$ tuần hoàn chu kỳ $T$ trên $\mathbb{R}$ thì $\int_c^{c + T} f(x)\,dx = \int_0^T f(x)\,dx$ với mọi $c$.
+
+</TinhChat>
+
+**Chứng minh (1), (2).** Tách $\int_{-a}^a = \int_{-a}^0 + \int_0^a$ và đổi biến $x = -t$ trong tích phân đầu: $\int_{-a}^0 f(x)\,dx = \int_0^a f(-t)\,dt$, bằng $-\int_0^a f$ nếu $f$ lẻ và $\int_0^a f$ nếu $f$ chẵn. (3) Đặt $\Psi(c) = \int_c^{c+T} f$; theo định lý đạo hàm cận hàm, $\Psi'(c) = f(c + T) - f(c) = 0$, nên $\Psi$ là hằng số, bằng $\Psi(0)$. $\square$
+
+## Ví dụ
+
+<ViDu tieu_de="Newton–Leibniz thay cho tổng Riemann">
+
+$$
+\int_0^1 x^2\,dx = \frac{x^3}{3}\Big|_0^1 = \frac13, \qquad \int_0^\pi\sin x\,dx = -\cos x\Big|_0^\pi = 1 - (-1) = 2, \qquad \int_1^e\frac{dx}{x} = \ln x\Big|_1^e = 1 .
+$$
+
+Kết quả đầu đã được tính ở bài trước bằng giới hạn của tổng Riemann với công thức $\sum i^2$; ở đây chỉ cần một nguyên hàm. Kết quả thứ hai là giá trị đúng nằm giữa hai tổng Darboux $0{,}907$ và $2{,}861$ của bài trước.
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm của hàm cận trên và một giới hạn">
+
+(a) Tính $\dfrac{d}{dx}\displaystyle\int_0^{x^2} e^{-t^2}\,dt$. (b) Tính $\displaystyle\lim_{x\to0}\frac{1}{x^3}\int_0^x\sin(t^2)\,dt$.
+
+**Lời giải.** (a) Với $u(x) = 0$, $v(x) = x^2$: đạo hàm bằng $e^{-(x^2)^2}\cdot 2x = 2xe^{-x^4}$. Không cần (và không thể) tìm nguyên hàm sơ cấp của $e^{-t^2}$.
+
+(b) Tử $\int_0^x\sin(t^2)\,dt \to 0$ (hàm cận trên liên tục, bằng $0$ tại $0$) và mẫu $x^3 \to 0$: dạng $\frac00$. Tử khả vi với đạo hàm $\sin(x^2)$, nên theo L'Hôpital:
+
+$$
+\lim_{x\to0}\frac{\sin(x^2)}{3x^2} = \frac13 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="đổi biến: không phải trả về biến cũ">
+
+Tính $\displaystyle\int_0^1\sqrt{1 - x^2}\,dx$ và $\displaystyle\int_0^{\pi/2}\sin x\cos^2 x\,dx$.
+
+**Lời giải.** (1) Đặt $x = \sin t$, $t \in \left[0; \frac\pi2\right]$: $t = 0 \mapsto x = 0$, $t = \frac\pi2 \mapsto x = 1$, $dx = \cos t\,dt$, $\sqrt{1 - \sin^2 t} = \cos t$ (vì $\cos t \ge 0$):
+
+$$
+\int_0^1\sqrt{1 - x^2}\,dx = \int_0^{\pi/2}\cos^2 t\,dt = \left(\frac t2 + \frac{\sin 2t}{4}\right)\Big|_0^{\pi/2} = \frac\pi4 ,
+$$
+
+đúng diện tích một phần tư hình tròn đơn vị.
+
+(2) Đặt $u = \cos x$, $du = -\sin x\,dx$; $x = 0 \mapsto u = 1$, $x = \frac\pi2 \mapsto u = 0$:
+
+$$
+\int_0^{\pi/2}\sin x\cos^2 x\,dx = \int_1^0 -u^2\,du = \int_0^1 u^2\,du = \frac13 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="từng phần với cận">
+
+Tính $\displaystyle\int_0^1 xe^x\,dx$ và $\displaystyle\int_1^e\ln x\,dx$.
+
+**Lời giải.** (1) $u = x$, $dv = e^x dx$: $\int_0^1 xe^x\,dx = xe^x\Big|_0^1 - \int_0^1 e^x\,dx = e - (e - 1) = 1$.
+
+(2) $u = \ln x$, $dv = dx$: $\int_1^e\ln x\,dx = x\ln x\Big|_1^e - \int_1^e x\cdot\frac1x\,dx = e - (e - 1) = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="dùng tính lẻ và tách cận theo dấu">
+
+Tính $\displaystyle\int_{-1}^{1}x^3\cos x\,dx$ và $\displaystyle\int_0^2|x - 1|\,dx$.
+
+**Lời giải.** (1) $f(x) = x^3\cos x$ liên tục và lẻ ($f(-x) = -x^3\cos x$), nên tích phân bằng $0$ mà không cần tìm nguyên hàm.
+
+(2) $|x - 1| = 1 - x$ trên $[0; 1]$, $= x - 1$ trên $[1; 2]$. Theo cộng tính:
+
+$$
+\int_0^2|x - 1|\,dx = \left(x - \frac{x^2}{2}\right)\Big|_0^1 + \left(\frac{x^2}{2} - x\right)\Big|_1^2 = \frac12 + \frac12 = 1 .
+$$
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\displaystyle\int_0^2(3x^2 - 2x + 1)\,dx$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Một nguyên hàm là $G(x) = x^3 - x^2 + x$.
+
+**Bước 2.** $G(2) - G(0) = (8 - 4 + 2) - 0 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\displaystyle\int_0^{\pi/2}\cos x\,dx$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Nguyên hàm của $\cos x$ là $\sin x$.
+
+**Bước 2.** $\sin\frac\pi2 - \sin 0 = 1 - 0 = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $F(x) = \displaystyle\int_1^x\sqrt{1 + t^3}\,dt$. Tính $F'(2)$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $f(t) = \sqrt{1 + t^3}$ liên tục trên $[1; +\infty)$, nên theo định lý cơ bản phần 1, $F'(x) = \sqrt{1 + x^3}$.
+
+**Bước 2.** $F'(2) = \sqrt{1 + 8} = 3$. (Không cần tìm nguyên hàm của $\sqrt{1 + t^3}$, vốn không sơ cấp.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\displaystyle\int_0^1 e^{2x}\,dx$.
+
+<DapSo gia_tri="(e^2-1)/2" />
+
+<LoiGiai>
+
+**Bước 1.** Nguyên hàm của $e^{2x}$ là $\frac12e^{2x}$ (hệ quả cho hàm của $ax + b$).
+
+**Bước 2.** $\dfrac12e^{2x}\Big|_0^1 = \dfrac{e^2 - 1}{2} \approx 3{,}1945$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Tính $\displaystyle\int_0^3|x - 1|\,dx$.
+
+<DapSo gia_tri="5/2" />
+
+<LoiGiai>
+
+**Bước 1.** Tách tại điểm đổi dấu $x = 1$: $\int_0^3|x - 1|\,dx = \int_0^1(1 - x)\,dx + \int_1^3(x - 1)\,dx$.
+
+**Bước 2.** $\int_0^1(1 - x)\,dx = \left(x - \frac{x^2}{2}\right)\Big|_0^1 = \frac12$; $\int_1^3(x - 1)\,dx = \left(\frac{x^2}{2} - x\right)\Big|_1^3 = \frac32 - \left(-\frac12\right) = 2$.
+
+**Bước 3.** Tổng: $\frac12 + 2 = \frac52$. (Kiểm tra hình học: hai tam giác vuông cân cạnh $1$ và $2$, diện tích $\frac12 + 2$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Với $G(x) = \displaystyle\int_x^{x^2}\sin t\,dt$, $G'(x)$ bằng:
+
+<TracNghiem lua_chon={["sin(x²) − sin x", "2x sin(x²) − sin x", "2x sin(x²) + sin x", "cos x − 2x cos(x²)"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Áp dụng định lý đạo hàm của tích phân có cận là hàm với $u(x) = x$, $v(x) = x^2$, $f = \sin$.
+
+**Bước 2.** $G'(x) = \sin(x^2)\cdot 2x - \sin x\cdot 1 = 2x\sin(x^2) - \sin x$.
+
+**Kiểm tra.** $G(x) = -\cos(x^2) + \cos x$, nên $G'(x) = 2x\sin(x^2) - \sin x$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\displaystyle\int_0^{\pi/2}x\sin x\,dx$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Từng phần với $u = x$, $dv = \sin x\,dx$: $du = dx$, $v = -\cos x$.
+
+**Bước 2.** $\displaystyle\int_0^{\pi/2}x\sin x\,dx = -x\cos x\Big|_0^{\pi/2} + \int_0^{\pi/2}\cos x\,dx = 0 + \sin x\Big|_0^{\pi/2} = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tính $\displaystyle\int_1^e\ln^2 x\,dx$.
+
+<DapSo gia_tri="e - 2" />
+
+<LoiGiai>
+
+**Bước 1.** Từng phần, $u = \ln^2 x$, $dv = dx$: $du = \frac{2\ln x}{x}dx$, $v = x$.
+
+$$
+\int_1^e\ln^2 x\,dx = x\ln^2 x\Big|_1^e - 2\int_1^e\ln x\,dx .
+$$
+
+**Bước 2.** $x\ln^2 x\Big|_1^e = e$; theo ví dụ 4, $\int_1^e\ln x\,dx = 1$.
+
+**Bước 3.** Kết quả $e - 2 \approx 0{,}718$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Tính $\displaystyle\int_0^1\frac{x\,dx}{(1 + x^2)^2}$.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1.** Đặt $u = 1 + x^2$, $du = 2x\,dx$; $x = 0 \mapsto u = 1$, $x = 1 \mapsto u = 2$.
+
+**Bước 2.** $\displaystyle\int_0^1\frac{x\,dx}{(1 + x^2)^2} = \frac12\int_1^2 u^{-2}\,du = \frac12\left(-\frac1u\right)\Big|_1^2 = \frac12\left(-\frac12 + 1\right) = \frac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Tính $\displaystyle\lim_{x\to0}\frac{1}{x^3}\int_0^x\left(e^{t^2} - 1\right)dt$.
+
+<DapSo gia_tri="1/3" />
+
+<LoiGiai>
+
+**Bước 1.** Tử và mẫu cùng $\to 0$. Tử khả vi với đạo hàm $e^{x^2} - 1$ (định lý cơ bản phần 1), mẫu có đạo hàm $3x^2$.
+
+**Bước 2.** Theo L'Hôpital: $\displaystyle\lim_{x\to0}\frac{e^{x^2} - 1}{3x^2}$.
+
+**Bước 3.** Vì $e^{x^2} - 1 \sim x^2$ khi $x \to 0$, giới hạn bằng $\frac13$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung">
+
+Biến ngẫu nhiên $X$ có hàm mật độ $f(x) = cx^2$ với $0 \le x \le 2$ và $f(x) = 0$ ở ngoài. Tìm $c$ (từ điều kiện tổng xác suất bằng $1$), rồi tính $P(X \le 1) = \displaystyle\int_0^1 f(x)\,dx$.
+
+<DapSo gia_tri="1/8" />
+
+<LoiGiai>
+
+**Bước 1.** $\displaystyle\int_0^2 cx^2\,dx = c\cdot\frac{x^3}{3}\Big|_0^2 = \frac{8c}{3} = 1$, nên $c = \frac38$.
+
+**Bước 2.** $P(X \le 1) = \displaystyle\int_0^1\frac38x^2\,dx = \frac38\cdot\frac13 = \frac18$.
+
+**Nhận xét.** Hàm phân phối là $F(x) = \int_0^x\frac38t^2\,dt = \frac{x^3}{8}$ trên $[0; 2]$, và đúng là $F' = f$, $F(1) = \frac18$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Cho $f$ liên tục trên $[0; a]$. Chứng minh $\displaystyle\int_0^a f(x)\,dx = \int_0^a f(a - x)\,dx$. Áp dụng tính $\displaystyle I = \int_0^{\pi/2}\frac{\sin^n x}{\sin^n x + \cos^n x}\,dx$ ($n \ge 1$).
+
+<DapSo gia_tri="pi/4" />
+
+<LoiGiai>
+
+**Bước 1.** Đổi biến $t = a - x$, $dt = -dx$; $x = 0 \mapsto t = a$, $x = a \mapsto t = 0$:
+
+$$
+\int_0^a f(a - x)\,dx = \int_a^0 f(t)\,(-dt) = \int_0^a f(t)\,dt .
+$$
+
+**Bước 2.** Áp dụng với $a = \frac\pi2$: vì $\sin\left(\frac\pi2 - x\right) = \cos x$, $\cos\left(\frac\pi2 - x\right) = \sin x$,
+
+$$
+I = \int_0^{\pi/2}\frac{\cos^n x}{\cos^n x + \sin^n x}\,dx .
+$$
+
+**Bước 3.** Cộng hai biểu diễn của $I$: $2I = \displaystyle\int_0^{\pi/2}\frac{\sin^n x + \cos^n x}{\sin^n x + \cos^n x}\,dx = \frac\pi2$, nên $I = \frac\pi4$ với mọi $n$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Tính $\displaystyle I = \int_0^\pi\frac{x\sin x}{1 + \cos^2 x}\,dx$.
+
+<DapSo gia_tri="pi^2/4" />
+
+<LoiGiai>
+
+**Bước 1.** Đổi biến $x = \pi - t$ (như bài trước với $a = \pi$): $\sin(\pi - t) = \sin t$, $\cos^2(\pi - t) = \cos^2 t$, nên
+
+$$
+I = \int_0^\pi\frac{(\pi - t)\sin t}{1 + \cos^2 t}\,dt = \pi\int_0^\pi\frac{\sin t\,dt}{1 + \cos^2 t} - I .
+$$
+
+**Bước 2.** Tính $\int_0^\pi\frac{\sin t\,dt}{1 + \cos^2 t}$: đặt $u = \cos t$, $du = -\sin t\,dt$, $t = 0 \mapsto 1$, $t = \pi \mapsto -1$: bằng $\int_{-1}^1\frac{du}{1 + u^2} = \arctan u\Big|_{-1}^1 = \frac\pi2$.
+
+**Bước 3.** $2I = \pi\cdot\frac\pi2$, nên $I = \frac{\pi^2}{4} \approx 2{,}467$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-14" muc="van-dung-cao">
+
+Chứng minh $\displaystyle\lim_{n\to\infty}\int_0^1\frac{x^n}{1 + x}\,dx = 0$, rồi suy ra $\displaystyle\ln 2 = \lim_{n\to\infty}\left(1 - \frac12 + \frac13 - \dots + \frac{(-1)^{n-1}}{n}\right)$.
+
+<LoiGiai>
+
+**Bước 1 (kẹp).** Trên $[0; 1]$: $0 \le \dfrac{x^n}{1 + x} \le x^n$. Theo tính đơn điệu của tích phân,
+
+$$
+0 \le \int_0^1\frac{x^n}{1 + x}\,dx \le \int_0^1x^n\,dx = \frac{1}{n + 1} \to 0 .
+$$
+
+**Bước 2 (đẳng thức đại số).** Với $x \ne -1$: $\dfrac{1}{1 + x} = 1 - x + x^2 - \dots + (-1)^{n-1}x^{n-1} + \dfrac{(-1)^nx^n}{1 + x}$ (tổng cấp số nhân).
+
+**Bước 3 (lấy tích phân từ 0 tới 1).**
+
+$$
+\ln 2 = \int_0^1\frac{dx}{1 + x} = 1 - \frac12 + \frac13 - \dots + \frac{(-1)^{n-1}}{n} + (-1)^n\int_0^1\frac{x^n}{1 + x}\,dx .
+$$
+
+**Bước 4.** Số hạng cuối $\to 0$ theo bước 1, nên tổng riêng của chuỗi điều hoà đan dấu tiến về $\ln 2$. (Chương Chuỗi sẽ gặp lại kết quả này.)
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng Newton–Leibniz khi hàm không liên tục (không bị chặn) trên đoạn">
+
+$\displaystyle\int_{-1}^1\frac{dx}{x^2} = -\frac1x\Big|_{-1}^1 = -2$ là **sai**: hàm dưới dấu tích phân dương nên tích phân không thể âm. Lỗi ở chỗ $\frac{1}{x^2}$ không bị chặn tại $0 \in [-1; 1]$, nên không khả tích Riemann và $-\frac1x$ không phải nguyên hàm trên cả đoạn. Đây là tích phân suy rộng, và nó phân kỳ (bài Tích phân suy rộng).
+
+</SaiLam>
+
+<SaiLam tieu_de="đổi biến nhưng giữ nguyên cận">
+
+Với $u = 1 + x^2$, viết $\int_0^1\frac{x\,dx}{(1 + x^2)^2} = \frac12\int_0^1 u^{-2}\,du$ là sai: khi $x$ chạy từ $0$ tới $1$ thì $u$ chạy từ $1$ tới $2$. Đổi biến là phải đổi cận (hoặc trả về biến cũ rồi mới thay cận cũ).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên nhân đạo hàm của cận">
+
+$\dfrac{d}{dx}\displaystyle\int_0^{x^2}f(t)\,dt = f(x^2)\cdot 2x$, không phải $f(x^2)$, càng không phải $f(x)$. Cận là hàm thì áp dụng quy tắc hàm hợp.
+
+</SaiLam>
+
+<SaiLam tieu_de="tự ý đảo cận để cận dưới nhỏ hơn">
+
+Khi đổi biến $u = \cos x$ trên $\left[0; \frac\pi2\right]$, cận mới là từ $1$ xuống $0$. Có thể đảo thành $\int_0^1$ nhưng **phải đổi dấu**: $\int_1^0 g = -\int_0^1 g$. Đảo cận mà quên đổi dấu là lỗi dấu phổ biến nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="tích phân của trị tuyệt đối bằng trị tuyệt đối của tích phân">
+
+$\int_0^2|x - 1|\,dx = 1$ nhưng $\left|\int_0^2(x - 1)\,dx\right| = 0$. Với $|f|$, phải tách đoạn tại các điểm $f$ đổi dấu.
+
+</SaiLam>
