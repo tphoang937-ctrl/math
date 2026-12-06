@@ -1,0 +1,458 @@
+---
+mo_ta: Không gian Banach là không gian định chuẩn đầy đủ, nơi mọi dãy Cauchy có giới hạn. Rⁿ, C[a, b] với chuẩn sup, ℓ¹, ℓ∞ là Banach; C[a, b] với chuẩn tích phân thì không. Không gian con đóng, chuỗi hội tụ tuyệt đối và tiêu chuẩn Banach, liên hệ với sự hội tụ của thuật toán lặp.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-ham-kreyszig
+    vi_tri: "Chương 1, mục 1.4–1.6 (dãy Cauchy, ví dụ không gian đầy đủ, hoàn thiện); Chương 2, mục 2.2–2.4 (không gian Banach, không gian con, hữu hạn chiều)"
+cap_nhat: 2026-12-06
+---
+
+import DayCauchyTichPhan from '../../../../components/tuong-tac/giai-tich-ham/DayCauchyTichPhan.astro';
+
+## Trực giác
+
+Phương pháp Newton tính $\sqrt2$ cho dãy $1;\ 1{,}5;\ 1{,}4167;\ 1{,}41421\ldots$ Các số hạng **càng lúc càng sát nhau**, nên ta tin dãy "đang tiến tới đâu đó". Nhưng nếu chỉ được dùng số hữu tỉ thì đích đến $\sqrt2$ không tồn tại: dãy co lại mà không có giới hạn. Tập số thực được xây dựng chính là để lấp những "lỗ thủng" như vậy.
+
+Hầu hết thuật toán trong học máy là **thuật toán lặp**: gradient descent, lặp điểm bất động, thuật toán EM, lặp giá trị trong học tăng cường. Chứng minh chúng hội tụ thường gồm hai bước: (1) chỉ ra các bước lặp sát nhau dần (dãy Cauchy), (2) suy ra có giới hạn **trong cùng không gian**. Bước (2) cần không gian không có lỗ thủng: **đầy đủ**. Không gian định chuẩn đầy đủ gọi là không gian **Banach**.
+
+Khi phần tử là hàm số, lỗ thủng xuất hiện rất tự nhiên. Các hàm liên tục dốc dần quanh $t = \frac12$ (minh hoạ dưới đây) có diện tích chênh lệch nhỏ dần, nhưng "đích đến" là một hàm bậc thang, không liên tục. Với chuẩn tích phân, $C[0, 1]$ có lỗ thủng; với chuẩn sup thì không. Tính đầy đủ phụ thuộc vào **chuẩn**, không chỉ vào tập hợp.
+
+### Nhắc lại cần dùng
+
+Từ <LienKetBai id="giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan" />: chuẩn, metric $d(x, y) = \|x - y\|$, chuẩn tương đương, mọi chuẩn trên không gian hữu hạn chiều tương đương. Từ không gian metric (<LienKetBai id="giai-tich-thuc/khong-gian-metric/day-du-compact" />): dãy $(x_n)$ là **dãy Cauchy** nếu với mọi $\varepsilon > 0$ có $N$ sao cho $d(x_n, x_m) < \varepsilon$ khi $m, n \ge N$; không gian **đầy đủ** nếu mọi dãy Cauchy hội tụ. Từ Giải tích 1 (<LienKetBai id="giai-tich-1/day-so/tieu-chuan-hoi-tu" />): $\mathbb{R}$ đầy đủ (tiêu chuẩn Cauchy).
+
+## Minh hoạ tương tác
+
+Kéo **n** và **m** cùng lớn dần: diện tích phần tô giữa $f_n$ và $f_m$ (khoảng cách theo chuẩn tích phân) tiến về 0. Giữ $n = 20$ rồi kéo $m$ lên 200: khoảng cách sup không nhỏ đi mà tiến về $\frac12$. Bật **hàm bậc thang** để thấy "giới hạn" mà dãy nhắm tới không phải hàm liên tục.
+
+<DayCauchyTichPhan n={3} m={10} />
+
+## Định nghĩa
+
+### Dãy Cauchy và không gian Banach
+
+<DinhNghia tieu_de="dãy Cauchy, không gian Banach">
+
+Trong không gian định chuẩn $X$, dãy $(x_n)$ là **dãy Cauchy** nếu
+
+$$
+\forall \varepsilon > 0\ \ \exists N:\quad \|x_n - x_m\| < \varepsilon \quad \text{với mọi } m, n \ge N.
+$$
+
+$X$ là **không gian Banach** nếu mọi dãy Cauchy trong $X$ hội tụ (theo chuẩn) tới một phần tử **của $X$**.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của dãy Cauchy">
+
+1. Mọi dãy hội tụ là dãy Cauchy.
+2. Mọi dãy Cauchy bị chặn.
+3. Một dãy Cauchy có dãy con hội tụ về $x$ thì cả dãy hội tụ về $x$.
+
+</TinhChat>
+
+**Chứng minh.** (1) Nếu $x_n \to x$ thì $\|x_n - x_m\| \le \|x_n - x\| + \|x - x_m\|$, nhỏ hơn $\varepsilon$ khi $m, n$ đủ lớn.
+
+(2) Với $\varepsilon = 1$ có $N$ để $\|x_n - x_N\| < 1$ khi $n \ge N$, nên $\|x_n\| \le \max\{\|x_1\|, \ldots, \|x_{N-1}\|, \|x_N\| + 1\}$ với mọi $n$.
+
+(3) Cho $\varepsilon > 0$, chọn $N$ theo định nghĩa Cauchy với $\frac\varepsilon2$ và chọn $n_k \ge N$ với $\|x_{n_k} - x\| < \frac\varepsilon2$. Khi $n \ge N$: $\|x_n - x\| \le \|x_n - x_{n_k}\| + \|x_{n_k} - x\| < \varepsilon$. $\blacksquare$
+
+Chiều ngược của (1) là nội dung của định nghĩa Banach: "Cauchy thì hội tụ" là tính chất của **không gian**, không phải của dãy.
+
+### Các không gian Banach cơ bản
+
+<DinhLy tieu_de="không gian hữu hạn chiều">
+
+Mọi không gian định chuẩn hữu hạn chiều (thực hoặc phức) là không gian Banach. Đặc biệt $\mathbb{R}^n$ với chuẩn $\|\cdot\|_p$ bất kỳ là Banach.
+
+</DinhLy>
+
+**Chứng minh.** Chọn cơ sở $e_1, \ldots, e_n$ và chuẩn toạ độ $\|x\|_* = \sum |\xi_i|$ với $x = \sum \xi_i e_i$. Theo bài trước, chuẩn đã cho tương đương với $\|\cdot\|_*$: có $c > 0$ để $c\|x\|_* \le \|x\|$. Lấy $(x^{(k)})$ Cauchy theo $\|\cdot\|$, toạ độ $\xi^{(k)}_i$. Khi đó
+
+$$
+|\xi^{(k)}_i - \xi^{(j)}_i| \le \|x^{(k)} - x^{(j)}\|_* \le \tfrac1c\|x^{(k)} - x^{(j)}\|,
+$$
+
+nên với mỗi $i$, dãy số $(\xi^{(k)}_i)_k$ là dãy Cauchy trong $\mathbb{R}$ (hoặc $\mathbb{C}$), hội tụ về một số $\xi_i$. Đặt $x = \sum \xi_i e_i \in X$. Theo chặn trên của sự tương đương, $\|x^{(k)} - x\| \le C\sum_i |\xi^{(k)}_i - \xi_i| \to 0$. $\blacksquare$
+
+<DinhLy tieu_de="C[a, b] với chuẩn sup là Banach">
+
+$(C[a, b], \|\cdot\|_\infty)$ là không gian Banach. Nói cách khác: giới hạn đều của một dãy hàm liên tục là hàm liên tục, và mọi dãy Cauchy đều có giới hạn đều.
+
+</DinhLy>
+
+**Chứng minh.** *Bước 1 (ứng cử viên).* Lấy $(x_n)$ Cauchy theo $\|\cdot\|_\infty$. Với mỗi $t$, $|x_n(t) - x_m(t)| \le \|x_n - x_m\|_\infty$, nên $(x_n(t))$ là dãy Cauchy trong $\mathbb{R}$, hội tụ về một số, gọi là $x(t)$.
+
+*Bước 2 (hội tụ đều).* Cho $\varepsilon > 0$, có $N$ để $|x_n(t) - x_m(t)| < \varepsilon$ với mọi $t$ khi $m, n \ge N$. Cố định $n \ge N$ và $t$, cho $m \to \infty$: $|x_n(t) - x(t)| \le \varepsilon$. Điều này đúng với mọi $t$, nên $\sup_t|x_n(t) - x(t)| \le \varepsilon$ khi $n \ge N$.
+
+*Bước 3 ($x$ liên tục).* Cố định $t_0$ và $\varepsilon > 0$. Chọn $n$ với $\sup_t|x_n(t) - x(t)| \le \frac\varepsilon3$. Vì $x_n$ liên tục tại $t_0$, có $\delta > 0$ để $|x_n(t) - x_n(t_0)| < \frac\varepsilon3$ khi $|t - t_0| < \delta$. Khi đó
+
+$$
+|x(t) - x(t_0)| \le |x(t) - x_n(t)| + |x_n(t) - x_n(t_0)| + |x_n(t_0) - x(t_0)| < \varepsilon .
+$$
+
+Vậy $x \in C[a, b]$ và theo Bước 2, $\|x_n - x\|_\infty \to 0$. $\blacksquare$
+
+<DinhNghia tieu_de="không gian dãy ℓᵖ và ℓ∞">
+
+Với $1 \le p < \infty$, $\ell^p$ là tập các dãy số $x = (\xi_1, \xi_2, \ldots)$ với $\sum_{i=1}^\infty |\xi_i|^p < \infty$, chuẩn $\|x\|_p = \big(\sum |\xi_i|^p\big)^{1/p}$. $\ell^\infty$ là tập các dãy bị chặn, chuẩn $\|x\|_\infty = \sup_i |\xi_i|$.
+
+</DinhNghia>
+
+Đây là bản "vô hạn chiều" của $\mathbb{R}^n$ với chuẩn $p$: một phần tử là một vectơ có vô hạn toạ độ. (Bất đẳng thức Minkowski chuyển qua giới hạn khi $n \to \infty$, nên $\|\cdot\|_p$ vẫn là chuẩn.)
+
+<DinhLy tieu_de="ℓ¹ là Banach">
+
+$\ell^1$ là không gian Banach. (Tương tự $\ell^p$ với mọi $1 \le p \le \infty$; trường hợp $\ell^\infty$ ở Bài tập 8.)
+
+</DinhLy>
+
+**Chứng minh.** Lấy $(x^{(k)})$ Cauchy trong $\ell^1$, $x^{(k)} = (\xi^{(k)}_i)_i$. Với mỗi $i$, $|\xi^{(k)}_i - \xi^{(j)}_i| \le \|x^{(k)} - x^{(j)}\|_1$, nên $\xi^{(k)}_i \to \xi_i$ khi $k \to \infty$. Đặt $x = (\xi_i)$.
+
+Cho $\varepsilon > 0$, chọn $N$ với $\|x^{(k)} - x^{(j)}\|_1 < \varepsilon$ khi $j, k \ge N$. Với mỗi $M$ cố định, $\sum_{i=1}^M |\xi^{(k)}_i - \xi^{(j)}_i| < \varepsilon$; cho $j \to \infty$ (tổng **hữu hạn** nên qua giới hạn được): $\sum_{i=1}^M |\xi^{(k)}_i - \xi_i| \le \varepsilon$ khi $k \ge N$. Cho $M \to \infty$: $\|x^{(k)} - x\|_1 \le \varepsilon$.
+
+Do đó $x - x^{(N)} \in \ell^1$, và $x = x^{(N)} + (x - x^{(N)}) \in \ell^1$; đồng thời $\|x^{(k)} - x\|_1 \to 0$. $\blacksquare$
+
+<DinhLy tieu_de="C[0, 1] với chuẩn tích phân không là Banach">
+
+$(C[0, 1], \|\cdot\|_1)$ với $\|x\|_1 = \int_0^1 |x(t)|\,dt$ không đầy đủ.
+
+</DinhLy>
+
+**Chứng minh.** Xét hàm dốc của minh hoạ: $f_n(t) = \min\big(1, \max(0, n(t - \frac12) + \frac12)\big)$, liên tục, bằng 0 khi $t \le \frac12 - \frac1{2n}$, bằng 1 khi $t \ge \frac12 + \frac1{2n}$.
+
+*Cauchy.* $f_n$ và $f_m$ chỉ khác nhau trên $[\frac12 - \frac1{2\min(n,m)}, \frac12 + \frac1{2\min(n,m)}]$ và $|f_n - f_m| \le 1$, nên $\|f_n - f_m\|_1 \le \frac{1}{\min(n, m)} \to 0$. (Chính xác: $\|f_n - f_m\|_1 = \frac14\big|\frac1n - \frac1m\big|$, Ví dụ 3.)
+
+*Không hội tụ trong $C[0, 1]$.* Giả sử $\|f_n - g\|_1 \to 0$ với $g$ liên tục. Lấy $\delta \in (0, \frac12)$. Khi $n > \frac1{2\delta}$, $f_n = 0$ trên $[0, \frac12 - \delta]$, nên
+
+$$
+\int_0^{1/2 - \delta} |g(t)|\,dt = \int_0^{1/2 - \delta} |f_n(t) - g(t)|\,dt \le \|f_n - g\|_1 \to 0 .
+$$
+
+Tích phân của hàm liên tục không âm bằng 0 nên $g = 0$ trên $[0, \frac12 - \delta]$, với mọi $\delta$, tức $g = 0$ trên $[0, \frac12)$. Tương tự $g = 1$ trên $(\frac12, 1]$. Khi đó $g$ không liên tục tại $\frac12$: mâu thuẫn. $\blacksquare$
+
+<LuuY tieu_de="lấp lỗ thủng: hoàn thiện và không gian L¹">
+
+Mọi không gian định chuẩn $X$ có một **bản hoàn thiện**: không gian Banach $\hat X$ chứa $X$ như một tập con trù mật, với cùng chuẩn trên $X$ (xây dựng giống cách dựng $\mathbb{R}$ từ $\mathbb{Q}$ bằng các lớp dãy Cauchy). Bản hoàn thiện của $(C[a, b], \|\cdot\|_1)$ chính là $L^1[a, b]$, không gian các hàm khả tích Lebesgue (xem <LienKetBai id="giai-tich-thuc/tich-phan-lebesgue/tich-phan-lebesgue" />). Đó là lý do lý thuyết xác suất và học máy làm việc trong $L^1$, $L^2$ thay vì chỉ với hàm liên tục: cần không gian mà mọi dãy Cauchy có đích.
+
+</LuuY>
+
+### Không gian con đóng
+
+<DinhLy tieu_de="không gian con của không gian Banach">
+
+Cho $X$ Banach và $Y$ là không gian con (tuyến tính) của $X$ với chuẩn cảm sinh. Khi đó $Y$ là Banach khi và chỉ khi $Y$ là tập đóng trong $X$.
+
+</DinhLy>
+
+**Chứng minh.** ($\Leftarrow$) Lấy $(y_n)$ Cauchy trong $Y$. Nó cũng Cauchy trong $X$ nên hội tụ về $x \in X$. Vì $Y$ đóng, $x \in Y$.
+
+($\Rightarrow$) Lấy $(y_n) \subset Y$ hội tụ về $x \in X$. Dãy hội tụ là dãy Cauchy (trong $X$, nên cũng trong $Y$ vì cùng chuẩn), nên hội tụ về một $y \in Y$. Giới hạn trong $X$ là duy nhất, nên $x = y \in Y$. $\blacksquare$
+
+<HeQua tieu_de="không gian con hữu hạn chiều luôn đóng">
+
+Trong không gian định chuẩn bất kỳ, mọi không gian con hữu hạn chiều là tập đóng.
+
+</HeQua>
+
+**Chứng minh.** Không gian con $Y$ hữu hạn chiều là Banach (định lý không gian hữu hạn chiều). Lập luận ($\Rightarrow$) ở trên chỉ dùng "$Y$ đầy đủ", không cần $X$ đầy đủ. $\blacksquare$
+
+Ngược lại, không gian con vô hạn chiều có thể **không** đóng: tập các đa thức là không gian con của $(C[0, 1], \|\cdot\|_\infty)$ nhưng không đóng (Ví dụ 4).
+
+### Chuỗi trong không gian định chuẩn
+
+<DinhNghia tieu_de="chuỗi hội tụ, hội tụ tuyệt đối">
+
+Chuỗi $\sum_{k=1}^\infty x_k$ trong $X$ **hội tụ** nếu dãy tổng riêng $s_n = x_1 + \cdots + x_n$ hội tụ trong $X$. Chuỗi **hội tụ tuyệt đối** nếu chuỗi số $\sum \|x_k\|$ hội tụ.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiêu chuẩn Banach qua chuỗi">
+
+Không gian định chuẩn $X$ là Banach khi và chỉ khi mọi chuỗi hội tụ tuyệt đối trong $X$ đều hội tụ.
+
+</DinhLy>
+
+**Chứng minh.** ($\Rightarrow$) Nếu $\sum\|x_k\| < \infty$ thì với $n > m$: $\|s_n - s_m\| = \big\|\sum_{k=m+1}^n x_k\big\| \le \sum_{k=m+1}^n \|x_k\|$, là phần dư của một chuỗi số hội tụ, nhỏ tuỳ ý khi $m$ lớn. Vậy $(s_n)$ Cauchy, hội tụ vì $X$ Banach.
+
+($\Leftarrow$) Lấy $(x_n)$ Cauchy. Chọn $n_1 < n_2 < \cdots$ sao cho $\|x_n - x_m\| < 2^{-k}$ khi $m, n \ge n_k$. Chuỗi $x_{n_1} + \sum_{k \ge 1}(x_{n_{k+1}} - x_{n_k})$ có $\sum_k \|x_{n_{k+1}} - x_{n_k}\| < \sum 2^{-k} = 1$: hội tụ tuyệt đối, nên hội tụ theo giả thiết. Tổng riêng của nó là $x_{n_{k+1}}$ (tổng lồng nhau), nên dãy con $(x_{n_k})$ hội tụ. Theo tính chất (3) của dãy Cauchy, $(x_n)$ hội tụ. $\blacksquare$
+
+<HeQua tieu_de="tiêu chuẩn Weierstrass">
+
+Nếu $x_k \in C[a, b]$ và $|x_k(t)| \le M_k$ với mọi $t$, $\sum M_k < \infty$, thì chuỗi $\sum x_k(t)$ hội tụ đều trên $[a, b]$ tới một hàm liên tục.
+
+</HeQua>
+
+**Chứng minh.** $\|x_k\|_\infty \le M_k$ nên chuỗi hội tụ tuyệt đối trong không gian Banach $(C[a, b], \|\cdot\|_\infty)$, do đó hội tụ theo chuẩn sup, tức hội tụ đều, và tổng thuộc $C[a, b]$. $\blacksquare$
+
+<LuuY tieu_de="chuẩn tương đương bảo toàn tính đầy đủ">
+
+Nếu $\|\cdot\|_a$, $\|\cdot\|_b$ tương đương trên $X$ thì $(X, \|\cdot\|_a)$ Banach khi và chỉ khi $(X, \|\cdot\|_b)$ Banach: hai chuẩn có cùng dãy Cauchy và cùng dãy hội tụ (chứng minh chi tiết là một câu Thực chiến của bài). Vì vậy trên $C[0, 1]$, chuẩn sup và chuẩn tích phân **không thể** tương đương: một chuẩn cho không gian Banach, chuẩn kia thì không.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="dãy chỉ có hữu hạn số hạng khác 0">
+
+Gọi $c_{00}$ là tập các dãy số chỉ có hữu hạn số hạng khác 0, với chuẩn $\|x\|_\infty = \sup_i|\xi_i|$. Chứng minh $c_{00}$ không là Banach.
+
+**Bước 1.** Xét $x^{(k)} = (1, \frac12, \ldots, \frac1k, 0, 0, \ldots) \in c_{00}$. Với $j > k$: $x^{(j)} - x^{(k)} = (0, \ldots, 0, \frac1{k+1}, \ldots, \frac1j, 0, \ldots)$, nên $\|x^{(j)} - x^{(k)}\|_\infty = \frac1{k+1} \to 0$: dãy Cauchy.
+
+**Bước 2.** Nếu $x^{(k)} \to x = (\xi_i)$ theo chuẩn sup thì từng toạ độ hội tụ: $\xi_i = \lim_k \xi^{(k)}_i = \frac1i$ với mọi $i$. Dãy $(1, \frac12, \frac13, \ldots)$ có vô hạn số hạng khác 0, không thuộc $c_{00}$.
+
+**Kết luận.** $c_{00}$ không đầy đủ. Trong $\ell^\infty$ (Banach), dãy trên hội tụ về $(\frac1i)$; nói cách khác $c_{00}$ là không gian con không đóng của $\ell^\infty$.
+
+</ViDu>
+
+<ViDu tieu_de="tổng một chuỗi hàm nhờ tính đầy đủ">
+
+Chứng minh chuỗi $\sum_{k=1}^\infty \frac{\sin kt}{k^2}$ xác định một hàm liên tục trên $[0, 2\pi]$, và ước lượng sai số khi chỉ lấy 10 số hạng.
+
+**Bước 1.** $\big\|\frac{\sin kt}{k^2}\big\|_\infty = \frac1{k^2}$ và $\sum \frac1{k^2} < \infty$. Theo tiêu chuẩn Weierstrass, chuỗi hội tụ đều tới một hàm $S \in C[0, 2\pi]$.
+
+**Bước 2 (sai số).** $\|S - s_{10}\|_\infty \le \sum_{k=11}^\infty \frac1{k^2} \le \int_{10}^\infty \frac{dx}{x^2} = \frac1{10}$.
+
+Không cần biết công thức của $S$: tính đầy đủ bảo đảm $S$ tồn tại, ước lượng phần dư cho độ chính xác. Đây là kiểu lập luận dùng cho khai triển Fourier ở chương 3.
+
+</ViDu>
+
+<ViDu tieu_de="khoảng cách giữa hai hàm dốc">
+
+Với $f_n$ như trong minh hoạ và $n \le m$, tính $\|f_n - f_m\|_1$ và $\|f_n - f_m\|_\infty$.
+
+**Bước 1 (hình dạng).** $f_n - f_m$ bằng 0 ngoài $I = [\frac12 - \frac1{2n}, \frac12 + \frac1{2n}]$. Đồ thị $f_n$, $f_m$ đều đi qua $(\frac12, \frac12)$ và đối xứng tâm qua điểm này, nên chỉ cần tính trên nửa trái rồi nhân đôi.
+
+**Bước 2 (chuẩn tích phân).** Trên nửa trái, $\int (f_n - f_m)$ bằng diện tích dưới $f_n$ trừ diện tích dưới $f_m$, tức hiệu hai tam giác: $\frac12 \cdot \frac1{2n} \cdot \frac12 - \frac12 \cdot \frac1{2m}\cdot\frac12 = \frac18\big(\frac1n - \frac1m\big)$ (trên nửa trái $f_n \ge f_m$). Nhân đôi: $\|f_n - f_m\|_1 = \frac14\big(\frac1n - \frac1m\big)$. Với $n = 2$, $m = 4$: $\frac1{16} = 0{,}0625$, khớp số trên minh hoạ.
+
+**Bước 3 (chuẩn sup).** Hiệu lớn nhất tại $t = \frac12 + \frac1{2m}$, nơi $f_m$ vừa chạm 1: $f_m - f_n = 1 - \big(\frac n{2m} + \frac12\big) = \frac12\big(1 - \frac nm\big)$. Với $n = 20$, $m = 200$: $0{,}45$.
+
+**Kết luận.** $\|f_n - f_m\|_1 \to 0$ khi $n, m \to \infty$, nhưng $\|f_n - f_{100n}\|_\infty = 0{,}495$ với mọi $n$: dãy Cauchy theo chuẩn tích phân nhưng không Cauchy theo chuẩn sup.
+
+</ViDu>
+
+<ViDu tieu_de="đa thức không là không gian con đóng">
+
+Gọi $P$ là tập các đa thức trên $[0, 1]$, xem như không gian con của $(C[0, 1], \|\cdot\|_\infty)$. Chứng minh $P$ không đóng, nên $(P, \|\cdot\|_\infty)$ không là Banach.
+
+**Bước 1.** Đặt $p_n(t) = \sum_{k=0}^n \frac{t^k}{k!} \in P$. Theo công thức Taylor với phần dư Lagrange, với $t \in [0, 1]$ có $\theta \in (0, 1)$ để $e^t - p_n(t) = \frac{e^{\theta t}t^{n+1}}{(n + 1)!}$, nên $\|e^t - p_n\|_\infty \le \frac{e}{(n + 1)!} \to 0$.
+
+**Bước 2.** $e^t$ không phải đa thức: nếu $e^t = q(t)$ trên $[0, 1]$ với $q$ bậc $d$ thì đạo hàm cấp $d + 1$ cho $e^t = 0$, vô lý.
+
+**Kết luận.** $(p_n) \subset P$ hội tụ ra ngoài $P$, nên $P$ không đóng; theo định lý không gian con, $P$ không đầy đủ. (Định lý Weierstrass còn cho biết bao đóng của $P$ là toàn bộ $C[0, 1]$.)
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Không gian nào sau đây là không gian Banach?
+
+<TracNghiem lua_chon={["ℚ với |x − y|", "ℝ² với chuẩn ‖·‖₁", "Tập đa thức trên [0, 1] với chuẩn sup", "C[0, 1] với chuẩn tích phân ∫|x(t)|dt"]} dung={1} />
+
+<LoiGiai>
+
+**Phương án 1.** Dãy số hữu tỉ $1;\ 1{,}4;\ 1{,}41;\ \ldots$ tiến về $\sqrt2$ là dãy Cauchy trong $\mathbb{Q}$ nhưng không có giới hạn trong $\mathbb{Q}$.
+
+**Phương án 2.** Không gian hữu hạn chiều với chuẩn bất kỳ là Banach. Đúng.
+
+**Phương án 3.** Không đóng trong $C[0, 1]$ (Ví dụ 4), nên không đầy đủ.
+
+**Phương án 4.** Không đầy đủ (định lý về chuẩn tích phân, dãy hàm dốc).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính chuẩn $\|x\|_1$ trong $\ell^1$ của dãy $x = \big(\frac12, \frac14, \frac18, \ldots\big)$, tức $\xi_i = 2^{-i}$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** $\|x\|_1 = \sum_{i=1}^\infty 2^{-i}$, chuỗi hình học công bội $\frac12$.
+
+**Bước 2.** Tổng bằng $\frac{1/2}{1 - 1/2} = 1$. Vậy $x \in \ell^1$ và $\|x\|_1 = 1$. (Để so sánh: $\|x\|_\infty = \frac12$, $\|x\|_2 = \sqrt{\sum 4^{-i}} = \frac1{\sqrt3}$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với hàm dốc $f_n$ của minh hoạ, tính $\|f_4 - f_8\|_1$.
+
+<DapSo gia_tri="1/32" />
+
+<LoiGiai>
+
+**Bước 1.** Theo Ví dụ 3, với $n \le m$: $\|f_n - f_m\|_1 = \frac14\big(\frac1n - \frac1m\big)$.
+
+**Bước 2.** $\frac14\big(\frac14 - \frac18\big) = \frac14 \cdot \frac18 = \frac1{32}$.
+
+**Kiểm tra bằng hình.** Trên nửa trái, $f_4$ dốc từ $t = \frac38$, $f_8$ từ $t = \frac7{16}$; diện tích dưới $f_4$ trên $[\frac38, \frac12]$ là $\frac12\cdot\frac18\cdot\frac12 = \frac1{32}$, dưới $f_8$ là $\frac12 \cdot \frac1{16}\cdot\frac12 = \frac1{64}$; hiệu $\frac1{64}$, nhân đôi được $\frac1{32}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong $C[0, 1]$ với chuẩn sup, xét chuỗi $\sum_{k=1}^\infty x_k$ với $x_k(t) = \big(\frac t2\big)^k$. Chứng tỏ chuỗi hội tụ tuyệt đối và tính chuẩn sup của tổng $S$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1 (hội tụ tuyệt đối).** $\|x_k\|_\infty = \max_{[0,1]}\big(\frac t2\big)^k = 2^{-k}$, $\sum 2^{-k} = 1 < \infty$. Vì $C[0, 1]$ Banach, chuỗi hội tụ đều tới $S \in C[0, 1]$.
+
+**Bước 2 (tổng).** Với mỗi $t$, đây là chuỗi hình học công bội $q = \frac t2 \in [0, \frac12]$: $S(t) = \frac{q}{1 - q} = \frac{t}{2 - t}$.
+
+**Bước 3.** $S'(t) = \frac{2}{(2 - t)^2} > 0$, nên $\|S\|_\infty = S(1) = 1$.
+
+**Kiểm tra.** $\|S\|_\infty \le \sum\|x_k\|_\infty = 1$; ở đây dấu bằng xảy ra vì mọi $x_k$ đạt max cùng lúc tại $t = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Gọi $c_0$ là tập các dãy số hội tụ về 0. Chứng minh $c_0$ là không gian con đóng của $\ell^\infty$, do đó là không gian Banach (thừa nhận $\ell^\infty$ Banach, Bài tập 8).
+
+<LoiGiai>
+
+**Bước 1 (không gian con).** Dãy hội tụ về 0 thì bị chặn, nên $c_0 \subset \ell^\infty$. Tổng hai dãy tiến về 0 và tích một số với dãy tiến về 0 vẫn tiến về 0.
+
+**Bước 2 (đóng).** Lấy $x^{(k)} \in c_0$ với $\|x^{(k)} - x\|_\infty \to 0$, $x = (\xi_i) \in \ell^\infty$. Cho $\varepsilon > 0$; chọn $k$ với $\|x^{(k)} - x\|_\infty < \frac\varepsilon2$. Vì $x^{(k)} \in c_0$, có $I$ để $|\xi^{(k)}_i| < \frac\varepsilon2$ khi $i \ge I$. Khi đó với $i \ge I$:
+
+$$
+|\xi_i| \le |\xi_i - \xi^{(k)}_i| + |\xi^{(k)}_i| < \varepsilon .
+$$
+
+Vậy $\xi_i \to 0$, tức $x \in c_0$.
+
+**Bước 3.** Không gian con đóng của không gian Banach là Banach.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chứng minh $C^1[0, 1]$ (hàm có đạo hàm liên tục) với **chuẩn sup** $\|x\|_\infty = \max|x(t)|$ không là không gian Banach. Gợi ý: $x_n(t) = \sqrt{(t - \frac12)^2 + \frac1n}$.
+
+<LoiGiai>
+
+**Bước 1.** $x_n \in C^1[0, 1]$ vì biểu thức dưới căn $\ge \frac1n > 0$. Đặt $g(t) = |t - \frac12|$.
+
+**Bước 2 (hội tụ đều về $g$).** Với $a = |t - \frac12|$: $0 \le \sqrt{a^2 + \frac1n} - a = \frac{1/n}{\sqrt{a^2 + 1/n} + a} \le \frac{1/n}{\sqrt{1/n}} = \frac1{\sqrt n}$. Vậy $\|x_n - g\|_\infty \le \frac1{\sqrt n} \to 0$.
+
+**Bước 3 (Cauchy).** Dãy hội tụ trong $C[0, 1]$ nên là dãy Cauchy theo chuẩn sup, và đó cũng là chuẩn của $C^1[0, 1]$.
+
+**Bước 4 (không có giới hạn trong $C^1$).** Nếu $x_n \to h$ trong $(C^1[0,1], \|\cdot\|_\infty)$ thì cũng trong $C[0, 1]$, và do giới hạn duy nhất, $h = g$. Nhưng $g$ không khả vi tại $\frac12$, nên $g \notin C^1[0, 1]$: mâu thuẫn.
+
+**Bài học.** Để $C^1$ đầy đủ phải đưa đạo hàm vào chuẩn (Bài tập 7).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $C^1[a, b]$ với chuẩn $\|x\|_{C^1} = \max|x(t)| + \max|x'(t)|$ là không gian Banach.
+
+<LoiGiai>
+
+**Bước 1 (hai dãy Cauchy).** Lấy $(x_n)$ Cauchy theo $\|\cdot\|_{C^1}$. Vì $\|x_n - x_m\|_\infty \le \|x_n - x_m\|_{C^1}$ và $\|x_n' - x_m'\|_\infty \le \|x_n - x_m\|_{C^1}$, cả $(x_n)$ và $(x_n')$ là dãy Cauchy trong $(C[a, b], \|\cdot\|_\infty)$. Không gian này Banach, nên $x_n \to x$ và $x_n' \to y$ đều, với $x, y \in C[a, b]$.
+
+**Bước 2 ($x' = y$).** Theo Newton–Leibniz, $x_n(t) = x_n(a) + \int_a^t x_n'(s)\,ds$. Cho $n \to \infty$: vế trái tiến về $x(t)$, $x_n(a) \to x(a)$, và
+
+$$
+\Big|\int_a^t x_n'(s)\,ds - \int_a^t y(s)\,ds\Big| \le (b - a)\,\|x_n' - y\|_\infty \to 0 .
+$$
+
+Vậy $x(t) = x(a) + \int_a^t y(s)\,ds$. Vì $y$ liên tục, theo định lý cơ bản của giải tích $x$ khả vi và $x' = y$ liên tục: $x \in C^1[a, b]$.
+
+**Bước 3 (hội tụ theo chuẩn $C^1$).** $\|x_n - x\|_{C^1} = \|x_n - x\|_\infty + \|x_n' - y\|_\infty \to 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Chứng minh $\ell^\infty$ (dãy bị chặn, chuẩn $\sup_i|\xi_i|$) là không gian Banach.
+
+<LoiGiai>
+
+**Bước 1 (giới hạn từng toạ độ).** Lấy $(x^{(k)})$ Cauchy trong $\ell^\infty$. Với mỗi $i$, $|\xi^{(k)}_i - \xi^{(j)}_i| \le \|x^{(k)} - x^{(j)}\|_\infty$, nên $(\xi^{(k)}_i)_k$ là dãy Cauchy trong $\mathbb{R}$, có giới hạn $\xi_i$. Đặt $x = (\xi_i)$.
+
+**Bước 2 (đều theo $i$).** Cho $\varepsilon > 0$, chọn $N$ với $\|x^{(k)} - x^{(j)}\|_\infty < \varepsilon$ khi $j, k \ge N$. Cố định $k \ge N$ và $i$, cho $j \to \infty$ trong $|\xi^{(k)}_i - \xi^{(j)}_i| < \varepsilon$: $|\xi^{(k)}_i - \xi_i| \le \varepsilon$, với mọi $i$.
+
+**Bước 3 ($x \in \ell^\infty$).** $|\xi_i| \le |\xi^{(N)}_i| + \varepsilon \le \|x^{(N)}\|_\infty + \varepsilon$ với mọi $i$: $x$ bị chặn.
+
+**Bước 4.** Theo Bước 2, $\|x^{(k)} - x\|_\infty \le \varepsilon$ khi $k \ge N$, tức $x^{(k)} \to x$ trong $\ell^\infty$.
+
+**Nhận xét.** Đây chính là chứng minh $C[a, b]$ Banach với "tập chỉ số" $\mathbb{N}$ thay cho $[a, b]$, và không cần bước liên tục.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Trong không gian Banach $X$, dãy $(x_n)$ thoả $\|x_{n+1} - x_n\| \le q\,\|x_n - x_{n-1}\|$ với mọi $n \ge 1$, trong đó $0 \le q < 1$ cố định. Chứng minh $(x_n)$ hội tụ về một $x \in X$ và $\|x_n - x\| \le \dfrac{q^n}{1 - q}\,\|x_1 - x_0\|$.
+
+<LoiGiai>
+
+**Bước 1.** Quy nạp: $\|x_{k+1} - x_k\| \le q^k\|x_1 - x_0\|$. Đặt $D = \|x_1 - x_0\|$.
+
+**Bước 2 (Cauchy).** Với $m > n$, theo bất đẳng thức tam giác:
+
+$$
+\|x_m - x_n\| \le \sum_{k=n}^{m-1}\|x_{k+1} - x_k\| \le D\sum_{k=n}^{m-1} q^k \le D\,\frac{q^n}{1 - q}.
+$$
+
+Vế phải tiến về 0 khi $n \to \infty$ (vì $0 \le q < 1$), nên $(x_n)$ là dãy Cauchy.
+
+**Bước 3.** $X$ Banach nên $x_n \to x \in X$. Cố định $n$, cho $m \to \infty$ trong Bước 2 (chuẩn liên tục): $\|x - x_n\| \le D\frac{q^n}{1 - q}$.
+
+**Ý nghĩa.** Đây là lõi của nguyên lý ánh xạ co Banach: nếu $x_{n+1} = T(x_n)$ với $\|T(u) - T(v)\| \le q\|u - v\|$ thì điều kiện trên tự thoả. Thuật toán lặp giá trị (value iteration) trong học tăng cường hội tụ đúng theo cách này, với $q$ là hệ số chiết khấu và $X$ là không gian Banach $\ell^\infty$ các hàm giá trị.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lấy giới hạn từng điểm rồi dừng">
+
+Khi chứng minh một không gian hàm đầy đủ, dựng được giới hạn từng điểm $x(t)$ mới là bước 1. Còn phải chứng minh (a) $x$ thuộc không gian (liên tục, khả vi, bị chặn…) và (b) $x_n \to x$ **theo chuẩn** của không gian, không chỉ từng điểm.
+
+</SaiLam>
+
+<SaiLam tieu_de="đổi thứ tự 'cho j → ∞' và 'lấy sup'">
+
+Trong chứng minh $\ell^1$, $\ell^\infty$, $C[a, b]$ Banach, cố định chỉ số $i$ (hoặc $t$, hoặc số số hạng $M$) **trước**, cho $j \to \infty$, rồi mới lấy sup hoặc cho $M \to \infty$. Cho $j \to \infty$ thẳng trong một tổng vô hạn hay một sup là bước chưa được chứng minh.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ tính đầy đủ chỉ phụ thuộc vào tập hợp">
+
+$C[0, 1]$ đầy đủ với chuẩn sup nhưng không đầy đủ với chuẩn tích phân; $C^1[0, 1]$ đầy đủ với chuẩn $C^1$ nhưng không với chuẩn sup. Luôn nói rõ "Banach **với chuẩn nào**".
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm không gian con với tập con đóng">
+
+Một không gian con tuyến tính của không gian Banach chưa chắc đóng (đa thức trong $C[0, 1]$, $c_{00}$ trong $\ell^\infty$). Chỉ không gian con **hữu hạn chiều** mới tự động đóng.
+
+</SaiLam>
