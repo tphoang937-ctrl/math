@@ -60,3 +60,24 @@ describe('HienTuongRunge', () => {
     expect(so(q(container, 'sai-so-cheb'))).toBeLessThan(1e-4);
   });
 });
+
+describe('SplineBacBa', () => {
+  it('ba mốc (−1; 1), (0; 0), (1; 1): mômen 0; 3; 0', async () => {
+    const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
+    const { container } = render(<SplineBacBa preset="umd" />);
+    expect(q(container, 'mo-men')).toBe('0; 3; 0');
+    expect(container.querySelectorAll('.tt-drag')).toHaveLength(3);
+  });
+  it('dữ liệu Runge 11 mốc: spline sai lệch ít hơn hẳn đa thức nội suy', async () => {
+    const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
+    const { container } = render(<SplineBacBa preset="runge" />);
+    expect(so(q(container, 'sai-so-spline'))).toBeLessThan(0.05);
+    expect(so(q(container, 'sai-so-da-thuc'))).toBeGreaterThan(1.5);
+  });
+  it('kéo một mốc làm đổi mômen', async () => {
+    const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
+    const { container } = render(<SplineBacBa preset="umd" />);
+    fireEvent.keyDown(container.querySelectorAll('.tt-drag')[1]!, { key: 'ArrowDown', shiftKey: true });
+    expect(q(container, 'mo-men')).not.toBe('0; 3; 0');
+  });
+});
