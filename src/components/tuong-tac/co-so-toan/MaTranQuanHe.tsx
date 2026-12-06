@@ -1,5 +1,5 @@
 import { useId, useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, NumberInput, Select } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, tuQuyTac, type KetQua, type MaTran } from './lib/quan-he';
 import './co-so-toan.css';
 
@@ -109,18 +109,21 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
   const oNhap = useRef<HTMLInputElement>(null);
   const X = useMemo(() => [...Array(n).keys()].map((i) => i + 1), [n]);
 
-  const goc = useMemo((): { M?: MaTran; loi?: string } => {
-    if (qt === 'trong') return { M: tuQuyTac(X, () => false) };
+  const quyTac = useMemo((): { f?: (a: number, b: number) => boolean; loi?: string } => {
+    if (qt === 'trong') return { f: () => false };
     if (qt === 'tu-nhap') {
       try {
-        return { M: tuQuyTac(X, compileQuanHe(src)) };
+        return { f: compileQuanHe(src) };
       } catch (e) {
         return { loi: `Không đọc được quy tắc: ${(e as Error).message}` };
       }
     }
     const q = QUY_TAC.find((x) => x.id === qt) ?? QUY_TAC[0]!;
-    return { M: tuQuyTac(X, (a, b) => q.test(a, b, Math.max(1, Math.round(m)))) };
-  }, [qt, src, m, X]);
+    return { f: (a, b) => q.test(a, b, Math.max(1, Math.round(m))) };
+  }, [qt, src, m]);
+  // gõ dở quy tắc: giữ quy tắc hợp lệ gần nhất (ma trận không mất, trang không nhảy); giữ hàm nên đổi n vẫn đúng cỡ
+  const { giaTri: fGan, dangCho } = useHopLeGanNhat(quyTac.f ?? null);
+  const goc = useMemo((): { M?: MaTran } => (fGan ? { M: tuQuyTac(X, fGan) } : {}), [fGan, X]);
   const key = `${qt}|${src}|${m}|${n}`;
   const M = sua && sua.key === key ? sua.M : goc.M;
 
@@ -151,7 +154,14 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
     </>
   );
 
-  if (!M) return <Demo title="Quan hệ hai ngôi và bốn tính chất" controls={controls} readout={<p class="cst-loi">{goc.loi}</p>}>{null}</Demo>;
+  if (!M)
+    return (
+      <Demo title="Quan hệ hai ngôi và bốn tính chất" controls={controls} readout={<KetQuaCho dang_cho={dangCho} loi={quyTac.loi} />}>
+        <KhungCho dang_cho={dangCho}>
+          <div class="tt-giu-cho" />
+        </KhungCho>
+      </Demo>
+    );
 
   const k = kiemTra(M);
   const viPham = new Set<string>();
@@ -168,7 +178,7 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
       title="Quan hệ hai ngôi và bốn tính chất"
       controls={controls}
       readout={
-        <>
+        <KetQuaCho dang_cho={dangCho} loi={quyTac.loi} co_hinh_cu>
           <ul class="cst-tinh-chat">
             {TEN_TC.map((t) => {
               const r = k[t.id];
@@ -190,10 +200,11 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
                   ? 'R là quan hệ thứ tự (phản xạ, phản xứng, bắc cầu).'
                   : 'R không là quan hệ tương đương, cũng không là quan hệ thứ tự.'}
           </p>
-        </>
+        </KetQuaCho>
       }
       note="Bấm một ô để thêm hoặc bỏ cặp (a, b): hàng là a, cột là b. Ô viền đỏ là các cặp làm nên phản ví dụ của tính chất bị vi phạm."
     >
+      <KhungCho dang_cho={dangCho}>
       <div class="cst-qh-khung">
         <table class="cst-luoi cst-ma-tran-qh">
           <thead>
@@ -227,6 +238,7 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
         </table>
         <DoThi X={X} M={M} />
       </div>
+      </KhungCho>
     </Demo>
   );
 }

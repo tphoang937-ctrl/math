@@ -19,7 +19,7 @@ describe('VennTuongTac', () => {
     fireEvent.input(screen.getByLabelText(/biểu thức/i), { target: { value: 'A Δ B' } });
     expect(toMau(container)).toEqual([1, 2]);
     fireEvent.input(screen.getByLabelText(/biểu thức/i), { target: { value: 'A ∪' } });
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(document.querySelector('.tt-loi-diu')).toBeTruthy();
   });
 
   it('chế độ so sánh: báo bằng nhau hoặc chỉ ra vùng khác', () => {

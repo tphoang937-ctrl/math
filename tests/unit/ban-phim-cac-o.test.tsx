@@ -20,6 +20,8 @@ import SoThucHuuTi from '../../src/components/tuong-tac/co-so-toan/SoThucHuuTi';
 import BienLuanThamSo from '../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/BienLuanThamSo';
 import KhuGauss from '../../src/components/tuong-tac/dai-so-tuyen-tinh/minh-hoa/KhuGauss';
 import AnswerCheck from '../../src/components/bai-hoc/AnswerCheck';
+import HasseThuTu from '../../src/components/tuong-tac/cau-truc-roi-rac/HasseThuTu';
+import { docPhanTu } from '../../src/components/tuong-tac/cau-truc-roi-rac/lib/thu-tu-cap';
 
 import { parse as parseCtrr } from '../../src/components/tuong-tac/cau-truc-roi-rac/lib/logic';
 import { parseTapHop } from '../../src/components/tuong-tac/cau-truc-roi-rac/lib/tap-hop';
@@ -183,6 +185,26 @@ describe('Cấu trúc rời rạc – VennTuongTac', () => {
   it('mọi nút được parser chấp nhận', () => {
     kiemParser(<VennTuongTac />, MAU_TAP, parseTapHop);
     kiemParser(<VennTuongTac bieu_thuc="A" so_sanh="B" />, MAU_TAP, parseTapHop);
+  });
+});
+
+describe('Cấu trúc rời rạc – HasseThuTu', () => {
+  it('tập các cặp: nút ( ) , − đều được docPhanTu chấp nhận; bấm , chèn dấu phẩy', () => {
+    const mau: Record<string, string> = { '(': '(1, 2)', ')': '(1, 2)', ', ': '(1, 2), (3, 4)', '-': '(-1, 2)' };
+    kiemParser(<HasseThuTu thu_tu="tich" />, mau, (s) => {
+      const r = docPhanTu(s, 'cap');
+      if (!r.ds) throw new Error(r.loi);
+      return r;
+    });
+    render(<HasseThuTu thu_tu="tich" phan_tu="(1, 2)" />);
+    const o = screen.getByLabelText(/Tập A/) as HTMLInputElement;
+    datConTro(o, '(1, 2)', 6);
+    fireEvent.click(nut('Chèn dấu phẩy'));
+    expect(o.value).toBe('(1, 2), ');
+  });
+  it('tập số nguyên dương (chỉ chữ số và dấu phẩy): không có hàng nút', () => {
+    const { container } = render(<HasseThuTu thu_tu="chia-het" />);
+    expect(nhom(container)).toHaveLength(0);
   });
 });
 

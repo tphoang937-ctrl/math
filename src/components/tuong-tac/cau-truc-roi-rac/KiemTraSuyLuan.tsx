@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, Demo, Toggle } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Toggle, useHopLeGanNhat } from '../core';
 import { assignments, evaluate, format, parse, variables, type Expr } from './lib/logic';
 
 export interface KiemTraSuyLuanProps {
@@ -39,13 +39,15 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
       return { err: (e as Error).message };
     }
   }, [src, kl]);
+  // gõ dở: giữ bảng của suy luận hợp lệ gần nhất
+  const { giaTri: hl, dangCho } = useHopLeGanNhat('err' in res ? null : res);
 
   const b = (x: boolean) => (x ? '1' : '0');
   /** in biểu thức, thêm ngoặc khi nó không phải biến, hằng hay phủ định của biến */
   const boc = (e: Expr) => (e.k === 'var' || e.k === 'const' || (e.k === 'not' && e.a.k === 'var') ? format(e) : `(${format(e)})`);
-  let readout;
-  if ('err' in res) readout = <p role="alert" class="tt-bad">{res.err}</p>;
-  else {
+  let readout = null;
+  if (hl) {
+    const res = hl;
     const pv = res.rows.filter((r) => r.phan);
     readout = !res.rows.some((r) => r.all) ? (
       <p class="tt-ok" data-testid="ket-qua-suy-luan">
@@ -82,31 +84,36 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
           <BanPhimKyHieu ky_hieu={BO_KY_HIEU.logic} o_nhap={[oTienDe, oKetLuan]} nhan="Chèn ký hiệu vào ô đang chọn" nhac_go_tat />
         </>
       }
-      readout={readout}
+      readout={
+        <KetQuaCho dang_cho={dangCho} loi={'err' in res ? res.err : null} co_hinh_cu={!!hl}>
+          {readout}
+        </KetQuaCho>
+      }
       note="Suy luận đúng đắn khi không có dòng nào tiền đề đều đúng mà kết luận sai."
     >
-      {'err' in res ? (
-        <p class="tt-note">Sửa biểu thức để xem bảng.</p>
+      <KhungCho dang_cho={dangCho} cuon cao_giu_cho="17rem">
+      {!hl ? (
+        <div class="tt-giu-cho" />
       ) : (
         <div class="ctrr-scroll">
           <table class="ctrr-bang">
             <thead>
               <tr>
-                {res.vars.map((v) => (
+                {hl.vars.map((v) => (
                   <th key={v} class="bien">{v}</th>
                 ))}
-                {res.prem.map((e, i) => (
+                {hl.prem.map((e, i) => (
                   <th key={i}>{format(e)}</th>
                 ))}
-                <th class="ket-qua">∴ {format(res.c)}</th>
+                <th class="ket-qua">∴ {format(hl.c)}</th>
               </tr>
             </thead>
             <tbody>
-              {res.rows
+              {hl.rows
                 .filter((r) => !chiHien || r.all)
                 .map((r, i) => (
                   <tr key={i} class={r.phan ? 'khac' : r.all ? 'chon' : undefined}>
-                    {res.vars.map((v) => (
+                    {hl.vars.map((v) => (
                       <td key={v} class="bien">{b(r.env[v]!)}</td>
                     ))}
                     {r.p.map((x, j) => (
@@ -119,6 +126,7 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
           </table>
         </div>
       )}
+      </KhungCho>
     </Demo>
   );
 }

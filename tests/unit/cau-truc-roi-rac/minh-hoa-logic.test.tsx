@@ -58,7 +58,7 @@ describe('KiemTraSuyLuan', () => {
     fireEvent.input(screen.getByLabelText(/kết luận/i), { target: { value: 'q' } });
     expect(screen.queryByText(/không hợp lệ/i)).toBeNull();
     fireEvent.input(screen.getByLabelText(/kết luận/i), { target: { value: 'q ∧' } });
-    expect(screen.getByRole('alert')).toBeTruthy();
+    expect(document.querySelector('.tt-loi-diu')).toBeTruthy();
   });
 
   it('tiền đề mâu thuẫn: nói rõ không có dòng nào các tiền đề cùng đúng', () => {

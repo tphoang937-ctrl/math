@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo, KetQuaCho, KhungCho, useHopLeGanNhat } from '../core';
 import {
   parse,
   variables,
@@ -59,13 +59,19 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
   const p1 = useMemo(() => tryParse(src1), [src1]);
   const p2 = useMemo(() => (compare ? tryParse(src2) : null), [src2, compare]);
 
+  const tongBien = p1.ok && p2 && p2.ok ? new Set([...variables(p1.e), ...variables(p2.e)]).size : 0;
+  // gõ dở: giữ cặp biểu thức hợp lệ gần nhất (bảng không mất, trang không nhảy)
+  const { giaTri: hopLe, dangCho } = useHopLeGanNhat(
+    p1.ok && (!p2 || p2.ok) && tongBien <= MAX_VARS ? [p1.e, ...(p2 && p2.ok ? [p2.e] : [])] : null,
+  );
+
   const table = useMemo(() => {
-    if (!p1.ok || (p2 && !p2.ok)) return null;
-    const exprs = [p1.e, ...(p2 && p2.ok ? [p2.e] : [])];
+    if (!hopLe) return null;
+    const exprs = hopLe;
     const vars = [...new Set(exprs.flatMap(variables))].sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
     if (vars.length > MAX_VARS) return null;
     const cols: Expr[] = [];
-    if (cot_trung_gian && !compare) cols.push(...subexpressions(p1.e).slice(0, -1));
+    if (cot_trung_gian && !compare) cols.push(...subexpressions(exprs[0]!).slice(0, -1));
     const results = exprs;
     const rows = assignments(vars, order).map((env) => ({
       env,
@@ -74,9 +80,8 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
       res: results.map((r) => evaluate(r, env)),
     }));
     return { vars, cols, results, rows };
-  }, [p1, p2, cot_trung_gian, compare, order]);
+  }, [hopLe, cot_trung_gian, compare, order]);
 
-  const tongBien = p1.ok && p2 && p2.ok ? new Set([...variables(p1.e), ...variables(p2.e)]).size : 0;
   const err = !p1.ok
     ? p1.msg
     : p2 && !p2.ok
@@ -98,8 +103,8 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
           {table.vars.map((v) => `${v} = ${b(diff[0]!.env[v]!)}`).join(', ')}.
         </p>
       );
-    } else if (p1.ok) {
-      const loai = classify(p1.e);
+    } else {
+      const loai = classify(table.results[0]!);
       readout = (
         <>
           <p>
@@ -108,10 +113,10 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
           {chinh_tac && (
             <>
               <p>
-                Dạng tuyển chính tắc: <code>{canonicalDNF(p1.e, table.vars).text}</code>
+                Dạng tuyển chính tắc: <code>{canonicalDNF(table.results[0]!, table.vars).text}</code>
               </p>
               <p>
-                Dạng hội chính tắc: <code>{canonicalCNF(p1.e, table.vars).text}</code>
+                Dạng hội chính tắc: <code>{canonicalCNF(table.results[0]!, table.vars).text}</code>
               </p>
             </>
           )}
@@ -147,9 +152,14 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
           )}
         </>
       }
-      readout={err ? <p role="alert" class="tt-bad">{err}</p> : readout}
+      readout={
+        <KetQuaCho dang_cho={dangCho} loi={err} co_hinh_cu={!!table}>
+          {readout}
+        </KetQuaCho>
+      }
       note={kieu === 'boole' ? 'Dòng xếp theo thứ tự từ tối tiểu 0, 1, 2, …' : undefined}
     >
+      <KhungCho dang_cho={dangCho} cuon cao_giu_cho="17rem">
       {table ? (
         <div class="ctrr-scroll">
           <table class="ctrr-bang">
@@ -184,8 +194,9 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
           </table>
         </div>
       ) : (
-        <p class="tt-note">Sửa biểu thức để xem bảng.</p>
+        <div class="tt-giu-cho" />
       )}
+      </KhungCho>
     </Demo>
   );
 }

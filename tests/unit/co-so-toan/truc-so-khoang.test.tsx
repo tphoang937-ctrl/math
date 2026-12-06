@@ -37,7 +37,7 @@ describe('TrucSoKhoang', () => {
     fireEvent.input(screen.getByLabelText('Tập A'), { target: { value: '[1, 10)' } });
     expect(ketQua(container)).toBe('[1, 7)');
     fireEvent.input(screen.getByLabelText('Tập B'), { target: { value: 'x^3 > 0' } });
-    expect(container.querySelector('[role="alert"]')!.textContent).toMatch(/bậc/);
+    expect(container.querySelector('.tt-loi-diu')!.textContent).toMatch(/bậc/);
   });
 
   it('ví dụ gợi ý nạp cả hai tập', () => {

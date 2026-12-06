@@ -1,5 +1,5 @@
 import { useId, useMemo, useState } from 'preact/hooks';
-import { Demo, NumberInput, Select } from '../core';
+import { Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { dacBiet, phuTrum, posetChiaHet, posetTapCon, posetUoc, tang, type Poset } from './lib/quan-he';
 import './co-so-toan.css';
 
@@ -30,7 +30,7 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
   const [A, setA] = useState<number[]>([]);
   const inputId = useId();
 
-  const P = useMemo((): Poset | null => {
+  const Pmoi = useMemo((): Poset | null => {
     if (tap === 'tap-con') return posetTapCon([...Array(k).keys()].map((i) => String(i + 1)));
     if (tap === 'tu-nhap') {
       const xs = docDs(src);
@@ -38,6 +38,9 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
     }
     return posetUoc(n);
   }, [tap, n, k, src]);
+  // gõ dở danh sách: giữ biểu đồ của tập hợp lệ gần nhất (không mất hình, trang không nhảy)
+  const { giaTri: P, dangCho } = useHopLeGanNhat(Pmoi);
+  const loi = Pmoi ? null : 'Nhập các số nguyên dương, cách nhau bởi dấu phẩy (tối đa 16 số).';
   const doi = (f: () => void) => {
     f();
     setA([]);
@@ -72,7 +75,14 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
       </div>
     </>
   );
-  if (!P) return <Demo title="Biểu đồ Hasse" controls={controls} readout={<p class="cst-loi">Nhập các số nguyên dương, cách nhau bởi dấu phẩy (tối đa 16 số).</p>}>{null}</Demo>;
+  if (!P)
+    return (
+      <Demo title="Biểu đồ Hasse" controls={controls} readout={<KetQuaCho dang_cho={dangCho} loi={loi} />}>
+        <KhungCho dang_cho={dangCho} cao_giu_cho="14rem">
+          <div class="tt-giu-cho" />
+        </KhungCho>
+      </Demo>
+    );
 
   const N = P.nhan.length;
   const t = tang(P);
@@ -99,7 +109,8 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
       title="Biểu đồ Hasse"
       controls={controls}
       readout={
-        A.length ? (
+        <KetQuaCho dang_cho={dangCho} loi={loi} co_hinh_cu>
+        {A.length ? (
           <ul class="cst-tinh-chat">
             <li>A = {`{${A.map((i) => P.nhan[i]).join('; ')}}`}</li>
             <li>Phần tử lớn nhất: {mot(d.lonNhat)}. Phần tử nhỏ nhất: {mot(d.nhoNhat)}.</li>
@@ -123,10 +134,12 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
             </li>
             <li>Bấm các đỉnh để chọn một tập con A.</li>
           </ul>
-        )
+        )}
+        </KetQuaCho>
       }
       note="Đọc biểu đồ: x ≤ y khi đi được từ x lên y theo các cạnh, luôn hướng lên. Đỉnh tô đậm thuộc A; viền xanh là chặn trên, viền cam là chặn dưới của A."
     >
+      <KhungCho dang_cho={dangCho} cao_giu_cho="14rem">
       <div class="cst-cuon">
         <svg class="cst-hasse" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: `${Math.min(W, 560) * 0.85}px` }} role="group" aria-label="Biểu đồ Hasse">
           {canh.map(([i, j]) => (
@@ -159,6 +172,7 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
           })}
         </svg>
       </div>
+      </KhungCho>
     </Demo>
   );
 }

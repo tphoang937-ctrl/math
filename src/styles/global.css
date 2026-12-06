@@ -352,10 +352,37 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 .tt-table td { padding-right: 12px; }
 .tt-note { font-size: 0.88rem; color: var(--chu-nhat); margin: 8px 0 0; }
 /* hàng nút chèn ký hiệu cho ô nhập biểu thức (core/BanPhimKyHieu) */
+/* trong lưới điều khiển của Demo: hàng nút và gợi ý chiếm trọn một hàng, nằm ngay dưới ô nhập (không lệch sang cột phải) */
+.tt-controls > .tt-ban-phim-khoi, .tt-controls > .cst-goi-y, .tt-controls > .tt-buttons[aria-label='Gợi ý'] { grid-column: 1 / -1; }
+.tt-ban-phim-khoi { min-width: 0; }
 .tt-ban-phim { display: flex; flex-wrap: wrap; gap: var(--k-1); margin-top: var(--k-1); max-width: 100%; }
 .tt-ban-phim button { min-width: 40px; min-height: 40px; padding: 0 var(--k-2); font-family: var(--font-mono); font-size: var(--co-chu); line-height: 1; display: inline-grid; place-items: center; touch-action: manipulation; }
 @media (pointer: coarse) { .tt-ban-phim button { min-width: var(--cham); min-height: var(--cham); } }
 .tt-go-tat { margin-top: var(--k-1); }
+/* giữ hình khi đang gõ dở biểu thức (core/GiuHinh): mờ đi + nhãn chờ, không đổi kích thước */
+.tt-khung-cho { position: relative; }
+.tt-khung-cho-noi, .tt-ket-qua-cho { box-sizing: border-box; }
+/* bảng cao hơn trần (4–5 biến) cuộn bên trong khung, tiêu đề cột dính trên đầu */
+.tt-cuon-doc { max-height: min(26rem, 70vh); overflow: auto; overscroll-behavior: contain; }
+.tt-cuon-doc .ctrr-scroll, .tt-cuon-doc .cst-cuon { overflow: visible; }
+.tt-cuon-doc thead th { position: sticky; top: 0; z-index: 1; background: var(--nen-2); }
+.tt-khung-cho[data-dang-cho] > .tt-khung-cho-noi { opacity: 0.4; filter: grayscale(0.6); pointer-events: none; }
+.tt-khung-cho-nhan { position: absolute; top: var(--k-2); left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: var(--k-2); max-width: calc(100% - var(--k-4)); padding: var(--k-1) var(--k-3); border-radius: var(--bo-tron); background: var(--nen-hop); border: 1px solid var(--vien); box-shadow: var(--bong-noi); color: var(--chu-nhat); font-size: var(--co-chu-nho); line-height: 1.3; pointer-events: none; }
+.tt-cho-cham { display: inline-flex; gap: 3px; }
+.tt-cho-cham i { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .tt-khung-cho-noi { transition: opacity var(--chuyen-dong); }
+  .tt-cho-cham i { animation: tt-cho 1.2s ease-in-out infinite; }
+  .tt-cho-cham i:nth-child(2) { animation-delay: 0.2s; }
+  .tt-cho-cham i:nth-child(3) { animation-delay: 0.4s; }
+}
+@keyframes tt-cho { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.tt-ket-qua-cho { display: grid; }
+.tt-ket-qua-lop { grid-area: 1 / 1; min-width: 0; }
+.tt-ket-qua-lop[data-an] { visibility: hidden; }
+.tt-loi-diu { margin: 4px 0; color: var(--chu-nhat); }
+.tt-khung-cho-nhan .tt-loi-diu { margin: 0; }
+.tt-loi-diu-tieu-de { font-weight: 600; }
 .tt-ok { color: var(--tot); font-weight: 600; }
 .tt-bad { color: var(--xau); font-weight: 600; }
 
@@ -446,3 +473,5 @@ details.loi-giai[open] > summary { margin-bottom: var(--k-3); }
 }
 @media (min-width: 1100px) { .muc-luc a { margin-left: -1px; } }
 @media (max-width: 1099px) { .bo-cuc-bai > article { max-width: var(--rong-doc); margin-inline: auto; } }
+/* khung giữ chỗ khi chưa có biểu thức hợp lệ nào: hình rỗng cùng cỡ thường gặp, không co khung */
+.tt-giu-cho { min-height: 160px; border: 1px dashed var(--vien); border-radius: var(--bo); }

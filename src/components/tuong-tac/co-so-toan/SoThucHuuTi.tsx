@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'preact/hooks';
-import { BanPhimKyHieu, KY_HIEU, Demo, Slider, Tex } from '../core';
+import { BanPhimKyHieu, KY_HIEU, Demo, KhungCho, Slider, Tex, useHopLeGanNhat } from '../core';
 import { buocGanCan2, dauBinhPhuongTru2, docHuuTi, phanSoTrongKhoang, vietHuuTi, vietThapPhan, xapXiCan2, type HuuTi } from './lib/so-thuc';
 import './co-so-toan.css';
 
@@ -31,11 +31,13 @@ function LoHong({ r0 }: { r0: string }) {
   const [chu, setChu] = useState(r0);
   const [day, setDay] = useState<HuuTi[]>([]);
 
-  const r = docHuuTi(chu);
+  const rMoi = docHuuTi(chu);
   let loi = '';
-  if (!r) loi = 'Không đọc được số hữu tỉ: viết dạng 3/2, 1,5 hoặc 2.';
-  else if (r.p <= 0n) loi = 'Minh hoạ chỉ xét r > 0.';
-  const dayDu = r && !loi ? [r, ...day] : [];
+  if (!rMoi) loi = 'Không đọc được số hữu tỉ: viết dạng 3/2, 1,5 hoặc 2.';
+  else if (rMoi.p <= 0n) loi = 'Minh hoạ chỉ xét r > 0.';
+  // gõ dở r: giữ dãy của số hợp lệ gần nhất (không mất, trang không nhảy)
+  const { giaTri: r, dangCho } = useHopLeGanNhat(rMoi && !loi ? rMoi : null);
+  const dayDu = r ? [r, ...day] : [];
   const cuoi = dayDu[dayDu.length - 1];
 
   const hang = Array.from({ length: k + 1 }, (_, i) => ({ i, ...xapXiCan2(i) }));
@@ -64,7 +66,7 @@ function LoHong({ r0 }: { r0: string }) {
                 }}
               />
             </div>
-            <button type="button" class="cst-nut" disabled={!cuoi || day.length >= 8} onClick={() => cuoi && setDay([...day, buocGanCan2(cuoi)])}>
+            <button type="button" class="cst-nut" disabled={dangCho || !cuoi || day.length >= 8} onClick={() => cuoi && setDay([...day, buocGanCan2(cuoi)])}>
               Bước tiếp
             </button>
             <button type="button" class="cst-nut" onClick={() => setDay([])}>
@@ -75,12 +77,7 @@ function LoHong({ r0 }: { r0: string }) {
         </>
       }
       readout={
-        loi ? (
-          <p role="alert" class="cst-loi">
-            {loi}
-          </p>
-        ) : (
-          <>
+        <KhungCho dang_cho={dangCho} loi={loi}>
             <ol class="cst-day-buoc">
               {dayDu.map((x, i) => (
                 <li key={i}>
@@ -94,8 +91,7 @@ function LoHong({ r0 }: { r0: string }) {
                 ? `${vietHuuTi(cuoi)} là một chặn trên hữu tỉ của S, nhưng bước tiếp luôn cho một chặn trên hữu tỉ nhỏ hơn: không có chặn trên hữu tỉ nhỏ nhất.`
                 : `${cuoi ? vietHuuTi(cuoi) : ''} là phần tử của S, và bước tiếp luôn cho một phần tử lớn hơn vẫn trong S: S không có phần tử lớn nhất.`}
             </p>
-          </>
-        )
+        </KhungCho>
       }
       note="S = {x ∈ Q : x > 0, x² < 2}. Bảng: a_k là xấp xỉ thiếu của √2 với k chữ số (thuộc S), b_k = a_k + 10^(−k) là xấp xỉ thừa (chặn trên hữu tỉ). Nhập r rồi bấm Bước tiếp để áp dụng r ↦ (2r + 2)/(r + 2): dãy dồn về √2 nhưng không bao giờ chạm, vì √2 không có trong Q."
     >

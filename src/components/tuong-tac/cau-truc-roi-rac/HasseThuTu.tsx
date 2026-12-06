@@ -1,5 +1,15 @@
-import { useId, useMemo, useState } from "preact/hooks";
-import { Demo, Select, Tex } from "../core";
+import { useId, useMemo, useRef, useState } from "preact/hooks";
+import {
+  BanPhimKyHieu,
+  Demo,
+  KetQuaCho,
+  KhungCho,
+  KY_HIEU,
+  Select,
+  Tex,
+  useHopLeGanNhat,
+  type KyHieu,
+} from "../core";
 import { tang } from "../co-so-toan/lib/quan-he";
 import {
   THU_TU,
@@ -25,6 +35,14 @@ const MAU: Record<ThuTu["id"], string> = {
   "tu-dien": "(2, 1), (1, 9), (2, 0), (1, 3)",
 };
 
+/** ký hiệu cho tập các cặp (a, b); tập số chỉ gồm chữ số và dấu phẩy nên không cần nút */
+const KY_HIEU_CAP: KyHieu[] = [
+  KY_HIEU.moNgoac,
+  KY_HIEU.dongNgoac,
+  { nhan: ",", chen: ", ", ten: "Chèn dấu phẩy" },
+  KY_HIEU.tru,
+];
+
 const ds = (A: PhanTu[], I: number[]) =>
   I.map((i) => tenPhanTu(A[i]!)).join(", ");
 
@@ -38,6 +56,11 @@ export default function HasseThuTu({
   const inputId = useId();
   const t = THU_TU.find((x) => x.id === id)!;
   const doc = useMemo(() => docPhanTu(src, t.kieu), [src, t.kieu]);
+  const oNhap = useRef<HTMLInputElement>(null);
+  // gõ dở tập A: giữ tập hợp lệ gần nhất (biểu đồ không mất, trang không nhảy)
+  const giu = useHopLeGanNhat(doc.ds ? { ds: doc.ds, kieu: t.kieu } : null);
+  const hl = giu.giaTri && giu.giaTri.kieu === t.kieu ? giu.giaTri.ds : null;
+  const dangCho = giu.dangCho;
 
   const doiThuTu = (v: ThuTu["id"]) => {
     const moi = THU_TU.find((x) => x.id === v)!;
@@ -61,6 +84,7 @@ export default function HasseThuTu({
       <div class="ctrr-input">
         <label for={inputId}>Tập A (cách nhau bằng dấu phẩy)</label>
         <input
+          ref={oNhap}
           id={inputId}
           type="text"
           spellcheck={false}
@@ -68,25 +92,24 @@ export default function HasseThuTu({
           onInput={(e) => setSrc((e.target as HTMLInputElement).value)}
         />
       </div>
+      {t.kieu === "cap" && <BanPhimKyHieu ky_hieu={KY_HIEU_CAP} o_nhap={oNhap} />}
     </>
   );
 
-  if (!doc.ds) {
+  if (!hl) {
     return (
       <Demo
         title="Biểu đồ Hasse, sup và inf"
         controls={controls}
-        readout={
-          <p role="alert" class="tt-bad">
-            {doc.loi}
-          </p>
-        }
+        readout={<KetQuaCho dang_cho={dangCho} loi={doc.loi} />}
       >
-        {null}
+        <KhungCho dang_cho={dangCho} cao_giu_cho="10rem">
+          <div class="tt-giu-cho" />
+        </KhungCho>
       </Demo>
     );
   }
-  const A = doc.ds;
+  const A = hl;
   const P = {
     nhan: A.map(tenPhanTu),
     le: (i: number, j: number) => t.le(A[i]!, A[j]!),
@@ -151,9 +174,14 @@ export default function HasseThuTu({
     <Demo
       title="Biểu đồ Hasse, sup và inf"
       controls={controls}
-      readout={readout}
+      readout={
+        <KetQuaCho dang_cho={dangCho} loi={doc.loi} co_hinh_cu>
+          {readout}
+        </KetQuaCho>
+      }
       note="Phần tử nhỏ hơn nằm thấp hơn; chỉ vẽ cạnh giữa hai phần tử kề nhau (không có phần tử nào ở giữa), bỏ khuyên và cạnh suy ra được nhờ bắc cầu. Viền đậm: tối đại; nền tô: tối tiểu."
     >
+      <KhungCho dang_cho={dangCho} cao_giu_cho="10rem">
       <svg
         class="ctrr-svg ctrr-hasse"
         viewBox={`0 0 ${W} ${H}`}
@@ -193,6 +221,7 @@ export default function HasseThuTu({
           );
         })}
       </svg>
+      </KhungCho>
     </Demo>
   );
 }
