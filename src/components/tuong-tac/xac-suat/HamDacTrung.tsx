@@ -83,7 +83,7 @@ export default function HamDacTrung({
           </p>
         </>
       }
-      note="Kéo b: đường cong bên phải quay quanh gốc (nhân với e^{itb}), phần thực và phần ảo dao động, nhưng môđun |φ| không đổi. Kéo a: đồ thị bị nén theo trục t (φ_X(at)). Phân phối đối xứng quanh 0 (đều, chuẩn, Cauchy với b = 0) có φ thực. Rời rạc trên số nguyên (Bernoulli, Poisson) thì φ tuần hoàn chu kỳ 2π/a."
+      note="Kéo b: đường cong bên phải quay quanh gốc (nhân với e^(itb)), phần thực và phần ảo dao động, nhưng môđun |φ| không đổi. Kéo a: đồ thị bị nén theo trục t (φ_X(at)). Phân phối đối xứng quanh 0 (đều, chuẩn, Cauchy với b = 0) có φ thực. Rời rạc trên số nguyên (Bernoulli, Poisson) thì |φ| tuần hoàn chu kỳ 2π/a (φ cũng tuần hoàn khi b = 0)."
     >
       <div class="xs-dd">
         <Plot x={[-T, T]} y={[-1.1, 1.1]} height={300} label="Phần thực, phần ảo và môđun của φ theo t" xLabel="t" yLabel="φ(t)">

@@ -46,7 +46,7 @@ chuong:
     ten: Các định lý giới hạn
     do_kho: 3
     bai:
-      - { id: luat-so-lon, ten: Bất đẳng thức Chebyshev và luật số lớn, do_kho: 3, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai, giai-tich-1/day-so/gioi-han-day-so] }
+      - { id: luat-so-lon, ten: Bất đẳng thức Chebyshev và luật số lớn, do_kho: 3, tien_quyet: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai, xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-deu-mu, giai-tich-1/day-so/gioi-han-day-so] }
       - { id: hoi-tu-bien-ngau-nhien, ten: Các dạng hội tụ của dãy biến ngẫu nhiên, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do] }
-      - { id: ham-dac-trung, ten: Hàm đặc trưng, do_kho: 3, tien_quyet: [xac-suat/vecto-ngau-nhien/hiep-phuong-sai, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan] }
+      - { id: ham-dac-trung, ten: Hàm đặc trưng, do_kho: 3, tien_quyet: [xac-suat/vecto-ngau-nhien/hiep-phuong-sai, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan, xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-poisson, xac-suat/dinh-ly-gioi-han/hoi-tu-bien-ngau-nhien] }
       - { id: dinh-ly-gioi-han-trung-tam, ten: Định lý giới hạn trung tâm, do_kho: 3, tien_quyet: [xac-suat/dinh-ly-gioi-han/luat-so-lon, xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan, xac-suat/dinh-ly-gioi-han/hoi-tu-bien-ngau-nhien, xac-suat/dinh-ly-gioi-han/ham-dac-trung] }

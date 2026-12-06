@@ -16,8 +16,10 @@ import HamDacTrung from '../../../../components/tuong-tac/xac-suat/HamDacTrung.t
 Muốn biết phân phối của tổng $X + Y$ hai biến độc lập, cách trực tiếp là **tích chập**: $P(X + Y = k) = \sum_j P(X = j)\, P(Y = k - j)$, hoặc tích phân tương ứng cho mật độ. Cộng ba, bốn, $n$ biến thì tích chập lồng nhau rất nhanh trở nên không tính nổi. Hàm đặc trưng là một "phép đổi toạ độ" biến tích chập thành **phép nhân**, giống như logarit biến phép nhân thành phép cộng:
 
 $$
-\varphi_{X+Y}(t) = \varphi_X(t)\, \varphi_Y(t) \qquad \text{khi } X, Y \text{ độc lập}.
+\varphi_{X+Y}(t) = \varphi_X(t)\, \varphi_Y(t)
 $$
+
+khi $X, Y$ độc lập.
 
 Hình dung như sau. Với mỗi $t$ cố định, số phức $e^{itX} = \cos tX + i \sin tX$ là một điểm trên **đường tròn đơn vị**, ở góc $tX$. Mỗi giá trị của $X$ cho một điểm, và $\varphi_X(t) = E\, e^{itX}$ là **trọng tâm** của các điểm đó, mỗi điểm mang khối lượng bằng xác suất của nó. Vì trọng tâm của các điểm trên đường tròn nằm trong hình tròn, $|\varphi_X(t)| \le 1$: hàm đặc trưng **luôn tồn tại**, kể cả khi $X$ không có kỳ vọng. Đây là ưu điểm so với hàm sinh moment $E\, e^{tX}$, có thể bằng $+\infty$.
 
@@ -165,7 +167,7 @@ Như vậy, để chứng minh một dãy hội tụ theo phân phối, chỉ c�
 
 <LuuY tieu_de="hàm sinh moment">
 
-Nhiều giáo trình dùng **hàm sinh moment** $M_X(t) = E\, e^{tX}$ (số thực). Khi $M_X$ hữu hạn trên một khoảng quanh $0$, nó cũng xác định phân phối và cho moment: $M_X^{(k)}(0) = E(X^k)$, không có thừa số $i$. Nhưng $M_X$ có thể bằng $+\infty$ với mọi $t \ne 0$ (Cauchy, Student, log-chuẩn), còn $\varphi_X$ thì luôn tồn tại. Khi cả hai tồn tại, $\varphi_X(t) = M_X(it)$ theo nghĩa thác triển: ví dụ chuẩn tắc có $M(t) = e^{t^2/2}$ và $\varphi(t) = e^{-t^2/2}$.
+Nhiều giáo trình dùng **hàm sinh moment** $M_X(t) = E\, e^{tX}$ (số thực). Khi $M_X$ hữu hạn trên một khoảng quanh $0$, nó cũng xác định phân phối và cho moment: $M_X^{(k)}(0) = E(X^k)$, không có thừa số $i$. Nhưng $M_X$ có thể bằng $+\infty$ với mọi $t \ne 0$ (Cauchy, Student) hoặc với mọi $t > 0$ (log-chuẩn), còn $\varphi_X$ thì luôn tồn tại. Khi cả hai tồn tại, $\varphi_X(t) = M_X(it)$ theo nghĩa thác triển: ví dụ chuẩn tắc có $M(t) = e^{t^2/2}$ và $\varphi(t) = e^{-t^2/2}$.
 
 </LuuY>
 
@@ -381,7 +383,7 @@ $X \sim B(2; 0{,}5)$ và $Y \sim B(3; 0{,}5)$ độc lập. Dùng hàm đặc tr
 
 <BaiTap id="bt-7" muc="van-dung">
 
-$X$ có phân phối Laplace, mật độ $f(x) = \frac12 e^{-|x|}$. Biết $\varphi_X(t) = \frac{1}{1 + t^2}$ (Ví dụ 4), dùng hàm đặc trưng tính $D(X)$.
+$X$ có phân phối Laplace, mật độ $f(x) = \frac12 e^{-|x|}$. Biết $\varphi_X(t) = \frac{1}{1 + t^2}$ (ví dụ về phân phối Laplace trong mục Ví dụ), dùng hàm đặc trưng tính $D(X)$.
 
 <DapSo gia_tri="2" />
 
@@ -415,7 +417,7 @@ $$
 
 **Bước 3 – nhận dạng giới hạn.** $e^{it/\lambda} = E\, e^{it \cdot (1/\lambda)}$ là hàm đặc trưng của hằng số $\frac1\lambda$, liên tục tại $0$. Theo định lý Lévy, $\overline X_n \xrightarrow{d} \frac{1}{\lambda}$.
 
-**Bước 4.** Hội tụ theo phân phối tới **hằng số** kéo theo hội tụ theo xác suất (bài các dạng hội tụ), nên $\overline X_n \xrightarrow{P} \frac1\lambda$: một chứng minh luật yếu số lớn không dùng Chebyshev. Chứng minh này chỉ cần $\varphi$ khả vi tại $0$, tức về bản chất chỉ cần kỳ vọng hữu hạn (luật số lớn Khinchin).
+**Bước 4.** Hội tụ theo phân phối tới **hằng số** kéo theo hội tụ theo xác suất (bài các dạng hội tụ), nên $\overline X_n \xrightarrow{P} \frac1\lambda$: một chứng minh luật yếu số lớn không dùng Chebyshev. Chứng minh này chỉ dùng khai triển $\varphi(s) = 1 + is\mu + o(s)$ khi $s \to 0$, đúng khi $E|X_1| < \infty$; vì vậy cùng cách làm cho luật số lớn Khinchin (chỉ cần kỳ vọng hữu hạn).
 
 </LoiGiai>
 
@@ -441,7 +443,7 @@ Hàm này tuần hoàn chu kỳ $2\pi$. Hàm đặc trưng tuần hoàn chu kỳ
 
 **$e^{-t^4}$: không.** Nếu $\varphi(t) = e^{-t^4} = 1 - t^4 + \dots$ là hàm đặc trưng của $X$ thì $\varphi$ khả vi vô hạn lần, $\varphi'(0) = \varphi''(0) = 0$. Từ $-\varphi''(0) = 0$ suy ra $E(X^2) = 0$ (dùng định lý: $\varphi''(0)$ tồn tại thì $E(X^2) < \infty$ và bằng $-\varphi''(0)$), nên $X = 0$ hầu chắc chắn và $\varphi \equiv 1$, mâu thuẫn.
 
-**$\frac{1}{1 + t^2}$: có**, là hàm đặc trưng của phân phối Laplace (Ví dụ 4).
+**$\frac{1}{1 + t^2}$: có**, là hàm đặc trưng của phân phối Laplace (ví dụ về phân phối Laplace trong mục Ví dụ).
 
 </LoiGiai>
 
@@ -478,7 +480,7 @@ $$
 
 <SaiLam tieu_de="nhầm hàm đặc trưng với hàm Laplace">
 
-Trong đề thi của môn, $\varphi(x)$ thường là **hàm Laplace** $\int_0^x \frac{1}{\sqrt{2\pi}}e^{-u^2/2}du$, còn hàm đặc trưng cũng hay được ký hiệu $\varphi$. Khi làm bài, ghi rõ chỉ số $\varphi_X(t)$ cho hàm đặc trưng để không nhầm. Hai hàm khác hẳn nhau: hàm Laplace là số thực trong $(-\frac12; \frac12)$, hàm đặc trưng nhận giá trị phức.
+Trong nhiều giáo trình và bảng tra trong nước, $\varphi(x)$ là **hàm Laplace** $\int_0^x \frac{1}{\sqrt{2\pi}}e^{-u^2/2}du$, còn hàm đặc trưng cũng hay được ký hiệu $\varphi$. Khi làm bài, ghi rõ chỉ số $\varphi_X(t)$ cho hàm đặc trưng để không nhầm. Hai hàm khác hẳn nhau: hàm Laplace là số thực trong $(-\frac12; \frac12)$, hàm đặc trưng nhận giá trị phức.
 
 </SaiLam>
 

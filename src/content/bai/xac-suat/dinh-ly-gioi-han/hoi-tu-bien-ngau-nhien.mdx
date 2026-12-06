@@ -138,7 +138,7 @@ $X_n \sim U\left[0; \frac1n\right]$ trên cùng không gian, chẳng hạn $X_n 
 Lấy $\Omega = [0; 1]$ với xác suất là độ dài, $\omega$ là một điểm chọn đều. Viết $n = 2^k + j$ với $0 \le j < 2^k$ và đặt $X_n = \mathbf 1_{I_n}$, $I_n = \left[\frac{j}{2^k}; \frac{j + 1}{2^k}\right)$: ở tầng $k$, $2^k$ cửa sổ dài $2^{-k}$ quét hết $[0; 1]$.
 
 - $P(X_n \ne 0) = 2^{-k} \to 0$ và $E|X_n|^p = 2^{-k} \to 0$: hội tụ về 0 theo xác suất và trong mọi $L^p$.
-- Nhưng mỗi tầng có đúng một cửa sổ chứa $\omega$, nên $X_n(\omega) = 1$ với vô hạn $n$ (và $= 0$ với vô hạn $n$ khác): $X_n(\omega)$ không hội tụ, với **mọi** $\omega$.
+- Nhưng mỗi tầng có đúng một cửa sổ chứa $\omega$, nên $X_n(\omega) = 1$ với vô hạn $n$ (và $= 0$ với vô hạn $n$ khác): $X_n(\omega)$ không hội tụ, với **mọi** $\omega \in [0; 1)$.
 
 Dãy con $X_{2^k} = \mathbf 1_{[0;\, 2^{-k})}$ thì hội tụ về 0 với mọi $\omega > 0$, đúng như định lý Riesz.
 
@@ -322,7 +322,7 @@ $X_1, X_2, \dots$ **độc lập**, $P(X_n = 1) = \frac1n$, $P(X_n = 0) = 1 - \f
 
 **Bước 1 – theo xác suất.** Với $0 < \varepsilon \le 1$: $P(|X_n| \ge \varepsilon) = \frac1n \to 0$.
 
-**Bước 2 – quy về "vô hạn lần".** Vì $X_n \in \{0, 1\}$, dãy $X_n(\omega) \to 0$ khi và chỉ khi $X_n(\omega) = 0$ từ một chỉ số nào đó trở đi. Ta chứng minh với mọi $n$, $P(X_m = 0 \text{ với mọi } m \ge n) = 0$.
+**Bước 2 – quy về "vô hạn lần".** Vì $X_n \in \{0, 1\}$, dãy $X_n(\omega) \to 0$ khi và chỉ khi $X_n(\omega) = 0$ từ một chỉ số nào đó trở đi. Ta chứng minh với mọi $n$, $P(X_m = 0\ \ \forall m \ge n) = 0$.
 
 **Bước 3 – tính bằng độc lập.** Với $N > n \ge 2$:
 
@@ -372,13 +372,13 @@ vì $\{X_n \ge c + \varepsilon\} \subset \{X_n > c + \frac\varepsilon2\}$.
 
 <SaiLam tieu_de="kiểm tra hội tụ theo xác suất rồi kết luận hội tụ trong Lᵖ">
 
-$P(X_n \ne 0) \to 0$ không đủ: phải tính $E|X_n|^p$. Giá trị hiếm nhưng rất lớn có thể làm moment không giảm (gai cao dần, ví dụ $\pm n^2$ với $p \ge 2{,}5$).
+$P(X_n \ne 0) \to 0$ không đủ: phải tính $E|X_n|^p$. Giá trị hiếm nhưng rất lớn có thể làm moment không giảm (gai cao dần, ví dụ $X_n = \pm n^2$ với xác suất $\frac{1}{2n^5}$ mỗi phía, còn lại bằng 0: $E|X_n|^p = n^{2p - 5}$ không dần về 0 khi $p \ge 2{,}5$).
 
 </SaiLam>
 
 <SaiLam tieu_de="tính E|Xₙ|ᵖ mà quên trị tuyệt đối">
 
-Với $X_n = \pm n^2$ đối xứng, $E(X_n^3) = 0$ nhưng $E|X_n|^3 = n$. Hội tụ trong $L^3$ đòi $E|X_n - X|^3 \to 0$, có trị tuyệt đối.
+Với $X_n = \pm n^2$ (xác suất $\frac{1}{2n^5}$ mỗi phía, còn lại bằng 0), $E(X_n^3) = 0$ nhưng $E|X_n|^3 = n$. Hội tụ trong $L^3$ đòi $E|X_n - X|^3 \to 0$, có trị tuyệt đối.
 
 </SaiLam>
 
