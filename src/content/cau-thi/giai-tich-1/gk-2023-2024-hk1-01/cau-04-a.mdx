@@ -1,0 +1,25 @@
+---
+de_thi: giai-tich-1/gk-2023-2024-hk1-01
+so_cau: 4
+y: a
+bai: [giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh]
+muc: van-dung-cao
+loai_loi_giai: tu-soan
+---
+
+Cho $a, b, c \in \mathbb{R}$ sao cho $\dfrac{a}{5} - \dfrac{b}{4} + \dfrac{c}{3} = 0$. Chứng minh rằng phương trình $ax^2 - bx + c = 0$ có nghiệm trên $(0, 1)$.
+
+<LoiGiai>
+
+**Bước 1 (đoán nguyên hàm).** Điều kiện đề cho giống giá trị tại $1$ của $\dfrac{a}{5}x^5 - \dfrac b4 x^4 + \dfrac c3 x^3$, và đạo hàm của hàm này là $x^2(ax^2 - bx + c)$. Đặt
+$$F(x) = \frac{a}{5}x^5 - \frac b4 x^4 + \frac c3 x^3 .$$
+
+**Bước 2 (điều kiện Rolle).** $F$ là đa thức nên liên tục trên $[0; 1]$, khả vi trên $(0; 1)$. $F(0) = 0$ và $F(1) = \dfrac a5 - \dfrac b4 + \dfrac c3 = 0$.
+
+**Bước 3 (Rolle).** Tồn tại $\xi \in (0; 1)$ với $F'(\xi) = \xi^2(a\xi^2 - b\xi + c) = 0$.
+
+**Bước 4.** Vì $\xi \ne 0$ nên $a\xi^2 - b\xi + c = 0$: $\xi$ là nghiệm cần tìm.
+
+Lưu ý: định lý giá trị trung gian không dùng được trực tiếp vì không biết dấu của $c$ và $a - b + c$.
+
+</LoiGiai>
