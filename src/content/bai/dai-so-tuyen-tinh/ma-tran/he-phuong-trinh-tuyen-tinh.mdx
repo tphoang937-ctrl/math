@@ -36,7 +36,7 @@ Bấm **Bước tiếp** để xem từng phép biến đổi. Ở hệ hai ẩn
 
 <KhuGauss maTran={[[1, 1, 3], [1, -1, 1]]} soCotHeSo={2} rutGon tieuDe="Hệ hai ẩn: mỗi phương trình là một đường thẳng" />
 
-Với hệ ba ẩn dưới đây (ví dụ 1), xem thuật toán chạy, rồi chuyển sang **Tự làm** và tự khử lại từ đầu: chọn phép biến đổi, hàng, hệ số $k$ (nhập được phân số như `-3/2`), bấm **Áp dụng**. Minh hoạ báo khi ma trận đã ở dạng bậc thang.
+Với hệ ba ẩn của ví dụ *nghiệm duy nhất* ở mục Ví dụ, xem thuật toán chạy, rồi chuyển sang **Tự làm** và tự khử lại từ đầu: chọn phép biến đổi, hàng, hệ số $k$ (nhập được phân số như `-3/2`), bấm **Áp dụng**. Minh hoạ báo khi ma trận đã ở dạng bậc thang.
 
 <KhuGauss maTran={[[1, 1, 1, 6], [2, -1, 1, 3], [1, 2, -1, 2]]} soCotHeSo={3} />
 
@@ -142,7 +142,9 @@ $$
 \left(\begin{array}{cccc|c} 1 & 2 & -1 & 1 & 2 \\ 2 & 4 & 1 & 5 & 7 \\ 1 & 2 & 2 & 4 & 5 \end{array}\right)
 \xrightarrow[h_3 \to h_3 - h_1]{h_2 \to h_2 - 2h_1}
 \left(\begin{array}{cccc|c} 1 & 2 & -1 & 1 & 2 \\ 0 & 0 & 3 & 3 & 3 \\ 0 & 0 & 3 & 3 & 3 \end{array}\right)
-\xrightarrow[h_2 \to \frac13 h_2]{h_3 \to h_3 - h_2}
+\xrightarrow{h_3 \to h_3 - h_2}
+\left(\begin{array}{cccc|c} 1 & 2 & -1 & 1 & 2 \\ 0 & 0 & 3 & 3 & 3 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right)
+\xrightarrow{h_2 \to \frac13 h_2}
 \left(\begin{array}{cccc|c} 1 & 2 & -1 & 1 & 2 \\ 0 & 0 & 1 & 1 & 1 \\ 0 & 0 & 0 & 0 & 0 \end{array}\right).
 $$
 

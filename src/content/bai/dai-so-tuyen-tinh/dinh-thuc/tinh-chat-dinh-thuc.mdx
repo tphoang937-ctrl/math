@@ -47,11 +47,32 @@ Với $A$ vuông cấp $n$:
 
 </TinhChat>
 
+**Ý chứng minh.** Ta dùng định lý khai triển Laplace theo một hàng hay một cột bất kỳ (bài *Định thức*).
+
+- **(6) và (3).** Khai triển theo hàng $i$: $\det A = \sum_k a_{ik}A_{ik}$. Các phần bù đại số $A_{ik}$ không chứa phần tử nào của hàng $i$. Vậy $\det A$ là biểu thức bậc nhất theo các phần tử của hàng $i$, tức là cộng được theo hàng $i$ (tính chất 6) và nhân $k$ khi hàng $i$ nhân $k$ (tính chất 3).
+- **(2)** chứng minh bằng quy nạp theo $n$. Với $n = 2$, kiểm tra trực tiếp. Với $n \ge 3$, khai triển theo một hàng **không** nằm trong hai hàng bị đổi. Dấu $(-1)^{i+k}$ giữ nguyên. Mỗi định thức con cấp $n - 1$ cũng bị đổi chỗ hai hàng, nên đổi dấu theo giả thiết quy nạp.
+- **(5).** Nếu hai hàng bằng nhau, đổi chỗ chúng thì ma trận không đổi, còn định thức đổi dấu theo (2). Vậy $\det A = -\det A$, tức $\det A = 0$. Hai hàng tỉ lệ: đưa hệ số tỉ lệ ra ngoài bằng (3) để về hai hàng bằng nhau. Một hàng toàn 0: áp dụng (3) với $k = 0$.
+- **(4).** Theo (6), $\det(\dots, h_i + kh_j, \dots) = \det A + k\det(\dots, h_j, \dots, h_j, \dots)$. Định thức sau có hai hàng bằng nhau nên bằng 0 theo (5).
+- **(1)** chứng minh bằng quy nạp. Khai triển $\det A^T$ theo hàng 1 chính là khai triển theo cột 1 các phần tử của $A$. Mỗi định thức con của $A^T$ là định thức của chuyển vị một định thức con tương ứng của $A$, nên hai bên bằng nhau theo giả thiết quy nạp.
+
 <DinhLy tieu_de="định thức của tích">
 
 Với $A, B$ vuông cùng cấp: $\det(AB) = \det A \cdot \det B$.
 
 </DinhLy>
+
+**Ý chứng minh.** Gọi $E$ là ma trận sơ cấp, tức là ma trận thu được từ $I$ bằng một phép biến đổi hàng. Nhân $E$ vào bên trái $M$ chính là làm phép biến đổi đó trên các hàng của $M$. Theo tính chất 2, 3, 4:
+
+$$
+\det(EM) = \det E \cdot \det M,
+$$
+
+với $\det E = -1$, $k$ hoặc $1$ (khác 0). Khử Gauss–Jordan cho $E_r \cdots E_1 A = R$, trong đó $R$ là dạng bậc thang rút gọn của $A$.
+
+- Nếu $R = I$, ta có $A = E_1^{-1} \cdots E_r^{-1}$. Nghịch đảo của một ma trận sơ cấp cũng là ma trận sơ cấp. Áp dụng công thức trên nhiều lần, được $\det(AB) = \det E_1^{-1} \cdots \det E_r^{-1} \cdot \det B = \det A \cdot \det B$.
+- Nếu $R \ne I$, thì $R$ có một hàng toàn 0. Khi đó $RB$ cũng có hàng toàn 0, nên $\det R = \det(RB) = 0$. Vì $\det R$ bằng $\det A$ nhân các số $\det E_j \ne 0$, ta có $\det A = 0$. Tương tự, $\det(AB) = 0$ vì $E_r \cdots E_1 (AB) = RB$. Hai vế đều bằng 0.
+
+Lập luận này cũng cho thấy $\det A \ne 0 \iff R = I \iff A$ khả nghịch. Đó là chiều "$\Leftarrow$" của hệ quả 2 dưới đây, vốn không suy ra được chỉ từ đẳng thức $\det(AB) = \det A \det B$.
 
 <HeQua tieu_de="của định lý định thức của tích">
 
