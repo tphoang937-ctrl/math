@@ -1,0 +1,442 @@
+---
+mo_ta: Hàm sinh thường của một dãy, các hàm sinh cơ bản, tích hàm sinh là tích chập; đếm nghiệm nguyên có ràng buộc bằng hệ số của tích; giải hệ thức truy hồi bằng hàm sinh và phân thức đơn giản.
+thoi_luong: 120
+nguon:
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Kỹ thuật đếm nâng cao: hàm sinh (hàm sinh dùng để đếm, giải hệ thức truy hồi bằng hàm sinh, chứng minh đẳng thức tổ hợp)"
+  - tai_lieu: cau-truc-roi-rac-sach-toan-roi-rac
+    vi_tri: "Chương Bài toán đếm: phương pháp hàm sinh"
+cap_nhat: 2026-12-06
+---
+
+import NhanDaThuc from '../../../../components/tuong-tac/cau-truc-roi-rac/NhanDaThuc.astro';
+
+## Trực giác
+
+Một dãy số $a_0, a_1, a_2, \dots$ có thể "phơi" lên một sợi dây: gắn $a_n$ vào lũy thừa $x^n$ và cộng lại,
+
+$$
+G(x) = a_0 + a_1 x + a_2 x^2 + \cdots.
+$$
+
+Biến $x$ không để thay số, chỉ để **giữ chỗ**: hệ số của $x^n$ là số hạng thứ $n$. Lợi ích nằm ở phép nhân. Khi nhân hai đa thức, mỗi số hạng của tích là một cách chọn một số hạng từ mỗi thừa số, và **số mũ cộng lại**. Vì vậy:
+
+- Có bao nhiêu cách tung ba con xúc xắc được tổng $9$? Đó là hệ số của $x^9$ trong $(x + x^2 + \cdots + x^6)^3$.
+- Có bao nhiêu nghiệm nguyên của $x_1 + x_2 + x_3 = N$ với mỗi biến có ràng buộc riêng? Mỗi biến một đa thức chứa các lũy thừa nó được phép nhận; số nghiệm là hệ số của $x^N$ trong tích.
+
+Một bài toán đếm có ràng buộc lắt léo trở thành một phép nhân đa thức, việc mà máy tính làm rất nhanh. Hàm sinh cũng biến một **hệ thức truy hồi** thành một **phương trình đại số** của $G(x)$: giải ra $G(x)$ rồi đọc hệ số, ta được công thức của $a_n$.
+
+Trong xác suất và khoa học dữ liệu, **hàm sinh xác suất** $\sum_k P(X = k) x^k$ của biến ngẫu nhiên rời rạc là đúng khái niệm này: phân phối của tổng hai biến độc lập có hàm sinh bằng tích hai hàm sinh (tích chập). Các thư viện tính tích chập nhanh (FFT) cũng chính là nhân đa thức nhanh.
+
+## Minh hoạ tương tác
+
+Mỗi dòng là một biến $x_i$ với ràng buộc "từ … đến … bước …" (để trống ô "≤" là không chặn trên; bước $2$ nghĩa là chỉ nhận giá trị cách nhau $2$). Phía trên là tích các hàm sinh, bảng là các hệ số của tích, ô tô đậm là hệ số của $x^N$, bằng đúng số nghiệm được liệt kê bên dưới. Thử:
+
+- mặc định ba biến không âm: kéo $N$ và so với $C_{N+2}^2$;
+- đặt $x_1 \le 2$: hệ số giảm đúng bằng số nghiệm có $x_1 \ge 3$ (nguyên lý bù trừ);
+- đổi bước của $x_2$ thành $2$, của $x_3$ thành $5$: bài toán đổi tiền với các tờ $1$, $2$, $5$.
+
+<NhanDaThuc />
+
+## Định nghĩa
+
+### Hàm sinh của một dãy
+
+<DinhNghia tieu_de="hàm sinh thường">
+
+**Hàm sinh** (thường) của dãy số thực $(a_n)_{n \ge 0}$ là chuỗi lũy thừa hình thức
+
+$$
+G(x) = \sum_{n=0}^{\infty} a_n x^n = a_0 + a_1 x + a_2 x^2 + \cdots.
+$$
+
+Dãy hữu hạn $a_0, \dots, a_m$ được coi là có $a_n = 0$ khi $n > m$; hàm sinh của nó là một đa thức. Ta ký hiệu $[x^n]\, G(x)$ là hệ số của $x^n$ trong $G(x)$.
+
+</DinhNghia>
+
+"Hình thức" nghĩa là ta chỉ thao tác trên dãy hệ số (cộng, nhân theo quy tắc dưới đây), không cần chuỗi hội tụ. Khi chuỗi hội tụ với $|x|$ nhỏ, các đẳng thức dưới đây cũng đúng theo nghĩa giải tích.
+
+<TinhChat tieu_de="các phép toán trên hàm sinh">
+
+Cho $A(x) = \sum a_n x^n$, $B(x) = \sum b_n x^n$.
+
+1. **Tổng:** $A(x) + B(x) = \sum (a_n + b_n) x^n$.
+2. **Dịch:** $x^k A(x) = \sum_{n \ge k} a_{n-k} x^n$ (dãy lùi sang phải $k$ vị trí).
+3. **Tích (tích chập):** $A(x) B(x) = \sum c_n x^n$ với $c_n = \displaystyle\sum_{i=0}^{n} a_i b_{n-i}$.
+4. **Nghịch đảo:** nếu $a_0 \ne 0$ thì có duy nhất $B(x)$ với $A(x) B(x) = 1$; các hệ số $b_n$ tính dần từ $c_n = 0$ ($n \ge 1$).
+
+</TinhChat>
+
+Ý 3 là khai triển và gom các số hạng cùng bậc: $x^i \cdot x^{n-i} = x^n$. Ý 4: $a_0 b_0 = 1$ cho $b_0$, rồi $a_0 b_n + a_1 b_{n-1} + \cdots + a_n b_0 = 0$ cho $b_n$ từ các $b$ trước.
+
+### Các hàm sinh cơ bản
+
+<DinhLy tieu_de="bảng hàm sinh cơ bản">
+
+| Dãy $a_n$ | Hàm sinh |
+|---|---|
+| $1, 1, 1, \dots$ | $\dfrac{1}{1 - x}$ |
+| $c^n$ | $\dfrac{1}{1 - cx}$ |
+| $1$ khi $n \le m$, $0$ khi $n > m$ | $1 + x + \cdots + x^m = \dfrac{1 - x^{m+1}}{1 - x}$ |
+| $C_m^n$ ($m$ cố định) | $(1 + x)^m$ |
+| $n + 1$ | $\dfrac{1}{(1 - x)^2}$ |
+| $C_{n+k-1}^{n} = C_{n+k-1}^{k-1}$ | $\dfrac{1}{(1 - x)^k}$ |
+| $1$ khi $k \mid n$, $0$ khi không | $\dfrac{1}{1 - x^k}$ |
+
+</DinhLy>
+
+**Chứng minh.** Dòng 1: $(1 - x)(1 + x + x^2 + \cdots) = 1$ vì mọi hệ số bậc $n \ge 1$ là $1 - 1 = 0$. Dòng 2: thay $x$ bởi $cx$. Dòng 3: $(1 - x)(1 + \cdots + x^m) = 1 - x^{m+1}$. Dòng 4: nhị thức Newton. Dòng 7: thay $x$ bởi $x^k$ trong dòng 1.
+
+Dòng 6 (dòng 5 là trường hợp $k = 2$): $\frac{1}{(1-x)^k}$ là tích của $k$ thừa số $1 + x + x^2 + \cdots$. Hệ số của $x^n$ là số cách chọn từ thừa số thứ $i$ một số hạng $x^{e_i}$ sao cho $e_1 + \cdots + e_k = n$, tức số nghiệm nguyên không âm của phương trình đó, bằng $C_{n+k-1}^{k-1}$ (tổ hợp lặp, xem <LienKetBai id="cau-truc-roi-rac/dem/to-hop-lap" />). $\blacksquare$
+
+### Đếm bằng hàm sinh
+
+<DinhLy tieu_de="số nghiệm có ràng buộc là hệ số của tích">
+
+Cho các tập $S_1, \dots, S_k \subseteq \mathbb{N}$ và $G_i(x) = \sum_{s \in S_i} x^s$. Số nghiệm của
+
+$$
+x_1 + x_2 + \cdots + x_k = N, \qquad x_i \in S_i,
+$$
+
+bằng $[x^N]\, G_1(x) G_2(x) \cdots G_k(x)$.
+
+</DinhLy>
+
+**Chứng minh.** Khai triển tích: mỗi số hạng sinh ra là $x^{s_1} x^{s_2} \cdots x^{s_k} = x^{s_1 + \cdots + s_k}$ ứng với đúng một bộ $(s_1, \dots, s_k) \in S_1 \times \cdots \times S_k$. Các bộ có tổng $N$ đóng góp đúng $1$ vào hệ số của $x^N$. Vậy hệ số đó bằng số bộ có tổng $N$. $\blacksquare$
+
+Ràng buộc thường gặp và đa thức tương ứng: $x_i \ge a$ ứng với $x^a + x^{a+1} + \cdots = \frac{x^a}{1-x}$; $a \le x_i \le b$ ứng với $x^a + \cdots + x^b$; $x_i$ chẵn ứng với $\frac{1}{1-x^2}$; $x_i$ là bội của $5$ ứng với $\frac{1}{1-x^5}$ (số tờ $5$ nghìn trong bài toán đổi tiền).
+
+### Giải hệ thức truy hồi bằng hàm sinh
+
+<DinhLy tieu_de="hệ thức tuyến tính cho hàm sinh hữu tỉ">
+
+Nếu $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ với mọi $n \ge 2$ thì hàm sinh $G(x) = \sum a_n x^n$ thoả
+
+$$
+G(x) = \frac{a_0 + (a_1 - c_1 a_0)\, x}{1 - c_1 x - c_2 x^2}.
+$$
+
+</DinhLy>
+
+**Chứng minh.** Xét $(1 - c_1 x - c_2 x^2) G(x)$. Theo quy tắc dịch, hệ số của $x^n$ là $a_n - c_1 a_{n-1} - c_2 a_{n-2}$ khi $n \ge 2$, bằng $0$ theo hệ thức. Hệ số của $x^0$ là $a_0$, của $x^1$ là $a_1 - c_1 a_0$. Vậy tích bằng $a_0 + (a_1 - c_1 a_0) x$; chia cho $1 - c_1 x - c_2 x^2$ (hệ số tự do $1 \ne 0$ nên khả nghịch). $\blacksquare$
+
+Mẫu số $1 - c_1 x - c_2 x^2 = (1 - r_1 x)(1 - r_2 x)$, với $r_1, r_2$ là đúng các **nghiệm đặc trưng** của <LienKetBai id="cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi" />. Tách phân thức đơn giản $\frac{A}{1 - r_1 x} + \frac{B}{1 - r_2 x}$ và dùng dòng 2 của bảng: $a_n = A r_1^n + B r_2^n$. Hai phương pháp cho cùng một kết quả; hàm sinh có ưu điểm là xử lý được cả vế phải không thuần nhất (ví dụ $+1$, $+2^n$) bằng cùng một thao tác.
+
+**Quy trình.** (1) Nhân hệ thức với $x^n$ và lấy tổng theo mọi $n$ mà hệ thức đúng. (2) Viết các tổng qua $G(x)$ nhờ quy tắc dịch, thêm các điều kiện đầu. (3) Giải ra $G(x)$. (4) Tách phân thức đơn giản, đọc hệ số $[x^n]$.
+
+## Ví dụ
+
+<ViDu tieu_de="nghiệm không âm, không ràng buộc trên">
+
+Tìm số nghiệm nguyên không âm của $x_1 + x_2 + x_3 = 10$.
+
+**Lời giải.**
+
+**Bước 1.** Mỗi biến nhận $0, 1, 2, \dots$: đa thức $1 + x + x^2 + \cdots = \frac{1}{1-x}$.
+
+**Bước 2.** Số nghiệm là $[x^{10}]\, \frac{1}{(1 - x)^3}$. Theo bảng (dòng 6 với $k = 3$): $C_{10 + 2}^{2} = C_{12}^2 = 66$.
+
+Kết quả trùng với công thức tổ hợp lặp quen thuộc; hàm sinh chỉ thực sự hơn hẳn khi có thêm ràng buộc.
+
+</ViDu>
+
+<ViDu tieu_de="ràng buộc hai phía">
+
+Tìm số nghiệm nguyên của $x_1 + x_2 + x_3 = 12$ với $2 \le x_1 \le 4$, $3 \le x_2 \le 6$, $4 \le x_3 \le 7$.
+
+**Lời giải.**
+
+**Bước 1.** Số nghiệm là $[x^{12}]\, (x^2 + x^3 + x^4)(x^3 + \cdots + x^6)(x^4 + \cdots + x^7)$.
+
+**Bước 2 (rút thừa số chung).** Tích bằng $x^9 (1 + x + x^2)(1 + x + x^2 + x^3)^2$, nên cần $[x^3]$ của $P(x) = (1 + x + x^2)(1 + x + x^2 + x^3)^2$.
+
+**Bước 3.** $(1 + x + x^2 + x^3)^2 = 1 + 2x + 3x^2 + 4x^3 + \cdots$. Nhân với $1 + x + x^2$, hệ số của $x^3$ là $4 + 3 + 2 = 9$.
+
+**Kiểm tra (bù trừ).** Đặt $y_1 = x_1 - 2 \in [0, 2]$, $y_2 = x_2 - 3 \in [0, 3]$, $y_3 = x_3 - 4 \in [0, 3]$, $y_1 + y_2 + y_3 = 3$. Không chặn trên: $C_5^2 = 10$; trừ nghiệm có $y_1 \ge 3$ (chỉ $(3, 0, 0)$): $10 - 1 = 9$. Nhập vào minh hoạ để thấy cả $9$ nghiệm.
+
+</ViDu>
+
+<ViDu tieu_de="tổng ba con xúc xắc">
+
+Tung ba con xúc xắc cân đối. Tính xác suất tổng điểm bằng $9$.
+
+**Lời giải.**
+
+**Bước 1.** Mỗi xúc xắc: $x + x^2 + \cdots + x^6 = x \cdot \frac{1 - x^6}{1 - x}$. Số kết quả có tổng $9$ là $[x^9]\, x^3 \frac{(1 - x^6)^3}{(1 - x)^3} = [x^6]\, (1 - 3x^6 + \cdots) \frac{1}{(1-x)^3}$.
+
+**Bước 2.** $[x^6] \frac{1}{(1-x)^3} = C_8^2 = 28$; $[x^0] \frac{1}{(1-x)^3} = 1$. Vậy hệ số là $28 - 3 \cdot 1 = 25$.
+
+**Bước 3.** Xác suất $\frac{25}{216} \approx 0{,}116$.
+
+Đa thức $\frac{1}{6}(x + \cdots + x^6)$ là **hàm sinh xác suất** của một xúc xắc; lũy thừa ba của nó là hàm sinh xác suất của tổng, đúng như ý ở phần Trực giác.
+
+</ViDu>
+
+<ViDu tieu_de="đổi tiền">
+
+Có bao nhiêu cách trả $10$ nghìn đồng bằng các tờ $1$, $2$, $5$ nghìn (không kể thứ tự)?
+
+**Lời giải.**
+
+**Bước 1.** Gọi $u$, $d$, $n$ là số tờ mỗi loại: $u + 2d + 5n = 10$. Đặt $x_1 = u$, $x_2 = 2d$ (bội của $2$), $x_3 = 5n$ (bội của $5$). Số cách là
+
+$$
+[x^{10}]\, \frac{1}{(1 - x)(1 - x^2)(1 - x^5)}.
+$$
+
+**Bước 2 (đọc hệ số theo số tờ 5 nghìn).** $n = 0$: $u + 2d = 10$, $d = 0, \dots, 5$: $6$ cách. $n = 1$: $u + 2d = 5$, $d = 0, 1, 2$: $3$ cách. $n = 2$: $1$ cách.
+
+**Kết luận.** $6 + 3 + 1 = 10$ cách. Trong minh hoạ: đặt bước của $x_2$ là $2$, của $x_3$ là $5$, $N = 10$.
+
+</ViDu>
+
+<ViDu tieu_de="giải hệ thức bằng hàm sinh">
+
+Giải $a_n = 5a_{n-1} - 6a_{n-2}$, $n \ge 2$, $a_0 = 1$, $a_1 = 4$ bằng hàm sinh.
+
+**Lời giải.**
+
+**Bước 1.** Theo định lý trên: $G(x) = \dfrac{1 + (4 - 5)x}{1 - 5x + 6x^2} = \dfrac{1 - x}{(1 - 2x)(1 - 3x)}$.
+
+**Bước 2 (phân thức đơn giản).** Tìm $A, B$ với $\dfrac{1 - x}{(1 - 2x)(1 - 3x)} = \dfrac{A}{1 - 3x} + \dfrac{B}{1 - 2x}$, tức $1 - x = A(1 - 2x) + B(1 - 3x)$. Thay $x = \frac{1}{3}$: $\frac{2}{3} = \frac{A}{3}$, $A = 2$. Thay $x = \frac{1}{2}$: $\frac{1}{2} = -\frac{B}{2}$, $B = -1$.
+
+**Bước 3.** $G(x) = 2 \sum 3^n x^n - \sum 2^n x^n$, nên $a_n = 2 \cdot 3^n - 2^n$, trùng với kết quả bằng phương trình đặc trưng trong bài trước.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Hàm sinh của dãy $1, 1, 1, 1, 0, 0, 0, \dots$ (bốn số $1$ rồi toàn $0$) là
+
+<TracNghiem lua_chon={['(1 − x⁴)/(1 − x)', '1/(1 − x)', '(1 − x³)/(1 − x)', 'x⁴/(1 − x)']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Hàm sinh là đa thức $1 + x + x^2 + x^3$.
+
+**Bước 2.** Theo bảng (dòng 3 với $m = 3$): $1 + x + x^2 + x^3 = \frac{1 - x^4}{1 - x}$. Phương án 1.
+
+**Loại trừ.** $\frac{1}{1-x}$ là dãy toàn $1$; $\frac{1 - x^3}{1 - x}$ chỉ có ba số $1$; $\frac{x^4}{1-x}$ là dãy $0, 0, 0, 0, 1, 1, \dots$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tìm hệ số của $x^5$ trong khai triển $\dfrac{1}{1 - 2x}$.
+
+<DapSo gia_tri="32" />
+
+<LoiGiai>
+
+**Bước 1.** Theo bảng (dòng 2 với $c = 2$): $\frac{1}{1 - 2x} = \sum 2^n x^n$.
+
+**Bước 2.** Hệ số của $x^5$ là $2^5 = 32$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dùng hàm sinh, tìm số nghiệm nguyên không âm của $x_1 + x_2 + x_3 + x_4 = 7$.
+
+<DapSo gia_tri="120" />
+
+<LoiGiai>
+
+**Bước 1.** Số nghiệm là $[x^7]\, \frac{1}{(1 - x)^4}$.
+
+**Bước 2.** Theo bảng (dòng 6 với $k = 4$): $C_{7 + 3}^{3} = C_{10}^3 = 120$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm số nghiệm nguyên của $x_1 + x_2 + x_3 = 9$ với $1 \le x_i \le 4$ ($i = 1, 2, 3$).
+
+<DapSo gia_tri="10" />
+
+<LoiGiai>
+
+**Bước 1.** Số nghiệm là $[x^9]\, (x + x^2 + x^3 + x^4)^3 = [x^6]\, (1 + x + x^2 + x^3)^3$.
+
+**Bước 2.** $(1 + x + x^2 + x^3)^3 = \dfrac{(1 - x^4)^3}{(1 - x)^3} = (1 - 3x^4 + 3x^8 - x^{12}) \sum C_{n+2}^2 x^n$.
+
+**Bước 3.** $[x^6]$: $C_8^2 - 3 C_4^2 = 28 - 18 = 10$.
+
+**Kiểm tra (liệt kê theo $y_i = x_i - 1 \in [0, 3]$, tổng $6$).** Các bộ không thứ tự: $\{3, 3, 0\}$ ($3$ hoán vị), $\{3, 2, 1\}$ ($6$), $\{2, 2, 2\}$ ($1$): tổng $10$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Có bao nhiêu kết quả (có thứ tự) khi tung ba con xúc xắc mà tổng điểm bằng $10$?
+
+<DapSo gia_tri="27" />
+
+<LoiGiai>
+
+**Bước 1.** Số kết quả là $[x^{10}]\, (x + \cdots + x^6)^3 = [x^7]\, \frac{(1 - x^6)^3}{(1-x)^3}$.
+
+**Bước 2.** $(1 - x^6)^3 = 1 - 3x^6 + \cdots$, nên hệ số là $C_9^2 - 3 C_3^2 = 36 - 9 = 27$.
+
+**Kiểm tra.** Theo tính đối xứng $k \leftrightarrow 21 - k$ (đổi mỗi mặt $i$ thành $7 - i$), tổng $10$ và tổng $11$ có cùng số kết quả; hai tổng này là phổ biến nhất, mỗi tổng $27$ trong $216$ kết quả.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Chọn $8$ quả từ ba loại táo, cam, lê (quả cùng loại giống nhau, mỗi loại có đủ nhiều) sao cho số táo chẵn, có ít nhất một quả cam và nhiều nhất hai quả lê. Có bao nhiêu cách?
+
+<DapSo gia_tri="11" />
+
+<LoiGiai>
+
+**Bước 1 (hàm sinh).** Táo: $1 + x^2 + x^4 + \cdots = \frac{1}{1 - x^2}$. Cam: $x + x^2 + \cdots = \frac{x}{1 - x}$. Lê: $1 + x + x^2$. Cần $[x^8]$ của tích.
+
+**Bước 2 (đọc hệ số theo số lê $l$).** Còn lại táo $a$ chẵn, cam $c \ge 1$, $a + c = 8 - l$.
+
+- $l = 0$: $a + c = 8$, $a \in \{0, 2, 4, 6\}$: $4$ cách.
+- $l = 1$: $a + c = 7$, $a \in \{0, 2, 4, 6\}$: $4$ cách.
+- $l = 2$: $a + c = 6$, $a \in \{0, 2, 4\}$: $3$ cách.
+
+**Kết luận.** $4 + 4 + 3 = 11$. Kiểm tra trong minh hoạ: $x_1 \ge 0$ bước $2$; $x_2 \ge 1$; $x_3 \le 2$; $N = 8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Dùng hàm sinh giải $a_n = 2a_{n-1} + 1$, $n \ge 1$, $a_0 = 0$, rồi tính $a_8$.
+
+<DapSo gia_tri="255" />
+
+<LoiGiai>
+
+**Bước 1.** Nhân hệ thức với $x^n$, cộng theo $n \ge 1$: $\sum_{n \ge 1} a_n x^n = 2x \sum_{n \ge 1} a_{n-1} x^{n-1} + \sum_{n \ge 1} x^n$, tức $G(x) - a_0 = 2x G(x) + \frac{x}{1 - x}$.
+
+**Bước 2.** $a_0 = 0$ nên $G(x) = \dfrac{x}{(1 - x)(1 - 2x)}$.
+
+**Bước 3 (phân thức đơn giản).** $\dfrac{x}{(1 - x)(1 - 2x)} = \dfrac{1}{1 - 2x} - \dfrac{1}{1 - x}$ (quy đồng: $(1 - x) - (1 - 2x) = x$).
+
+**Bước 4.** $a_n = 2^n - 1$, $a_8 = 255$. Đây là hệ thức tháp Hà Nội.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Tìm hệ số của $x^{10}$ trong $\dfrac{x^2}{(1 - x)^3}$.
+
+<DapSo gia_tri="45" />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{1}{(1-x)^3} = \sum_{n \ge 0} C_{n+2}^2 x^n$.
+
+**Bước 2.** Nhân với $x^2$ dịch dãy sang phải $2$ vị trí: $[x^{10}] \frac{x^2}{(1-x)^3} = [x^8] \frac{1}{(1-x)^3} = C_{10}^2 = 45$.
+
+**Ý nghĩa.** Đây là số nghiệm của $x_1 + x_2 + x_3 = 10$ với $x_1 \ge 2$ (chọn $\frac{x^2}{1-x}$ cho $x_1$), hay số nghiệm không âm của tổng bằng $8$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Dùng hàm sinh chứng minh đẳng thức Vandermonde dạng đặc biệt:
+
+$$
+\sum_{k=0}^{n} \left(C_n^k\right)^2 = C_{2n}^n.
+$$
+
+<LoiGiai>
+
+**Bước 1.** $(1 + x)^{2n} = (1 + x)^n (1 + x)^n$. So sánh hệ số của $x^n$ hai vế.
+
+**Bước 2 (vế trái).** $[x^n] (1 + x)^{2n} = C_{2n}^n$.
+
+**Bước 3 (vế phải, tích chập).** $[x^n] (1 + x)^n (1 + x)^n = \sum_{k=0}^{n} C_n^k\, C_n^{n-k}$.
+
+**Bước 4.** $C_n^{n-k} = C_n^k$, nên vế phải bằng $\sum_k (C_n^k)^2$. Hai vế bằng nhau.
+
+**Kiểm tra $n = 3$.** $1 + 9 + 9 + 1 = 20 = C_6^3$.
+
+**Ý nghĩa tổ hợp.** Chọn $n$ người từ $n$ nam và $n$ nữ: chọn $k$ nam và $n - k$ nữ, cộng theo $k$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Một **phân hoạch** của số nguyên dương $n$ là cách viết $n$ thành tổng các số nguyên dương, không kể thứ tự. Chứng minh bằng hàm sinh: số phân hoạch của $n$ thành các phần **lẻ** bằng số phân hoạch của $n$ thành các phần **đôi một khác nhau** (định lý Euler). Kiểm tra với $n = 6$.
+
+<LoiGiai>
+
+**Bước 1 (phần lẻ).** Phần $2k - 1$ xuất hiện $0, 1, 2, \dots$ lần, đóng góp $1 + x^{2k-1} + x^{2(2k-1)} + \cdots = \frac{1}{1 - x^{2k-1}}$. Hàm sinh của số phân hoạch thành phần lẻ:
+
+$$
+L(x) = \prod_{k \ge 1} \frac{1}{1 - x^{2k-1}}.
+$$
+
+**Bước 2 (phần khác nhau).** Mỗi phần $k$ xuất hiện $0$ hoặc $1$ lần: thừa số $1 + x^k$. Hàm sinh $D(x) = \prod_{k \ge 1} (1 + x^k)$.
+
+**Bước 3 (biến đổi).** $1 + x^k = \dfrac{1 - x^{2k}}{1 - x^k}$, nên
+
+$$
+D(x) = \prod_{k \ge 1} \frac{1 - x^{2k}}{1 - x^k}.
+$$
+
+Tử số là tích các $1 - x^m$ với $m$ chẵn; mẫu số là tích các $1 - x^m$ với mọi $m \ge 1$. Rút gọn các thừa số $m$ chẵn, còn $D(x) = \prod_{m = 1, 3, 5, \dots} \frac{1}{1 - x^m} = L(x)$. (Để chặt chẽ: với mỗi $N$, hệ số $[x^n]$ với $n \le N$ chỉ phụ thuộc các thừa số có $k \le N$, nên làm trên tích hữu hạn.)
+
+**Bước 4.** Hai hàm sinh bằng nhau nên mọi hệ số bằng nhau.
+
+**Kiểm tra $n = 6$.** Phần lẻ: $5 + 1$, $3 + 3$, $3 + 1 + 1 + 1$, $1 + 1 + 1 + 1 + 1 + 1$: $4$ cách. Phần khác nhau: $6$, $5 + 1$, $4 + 2$, $3 + 2 + 1$: $4$ cách.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên dịch chỉ số khi biến có cận dưới">
+
+Biến $x_i \ge 2$ ứng với $x^2 + x^3 + \cdots = \frac{x^2}{1-x}$, không phải $\frac{1}{1-x}$. Quên thừa số $x^2$ làm sai hệ số cần đọc: phải tìm $[x^{N-2}]$ của phần còn lại.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm hàm sinh với hàm số để thay giá trị">
+
+$\frac{1}{1-x} = 1 + x + x^2 + \cdots$ là đẳng thức của chuỗi hình thức; không ai thay $x = 2$ để được "$-1 = 1 + 2 + 4 + \cdots$". Hàm sinh dùng để đọc hệ số, không phải để tính giá trị.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhân hệ số thay vì tích chập">
+
+Hệ số của $x^n$ trong $A(x) B(x)$ là $\sum_i a_i b_{n-i}$, không phải $a_n b_n$. Ví dụ $(1 + x)^2 = 1 + 2x + x^2$: hệ số của $x$ là $1 \cdot 1 + 1 \cdot 1 = 2$, không phải $1 \cdot 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="sót điều kiện đầu khi lập phương trình của G(x)">
+
+Hệ thức chỉ đúng từ $n \ge 2$ nên khi lấy tổng phải bắt đầu từ $n = 2$, và $\sum_{n \ge 2} a_n x^n = G(x) - a_0 - a_1 x$. Viết thẳng "$G = c_1 x G + c_2 x^2 G$" là bỏ mất các điều kiện đầu, dẫn tới $G = 0$.
+
+</SaiLam>

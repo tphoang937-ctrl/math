@@ -72,8 +72,8 @@ và bám đề thi của học phần, nên không lấy các bài đó làm ti�
 
 | Bài | Độ khó | Khái niệm | Tiên quyết | Minh hoạ |
 |---|---|---|---|---|
-| Hệ thức truy hồi tuyến tính (`he-thuc-truy-hoi`) | 2 | lập hệ thức truy hồi, điều kiện đầu, hệ thức tuyến tính thuần nhất hệ số hằng, phương trình đặc trưng, nghiệm kép | `logic/quy-nap`, `dem/hoan-vi-to-hop` | `DayTruyHoi`: nhập hệ số và điều kiện đầu, so dãy tính lặp với công thức nghiệm |
-| Hàm sinh (`ham-sinh`) | 3 | hàm sinh thường, nhân đa thức để đếm, giải hệ thức bằng hàm sinh | `he-thuc-truy-hoi`, `dem/to-hop-lap` | `NhanDaThuc`: hệ số của tích các đa thức = số nghiệm có ràng buộc |
+| Hệ thức truy hồi tuyến tính (`he-thuc-truy-hoi`) | 2 | lập hệ thức truy hồi, điều kiện đầu, hệ thức tuyến tính thuần nhất hệ số hằng, phương trình đặc trưng, nghiệm kép | `logic/quy-nap`, `dem/hoan-vi-to-hop` | `DayTruyHoi`: nhập hệ số và điều kiện đầu (có mẫu nghiệm vô tỉ, kép, phức), so dãy tính lặp với công thức nghiệm |
+| Hàm sinh (`ham-sinh`) | 3 | hàm sinh thường, nhân đa thức để đếm, giải hệ thức bằng hàm sinh | `he-thuc-truy-hoi`, `dem/to-hop-lap` | `NhanDaThuc`: ràng buộc từng biến (cận dưới, cận trên, bước), hệ số của tích = số nghiệm, liệt kê nghiệm |
 
 ## Chương 6. Đại số Boole (`dai-so-bool`, độ khó 2)
 

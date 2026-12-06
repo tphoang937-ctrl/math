@@ -1,0 +1,6 @@
+/* Chương Hệ thức truy hồi và hàm sinh: kiểu riêng của DayTruyHoi, NhanDaThuc (chỉ dùng token). */
+.ctrr-truy-hoi p { margin: var(--k-1) 0; }
+.ctrr-truy-hoi .ctrr-cong-thuc { margin-top: var(--k-2); }
+.ctrr-bien-ds { display: flex; flex-direction: column; gap: var(--k-2); }
+.ctrr-bien-ds input { width: 5.5em; }
+.ctrr-truy-hoi .ctrr-ghi { color: var(--chu-nhat); font-size: var(--co-chu-nho); }

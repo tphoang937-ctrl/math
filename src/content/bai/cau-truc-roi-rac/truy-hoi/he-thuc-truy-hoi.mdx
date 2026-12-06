@@ -1,0 +1,490 @@
+---
+mo_ta: Lập hệ thức truy hồi cho bài toán đếm, điều kiện đầu; giải hệ thức tuyến tính thuần nhất hệ số hằng bằng phương trình đặc trưng (hai nghiệm phân biệt, nghiệm kép); hệ thức không thuần nhất đơn giản.
+thoi_luong: 110
+nguon:
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Kỹ thuật đếm nâng cao: hệ thức truy hồi và mô hình hoá bằng hệ thức truy hồi; giải hệ thức truy hồi tuyến tính (thuần nhất và không thuần nhất)"
+  - tai_lieu: cau-truc-roi-rac-sach-toan-roi-rac
+    vi_tri: "Chương Bài toán đếm: hệ thức truy hồi, phương trình đặc trưng"
+cap_nhat: 2026-12-06
+---
+
+import DayTruyHoi from '../../../../components/tuong-tac/cau-truc-roi-rac/DayTruyHoi.astro';
+
+## Trực giác
+
+Nhiều đại lượng dễ mô tả qua **giá trị trước đó của chính nó** hơn là bằng một công thức trực tiếp:
+
+- Gửi tiết kiệm lãi $6\%$ một năm: số tiền năm sau bằng $1{,}06$ lần năm trước, $a_n = 1{,}06\, a_{n-1}$.
+- Tháp Hà Nội: muốn chuyển $n$ đĩa, chuyển $n - 1$ đĩa trên sang cọc phụ, chuyển đĩa lớn nhất, rồi chuyển $n - 1$ đĩa trở lại: $H_n = 2H_{n-1} + 1$.
+- Đếm xâu nhị phân không có hai bít 1 liên tiếp: xét bít cuối là $0$ hay $1$, đưa về bài toán với xâu ngắn hơn.
+
+Một **hệ thức truy hồi** cùng với vài **điều kiện đầu** xác định cả dãy, giống một chuỗi domino: biết vài quân đầu đổ và quy tắc "quân này đổ làm quân sau đổ" là biết cả dãy đổ (đây chính là quy nạp, xem <LienKetBai id="cau-truc-roi-rac/logic/quy-nap" />). Bài này làm hai việc:
+
+1. **Lập** hệ thức từ một bài toán đếm: chia trường hợp theo phần tử đầu hoặc cuối.
+2. **Giải** hệ thức, tức tìm công thức tường minh $a_n = \dots$ Với hệ thức tuyến tính hệ số hằng, mẹo là thử nghiệm dạng $a_n = r^n$: thay vào ta được một phương trình bậc hai (bậc $k$) của $r$, gọi là **phương trình đặc trưng**.
+
+Trong khoa học dữ liệu, hệ thức truy hồi xuất hiện khi phân tích thời gian chạy của thuật toán đệ quy, trong quy hoạch động (tính bảng các $a_n$ từ nhỏ đến lớn thay vì gọi đệ quy lặp lại), và trong mô hình chuỗi thời gian tự hồi quy AR(2): $x_t = \varphi_1 x_{t-1} + \varphi_2 x_{t-2} + \varepsilon_t$, mà tính ổn định được quyết định bởi nghiệm của đúng phương trình đặc trưng ở bài này.
+
+## Minh hoạ tương tác
+
+Nhập hệ số $c_1, c_2$ của hệ thức $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ và hai điều kiện đầu. Minh hoạ giải phương trình đặc trưng, viết công thức nghiệm, rồi lập bảng so số hạng **tính lặp** với số hạng **tính theo công thức**. Thử:
+
+- mẫu "nghiệm kép" ($a_n = 6a_{n-1} - 9a_{n-2}$): công thức có dạng $(\alpha + \beta n) 3^n$;
+- mẫu Fibonacci: công thức chứa $\sqrt{5}$ nhưng mọi giá trị đều là số nguyên;
+- đổi $a_1$ mà giữ hệ số: chỉ các hằng số $\alpha$ thay đổi, các nghiệm $r$ thì không;
+- đặt $c_2 = 0$ để được hệ thức bậc một.
+
+<DayTruyHoi />
+
+## Định nghĩa
+
+### Hệ thức truy hồi và điều kiện đầu
+
+<DinhNghia tieu_de="hệ thức truy hồi">
+
+**Hệ thức truy hồi** của dãy $(a_n)_{n \ge 0}$ là một công thức biểu diễn $a_n$ qua một hay nhiều số hạng đứng trước, đúng với mọi $n \ge n_0$. Các giá trị $a_0, \dots, a_{n_0 - 1}$ cho trước gọi là **điều kiện đầu**. Một dãy thoả hệ thức gọi là một **nghiệm** của hệ thức.
+
+</DinhNghia>
+
+<DinhLy tieu_de="điều kiện đầu xác định duy nhất nghiệm">
+
+Nếu hệ thức biểu diễn $a_n$ qua $a_{n-1}, \dots, a_{n-k}$ (với mọi $n \ge k$) thì $k$ điều kiện đầu $a_0, \dots, a_{k-1}$ xác định duy nhất một nghiệm.
+
+</DinhLy>
+
+**Chứng minh.** Giả sử $(a_n)$, $(b_n)$ là hai nghiệm có cùng $k$ giá trị đầu. Quy nạp mạnh theo $n$: với $n < k$ thì $a_n = b_n$ theo giả thiết; với $n \ge k$, nếu $a_m = b_m$ với mọi $m < n$ thì $a_n$ và $b_n$ được tính bằng cùng một công thức từ cùng các giá trị, nên $a_n = b_n$. $\blacksquare$
+
+Hệ quả thực hành: để kiểm tra một công thức có phải nghiệm đúng của bài toán không, chỉ cần kiểm tra nó **thoả hệ thức** và **khớp điều kiện đầu**.
+
+**Lập hệ thức** cho một bài toán đếm thường theo ba bước: đặt $a_n$ là số cần đếm với tham số $n$; chia các đối tượng cỡ $n$ thành các trường hợp **rời nhau, phủ hết** theo phần tử cuối (hoặc đầu); mỗi trường hợp tương ứng một-một với đối tượng cỡ nhỏ hơn. Sau đó cộng lại (quy tắc cộng) và tìm điều kiện đầu bằng cách đếm trực tiếp vài trường hợp nhỏ.
+
+### Hệ thức tuyến tính hệ số hằng
+
+<DinhNghia tieu_de="hệ thức tuyến tính thuần nhất hệ số hằng bậc k">
+
+Là hệ thức dạng
+
+$$
+a_n = c_1 a_{n-1} + c_2 a_{n-2} + \cdots + c_k a_{n-k}, \qquad n \ge k,
+$$
+
+với $c_1, \dots, c_k$ là hằng số thực, $c_k \ne 0$. "Tuyến tính": vế phải là tổ hợp tuyến tính của các số hạng trước; "thuần nhất": không có số hạng tự do; "hệ số hằng": các $c_i$ không phụ thuộc $n$.
+
+Phương trình $r^k - c_1 r^{k-1} - c_2 r^{k-2} - \cdots - c_k = 0$ gọi là **phương trình đặc trưng** của hệ thức, nghiệm của nó gọi là **nghiệm đặc trưng**.
+
+</DinhNghia>
+
+Ví dụ: $a_n = a_{n-1} + a_{n-2}$ (bậc 2), $a_n = 3a_{n-3}$ (bậc 3) là hệ thức như vậy. Không phải: $H_n = 2H_{n-1} + 1$ (không thuần nhất), $P_n = nP_{n-1}$ (hệ số phụ thuộc $n$), $a_n = a_{n-1}^2$ (không tuyến tính).
+
+<TinhChat tieu_de="nguyên lý chồng chất">
+
+Nếu $(u_n)$ và $(v_n)$ là nghiệm của một hệ thức tuyến tính thuần nhất thì $\alpha u_n + \beta v_n$ cũng là nghiệm, với mọi hằng số $\alpha, \beta$. Dãy $a_n = r^n$ ($r \ne 0$) là nghiệm khi và chỉ khi $r$ là nghiệm đặc trưng.
+
+</TinhChat>
+
+**Chứng minh.** Ý đầu: cộng hai đẳng thức $u_n = \sum c_i u_{n-i}$ (nhân $\alpha$) và $v_n = \sum c_i v_{n-i}$ (nhân $\beta$). Ý sau: $r^n = c_1 r^{n-1} + \cdots + c_k r^{n-k}$ với mọi $n \ge k$; chia hai vế cho $r^{n-k} \ne 0$ được đúng phương trình đặc trưng (và ngược lại nhân lên). $\blacksquare$
+
+### Giải hệ thức bậc hai
+
+Với hệ thức $a_n = c_1 a_{n-1} + c_2 a_{n-2}$ ($c_2 \ne 0$), phương trình đặc trưng là $r^2 - c_1 r - c_2 = 0$.
+
+<DinhLy tieu_de="hai nghiệm đặc trưng phân biệt">
+
+Nếu phương trình đặc trưng có hai nghiệm phân biệt $r_1 \ne r_2$ thì mọi nghiệm của hệ thức có dạng
+
+$$
+a_n = \alpha_1 r_1^n + \alpha_2 r_2^n,
+$$
+
+trong đó $\alpha_1, \alpha_2$ là các hằng số xác định duy nhất từ $a_0, a_1$.
+
+</DinhLy>
+
+**Chứng minh.** Theo nguyên lý chồng chất, $\alpha_1 r_1^n + \alpha_2 r_2^n$ là nghiệm với mọi $\alpha_1, \alpha_2$. Cho trước nghiệm $(a_n)$, giải hệ
+
+$$
+\alpha_1 + \alpha_2 = a_0, \qquad \alpha_1 r_1 + \alpha_2 r_2 = a_1.
+$$
+
+Định thức $r_2 - r_1 \ne 0$ nên hệ có nghiệm duy nhất
+
+$$
+\alpha_1 = \frac{a_1 - a_0 r_2}{r_1 - r_2}, \qquad \alpha_2 = \frac{a_0 r_1 - a_1}{r_1 - r_2}.
+$$
+
+Khi đó dãy $\alpha_1 r_1^n + \alpha_2 r_2^n$ và $(a_n)$ là hai nghiệm có cùng hai điều kiện đầu, nên trùng nhau theo định lý về tính duy nhất. $\blacksquare$
+
+<DinhLy tieu_de="nghiệm kép">
+
+Nếu phương trình đặc trưng có nghiệm kép $r_0$ thì mọi nghiệm của hệ thức có dạng
+
+$$
+a_n = (\alpha + \beta n)\, r_0^n,
+$$
+
+với $\alpha = a_0$ và $\beta = \dfrac{a_1}{r_0} - a_0$.
+
+</DinhLy>
+
+**Chứng minh.** Nghiệm kép nghĩa là $r^2 - c_1 r - c_2 = (r - r_0)^2$, tức $c_1 = 2r_0$, $c_2 = -r_0^2$; $r_0 \ne 0$ vì $c_2 \ne 0$. Dãy $r_0^n$ là nghiệm. Kiểm tra $n r_0^n$ cũng là nghiệm:
+
+$$
+c_1 (n - 1) r_0^{n-1} + c_2 (n - 2) r_0^{n-2} = r_0^n \big[2(n - 1) - (n - 2)\big] = n\, r_0^n.
+$$
+
+Theo nguyên lý chồng chất, $(\alpha + \beta n) r_0^n$ là nghiệm. Hệ $\alpha = a_0$, $(\alpha + \beta) r_0 = a_1$ luôn giải được, và tính duy nhất cho kết luận như định lý trước. $\blacksquare$
+
+Nếu chỉ viết $\alpha r_0^n + \beta r_0^n = (\alpha + \beta) r_0^n$ thì chỉ còn **một** hằng số, không khớp được hai điều kiện đầu tuỳ ý; thừa số $n$ là điều bắt buộc.
+
+<LuuY tieu_de="nghiệm phức và bậc cao hơn">
+
+Khi phương trình đặc trưng có hai nghiệm phức liên hợp $\rho(\cos\theta \pm i \sin\theta)$, công thức $\alpha_1 r_1^n + \alpha_2 r_2^n$ vẫn đúng (với $\alpha_1, \alpha_2$ phức), và viết lại được dạng thực $a_n = \rho^n (A\cos n\theta + B\sin n\theta)$; xem mẫu "nghiệm phức" của minh hoạ. Với bậc $k$: nếu phương trình đặc trưng có các nghiệm $r_1, \dots, r_t$ với bội $m_1, \dots, m_t$ thì $a_n = \sum_{i} (\alpha_{i,0} + \alpha_{i,1} n + \cdots + \alpha_{i, m_i - 1} n^{m_i - 1}) r_i^n$.
+
+</LuuY>
+
+### Hệ thức không thuần nhất
+
+<DinhLy tieu_de="nghiệm = nghiệm riêng + nghiệm thuần nhất">
+
+Xét $a_n = c_1 a_{n-1} + \cdots + c_k a_{n-k} + F(n)$. Nếu $(p_n)$ là **một** nghiệm (nghiệm riêng) thì mọi nghiệm có dạng $a_n = p_n + h_n$, trong đó $(h_n)$ là nghiệm của hệ thức thuần nhất tương ứng (bỏ $F(n)$).
+
+</DinhLy>
+
+**Chứng minh.** Trừ hai đẳng thức của $(a_n)$ và $(p_n)$: $F(n)$ triệt tiêu, nên $h_n = a_n - p_n$ thoả hệ thức thuần nhất. Ngược lại $p_n + h_n$ hiển nhiên thoả hệ thức đầy đủ. $\blacksquare$
+
+Khi $F(n) = d$ là hằng số và $1$ không là nghiệm đặc trưng, thử nghiệm riêng hằng $p_n = p$: $p = (c_1 + \cdots + c_k) p + d$. Với $a_n = c\, a_{n-1} + d$ ($c \ne 1$) được $p = \frac{d}{1 - c}$, và nghiệm tổng quát
+
+$$
+a_n = \alpha c^n + \frac{d}{1 - c}.
+$$
+
+## Ví dụ
+
+<ViDu tieu_de="tháp Hà Nội">
+
+Gọi $H_n$ là số lần chuyển đĩa ít nhất để chuyển $n$ đĩa từ cọc A sang cọc C (dùng cọc B làm trung gian, không đặt đĩa lớn lên đĩa nhỏ). Lập hệ thức và giải.
+
+**Lời giải.**
+
+**Bước 1 (lập).** Để chuyển đĩa lớn nhất, $n - 1$ đĩa trên phải nằm hết ở cọc B: cần ít nhất $H_{n-1}$ lần. Chuyển đĩa lớn nhất: $1$ lần. Rồi chuyển $n - 1$ đĩa từ B sang C: ít nhất $H_{n-1}$ lần. Cách làm này đạt đúng số lần đó, nên $H_n = 2H_{n-1} + 1$, $n \ge 2$, với $H_1 = 1$.
+
+**Bước 2 (giải).** Nghiệm riêng hằng: $p = 2p + 1$, $p = -1$. Nghiệm tổng quát $H_n = \alpha \cdot 2^n - 1$; $H_1 = 2\alpha - 1 = 1$ cho $\alpha = 1$.
+
+**Kết luận.** $H_n = 2^n - 1$. Kiểm tra: $H_2 = 3$, $H_3 = 7$ đều khớp hệ thức. Với $64$ đĩa cần $2^{64} - 1 \approx 1{,}8 \cdot 10^{19}$ lần chuyển.
+
+</ViDu>
+
+<ViDu tieu_de="hai nghiệm nguyên phân biệt">
+
+Giải $a_n = 5a_{n-1} - 6a_{n-2}$, $n \ge 2$, $a_0 = 1$, $a_1 = 4$.
+
+**Lời giải.**
+
+**Bước 1.** Phương trình đặc trưng $r^2 - 5r + 6 = 0$ có nghiệm $r_1 = 3$, $r_2 = 2$.
+
+**Bước 2.** $a_n = \alpha_1 3^n + \alpha_2 2^n$. Điều kiện đầu: $\alpha_1 + \alpha_2 = 1$, $3\alpha_1 + 2\alpha_2 = 4$. Trừ $2$ lần phương trình đầu: $\alpha_1 = 2$, $\alpha_2 = -1$.
+
+**Kết luận.** $a_n = 2 \cdot 3^n - 2^n$.
+
+**Kiểm tra.** Hệ thức: $a_2 = 20 - 6 = 14$, $a_3 = 70 - 24 = 46$. Công thức: $18 - 4 = 14$, $54 - 8 = 46$. (Mẫu "hai nghiệm nguyên" trong minh hoạ.)
+
+</ViDu>
+
+<ViDu tieu_de="dãy Fibonacci (công thức Binet)">
+
+Giải $F_n = F_{n-1} + F_{n-2}$, $n \ge 2$, $F_0 = 0$, $F_1 = 1$.
+
+**Lời giải.**
+
+**Bước 1.** $r^2 - r - 1 = 0$ có hai nghiệm $\varphi = \frac{1 + \sqrt{5}}{2}$, $\psi = \frac{1 - \sqrt{5}}{2}$; chú ý $\varphi + \psi = 1$, $\varphi - \psi = \sqrt{5}$.
+
+**Bước 2.** $F_n = \alpha_1 \varphi^n + \alpha_2 \psi^n$ với $\alpha_1 + \alpha_2 = 0$, $\alpha_1 \varphi + \alpha_2 \psi = 1$. Thế $\alpha_2 = -\alpha_1$: $\alpha_1 (\varphi - \psi) = 1$, $\alpha_1 = \dfrac{1}{\sqrt{5}}$.
+
+**Kết luận.**
+
+$$
+F_n = \frac{1}{\sqrt{5}} \left[ \left(\frac{1 + \sqrt{5}}{2}\right)^n - \left(\frac{1 - \sqrt{5}}{2}\right)^n \right].
+$$
+
+Vì $|\psi| < 1$ nên số hạng thứ hai rất nhỏ: $F_n$ là số nguyên gần $\varphi^n / \sqrt{5}$ nhất, và $F_n$ tăng theo cấp số nhân với công bội xấp xỉ $1{,}618$. Đó cũng là lý do hàm đệ quy ngây thơ tính $F_n$ chạy rất chậm: số lời gọi tăng như chính $F_n$.
+
+</ViDu>
+
+<ViDu tieu_de="xâu nhị phân không có hai bít 1 liên tiếp">
+
+Gọi $b_n$ là số xâu nhị phân độ dài $n$ không chứa $11$. Lập hệ thức và tìm $b_n$.
+
+**Lời giải.**
+
+**Bước 1 (chia theo bít cuối).** Với $n \ge 3$: xâu kết thúc bằng $0$ thì $n - 1$ bít đầu là xâu bất kỳ không chứa $11$: $b_{n-1}$ xâu. Xâu kết thúc bằng $1$ thì bít trước đó phải là $0$ (nếu không sẽ có $11$), tức kết thúc bằng $01$, và $n - 2$ bít đầu không chứa $11$: $b_{n-2}$ xâu.
+
+**Bước 2.** $b_n = b_{n-1} + b_{n-2}$, $n \ge 3$, với $b_1 = 2$ (xâu $0$, $1$), $b_2 = 3$ (xâu $00, 01, 10$).
+
+**Bước 3.** Đây là hệ thức Fibonacci, dịch chỉ số: $b_1 = 2 = F_3$, $b_2 = 3 = F_4$, nên $b_n = F_{n+2}$. Ví dụ $b_4 = F_6 = 8$.
+
+Một câu Thực chiến của bài hỏi điều ngược lại (xâu **có** chứa $11$); số đó bằng $2^n - F_{n+2}$.
+
+</ViDu>
+
+<ViDu tieu_de="nghiệm kép với nghiệm giảm về 0">
+
+Giải $a_n = 4a_{n-1} - 4a_{n-2}$, $n \ge 2$, $a_0 = 2$, $a_1 = 2$.
+
+**Lời giải.**
+
+**Bước 1.** $r^2 - 4r + 4 = (r - 2)^2 = 0$: nghiệm kép $r_0 = 2$.
+
+**Bước 2.** $a_n = (\alpha + \beta n) 2^n$. $a_0 = \alpha = 2$; $a_1 = 2(\alpha + \beta) = 2$ cho $\beta = -1$.
+
+**Kết luận.** $a_n = (2 - n) \cdot 2^n$.
+
+**Kiểm tra.** Hệ thức: $a_2 = 8 - 8 = 0$, $a_3 = 0 - 8 = -8$. Công thức: $a_2 = 0$, $a_3 = -8$. Dãy đổi dấu đúng một lần, tại $n = 2$, điều mà nghiệm dạng $\alpha \cdot 2^n$ không thể có.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $a_n = 3a_{n-1}$, $n \ge 1$, $a_0 = 2$. Tính $a_4$.
+
+<DapSo gia_tri="162" />
+
+<LoiGiai>
+
+**Bước 1.** Lặp: $a_n = 3^n a_0 = 2 \cdot 3^n$.
+
+**Bước 2.** $a_4 = 2 \cdot 81 = 162$.
+
+**Kiểm tra.** $2, 6, 18, 54, 162$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Hệ thức nào là hệ thức truy hồi tuyến tính thuần nhất hệ số hằng?
+
+<TracNghiem lua_chon={['aₙ = 2aₙ₋₁ + 1', 'aₙ = n·aₙ₋₁', 'aₙ = aₙ₋₁ + aₙ₋₃', 'aₙ = (aₙ₋₁)²']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $a_n = 2a_{n-1} + 1$ có số hạng tự do $1$: không thuần nhất.
+
+**Bước 2.** $a_n = n a_{n-1}$ có hệ số $n$ thay đổi: không phải hệ số hằng.
+
+**Bước 3.** $a_n = a_{n-1}^2$ không tuyến tính.
+
+**Bước 4.** $a_n = a_{n-1} + a_{n-3}$: tuyến tính, thuần nhất, hệ số hằng ($c_1 = 1$, $c_2 = 0$, $c_3 = 1$), bậc 3. Đáp án: phương án 3.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Giải $a_n = 7a_{n-1} - 10a_{n-2}$, $n \ge 2$, $a_0 = 2$, $a_1 = 7$, rồi tính $a_3$.
+
+<DapSo gia_tri="133" />
+
+<LoiGiai>
+
+**Bước 1.** $r^2 - 7r + 10 = 0$ có nghiệm $r_1 = 5$, $r_2 = 2$.
+
+**Bước 2.** $a_n = \alpha_1 5^n + \alpha_2 2^n$: $\alpha_1 + \alpha_2 = 2$, $5\alpha_1 + 2\alpha_2 = 7$. Trừ $2$ lần phương trình đầu: $3\alpha_1 = 3$, $\alpha_1 = 1$, $\alpha_2 = 1$.
+
+**Bước 3.** $a_n = 5^n + 2^n$, nên $a_3 = 125 + 8 = 133$.
+
+**Kiểm tra bằng hệ thức.** $a_2 = 49 - 20 = 29$, $a_3 = 7 \cdot 29 - 10 \cdot 7 = 133$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải $a_n = -6a_{n-1} - 9a_{n-2}$, $n \ge 2$, $a_0 = 1$, $a_1 = -6$, rồi tính $a_4$.
+
+<DapSo gia_tri="405" />
+
+<LoiGiai>
+
+**Bước 1.** $r^2 + 6r + 9 = (r + 3)^2 = 0$: nghiệm kép $r_0 = -3$.
+
+**Bước 2.** $a_n = (\alpha + \beta n)(-3)^n$. $a_0 = \alpha = 1$; $a_1 = -3(1 + \beta) = -6$ nên $\beta = 1$.
+
+**Bước 3.** $a_n = (1 + n)(-3)^n$, $a_4 = 5 \cdot 81 = 405$.
+
+**Kiểm tra bằng hệ thức.** $a_2 = 36 - 9 = 27$, $a_3 = -6 \cdot 27 - 9 \cdot (-6) = -108$, $a_4 = -6 \cdot (-108) - 9 \cdot 27 = 648 - 243 = 405$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Mỗi bước lên cầu thang được bước $1$ hoặc $2$ bậc. Gọi $s_n$ là số cách lên cầu thang $n$ bậc. Lập hệ thức truy hồi và tính $s_{10}$.
+
+<DapSo gia_tri="89" />
+
+<LoiGiai>
+
+**Bước 1 (chia theo bước cuối).** Bước cuối là $1$ bậc: trước đó đã lên $n - 1$ bậc, có $s_{n-1}$ cách. Bước cuối là $2$ bậc: có $s_{n-2}$ cách. Hai trường hợp rời nhau.
+
+**Bước 2.** $s_n = s_{n-1} + s_{n-2}$, $n \ge 3$, $s_1 = 1$, $s_2 = 2$ (hai bước $1$, hoặc một bước $2$).
+
+**Bước 3.** Tính lặp: $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$. Vậy $s_{10} = 89$ ($= F_{11}$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Gọi $t_n$ là số xâu độ dài $n$ trên bảng chữ $\{0, 1, 2\}$ không có hai chữ số $0$ liền nhau. Lập hệ thức truy hồi, điều kiện đầu và tính $t_4$.
+
+<DapSo gia_tri="60" />
+
+<LoiGiai>
+
+**Bước 1 (chia theo ký tự cuối).** Với $n \ge 2$: ký tự cuối là $1$ hoặc $2$ ($2$ cách), $n - 1$ ký tự đầu là xâu hợp lệ bất kỳ: $2t_{n-1}$. Ký tự cuối là $0$: ký tự trước nó phải là $1$ hoặc $2$, và $n - 2$ ký tự đầu hợp lệ: $2t_{n-2}$.
+
+**Bước 2.** $t_n = 2t_{n-1} + 2t_{n-2}$, $n \ge 2$, với $t_0 = 1$ (xâu rỗng), $t_1 = 3$.
+
+**Bước 3.** $t_2 = 6 + 2 = 8$, $t_3 = 16 + 6 = 22$, $t_4 = 44 + 16 = 60$.
+
+**Kiểm tra $t_2, t_3$ bằng phần bù.** Độ dài $2$: $9$ xâu trừ xâu $00$ còn $8$. Độ dài $3$: xâu chứa $00$ có dạng $00x$ ($3$) hoặc $x00$ ($3$), trừ $000$ đếm hai lần: $5$; vậy $27 - 5 = 22$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Giải $a_n = 3a_{n-1} + 2$, $n \ge 1$, $a_0 = 1$, rồi tính $a_5$.
+
+<DapSo gia_tri="485" />
+
+<LoiGiai>
+
+**Bước 1 (nghiệm riêng).** Thử $p_n = p$: $p = 3p + 2$, $p = -1$.
+
+**Bước 2 (nghiệm thuần nhất).** $h_n = \alpha \cdot 3^n$. Nghiệm tổng quát $a_n = \alpha \cdot 3^n - 1$.
+
+**Bước 3.** $a_0 = \alpha - 1 = 1$, $\alpha = 2$: $a_n = 2 \cdot 3^n - 1$, $a_5 = 2 \cdot 243 - 1 = 485$.
+
+**Kiểm tra bằng hệ thức.** $1, 5, 17, 53, 161, 485$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Dãy Lucas: $L_n = L_{n-1} + L_{n-2}$, $n \ge 2$, $L_0 = 2$, $L_1 = 1$. Tìm công thức tường minh của $L_n$ và tính $L_{10}$.
+
+<DapSo gia_tri="123" />
+
+<LoiGiai>
+
+**Bước 1.** Cùng phương trình đặc trưng với Fibonacci: $L_n = \alpha_1 \varphi^n + \alpha_2 \psi^n$, $\varphi = \frac{1 + \sqrt{5}}{2}$, $\psi = \frac{1 - \sqrt{5}}{2}$.
+
+**Bước 2.** $\alpha_1 + \alpha_2 = 2$, $\alpha_1 \varphi + \alpha_2 \psi = 1$. Vì $\varphi + \psi = 1$, cặp $\alpha_1 = \alpha_2 = 1$ thoả cả hai; hệ có nghiệm duy nhất (định thức $\psi - \varphi \ne 0$).
+
+**Bước 3.** $L_n = \varphi^n + \psi^n$.
+
+**Bước 4.** Tính lặp: $2, 1, 3, 4, 7, 11, 18, 29, 47, 76, 123$, nên $L_{10} = 123$. Kiểm tra bằng công thức: $\varphi^{10} \approx 122{,}99$, $\psi^{10} \approx 0{,}008$, tổng $123$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Giải hệ thức bậc ba $a_n = 6a_{n-1} - 11a_{n-2} + 6a_{n-3}$, $n \ge 3$, $a_0 = 2$, $a_1 = 5$, $a_2 = 15$, rồi tính $a_4$.
+
+<DapSo gia_tri="147" />
+
+<LoiGiai>
+
+**Bước 1.** Phương trình đặc trưng $r^3 - 6r^2 + 11r - 6 = 0$. Thử $r = 1$: $1 - 6 + 11 - 6 = 0$. Chia: $r^3 - 6r^2 + 11r - 6 = (r - 1)(r^2 - 5r + 6) = (r - 1)(r - 2)(r - 3)$.
+
+**Bước 2.** Ba nghiệm phân biệt: $a_n = \alpha_1 + \alpha_2 2^n + \alpha_3 3^n$.
+
+**Bước 3 (điều kiện đầu).**
+
+$$
+\alpha_1 + \alpha_2 + \alpha_3 = 2, \quad \alpha_1 + 2\alpha_2 + 3\alpha_3 = 5, \quad \alpha_1 + 4\alpha_2 + 9\alpha_3 = 15.
+$$
+
+Trừ liên tiếp: $\alpha_2 + 2\alpha_3 = 3$, $2\alpha_2 + 6\alpha_3 = 10$. Suy ra $2\alpha_3 = 4$, $\alpha_3 = 2$, $\alpha_2 = -1$, $\alpha_1 = 1$.
+
+**Bước 4.** $a_n = 1 - 2^n + 2 \cdot 3^n$, $a_4 = 1 - 16 + 162 = 147$.
+
+**Kiểm tra bằng hệ thức.** $a_3 = 90 - 55 + 12 = 47$ (công thức: $1 - 8 + 54 = 47$); $a_4 = 6 \cdot 47 - 11 \cdot 15 + 6 \cdot 5 = 282 - 165 + 30 = 147$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Gọi $a_n$ là số xâu nhị phân độ dài $n$ **có chứa** hai bít 1 liên tiếp. Chứng minh $a_n = 2^n - F_{n+2}$ ($F$ là dãy Fibonacci, $F_0 = 0$, $F_1 = 1$) và tính $a_{10}$.
+
+<DapSo gia_tri="880" />
+
+<LoiGiai>
+
+**Bước 1 (phần bù).** Mỗi xâu độ dài $n$ hoặc chứa $11$, hoặc không. Theo Ví dụ 4, số xâu không chứa $11$ là $b_n = F_{n+2}$ (với $n \ge 1$; $n = 0$: xâu rỗng, $b_0 = 1 = F_2$ cũng đúng). Vậy $a_n = 2^n - F_{n+2}$.
+
+**Bước 2.** $F_{12} = 144$ (dãy $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144$), nên $a_{10} = 1024 - 144 = 880$.
+
+**Bước 3 (kiểm tra bằng hệ thức của câu Thực chiến).** Hệ thức $a_n = a_{n-1} + a_{n-2} + 2^{n-2}$, $a_0 = a_1 = 0$ cho dãy $0, 0, 1, 3, 8, 19, 43, 94, 201, 423, 880$. Khớp.
+
+**Bước 4 (kiểm tra công thức thoả hệ thức).** Với $n \ge 2$:
+
+$$
+a_{n-1} + a_{n-2} + 2^{n-2} = 2^{n-1} + 2^{n-2} + 2^{n-2} - (F_{n+1} + F_n) = 2^n - F_{n+2} = a_n.
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="sai dấu khi viết phương trình đặc trưng">
+
+Từ $a_n = 6a_{n-1} - 9a_{n-2}$ phải chuyển vế: $r^2 - 6r + 9 = 0$, không phải $r^2 + 6r - 9 = 0$ hay $r^2 = 6r + 9$. Quy tắc: $r^2 - c_1 r - c_2 = 0$ với $c_1, c_2$ là hệ số **giữ nguyên dấu** trong hệ thức.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghiệm kép mà quên thừa số n">
+
+Viết $a_n = \alpha 3^n + \beta 3^n$ thì thực chất chỉ có một hằng số $\alpha + \beta$, không khớp được hai điều kiện đầu (ví dụ $a_0 = 1$, $a_1 = 6$ đòi $\alpha + \beta = 1$ và $3(\alpha + \beta) = 6$, mâu thuẫn). Dạng đúng: $(\alpha + \beta n) 3^n$.
+
+</SaiLam>
+
+<SaiLam tieu_de="lệch chỉ số điều kiện đầu">
+
+Nếu đề cho $a_1, a_2$ (không phải $a_0, a_1$) thì thay $n = 1$, $n = 2$ vào công thức nghiệm, không thay $n = 0$, $n = 1$. Tương tự, khi lập hệ thức cần ghi rõ hệ thức đúng từ $n$ nào trở đi.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng phương trình đặc trưng sai chỗ">
+
+Phương trình đặc trưng chỉ áp dụng trực tiếp cho hệ thức **tuyến tính thuần nhất hệ số hằng**. $P_n = nP_{n-1}$ (hệ số thay đổi) giải bằng lặp: $P_n = n!$. $H_n = 2H_{n-1} + 1$ (không thuần nhất) cần thêm nghiệm riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="chia trường hợp chồng chéo khi lập hệ thức">
+
+Khi đếm xâu chứa $11$, nếu chia "bít đầu là 1" và "bít cuối là 1" cùng lúc thì các trường hợp chồng nhau, đếm trùng. Chọn **một** vị trí (thường là cuối) và chia hết các khả năng của nó thành các trường hợp rời nhau; kiểm tra lại bằng cách đếm trực tiếp với $n$ nhỏ.
+
+</SaiLam>

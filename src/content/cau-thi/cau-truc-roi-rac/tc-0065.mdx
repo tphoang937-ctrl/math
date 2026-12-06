@@ -1,0 +1,27 @@
+---
+bai: [cau-truc-roi-rac/truy-hoi/he-thuc-truy-hoi]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 22
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+---
+
+Tìm hệ thức truy hồi và điều kiện đầu để tính số tập con của một tập hợp $n$ phần tử.
+
+<LoiGiai>
+
+Gọi $s_n$ là số tập con của tập $X_n = \{x_1, x_2, \dots, x_n\}$.
+
+**Bước 1 (chia theo phần tử cuối).** Với $n \ge 1$, các tập con của $X_n$ chia thành hai loại rời nhau:
+
+- không chứa $x_n$: chính là các tập con của $X_{n-1}$, có $s_{n-1}$ tập;
+- chứa $x_n$: có dạng $A \cup \{x_n\}$ với $A$ là tập con của $X_{n-1}$; tương ứng này là song ánh nên có $s_{n-1}$ tập.
+
+**Bước 2 (hệ thức).** $s_n = 2s_{n-1}$, $n \ge 1$.
+
+**Bước 3 (điều kiện đầu).** Tập rỗng có đúng một tập con là chính nó: $s_0 = 1$.
+
+**Hệ quả.** Giải hệ thức (lặp): $s_n = 2^n s_0 = 2^n$, đúng công thức quen thuộc.
+
+</LoiGiai>
