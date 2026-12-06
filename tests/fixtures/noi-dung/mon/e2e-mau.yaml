@@ -10,3 +10,4 @@ chuong:
     do_kho: 1
     bai:
       - { id: bai-mau, ten: Bài mẫu, do_kho: 1 }
+      - { id: bai-tab, ten: Bài mẫu chia tab, do_kho: 1 }

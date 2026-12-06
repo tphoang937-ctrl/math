@@ -108,6 +108,15 @@ describe('ganTab', () => {
     expect(tatCa.getAttribute('aria-pressed')).toBe('false');
   });
 
+  it('cuối mỗi ô (trừ ô cuối) có nút sang tab tiếp theo, bấm thì chọn tab đó và đưa thanh tab vào tầm nhìn', () => {
+    ganTab($('.chia-tab'), { bai: 'b', boNho: boNho() });
+    const tiep = o().map((x) => x.querySelector<HTMLButtonElement>(':scope > .tab-tiep button'));
+    expect(tiep.map((b) => b?.textContent?.trim() ?? null)).toEqual(['Tiếp: Thông hiểu', 'Tiếp: Vận dụng', null]);
+    tiep[0]!.click();
+    expect(o().map((x) => x.hidden)).toEqual([true, false, true]);
+    expect(document.activeElement).toBe(nut()[1]);
+  });
+
   it('localStorage hỏng hoặc tab đã nhớ không còn: không lỗi, về tab đầu', () => {
     const hong = { getItem: () => '{không phải json', setItem: () => { throw new Error('x'); } } as unknown as Storage;
     expect(() => ganTab($('.chia-tab'), { bai: 'b', boNho: hong })).not.toThrow();
