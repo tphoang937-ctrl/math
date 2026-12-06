@@ -1,7 +1,7 @@
 /**
  * Logic minh hoạ chương 4 (đạo hàm và vi phân) của Giải tích 1:
  * đạo hàm số, vi phân, điểm c của định lý Lagrange, mẫu L'Hôpital,
- * cực trị và điểm uốn, đa thức Taylor theo đề thi.
+ * cực trị và điểm uốn, đa thức Taylor (có mẫu Thực chiến).
  */
 
 type F = (x: number) => number;
@@ -35,8 +35,11 @@ export function viPhan(f: F, x0: number, dx: number): KetQuaViPhan {
   return { daoHam, dy, deltaY, saiSo: deltaY - dy };
 }
 
-/** Tìm các nghiệm của g trên (a; b) theo đổi dấu trên lưới rồi chia đôi; bỏ qua giá trị gần 0. */
-function nghiemDoiDau(g: F, a: number, b: number, n: number): { x: number; truoc: number }[] {
+/**
+ * Tìm các nghiệm của g trên (a; b) theo đổi dấu trên lưới rồi chia đôi; bỏ qua giá trị gần 0.
+ * san: ngưỡng tuyệt đối của nhiễu làm tròn (giá trị |g| ≤ san coi như 0, không tính đổi dấu).
+ */
+function nghiemDoiDau(g: F, a: number, b: number, n: number, san = 0): { x: number; truoc: number }[] {
   const xs: number[] = [];
   const gs: number[] = [];
   for (let i = 1; i < n; i++) {
@@ -44,7 +47,7 @@ function nghiemDoiDau(g: F, a: number, b: number, n: number): { x: number; truoc
     xs.push(x);
     gs.push(g(x));
   }
-  const tol = 1e-12 * Math.max(1e-300, ...gs.map((v) => (Number.isFinite(v) ? Math.abs(v) : 0)));
+  const tol = Math.max(san, 1e-12 * Math.max(1e-300, ...gs.map((v) => (Number.isFinite(v) ? Math.abs(v) : 0))));
   const kq: { x: number; truoc: number }[] = [];
   let iTruoc = -1;
   for (let i = 0; i < xs.length; i++) {
@@ -74,7 +77,37 @@ function nghiemDoiDau(g: F, a: number, b: number, n: number): { x: number; truoc
 /** Các điểm c ∈ (a; b) có f′(c) bằng hệ số góc cát tuyến (định lý Lagrange). */
 export function diemGiaTriTrungBinh(f: F, a: number, b: number, n = 2000): number[] {
   const k = (f(b) - f(a)) / (b - a);
-  return nghiemDoiDau((x) => daoHamSo(f, x) - k, a, b, n).map((r) => r.x);
+  const tol = 1e-6 * Math.max(1, Math.abs(k));
+  if (daoHamHang(f, a, b, k)) return []; // mọi c đều thoả; không liệt kê đổi dấu do nhiễu
+  const san = 1e-9 * (1 + Math.abs(f(a)) + Math.abs(f(b)));
+  // Đổi dấu của f′ − k qua một điểm không khả vi (góc của |x|) không phải là điểm c; sai phân
+  // bước 10⁻³ có thể "làm trơn" góc đó. Kiểm lại f′(c) = k bằng sai phân bước rất nhỏ.
+  return nghiemDoiDau((x) => daoHamSo(f, x) - k, a, b, n, san)
+    .map((r) => r.x)
+    .filter((c) => Math.abs(saiPhanNho(f, c) - k) < tol);
+}
+
+/** Sai phân trung tâm bước rất nhỏ (so với bước 10⁻³ của daoHamSo): chỉ dùng để kiểm lại. */
+function saiPhanNho(f: F, x: number, h = 1e-7 * Math.max(1, Math.abs(x))): number {
+  return (f(x + h) - f(x - h)) / (2 * h);
+}
+
+/** Hệ số góc một phía của g tại c đổi dấu thật (từ dấu `truoc` sang dấu ngược lại)? */
+function doiDauThat(g: F, c: number, truoc: number, eps: number): boolean {
+  const g0 = g(c);
+  const trai = g0 - g(c - eps);
+  const phai = g(c + eps) - g0;
+  return [g0, trai, phai].every(Number.isFinite) && Math.sign(trai) === truoc && Math.sign(phai) === -truoc;
+}
+
+/** f′ có hằng bằng k trên (a; b) (đo trên lưới)? Khi đó mọi c đều thoả định lý Lagrange. */
+export function daoHamHang(f: F, a: number, b: number, k: number, n = 200): boolean {
+  const tol = 1e-6 * Math.max(1, Math.abs(k));
+  for (let i = 1; i < n; i++) {
+    const v = daoHamSo(f, a + ((b - a) * i) / n);
+    if (!(Math.abs(v - k) < tol)) return false;
+  }
+  return true;
 }
 
 export interface MauLopital {
@@ -127,7 +160,7 @@ export const LOPITAL_MAU: MauLopital[] = [
     note: 'Hai lần L’Hôpital: (eˣ − 1)/(2x) rồi eˣ/2 → 1/2.',
   },
   {
-    id: 'ck24',
+    id: 'arctan-x3',
     label: '(arctan x − x) / x³ tại 0  (Thực chiến)',
     f: 'atan(x) - x',
     g: 'x^3',
@@ -169,10 +202,31 @@ export interface DiemCucTri {
 
 /** Cực trị (f′ đổi dấu) và điểm uốn (f″ đổi dấu) của f trên (a; b). */
 export function diemDacBiet(f: F, a: number, b: number, n = 2000): { cucTri: DiemCucTri[]; diemUon: number[] } {
-  const cucTri = nghiemDoiDau((x) => daoHamSo(f, x), a, b, n).map(
-    (r): DiemCucTri => ({ x: r.x, y: f(r.x), loai: r.truoc > 0 ? 'cuc-dai' : 'cuc-tieu' }),
-  );
-  const diemUon = nghiemDoiDau((x) => daoHamSo(f, x, 2), a, b, n).map((r) => r.x);
+  // Sai phân bước 10⁻³ (10⁻² với f″) đặt hai đầu ở hai bên một tiệm cận đứng (1/x, 1/x²) sinh ra
+  // đổi dấu giả gần tiệm cận. Kiểm lại ở thang rất nhỏ: cực trị khi f thật sự tăng rồi giảm (hoặc
+  // ngược lại) quanh c; điểm uốn khi f′ thật sự đạt cực trị tại c.
+  let maxF = 0;
+  for (let i = 0; i <= n; i++) {
+    const v = Math.abs(f(a + ((b - a) * i) / n));
+    if (Number.isFinite(v) && v > maxF) maxF = v;
+  }
+  // f liên tục tại c: bước nhỏ đi 100 lần thì bước nhảy |f(c + e) − f(c − e)| phải nhỏ đi rõ rệt
+  // (qua tiệm cận thì ngược lại, nó lớn lên).
+  const lienTuc = (c: number) => {
+    const e = 1e-4 * Math.max(1, Math.abs(c));
+    const j1 = Math.abs(f(c + e) - f(c - e));
+    const j2 = Math.abs(f(c + e / 100) - f(c - e / 100));
+    return Number.isFinite(f(c)) && Number.isFinite(j1) && Number.isFinite(j2) && (j2 < j1 / 2 || j2 <= 1e-9 * (1 + maxF));
+  };
+  const cucTri = nghiemDoiDau((x) => daoHamSo(f, x), a, b, n, 1e-9 * (1 + maxF))
+    .filter((r) => lienTuc(r.x))
+    .filter((r) => doiDauThat(f, r.x, r.truoc, 1e-7 * Math.max(1, Math.abs(r.x))))
+    .map((r): DiemCucTri => ({ x: r.x, y: f(r.x), loai: r.truoc > 0 ? 'cuc-dai' : 'cuc-tieu' }));
+  const f1 = (x: number) => saiPhanNho(f, x, 1e-5 * Math.max(1, Math.abs(x)));
+  const diemUon = nghiemDoiDau((x) => daoHamSo(f, x, 2), a, b, n, 1e-7 * (1 + maxF))
+    .filter((r) => lienTuc(r.x))
+    .filter((r) => doiDauThat(f1, r.x, r.truoc, 1e-3 * Math.max(1, Math.abs(r.x))))
+    .map((r) => r.x);
   return { cucTri, diemUon };
 }
 
@@ -206,9 +260,9 @@ export const TAYLOR_MAU: MauTaylor[] = [
   { id: 'cos', label: 'cos x tại 0', f: 'cos(x)', x0: 0, heSo: (k) => (k % 2 === 0 ? (-1) ** (k / 2) / giaiThua(k) : 0), view: { x: [-7, 7], y: [-2, 2] }, note: 'Chỉ có luỹ thừa chẵn vì cos là hàm chẵn.' },
   { id: 'ln', label: 'ln(1 + x) tại 0', f: 'ln(1 + x)', x0: 0, heSo: (k) => (k === 0 ? 0 : (-1) ** (k + 1) / k), view: { x: [-0.95, 2.5], y: [-3, 2] }, note: 'Chỉ xấp xỉ tốt khi −1 < x ≤ 1: với x > 1, tăng bậc lại làm sai số lớn hơn (bán kính hội tụ bằng 1, chương 6).' },
   { id: 'atan', label: 'arctan x tại 0', f: 'atan(x)', x0: 0, heSo: (k) => (k % 2 === 1 ? (-1) ** ((k - 1) / 2) / k : 0), view: { x: [-2.5, 2.5], y: [-2, 2] }, note: 'arctan x = x − x³/3 + x⁵/5 − …; giải thích vì sao (arctan x − x)/x³ → −1/3.' },
-  { id: 'gk23', label: 'x·e²ˣ tại 0  (Thực chiến)', f: 'x*exp(2*x)', x0: 0, heSo: (k) => (k === 0 ? 0 : 2 ** (k - 1) / giaiThua(k - 1)), view: { x: [-2, 1], y: [-1, 6] }, note: 'Nhân x với khai triển e²ˣ = 1 + 2x + 2x² + …: x + 2x² + 2x³ + o(x³).' },
-  { id: 'gk24', label: 'e²ˣ tại x₀ = 1  (Thực chiến)', f: 'exp(2*x)', x0: 1, heSo: (k) => (Math.exp(2) * 2 ** k) / giaiThua(k), view: { x: [-0.5, 2], y: [-5, 50] }, note: 'f⁽ᵏ⁾(x) = 2ᵏe²ˣ nên hệ số là e²·2ᵏ/k!, khai triển theo luỹ thừa của (x − 1).' },
-  { id: 'gk26', label: '√(1 − x) tại 0  (Thực chiến)', f: 'sqrt(1 - x)', x0: 0, heSo: (k) => nhiThuc(0.5, k) * (-1) ** k, view: { x: [-3, 0.99], y: [-1, 3] }, note: '(1 + u)^(1/2) với u = −x: 1 − x/2 − x²/8 + o(x²).' },
+  { id: 'x-e2x', label: 'x·e²ˣ tại 0  (Thực chiến)', f: 'x*exp(2*x)', x0: 0, heSo: (k) => (k === 0 ? 0 : 2 ** (k - 1) / giaiThua(k - 1)), view: { x: [-2, 1], y: [-1, 6] }, note: 'Nhân x với khai triển e²ˣ = 1 + 2x + 2x² + …: x + 2x² + 2x³ + o(x³).' },
+  { id: 'e2x-tai-1', label: 'e²ˣ tại x₀ = 1  (Thực chiến)', f: 'exp(2*x)', x0: 1, heSo: (k) => (Math.exp(2) * 2 ** k) / giaiThua(k), view: { x: [-0.5, 2], y: [-5, 50] }, note: 'f⁽ᵏ⁾(x) = 2ᵏe²ˣ nên hệ số là e²·2ᵏ/k!, khai triển theo luỹ thừa của (x − 1).' },
+  { id: 'can-1-tru-x', label: '√(1 − x) tại 0  (Thực chiến)', f: 'sqrt(1 - x)', x0: 0, heSo: (k) => nhiThuc(0.5, k) * (-1) ** k, view: { x: [-3, 0.99], y: [-1, 3] }, note: '(1 + u)^(1/2) với u = −x: 1 − x/2 − x²/8 + o(x²).' },
 ];
 
 /** Giá trị đa thức Taylor bậc n của mẫu tại x. */

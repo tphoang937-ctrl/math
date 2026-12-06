@@ -38,8 +38,7 @@ describe('GiaTriTrungBinh', () => {
   });
   it('|x| trên [−1; 2]: không có c, nhắc giả thiết khả vi', () => {
     render(<GiaTriTrungBinh f="abs(x)" a={-1} b={2} />);
-    expect(screen.getByText(/Không có c nào/)).toBeTruthy();
-    expect(screen.getByText(/khả vi/)).toBeTruthy();
+    expect(screen.getByText(/Không có c nào.*giả thiết.*khả vi/)).toBeTruthy();
   });
 });
 

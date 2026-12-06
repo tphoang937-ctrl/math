@@ -119,6 +119,12 @@ describe('điểm đặc biệt khi khảo sát', () => {
     expect(u).toHaveLength(1);
     expect(u[0]).toBeCloseTo(0, 4);
   });
+  it('hàm bậc nhất: nhiễu làm tròn của f′, f″ không sinh cực trị hay điểm uốn giả', () => {
+    const r = diemDacBiet((x) => 2 * x + 1, -3, 3, 1200);
+    expect(r.cucTri).toEqual([]);
+    expect(r.diemUon).toEqual([]);
+    expect(diemGiaTriTrungBinh((x) => 2 * x + 1, 0, 3, 800)).toEqual([]);
+  });
   it('x⁴ có cực tiểu tại 0 nhưng không có điểm uốn', () => {
     const r = diemDacBiet((x) => x ** 4, -2, 2);
     expect(r.cucTri).toHaveLength(1);
