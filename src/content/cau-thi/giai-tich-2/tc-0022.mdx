@@ -1,0 +1,29 @@
+---
+bai: [giai-tich-2/toi-uu/gtln-gtnn]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-2
+---
+Tìm giá trị lớn nhất, nhỏ nhất của hàm $f(x, y) = x^2 + 2xy + 4x + 8y$ trên miền đóng được giới hạn bởi các đường thẳng $x = -4$, $y = 0$, $y = -\dfrac x2$.
+
+<LoiGiai>
+
+**Bước 1. Vẽ miền.** Ba đường thẳng cắt nhau tại $A(-4, 0)$, $B(-4, 2)$, $O(0, 0)$. Miền là tam giác $D = \{-4 \le x \le 0,\ 0 \le y \le -\tfrac x2\}$, đóng và bị chặn; $f$ liên tục nên đạt GTLN, GTNN.
+
+**Bước 2. Điểm dừng.** $f_x = 2x + 2y + 4 = 0$, $f_y = 2x + 8 = 0$ cho $x = -4$, $y = 2$, tức đỉnh $B$, nằm trên biên: không có điểm dừng bên trong.
+
+**Bước 3. Trên các cạnh.**
+
+- Cạnh $OA$ ($y = 0$, $-4 \le x \le 0$): $f = x^2 + 4x$, $f' = 2x + 4 = 0$ tại $x = -2$: $f(-2, 0) = -4$.
+- Cạnh $AB$ ($x = -4$, $0 \le y \le 2$): $f = 16 - 8y - 16 + 8y = 0$.
+- Cạnh $OB$ ($y = -\tfrac x2$, $-4 \le x \le 0$): $f = x^2 - x^2 + 4x - 4x = 0$.
+
+**Bước 4. Đỉnh.** $f(O) = f(A) = f(B) = 0$.
+
+**Bước 5. So sánh.** Các giá trị ứng viên là $-4$ và $0$.
+
+**Kết luận.** $\min_D f = -4$ tại $(-2, 0)$; $\max_D f = 0$, đạt tại mọi điểm của hai cạnh $AB$ và $OB$.
+
+**Kiểm tra.** $f = (x + 4)(x + 2y)$. Trên $D$: $x + 4 \ge 0$ và $x + 2y \le 0$, nên $f \le 0$, bằng 0 đúng trên hai cạnh $x = -4$ và $x + 2y = 0$. Với $y \ge 0$: $f \ge (x + 4)x \ge -4$ (do $x + 4 \ge 0$ và $x + 2y \ge x$), dấu bằng khi $y = 0$, $x = -2$.
+
+</LoiGiai>

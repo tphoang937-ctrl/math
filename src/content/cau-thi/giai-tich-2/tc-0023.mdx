@@ -1,0 +1,30 @@
+---
+bai: [giai-tich-2/toi-uu/gtln-gtnn]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-3
+---
+Tìm giá trị lớn nhất, giá trị nhỏ nhất của hàm số $f(x, y) = x - x^2 + y^2$ trên miền $D = [0, 2] \times [0, 1]$.
+
+<LoiGiai>
+
+**Bước 1. Tồn tại.** $D$ là hình chữ nhật đóng, bị chặn; $f$ liên tục nên đạt GTLN, GTNN trên $D$.
+
+**Bước 2. Điểm dừng.** $f_x = 1 - 2x = 0$, $f_y = 2y = 0$ cho $\left(\tfrac12, 0\right)$, nằm trên cạnh $y = 0$: không có điểm dừng bên trong.
+
+**Bước 3. Trên các cạnh.**
+
+- $y = 0$, $0 \le x \le 2$: $f = x - x^2$, tới hạn tại $x = \tfrac12$: $f = \tfrac14$.
+- $y = 1$, $0 \le x \le 2$: $f = x - x^2 + 1$, tới hạn tại $x = \tfrac12$: $f = \tfrac54$.
+- $x = 0$, $0 \le y \le 1$: $f = y^2$, $f' = 2y = 0$ chỉ tại đầu mút $y = 0$.
+- $x = 2$, $0 \le y \le 1$: $f = -2 + y^2$, tương tự chỉ có đầu mút.
+
+**Bước 4. Bốn đỉnh.** $f(0, 0) = 0$, $f(2, 0) = -2$, $f(2, 1) = -1$, $f(0, 1) = 1$.
+
+**Bước 5. So sánh** $\left\{\tfrac14, \tfrac54, 0, -2, -1, 1\right\}$.
+
+**Kết luận.** $\max_D f = \tfrac54$ tại $\left(\tfrac12, 1\right)$; $\min_D f = -2$ tại $(2, 0)$.
+
+**Kiểm tra.** $f = \tfrac14 - \left(x - \tfrac12\right)^2 + y^2$: lớn nhất khi $x = \tfrac12$ và $y$ lớn nhất ($y = 1$), nhỏ nhất khi $\lvert x - \tfrac12\rvert$ lớn nhất ($x = 2$) và $y = 0$: $\tfrac14 - \tfrac94 = -2$.
+
+</LoiGiai>

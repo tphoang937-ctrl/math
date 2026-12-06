@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 4
+nguon_noi_bo: giai-tich-2-ck-2024-2025
+---
+Tìm cực trị của hàm số: $z = 20x^{\frac14}y^{\frac34}$, thoả mãn điều kiện $x + 3y = 8$ $(x, y > 0)$.
+
+<LoiGiai>
+
+**Bước 1. Hàm Lagrange.** $L(x, y, \lambda) = 20x^{1/4}y^{3/4} - \lambda(x + 3y - 8)$. Với $x, y > 0$: $z_x = 5x^{-3/4}y^{3/4}$, $z_y = 15x^{1/4}y^{-1/4}$.
+
+**Bước 2. Hệ điểm dừng.** $L_x = 5x^{-3/4}y^{3/4} - \lambda = 0$, $L_y = 15x^{1/4}y^{-1/4} - 3\lambda = 0$, $x + 3y = 8$. Suy ra $\lambda = 5x^{-3/4}y^{3/4} = 5x^{1/4}y^{-1/4}$; nhân với $x^{3/4}y^{1/4} > 0$: $y = x$. Thay vào: $4x = 8$, nên $x = y = 2$, $\lambda = 5$.
+
+**Bước 3. Vi phân cấp hai trên ràng buộc.** Tại $(2, 2)$:
+
+$$
+L_{xx} = -\tfrac{15}{4}x^{-7/4}y^{3/4} = -\tfrac{15}{8},\quad L_{xy} = \tfrac{15}{4}x^{-3/4}y^{-1/4} = \tfrac{15}{8},\quad L_{yy} = -\tfrac{15}{4}x^{1/4}y^{-5/4} = -\tfrac{15}{8}.
+$$
+
+Ràng buộc cho $dx + 3\,dy = 0$, tức $dx = -3\,dy$:
+
+$$
+d^2L = \tfrac{15}{8}\left(-9 - 6 - 1\right)dy^2 = -30\,dy^2 \lt 0 \quad (dy \ne 0).
+$$
+
+**Bước 4. Kiểm tra bằng cách khử biến.** $x = 8 - 3y$, $0 \lt y \lt \tfrac83$: $h(y) = 20(8 - 3y)^{1/4}y^{3/4}$, $h'(y) = 5(8 - 3y)^{-3/4}y^{-1/4}\big[3(8 - 3y) - 3y\big] = 15(8 - 3y)^{-3/4}y^{-1/4}(8 - 4y)$, đổi dấu từ dương sang âm tại $y = 2$.
+
+**Kết luận.** Cực đại có điều kiện tại $(2, 2)$ với $z_{\text{CĐ}} = 20\cdot 2^{1/4}\cdot 2^{3/4} = 40$; không có cực tiểu có điều kiện.
+
+</LoiGiai>

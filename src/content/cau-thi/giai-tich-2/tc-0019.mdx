@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-2/toi-uu/gtln-gtnn]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 4
+bo_de: bo-004
+thu_tu: 3
+nguon_noi_bo: giai-tich-2-gk-2023-2024
+---
+Tìm giá trị lớn nhất và giá trị nhỏ nhất của hàm $f(x, y, z) = x^2 + 2y^2 + 3z^2$ xác định trên miền $D$ cho bởi $x^2 + y^2 + z^2 \le 100$.
+
+<LoiGiai>
+
+**Bước 1. Tồn tại.** $D$ là hình cầu đóng, bị chặn và $f$ liên tục, nên theo định lý Weierstrass $f$ đạt GTLN và GTNN trên $D$.
+
+**Bước 2. Bên trong $x^2 + y^2 + z^2 \lt 100$.** $\nabla f = (2x, 4y, 6z) = 0$ chỉ tại $O(0, 0, 0)$, $f(O) = 0$.
+
+**Bước 3. Trên biên $x^2 + y^2 + z^2 = 100$.** $L = x^2 + 2y^2 + 3z^2 - \lambda(x^2 + y^2 + z^2 - 100)$:
+
+$$
+L_x = 2x(1 - \lambda) = 0,\quad L_y = 2y(2 - \lambda) = 0,\quad L_z = 2z(3 - \lambda) = 0.
+$$
+
+Vì $(x, y, z) \ne 0$ trên mặt cầu, $\lambda$ phải bằng 1, 2 hoặc 3:
+
+- $\lambda = 1$: $y = z = 0$, $x = \pm 10$, $f = 100$.
+- $\lambda = 2$: $x = z = 0$, $y = \pm 10$, $f = 200$.
+- $\lambda = 3$: $x = y = 0$, $z = \pm 10$, $f = 300$.
+
+**Bước 4. So sánh.** Các giá trị ứng viên: $0, 100, 200, 300$.
+
+**Kết luận.** $\min_D f = 0$ tại $(0, 0, 0)$; $\max_D f = 300$ tại $(0, 0, \pm 10)$.
+
+**Kiểm tra trực tiếp.** $0 \le x^2 + 2y^2 + 3z^2 \le 3(x^2 + y^2 + z^2) \le 300$, dấu bằng bên trái khi $x = y = z = 0$, bên phải khi $x = y = 0$, $z^2 = 100$.
+
+</LoiGiai>

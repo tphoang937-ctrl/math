@@ -1,0 +1,37 @@
+---
+bai: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-2-de-chia-se-1
+---
+Xét hàm sản xuất Cobb–Douglas của một nhà máy được cho bởi:
+
+$$
+f(x, y) = 200x^{\frac35}y^{\frac25},
+$$
+
+trong đó $x$ là chi phí cho lao động và $y$ là chi phí cho công nghệ. Hàm $f$ đo lượng sản phẩm sản xuất ra được dựa trên các yếu tố chi phí đầu vào $x, y$ (đơn vị: triệu đồng). Giả sử mỗi đơn vị lao động có giá 6 triệu đồng và mỗi đơn vị công nghệ có giá 4 triệu đồng và tổng chi của nhà máy là 6000 triệu đồng. Hãy xác định phương án chi cho lao động và chi cho công nghệ để thu được lượng sản phẩm tối đa.
+
+<LoiGiai>
+
+**Bước 1. Lập bài toán.** Hiểu $x$, $y$ là số đơn vị lao động và công nghệ được mua (giá 6 và 4 triệu đồng mỗi đơn vị). Cần cực đại $f(x, y) = 200x^{3/5}y^{2/5}$ với $x, y > 0$ và ràng buộc ngân sách $6x + 4y = 6000$.
+
+**Bước 2. Hàm Lagrange và hệ điểm dừng.** $L = 200x^{3/5}y^{2/5} - \lambda(6x + 4y - 6000)$.
+
+$$
+L_x = 120x^{-2/5}y^{2/5} - 6\lambda = 0, \qquad L_y = 80x^{3/5}y^{-3/5} - 4\lambda = 0.
+$$
+
+Suy ra $\lambda = 20\left(\tfrac yx\right)^{2/5} = 20\left(\tfrac xy\right)^{3/5}$, nên $\left(\tfrac yx\right)^{2/5 + 3/5} = 1$, tức $y = x$. Thay vào ràng buộc: $10x = 6000$, $x = y = 600$, $\lambda = 20$.
+
+**Bước 3. Kiểm tra cực đại.** Tại $(600, 600)$: $L_{xx} = -48x^{-7/5}y^{2/5} = -0{,}08$, $L_{xy} = 48x^{-2/5}y^{-3/5} = 0{,}08$, $L_{yy} = -48x^{3/5}y^{-8/5} = -0{,}08$. Ràng buộc cho $6\,dx + 4\,dy = 0$, tức $dy = -1{,}5\,dx$:
+
+$$
+d^2L = -0{,}08\left(1 + 3 + 2{,}25\right)dx^2 = -0{,}5\,dx^2 \lt 0.
+$$
+
+Vậy $(600, 600)$ là điểm cực đại có điều kiện. Nó cũng là giá trị lớn nhất trên đoạn ngân sách: $f$ liên tục trên đoạn đóng $6x + 4y = 6000$, $x, y \ge 0$, bằng 0 ở hai đầu mút và chỉ có một điểm dừng bên trong.
+
+**Kết luận.** Mua 600 đơn vị lao động (chi $600\cdot 6 = 3600$ triệu đồng) và 600 đơn vị công nghệ (chi $600\cdot 4 = 2400$ triệu đồng); sản lượng tối đa $f(600, 600) = 200\cdot 600 = 120\,000$ sản phẩm. Chú ý tỉ lệ chi $3600 : 2400 = 3 : 2$ đúng bằng tỉ lệ số mũ $\tfrac35 : \tfrac25$.
+
+</LoiGiai>

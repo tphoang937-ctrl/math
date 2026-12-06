@@ -39,9 +39,9 @@ Thành phần tương tác riêng của môn: `src/components/tuong-tac/giai-tic
 
 | Bài (id) | Khái niệm | Phụ thuộc | Minh hoạ tương tác |
 |---|---|---|---|
-| `gradient-descent` Nhập môn hướng giảm gradient | bước lặp $x_{k+1} = x_k - \eta \nabla f(x_k)$, tốc độ học, hội tụ/phân kỳ trên hàm bậc hai, số điều kiện và hiện tượng zig-zag, liên hệ hàm mất mát trong học máy | theo hướng, cực trị | `HuongGiamGradient`: quỹ đạo trên bản đồ đường mức, chỉnh tốc độ học, điểm xuất phát, hàm (bát tròn, bát dẹt, Rosenbrock) |
-| `cuc-tri-co-dieu-kien` Cực trị có điều kiện và nhân tử Lagrange | bài toán với ràng buộc, khử biến, hàm Lagrange, điều kiện $\nabla f = \lambda \nabla g$, điều kiện đủ qua vi phân cấp hai trên ràng buộc (Hesse viền), Cobb–Douglas | cực trị, hàm ẩn | `RangBuocTiepXuc`: điểm chạy trên đường ràng buộc, đường mức của $f$ đi qua điểm; tiếp xúc ⇔ hai gradient song song |
-| `gtln-gtnn` Giá trị lớn nhất và nhỏ nhất trên miền đóng và bị chặn | định lý Weierstrass, quy trình: điểm dừng bên trong + cực trị trên biên + đỉnh | Lagrange, gt1 liên tục trên đoạn | dùng lại `RangBuocTiepXuc` với biên miền |
+| `gradient-descent` Nhập môn hướng giảm gradient | bước lặp $x_{k+1} = x_k - \eta \nabla f(x_k)$, tốc độ học, hội tụ/phân kỳ trên hàm bậc hai, số điều kiện và hiện tượng zig-zag, liên hệ hàm mất mát trong học máy | theo hướng, cực trị | `HuongGiamGradient`: quỹ đạo trên bản đồ đường mức, chỉnh tốc độ học, điểm xuất phát, hàm (bát tròn, bát dẹt, thung lũng cong kiểu Rosenbrock, hai hố), đường mất mát theo số bước |
+| `cuc-tri-co-dieu-kien` Cực trị có điều kiện và nhân tử Lagrange | bài toán với ràng buộc, khử biến, hàm Lagrange, điều kiện $\nabla f = \lambda \nabla g$, điều kiện đủ qua vi phân cấp hai trên ràng buộc (Hesse viền), Cobb–Douglas | cực trị, hàm ẩn | `RangBuocTiepXuc`: điểm chạy trên đường ràng buộc, đường mức của $f$ đi qua điểm, đồ thị $f$ dọc ràng buộc và mặt 3D; tiếp xúc ⇔ hai gradient song song |
+| `gtln-gtnn` Giá trị lớn nhất và nhỏ nhất trên miền đóng và bị chặn | định lý Weierstrass, quy trình: điểm dừng bên trong + cực trị trên biên + đỉnh | Lagrange, gt1 liên tục trên đoạn | `GtlnTrenMien`: ba bước (điểm dừng bên trong, cạnh và đỉnh, so sánh) trên bản đồ đường mức, điểm dò kéo được, mặt 3D chỉ trên miền |
 
 ## Chương 4. Tích phân bội (độ khó 2)
 

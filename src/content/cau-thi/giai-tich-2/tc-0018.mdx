@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-2/toi-uu/cuc-tri-co-dieu-kien]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 6
+nguon_noi_bo: giai-tich-2-gk-2024-2025
+---
+Tìm cực trị của hàm số: $z = 5x^{\frac15}y^{\frac45}$, thoả mãn điều kiện $x + 4y = 20$ $(x, y > 0)$.
+
+<LoiGiai>
+
+**Bước 1. Hàm Lagrange.** $L(x, y, \lambda) = 5x^{1/5}y^{4/5} - \lambda(x + 4y - 20)$. Với $x, y > 0$: $z_x = x^{-4/5}y^{4/5}$, $z_y = 4x^{1/5}y^{-1/5}$.
+
+**Bước 2. Hệ điểm dừng.** $L_x = x^{-4/5}y^{4/5} - \lambda = 0$, $L_y = 4x^{1/5}y^{-1/5} - 4\lambda = 0$, $x + 4y = 20$. Suy ra $x^{-4/5}y^{4/5} = x^{1/5}y^{-1/5}$; nhân với $x^{4/5}y^{1/5} > 0$: $y = x$. Thay vào: $5x = 20$, nên $x = y = 4$, $\lambda = 1$.
+
+**Bước 3. Vi phân cấp hai trên ràng buộc.** Tại $(4, 4)$:
+
+$$
+L_{xx} = -\tfrac45 x^{-9/5}y^{4/5} = -\tfrac15,\quad L_{xy} = \tfrac45 x^{-4/5}y^{-1/5} = \tfrac15,\quad L_{yy} = -\tfrac45 x^{1/5}y^{-6/5} = -\tfrac15.
+$$
+
+Ràng buộc cho $dx + 4\,dy = 0$, tức $dx = -4\,dy$:
+
+$$
+d^2L = \tfrac15\left(-16 - 8 - 1\right)dy^2 = -5\,dy^2 \lt 0 \quad (dy \ne 0).
+$$
+
+**Bước 4. Kiểm tra bằng cách khử biến.** $x = 20 - 4y$, $0 \lt y \lt 5$: $h(y) = 5(20 - 4y)^{1/5}y^{4/5}$, $h'(y) = 4(20 - 4y)^{-4/5}y^{-1/5}(20 - 5y)$, đổi dấu từ dương sang âm tại $y = 4$.
+
+**Kết luận.** Cực đại có điều kiện tại $(4, 4)$ với $z_{\text{CĐ}} = 5\cdot 4^{1/5}\cdot 4^{4/5} = 20$; không có cực tiểu có điều kiện.
+
+</LoiGiai>
