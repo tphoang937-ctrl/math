@@ -24,7 +24,7 @@ Trong khoa học dữ liệu: khoảng cách đường đi ngắn nhất trên �
 
 ## Minh hoạ tương tác
 
-Bấm **Bước sau** để chạy Dijkstra từ đỉnh $1$. Mỗi bước, đỉnh có nhãn nhỏ nhất trong các đỉnh chưa cố định được cố định (tô đậm), rồi các cạnh đi ra từ nó được xét (màu thứ hai) và nhãn của đỉnh kề có thể giảm. Bảng bên dưới ghi lại đúng như cách trình bày bài thi: mỗi dòng một bước, mỗi ô là (nhãn, đỉnh trước).
+Bấm **Bước sau** để chạy Dijkstra từ đỉnh $1$. Mỗi bước, đỉnh có nhãn nhỏ nhất trong các đỉnh chưa cố định được cố định (tô đậm), rồi các cạnh đi ra từ nó được xét (màu thứ hai) và nhãn của đỉnh kề có thể giảm. Bảng bên dưới ghi lại đúng như cách trình bày khi làm bằng tay: mỗi dòng một bước, mỗi ô là (nhãn, đỉnh trước).
 Sau khi chạy hết, bấm cạnh $3$–$6$ và tăng trọng số lên $10$ để xem cây đường đi ngắn nhất thay đổi ra sao.
 
 <DijkstraTungBuoc
@@ -42,7 +42,7 @@ Sau khi chạy hết, bấm cạnh $3$–$6$ và tăng trọng số lên $10$ đ
 Một **đồ thị có trọng số** là đồ thị $G = (V, E)$ cùng một hàm $w : E \to \mathbb{R}$; $w(e)$ là **trọng số** (độ dài, chi phí) của cạnh $e$.
 
 - **Độ dài** của đường đi $P = v_0, e_1, v_1, \dots, e_k, v_k$ là $w(P) = \sum_{i=1}^{k} w(e_i)$.
-- **Khoảng cách** từ $s$ đến $t$: $d(s, t) = \min\{ w(P) : P \text{ là đường đi từ } s \text{ đến } t \}$, với quy ước $d(s, t) = \infty$ nếu không có đường đi và $d(s, s) = 0$. Một đường đi đạt giá trị nhỏ nhất gọi là **đường đi ngắn nhất**.
+- **Khoảng cách** từ $s$ đến $t$: $d(s, t) = \min_P w(P)$, lấy trên mọi đường đi $P$ từ $s$ đến $t$, với quy ước $d(s, t) = \infty$ nếu không có đường đi và $d(s, s) = 0$. Một đường đi đạt giá trị nhỏ nhất gọi là **đường đi ngắn nhất**.
 - Nếu mọi trọng số bằng $1$, độ dài là số cạnh và ta trở về khoảng cách của bài trước (tìm bằng BFS).
 
 Với đồ thị có hướng, đường đi phải theo chiều cung. Cạnh song song chỉ cần giữ cạnh nhẹ nhất.
