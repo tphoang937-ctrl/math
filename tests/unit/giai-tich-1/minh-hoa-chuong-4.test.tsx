@@ -51,6 +51,11 @@ describe('BangBienThien', () => {
     expect(screen.getByText(/Cực tiểu tại x ≈ 1(?!\d|,\d)/)).toBeTruthy();
     expect(screen.getByText(/Điểm uốn tại x ≈ 0(?!\d|,\d)/)).toBeTruthy();
   });
+  it('dùng quy ước lồi/lõm của giáo trình: f″ > 0 thì lõm, f″ < 0 thì lồi', () => {
+    render(<BangBienThien f="x^3 - 3*x" a={-3} b={3} />);
+    expect(screen.getByText(/f″ dương thì đồ thị lõm/)).toBeTruthy();
+    expect(screen.getByText(/âm thì lồi/)).toBeTruthy();
+  });
 });
 
 describe('DaThucTaylor', () => {
