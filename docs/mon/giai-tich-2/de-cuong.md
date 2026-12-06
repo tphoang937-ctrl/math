@@ -6,7 +6,7 @@ Thành phần tương tác riêng của môn: `src/components/tuong-tac/giai-tic
 ## Căn cứ
 
 - Mục lục giáo trình chính của chủ dự án (*Giáo trình Giải tích hàm nhiều biến*, Trường Đại học Sài Gòn, 2015; id `giai-tich-2-giao-trinh`): Chương 1 giới hạn và liên tục; Chương 2 khả vi và vi phân (đạo hàm riêng, khả vi và gradient, cấp cao, hàm hợp, hàm ẩn, Taylor); Chương 3 ứng dụng phép tính vi phân (cực trị, giá trị lớn nhất nhỏ nhất); Chương 4–5 tích phân bội, tích phân đường, tích phân mặt.
-- Năm đề thi của học phần 858002 (giữa kỳ 2023-2024, 2024-2025; cuối kỳ 2023-2024, 2024-2025, 2025-2026). Các dạng lặp lại: chứng minh đẳng thức đạo hàm riêng (hàm thuần nhất), hàm ẩn ba biến, cực trị tự do có điểm dừng suy biến, cực trị có điều kiện của hàm Cobb–Douglas, diện tích/tích phân kép qua đổi biến $u = y/x$, $v = x/y^2$, mật độ dân số trong toạ độ cực, khối lượng vật thể giữa hai mặt nón/paraboloid (toạ độ trụ), tích phân đường trên đường tròn qua công thức Green.
+- Các đề thi thật của chủ dự án (dùng làm câu Thực chiến). Các dạng lặp lại: chứng minh đẳng thức đạo hàm riêng (hàm thuần nhất), hàm ẩn ba biến, cực trị tự do có điểm dừng suy biến, cực trị có điều kiện của hàm Cobb–Douglas, diện tích/tích phân kép qua đổi biến $u = y/x$, $v = x/y^2$, mật độ dân số trong toạ độ cực, khối lượng vật thể giữa hai mặt nón/paraboloid (toạ độ trụ), tích phân đường trên đường tròn qua công thức Green.
 - Sắp xếp lại so với giáo trình để mỗi bài chỉ dùng kiến thức đã học trước nó; tách cực trị có điều kiện và giá trị lớn nhất nhỏ nhất thành chương Tối ưu, thêm bài nhập môn hướng giảm gradient (liên hệ học máy).
 
 ## Phụ thuộc ngoài môn (id đúng theo lộ trình các môn khác)
@@ -64,20 +64,22 @@ Thành phần tương tác riêng của môn: `src/components/tuong-tac/giai-tic
 
 ## Câu thi gắn với bài (Thực chiến)
 
-| Đề | Câu | Bài |
-|---|---|---|
-| GK 2023-2024 | 1 khả vi tại (0,0) | `vi-phan-gradient` |
-| | 2 hàm ẩn ba biến, mặt phẳng tiếp xúc | `ham-an` |
-| | 3 GTLN/GTNN trên quả cầu | `gtln-gtnn` |
-| GK 2024-2025 | 1a, 1b đạo hàm riêng | `dao-ham-rieng` |
-| | 1c hàm hợp $x f(y/x)$ | `dao-ham-ham-hop` |
-| | 1d hàm ẩn | `ham-an` |
-| | 2a cực trị tự do | `cuc-tri-nhieu-bien` |
-| | 2b Lagrange | `cuc-tri-co-dieu-kien` |
-| CK 2023-2024, 2024-2025, 2025-2026 | đạo hàm riêng/Euler; hàm ẩn; cực trị; Lagrange; diện tích/tích phân kép qua đổi biến; mật độ dân số (toạ độ cực); khối lượng vật thể (toạ độ trụ); tích phân đường (Green) | lần lượt `dao-ham-rieng`/`dao-ham-ham-hop`, `ham-an`, `cuc-tri-nhieu-bien`, `cuc-tri-co-dieu-kien`, `doi-bien-tich-phan-boi`, `ung-dung-tich-phan-boi`, `tich-phan-boi-ba`, `dinh-ly-green` |
+Theo quyết định của chủ dự án, câu lấy từ đề thi chỉ mang mác Thực chiến, không ghi thông tin đề. Các dạng câu và bài tương ứng:
 
-Chương 1 chưa có câu thi thật trong các đề hiện có; mục Thực chiến của chương này để trống (khung hiện thông báo), không bịa câu hỏi.
+| Dạng câu | Bài |
+|---|---|
+| xét tính khả vi tại (0, 0) | `vi-phan-gradient` |
+| tính đạo hàm riêng; chứng minh đẳng thức đạo hàm riêng (hàm thuần nhất) | `dao-ham-rieng` |
+| đẳng thức đạo hàm riêng với hàm hợp $x f(y/x)$ | `dao-ham-ham-hop` |
+| chứng minh tồn tại hàm ẩn ba biến, tính $z_x, z_y$, mặt phẳng tiếp xúc | `ham-an` |
+| cực trị tự do (có điểm dừng suy biến) | `cuc-tri-nhieu-bien` |
+| cực trị có điều kiện của hàm Cobb–Douglas | `cuc-tri-co-dieu-kien` |
+| giá trị lớn nhất, nhỏ nhất trên quả cầu | `gtln-gtnn` |
+| diện tích, tích phân kép qua đổi biến $u = y/x$ hoặc $u = xy$, $v = x/y^2$ | `doi-bien-tich-phan-boi` |
+| mật độ dân số trong toạ độ cực, mật độ trung bình | `ung-dung-tich-phan-boi` |
+| khối lượng vật thể giữa hai mặt (toạ độ trụ) | `tich-phan-boi-ba` |
+| tích phân đường trên đường tròn | `dinh-ly-green` |
 
 ## Kế hoạch pull request
 
-Mỗi chương một pull request: chương 1 kèm đề cương và thành phần 3D dùng chung của môn; chương 2 kèm các đề thi và câu thi; các chương sau lần lượt.
+Mỗi chương một pull request: chương 1 kèm đề cương và thành phần 3D dùng chung của môn; chương 2 kèm các câu Thực chiến; các chương sau lần lượt.
