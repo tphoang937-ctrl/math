@@ -75,7 +75,7 @@ export default function MatPhangTiepXuc({ preset = 'paraboloid', presets }: { pr
           </p>
         </>
       }
-      note="Kéo thanh ρ về phía nhỏ: cửa sổ nhìn thu hẹp quanh P nhưng hình được phóng to cho vừa khung. Với hàm khả vi, mặt cong (màu) và mặt phẳng (tím) dần không phân biệt được; với hàm không khả vi, hình 'nếp gấp' giữ nguyên ở mọi tỉ lệ."
+      note="Kéo thanh ρ về phía nhỏ: cửa sổ nhìn thu hẹp quanh P nhưng hình được phóng to cho vừa khung. Với hàm khả vi, mặt cong (tô màu theo độ cao) và mặt phẳng (cam) dần không phân biệt được; với hàm không khả vi, hình 'nếp gấp' giữ nguyên ở mọi tỉ lệ."
     >
       <Mat3D
         luoi={luoi}

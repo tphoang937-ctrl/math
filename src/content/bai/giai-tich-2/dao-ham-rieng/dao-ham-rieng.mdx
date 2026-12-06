@@ -1,0 +1,313 @@
+---
+mo_ta: Đạo hàm riêng theo từng biến, cách tính bằng cách coi các biến khác là hằng, ý nghĩa hình học là hệ số góc của lát cắt, và những điểm phải quay về định nghĩa.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-2-giao-trinh
+    vi_tri: "Chương 2, §1. Đạo hàm riêng (định nghĩa; ý nghĩa hình học của đạo hàm riêng)"
+cap_nhat: 2026-12-06
+---
+
+import LatCatDaoHamRieng from '../../../../components/tuong-tac/giai-tich-2/LatCatDaoHamRieng.astro';
+
+## Trực giác
+
+Hàm hai biến $f(x, y)$ thay đổi khi ta dịch chuyển theo **bất kỳ** hướng nào trong mặt phẳng. Câu hỏi đơn giản nhất là: nếu **giữ nguyên $y$** và chỉ nhích $x$ một chút, $f$ thay đổi nhanh cỡ nào? Khi $y$ bị khoá, $f$ chỉ còn là hàm một biến của $x$, và tốc độ thay đổi của nó là đạo hàm quen thuộc của Giải tích 1. Đó là **đạo hàm riêng theo $x$**, ký hiệu $\dfrac{\partial f}{\partial x}$ hoặc $f_x$.
+
+Hình ảnh: đứng trên sườn đồi $z = f(x, y)$ và chỉ được bước theo hướng đông–tây (trục $x$). Mặt phẳng đứng $y = y_0$ cắt sườn đồi theo một đường cong; độ dốc của đường cong ấy tại chỗ bạn đứng chính là $f_x(x_0, y_0)$. Bước theo hướng bắc–nam thì được $f_y$.
+
+Trong học máy, $\dfrac{\partial L}{\partial w_j}$ cho biết hàm mất mát nhạy thế nào với riêng tham số $w_j$ khi các tham số khác giữ nguyên. Gom tất cả đạo hàm riêng lại được vectơ gradient (bài sau).
+
+## Minh hoạ tương tác
+
+Kéo điểm $P$ trên bản đồ đường mức (hình phải) và kéo hình 3D để xoay. Mặt phẳng đứng màu cam cắt mặt theo đường cong tô đậm; đoạn đỏ là tiếp tuyến của đường cong tại $P$. Đồ thị bên dưới vẽ riêng lát cắt đó như một hàm một biến. Đổi "Lát cắt" để chuyển giữa $\partial f/\partial x$ và $\partial f/\partial y$, và tìm một điểm có $f_x = 0$ nhưng $f_y \ne 0$.
+
+<LatCatDaoHamRieng preset="gauss" diem={[0.6, -0.4]} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="đạo hàm riêng">
+
+Cho $f$ xác định trong một lân cận của điểm $(x_0, y_0)$. Nếu giới hạn
+
+$$
+f_x(x_0, y_0) = \lim_{h \to 0} \frac{f(x_0 + h, y_0) - f(x_0, y_0)}{h}
+$$
+
+tồn tại (hữu hạn) thì nó gọi là **đạo hàm riêng theo $x$** của $f$ tại $(x_0, y_0)$, còn ký hiệu $\dfrac{\partial f}{\partial x}(x_0, y_0)$ hoặc $f'_x(x_0, y_0)$. Tương tự
+
+$$
+f_y(x_0, y_0) = \lim_{k \to 0} \frac{f(x_0, y_0 + k) - f(x_0, y_0)}{k}.
+$$
+
+Với hàm $n$ biến, $\dfrac{\partial f}{\partial x_i}(a)$ là đạo hàm của hàm một biến $t \mapsto f(a_1, \dots, a_{i-1}, t, a_{i+1}, \dots, a_n)$ tại $t = a_i$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="cách tính và ý nghĩa hình học">
+
+1. **Cách tính:** lấy đạo hàm theo $x$ như hàm một biến, coi mọi biến khác là hằng số. Mọi quy tắc đạo hàm của Giải tích 1 (tổng, tích, thương, hàm hợp một biến) dùng được nguyên vẹn.
+2. **Hình học:** $f_x(x_0, y_0)$ là hệ số góc tiếp tuyến tại điểm $(x_0, y_0, f(x_0, y_0))$ của đường cong giao giữa đồ thị $z = f(x, y)$ và mặt phẳng $y = y_0$ (đo trong mặt phẳng đó, theo phương trục $Ox$). Tương tự với $f_y$ và mặt phẳng $x = x_0$.
+3. **Tại điểm "đặc biệt"** (hàm cho bởi nhiều công thức, hoặc công thức đạo hàm có mẫu bằng 0), phải quay về **định nghĩa bằng giới hạn**.
+
+</TinhChat>
+
+<LuuY tieu_de="có đạo hàm riêng chưa chắc liên tục">
+
+Với $f(x, y) = \dfrac{2xy}{x^2 + y^2}$, $f(0, 0) = 0$: vì $f(h, 0) = f(0, k) = 0$ nên $f_x(0, 0) = f_y(0, 0) = 0$, nhưng $f$ không liên tục tại gốc (bài giới hạn và liên tục). Đạo hàm riêng chỉ "nhìn" dọc hai trục toạ độ, không nói gì về các hướng khác. Khái niệm mạnh hơn, đủ để đảm bảo liên tục, là **khả vi** (bài sau).
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="tính trực tiếp">
+
+Tính $f_x, f_y$ với $f(x, y) = x^2 y^3 + e^{xy}$.
+
+**Lời giải.** Coi $y$ là hằng: $f_x = 2x y^3 + y e^{xy}$ (đạo hàm của $e^{xy}$ theo $x$ là $e^{xy}\cdot y$). Coi $x$ là hằng: $f_y = 3x^2 y^2 + x e^{xy}$.
+
+</ViDu>
+
+<ViDu tieu_de="hàm ngược lượng giác">
+
+Tính $f_x, f_y$ với $f(x, y) = \arctan\dfrac{y}{x}$, $x \ne 0$.
+
+**Lời giải.** Với $u = \frac yx$: $(\arctan u)' = \dfrac{1}{1 + u^2}$.
+
+$$
+f_x = \frac{1}{1 + y^2/x^2}\cdot\left(-\frac{y}{x^2}\right) = -\frac{y}{x^2 + y^2}, \qquad f_y = \frac{1}{1 + y^2/x^2}\cdot\frac1x = \frac{x}{x^2 + y^2} .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="hàm ba biến">
+
+Tính $\dfrac{\partial f}{\partial z}$ với $f(x, y, z) = x y^2 z^3 + \ln(x + z)$.
+
+**Lời giải.** Coi $x, y$ là hằng: $f_z = 3x y^2 z^2 + \dfrac{1}{x + z}$.
+
+</ViDu>
+
+<ViDu tieu_de="điểm đặc biệt: phải dùng định nghĩa">
+
+a) $f(x, y) = \sqrt[3]{x^3 + y^3}$. Tính $f_x(0, 0)$.
+
+b) $g(x, y) = \sqrt{x^2 + y^2}$. Hỏi $g_x(0, 0)$ có tồn tại không?
+
+**Lời giải.**
+
+a) Công thức $f_x = \dfrac{x^2}{\sqrt[3]{(x^3 + y^3)^2}}$ có mẫu bằng 0 tại gốc nên không dùng được. Theo định nghĩa:
+$f_x(0, 0) = \lim_{h \to 0} \dfrac{\sqrt[3]{h^3} - 0}{h} = \lim_{h \to 0} \dfrac{h}{h} = 1$.
+
+b) $\dfrac{g(h, 0) - g(0, 0)}{h} = \dfrac{\lvert h\rvert}{h}$ bằng $1$ khi $h > 0$ và $-1$ khi $h < 0$: không có giới hạn. Vậy $g_x(0, 0)$ không tồn tại (mặt nón có "mũi nhọn" tại đỉnh).
+
+</ViDu>
+
+<ViDu tieu_de="đạo hàm riêng của hàm mất mát">
+
+Mô hình $\hat y = w x + b$, dữ liệu $(x_i, y_i) = (0, 1), (1, 3), (2, 4)$, hàm mất mát $L(w, b) = \frac12\sum_i (w x_i + b - y_i)^2$. Tính $\dfrac{\partial L}{\partial w}$ và $\dfrac{\partial L}{\partial b}$ tại $w = b = 0$.
+
+**Lời giải.** Lấy đạo hàm từng số hạng (quy tắc hàm hợp một biến): $\dfrac{\partial L}{\partial w} = \sum_i (w x_i + b - y_i)\,x_i$, $\dfrac{\partial L}{\partial b} = \sum_i (w x_i + b - y_i)$. Tại $w = b = 0$, các phần dư là $-1, -3, -4$:
+
+$$
+\frac{\partial L}{\partial w} = (-1)\cdot0 + (-3)\cdot1 + (-4)\cdot2 = -11, \qquad \frac{\partial L}{\partial b} = -1 - 3 - 4 = -8 .
+$$
+
+Cả hai âm: tăng $w$ hoặc tăng $b$ một chút đều làm giảm mất mát, và $L$ nhạy với $w$ hơn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $f(x, y) = x^2 y - 3y^2 + 2x$. Tính $f_x(1, 2)$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Coi $y$ là hằng: $f_x = 2xy + 2$ (số hạng $-3y^2$ là hằng theo $x$ nên có đạo hàm 0).
+
+**Bước 2.** $f_x(1, 2) = 2\cdot1\cdot2 + 2 = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $f(x, y) = x e^{y}$. Tính $f_y(2, 0)$.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Coi $x$ là hằng: $f_y = x e^y$.
+
+**Bước 2.** $f_y(2, 0) = 2 e^0 = 2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $f(x, y) = \ln(x^2 + y^2)$. Tính $f_x(1, 1)$.
+
+<DapSo gia_tri="1" />
+
+<LoiGiai>
+
+**Bước 1.** Đạo hàm hàm hợp một biến $\ln u$ với $u = x^2 + y^2$, $u_x = 2x$: $f_x = \dfrac{2x}{x^2 + y^2}$.
+
+**Bước 2.** $f_x(1, 1) = \dfrac{2}{2} = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $f(x, y) = x^y$ với $x > 0$. Tính $f_y(2, 3)$.
+
+<DapSo gia_tri="8*ln(2)" />
+
+<LoiGiai>
+
+**Bước 1.** Coi $x$ là hằng dương, $x^y = e^{y\ln x}$ là hàm mũ theo $y$: $f_y = x^y\ln x$. (Còn theo $x$, coi $y$ là hằng thì $x^y$ là hàm luỹ thừa: $f_x = y x^{y - 1}$. Đừng lẫn hai quy tắc.)
+
+**Bước 2.** $f_y(2, 3) = 2^3\ln 2 = 8\ln 2 \approx 5{,}545$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Cho $f(x, y, z) = \dfrac{xyz}{x + y + z}$. Tính $f_x(1, 1, 1)$.
+
+<DapSo gia_tri="2/9" />
+
+<LoiGiai>
+
+**Bước 1.** Coi $y, z$ là hằng, quy tắc thương:
+
+$$
+f_x = \frac{yz(x + y + z) - xyz\cdot 1}{(x + y + z)^2} = \frac{yz(y + z)}{(x + y + z)^2} .
+$$
+
+**Bước 2.** Tại $(1, 1, 1)$: $f_x = \dfrac{1\cdot 2}{9} = \dfrac29$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Cho $f(x, y) = \dfrac{x^3 - y^3}{x^2 + y^2}$ khi $(x, y) \ne (0, 0)$ và $f(0, 0) = 0$. Tính $f_y(0, 0)$.
+
+<DapSo gia_tri="-1" />
+
+<LoiGiai>
+
+**Bước 1.** Gốc là điểm nối hai công thức, nên dùng định nghĩa.
+
+**Bước 2.** $f(0, k) = \dfrac{-k^3}{k^2} = -k$ với $k \ne 0$, nên
+
+$$
+f_y(0, 0) = \lim_{k \to 0} \frac{f(0, k) - f(0, 0)}{k} = \lim_{k \to 0} \frac{-k}{k} = -1 .
+$$
+
+(Tương tự $f(h, 0) = h$ nên $f_x(0, 0) = 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Cho $z = y\ln(x^2 - y^2)$ (với $x^2 > y^2$, $y \ne 0$). Chứng minh $\dfrac1x\dfrac{\partial z}{\partial x} + \dfrac1y\dfrac{\partial z}{\partial y} = \dfrac{z}{y^2}$.
+
+<LoiGiai>
+
+**Bước 1.** $z_x = y\cdot\dfrac{2x}{x^2 - y^2} = \dfrac{2xy}{x^2 - y^2}$.
+
+**Bước 2.** Quy tắc tích theo $y$: $z_y = \ln(x^2 - y^2) + y\cdot\dfrac{-2y}{x^2 - y^2} = \ln(x^2 - y^2) - \dfrac{2y^2}{x^2 - y^2}$.
+
+**Bước 3.**
+
+$$
+\frac{z_x}{x} + \frac{z_y}{y} = \frac{2y}{x^2 - y^2} + \frac{\ln(x^2 - y^2)}{y} - \frac{2y}{x^2 - y^2} = \frac{\ln(x^2 - y^2)}{y} = \frac{y\ln(x^2 - y^2)}{y^2} = \frac{z}{y^2} .
+$$
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với dữ liệu $(1, 2), (2, 3), (3, 5)$ và hàm mất mát $L(w, b) = \frac12\sum_i (w x_i + b - y_i)^2$, tính $\dfrac{\partial L}{\partial w}(1, 0)$.
+
+<DapSo gia_tri="-9" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{\partial L}{\partial w} = \sum_i (w x_i + b - y_i)\,x_i$ (đạo hàm của $\frac12 r_i^2$ theo $w$ là $r_i\cdot x_i$).
+
+**Bước 2.** Với $w = 1$, $b = 0$: phần dư $r_i = x_i - y_i$ lần lượt $1 - 2 = -1$, $2 - 3 = -1$, $3 - 5 = -2$.
+
+**Bước 3.** $\dfrac{\partial L}{\partial w}(1, 0) = (-1)\cdot1 + (-1)\cdot2 + (-2)\cdot3 = -1 - 2 - 6 = -9$.
+
+Đạo hàm âm: tăng $w$ một chút thì mất mát giảm (đường $y = x$ đang thấp hơn dữ liệu).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $f(x, y) = \sqrt{\lvert xy\rvert}$. Chứng minh $f$ liên tục tại $(0, 0)$ và $f_x(0, 0) = f_y(0, 0) = 0$, nhưng $f(h, h) = \lvert h\rvert$. Điều này nói gì về đồ thị của $f$ gần gốc theo hướng đường chéo?
+
+<LoiGiai>
+
+**Bước 1. Liên tục.** $\sqrt{\lvert xy\rvert} \le \sqrt{\dfrac{x^2 + y^2}{2}}$ (vì $\lvert xy\rvert \le \frac{x^2 + y^2}{2}$), vế phải dần tới 0. Theo kẹp, $f \to 0 = f(0, 0)$.
+
+**Bước 2. Đạo hàm riêng.** $f(h, 0) = 0$ nên $f_x(0, 0) = \lim_{h \to 0} \frac{0 - 0}{h} = 0$; tương tự $f_y(0, 0) = 0$.
+
+**Bước 3. Theo đường chéo.** $f(h, h) = \sqrt{h^2} = \lvert h\rvert$. Nếu đồ thị gần gốc "giống" mặt phẳng tạo bởi hai tiếp tuyến dọc trục (tức mặt phẳng $z = 0$), thì $f(h, h)$ phải nhỏ hơn hẳn khoảng cách $\sqrt2\lvert h\rvert$ tới gốc. Nhưng $\dfrac{f(h, h)}{\sqrt2\lvert h\rvert} = \dfrac{1}{\sqrt2}$ không dần về 0.
+
+**Kết luận.** Dọc đường chéo, đồ thị có dạng chữ V (giống $\lvert t\rvert$), không phẳng. Hai đạo hàm riêng bằng 0 không đủ để mặt có mặt phẳng tiếp xúc tại gốc: đây chính là hàm liên tục, có đạo hàm riêng nhưng **không khả vi** (bài sau).
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="dùng công thức đạo hàm tại điểm công thức không xác định">
+
+Với $\sqrt[3]{x^4 + y^4}$ hay $\sqrt[3]{x^3 + y^3}$, công thức $f_x$ có mẫu bằng 0 tại gốc. Viết "$f_x(0, 0)$ không tồn tại vì mẫu bằng 0" là sai: phải tính bằng định nghĩa, và kết quả có thể là một số hữu hạn ($0$ và $1$ trong hai ví dụ này). Tương tự với hàm cho bởi nhiều công thức: tại điểm nối, luôn dùng định nghĩa.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên coi biến kia là hằng">
+
+Với $f = x^2 y^3$, viết $f_x = 2x\cdot 3y^2$ là áp dụng nhầm quy tắc tích như thể $y$ cũng phụ thuộc $x$. Khi lấy đạo hàm theo $x$, $y^3$ là một hằng số nhân: $f_x = 2x y^3$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm x^y với hàm luỹ thừa hoặc hàm mũ ở cả hai biến">
+
+$\dfrac{\partial}{\partial x} x^y = y x^{y-1}$ (luỹ thừa), $\dfrac{\partial}{\partial y} x^y = x^y \ln x$ (mũ). Dùng một quy tắc cho cả hai là sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ có đạo hàm riêng thì liên tục hoặc khả vi">
+
+$\frac{2xy}{x^2 + y^2}$ (bổ sung $0$ tại gốc) có $f_x(0,0) = f_y(0,0) = 0$ mà không liên tục; $\sqrt{\lvert xy\rvert}$ liên tục, có đạo hàm riêng mà không khả vi. Ở hàm nhiều biến, "có đạo hàm riêng" là điều kiện rất yếu.
+
+</SaiLam>
