@@ -59,8 +59,11 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
   const p1 = useMemo(() => tryParse(src1), [src1]);
   const p2 = useMemo(() => (compare ? tryParse(src2) : null), [src2, compare]);
 
+  const tongBien = p1.ok && p2 && p2.ok ? new Set([...variables(p1.e), ...variables(p2.e)]).size : 0;
   // gõ dở: giữ cặp biểu thức hợp lệ gần nhất (bảng không mất, trang không nhảy)
-  const { giaTri: hopLe, dangCho } = useHopLeGanNhat(p1.ok && (!p2 || p2.ok) ? [p1.e, ...(p2 && p2.ok ? [p2.e] : [])] : null);
+  const { giaTri: hopLe, dangCho } = useHopLeGanNhat(
+    p1.ok && (!p2 || p2.ok) && tongBien <= MAX_VARS ? [p1.e, ...(p2 && p2.ok ? [p2.e] : [])] : null,
+  );
 
   const table = useMemo(() => {
     if (!hopLe) return null;
@@ -79,7 +82,6 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
     return { vars, cols, results, rows };
   }, [hopLe, cot_trung_gian, compare, order]);
 
-  const tongBien = p1.ok && p2 && p2.ok ? new Set([...variables(p1.e), ...variables(p2.e)]).size : 0;
   const err = !p1.ok
     ? p1.msg
     : p2 && !p2.ok
@@ -157,7 +159,7 @@ export default function BangChanTri({ bieu_thuc = 'p → q', so_sanh, kieu = 'lo
       }
       note={kieu === 'boole' ? 'Dòng xếp theo thứ tự từ tối tiểu 0, 1, 2, …' : undefined}
     >
-      <KhungCho dang_cho={dangCho}>
+      <KhungCho dang_cho={dangCho} cuon cao_giu_cho="17rem">
       {table ? (
         <div class="ctrr-scroll">
           <table class="ctrr-bang">

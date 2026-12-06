@@ -74,7 +74,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
   if (!f)
     return (
       <Demo title="Lớp tương đương và phân hoạch" controls={controls} readout={kq(null)}>
-        <KhungCho dang_cho={dangCho}>
+        <KhungCho dang_cho={dangCho} cao_giu_cho="6rem">
           <div class="tt-giu-cho" />
         </KhungCho>
       </Demo>
@@ -96,7 +96,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
           </p>,
         )}
       >
-        <KhungCho dang_cho={dangCho}>
+        <KhungCho dang_cho={dangCho} cao_giu_cho="6rem">
           <div class="cst-truc">
             {X.map((x) => (
               <span key={x} class="cst-diem">
@@ -129,7 +129,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
       )}
       note="Bấm một phần tử để tô lớp tương đương của nó. Lấy đại diện nào trong lớp thì lớp vẫn là một: [a] = [b] khi a R b."
     >
-      <KhungCho dang_cho={dangCho}>
+      <KhungCho dang_cho={dangCho} cao_giu_cho="6rem">
       <div class="cst-phan-hoach">
         {lop.map((l, i) => (
           <div key={l[0]} class={`cst-lop cst-mau-${i % MAU}`}>

@@ -45,7 +45,9 @@ export default function BangChanTri({
         </KetQuaCho>
       }
     >
-      <KhungCho dang_cho={dangCho}>{body ?? <div class="tt-giu-cho" />}</KhungCho>
+      <KhungCho dang_cho={dangCho} cuon cao_giu_cho="17rem">
+        {body ?? <div class="tt-giu-cho" />}
+      </KhungCho>
     </Demo>
   );
 

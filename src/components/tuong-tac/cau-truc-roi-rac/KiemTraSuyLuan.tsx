@@ -91,7 +91,7 @@ export default function KiemTraSuyLuan({ tien_de = ['p → q', 'p'], ket_luan = 
       }
       note="Suy luận đúng đắn khi không có dòng nào tiền đề đều đúng mà kết luận sai."
     >
-      <KhungCho dang_cho={dangCho}>
+      <KhungCho dang_cho={dangCho} cuon cao_giu_cho="17rem">
       {!hl ? (
         <div class="tt-giu-cho" />
       ) : (

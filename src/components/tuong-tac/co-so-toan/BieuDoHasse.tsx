@@ -78,7 +78,7 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
   if (!P)
     return (
       <Demo title="Biểu đồ Hasse" controls={controls} readout={<KetQuaCho dang_cho={dangCho} loi={loi} />}>
-        <KhungCho dang_cho={dangCho}>
+        <KhungCho dang_cho={dangCho} cao_giu_cho="14rem">
           <div class="tt-giu-cho" />
         </KhungCho>
       </Demo>
@@ -139,7 +139,7 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
       }
       note="Đọc biểu đồ: x ≤ y khi đi được từ x lên y theo các cạnh, luôn hướng lên. Đỉnh tô đậm thuộc A; viền xanh là chặn trên, viền cam là chặn dưới của A."
     >
-      <KhungCho dang_cho={dangCho}>
+      <KhungCho dang_cho={dangCho} cao_giu_cho="14rem">
       <div class="cst-cuon">
         <svg class="cst-hasse" viewBox={`0 0 ${W} ${H}`} style={{ minWidth: `${Math.min(W, 560) * 0.85}px` }} role="group" aria-label="Biểu đồ Hasse">
           {canh.map(([i, j]) => (
