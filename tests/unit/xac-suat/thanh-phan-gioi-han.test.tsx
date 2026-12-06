@@ -53,4 +53,9 @@ describe('CacDangHoiTu', () => {
     expect(readout(container)).toContain('n ≥ 4');
     expect(readout(container)).toContain('E(Xₙ) = 1 với mọi n');
   });
+  it('gai cao dần với ω = 0 (ví dụ chuyển từ cửa sổ trượt sang khi ω đang là 0): không hiện Infinity', () => {
+    const { container } = render(<CacDangHoiTu vi_du="gai" omega={0} />);
+    expect(readout(container)).not.toContain('Infinity');
+    expect(readout(container)).toContain('ω = 0,02');
+  });
 });

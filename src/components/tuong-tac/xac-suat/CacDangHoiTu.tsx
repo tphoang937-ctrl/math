@@ -97,12 +97,14 @@ export default function CacDangHoiTu({ vi_du = 'luy-thua', p: p0 = 2, omega: w0 
       </>
     );
   } else {
-    const n0 = Math.floor(1 / w) + 1;
+    // thanh trượt của ví dụ này bắt đầu từ 0,02 (ω = 0 là ngoại lệ xác suất 0); ω có thể đang là 0 khi vừa chuyển từ cửa sổ trượt
+    const wg = Math.max(w, 0.02);
+    const n0 = Math.floor(1 / wg) + 1;
     readout = (
       <>
         <p>
           <strong>
-            Với ω = {fmt(w, 2)}: Xₙ(ω) = n khi n ≤ {n0 - 1}, và Xₙ(ω) = 0 với mọi n ≥ {n0}.
+            Với ω = {fmt(wg, 2)}: Xₙ(ω) = n khi n ≤ {n0 - 1}, và Xₙ(ω) = 0 với mọi n ≥ {n0}.
           </strong>{' '}
           Mọi ω &gt; 0 đều như vậy, nên Xₙ → 0 hầu chắc chắn (chỉ ω = 0, xác suất 0, là ngoại lệ).
         </p>
@@ -110,16 +112,16 @@ export default function CacDangHoiTu({ vi_du = 'luy-thua', p: p0 = 2, omega: w0 
       </>
     );
     hinh = (
-      <Plot x={[0, N_GAI + 1]} y={[-1, N_GAI + 1]} height={260} label={`Quỹ đạo n ↦ Xₙ(ω) với ω = ${fmt(w, 2)}`} xLabel="n" yLabel="Xₙ(ω)">
+      <Plot x={[0, N_GAI + 1]} y={[-1, N_GAI + 1]} height={260} label={`Quỹ đạo n ↦ Xₙ(ω) với ω = ${fmt(wg, 2)}`} xLabel="n" yLabel="Xₙ(ω)">
         <Segment from={[0, 0]} to={[N_GAI + 1, N_GAI + 1]} tone="nhat" dashed />
         {Array.from({ length: N_GAI }, (_, i) => {
           const k = i + 1;
-          const v = w <= 1 / k ? k : 0;
+          const v = wg <= 1 / k ? k : 0;
           return <Point key={k} x={k} y={v} r={3.5} tone={v ? 'xau' : 'chinh'} />;
         })}
       </Plot>
     );
-    dieuKhien = <Slider label="ω" value={w} min={0.02} max={1} step={0.01} onChange={setW} format={(v) => fmt(v, 2)} />;
+    dieuKhien = <Slider label="ω" value={wg} min={0.02} max={1} step={0.01} onChange={setW} format={(v) => fmt(v, 2)} />;
   }
 
   return (
