@@ -14,19 +14,20 @@ function walk(p: string, out: Files) {
 describe('fixture nội dung cho e2e', () => {
   const files: Files = {};
   walk(root, files);
-  it('có môn, bài, nguồn, đề đủ và đề thiếu thông tin', () => {
+  it('có môn, bài, nguồn, bộ luyện có và không có thời gian', () => {
     expect(Object.keys(files)).toEqual(
       expect.arrayContaining([
         'src/content/mon/e2e-mau.yaml',
         'src/content/nguon/e2e-mau.yaml',
         'src/content/bai/e2e-mau/chuong-mau/bai-mau.mdx',
-        'src/content/de-thi/e2e-mau/ck-2024-2025-hk1-01.yaml',
-        'src/content/de-thi/e2e-mau/gk-2023-2024.yaml',
+        'src/content/de-thi/e2e-mau/bo-001.yaml',
+        'src/content/de-thi/e2e-mau/bo-002.yaml',
+        'src/content/cau-thi/e2e-mau/tc-0001.mdx',
       ]),
     );
   });
-  it('không có lỗi theo kiem-tra-noi-dung', () => {
-    const errs = checkContent(files).filter((p) => p.level === 'loi').map((p) => `${p.file}: ${p.message}`);
-    expect(errs).toEqual([]);
+  it('không có lỗi hay cảnh báo theo kiem-tra-noi-dung', () => {
+    const problems = checkContent(files).map((p) => `${p.file}: ${p.message}`);
+    expect(problems).toEqual([]);
   });
 });

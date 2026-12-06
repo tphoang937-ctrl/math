@@ -114,38 +114,42 @@ test('bài tập: bật/tắt lời giải, chấm đáp số, ghi tiến độ,
   await expect(page.locator('[data-tien-do-bai="giai-tich-1/gioi-han/gioi-han-ham-so"]')).toContainText('Đã học');
 });
 
-// Thực chiến và trang đề dùng dữ liệu fixture riêng của test (tests/fixtures/noi-dung, môn e2e-mau),
+// Thực chiến và bộ luyện dùng dữ liệu fixture riêng của test (tests/fixtures/noi-dung, môn e2e-mau),
 // không phụ thuộc nội dung thật. Fixture chỉ có trong bản build e2e (NOI_DUNG_THU=1, xem playwright.config.ts).
 const FIXTURE_LESSON = 'bai/e2e-mau/chuong-mau/bai-mau/';
+/** Thông tin đề không được hiển thị ở đâu (quyết định của chủ dự án). */
+const THONG_TIN_DE = /Cuối kỳ|Giữa kỳ|HK\d|20\d\d-20\d\d|đề 0\d|Nguồn:|fixture\)\.pdf/;
 
-test('mục Thực chiến hiển thị câu thi có nhãn nguồn, xếp dễ tới khó, lời giải tự soạn', async ({ page }) => {
+test('mục Thực chiến: chỉ mác Thực chiến, mức độ, lời giải tự soạn; xếp dễ tới khó; không lộ thông tin đề', async ({ page }) => {
   await page.goto(FIXTURE_LESSON);
   const qs = page.locator('.thuc-chien .cau-thi');
   await expect(qs).toHaveCount(3);
+  await expect(qs.locator('.nhan-bai-tap')).toHaveText(['Thực chiến', 'Thực chiến', 'Thực chiến']);
   await expect(qs.locator('.muc-do')).toHaveText(['Nhận biết', 'Thông hiểu', 'Vận dụng']);
-  const q = qs.first();
-  await expect(q.locator('.nhan-bai-tap')).toHaveText('Cuối kỳ Môn mẫu e2e HK1 2024-2025, đề 01, câu 1');
-  await expect(q.locator('.giu-cho')).toHaveCount(0);
+  await expect(qs.nth(0).locator('.giu-cho')).toHaveCount(0);
   await expect(qs.nth(1).locator('.giu-cho')).toHaveText('GIỮ CHỖ');
+  const q = qs.first();
   await q.getByText('Hiện lời giải').click();
   await expect(q.getByText(/Lời giải tự soạn/)).toBeVisible();
-  // đề thiếu học kỳ, mã đề: nhãn bỏ phần thiếu
-  await expect(qs.nth(2).locator('.nhan-bai-tap')).toHaveText('Giữa kỳ Môn mẫu e2e 2023-2024, câu 1');
+  expect(await page.locator('.thuc-chien').innerText()).not.toMatch(THONG_TIN_DE);
 });
 
-test('trang đề thi: danh sách đề, xem trọn đề với đồng hồ đếm ngược', async ({ page }) => {
+test('luyện đề: bộ luyện ẩn danh theo số thứ tự, đồng hồ đếm ngược theo thời gian của bộ', async ({ page }) => {
   await page.goto('de-thi/e2e-mau/');
-  await expect(page.locator('a[data-de-thi]')).toHaveCount(2);
-  await page.locator('a[data-de-thi]', { hasText: 'Cuối kỳ' }).click();
+  await expect(page.locator('a[data-de-thi]')).toHaveText(['Bộ luyện 1', 'Bộ luyện 2']);
+  expect(await page.locator('main').innerText()).not.toMatch(THONG_TIN_DE);
+  await page.locator('a[data-de-thi]', { hasText: 'Bộ luyện 1' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bộ luyện 1 – Môn mẫu e2e');
   await expect(page.getByRole('timer')).toHaveText('90:00');
-  await expect(page.locator('.cau-thi')).toHaveCount(2);
+  await expect(page.locator('.cau-thi .nhan-bai-tap')).toHaveText(['Câu 1', 'Câu 2']);
+  expect(await page.locator('main').innerText()).not.toMatch(THONG_TIN_DE);
   await page.getByRole('button', { name: 'Bắt đầu làm bài' }).click();
   await expect(page.getByRole('button', { name: 'Tạm dừng' })).toBeVisible();
 });
 
-test('đề không ghi thời gian: đồng hồ đếm xuôi, tự đặt được số phút', async ({ page }) => {
-  await page.goto('de-thi/e2e-mau/gk-2023-2024/');
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Giữa kỳ Môn mẫu e2e 2023-2024');
+test('bộ luyện không có thời gian: đồng hồ đếm xuôi, tự đặt được số phút', async ({ page }) => {
+  await page.goto('de-thi/e2e-mau/bo-002/');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Bộ luyện 2 – Môn mẫu e2e');
   await expect(page.locator('body')).not.toContainText('undefined');
   const timer = page.getByRole('timer');
   await expect(timer).toHaveText('00:00');

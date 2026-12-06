@@ -39,6 +39,25 @@ describe('progress', () => {
     expect(p.load()).toEqual(p.emptyState());
     expect(p.migrate(null)).toEqual(p.emptyState());
   });
+  it('v1 → v2: đổi id câu Thực chiến theo bản đồ id (giữ tiến độ sau khi chuyển đổi dữ liệu)', async () => {
+    const p = await import('../../src/lib/progress');
+    expect(p.VERSION).toBe(2);
+    const rec = { attempts: 1, solved: true, lastResult: 'dung', updatedAt: 1 };
+    const card = { id: 'de-thi:m/ck-2024-2025-hk1-01/cau-01', ease: 2.5, interval: 1, reps: 1, due: 9 };
+    const v1 = {
+      version: 1,
+      lessons: { 'm/c/b': { status: 'da-hoc', updatedAt: 1 } },
+      exercises: { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': rec, 'm/c/b#bt-1': rec },
+      reviews: { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': card },
+    };
+    const s = p.migrate(v1, { 'de-thi:m/ck-2024-2025-hk1-01/cau-01': 'de-thi:m/tc-0001' });
+    expect(s.version).toBe(2);
+    expect(Object.keys(s.exercises).sort()).toEqual(['de-thi:m/tc-0001', 'm/c/b#bt-1']);
+    expect(s.reviews['de-thi:m/tc-0001']).toMatchObject({ id: 'de-thi:m/tc-0001', due: 9 });
+    expect(s.lessons['m/c/b']!.status).toBe('da-hoc');
+    // đã là v2 thì không đổi nữa
+    expect(p.migrate(s, { 'de-thi:m/tc-0001': 'x' }).exercises['de-thi:m/tc-0001']).toBeDefined();
+  });
   it('xuất/nhập JSON và báo cho người nghe', async () => {
     const p = await import('../../src/lib/progress');
     let calls = 0;

@@ -1,0 +1,12 @@
+# Môn giả cho test e2e (chỉ có khi NOI_DUNG_THU=1).
+ten: Môn mẫu e2e
+ten_ngan: Mẫu e2e
+mo_ta: Dữ liệu fixture của test đầu-cuối, không phải nội dung học.
+thu_tu: 99
+nhom: ung-dung
+chuong:
+  - id: chuong-mau
+    ten: Chương mẫu
+    do_kho: 1
+    bai:
+      - { id: bai-mau, ten: Bài mẫu, do_kho: 1 }
