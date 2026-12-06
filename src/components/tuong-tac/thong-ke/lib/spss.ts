@@ -7,6 +7,8 @@ import { fmt } from '../../../../lib/math/format';
 import { tMotMau, nhiThucChinhXac, pValue } from './kiem-dinh';
 import { tCap, sdHieu, tHaiMau, anova, tukey, qtukey } from './so-sanh';
 import { phanVi } from './bang-tra';
+import { bangCheo } from './dinh-tinh';
+import { mannWhitney, wilcoxon, kruskal } from './phi-tham-so';
 
 /** Một ô số: chuỗi hiển thị kiểu SPSS và khoá giải thích. */
 export interface O {
@@ -345,3 +347,181 @@ export function bangAnova(o: { ten: string; nhom: { ten: string; n: number; mean
   return { bang, giai_thich: g };
 }
 
+
+const pt = (x: number) => `${(x * 100).toFixed(1)}%`;
+
+/** Crosstabs + Chi-Square Tests (Pearson, [Yates], Likelihood Ratio, [Fisher], Linear-by-Linear). */
+export function bangCrosstabs(o: { bien_hang: string; bien_cot: string; ten_hang: string[]; ten_cot: string[]; O: number[][] }): KetQuaSpss {
+  const b = bangCheo(o.O);
+  const r = o.O.length;
+  const c = o.O[0]!.length;
+  const hai = r === 2 && c === 2;
+  const g: Record<string, GiaiThich> = {
+    ct_o: { ten: 'Count (tần số quan sát O)', y_nghia: 'Số đối tượng thuộc đồng thời mức hàng và mức cột này.', ghi_chu: 'Đếm từ dữ liệu.' },
+    ct_t: { ten: 'Total (tổng hàng / tổng cột)', y_nghia: 'Cộng các Count theo hàng hoặc theo cột; ô góc là N.' },
+    ct_e: { ten: 'Expected Count (tần số kỳ vọng E)', y_nghia: 'Số đối tượng kỳ vọng ở ô này nếu hai biến độc lập (H₀ đúng). So Count với Expected Count để thấy xu hướng: Count lớn hơn E nghĩa là tổ hợp này xuất hiện nhiều hơn mức độc lập.', cong_thuc: 'E_{ij} = \\frac{(\\text{tổng hàng } i)(\\text{tổng cột } j)}{N}', thay_so: `E_{11} = \\frac{${b.tongHang[0]}\\cdot ${b.tongCot[0]}}{${b.N}} = ${tx(b.E[0]![0]!, 3)}` },
+    ct_p: { ten: `% within ${o.bien_hang}`, y_nghia: 'Tỉ lệ của từng mức cột trong mỗi hàng (phân phối có điều kiện theo hàng). So các hàng với nhau, và với hàng Total, để mô tả xu hướng.', cong_thuc: '\\frac{O_{ij}}{\\text{tổng hàng } i}' },
+    pearson: { ten: 'Pearson Chi-Square', y_nghia: 'Thống kê kiểm định H₀: hai biến độc lập. Càng lớn khi Count càng lệch Expected Count.', cong_thuc: '\\chi^2 = \\sum \\frac{(O_{ij} - E_{ij})^2}{E_{ij}}', thay_so: `\\chi^2 = ${tx(b.chi2, 3)}` },
+    df: { ten: 'df', y_nghia: 'Bậc tự do của χ² trong bảng r × c.', cong_thuc: '(r - 1)(c - 1)', thay_so: `(${r} - 1)(${c} - 1) = ${b.df}` },
+    sig: { ten: 'Asymptotic Significance (2-sided)', y_nghia: `${SIG_GT} Tính theo phân phối χ² xấp xỉ, cần điều kiện về tần số kỳ vọng (chú thích a).`, cong_thuc: 'P(\\chi^2_{\\mathrm{df}} \\ge \\chi^2)', thay_so: `P(\\chi^2_{${b.df}} \\ge ${tx(b.chi2, 3)}) = ${tx(b.p, 4)}` },
+    lr: { ten: 'Likelihood Ratio (G²)', y_nghia: 'Một thống kê khác cho cùng giả thuyết độc lập; thường gần Pearson χ² và cho cùng kết luận.', cong_thuc: 'G^2 = 2\\sum O_{ij}\\ln\\frac{O_{ij}}{E_{ij}}', thay_so: `G^2 = ${tx(b.G2, 3)}` },
+    lbl: { ten: 'Linear-by-Linear Association', y_nghia: 'Kiểm định xu hướng tuyến tính giữa hai biến có thứ bậc (mã hoá 1, 2, …), df = 1. Chỉ có ý nghĩa khi cả hai biến là thứ bậc.', cong_thuc: 'M^2 = (N - 1)r^2', thay_so: `(${b.N} - 1)\\cdot ${tx(b.hsTuongQuan, 4)}^2 = ${tx(b.linear, 3)}`, ghi_chu: 'r là hệ số tương quan giữa mã hàng và mã cột, cần tính trên từng đối tượng.' },
+    n: { ten: 'N of Valid Cases', y_nghia: 'Số đối tượng có đủ dữ liệu hai biến.', thay_so: `N = ${b.N}` },
+  };
+  const hang: HangSpss[] = [];
+  o.ten_hang.forEach((t, i) => {
+    hang.push({ nhan: [t, 'Count'], o: [...o.O[i]!.map((x) => ({ gt: String(x), id: 'ct_o' })), { gt: String(b.tongHang[i]), id: 'ct_t' }] });
+    hang.push({ nhan: ['', 'Expected Count'], o: [...b.E[i]!.map((x) => ({ gt: x.toFixed(1), id: 'ct_e' })), { gt: b.tongHang[i]!.toFixed(1), id: 'ct_t' }] });
+    hang.push({ nhan: ['', `% within ${o.bien_hang}`], o: [...o.O[i]!.map((x) => ({ gt: pt(x / b.tongHang[i]!), id: 'ct_p' })), { gt: '100.0%', id: 'ct_p' }] });
+  });
+  hang.push({ nhan: ['Total', 'Count'], o: [...b.tongCot.map((x) => ({ gt: String(x), id: 'ct_t' })), { gt: String(b.N), id: 'ct_t' }] });
+  hang.push({ nhan: ['', `% within ${o.bien_hang}`], o: [...b.tongCot.map((x) => ({ gt: pt(x / b.N), id: 'ct_p' })), { gt: '100.0%', id: 'ct_p' }] });
+  const t: HangSpss[] = [{ nhan: ['Pearson Chi-Square'], o: [{ gt: `${soSpss(b.chi2, 3)}ᵃ`, id: 'pearson' }, { gt: String(b.df), id: 'df' }, { gt: sigSpss(b.p), id: 'sig' }, ...(hai ? [null] : [])] }];
+  if (hai) {
+    g.yates = { ten: 'Continuity Correction (Yates)', y_nghia: 'Pearson χ² có hiệu chỉnh liên tục cho bảng 2×2, thận trọng hơn khi mẫu nhỏ.', cong_thuc: '\\chi^2_Y = \\frac{N(|ad - bc| - N/2)^2}{(a+b)(c+d)(a+c)(b+d)}', thay_so: `\\chi^2_Y = ${tx(b.yates!, 4)}` };
+    g.fisher = { ten: "Fisher's Exact Test", y_nghia: 'p-value chính xác (phân phối siêu bội) cho bảng 2×2, dùng khi có ô kỳ vọng nhỏ hơn 5.', ghi_chu: 'Cộng xác suất các bảng cùng tổng hàng, tổng cột nhưng "cực đoan" hơn bảng quan sát.' };
+    t.push({ nhan: ['Continuity Correctionᵇ'], o: [{ gt: soSpss(b.yates!, 3), id: 'yates' }, { gt: '1', id: 'df' }, { gt: sigSpss(b.pYates!), id: 'yates' }, null] });
+  }
+  t.push({ nhan: ['Likelihood Ratio'], o: [{ gt: soSpss(b.G2, 3), id: 'lr' }, { gt: String(b.df), id: 'df' }, { gt: sigSpss(b.pG2), id: 'lr' }, ...(hai ? [null] : [])] });
+  if (hai) t.push({ nhan: ["Fisher's Exact Test"], o: [null, null, null, { gt: sigSpss(b.fisher!), id: 'fisher' }] });
+  t.push({ nhan: ['Linear-by-Linear Association'], o: [{ gt: soSpss(b.linear, 3), id: 'lbl' }, { gt: '1', id: 'df' }, { gt: sigSpss(b.pLinear), id: 'lbl' }, ...(hai ? [null] : [])] });
+  t.push({ nhan: ['N of Valid Cases'], o: [{ gt: String(b.N), id: 'n' }, null, null, ...(hai ? [null] : [])] });
+  g.chu_thich = { ten: 'Chú thích a', y_nghia: 'Điều kiện dùng χ²: không quá 20% số ô có E < 5 và mọi E ≥ 1. Vi phạm thì gộp mức hoặc dùng Fisher (2×2).' };
+  return {
+    giai_thich: g,
+    bang: [
+      { tieu_de: `${o.bien_hang} * ${o.bien_cot} Crosstabulation`, phu_de: o.bien_cot, cot: [...o.ten_cot, 'Total'], so_cot_nhan: 2, hang },
+      {
+        tieu_de: 'Chi-Square Tests',
+        cot: ['Value', 'df', 'Asymptotic Significance (2-sided)', ...(hai ? ['Exact Sig. (2-sided)'] : [])],
+        so_cot_nhan: 1,
+        hang: t,
+        chu_thich: [
+          `a. ${b.soONho5} cells (${(b.tiLeONho5 * 100).toFixed(1)}%) have expected count less than 5. The minimum expected count is ${b.minE.toFixed(2)}.`,
+          ...(hai ? ['b. Computed only for a 2x2 table'] : []),
+        ],
+      },
+    ],
+  };
+}
+
+const MW_GT = (ten: string): Record<string, GiaiThich> => ({
+  rk_n: { ten: 'N', y_nghia: 'Cỡ mẫu từng nhóm.' },
+  rk_m: { ten: 'Mean Rank (hạng trung bình)', y_nghia: `Xếp hạng chung mọi quan sát của ${ten} từ nhỏ đến lớn (trùng nhau lấy hạng trung bình) rồi lấy trung bình hạng của từng nhóm. Nhóm có hạng trung bình lớn hơn có xu hướng nhận giá trị lớn hơn.`, cong_thuc: '\\bar R_i = R_i/n_i' },
+  rk_s: { ten: 'Sum of Ranks', y_nghia: 'Tổng hạng của nhóm.', cong_thuc: 'R_1 + R_2 = \\frac{N(N+1)}{2}' },
+});
+
+/** Mann–Whitney U: Ranks + Test Statistics. */
+export function bangMannWhitney(o: { ten: string; nhom1: string; nhom2: string; a: number[]; b: number[] }): KetQuaSpss {
+  const m = mannWhitney(o.a, o.b);
+  const N = m.n1 + m.n2;
+  const g: Record<string, GiaiThich> = {
+    ...MW_GT(o.ten),
+    u: { ten: 'Mann-Whitney U', y_nghia: 'Số cặp (một quan sát nhóm này, một nhóm kia) mà quan sát của nhóm này nhỏ hơn; SPSS in giá trị nhỏ hơn của U₁, U₂.', cong_thuc: 'U_1 = n_1n_2 + \\frac{n_1(n_1+1)}{2} - R_1,\\ U = \\min(U_1, n_1n_2 - U_1)', thay_so: `U_1 = ${m.n1}\\cdot ${m.n2} + \\frac{${m.n1}\\cdot ${m.n1 + 1}}{2} - ${tx(m.R1, 1)} = ${tx(m.U1, 1)},\\ U = ${tx(m.U, 1)}` },
+    w: { ten: 'Wilcoxon W', y_nghia: 'Tổng hạng của nhóm có cỡ nhỏ hơn (thống kê tương đương U).', thay_so: `W = ${tx(m.W, 1)}` },
+    z: { ten: 'Z', y_nghia: 'Chuẩn hoá U theo xấp xỉ chuẩn (có hiệu chỉnh trùng hạng).', cong_thuc: 'Z = \\frac{U - n_1n_2/2}{\\sqrt{\\frac{n_1n_2}{12}\\left(N + 1 - \\frac{\\sum (t^3 - t)}{N(N-1)}\\right)}}', thay_so: `Z = ${tx(m.z, 3)}` },
+    sig: { ten: 'Asymp. Sig. (2-tailed)', y_nghia: `${SIG_GT} H₀: hai tổng thể có cùng phân phối (cùng trung vị khi hai phân phối cùng dạng).`, thay_so: `2P(Z \\ge ${tx(Math.abs(m.z), 3)}) = ${tx(m.p2, 4)}` },
+  };
+  return {
+    giai_thich: g,
+    bang: [
+      {
+        tieu_de: 'Ranks',
+        cot: ['N', 'Mean Rank', 'Sum of Ranks'],
+        so_cot_nhan: 2,
+        hang: [
+          { nhan: [o.ten, o.nhom1], o: [{ gt: String(m.n1), id: 'rk_n' }, { gt: soSpss(m.hangTB1, 2), id: 'rk_m' }, { gt: soSpss(m.R1, 2), id: 'rk_s' }] },
+          { nhan: ['', o.nhom2], o: [{ gt: String(m.n2), id: 'rk_n' }, { gt: soSpss(m.hangTB2, 2), id: 'rk_m' }, { gt: soSpss(m.R2, 2), id: 'rk_s' }] },
+          { nhan: ['', 'Total'], o: [{ gt: String(N), id: 'rk_n' }, null, null] },
+        ],
+      },
+      {
+        tieu_de: 'Test Statistics',
+        cot: [o.ten],
+        so_cot_nhan: 1,
+        hang: [
+          { nhan: ['Mann-Whitney U'], o: [{ gt: soSpss(m.U, 3), id: 'u' }] },
+          { nhan: ['Wilcoxon W'], o: [{ gt: soSpss(m.W, 3), id: 'w' }] },
+          { nhan: ['Z'], o: [{ gt: soSpss(m.z, 3), id: 'z' }] },
+          { nhan: ['Asymp. Sig. (2-tailed)'], o: [{ gt: sigSpss(m.p2), id: 'sig' }] },
+        ],
+      },
+    ],
+  };
+}
+
+/** Wilcoxon Signed Ranks: hiệu = biến thứ hai − biến thứ nhất (như SPSS). */
+export function bangWilcoxon(o: { ten1: string; ten2: string; x: number[]; y: number[] }): KetQuaSpss {
+  const w = wilcoxon(o.y, o.x);
+  const cap = `${o.ten2} - ${o.ten1}`;
+  const amNho = w.Ttru <= w.Tcong;
+  const g: Record<string, GiaiThich> = {
+    rk_n: { ten: 'N', y_nghia: `Negative Ranks: số đối tượng có ${o.ten2} < ${o.ten1}; Positive Ranks: ${o.ten2} > ${o.ten1}; Ties: bằng nhau (bị loại khỏi phép tính).` },
+    rk_m: { ten: 'Mean Rank', y_nghia: 'Xếp hạng giá trị tuyệt đối của các hiệu khác 0, rồi lấy trung bình hạng của nhóm hiệu âm / dương.' },
+    rk_s: { ten: 'Sum of Ranks', y_nghia: 'Tổng hạng của các hiệu âm (T₋) và dương (T₊).', cong_thuc: 'T_+ + T_- = \\frac{n(n+1)}{2}', thay_so: `${tx(w.Tcong, 1)} + ${tx(w.Ttru, 1)} = ${tx((w.n * (w.n + 1)) / 2, 1)}` },
+    z: { ten: 'Z', y_nghia: 'Chuẩn hoá tổng hạng nhỏ hơn theo xấp xỉ chuẩn (hiệu chỉnh trùng hạng).', cong_thuc: 'Z = \\frac{\\min(T_+, T_-) - n(n+1)/4}{\\sqrt{\\frac{n(n+1)(2n+1)}{24} - \\frac{\\sum(t^3-t)}{48}}}', thay_so: `Z = ${tx(w.z, 3)}` },
+    sig: { ten: 'Asymp. Sig. (2-tailed)', y_nghia: `${SIG_GT} H₀: trung vị của hiệu bằng 0 (hai lần đo như nhau).`, thay_so: `${tx(w.p2, 4)}` },
+  };
+  return {
+    giai_thich: g,
+    bang: [
+      {
+        tieu_de: 'Ranks',
+        cot: ['N', 'Mean Rank', 'Sum of Ranks'],
+        so_cot_nhan: 2,
+        hang: [
+          { nhan: [cap, 'Negative Ranks'], o: [{ gt: `${w.soAm}ᵃ`, id: 'rk_n' }, { gt: soSpss(w.soAm ? w.Ttru / w.soAm : 0, 2), id: 'rk_m' }, { gt: soSpss(w.Ttru, 2), id: 'rk_s' }] },
+          { nhan: ['', 'Positive Ranks'], o: [{ gt: `${w.soDuong}ᵇ`, id: 'rk_n' }, { gt: soSpss(w.soDuong ? w.Tcong / w.soDuong : 0, 2), id: 'rk_m' }, { gt: soSpss(w.Tcong, 2), id: 'rk_s' }] },
+          { nhan: ['', 'Ties'], o: [{ gt: `${w.soBang}ᶜ`, id: 'rk_n' }, null, null] },
+          { nhan: ['', 'Total'], o: [{ gt: String(o.x.length), id: 'rk_n' }, null, null] },
+        ],
+        chu_thich: [`a. ${o.ten2} < ${o.ten1}`, `b. ${o.ten2} > ${o.ten1}`, `c. ${o.ten2} = ${o.ten1}`],
+      },
+      {
+        tieu_de: 'Test Statistics',
+        cot: [cap],
+        so_cot_nhan: 1,
+        hang: [
+          { nhan: ['Z'], o: [{ gt: `${soSpss(w.z, 3)}ᵈ`, id: 'z' }] },
+          { nhan: ['Asymp. Sig. (2-tailed)'], o: [{ gt: sigSpss(w.p2), id: 'sig' }] },
+        ],
+        chu_thich: [`d. Based on ${amNho ? 'negative' : 'positive'} ranks.`],
+      },
+    ],
+  };
+}
+
+/** Kruskal–Wallis H: Ranks + Test Statistics. */
+export function bangKruskal(o: { ten: string; nhom: { ten: string; x: number[] }[] }): KetQuaSpss {
+  const k = kruskal(o.nhom.map((x) => x.x));
+  const g: Record<string, GiaiThich> = {
+    ...MW_GT(o.ten),
+    h: { ten: 'Kruskal-Wallis H', y_nghia: 'Đo mức chênh lệch giữa các hạng trung bình của k nhóm; khi H₀ (k nhóm cùng phân phối) đúng, H xấp xỉ χ² với k − 1 bậc tự do.', cong_thuc: 'H = \\frac{12}{N(N+1)}\\sum \\frac{R_i^2}{n_i} - 3(N+1)\\ \\text{(chia thêm hệ số hiệu chỉnh trùng hạng)}', thay_so: `H = ${tx(k.H, 3)}` },
+    df: { ten: 'df', y_nghia: 'Số nhóm trừ 1.', thay_so: `${o.nhom.length} - 1 = ${k.df}` },
+    sig: { ten: 'Asymp. Sig.', y_nghia: `${SIG_GT} Bác bỏ thì có ít nhất hai nhóm khác nhau (giống ANOVA nhưng dựa trên hạng).`, thay_so: `P(\\chi^2_{${k.df}} \\ge ${tx(k.H, 3)}) = ${tx(k.p, 4)}` },
+  };
+  return {
+    giai_thich: g,
+    bang: [
+      {
+        tieu_de: 'Ranks',
+        cot: ['N', 'Mean Rank'],
+        so_cot_nhan: 2,
+        hang: [
+          ...o.nhom.map((x, i) => ({ nhan: [i === 0 ? o.ten : '', x.ten], o: [{ gt: String(x.x.length), id: 'rk_n' }, { gt: soSpss(k.hangTB[i]!, 2), id: 'rk_m' }] })),
+          { nhan: ['', 'Total'], o: [{ gt: String(k.N), id: 'rk_n' }, null] },
+        ],
+      },
+      {
+        tieu_de: 'Test Statistics',
+        cot: [o.ten],
+        so_cot_nhan: 1,
+        hang: [
+          { nhan: ['Kruskal-Wallis H'], o: [{ gt: soSpss(k.H, 3), id: 'h' }] },
+          { nhan: ['df'], o: [{ gt: String(k.df), id: 'df' }] },
+          { nhan: ['Asymp. Sig.'], o: [{ gt: sigSpss(k.p), id: 'sig' }] },
+        ],
+      },
+    ],
+  };
+}

@@ -1,6 +1,6 @@
 /** Dựng bảng kết quả kiểu SPSS từ số liệu tóm tắt (src/components/tuong-tac/thong-ke/lib/spss.ts). */
 import { describe, expect, it } from 'vitest';
-import { soSpss, sigSpss, bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova } from '../../../src/components/tuong-tac/thong-ke/lib/spss';
+import { soSpss, sigSpss, bangOneSample, bangBinomial, bangPaired, bangIndependent, bangAnova, bangCrosstabs, bangMannWhitney, bangWilcoxon, bangKruskal } from '../../../src/components/tuong-tac/thong-ke/lib/spss';
 
 const o = (b: ReturnType<typeof bangOneSample>, bang: number, hang: number, cot: number) => b.bang[bang]!.hang[hang]!.o[cot];
 
@@ -101,5 +101,51 @@ describe('bảng One-Way ANOVA', () => {
     expect(gts(b, 2, 1)).toEqual(['2439.878', '119', '20.503', '', '']);
     expect(gts(b, 3, 0)).toEqual(['-1.461', '.989', '.306', '-3.809', '.887']);
     expect(gts(b, 3, 1)[0]).toBe('-6.364*');
+  });
+});
+
+describe('bảng Crosstabs / Chi-Square', () => {
+  it('bảng 3×3: Count, Expected Count, % trong hàng; Chi-Square Tests và chú thích', () => {
+    const b = bangCrosstabs({ bien_hang: 'Hút thuốc', bien_cot: 'Huyết áp', ten_hang: ['Không hút', 'Hút ít', 'Thường xuyên'], ten_cot: ['Thấp', 'Bình thường', 'Cao'], O: [[15, 80, 20], [8, 20, 16], [4, 8, 29]] });
+    expect(b.bang.map((x) => x.tieu_de)).toEqual(['Hút thuốc * Huyết áp Crosstabulation', 'Chi-Square Tests']);
+    expect(gts(b, 0, 0)).toEqual(['15', '80', '20', '115']);
+    expect(gts(b, 0, 1)).toEqual(['15.5', '62.1', '37.4', '115.0']);
+    expect(gts(b, 0, 2)).toEqual(['13.0%', '69.6%', '17.4%', '100.0%']);
+    const t = b.bang[1]!;
+    expect(t.hang.map((h) => h.nhan[0])).toEqual(['Pearson Chi-Square', 'Likelihood Ratio', 'Linear-by-Linear Association', 'N of Valid Cases']);
+    expect(gts(b, 1, 0)).toEqual(['42.662ᵃ', '4', '.000']);
+    expect(gts(b, 1, 1)[0]).toBe('42.168');
+    expect(gts(b, 1, 2)).toEqual(['21.171', '1', '.000']);
+    expect(t.chu_thich?.[0]).toBe('a. 0 cells (0.0%) have expected count less than 5. The minimum expected count is 5.54.');
+  });
+  it('bảng 2×2 có Continuity Correction và Fisher', () => {
+    const b = bangCrosstabs({ bien_hang: 'Ca', bien_cot: 'Chờ lâu', ten_hang: ['Ngày', 'Tối'], ten_cot: ['Không', 'Có'], O: [[33, 14], [36, 17]] });
+    const t = b.bang[1]!;
+    expect(t.hang.map((h) => h.nhan[0])).toEqual(['Pearson Chi-Square', 'Continuity Correctionᵇ', 'Likelihood Ratio', "Fisher's Exact Test", 'Linear-by-Linear Association', 'N of Valid Cases']);
+    expect(gts(b, 1, 1)).toEqual(['.001', '1', '.976', '']);
+    expect(gts(b, 1, 3)[3]).toBe('.832');
+    expect(t.chu_thich?.[1]).toBe('b. Computed only for a 2x2 table');
+  });
+});
+
+describe('bảng phi tham số', () => {
+  it('Mann–Whitney: Ranks và Test Statistics', () => {
+    const b = bangMannWhitney({ ten: 'Điểm', nhom1: 'A', nhom2: 'B', a: [12, 15, 9, 20, 15, 11, 18], b: [22, 15, 25, 19, 30, 21] });
+    expect(gts(b, 0, 0)).toEqual(['7', '4.57', '32.00']);
+    expect(gts(b, 0, 1)).toEqual(['6', '9.83', '59.00']);
+    expect(b.bang[1]!.hang.map((h) => h.o[0]?.gt)).toEqual(['4.000', '59.000', '-2.442', '.015']);
+  });
+  it('Wilcoxon: hiệu lấy biến thứ hai trừ biến thứ nhất như SPSS', () => {
+    const b = bangWilcoxon({ ten1: 'Trước', ten2: 'Sau', x: [10, 12, 9, 15, 11, 14, 8, 13], y: [12, 15, 9, 18, 10, 17, 12, 16] });
+    expect(gts(b, 0, 0)).toEqual(['1ᵃ', '1.00', '1.00']);
+    expect(gts(b, 0, 1)).toEqual(['6ᵇ', '4.50', '27.00']);
+    expect(gts(b, 0, 2)[0]).toBe('1ᶜ');
+    expect(b.bang[1]!.hang.map((h) => h.o[0]?.gt)).toEqual(['-2.238ᵈ', '.025']);
+    expect(b.bang[1]!.chu_thich?.[0]).toContain('Based on negative ranks');
+  });
+  it('Kruskal–Wallis', () => {
+    const b = bangKruskal({ ten: 'Y', nhom: [{ ten: 'A', x: [1, 2, 3, 4, 10] }, { ten: 'B', x: [2, 3, 3, 4, 5] }, { ten: 'C', x: [5, 6, 8, 9, 12] }] });
+    expect(gts(b, 0, 2)).toEqual(['5', '12.10']);
+    expect(b.bang[1]!.hang.map((h) => h.o[0]?.gt)).toEqual(['6.385', '2', '.041']);
   });
 });
