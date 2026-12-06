@@ -1,0 +1,392 @@
+---
+mo_ta: Bài toán Cauchy, điều kiện Lipschitz tồn tại duy nhất nghiệm; trường hướng; phương pháp Euler hiện, sai số địa phương và toàn cục; phương pháp Euler cải tiến (Heun) và bảng tính tay.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần V, bài 48 Euler method và bài 49 Modified Euler method (tr. 107–110)"
+  - tai_lieu: giai-tich-so-brin
+    vi_tri: "Chương 6, mục 6.1–6.3 Taylor Methods và Foundations for Runge-Kutta Methods (tr. 201–220)"
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 15, mục 15.2–15.3 Theory of ODEs và Forward Euler (tr. 305–313)"
+  - tai_lieu: giai-tich-so-sullivan
+    vi_tri: "Chương 5, mục 5.1–5.3 Ordinary Differential Equations (tr. 209–225)"
+cap_nhat: 2026-12-06
+---
+
+import EulerTruongHuong from '../../../../components/tuong-tac/giai-tich-so/EulerTruongHuong.tsx';
+
+## Trực giác
+
+Phương trình vi phân $y'(t) = f(t, y)$ không cho ta trực tiếp công thức của hàm $y(t)$, mà cho **luật biến thiên tức thời**: đứng ở bất kỳ điểm $(t, y)$ nào trên mặt phẳng, ta biết ngay độ dốc tiếp tuyến $f(t, y)$ của đường cong nghiệm đi qua đó. Vẽ một vạch ngắn có độ dốc ấy tại khắp mọi nơi trên mặt phẳng sẽ tạo ra một **trường hướng** — giống như bản đồ dòng chảy của một con sông.
+
+Nếu thả một chiếc thuyền tại điểm xuất phát $(t_0, y_0)$, nó sẽ trôi dọc theo đường dòng. Vì không biết trước toàn bộ đường cong, **phương pháp Euler** làm điều đơn giản nhất: đứng tại $(t_0, y_0)$, nhìn độ dốc $f(t_0, y_0)$, rồi đi thẳng theo tiếp tuyến đó một bước nhỏ $h$ sang $t_1 = t_0 + h$. Đến điểm mới $(t_1, y_1)$, ta lại đo độ dốc mới $f(t_1, y_1)$ và bước tiếp.
+
+Đi thẳng theo tiếp tuyến đầu bước giống như lấy **quy tắc hình chữ nhật trái** để xấp xỉ tích phân: nếu đường cong uốn lượn, ta luôn bị lệch về một phía, sai số tích luỹ tỷ lệ với $h$. **Phương pháp Euler cải tiến (Heun)** sửa điều này bằng cách nhìn trước độ dốc ở cuối bước rồi lấy **trung bình cộng** hai độ dốc đầu và cuối — tương đương **quy tắc hình thang**, giảm sai số xuống bậc $h^2$.
+
+Trong học máy, thuật toán **hạ gradient** (gradient descent) cập nhật tham số $\theta_{n+1} = \theta_n - \eta \nabla \mathcal{L}(\theta_n)$ chính là phương pháp Euler hiện với bước lưới $h = \eta$ áp dụng cho phương trình dòng gradient $\dot{\theta}(t) = -\nabla \mathcal{L}(\theta(t))$.
+
+## Minh hoạ tương tác
+
+Chọn phương trình, kéo điểm điều kiện đầu $y_0$ trên trục tung và chỉnh bước lưới $h$, rồi bấm "Bước tiếp" để xem đường gấp khúc Euler (đỏ) và Euler cải tiến (xanh lam) bám theo trường hướng so với nghiệm đúng (xanh lá). Quan sát sai số của Heun nhỏ hơn Euler rất nhiều khi cùng một bước $h$.
+
+<EulerTruongHuong client:visible preset="exp" buoc={4} />
+
+## Định nghĩa
+
+### Bài toán Cauchy và tính đặt chỉnh
+
+<DinhNghia tieu_de="bài toán Cauchy (giá trị đầu)">
+
+Cho hàm $f(t, y)$ xác định trên miền $D \subset \mathbb{R}^2$ và điểm $(t_0, y_0) \in D$. Bài toán tìm hàm khả vi $y(t)$ trên đoạn $[t_0; T]$ thoả mãn
+$$
+\begin{cases}
+y'(t) = f\big(t, y(t)\big), & t \in [t_0; T], \\
+y(t_0) = y_0
+\end{cases}
+$$
+được gọi là **bài toán Cauchy** (bài toán giá trị ban đầu) đối với phương trình vi phân thường cấp một.
+
+</DinhNghia>
+
+Trước khi tính gần đúng, ta cần biết nghiệm có tồn tại duy nhất và phụ thuộc liên tục vào điều kiện đầu hay không. Điều kiện đủ kinh điển là tính Lipschitz theo biến $y$.
+
+<DinhLy tieu_de="Picard–Lindelöf (tồn tại và duy nhất nghiệm)">
+
+Giả sử $f(t, y)$ liên tục trên hình chữ nhật $R = [t_0; T] \times [y_0 - b; y_0 + b]$ và thoả mãn **điều kiện Lipschitz** theo $y$: tồn tại hằng số $L > 0$ sao cho với mọi $(t, y_1), (t, y_2) \in R$,
+$$
+|f(t, y_1) - f(t, y_2)| \le L\,|y_1 - y_2| .
+$$
+Khi đó tồn tại $T_1 \in (t_0; T]$ sao cho bài toán Cauchy có **duy nhất** nghiệm khả vi liên tục $y(t)$ trên $[t_0; T_1]$. Đặc biệt, nếu $f$ liên tục và có $\frac{\partial f}{\partial y}$ liên tục bị chặn trên dải $[t_0; T] \times \mathbb{R}$ (với $|\partial f/\partial y| \le L$), thì nghiệm tồn tại duy nhất trên toàn bộ $[t_0; T]$.
+
+</DinhLy>
+
+Bằng định lý cơ bản của giải tích, bài toán Cauchy tương đương hoàn toàn với phương trình tích phân:
+$$
+y(t_{n+1}) = y(t_n) + \int_{t_n}^{t_{n+1}} f\big(s, y(s)\big)\,ds .
+$$
+Mọi phương pháp một bước đều xuất phát từ việc tính gần đúng tích phân ở vế phải.
+
+### Phương pháp Euler hiện và đánh giá sai số
+
+Chia đoạn $[t_0; T]$ thành $N$ đoạn đều nhau với bước lưới $h = \frac{T - t_0}{N}$ và các nút $t_n = t_0 + n h$ ($n = 0, 1, \dots, N$).
+
+<DinhNghia tieu_de="phương pháp Euler hiện (Forward Euler)">
+
+Thay tích phân trên $[t_n; t_{n+1}]$ bằng quy tắc hình chữ nhật trái (hoặc cắt khai triển Taylor bậc 1), ta nhận được dãy xấp xỉ $y_n \approx y(t_n)$ xác định bởi:
+$$
+y_0 = y(t_0), \qquad y_{n+1} = y_n + h\,f(t_n, y_n), \quad n = 0, 1, \dots, N - 1 .
+$$
+
+</DinhNghia>
+
+Để đánh giá độ chính xác, ta phân biệt hai loại sai số: sai số sinh ra trong **một bước đơn lẻ** (giả sử bước trước vừa khít nghiệm đúng) và sai số **tích luỹ** đến nút $t_n$.
+
+<DinhNghia tieu_de="sai số cắt cụt địa phương và sai số toàn cục">
+
+- **Sai số cắt cụt địa phương** (LTE) tại bước $n+1$ của sơ đồ một bước $y_{n+1} = y_n + h\Phi(t_n, y_n, h)$ là hiệu
+$$
+\tau_{n+1} = y(t_{n+1}) - \Big[y(t_n) + h\,\Phi\big(t_n, y(t_n), h\big)\Big] .
+$$
+Phương pháp có **bậc chính xác $p$** nếu $\tau_{n+1} = O(h^{p+1})$ khi $h \to 0$.
+- **Sai số toàn cục** tại nút $t_n$ là $e_n = y(t_n) - y_n$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hội tụ bậc 1 của phương pháp Euler hiện">
+
+Giả sử $y \in C^2[t_0; T]$ với $M_2 = \max_{[t_0; T]} |y''(t)|$, và $f$ thoả điều kiện Lipschitz theo $y$ với hằng số $L > 0$. Khi đó:
+1. Sai số cắt cụt địa phương là $\tau_{n+1} = \dfrac{h^2}{2}\,y''(\xi_n) = O(h^2)$ ($\xi_n \in (t_n; t_{n+1})$).
+2. Sai số toàn cục tại mọi $n = 0, 1, \dots, N$ thoả mãn
+$$
+|e_n| = |y(t_n) - y_n| \le \frac{M_2 h}{2L}\left(e^{L(t_n - t_0)} - 1\right) = O(h) .
+$$
+Do đó phương pháp Euler hiện có **bậc chính xác 1**: giảm bước $h$ đi một nửa thì sai số toàn cục giảm khoảng $2$ lần.
+
+</DinhLy>
+
+*Chứng minh.* Khai triển Taylor của nghiệm đúng tại $t_n$:
+$$
+y(t_{n+1}) = y(t_n) + h\,f\big(t_n, y(t_n)\big) + \frac{h^2}{2}\,y''(\xi_n) .
+$$
+Trừ đi công thức Euler $y_{n+1} = y_n + h\,f(t_n, y_n)$ cho ta:
+$$
+e_{n+1} = e_n + h\big[f(t_n, y(t_n)) - f(t_n, y_n)\big] + \frac{h^2}{2}\,y''(\xi_n) .
+$$
+Áp dụng bất đẳng thức tam giác và điều kiện Lipschitz:
+$$
+|e_{n+1}| \le (1 + hL)\,|e_n| + \frac{M_2 h^2}{2} .
+$$
+Vì $e_0 = 0$, quy nạp theo $n$ cùng bất đẳng thức $1 + hL \le e^{hL}$ và tổng cấp số nhân cho
+$$
+|e_n| \le \frac{M_2 h^2}{2}\,\frac{(1 + hL)^n - 1}{(1 + hL) - 1} \le \frac{M_2 h}{2L}\left(e^{L n h} - 1\right) = \frac{M_2 h}{2L}\left(e^{L(t_n - t_0)} - 1\right) .
+$$
+
+### Phương pháp Euler cải tiến (Heun)
+
+<DinhNghia tieu_de="phương pháp Euler cải tiến (Heun)">
+
+Thay tích phân trên $[t_n; t_{n+1}]$ bằng quy tắc hình thang và thay giá trị chưa biết $y(t_{n+1})$ bằng giá trị dự báo của Euler hiện, ta được công thức **Euler cải tiến** (còn gọi là phương pháp **dự báo – hiệu chỉnh Heun**):
+
+<CongThuc tieu_de="công thức một bước Euler cải tiến">
+
+- Tính độ dốc đầu bước: $k_1 = f(t_n, y_n)$
+- Bước **dự báo** (Euler hiện): $\tilde{y}_{n+1} = y_n + h\,k_1$
+- Độ dốc cuối bước tại điểm dự báo: $k_2 = f(t_{n+1}, \tilde{y}_{n+1})$
+- Bước **hiệu chỉnh** (hình thang): $y_{n+1} = y_n + \dfrac{h}{2}\,(k_1 + k_2)$
+
+</CongThuc>
+
+</DinhNghia>
+
+<LuuY tieu_de="biến thể lặp hiệu chỉnh nhiều vòng">
+
+Một số tài liệu và đề thi kỹ thuật yêu cầu **Euler cải tiến lặp $m$ vòng**: sau khi tính $\tilde{y}_{n+1}^{(0)} = y_n + h\,f(t_n, y_n)$, lặp lại bước hiệu chỉnh $m$ lần:
+$$
+\tilde{y}_{n+1}^{(j)} = y_n + \frac{h}{2}\Big[f(t_n, y_n) + f\big(t_{n+1}, \tilde{y}_{n+1}^{(j-1)}\big)\Big], \qquad j = 1, \dots, m .
+$$
+Khi không ghi số vòng lặp, quy ước chuẩn là $m = 1$ (chính là công thức Heun một bước ở trên).
+
+</LuuY>
+
+<TinhChat tieu_de="bậc chính xác của Euler cải tiến">
+
+Nếu $y \in C^3[t_0; T]$ và $f$ đủ trơn thì sai số cắt cụt địa phương của Euler cải tiến là $\tau_{n+1} = O(h^3)$ và sai số toàn cục là $e_n = O(h^2)$ (**bậc chính xác 2**): giảm bước $h$ đi một nửa thì sai số toàn cục giảm khoảng $4$ lần.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="bảng tính tay Euler và Euler cải tiến cho bài toán tuyến tính">
+
+Giải gần đúng bài toán Cauchy
+$$
+y' = t + y, \qquad y(0) = 1
+$$
+trên đoạn $[0; 0{,}8]$ với bước lưới $h = 0{,}2$, rồi so sánh với nghiệm đúng $y(t) = 2e^t - t - 1$.
+
+**1. Phương pháp Euler hiện.** Công thức $y_{n+1} = y_n + 0{,}2\,(t_n + y_n)$:
+- $n = 0$: $t_0 = 0$, $y_0 = 1$, $f_0 = 0 + 1 = 1 \implies y_1 = 1 + 0{,}2 \cdot 1 = 1{,}2$.
+- $n = 1$: $t_1 = 0{,}2$, $y_1 = 1{,}2$, $f_1 = 0{,}2 + 1{,}2 = 1{,}4 \implies y_2 = 1{,}2 + 0{,}2 \cdot 1{,}4 = 1{,}48$.
+- $n = 2$: $t_2 = 0{,}4$, $y_2 = 1{,}48$, $f_2 = 1{,}88 \implies y_3 = 1{,}48 + 0{,}2 \cdot 1{,}88 = 1{,}856$.
+- $n = 3$: $t_3 = 0{,}6$, $y_3 = 1{,}856$, $f_3 = 2{,}456 \implies y_4 = 1{,}856 + 0{,}2 \cdot 2{,}456 = 2{,}3472$.
+
+**2. Phương pháp Euler cải tiến (Heun).** Tại bước $n = 0$: $k_1 = 0 + 1 = 1$, $\tilde{y}_1 = 1 + 0{,}2\cdot 1 = 1{,}2$, $k_2 = 0{,}2 + 1{,}2 = 1{,}4$, nên
+$$
+y_1 = 1 + \frac{0{,}2}{2}(1 + 1{,}4) = 1{,}24 .
+$$
+Tiếp tục tương tự và gom thành bảng (làm tròn 6 chữ số thập phân):
+
+| $n$ | $t_n$ | $y_n^{\text{Euler}}$ | $y_n^{\text{Heun}}$ | Nghiệm đúng $y(t_n)$ | $|e_n^{\text{Euler}}|$ | $|e_n^{\text{Heun}}|$ |
+|---|---|---|---|---|---|---|
+| 0 | 0,0 | 1,000000 | 1,000000 | 1,000000 | 0 | 0 |
+| 1 | 0,2 | 1,200000 | 1,240000 | 1,242806 | 0,042806 | 0,002806 |
+| 2 | 0,4 | 1,480000 | 1,576800 | 1,583649 | 0,103649 | 0,006849 |
+| 3 | 0,6 | 1,856000 | 2,031696 | 2,044238 | 0,188238 | 0,012542 |
+| 4 | 0,8 | 2,347200 | 2,630669 | 2,651082 | 0,303882 | 0,020413 |
+
+Tại $t = 0{,}8$, sai số của Euler cải tiến nhỏ hơn Euler hiện gần **15 lần** với cùng bước $h = 0{,}2$.
+
+</ViDu>
+
+<ViDu tieu_de="bài toán phi tuyến và đánh giá mức giảm sai số">
+
+Giải gần đúng $y' = -2ty^2$, $y(0) = 1$ trên $[0; 1]$ với $h = 0{,}25$ (4 bước). Nghiệm giải tích là $y(t) = \dfrac{1}{1 + t^2}$, nên $y(1) = 0{,}5$.
+
+- Với Euler hiện ($y_{n+1} = y_n - 0{,}5\,t_n y_n^2$):
+  $y_0 = 1$, $y_1 = 1 - 0 = 1$, $y_2 = 1 - 0{,}5(0{,}25)(1) = 0{,}875$, $y_3 = 0{,}875 - 0{,}5(0{,}5)(0{,}875^2) = 0{,}683594$, $y_4 = 0{,}683594 - 0{,}5(0{,}75)(0{,}683594^2) = 0{,}508356$.
+  Sai số tại $t = 1$: $|e_4^{\text{Euler}}| \approx 0{,}008356$.
+- Với Euler cải tiến (Heun):
+  - Bước 1 ($t_0 = 0 \to 0{,}25$): $k_1 = 0$, $\tilde{y}_1 = 1$, $k_2 = -2(0{,}25)(1)^2 = -0{,}5 \implies y_1 = 1 + 0{,}125(0 - 0{,}5) = 0{,}937500$.
+  - Tiếp tục 3 bước còn lại thu được $y_2 = 0{,}796946$, $y_3 = 0{,}641195$, $y_4 = 0{,}504811$.
+  Sai số tại $t = 1$: $|e_4^{\text{Heun}}| \approx 0{,}004811$.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra điều kiện Lipschitz và bài toán không duy nhất nghiệm">
+
+Xét hai bài toán Cauchy tại $t_0 = 0, y_0 = 0$:
+1. $y' = \sin(ty) + 1$: hàm $f$ có đạo hàm riêng $\dfrac{\partial f}{\partial y} = t\cos(ty)$, nên trên $[0; T] \times \mathbb{R}$ có $|\partial f/\partial y| \le T = L$. Điều kiện Lipschitz thoả mãn toàn cục, nghiệm tồn tại duy nhất trên mọi $[0; T]$.
+2. $y' = \sqrt{|y|}$: với $y_1 = 0$ và $y_2 = \varepsilon > 0$, tỉ số $\dfrac{|f(t, \varepsilon) - f(t, 0)|}{|\varepsilon - 0|} = \dfrac{1}{\sqrt{\varepsilon}} \to +\infty$ khi $\varepsilon \to 0^+$, nên $f$ **không** Lipschitz quanh $y = 0$. Quả thật cả $y(t) \equiv 0$ lẫn $y(t) = t^2/4$ (với $t \ge 0$) đều là nghiệm!
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho bài toán Cauchy $y' = 2t - y$, $y(0) = 3$. Áp dụng một bước phương pháp Euler hiện với $h = 0{,}2$ để tính gần đúng $y(0{,}2)$.
+
+<DapSo gia_tri="2,4" />
+
+<LoiGiai>
+
+**Bước 1.** Tại $t_0 = 0, y_0 = 3$: $f(t_0, y_0) = 2(0) - 3 = -3$.
+
+**Bước 2.** $y_1 = y_0 + h\,f(t_0, y_0) = 3 + 0{,}2 \cdot (-3) = 2{,}4$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Áp dụng phương pháp Euler hiện với bước $h = 0{,}2$ cho bài toán $y' = y - t^2 + 1$, $y(0) = 0{,}5$. Tính gần đúng $y(0{,}4)$.
+
+<DapSo gia_tri="1,152" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 ($t_0 = 0 \to 0{,}2$).** $f(0; 0{,}5) = 0{,}5 - 0 + 1 = 1{,}5$, suy ra $y_1 = 0{,}5 + 0{,}2 \cdot 1{,}5 = 0{,}8$.
+
+**Bước 2 ($t_1 = 0{,}2 \to 0{,}4$).** $f(0{,}2; 0{,}8) = 0{,}8 - 0{,}04 + 1 = 1{,}76$, suy ra $y_2 = 0{,}8 + 0{,}2 \cdot 1{,}76 = 1{,}152$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $y' = 1 + y^2$, $y(0) = 0$. Tính một bước bằng phương pháp Euler cải tiến (Heun) với $h = 0{,}2$ để xấp xỉ $y(0{,}2)$.
+
+<DapSo gia_tri="0,204" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $k_1 = f(0, 0) = 1 + 0^2 = 1$.
+
+**Bước 2.** Giá trị dự báo $\tilde{y}_1 = 0 + 0{,}2 \cdot 1 = 0{,}2$, nên $k_2 = f(0{,}2; 0{,}2) = 1 + 0{,}2^2 = 1{,}04$.
+
+**Bước 3.** $y_1 = 0 + \dfrac{0{,}2}{2}(1 + 1{,}04) = 0{,}204$. (Nghiệm đúng là $\tan(0{,}2) \approx 0{,}202710$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Giải gần đúng $y' = -y + t + 1$, $y(0) = 2$ trên $[0; 0{,}4]$ bằng phương pháp Euler cải tiến (Heun) với $h = 0{,}2$. Tính $y(0{,}4)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="1,7448" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 ($t_0 = 0 \to 0{,}2$).** $k_1 = -2 + 0 + 1 = -1$, $\tilde{y}_1 = 2 + 0{,}2(-1) = 1{,}8$, $k_2 = -1{,}8 + 0{,}2 + 1 = -0{,}6$.
+Vậy $y_1 = 2 + 0{,}1(-1 - 0{,}6) = 1{,}84$.
+
+**Bước 2 ($t_1 = 0{,}2 \to 0{,}4$).** $k_1 = -1{,}84 + 0{,}2 + 1 = -0{,}64$, $\tilde{y}_2 = 1{,}84 + 0{,}2(-0{,}64) = 1{,}712$,
+$k_2 = -1{,}712 + 0{,}4 + 1 = -0{,}312$.
+Vậy $y_2 = 1{,}84 + 0{,}1(-0{,}64 - 0{,}312) = 1{,}7448$. (Nghiệm đúng $t + 2e^{-t}$ tại $0{,}4$ là $1{,}74064$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Khi giải một bài toán Cauchy đủ trơn trên $[0; 1]$ bằng hai phương pháp, người học giảm bước lưới từ $h = 0{,}1$ xuống $h = 0{,}025$ (giảm 4 lần). Sai số toàn cục tại $t = 1$ của phương pháp Euler hiện và phương pháp Euler cải tiến dự kiến giảm khoảng bao nhiêu lần?
+
+<TracNghiem lua_chon={['Euler giảm 4 lần, Heun giảm 16 lần', 'Euler giảm 2 lần, Heun giảm 4 lần', 'Cả hai đều giảm 4 lần', 'Euler giảm 16 lần, Heun giảm 64 lần']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Euler hiện có bậc chính xác $1$, nên $e_N \approx C_1 h$. Khi $h$ giảm $4$ lần, sai số giảm khoảng $4$ lần.
+
+**Bước 2.** Euler cải tiến (Heun) có bậc chính xác $2$, nên $e_N \approx C_2 h^2$. Khi $h$ giảm $4$ lần, sai số giảm khoảng $4^2 = 16$ lần.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Mô hình tăng trưởng logistic $y' = y(1 - y)$ với $y(0) = 0{,}5$ có nghiệm đúng $y(t) = \dfrac{1}{1 + e^{-t}}$. Dùng bước $h = 0{,}5$ để tính $y(1)$ theo Euler hiện và Euler cải tiến (Heun), làm tròn 4 chữ số thập phân, rồi so sánh sai số với giá trị đúng $y(1) \approx 0{,}7311$.
+
+<LoiGiai>
+
+**Bước 1 (Euler hiện).**
+- $n = 0$: $f(0; 0{,}5) = 0{,}5 \cdot 0{,}5 = 0{,}25 \implies y_1 = 0{,}5 + 0{,}5 \cdot 0{,}25 = 0{,}625$.
+- $n = 1$: $f(0{,}5; 0{,}625) = 0{,}625 \cdot 0{,}375 = 0{,}234375 \implies y_2 = 0{,}625 + 0{,}5 \cdot 0{,}234375 \approx 0{,}7422$.
+Sai số Euler: $|0{,}7422 - 0{,}7311| = 0{,}0111$.
+
+**Bước 2 (Euler cải tiến).**
+- $n = 0 \to 0{,}5$: $k_1 = 0{,}25$, $\tilde{y}_1 = 0{,}625$, $k_2 = 0{,}625 \cdot 0{,}375 = 0{,}234375$, nên
+  $y_1 = 0{,}5 + 0{,}25(0{,}25 + 0{,}234375) = 0{,}621094$.
+- $n = 0{,}5 \to 1$: $k_1 = 0{,}621094(1 - 0{,}621094) = 0{,}235336$, $\tilde{y}_2 = 0{,}621094 + 0{,}5(0{,}235336) = 0{,}738762$,
+  $k_2 = 0{,}738762(1 - 0{,}738762) = 0{,}192993$, nên
+  $y_2 = 0{,}621094 + 0{,}25(0{,}235336 + 0{,}192993) \approx 0{,}7282$.
+Sai số Heun: $|0{,}7282 - 0{,}7311| = 0{,}0029$, nhỏ hơn gần 4 lần dù $h = 0{,}5$ khá thô.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Áp dụng bài toán hạ gradient cho hàm mất mát $\mathcal{L}(\theta) = \frac{1}{2}(\theta - 3)^2$: phương trình dòng gradient là $\dot{\theta}(t) = -\mathcal{L}'(\theta) = 3 - \theta$, xuất phát từ $\theta(0) = 0$.
+Tính $\theta_3$ bằng phương pháp Euler hiện với bước học $h = 0{,}2$ (3 bước) và viết công thức đóng cho $\theta_n$.
+
+<DapSo gia_tri="1,464" sai_so={0.001} />
+
+<LoiGiai>
+
+**Bước 1.** Công thức Euler hiện là $\theta_{n+1} = \theta_n + h(3 - \theta_n) = (1 - h)\theta_n + 3h$.
+
+**Bước 2.** Đặt $e_n = \theta_n - 3$: ta có $e_{n+1} = (1 - h)e_n$, suy ra $\theta_n = 3 - 3(1 - h)^n$.
+
+**Bước 3.** Với $h = 0{,}2$ và $n = 3$: $1 - h = 0{,}8$, nên
+$$
+\theta_3 = 3 - 3 \cdot 0{,}8^3 = 3 - 3 \cdot 0{,}512 = 1{,}464 .
+$$
+(Kiểm tra từng bước: $\theta_1 = 0{,}6$, $\theta_2 = 0{,}8\cdot 0{,}6 + 0{,}6 = 1{,}08$, $\theta_3 = 0{,}8\cdot 1{,}08 + 0{,}6 = 1{,}464$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho bài toán $y' = -y + \sin t$, $y(0) = 1$ trên đoạn $[0; 1]$. Biết rằng mọi nghiệm của phương trình đều thoả $|y''(t)| \le 2$ trên $[0; 1]$. Dùng đánh giá sai số toàn cục của định lý hội tụ Euler để tìm bước lưới $h$ bảo đảm $|y(1) - y_N| \le 10^{-2}$ (nếu lấy $L = 1$).
+
+<LoiGiai>
+
+**Bước 1.** Với $f(t, y) = -y + \sin t$, ta có $\left|\frac{\partial f}{\partial y}\right| = 1$, nên hằng số Lipschitz là $L = 1$. Biết $M_2 \le 2$ trên $[0; 1]$.
+
+**Bước 2.** Áp dụng cận sai số toàn cục tại $t_N = 1$ ($t_0 = 0$):
+$$
+|e_N| \le \frac{M_2 h}{2L}\left(e^{L(1 - 0)} - 1\right) \le \frac{2h}{2\cdot 1}(e - 1) = (e - 1)h .
+$$
+
+**Bước 3.** Cần $(e - 1)h \le 10^{-2}$, tức
+$$
+h \le \frac{0{,}01}{e - 1} \approx \frac{0{,}01}{1{,}71828} \approx 0{,}00582 .
+$$
+Chọn $N \ge \lceil 1 / 0{,}00582 \rceil = 172$, chẳng hạn $N = 200$ ($h = 0{,}005$).
+*(Ghi chú: cận lý thuyết từ bất đẳng thức Gronwall khá bảo thủ; thực tế với $y' = -y + \sin t$, sai số thật tại $t = 1$ nhỏ hơn cận này đáng kể.)*
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm giữa công thức dự báo và bước cuối của Heun">
+
+Trong phương pháp Euler cải tiến, $\tilde{y}_{n+1} = y_n + h\,f(t_n, y_n)$ chỉ là **giá trị nháp** dùng để đánh giá $k_2 = f(t_{n+1}, \tilde{y}_{n+1})$ ở đầu phải của đoạn. Đáp số của bước phải tính từ **$y_n$ ban đầu** bằng $y_{n+1} = y_n + \frac{h}{2}(k_1 + k_2)$, tuyệt đối không cộng tiếp vào $\tilde{y}_{n+1}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="đánh giá k₂ tại tₙ thay vì tₙ₊₁">
+
+Khi hàm $f(t, y)$ phụ thuộc tường minh vào biến $t$, hệ số góc thứ hai của Heun phải tính tại **$t_{n+1} = t_n + h$**: $k_2 = f(t_n + h, \tilde{y}_{n+1})$, không phải $f(t_n, \tilde{y}_{n+1})$. Quên dịch $t_n \to t_n + h$ làm phương pháp rớt từ bậc 2 xuống bậc 1.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng Euler cải tiến lặp nhiều vòng tăng bậc hội tụ">
+
+Lặp thêm các vòng hiệu chỉnh $\tilde{y}_{n+1}^{(j)}$ trong phương pháp Heun giúp giảm nhẹ hệ số sai số của công thức hình thang ẩn, nhưng **không nâng bậc chính xác vượt quá bậc 2**. Muốn đạt bậc 4 phải tăng số nút trung gian bên trong bước như phương pháp Runge–Kutta bậc 4.
+
+</SaiLam>
