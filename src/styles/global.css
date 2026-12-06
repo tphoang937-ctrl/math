@@ -249,3 +249,8 @@ details.loi-giai[open] > summary .an { display: inline; }
   .muc-luc.mo .muc-luc-ds { display: block; position: absolute; left: 8px; right: 8px; top: 100%; max-height: min(70vh, 480px); overflow-y: auto; overscroll-behavior: contain; background: var(--nen-hop); border: 1px solid var(--vien); border-radius: var(--bo); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); padding: 6px 0; }
   .muc-luc a { padding: 8px 12px; }
 }
+/* điện thoại: đầu trang xuống nhiều dòng (~150px); trên trang bài học để nó cuộn đi theo trang, chỉ giữ thanh mục lục gọn
+   (script của thanh đo lại: đầu trang không dính thì không tính vào scroll-padding-top) */
+@media (max-width: 760px) {
+  body:has([data-muc-luc]) .dau-trang { position: static; }
+}

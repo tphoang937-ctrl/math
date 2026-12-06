@@ -105,7 +105,8 @@ const nhanAria = (d: Dong) => (d.dem ? `${d.ten}, ${d.dem.so} ${d.dem.donVi}` : 
     // Chiều cao các thanh dính ở đỉnh → scroll-padding-top của trang (CSS), để nhảy neo không bị che.
     const dauTrang = document.querySelector<HTMLElement>('.dau-trang');
     const doCao = () => {
-      root.style.setProperty('--cao-dau-trang', `${dauTrang?.offsetHeight ?? 0}px`);
+      const dinh = dauTrang && getComputedStyle(dauTrang).position === 'sticky';
+      root.style.setProperty('--cao-dau-trang', `${dinh ? dauTrang.offsetHeight : 0}px`);
       root.style.setProperty('--cao-thanh-muc-luc', hep.matches ? `${nav.offsetHeight}px` : '0px');
     };
 
