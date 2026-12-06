@@ -50,6 +50,7 @@ export default function KhuGauss({ maTran, soCotHeSo, rutGon = false, tieuDe }: 
   const kl = laHe ? phanLoaiNghiem(M0) : null;
   const truc = useMemo(() => {
     const s = new Set<string>();
+    if (!laBacThang(hienTai)) return s;
     hienTai.forEach((h, i) => {
       const j = h.findIndex((x, c) => x.t !== 0n && (soCotHeSo === undefined || c < soCotHeSo));
       if (j >= 0) s.add(`${i},${j}`);

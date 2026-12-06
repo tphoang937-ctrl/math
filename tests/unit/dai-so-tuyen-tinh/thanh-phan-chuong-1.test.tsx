@@ -68,6 +68,12 @@ describe('KhuGauss', () => {
     expect(cells).toEqual(['1', '2', '0', '−2']);
     expect(container.textContent).toMatch(/đã ở dạng bậc thang/i);
   });
+  it('chỉ đánh dấu phần tử trụ khi ma trận đã ở dạng bậc thang', () => {
+    const { container } = render(<KhuGauss maTran={[[1, 1, 3], [1, -1, 1]]} soCotHeSo={2} />);
+    expect(container.querySelectorAll('[data-to="truc"]').length).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: /Tới cuối/ }));
+    expect(container.querySelectorAll('[data-to="truc"]').length).toBe(2);
+  });
   it('hệ hai ẩn: vẽ mỗi phương trình thành một đường thẳng', () => {
     const { container } = render(<KhuGauss maTran={[[1, 1, 3], [1, -1, 1]]} soCotHeSo={2} />);
     expect(container.querySelector('svg[aria-label*="đường thẳng"]')).toBeTruthy();
