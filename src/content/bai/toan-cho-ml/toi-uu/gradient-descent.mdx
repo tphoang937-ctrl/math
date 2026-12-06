@@ -253,7 +253,7 @@ Một bài toán có hằng số $L = 10$ và điểm xuất phát cách nghiệ
 - **(a) Theo cận $O(1/k)$:** cần $\dfrac{L\lVert x_0 - x^*\rVert_2^2}{2k} = \dfrac{10 \cdot 4}{2k} = \dfrac{20}{k} \le 10^{-3}$, tức $k \ge 20\,000$ bước.
 - **(b) Theo cận lồi mạnh:** với $\eta = 1/L = 0{,}1$ và $\mu = 1$, hệ số co là $1 - \eta\mu = 0{,}9$. Cần
   $$\frac{L}{2}(1 - \eta\mu)^k \lVert x_0 - x^*\rVert_2^2 = 5 \cdot 0{,}9^k \cdot 4 = 20 \cdot 0{,}9^k \le 10^{-3} \iff 0{,}9^k \le 5 \cdot 10^{-5} .$$
-  Lấy logarit hai vế: $k \ge \dfrac{\ln(20\,000)}{-\ln(0{,}9)} \approx \dfrac{9{,}903}{0{,}10536} \approx 93{,}99$, tức chỉ cần **$k = 94$ bước**? Kiểm tra trực tiếp: $20 \cdot 0{,}9^{94} \approx 1{,}0003 \cdot 10^{-3} \gt 10^{-3}$, còn $20 \cdot 0{,}9^{95} \approx 9{,}00 \cdot 10^{-4} \le 10^{-3}$, vậy cần **$k = 95$ bước** (so với $20\,000$ bước!).
+  Lấy logarit hai vế: $k \ge \dfrac{\ln(20\,000)}{-\ln(0{,}9)} \approx \dfrac{9{,}9035}{0{,}10536} \approx 93{,}996$, tức chỉ cần **$k = 94$ bước** (kiểm tra trực tiếp: $20 \cdot 0{,}9^{93} \approx 1{,}11 \cdot 10^{-3} \gt 10^{-3}$, còn $20 \cdot 0{,}9^{94} \approx 9{,}996 \cdot 10^{-4} \le 10^{-3}$, nhanh hơn hơn $200$ lần so với $20\,000$ bước!).
 
 </ViDu>
 
