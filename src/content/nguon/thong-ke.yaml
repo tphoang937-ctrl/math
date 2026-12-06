@@ -7,7 +7,7 @@
   loai: giao-trinh
   so_huu: chu-du-an
   trang_thai: da-xac-minh
-  duong_dan_drive: "858006 - Lý thuyết thống kê / 02 - Giáo trình và sách"
+  duong_dan_drive: "Lý thuyết thống kê / 02 - Giáo trình và sách"
   ghi_chu: "Giáo trình tiếng Việt chính: thống kê mô tả, đại cương xác suất, ước lượng, kiểm định, bài toán so sánh, tương quan và hồi quy."
 - id: thong-ke-practical-statistics
   ten: "Bruce, Bruce - 2017 - Practical Statistics for Data Scientists.pdf"
@@ -27,7 +27,7 @@
   loai: de-thi
   so_huu: chu-du-an
   trang_thai: da-xac-minh
-  duong_dan_drive: "858006 - Lý thuyết thống kê / 04 - Đề thi và đề cương / Thống kê Ứng Dụng"
+  duong_dan_drive: "Lý thuyết thống kê / 04 - Đề thi và đề cương / Thống kê Ứng Dụng"
   ghi_chu: "Đề đọc và giải thích bảng kết quả SPSS."
 - id: thong-ke-on-tap-lttk
   ten: "On_tap_LTTK"
