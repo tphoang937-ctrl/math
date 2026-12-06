@@ -31,7 +31,7 @@ const HUU_TI: [number, number][] = [
 
 export default function DuongCheoCantor({ n: nMacDinh = 6, danh_sach }: DuongCheoCantorProps) {
   const [mau, setMau] = useState<Mau>('ngau-nhien');
-  const [seed, setSeed] = useState(2026);
+  const [seed, setSeed] = useState(2036);
   const [chon, setChon] = useState<number | null>(null);
   const n = danh_sach ? danh_sach.length : Math.min(nMacDinh, HUU_TI.length);
   const k = n + 3; // số chữ số hiển thị mỗi dòng

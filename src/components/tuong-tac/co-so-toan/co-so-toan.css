@@ -104,15 +104,16 @@
 .cst-cantor td.cst-moi { color: var(--phu); font-weight: 700; }
 .cst-cantor td.cst-chua { color: var(--chu-nhat); }
 .cst-cantor td.cst-khac { outline: 3px solid var(--phu); outline-offset: -1px; border-radius: 4px; }
-.cst-cantor .cst-nut { padding: 0 5px; }
+.cst-cantor .cst-nut { padding: 0 5px; color: var(--chu); }
+.cst-cantor .cst-nut[aria-pressed='true'] { color: #fff; }
 /* DemHuuTi */
 .cst-zigzag { display: block; width: 100%; max-width: 420px; margin: 0 auto; }
-.cst-o-pq rect { fill: var(--nen); stroke: var(--vien); }
-.cst-o-pq text { font-size: 12px; text-anchor: middle; fill: var(--chu); }
-.cst-o-pq.cst-xa text { fill: var(--chu-nhat); }
-.cst-o-pq.cst-dung rect { fill: var(--chinh); stroke: var(--chinh); }
-.cst-o-pq.cst-dung text { fill: #fff; font-weight: 700; }
-.cst-o-pq.cst-bo rect { fill: color-mix(in srgb, var(--chu-nhat) 18%, var(--nen)); }
-.cst-o-pq.cst-bo text { fill: var(--chu-nhat); text-decoration: line-through; }
-.cst-o-pq text.cst-stt { font-size: 9px; text-anchor: start; font-weight: 400; }
+.cst-o-pq { fill: var(--nen); stroke: var(--vien); }
+.cst-o-pq.cst-dung { fill: var(--chinh); stroke: var(--chinh); }
+.cst-o-pq.cst-bo { fill: color-mix(in srgb, var(--chu-nhat) 18%, var(--nen)); }
+.cst-chu-pq text { font-size: 12px; text-anchor: middle; fill: var(--chu); paint-order: stroke; stroke: var(--nen); stroke-width: 3px; }
+.cst-chu-pq.cst-xa text { fill: var(--chu-nhat); }
+.cst-chu-pq.cst-dung text { fill: #fff; font-weight: 700; stroke: var(--chinh); }
+.cst-chu-pq.cst-bo text { fill: var(--chu-nhat); text-decoration: line-through; stroke: none; }
+.cst-chu-pq text.cst-stt { font-size: 9px; text-anchor: start; font-weight: 400; }
 .cst-duong-zigzag { fill: none; stroke: var(--phu); stroke-width: 2.5; stroke-linejoin: round; opacity: 0.85; }

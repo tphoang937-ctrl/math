@@ -28,6 +28,10 @@ export default function DemHuuTi({ N = 6 }: DemHuuTiProps) {
     }
   }
   const boQua = new Set(daDi.filter(({ p, q }) => ucln(p, q) > 1).map(({ p, q }) => `${p},${q}`));
+  const lopO = (p: number, q: number) => {
+    const khoa = `${p},${q}`;
+    return thuTu.has(khoa) ? ' cst-dung' : boQua.has(khoa) ? ' cst-bo' : p + q > N + 1 ? ' cst-xa' : '';
+  };
   const tam = (v: number) => LE + (v - 1) * O + O / 2;
   const W = LE + N * O + 4;
 
@@ -80,11 +84,15 @@ export default function DemHuuTi({ N = 6 }: DemHuuTiProps) {
         {Array.from({ length: N * N }, (_, idx) => {
           const p = (idx % N) + 1;
           const q = Math.floor(idx / N) + 1;
+          return <rect key={`o${idx}`} class={`cst-o-pq${lopO(p, q)}`} x={LE + (p - 1) * O + 2} y={LE + (q - 1) * O + 2} width={O - 4} height={O - 4} rx={5} />;
+        })}
+        {k > 1 && <polyline class="cst-duong-zigzag" points={daDi.map(({ p, q }) => `${tam(p)},${tam(q)}`).join(' ')} />}
+        {Array.from({ length: N * N }, (_, idx) => {
+          const p = (idx % N) + 1;
+          const q = Math.floor(idx / N) + 1;
           const khoa = `${p},${q}`;
-          const lop = thuTu.has(khoa) ? ' cst-dung' : boQua.has(khoa) ? ' cst-bo' : p + q > N + 1 ? ' cst-xa' : '';
           return (
-            <g key={khoa} class={`cst-o-pq${lop}`}>
-              <rect x={LE + (p - 1) * O + 2} y={LE + (q - 1) * O + 2} width={O - 4} height={O - 4} rx={5} />
+            <g key={`c${idx}`} class={`cst-chu-pq${lopO(p, q)}`}>
               <text x={tam(p)} y={tam(q) + 5}>
                 {p}/{q}
               </text>
@@ -96,7 +104,6 @@ export default function DemHuuTi({ N = 6 }: DemHuuTiProps) {
             </g>
           );
         })}
-        {k > 1 && <polyline class="cst-duong-zigzag" points={daDi.map(({ p, q }) => `${tam(p)},${tam(q)}`).join(' ')} />}
       </svg>
     </Demo>
   );
