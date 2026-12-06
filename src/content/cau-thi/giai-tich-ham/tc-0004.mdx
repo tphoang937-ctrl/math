@@ -1,0 +1,43 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan]
+muc: van-dung
+nguon_noi_bo: giai-tich-ham-de-bang
+---
+
+Cho $C^1[a, b]$ là không gian vectơ thực gồm các hàm thực có đạo hàm liên tục trên $[a, b]$. Ta định nghĩa:
+
+$$
+\|x\|_{C^1[a,b]} = \sup_{t \in [a,b]} \big\{|x(t)| + |x'(t)|\big\}, \quad \text{với } x \in C^1[a, b].
+$$
+
+a) Chứng minh $\|\cdot\|_{C^1[a,b]}$ là một chuẩn trên $C^1[a, b]$.
+
+b) Giả sử $\|x\|_2 = |x(a)| + \sup_{t \in [a,b]} |x'(t)|$, $x \in C^1[a, b]$, cũng là một chuẩn trên $C^1[a, b]$. Chứng minh rằng $\|\cdot\|_2$ tương đương với $\|\cdot\|_{C^1[a,b]}$.
+
+<LoiGiai>
+
+**a) Bước 1 (xác định, N1).** Hàm $t \mapsto |x(t)| + |x'(t)|$ liên tục trên $[a, b]$ nên sup là max hữu hạn, không âm. Nếu $\|x\|_{C^1} = 0$ thì $|x(t)| + |x'(t)| = 0$ với mọi $t$, nên $x(t) = 0$ với mọi $t$. Ngược lại $x = 0$ cho $\|x\|_{C^1} = 0$.
+
+**Bước 2 (N2).** $|\lambda x(t)| + |\lambda x'(t)| = |\lambda|\big(|x(t)| + |x'(t)|\big)$; lấy sup hai vế.
+
+**Bước 3 (N3).** Với mọi $t$:
+
+$$
+|x(t) + y(t)| + |x'(t) + y'(t)| \le \big(|x(t)| + |x'(t)|\big) + \big(|y(t)| + |y'(t)|\big) \le \|x\|_{C^1} + \|y\|_{C^1}.
+$$
+
+Lấy sup theo $t$ ở vế trái: $\|x + y\|_{C^1} \le \|x\|_{C^1} + \|y\|_{C^1}$.
+
+**b) Bước 4 (chặn $\|\cdot\|_2$ bởi $\|\cdot\|_{C^1}$).** $|x(a)| \le |x(a)| + |x'(a)| \le \|x\|_{C^1}$, và với mọi $t$, $|x'(t)| \le \|x\|_{C^1}$. Cộng lại: $\|x\|_2 \le 2\|x\|_{C^1}$.
+
+**Bước 5 (chặn $\|\cdot\|_{C^1}$ bởi $\|\cdot\|_2$).** Đặt $K = \sup|x'|$. Theo Newton–Leibniz, với mọi $t \in [a, b]$:
+
+$$
+|x(t)| = \Big|x(a) + \int_a^t x'(s)\,ds\Big| \le |x(a)| + (b - a)K .
+$$
+
+Do đó $|x(t)| + |x'(t)| \le |x(a)| + (b - a + 1)K \le (b - a + 1)\big(|x(a)| + K\big) = (b - a + 1)\|x\|_2$. Lấy sup: $\|x\|_{C^1} \le (1 + b - a)\|x\|_2$.
+
+**Kết luận.** $\frac12\|x\|_2 \le \|x\|_{C^1} \le (1 + b - a)\|x\|_2$ với mọi $x$: hai chuẩn tương đương. Ý chính của bước 5: biết giá trị tại một điểm và chặn được đạo hàm thì chặn được cả hàm.
+
+</LoiGiai>

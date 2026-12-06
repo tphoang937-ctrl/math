@@ -1,0 +1,6 @@
+/* Kiểu riêng cho minh hoạ chương Tối ưu (tiền tố ml-tu-). Chỉ dùng token màu của khung để hợp cả sáng và tối. */
+.ml-tu-doi { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; align-items: start; margin-bottom: 8px; }
+.ml-tu-tap { fill: color-mix(in srgb, var(--chinh) 16%, transparent); stroke: var(--chinh); stroke-width: 1.5; }
+.ml-tu-nut-phu { padding: 6px 12px; border: 1px solid var(--vien-dieu-khien); border-radius: var(--bo-nho); background: var(--nen-hop); color: var(--chu); cursor: pointer; font: inherit; min-height: var(--cham-nho); }
+.ml-tu-nut-phu:hover { border-color: var(--chinh); }
+.ml-tu-chu-giai { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: var(--co-chu-nho); color: var(--chu-nhat); margin-top: 6px; }

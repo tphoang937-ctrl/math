@@ -1,0 +1,532 @@
+---
+mo_ta: Dạng tuyển tối tiểu của hàm Boole; phép dán và bìa Karnaugh ba, bốn biến (mã Gray, ô kề vòng qua mép); nguyên tố cốt, nguyên tố cốt yếu, thuật toán chọn phủ và ô không quan tâm.
+thoi_luong: 90
+nguon:
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Đại số Boole, mục Tối thiểu hoá mạch: bìa Karnaugh, phương pháp Quine–McCluskey"
+  - tai_lieu: cau-truc-roi-rac-bg-c4
+    vi_tri: "Chương 4, mục 4.2 Hàm Boole (biến đổi biểu thức Boole)"
+cap_nhat: 2026-12-06
+---
+
+import BiaKarnaugh from '../../../../components/tuong-tac/cau-truc-roi-rac/BiaKarnaugh.astro';
+
+## Trực giác
+
+Một hàm Boole có vô số biểu thức. Dạng tuyển chính tắc luôn đúng nhưng thường rất dài: hàm $f = \sum m(0, 2, 8, 10)$ bốn biến có dạng chính tắc gồm $4$ tích, mỗi tích $4$ chữ, trong khi $f = \overline{y}\,\overline{t}$ chỉ một tích hai chữ. Mạch theo biểu thức ngắn hơn thì ít cổng hơn, rẻ và nhanh hơn. **Tối thiểu hoá** là tìm biểu thức dạng tổng các tích ngắn nhất.
+
+Công cụ duy nhất là **phép dán**: hai tích chỉ khác nhau ở **một** biến (một bên có $x$, một bên có $\overline{x}$) gộp được thành một tích bỏ biến đó,
+
+$$
+Ax + A\overline{x} = A(x + \overline{x}) = A.
+$$
+
+Khó khăn là nhìn ra những cặp dán được trong một danh sách dài. **Bìa Karnaugh** sắp các từ tối tiểu thành một bảng sao cho hai ô cạnh nhau (kể cả vòng qua mép) luôn khác nhau đúng một biến. Phép dán trở thành việc khoanh các nhóm ô hình chữ nhật: mắt người làm việc này rất nhanh với ba, bốn biến.
+
+Tối thiểu hoá cũng xuất hiện trong khoa học dữ liệu: rút gọn một tập luật "nếu… thì…" học từ cây quyết định, hay viết gọn một điều kiện lọc gồm nhiều trường hợp, là cùng một bài toán phủ các ô $1$ bằng ít hình chữ nhật nhất.
+
+## Minh hoạ tương tác
+
+Bìa dưới đây là hàm $f = \sum m(0, 2, 5, 7, 8, 10, 13, 15)$. Bấm một ô để đổi $0 \to 1 \to$ – (không quan tâm) $\to 0$; viền màu cho biết các ô thuộc nhóm nào trong dạng tối tiểu. Bấm tên một nguyên tố cốt để tô các ô nó phủ: chú ý nhóm $\overline{y}\,\overline{t}$ gồm bốn **góc** bìa (vòng qua cả hai mép). Thử bật thêm ô $m_1$ rồi xem dạng tối tiểu phải thêm nhóm nào; thử hàm $\sum m(0, 1, 2, 5, 6, 7)$ với ba biến để thấy một hàm có hai dạng tối tiểu.
+
+<BiaKarnaugh n={4} minterms={[0, 2, 5, 7, 8, 10, 13, 15]} />
+
+## Định nghĩa
+
+Trong bài, các biến là $x, y, z$ (ba biến) hoặc $x, y, z, t$ (bốn biến), chỉ số từ tối tiểu đọc nhị phân với biến đầu là bit cao: $m_{13} = m_{1101} = xy\overline{z}t$.
+
+### Dạng tuyển tối tiểu
+
+<DinhNghia tieu_de="đơn thức, dạng tuyển, dạng tuyển tối tiểu">
+
+- **Đơn thức** là tích các từ đơn, mỗi biến có mặt nhiều nhất một lần (ví dụ $x\overline{z}$, $\overline{y}$; quy ước tích rỗng bằng $1$).
+- **Dạng tuyển** của hàm $f$ là một biểu thức $f = T_1 + T_2 + \dots + T_k$ với các $T_i$ là đơn thức.
+- Dạng tuyển $F$ **đơn giản hơn** dạng tuyển $G$ nếu $F$ có ít đơn thức hơn, hoặc cùng số đơn thức nhưng ít từ đơn hơn (đếm tổng số chữ).
+- **Dạng tuyển tối tiểu** của $f$ là dạng tuyển không có dạng tuyển nào của $f$ đơn giản hơn. Một hàm có thể có nhiều dạng tuyển tối tiểu.
+
+</DinhNghia>
+
+Một đơn thức $T$ có $k$ chữ trên $n$ biến bằng $1$ tại đúng $2^{n-k}$ bộ (các biến không có mặt tự do). Ta nói $T$ **phủ** các ô đó.
+
+### Bìa Karnaugh
+
+Bìa ba biến: hàng theo $x$, cột theo $yz$; bìa bốn biến: hàng theo $xy$, cột theo $zt$. Hàng và cột đánh theo **mã Gray** $00, 01, 11, 10$ (hai mã liên tiếp, kể cả cặp đầu – cuối, khác nhau đúng một bit), **không** theo thứ tự đếm $00, 01, 10, 11$. Số trong ô là chỉ số từ tối tiểu:
+
+| $x \backslash yz$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 0 | 1 | 3 | 2 |
+| 1 | 4 | 5 | 7 | 6 |
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 0 | 1 | 3 | 2 |
+| 01 | 4 | 5 | 7 | 6 |
+| 11 | 12 | 13 | 15 | 14 |
+| 10 | 8 | 9 | 11 | 10 |
+
+<TinhChat tieu_de="ô kề và nhóm">
+
+1. Hai ô **kề nhau** (chung cạnh, hoặc ở hai đầu cùng một hàng, cùng một cột: bìa coi như cuộn tròn theo cả hai chiều) có từ tối tiểu khác nhau đúng một biến, nên dán được.
+2. Một **nhóm** (còn gọi là tế bào) là một hình chữ nhật gồm $1, 2, 4, 8$ hoặc $16$ ô (có thể vòng qua mép). Nhóm $2^k$ ô trên bìa $n$ biến ứng với **đúng một** đơn thức $n - k$ chữ: các biến **không đổi** trên cả nhóm, lấy dạng thường nếu giá trị là $1$, dạng bù nếu là $0$.
+3. Đơn thức $T$ không vượt $f$ (mọi ô $T$ phủ đều có $f = 1$) khi và chỉ khi nhóm của $T$ nằm trọn trong các ô $1$.
+
+</TinhChat>
+
+Ví dụ trên bìa bốn biến: nhóm bốn ô ở cột $zt = 01$ có $z = 0$, $t = 1$ không đổi, $x, y$ thay đổi, nên là đơn thức $\overline{z}t$. Nhóm bốn góc $\{0, 2, 8, 10\}$ có $y = 0$, $t = 0$ không đổi: đơn thức $\overline{y}\,\overline{t}$.
+
+### Nguyên tố cốt và nguyên tố cốt yếu
+
+<DinhNghia tieu_de="nguyên tố cốt, nguyên tố cốt yếu">
+
+Cho hàm Boole $f$.
+
+- Đơn thức $T$ là **nguyên tố cốt** của $f$ (còn gọi là tế bào lớn, prime implicant) nếu $T$ không vượt $f$ và bỏ bất kỳ chữ nào khỏi $T$ thì không còn như vậy. Trên bìa: nhóm nằm trong các ô $1$ và **không nằm trong nhóm nào lớn hơn** cũng nằm trong các ô $1$.
+- Nguyên tố cốt $T$ là **cốt yếu** nếu có một ô $1$ mà **chỉ** $T$ phủ (trong số các nguyên tố cốt).
+
+</DinhNghia>
+
+<DinhLy tieu_de="dạng tuyển tối tiểu chỉ gồm nguyên tố cốt">
+
+1. Mọi đơn thức trong một dạng tuyển tối tiểu của $f$ là nguyên tố cốt của $f$.
+2. Mọi nguyên tố cốt yếu có mặt trong **mọi** dạng tuyển tối tiểu của $f$.
+
+</DinhLy>
+
+**Chứng minh.** (1) Giả sử $f = T_1 + \dots + T_k$ tối tiểu mà $T_1$ không là nguyên tố cốt. Mỗi $T_i$ không vượt $f$ (vì $T_i = 1$ kéo theo tổng bằng $1$). Do $T_1$ không nguyên tố, bỏ được một chữ khỏi $T_1$ được $T_1'$ vẫn không vượt $f$. Khi đó $T_1' + T_2 + \dots + T_k$ vẫn bằng $f$: nó $\ge f$ vì $T_1' \ge T_1$, và $\le f$ vì mọi số hạng không vượt $f$. Dạng mới cùng số đơn thức nhưng ít hơn một chữ, mâu thuẫn với tính tối tiểu.
+
+(2) Theo (1) mọi dạng tối tiểu chỉ dùng nguyên tố cốt. Ô $1$ mà chỉ $T$ phủ phải được một số hạng nào đó phủ, nên số hạng đó chính là $T$.
+
+### Thuật toán tìm dạng tuyển tối tiểu bằng bìa
+
+<CacBuoc>
+
+<Buoc>
+
+**Điền bìa:** ghi $1$ vào các ô $f = 1$ (từ dạng tuyển chính tắc, hoặc tô trực tiếp vùng của từng đơn thức trong biểu thức đã cho).
+
+</Buoc>
+
+<Buoc>
+
+**Liệt kê nguyên tố cốt:** khoanh mọi nhóm lớn nhất có thể (8, rồi 4, rồi 2, rồi 1 ô) chỉ gồm ô $1$, mà không nằm trọn trong nhóm lớn hơn.
+
+</Buoc>
+
+<Buoc>
+
+**Lấy các nguyên tố cốt yếu:** tìm các ô $1$ chỉ có một nhóm phủ; nhóm đó bắt buộc có mặt.
+
+</Buoc>
+
+<Buoc>
+
+**Phủ phần còn lại:** nếu còn ô $1$ chưa được phủ, chọn thêm ít nhóm nhất (ưu tiên nhóm lớn) trong các nguyên tố cốt còn lại sao cho phủ hết; thử các phương án nếu có nhiều lựa chọn ngang nhau.
+
+</Buoc>
+
+<Buoc>
+
+**Viết kết quả và kiểm tra:** cộng các đơn thức đã chọn; kiểm tra tại vài ô $0$ và ô $1$.
+
+</Buoc>
+
+</CacBuoc>
+
+Với nhiều biến hơn, bìa không còn dễ nhìn; khi đó dùng **phương pháp Quine–McCluskey**: dán có hệ thống mọi cặp đơn thức khác nhau một biến (theo số chữ $1$) cho tới khi không dán được nữa, thu được mọi nguyên tố cốt, rồi giải bài toán phủ như Bước 3–4. Minh hoạ ở trên dùng chính phương pháp này.
+
+### Ô không quan tâm
+
+<DinhNghia tieu_de="hàm có ô không quan tâm">
+
+Khi một số bộ đầu vào **không bao giờ xảy ra** (hoặc đầu ra tại đó không quan trọng), ta đánh dấu ô đó bằng – (không quan tâm). Khi tối thiểu hoá, mỗi ô – được tuỳ ý coi là $1$ (nếu giúp nhóm to hơn) hoặc $0$; chỉ các ô $1$ bắt buộc phải được phủ.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="rút gọn bằng biến đổi đại số">
+
+Tìm dạng tuyển tối tiểu của $f = \overline{x}\,\overline{y}z + \overline{x}yz + x\overline{y}z + xy\overline{z}$.
+
+**Lời giải.** Các từ tối tiểu là $m_1, m_3, m_5, m_6$. Tìm các cặp khác nhau đúng một biến:
+
+- $m_1 = \overline{x}\,\overline{y}z$ và $m_3 = \overline{x}yz$ khác ở $y$: dán thành $\overline{x}z$;
+- $m_1$ và $m_5 = x\overline{y}z$ khác ở $x$: dán thành $\overline{y}z$;
+- $m_6 = xy\overline{z}$ khác mọi từ khác ở ít nhất hai biến: không dán được.
+
+Dùng $m_1$ hai lần (luật luỹ đẳng $m_1 = m_1 + m_1$):
+
+$$
+f = (m_1 + m_3) + (m_1 + m_5) + m_6 = \overline{x}z + \overline{y}z + xy\overline{z}.
+$$
+
+Không thể ít hơn $3$ đơn thức: $m_6$ cần một đơn thức riêng (nó không kề ô $1$ nào), còn $m_3$, $m_5$ không kề nhau nên không chung một đơn thức. Kiểm tra tại $m_7 = xyz$: ba số hạng bằng $0, 0, 0$ (đúng, $f(1,1,1) = 0$).
+
+</ViDu>
+
+<ViDu tieu_de="bìa ba biến: nhóm vòng qua mép">
+
+Tối thiểu hoá $f = \sum m(0, 1, 2, 4, 5, 6)$.
+
+**Lời giải.** Bìa:
+
+| $x \backslash yz$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 1 | 1 | 0 | 1 |
+
+- Hai cột $yz = 00, 01$ (ô $0, 1, 4, 5$): $y = 0$ không đổi, đơn thức $\overline{y}$.
+- Hai cột $yz = 00$ và $10$ (ô $0, 2, 4, 6$), **kề nhau qua mép**: $z = 0$ không đổi, đơn thức $\overline{z}$.
+
+Cả hai nhóm đều cốt yếu ($m_1$ chỉ có $\overline{y}$ phủ, $m_2$ chỉ có $\overline{z}$ phủ) và phủ hết:
+
+$$
+f = \overline{y} + \overline{z}.
+$$
+
+Kiểm tra: $f = 0$ khi $y = z = 1$, đúng là hai ô $3$, $7$.
+
+</ViDu>
+
+<ViDu tieu_de="bìa bốn biến: ba nguyên tố cốt yếu">
+
+Tối thiểu hoá $f(x, y, z, t) = \sum m(0, 1, 2, 5, 8, 9, 10)$.
+
+**Lời giải.** Bìa:
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 1 | 1 | 0 | 1 |
+| 01 | 0 | 1 | 0 | 0 |
+| 11 | 0 | 0 | 0 | 0 |
+| 10 | 1 | 1 | 0 | 1 |
+
+Nguyên tố cốt:
+
+- $\{0, 1, 8, 9\}$: hàng $00$ và $10$ (kề qua mép), cột $00, 01$: $y = 0$, $z = 0$, đơn thức $\overline{y}\,\overline{z}$;
+- $\{0, 2, 8, 10\}$: bốn góc, $y = 0$, $t = 0$, đơn thức $\overline{y}\,\overline{t}$;
+- $\{1, 5\}$: cột $01$, hàng $00, 01$: $x = 0$, $z = 0$, $t = 1$, đơn thức $\overline{x}\,\overline{z}t$.
+
+Ô $m_9$ chỉ có $\overline{y}\,\overline{z}$ phủ, $m_{10}$ chỉ có $\overline{y}\,\overline{t}$, $m_5$ chỉ có $\overline{x}\,\overline{z}t$: cả ba cốt yếu và phủ hết bảy ô.
+
+$$
+f = \overline{y}\,\overline{z} + \overline{y}\,\overline{t} + \overline{x}\,\overline{z}t.
+$$
+
+So với dạng chính tắc ($7$ đơn thức, $28$ chữ), dạng tối tiểu có $3$ đơn thức, $7$ chữ.
+
+</ViDu>
+
+<ViDu tieu_de="không có nguyên tố cốt yếu: hai dạng tối tiểu">
+
+Tối thiểu hoá $f(x, y, z) = \sum m(0, 1, 2, 5, 6, 7)$.
+
+**Lời giải.**
+
+| $x \backslash yz$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 1 | 1 |
+
+Không có nhóm bốn ô. Các nguyên tố cốt đều là nhóm hai ô, nối các ô $1$ thành một **vòng** sáu ô:
+
+$$
+\underbrace{\overline{x}\,\overline{y}}_{0, 1},\ \underbrace{\overline{y}z}_{1, 5},\ \underbrace{xz}_{5, 7},\ \underbrace{xy}_{7, 6},\ \underbrace{y\overline{z}}_{6, 2},\ \underbrace{\overline{x}\,\overline{z}}_{2, 0}.
+$$
+
+Mỗi ô $1$ nằm trong đúng hai nhóm, nên không nhóm nào cốt yếu. Cần ít nhất $3$ nhóm (sáu ô, mỗi nhóm hai ô); chọn xen kẽ trên vòng được đúng hai cách phủ bằng $3$ nhóm:
+
+$$
+f = \overline{x}\,\overline{y} + xz + y\overline{z},
+$$
+
+hoặc
+
+$$
+f = \overline{x}\,\overline{z} + xy + \overline{y}z.
+$$
+
+Cả hai đều $3$ đơn thức, $6$ chữ: hàm có hai dạng tuyển tối tiểu. Trên minh hoạ, đặt $3$ biến và nhập các ô này rồi bấm "Xem dạng tối tiểu khác".
+
+</ViDu>
+
+<ViDu tieu_de="ô không quan tâm: chữ số thập phân từ 5 trở lên">
+
+Một chữ số thập phân $0$–$9$ được mã hoá bằng bốn bit $xyzt$ (mã BCD: $5 = 0101$, $9 = 1001$). Các mã $10$–$15$ không bao giờ xuất hiện. Thiết kế hàm $f = 1$ khi chữ số $\ge 5$.
+
+**Lời giải.** $f = 1$ tại $5, 6, 7, 8, 9$; ô không quan tâm $10, 11, 12, 13, 14, 15$.
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 0 | 0 | 0 | 0 |
+| 01 | 0 | 1 | 1 | 1 |
+| 11 | – | – | – | – |
+| 10 | 1 | 1 | – | – |
+
+Coi mọi ô – là $1$ để nhóm to nhất:
+
+- hai hàng $11$, $10$ (tám ô, chứa $8, 9$): $x = 1$, đơn thức $x$;
+- cột $01$ và $11$ ở hai hàng $01, 11$ (ô $5, 7, 13, 15$): $y = 1$, $t = 1$, đơn thức $yt$;
+- cột $11$ và $10$ ở hai hàng $01, 11$ (ô $7, 6, 15, 14$): $y = 1$, $z = 1$, đơn thức $yz$.
+
+$$
+f = x + yt + yz.
+$$
+
+Nếu bỏ qua ô không quan tâm (coi chúng là $0$), dạng tối tiểu là $\overline{x}yt + \overline{x}yz + x\overline{y}\,\overline{z}$: cũng $3$ đơn thức nhưng $9$ chữ thay vì $5$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Rút gọn $f = xyz + xy\overline{z} + x\overline{y}z$ bằng phép dán.
+
+<TracNghiem lua_chon={['xy + xz', 'x', 'xyz', 'x(y + z) + yz']} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $xyz$ và $xy\overline{z}$ khác nhau ở $z$: $xyz + xy\overline{z} = xy$.
+
+**Bước 2.** $xyz$ và $x\overline{y}z$ khác nhau ở $y$: $xyz + x\overline{y}z = xz$.
+
+**Bước 3.** Dùng $xyz$ cho cả hai cặp (luỹ đẳng): $f = xy + xz$.
+
+**Kiểm tra.** $f = 1$ tại $111, 110, 101$; $xy + xz = x(y + z)$ bằng $1$ khi $x = 1$ và $(y, z) \ne (0, 0)$: đúng ba bộ đó. Phương án $x$ sai tại $100$; phương án cuối có thêm $yz$, sai tại $011$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Trên bìa Karnaugh bốn biến, một nhóm hợp lệ gồm $4$ ô ứng với một đơn thức có bao nhiêu chữ (từ đơn)?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Một đơn thức $k$ chữ trên $4$ biến để tự do $4 - k$ biến, nên phủ $2^{4-k}$ ô.
+
+**Bước 2.** $2^{4-k} = 4$ cho $k = 2$.
+
+**Ví dụ.** Nhóm $\{1, 5, 13, 9\}$ (cột $zt = 01$) là đơn thức $\overline{z}t$, hai chữ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Dạng tuyển tối tiểu của $f(x, y, z) = \sum m(1, 3, 5, 7)$ là gì?
+
+<TracNghiem lua_chon={["z", "xz + x'z", "x'y'z + x'yz + xy'z + xyz", "y + z"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** Các ô $1, 3, 5, 7$ trên bìa ba biến là hai cột $yz = 01$ và $yz = 11$, đủ cả hai hàng: một nhóm $4$ ô.
+
+**Bước 2.** Trên nhóm này $x$ đổi, $y$ đổi, chỉ $z = 1$ không đổi: đơn thức $z$.
+
+**Bước 3.** $f = z$ ($1$ đơn thức, $1$ chữ). Phương án $xz + \overline{x}z$ đúng giá trị nhưng dán được tiếp thành $z$, nên không tối tiểu; phương án thứ ba là dạng chính tắc.
+
+**Kiểm tra.** Từ tối tiểu lẻ ($1, 3, 5, 7$) đúng là các bộ có bit cuối $z = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tối thiểu hoá $f(x, y, z) = \sum m(0, 1, 2, 3, 6, 7)$.
+
+<LoiGiai>
+
+**Bước 1.** Bìa:
+
+| $x \backslash yz$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 0 | 1 | 1 | 1 | 1 |
+| 1 | 0 | 0 | 1 | 1 |
+
+**Bước 2.** Hàng $x = 0$ đầy (ô $0, 1, 2, 3$): đơn thức $\overline{x}$. Hai cột $yz = 11, 10$ (ô $3, 2, 7, 6$): $y = 1$, đơn thức $y$.
+
+**Bước 3.** Cả hai cốt yếu ($m_0$ chỉ có $\overline{x}$ phủ, $m_6$ chỉ có $y$ phủ), phủ hết: $f = \overline{x} + y$.
+
+**Kiểm tra.** $f = 0$ khi $x = 1, y = 0$: ô $4, 5$, đúng là hai ô $0$ của bìa.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Tối thiểu hoá $f(x, y, z, t) = \sum m(0, 2, 4, 8, 10, 12)$.
+
+<LoiGiai>
+
+**Bước 1.** Bìa:
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 1 | 0 | 0 | 1 |
+| 01 | 1 | 0 | 0 | 0 |
+| 11 | 1 | 0 | 0 | 0 |
+| 10 | 1 | 0 | 0 | 1 |
+
+**Bước 2. Nguyên tố cốt.** Cả cột $zt = 00$ (ô $0, 4, 12, 8$): $z = 0, t = 0$, đơn thức $\overline{z}\,\overline{t}$. Bốn góc (ô $0, 2, 8, 10$): $y = 0, t = 0$, đơn thức $\overline{y}\,\overline{t}$.
+
+**Bước 3.** $m_4$ chỉ có $\overline{z}\,\overline{t}$ phủ, $m_2$ chỉ có $\overline{y}\,\overline{t}$ phủ: cả hai cốt yếu, phủ hết sáu ô.
+
+$$
+f = \overline{z}\,\overline{t} + \overline{y}\,\overline{t} = \overline{t}(\overline{y} + \overline{z}).
+$$
+
+**Kiểm tra.** $f = 1$ đòi $t = 0$ và $(y, z) \ne (1, 1)$: các ô $t = 0$ là $0, 2, 4, 6, 8, 10, 12, 14$; bỏ $6 = 0110$ và $14 = 1110$ (có $y = z = 1$) còn đúng $0, 2, 4, 8, 10, 12$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Hàm $f(x, y, z, t)$ bằng $1$ tại $m_1, m_3, m_7, m_{11}, m_{15}$, không quan tâm tại $m_0, m_2, m_5$, bằng $0$ ở các ô còn lại. Tìm dạng tuyển tối tiểu. Hàm có bao nhiêu dạng tuyển tối tiểu?
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Bìa (– là không quan tâm):
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | – | 1 | 1 | – |
+| 01 | 0 | – | 1 | 0 |
+| 11 | 0 | 0 | 1 | 0 |
+| 10 | 0 | 0 | 1 | 0 |
+
+**Bước 2.** Cột $zt = 11$ đầy (ô $3, 7, 15, 11$): đơn thức $zt$. Nó là nguyên tố cốt yếu (ô $11$, $15$ chỉ có nó phủ).
+
+**Bước 3.** Còn ô $m_1$. Các nguyên tố cốt chứa $m_1$ (dùng ô – để nhóm to):
+
+- hàng $xy = 00$ (ô $0, 1, 3, 2$, gồm hai ô –): $\overline{x}\,\overline{y}$;
+- ô $1, 3, 5, 7$ (hàng $00, 01$, cột $01, 11$, gồm ô – $m_5$): $\overline{x}t$.
+
+Cả hai đều là nhóm $4$ ô, $2$ chữ. Chọn cái nào cũng phủ xong.
+
+**Bước 4.** Hai dạng tuyển tối tiểu, mỗi dạng $2$ đơn thức, $4$ chữ:
+
+$$
+f = zt + \overline{x}\,\overline{y},
+$$
+
+hoặc
+
+$$
+f = zt + \overline{x}t.
+$$
+
+**Kiểm tra.** Cả hai biểu thức bằng $1$ tại $1, 3, 7, 11, 15$ và bằng $0$ tại mọi ô $0$ của bìa (chẳng hạn $m_4 = 0100$: $zt = 0$, $\overline{x}\,\overline{y} = 0$, $\overline{x}t = 0$). Chúng chỉ khác nhau ở các ô không quan tâm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Hàm chẵn lẻ $f(x, y, z, t) = x \oplus y \oplus z \oplus t$ bằng $1$ khi số biến bằng $1$ là lẻ. Dạng tuyển tối tiểu của $f$ có bao nhiêu đơn thức?
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $f = 1$ tại các bộ có lẻ số bit $1$: $C_4^1 + C_4^3 = 4 + 4 = 8$ ô.
+
+**Bước 2.** Hai ô kề nhau trên bìa khác nhau đúng một bit, nên số bit $1$ của chúng khác nhau $1$ đơn vị: một ô lẻ, một ô chẵn. Vậy **không có hai ô $1$ nào kề nhau**: bìa có dạng bàn cờ.
+
+**Bước 3.** Mọi nhóm từ $2$ ô trở lên chứa hai ô kề nhau, nên chứa một ô $0$. Vì thế các nguyên tố cốt chỉ là $8$ từ tối tiểu đơn lẻ, mỗi cái cốt yếu.
+
+**Bước 4.** Dạng tuyển tối tiểu chính là dạng tuyển chính tắc, gồm $8$ đơn thức ($32$ chữ). Đây là lý do mạch chẵn lẻ luôn được dựng bằng cổng XOR (ba cổng) thay vì AND–OR.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Cho $f(x, y, z, t) = \sum m(1, 5, 6, 7, 11, 12, 13, 15)$. Chứng tỏ $yt$ là một nguyên tố cốt của $f$ (và là nhóm lớn nhất trên bìa) nhưng **không** có mặt trong dạng tuyển tối tiểu. Dạng tuyển tối tiểu có bao nhiêu đơn thức?
+
+<DapSo gia_tri="4" />
+
+<LoiGiai>
+
+**Bước 1. Bìa.**
+
+| $xy \backslash zt$ | 00 | 01 | 11 | 10 |
+|:-:|:-:|:-:|:-:|:-:|
+| 00 | 0 | 1 | 0 | 0 |
+| 01 | 0 | 1 | 1 | 1 |
+| 11 | 1 | 1 | 1 | 0 |
+| 10 | 0 | 0 | 1 | 0 |
+
+**Bước 2. $yt$ là nguyên tố cốt.** $yt$ phủ ô $5, 7, 13, 15$ (hàng $01, 11$, cột $01, 11$), đều bằng $1$. Mở rộng thành nhóm $8$ ô thì phải thêm hai hàng hoặc hai cột khác, trong đó có ô $0$ (chẳng hạn $m_4$, $m_{14}$, $m_3$ hoặc $m_9$). Bìa không có nhóm $8$ ô nào toàn $1$, nên $yt$ là nhóm lớn nhất.
+
+**Bước 3. Các nguyên tố cốt khác** (nhóm $2$ ô không nằm trong nhóm $4$ ô nào):
+
+- $\{1, 5\}$: $\overline{x}\,\overline{z}t$;
+- $\{6, 7\}$: $\overline{x}yz$;
+- $\{12, 13\}$: $xy\overline{z}$;
+- $\{11, 15\}$: $xzt$.
+
+**Bước 4. Cốt yếu.** $m_1$ chỉ có $\overline{x}\,\overline{z}t$ phủ; $m_6$ chỉ có $\overline{x}yz$; $m_{12}$ chỉ có $xy\overline{z}$; $m_{11}$ chỉ có $xzt$. Bốn nhóm này bắt buộc có mặt.
+
+**Bước 5.** Bốn nhóm cốt yếu đã phủ $1, 5, 6, 7, 12, 13, 11, 15$, tức mọi ô $1$. Thêm $yt$ chỉ làm dài thêm, nên
+
+$$
+f = \overline{x}\,\overline{z}t + \overline{x}yz + xy\overline{z} + xzt,
+$$
+
+gồm $4$ đơn thức ($12$ chữ), và đây là dạng tối tiểu duy nhất (mọi dạng tối tiểu phải chứa bốn nguyên tố cốt yếu).
+
+**Bài học.** "Khoanh nhóm lớn nhất trước" là một thói quen sai: phải lấy nguyên tố cốt yếu trước, rồi mới xét các nhóm còn lại.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="đánh số hàng cột theo thứ tự đếm">
+
+Nếu ghi cột $00, 01, 10, 11$ thì hai cột giữa $01$ và $10$ khác nhau **hai** bit, và hai ô "kề nhau" trên giấy không dán được. Hàng và cột phải theo mã Gray $00, 01, 11, 10$. Kiểm tra nhanh: đọc các nhãn liên tiếp, mỗi bước chỉ đổi một chữ số.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhóm có số ô không phải lũy thừa của 2 hoặc không phải hình chữ nhật">
+
+Nhóm $3$ ô, $6$ ô, hay hình chữ L **không** ứng với một đơn thức. Ba ô $0, 1, 3$ trên bìa ba biến phải tách thành hai nhóm chồng nhau $\{0, 1\}$ và $\{1, 3\}$, cho $\overline{x}\,\overline{y} + \overline{x}z$; được phép dùng một ô cho nhiều nhóm.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên các ô kề qua mép và bốn góc">
+
+Cột đầu và cột cuối kề nhau, hàng đầu và hàng cuối kề nhau, nên bốn góc bìa bốn biến là một nhóm. Bỏ sót các nhóm này thì vẫn ra một biểu thức đúng nhưng không tối tiểu (Ví dụ 3, bài tập 5).
+
+</SaiLam>
+
+<SaiLam tieu_de="đọc sai đơn thức của một nhóm">
+
+Đơn thức của nhóm chỉ gồm các biến **giữ nguyên giá trị** trên cả nhóm. Biến nào đổi giá trị trong nhóm thì bị loại hẳn, không viết thành $x + \overline{x}$. Nhóm càng lớn, đơn thức càng ít chữ; nếu đọc ra đơn thức có nhiều chữ hơn nhóm nhỏ hơn thì đã đọc sai.
+
+</SaiLam>
+
+<SaiLam tieu_de="bắt buộc phủ cả ô không quan tâm">
+
+Ô – không cần phủ. Dùng nó khi nó giúp nhóm to hơn; đừng thêm một đơn thức chỉ để phủ ô –.
+
+</SaiLam>

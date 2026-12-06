@@ -1,0 +1,32 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan]
+muc: thong-hieu
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ca-6
+---
+
+Xét $C^1_{[a,b]}$ là một không gian vectơ gồm các hàm thực có đạo hàm liên tục trên $[a, b]$. Trên $C^1_{[a,b]}$, ta định nghĩa $\|\cdot\| : C^1_{[a,b]} \to \mathbb{R}$ xác định bởi:
+
+$$
+\|x\| = \int_a^b |x(t)|\,dt + \max_{t \in [a,b]} |x'(t)|, \quad \forall x \in C^1_{[a,b]}.
+$$
+
+Chứng minh rằng $\|\cdot\|$ là một chuẩn trên $C^1_{[a,b]}$.
+
+<LoiGiai>
+
+**Bước 0 (xác định).** Với $x \in C^1_{[a,b]}$, $|x|$ liên tục nên khả tích trên $[a, b]$, và $|x'|$ liên tục trên đoạn đóng nên đạt max. Vậy $\|x\|$ là một số thực hữu hạn, $\|x\| \ge 0$.
+
+**Bước 1 (N1).** Nếu $x = 0$ thì hiển nhiên $\|x\| = 0$. Ngược lại giả sử $\|x\| = 0$. Hai số hạng đều không âm nên $\int_a^b |x(t)|\,dt = 0$. Giả sử có $t_0$ với $|x(t_0)| = c > 0$; do $|x|$ liên tục, có đoạn $[\alpha, \beta] \subset [a, b]$ chứa $t_0$, độ dài $\ell > 0$, trên đó $|x(t)| \ge \frac c2$. Khi đó $\int_a^b |x| \ge \ell\frac c2 > 0$, mâu thuẫn. Vậy $x(t) = 0$ với mọi $t$.
+
+**Bước 2 (N2).** Với $\lambda \in \mathbb{R}$: $(\lambda x)' = \lambda x'$, nên
+
+$$
+\|\lambda x\| = \int_a^b |\lambda|\,|x(t)|\,dt + \max_t |\lambda|\,|x'(t)| = |\lambda|\,\|x\|.
+$$
+
+**Bước 3 (N3).** Với $x, y \in C^1_{[a,b]}$: $|x(t) + y(t)| \le |x(t)| + |y(t)|$ nên $\int_a^b |x + y| \le \int_a^b |x| + \int_a^b |y|$. Với mọi $t$, $|x'(t) + y'(t)| \le |x'(t)| + |y'(t)| \le \max|x'| + \max|y'|$; lấy max theo $t$ ở vế trái: $\max|x' + y'| \le \max|x'| + \max|y'|$. Cộng hai bất đẳng thức: $\|x + y\| \le \|x\| + \|y\|$.
+
+**Kết luận.** $\|\cdot\|$ thoả (N1), (N2), (N3) nên là một chuẩn trên $C^1_{[a,b]}$. Chú ý chỗ duy nhất cần suy nghĩ là chiều "$\|x\| = 0 \Rightarrow x = 0$": nó đến từ số hạng tích phân cộng với tính liên tục của $x$; riêng số hạng $\max|x'|$ thì bằng 0 với mọi hàm hằng.
+
+</LoiGiai>

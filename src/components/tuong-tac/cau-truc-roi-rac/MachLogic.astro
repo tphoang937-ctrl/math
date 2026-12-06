@@ -1,0 +1,8 @@
+---
+import C, { type MachLogicProps } from './MachLogic';
+import './ctrr.css';
+import './bool.css';
+type Props = MachLogicProps;
+const props = Astro.props;
+---
+<div class="tt-dao" data-thanh-phan="MachLogic"><C client:visible {...props} /></div>

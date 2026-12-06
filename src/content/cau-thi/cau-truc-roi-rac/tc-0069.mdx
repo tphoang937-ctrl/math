@@ -1,0 +1,34 @@
+---
+bai: [cau-truc-roi-rac/dai-so-bool/dai-so-bool]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 12
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Biết rằng hàm Boole ba biến $f(x, y, z) = 1$ khi và chỉ khi $xy = 0$. Hãy tìm dạng nối rời (tuyển) chính tắc của hàm Boole này.
+
+<LoiGiai>
+
+**Bước 1 (các dòng $f = 1$).** $xy = 1$ chỉ khi $x = y = 1$, tức hai dòng $110$, $111$. Vậy $f = 1$ tại sáu dòng còn lại: $000, 001, 010, 011, 100, 101$ (từ tối tiểu $m_0, m_1, m_2, m_3, m_4, m_5$).
+
+**Bước 2 (mỗi dòng một từ tối tiểu).** Biến bằng $1$ giữ nguyên, biến bằng $0$ lấy bù:
+
+$$
+f = \overline{x}\,\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z + \overline{x}y\overline{z} + \overline{x}yz + x\overline{y}\,\overline{z} + x\overline{y}z.
+$$
+
+**Kiểm tra bằng biến đổi.** Theo đề, $f = \overline{xy} = \overline{x} + \overline{y}$ (De Morgan). Bổ sung biến thiếu:
+
+$$
+\overline{x} = \overline{x}(y + \overline{y})(z + \overline{z}) = \overline{x}yz + \overline{x}y\overline{z} + \overline{x}\,\overline{y}z + \overline{x}\,\overline{y}\,\overline{z},
+$$
+
+$$
+\overline{y} = (x + \overline{x})\overline{y}(z + \overline{z}) = x\overline{y}z + x\overline{y}\,\overline{z} + \overline{x}\,\overline{y}z + \overline{x}\,\overline{y}\,\overline{z}.
+$$
+
+Cộng lại và bỏ hai số hạng trùng ($\overline{x}\,\overline{y}z$, $\overline{x}\,\overline{y}\,\overline{z}$) được đúng sáu từ tối tiểu ở Bước 2.
+
+</LoiGiai>
