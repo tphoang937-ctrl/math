@@ -18,6 +18,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}/math/`,
     // Không dùng lại server có sẵn: server cũ có thể phục vụ bản build không có fixture.
     reuseExistingServer: false,
-    timeout: 180_000,
+    // gồm cả bước build (~20 giây khi máy rảnh, vài phút khi máy tải nặng)
+    timeout: 600_000,
   },
 });
