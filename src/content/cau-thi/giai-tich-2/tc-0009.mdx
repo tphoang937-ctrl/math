@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-2/dao-ham-rieng/vi-phan-gradient]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-004
+thu_tu: 1
+nguon_noi_bo: giai-tich-2-gk-2023-2024
+---
+Xét sự khả vi của hàm số sau tại điểm $(0, 0)$:
+
+$$
+f(x, y) = \begin{cases} \dfrac{x\lvert y\rvert}{\sqrt{x^2 + y^2}}, & (x, y) \ne (0, 0),\\[2mm] 0, & (x, y) = (0, 0). \end{cases}
+$$
+
+<LoiGiai>
+
+**Bước 1. Đạo hàm riêng tại gốc (dùng định nghĩa).** $f(h, 0) = 0$ và $f(0, k) = 0$ với mọi $h, k$, nên
+
+$$
+f_x(0, 0) = \lim_{h \to 0} \frac{f(h, 0) - f(0, 0)}{h} = 0, \qquad f_y(0, 0) = 0 .
+$$
+
+(Hàm cũng liên tục tại gốc vì $\lvert f(x, y)\rvert \le \lvert y\rvert$.)
+
+**Bước 2. Điều kiện khả vi.** Nếu $f$ khả vi tại gốc thì vi phân phải là $df(0,0) = f_x\,dx + f_y\,dy = 0$, và cần
+
+$$
+\lim_{(h, k) \to (0, 0)} \frac{f(h, k) - f(0, 0) - 0\cdot h - 0\cdot k}{\sqrt{h^2 + k^2}} = \lim_{(h, k) \to (0, 0)} \frac{h\lvert k\rvert}{h^2 + k^2} = 0 .
+$$
+
+**Bước 3. Giới hạn trên không bằng 0.** Dọc đường $k = h > 0$: $\dfrac{h \cdot h}{2h^2} = \dfrac12$. Dọc $k = 0$: bằng $0$. Hai đường cho hai giá trị khác nhau nên giới hạn không tồn tại (càng không bằng 0).
+
+**Kết luận.** $f$ có hai đạo hàm riêng tại $(0, 0)$, liên tục tại đó, nhưng **không khả vi** tại $(0, 0)$.
+
+</LoiGiai>

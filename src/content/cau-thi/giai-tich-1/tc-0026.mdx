@@ -1,0 +1,28 @@
+---
+bai: [giai-tich-1/so-thuc/can-tren-can-duoi]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 9
+nguon_noi_bo: giai-tich-1-de-gk-2024-2025
+---
+
+Với dãy $a_n = \dfrac{2^n}{2^n + 5}$ ở câu a), tìm $\sup A$, $\inf A$, $\max A$, $\min A$ (nếu có) với
+$A = \{a_n \mid n \in \mathbb{N}\}$.
+
+<LoiGiai>
+
+**Bước 1.** Theo câu a), $a_n = 1 - \dfrac{5}{2^n + 5}$ tăng ngặt.
+
+**Bước 2 (inf, min).** Dãy tăng nên $\min A = \inf A = a_1 = \dfrac{2}{7}$.
+
+**Bước 3 (sup).** (i) $\dfrac{5}{2^n + 5} > 0$ nên $a_n < 1$: $1$ là chặn trên.
+(ii) Cho $\varepsilon > 0$: $a_n > 1 - \varepsilon \iff \dfrac{5}{2^n + 5} < \varepsilon$. Vì
+$\dfrac{5}{2^n + 5} < \dfrac{5}{2^n} \le \dfrac5n$ (do $2^n \ge n$), chỉ cần $n > \dfrac5\varepsilon$; số
+$n$ như vậy tồn tại theo Archimedes. Vậy $\sup A = 1$.
+
+**Bước 4 (max).** $a_n = 1$ vô nghiệm, nên $A$ không có phần tử lớn nhất.
+
+**Kết luận.** $\sup A = 1$, không có $\max A$; $\inf A = \min A = \dfrac27$.
+
+</LoiGiai>

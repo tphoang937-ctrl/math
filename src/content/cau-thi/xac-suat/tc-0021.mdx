@@ -1,0 +1,32 @@
+---
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do, xac-suat/bien-ngau-nhien-roi-rac/phan-phoi-nhi-thuc]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-003
+thu_tu: 5
+nguon_noi_bo: xac-suat-de-ck-2025-2026
+---
+
+Thời gian chờ tới lượt thanh toán tiền (đơn vị: phút) của khách hàng ở một siêu thị là biến ngẫu nhiên liên tục có hàm mật độ $f(x) = kx$ nếu $x \in [0; 4]$, $f(x) = 0$ nếu $x \notin [0; 4]$.
+
+c. Tính xác suất để trong 10 khách hàng đến thanh toán tiền thì có 6 người phải chờ trên 3 phút.
+
+<DapSo gia_tri="0.1474" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 – xác suất một khách chờ trên 3 phút.** Với $k = \dfrac18$:
+
+$$
+p = \mathbb P(X > 3) = \int_3^{4} \frac{x}{8}\, dx = \frac{16 - 9}{16} = \frac{7}{16} = 0{,}4375 .
+$$
+
+**Bước 2 – mô hình nhị thức.** Coi thời gian chờ của các khách độc lập. Số khách $Y$ (trong 10) chờ trên 3 phút có phân phối $B\left(10;\ \tfrac{7}{16}\right)$.
+
+**Bước 3 – tính.**
+
+$$
+\mathbb P(Y = 6) = C_{10}^6 \left(\frac{7}{16}\right)^6 \left(\frac{9}{16}\right)^4 = 210 \cdot \frac{7^6 \cdot 9^4}{16^{10}} \approx 0{,}1474 .
+$$
+
+</LoiGiai>

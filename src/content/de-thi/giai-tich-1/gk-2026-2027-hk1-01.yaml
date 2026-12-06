@@ -1,9 +1,0 @@
-mon: giai-tich-1
-loai_ky_thi: giua-ky
-nam_hoc: 2026-2027
-hoc_ky: 1
-ma_de: "không rõ"
-thoi_gian: 60
-tai_lieu: giai-tich-1-de-gk-2026-2027
-giu_cho: false
-ghi_chu: Đề không ghi mã đề và thời gian (60 phút là ước lượng); câu 5 không ghi điểm. Đề không ghi học kỳ; trường hoc_ky = 1 chỉ để đáp ứng định dạng dữ liệu (chưa có giá trị "không rõ").

@@ -1,0 +1,25 @@
+---
+bai: [xac-suat/bien-co-xac-suat/dinh-nghia-xac-suat]
+muc: van-dung-cao
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 7
+nguon_noi_bo: xac-suat-de-ck-2024-2025
+---
+
+Giả sử $A$ và $B$ là hai biến cố. Chứng minh rằng $\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \le \dfrac14$.
+
+<LoiGiai>
+
+**Bước 1 – đặt ẩn.** Đặt $a = \mathbb P(A)$, $b = \mathbb P(B)$. Vì vai trò của $A$, $B$ như nhau, có thể giả sử $a \le b$.
+
+**Bước 2 – chặn trên $\mathbb P(AB)$.** $AB \subset A$ nên $\mathbb P(AB) \le a$. Do đó
+$$\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \le a - ab = a(1 - b).$$
+
+**Bước 3.** Vì $b \ge a$ nên $1 - b \le 1 - a$, và $a \ge 0$, suy ra $a(1-b) \le a(1-a)$.
+
+**Bước 4 – bất đẳng thức AM–GM.** $a(1 - a) = \tfrac14 - \left(a - \tfrac12\right)^2 \le \tfrac14$.
+
+**Kết luận.** $\mathbb P(AB) - \mathbb P(A)\mathbb P(B) \le \tfrac14$. Dấu bằng xảy ra chẳng hạn khi $A = B$ và $\mathbb P(A) = \tfrac12$.
+
+</LoiGiai>

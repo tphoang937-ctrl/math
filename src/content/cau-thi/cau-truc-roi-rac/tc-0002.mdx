@@ -1,0 +1,30 @@
+---
+bai: [cau-truc-roi-rac/logic/quy-tac-suy-luan]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 2
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2020-2021-hk1-d1
+---
+
+Áp dụng các quy tắc suy luận logic chứng minh mệnh đề $(p \to (q \to r)) \land (\neg q \to \neg p) \land p \to r$.
+
+<LoiGiai>
+
+Cần chứng minh: từ ba tiền đề $p \to (q \to r)$, $\neg q \to \neg p$, $p$ suy ra được $r$.
+
+| Bước | Mệnh đề | Lý do |
+|:-:|:-:|:--|
+| 1 | $p$ | tiền đề |
+| 2 | $p \to (q \to r)$ | tiền đề |
+| 3 | $q \to r$ | từ 1, 2: quy tắc khẳng định (modus ponens) |
+| 4 | $\neg q \to \neg p$ | tiền đề |
+| 5 | $p \to q$ | từ 4: luật phản đảo ($\neg q \to \neg p \equiv p \to q$) |
+| 6 | $q$ | từ 1, 5: modus ponens |
+| 7 | $r$ | từ 6, 3: modus ponens |
+
+**Kết luận.** Kết luận $r$ suy ra được từ các tiền đề, nên $(p \to (q \to r)) \land (\neg q \to \neg p) \land p \to r$ là hằng đúng.
+
+**Kiểm tra bằng bảng chân trị (tuỳ chọn).** Các tiền đề cùng đúng buộc $p = 1$; khi đó $\neg q \to \neg p$ buộc $q = 1$; và $p \to (q \to r)$ buộc $r = 1$. Không có dòng nào tiền đề đều đúng mà $r = 0$.
+
+</LoiGiai>

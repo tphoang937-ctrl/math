@@ -1,0 +1,44 @@
+---
+bai: [cau-truc-roi-rac/logic/quy-tac-suy-luan]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-004
+thu_tu: 1
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+---
+
+Xem suy luận sau: "Nếu An được lên chức và làm việc nhiều thì An sẽ được tăng lương. Nếu được tăng lương thì An sẽ mua xe mới. An không mua xe mới. Vì vậy, An không được lên chức hoặc An không làm việc nhiều."
+
+a. Hãy dùng logic mệnh đề để mô hình hóa suy luận trên.
+
+b. Hãy chứng minh kết luận của suy luận trên.
+
+<LoiGiai>
+
+**Câu a.** Đặt
+
+- $p$: "An được lên chức", $q$: "An làm việc nhiều",
+- $r$: "An được tăng lương", $s$: "An mua xe mới".
+
+Suy luận có dạng
+
+$$
+\begin{array}{l}
+(p \land q) \to r\\
+r \to s\\
+\neg s\\
+\hline
+\therefore\ \neg p \lor \neg q
+\end{array}
+$$
+
+**Câu b.**
+
+1. $r \to s$ và $\neg s$ (tiền đề) — theo quy tắc phủ định (modus tollens): $\neg r$.
+2. $(p \land q) \to r$ (tiền đề) và $\neg r$ (bước 1) — modus tollens: $\neg(p \land q)$.
+3. Luật De Morgan: $\neg(p \land q) \equiv \neg p \lor \neg q$.
+
+**Kết luận.** Kết luận "An không được lên chức hoặc An không làm việc nhiều" suy ra hợp lệ từ các tiền đề.
+
+</LoiGiai>

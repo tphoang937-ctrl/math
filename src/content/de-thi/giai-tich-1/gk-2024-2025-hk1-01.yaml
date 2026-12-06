@@ -1,9 +1,0 @@
-mon: giai-tich-1
-loai_ky_thi: giua-ky
-nam_hoc: 2024-2025
-hoc_ky: 1
-ma_de: "không rõ"
-thoi_gian: 60
-tai_lieu: giai-tich-1-de-gk-2024-2025
-giu_cho: false
-ghi_chu: Đề viết trên bảng, không có mã đề; câu 4 không ghi điểm. Đề không ghi học kỳ; trường hoc_ky = 1 chỉ để đáp ứng định dạng dữ liệu (chưa có giá trị "không rõ").

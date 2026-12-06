@@ -1,0 +1,27 @@
+---
+bai: [cau-truc-roi-rac/logic/tuong-duong-logic]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-009
+thu_tu: 1
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+Chứng minh rằng hai mệnh đề sau đây là tương đương: $\overline{p \Leftrightarrow q}$ và $p \Leftrightarrow \bar q$.
+
+<LoiGiai>
+
+**Bước 1.** Nhớ: $u \Leftrightarrow v$ đúng khi và chỉ khi $u, v$ cùng chân trị. Lập bảng:
+
+| $p$ | $q$ | $p \Leftrightarrow q$ | $\overline{p \Leftrightarrow q}$ | $\bar q$ | $p \Leftrightarrow \bar q$ |
+|:-:|:-:|:-:|:-:|:-:|:-:|
+| 1 | 1 | 1 | 0 | 0 | 0 |
+| 1 | 0 | 0 | 1 | 1 | 1 |
+| 0 | 1 | 0 | 1 | 0 | 1 |
+| 0 | 0 | 1 | 0 | 1 | 0 |
+
+**Bước 2.** Cột thứ tư và cột thứ sáu trùng nhau ở cả 4 dòng, nên $\overline{p \Leftrightarrow q} \equiv p \Leftrightarrow \bar q$.
+
+**Giải thích bằng lời.** "$p$ và $q$ không cùng chân trị" đúng là "$p$ cùng chân trị với phủ định của $q$". Cả hai đều bằng $p \oplus q$ (tuyển loại trừ).
+
+</LoiGiai>

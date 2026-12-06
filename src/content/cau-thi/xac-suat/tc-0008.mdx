@@ -1,0 +1,26 @@
+---
+bai: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai]
+muc: van-dung-cao
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 8
+nguon_noi_bo: xac-suat-de-ck-2023-2024
+---
+
+b. Giả sử $X$ là biến ngẫu nhiên thỏa mãn $\mathbb P(0 < X < 1) = 1$. Hãy chứng minh rằng $\operatorname{Var} X < \mathbb E X$.
+
+<LoiGiai>
+
+**Bước 1 – các kỳ vọng tồn tại.** Vì $0 < X < 1$ hầu chắc chắn nên $X$ và $X^2$ bị chặn, do đó $\mathbb E X$, $\mathbb E X^2$ hữu hạn.
+
+**Bước 2 – $\mathbb E X^2 < \mathbb E X$.** Đặt $Z = X - X^2 = X(1 - X)$. Trên biến cố $\{0 < X < 1\}$ (xác suất 1) ta có $Z > 0$. Ta chứng minh $\mathbb E Z > 0$. Các biến cố $\{Z > 1/n\}$ tăng dần và hợp của chúng là $\{Z > 0\}$, nên theo tính liên tục của xác suất $\mathbb P(Z > 1/n) \to \mathbb P(Z > 0) = 1$. Chọn $n$ để $\mathbb P(Z > 1/n) > 0$. Vì $Z \ge \tfrac1n \mathbf 1_{\{Z > 1/n\}}$ hầu chắc chắn, theo tính đơn điệu của kỳ vọng
+
+$$\mathbb E Z \ge \frac1n\, \mathbb P(Z > 1/n) > 0 .$$
+
+Vậy $\mathbb E X - \mathbb E X^2 > 0$.
+
+**Bước 3 – kết luận.** $\operatorname{Var} X = \mathbb E X^2 - (\mathbb E X)^2 \le \mathbb E X^2 < \mathbb E X$. Bất đẳng thức thứ nhất dùng $(\mathbb E X)^2 \ge 0$ (thực ra $> 0$ vì $\mathbb E X > 0$).
+
+**Nhận xét.** Bước 2 cần lập luận cẩn thận vì "$Z > 0$ hầu chắc chắn" chỉ trực tiếp cho $\mathbb E Z \ge 0$; dấu bất đẳng thức ngặt đến từ việc $Z$ không thể bằng 0 với xác suất 1.
+
+</LoiGiai>

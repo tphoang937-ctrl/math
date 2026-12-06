@@ -1,0 +1,26 @@
+---
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/phan-phoi-chuan]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-006
+thu_tu: 2
+nguon_noi_bo: xac-suat-de-gk-2024-2025
+---
+
+a. Giả sử thể tích sơn chứa trong thùng sơn nước là một biến ngẫu nhiên có phân phối chuẩn với kỳ vọng là 18 lít và độ lệch chuẩn là 0,2 lít. Tính xác suất một thùng sơn có thể tích sơn lớn hơn 17,8 lít.
+
+<DapSo gia_tri="0.8413" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1 – chuẩn hoá.** $X \sim N(18;\ 0{,}2^2)$. Với $x = 17{,}8$: $z = \dfrac{17{,}8 - 18}{0{,}2} = -1$.
+
+**Bước 2 – tra hàm Laplace.**
+
+$$
+P(X > 17{,}8) = 0{,}5 - \varphi(-1) = 0{,}5 + \varphi(1) = 0{,}5 + 0{,}3413 = 0{,}8413 .
+$$
+
+**Kiểm tra hợp lý.** $17{,}8$ nhỏ hơn trung bình nên xác suất vượt nó phải lớn hơn $0{,}5$: đúng.
+
+</LoiGiai>

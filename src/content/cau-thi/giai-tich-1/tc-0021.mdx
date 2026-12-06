@@ -1,0 +1,22 @@
+---
+bai: [giai-tich-1/gioi-han/gioi-han-co-ban]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-004
+thu_tu: 4
+nguon_noi_bo: giai-tich-1-de-gk-2024-2025
+---
+
+Tìm giới hạn $\displaystyle \lim_{x \to 0} \frac{\arctan x}{x}$.
+
+<LoiGiai>
+
+**Bước 1 (đổi biến).** Đặt $t = \arctan x$. Khi $x \to 0$ thì $t \to 0$ (hàm $\arctan$ liên tục, $\arctan 0 = 0$), $t \ne 0$ khi $x \ne 0$, và $x = \tan t$.
+
+**Bước 2.** $\dfrac{\arctan x}{x} = \dfrac{t}{\tan t} = \dfrac{t}{\sin t}\cdot\cos t$.
+
+**Bước 3.** Vì $\dfrac{\sin t}{t} \to 1$ và $\cos t \to 1$ khi $t \to 0$ nên giới hạn bằng $1\cdot 1 = 1$.
+
+**Kết luận.** $\displaystyle \lim_{x \to 0} \frac{\arctan x}{x} = 1$, tức $\arctan x \sim x$ khi $x \to 0$.
+
+</LoiGiai>

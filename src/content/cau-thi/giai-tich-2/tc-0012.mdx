@@ -1,0 +1,23 @@
+---
+bai: [giai-tich-2/dao-ham-rieng/dao-ham-rieng]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 2
+nguon_noi_bo: giai-tich-2-gk-2024-2025
+---
+Cho hàm số $u(x, y) = \sqrt{x^2 + y^2}$. Chứng minh rằng:
+
+$$
+x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} - u = 0 \quad \text{với mọi } (x, y) \ne (0, 0).
+$$
+
+<LoiGiai>
+
+**Bước 1.** Với $(x, y) \ne (0, 0)$: $u_x = \dfrac{2x}{2\sqrt{x^2 + y^2}} = \dfrac{x}{u}$ và $u_y = \dfrac{y}{u}$.
+
+**Bước 2.** $x u_x + y u_y = \dfrac{x^2 + y^2}{u} = \dfrac{u^2}{u} = u$.
+
+**Kết luận.** $x u_x + y u_y - u = 0$. (Đây là đồng nhất thức Euler cho hàm thuần nhất bậc 1: $u(tx, ty) = t\,u(x, y)$ với $t > 0$.)
+
+</LoiGiai>

@@ -1,0 +1,49 @@
+---
+bai: [cau-truc-roi-rac/logic/tuong-duong-logic]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-002
+thu_tu: 1
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2022-2023-hk1-d1
+---
+
+Cho $p, q$ và $r$ là các mệnh đề.
+
+a. Chứng minh mệnh đề $[p \land (p \to q)] \to q$ là một hằng đúng.
+
+b. Chứng minh tương đương logic $p \to (q \to r) \Leftrightarrow q \to (p \to r)$.
+
+<LoiGiai>
+
+**Câu a.** Biến đổi bằng các luật logic:
+
+$$
+\begin{aligned}
+p \land (p \to q) &\equiv p \land (\neg p \lor q) &&\text{(luật kéo theo)}\\
+&\equiv (p \land \neg p) \lor (p \land q) &&\text{(phân phối)}\\
+&\equiv 0 \lor (p \land q) \equiv p \land q .
+\end{aligned}
+$$
+
+Do đó
+
+$$
+[p \land (p \to q)] \to q \equiv (p \land q) \to q \equiv \neg(p \land q) \lor q \equiv \neg p \lor \neg q \lor q \equiv \neg p \lor 1 \equiv 1 .
+$$
+
+Vậy mệnh đề là hằng đúng. (Đây chính là quy tắc khẳng định – modus ponens.)
+
+**Câu b.** Biến đổi cả hai vế về cùng một dạng:
+
+$$
+p \to (q \to r) \equiv \neg p \lor (\neg q \lor r) \equiv \neg p \lor \neg q \lor r,
+$$
+
+$$
+q \to (p \to r) \equiv \neg q \lor (\neg p \lor r) \equiv \neg q \lor \neg p \lor r .
+$$
+
+Theo luật giao hoán và kết hợp của $\lor$, hai biểu thức bằng nhau, nên $p \to (q \to r) \Leftrightarrow q \to (p \to r)$. Cả hai còn tương đương với $(p \land q) \to r$.
+
+</LoiGiai>

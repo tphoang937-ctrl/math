@@ -1,0 +1,24 @@
+---
+bai: [xac-suat/bien-ngau-nhien-roi-rac/ky-vong-phuong-sai]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 3
+nguon_noi_bo: xac-suat-de-ck-2023-2024
+---
+
+c. Theo thống kê hằng năm: xác suất xảy ra sự cố nghiêm trọng của tàu đánh cá là 0,1%. Số tiền mua bảo hiểm cho một tàu là 1 triệu đồng/năm, công ty bảo hiểm chỉ bồi thường khi tàu gặp sự cố nghiêm trọng và mức bồi thường là 500 triệu đồng/năm. Hãy tính lợi nhuận trung bình của công ty bảo hiểm khi bán bảo hiểm cho một tàu.
+
+<DapSo gia_tri="0.5" />
+
+<LoiGiai>
+
+**Bước 1 – biến ngẫu nhiên.** Gọi $L$ là lợi nhuận (triệu đồng/năm) trên một tàu: $L = 1$ nếu không có sự cố nghiêm trọng (xác suất $0{,}999$), $L = 1 - 500 = -499$ nếu có (xác suất $0{,}001$).
+
+**Bước 2 – kỳ vọng.**
+
+$$\mathbb E L = 1 \cdot 0{,}999 + (-499) \cdot 0{,}001 = 0{,}999 - 0{,}499 = 0{,}5.$$
+
+**Kết luận.** Lợi nhuận trung bình của công ty là 0,5 triệu đồng (500 nghìn đồng) trên mỗi tàu mỗi năm.
+
+</LoiGiai>

@@ -1,0 +1,28 @@
+---
+bai: [co-so-toan/logic/tuong-duong-logic]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 1
+bo_de: bo-004
+thu_tu: 1
+nguon_noi_bo: co-so-toan-de-2023-2024
+---
+
+Cho $p$, $q$ là các mệnh đề. Chứng minh rằng $(p \Rightarrow q) \Rightarrow q \equiv p \vee q$.
+
+<LoiGiai>
+
+$$
+\begin{aligned}
+(p \Rightarrow q) \Rightarrow q &\equiv \overline{p \Rightarrow q} \vee q &&\text{(khử kéo theo ở phép ngoài)}\\
+&\equiv \overline{\overline{p} \vee q} \vee q &&\text{(khử kéo theo ở phép trong)}\\
+&\equiv p\,\overline{q} \vee q &&\text{(De Morgan, phủ định kép)}\\
+&\equiv (p \vee q)(\overline{q} \vee q) &&\text{(phân phối của tuyển đối với hội)}\\
+&\equiv (p \vee q) \cdot 1 &&\text{(bài trung)}\\
+&\equiv p \vee q. &&
+\end{aligned}
+$$
+
+Kiểm tra nhanh bằng giá trị: $p = q = 0$ cho vế trái $(0 \Rightarrow 0) \Rightarrow 0 = 1 \Rightarrow 0 = 0$ và vế phải $0$; ba trường hợp còn lại vế phải bằng $1$, vế trái cũng bằng $1$ (khi $q = 1$ kết luận đúng; khi $p = 1, q = 0$ giả thiết $1 \Rightarrow 0 = 0$).
+
+</LoiGiai>

@@ -1,0 +1,45 @@
+---
+bai: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-001
+thu_tu: 1
+nguon_noi_bo: dai-so-tuyen-tinh-sp-ck-2020-2021
+---
+
+Cho hệ phương trình tuyến tính
+
+$$
+\begin{cases} x_1 - 3x_2 + 2x_3 = 2 \\ 2x_1 - 5x_2 + ax_3 = 3 \\ -x_1 + 2x_2 - 2x_3 = b \end{cases} \qquad (1)
+$$
+
+a) Giải hệ (1) khi $a = 4$ và $b = -1$;
+
+*(Điểm 2 ghi trên đề là của cả câu 2, gồm ý a và ý b.)*
+
+<LoiGiai>
+
+**Bước 1.** Với $a = 4$, $b = -1$:
+
+$$
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & 2 \\ 2 & -5 & 4 & 3 \\ -1 & 2 & -2 & -1 \end{array}\right)
+\xrightarrow[h_3 \to h_3 + h_1]{h_2 \to h_2 - 2h_1}
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & 2 \\ 0 & 1 & 0 & -1 \\ 0 & -1 & 0 & 1 \end{array}\right)
+\xrightarrow{h_3 \to h_3 + h_2}
+\left(\begin{array}{ccc|c} 1 & -3 & 2 & 2 \\ 0 & 1 & 0 & -1 \\ 0 & 0 & 0 & 0 \end{array}\right).
+$$
+
+**Bước 2.** $r(A) = r(\bar A) = 2 < 3$: vô số nghiệm. Cột 3 không có trụ nên $x_3$ là ẩn tự do, đặt $x_3 = t$.
+
+**Bước 3 (thế ngược).** Hàng 2: $x_2 = -1$. Hàng 1: $x_1 = 2 + 3x_2 - 2t = 2 - 3 - 2t = -1 - 2t$.
+
+**Kết luận.**
+
+$$
+\begin{cases} x_1 = -1 - 2t \\ x_2 = -1 \\ x_3 = t \end{cases} \qquad (t \in \mathbb{R}).
+$$
+
+**Kiểm tra** phương trình 3: $-(-1 - 2t) + 2(-1) - 2t = 1 + 2t - 2 - 2t = -1 = b$. Đúng.
+
+</LoiGiai>

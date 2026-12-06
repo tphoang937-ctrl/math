@@ -1,0 +1,33 @@
+---
+bai: [giai-tich-2/dao-ham-rieng/dao-ham-ham-hop]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-005
+thu_tu: 3
+nguon_noi_bo: giai-tich-2-gk-2024-2025
+---
+Cho $f : \mathbb R \to \mathbb R$ là hàm số khả vi và hàm số $u = xy + x f\!\left(\dfrac{y}{x}\right)$. Chứng minh rằng:
+
+$$
+x\frac{\partial u}{\partial x} + y\frac{\partial u}{\partial y} = xy + u \quad \text{với mọi } x \ne 0.
+$$
+
+<LoiGiai>
+
+**Bước 1. Đặt $t = \dfrac{y}{x}$** thì $t_x = -\dfrac{y}{x^2}$, $t_y = \dfrac1x$. Theo quy tắc đạo hàm hàm hợp, $\dfrac{\partial}{\partial x} f(t) = f'(t)\,t_x$.
+
+**Bước 2. Đạo hàm riêng.**
+
+$$
+u_x = y + f(t) + x f'(t)\left(-\frac{y}{x^2}\right) = y + f(t) - \frac{y}{x} f'(t), \qquad u_y = x + x f'(t)\cdot\frac1x = x + f'(t) .
+$$
+
+**Bước 3. Thay vào vế trái.**
+
+$$
+x u_x + y u_y = xy + x f(t) - y f'(t) + xy + y f'(t) = 2xy + x f(t) .
+$$
+
+**Bước 4.** Mà $xy + u = xy + xy + x f(t) = 2xy + x f(t)$. Hai vế bằng nhau, điều phải chứng minh.
+
+</LoiGiai>

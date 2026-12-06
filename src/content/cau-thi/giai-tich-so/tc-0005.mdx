@@ -1,0 +1,48 @@
+---
+bai: [giai-tich-so/giai-phuong-trinh/lap-don]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 1.5
+bo_de: bo-004
+thu_tu: 2
+nguon_noi_bo: giai-tich-so-hcmute-tud-ck-2019-2020-hk1
+---
+
+Giải gần đúng phương trình $\ln x + x = 0$ trên khoảng tách nghiệm $[0{,}5; 1]$ bằng phương pháp lặp đơn với sai số không
+vượt quá $10^{-3}$.
+
+<LoiGiai>
+
+**Bước 1. Hàm lặp.** $\ln x + x = 0 \iff \ln x = -x \iff x = e^{-x} = \varphi(x)$. (Không dùng $\varphi(x) = -\ln x$ vì
+$|\varphi'(x)| = 1/x > 1$ trên khoảng.)
+
+**Bước 2. Điều kiện co.** $|\varphi'(x)| = e^{-x} \le e^{-0{,}5} = q \approx 0{,}60653 < 1$ trên $[0{,}5; 1]$. Lưu ý $\varphi(1) = e^{-1} \approx 0{,}368$
+nằm ngoài $[0{,}5; 1]$, nên để đúng giả thiết "$\varphi$ biến đoạn vào chính nó" ta làm trên đoạn con $[0{,}5; 0{,}65]$ (vẫn chứa nghiệm vì
+$f(0{,}5) = -0{,}193 < 0 < f(0{,}65) = 0{,}219$, với $f(x) = \ln x + x$): $\varphi$ giảm và
+$\varphi([0{,}5; 0{,}65]) = [e^{-0{,}65}; e^{-0{,}5}] = [0{,}522; 0{,}607] \subset [0{,}5; 0{,}65]$. Hệ số co vẫn là $q = e^{-0{,}5}$.
+
+**Bước 3. Số bước theo đánh giá tiên nghiệm.** $x_0 = 0{,}5$, $x_1 = e^{-0{,}5} = 0{,}606531$, $|x_1 - x_0| = 0{,}106531$. Cần
+$\dfrac{q^n}{1 - q}\,0{,}106531 \le 10^{-3} \iff q^n \le 0{,}003690 \iff n \ge \dfrac{\ln 0{,}003690}{-0{,}5} \approx 11{,}2$. Chọn $n = 12$.
+
+**Bước 4. Bảng lặp** (cột cuối: đánh giá hậu nghiệm $\frac{q}{1-q}|x_n - x_{n-1}| \approx 1{,}5415\,|x_n - x_{n-1}|$):
+
+| $n$ | $x_n$ | hậu nghiệm |
+|---|---|---|
+| 0 | 0,5 | |
+| 1 | 0,606531 | 0,1642 |
+| 2 | 0,545239 | 0,0945 |
+| 3 | 0,579703 | 0,0531 |
+| 4 | 0,560065 | 0,0303 |
+| 5 | 0,571172 | 0,0171 |
+| 6 | 0,564863 | 0,0097 |
+| 7 | 0,568438 | 0,0055 |
+| 8 | 0,566409 | 0,0031 |
+| 9 | 0,567560 | 0,0018 |
+| 10 | 0,566907 | 0,0010 |
+| 11 | 0,567277 | 0,00057 |
+| 12 | 0,567067 | 0,00032 |
+
+**Kết luận.** $x^* \approx x_{12} = 0{,}567067$ với sai số không quá $10^{-3}$. Đánh giá hậu nghiệm đã cho phép dừng ở $n = 11$
+($0{,}00057 \le 10^{-3}$). Nghiệm đúng $0{,}5671433$, sai số thật của $x_{12}$ là $7{,}6 \cdot 10^{-5}$.
+
+</LoiGiai>

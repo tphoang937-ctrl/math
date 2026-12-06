@@ -1,0 +1,30 @@
+---
+bai: [xac-suat/bien-ngau-nhien-lien-tuc/ham-mat-do]
+muc: nhan-biet
+loai_loi_giai: tu-soan
+bo_de: bo-001
+thu_tu: 4
+nguon_noi_bo: xac-suat-de-ck-2023-2024
+---
+
+Vào một dịp lễ, thời gian chờ tới lượt thanh toán tiền (đơn vị: phút) của khách hàng ở một siêu thị là một biến ngẫu nhiên liên tục có hàm mật độ xác suất như sau
+
+$$
+f(x) = \begin{cases} kx & \text{nếu } x \in [0; 10]; \\ 0 & \text{nếu } x \notin [0; 10]. \end{cases}
+$$
+
+a. Xác định hằng số $k$.
+
+<DapSo gia_tri="1/50" />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện $f \ge 0$ cho $k \ge 0$; điều kiện $\int_{-\infty}^{+\infty} f = 1$ cho
+
+$$
+\int_0^{10} kx\, dx = k \cdot \frac{10^2}{2} = 50k = 1 .
+$$
+
+**Bước 2.** $k = \dfrac{1}{50} = 0{,}02$.
+
+</LoiGiai>

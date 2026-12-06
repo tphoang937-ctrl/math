@@ -1,0 +1,37 @@
+---
+bai: [co-so-toan/logic/quy-nap]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-002
+thu_tu: 2
+nguon_noi_bo: co-so-toan-de-2016-2017
+---
+
+Chứng minh bằng quy nạp toán học:
+$$1 \cdot 2 \cdot 3 + 2 \cdot 3 \cdot 4 + \dots + n(n + 1)(n + 2) = \frac{n(n + 1)(n + 2)(n + 3)}{4}, \quad \forall n \in \mathbb N^*.$$
+
+<LoiGiai>
+
+Gọi $P(n)$ là đẳng thức cần chứng minh, $S_n = \sum_{k=1}^{n} k(k+1)(k+2)$.
+
+**Bước 1 (cơ sở, $n = 1$).** Vế trái $S_1 = 1 \cdot 2 \cdot 3 = 6$; vế phải $\dfrac{1 \cdot 2 \cdot 3 \cdot 4}{4} = 6$. Vậy $P(1)$ đúng.
+
+**Bước 2 (giả thiết quy nạp).** Giả sử $P(k)$ đúng với một $k \in \mathbb N^*$ nào đó:
+$$S_k = \frac{k(k+1)(k+2)(k+3)}{4}.$$
+
+**Bước 3 (chứng minh $P(k+1)$).** Ta cần chứng minh $S_{k+1} = \dfrac{(k+1)(k+2)(k+3)(k+4)}{4}$. Thật vậy,
+$$
+\begin{aligned}
+S_{k+1} &= S_k + (k+1)(k+2)(k+3) \\
+&= \frac{k(k+1)(k+2)(k+3)}{4} + (k+1)(k+2)(k+3) &&\text{(giả thiết quy nạp)}\\
+&= (k+1)(k+2)(k+3)\left(\frac{k}{4} + 1\right) \\
+&= \frac{(k+1)(k+2)(k+3)(k+4)}{4}.
+\end{aligned}
+$$
+Vậy $P(k+1)$ đúng.
+
+**Bước 4 (kết luận).** Theo nguyên lí quy nạp toán học, $P(n)$ đúng với mọi $n \in \mathbb N^*$.
+
+Kiểm tra thêm với $n = 2$: $6 + 24 = 30$ và $\dfrac{2 \cdot 3 \cdot 4 \cdot 5}{4} = 30$.
+
+</LoiGiai>
