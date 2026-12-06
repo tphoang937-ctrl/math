@@ -1,0 +1,494 @@
+---
+mo_ta: Chuỗi số dương hội tụ khi và chỉ khi tổng riêng bị chặn. Tiêu chuẩn tích phân và chuỗi Riemann Σ 1/nᵖ, tiêu chuẩn so sánh, so sánh giới hạn, tiêu chuẩn tỉ số d'Alembert và tiêu chuẩn căn Cauchy, ước lượng phần dư.
+thoi_luong: 120
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 3, §2 Chuỗi số dương, mục 2.1–2.2 (tr. 91–97)"
+cap_nhat: 2026-12-06
+---
+
+import TieuChuanTichPhan from '../../../../components/tuong-tac/giai-tich-1/TieuChuanTichPhan.astro';
+import TiSoCanSo from '../../../../components/tuong-tac/giai-tich-1/TiSoCanSo.astro';
+
+## Trực giác
+
+Khi mọi số hạng đều không âm, tổng riêng $S_n$ chỉ có thể **tăng**. Một dãy tăng chỉ có hai số phận: bị chặn trên thì hội tụ, không bị chặn thì tiến ra $+\infty$. Không có chuyện dao động. Vì vậy câu hỏi "chuỗi dương có hội tụ không" trở thành câu hỏi "tổng có bị chặn không", và cách trả lời tự nhiên là **so sánh** với một chuỗi đã biết.
+
+Các tiêu chuẩn trong bài đều đo một thứ: **$a_n$ tiến về $0$ nhanh cỡ nào**.
+
+- Nhanh như cấp số nhân ($a_n \approx q^n$, $q < 1$): tiêu chuẩn tỉ số và tiêu chuẩn căn phát hiện ngay.
+- Chậm như luỹ thừa ($a_n \approx 1/n^p$): ranh giới nằm ở $p = 1$, giống hệt tích phân $\int_1^{+\infty}dx/x^p$ (<LienKetBai id="giai-tich-1/tich-phan/tich-phan-suy-rong" />). Ở đây tỉ số và căn đều tiến về $1$ và "mù", phải dùng so sánh hoặc tích phân.
+
+Liên hệ với dữ liệu: điều kiện để một phân phối rời rạc trên $\{1, 2, \dots\}$ có kỳ vọng hữu hạn là $\sum n\,p_n$ hội tụ. Phân phối $p_n \propto 1/n^2$ là phân phối hợp lệ nhưng **không** có kỳ vọng, vì $\sum n\cdot\frac{1}{n^2} = \sum\frac1n$ phân kỳ.
+
+## Minh hoạ tương tác
+
+**Tiêu chuẩn tích phân.** Mỗi hình chữ nhật rộng $1$, cao $\frac{1}{n^p}$, nên có diện tích đúng bằng số hạng $a_n$. Kéo "Số mũ p" qua lại quanh $1$: các hình chữ nhật đặt trên $[n; n + 1]$ phủ lên đồ thị (tổng $\ge$ tích phân), bật "Dịch sang trái" thì chúng nằm dưới đồ thị (tổng $\le 1 +$ tích phân). Phần đọc số cho thấy $S_N$ luôn bị kẹp giữa hai tích phân.
+
+<TieuChuanTichPhan />
+
+**Tỉ số và căn.** Chọn chuỗi và kéo "Chỉ số n": chấm đậm là $a_{n+1}/a_n$, chấm nhạt là $\sqrt[n]{a_n}$, đường nét đứt màu xanh là giới hạn $L$, đường đỏ là mức $1$. Hai mẫu $\sum 1/n^2$ (hội tụ) và $\sum 1/n$ (phân kỳ) có hình gần như giống hệt nhau: $L = 1$ không cho thông tin.
+
+<TiSoCanSo preset="n2-20n" />
+
+## Định nghĩa
+
+Trong bài này, **chuỗi dương** là chuỗi $\sum a_n$ với $a_n \ge 0$ mọi $n$ (hoặc mọi $n$ đủ lớn, vì bỏ hữu hạn số hạng không đổi tính hội tụ).
+
+### Tiêu chí bị chặn
+
+<DinhLy tieu_de="chuỗi dương hội tụ khi và chỉ khi tổng riêng bị chặn">
+
+Chuỗi dương $\sum a_n$ hội tụ khi và chỉ khi tồn tại $M$ sao cho $S_n \le M$ với mọi $n$. Nếu không, $S_n \to +\infty$ và ta viết $\sum a_n = +\infty$.
+
+</DinhLy>
+
+**Chứng minh.** $S_{n+1} - S_n = a_{n+1} \ge 0$ nên $(S_n)$ tăng. Dãy tăng hội tụ khi và chỉ khi bị chặn trên, và nếu không bị chặn thì tiến ra $+\infty$ (định lý dãy đơn điệu). $\square$
+
+### Tiêu chuẩn tích phân và chuỗi Riemann
+
+<DinhLy tieu_de="tiêu chuẩn tích phân">
+
+Cho $f$ liên tục, dương và **giảm** trên $[1; +\infty)$, $a_n = f(n)$. Khi đó
+
+$$
+\int_1^{N+1}f(x)\,dx \le S_N \le a_1 + \int_1^N f(x)\,dx ,
+$$
+
+nên $\sum a_n$ và $\int_1^{+\infty}f(x)\,dx$ cùng hội tụ hoặc cùng phân kỳ.
+
+</DinhLy>
+
+**Chứng minh.** Với $k \le x \le k + 1$, vì $f$ giảm: $f(k + 1) \le f(x) \le f(k)$. Lấy tích phân trên $[k; k + 1]$ (độ dài $1$):
+
+$$
+a_{k+1} \le \int_k^{k+1}f(x)\,dx \le a_k .
+$$
+
+Cộng vế phải với $k = 1, \dots, N$: $\int_1^{N+1}f \le S_N$. Cộng vế trái với $k = 1, \dots, N - 1$: $S_N - a_1 \le \int_1^N f$. Nếu tích phân suy rộng hội tụ, $S_N \le a_1 + \int_1^{+\infty}f$ bị chặn, nên chuỗi hội tụ. Nếu tích phân phân kỳ thì $\int_1^{N+1}f \to +\infty$, kéo $S_N \to +\infty$. $\square$
+
+Áp dụng cho $f(x) = x^{-p}$ (với $p \le 0$ số hạng không về $0$, phân kỳ ngay):
+
+<HeQua tieu_de="chuỗi Riemann">
+
+$$
+\sum_{n=1}^{\infty}\frac{1}{n^p}\ \text{ hội tụ} \iff p > 1 .
+$$
+
+</HeQua>
+
+Cũng từ bất đẳng thức trên (áp dụng cho khúc đuôi) ta có **ước lượng phần dư**:
+
+$$
+\int_{N+1}^{+\infty}f(x)\,dx \le r_N = \sum_{n=N+1}^{\infty}a_n \le \int_N^{+\infty}f(x)\,dx .
+$$
+
+### Tiêu chuẩn so sánh
+
+<DinhLy tieu_de="tiêu chuẩn so sánh">
+
+Giả sử $0 \le a_n \le b_n$ với mọi $n$ đủ lớn.
+
+1. Nếu $\sum b_n$ hội tụ thì $\sum a_n$ hội tụ.
+2. Nếu $\sum a_n$ phân kỳ thì $\sum b_n$ phân kỳ.
+
+</DinhLy>
+
+**Chứng minh.** (1) Tổng riêng của $\sum a_n$ không vượt tổng riêng của $\sum b_n$, mà tổng riêng đó bị chặn bởi $\sum b_n$. Theo tiêu chí bị chặn, $\sum a_n$ hội tụ. (2) là phản đảo của (1). $\square$
+
+<DinhLy tieu_de="tiêu chuẩn so sánh giới hạn">
+
+Cho $a_n \ge 0$, $b_n > 0$ và $\displaystyle\lim_{n\to\infty}\frac{a_n}{b_n} = k$.
+
+1. Nếu $0 < k < +\infty$ thì $\sum a_n$ và $\sum b_n$ cùng hội tụ hoặc cùng phân kỳ.
+2. Nếu $k = 0$ và $\sum b_n$ hội tụ thì $\sum a_n$ hội tụ.
+3. Nếu $k = +\infty$ và $\sum b_n$ phân kỳ thì $\sum a_n$ phân kỳ.
+
+</DinhLy>
+
+**Chứng minh.** (1) Với $\varepsilon = \frac k2$, tồn tại $n_0$ để $\frac k2 < \frac{a_n}{b_n} < \frac{3k}{2}$ khi $n \ge n_0$, tức $\frac k2 b_n < a_n < \frac{3k}{2}b_n$. Áp dụng tiêu chuẩn so sánh theo hai chiều. (2) Với $n$ đủ lớn $a_n \le b_n$. (3) Với $n$ đủ lớn $a_n \ge b_n$. $\square$
+
+Cách dùng thực tế: tìm **bậc** của $a_n$ khi $n \to \infty$ (giữ số hạng trội ở tử và mẫu, dùng tương đương $\sin\frac1n \sim \frac1n$, $1 - \cos\frac1n \sim \frac{1}{2n^2}$, $\ln(1 + \frac1n) \sim \frac1n$, …), rồi so với $\frac{1}{n^p}$.
+
+### Tiêu chuẩn tỉ số và tiêu chuẩn căn
+
+<DinhLy tieu_de="tiêu chuẩn tỉ số (d'Alembert)">
+
+Cho $a_n > 0$ và $\displaystyle\lim_{n\to\infty}\frac{a_{n+1}}{a_n} = L$ (có thể $L = +\infty$).
+
+- $L < 1$: chuỗi hội tụ.
+- $L > 1$: chuỗi phân kỳ.
+- $L = 1$: **không kết luận được**.
+
+</DinhLy>
+
+**Chứng minh.** $L < 1$: chọn $q$ với $L < q < 1$. Có $n_0$ để $a_{n+1} \le q\,a_n$ khi $n \ge n_0$, nên quy nạp $a_n \le a_{n_0}q^{n - n_0}$. Chuỗi hình học $\sum a_{n_0}q^{n - n_0}$ hội tụ, theo tiêu chuẩn so sánh $\sum a_n$ hội tụ. $L > 1$: có $n_0$ để $a_{n+1} \ge a_n$ khi $n \ge n_0$, nên $a_n \ge a_{n_0} > 0$, số hạng không về $0$: phân kỳ. $L = 1$: $\sum\frac1n$ và $\sum\frac{1}{n^2}$ đều có $L = 1$, một chuỗi phân kỳ, một chuỗi hội tụ. $\square$
+
+<DinhLy tieu_de="tiêu chuẩn căn (Cauchy)">
+
+Cho $a_n \ge 0$ và $\displaystyle\lim_{n\to\infty}\sqrt[n]{a_n} = L$. Khi đó $L < 1$: hội tụ; $L > 1$: phân kỳ; $L = 1$: không kết luận được.
+
+</DinhLy>
+
+**Chứng minh.** $L < 1$: chọn $L < q < 1$, với $n$ đủ lớn $\sqrt[n]{a_n} \le q$, tức $a_n \le q^n$; so sánh với chuỗi hình học. $L > 1$: với $n$ đủ lớn $\sqrt[n]{a_n} \ge 1$, tức $a_n \ge 1$, số hạng không về $0$. $\square$
+
+<LuuY tieu_de="chọn tiêu chuẩn nào">
+
+- Có **giai thừa**, hoặc tích kiểu $1\cdot 3\cdot 5\cdots$: dùng tỉ số (giai thừa rút gọn đẹp trong $a_{n+1}/a_n$).
+- Cả số hạng là **luỹ thừa bậc $n$** như $\left(\frac{n}{2n + 1}\right)^n$: dùng căn. Cần nhớ $\sqrt[n]{n} \to 1$, $\sqrt[n]{n^k} \to 1$.
+- **Phân thức** của $n$, căn, logarit, hàm lượng giác của $\frac1n$: tỉ số và căn cho $L = 1$, dùng so sánh giới hạn với $\frac{1}{n^p}$ hoặc tích phân.
+- Nếu tồn tại $\lim\frac{a_{n+1}}{a_n} = L$ thì cũng có $\lim\sqrt[n]{a_n} = L$; căn mạnh hơn, nhưng tỉ số thường dễ tính hơn.
+
+</LuuY>
+
+## Ví dụ
+
+<ViDu tieu_de="tiêu chuẩn tích phân với logarit">
+
+Xét $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n\ln^2 n}$.
+
+**Lời giải.** $f(x) = \dfrac{1}{x\ln^2 x}$ liên tục, dương, giảm trên $[2; +\infty)$ (mẫu tăng). Đặt $u = \ln x$:
+
+$$
+\int_2^{+\infty}\frac{dx}{x\ln^2 x} = \int_{\ln 2}^{+\infty}\frac{du}{u^2} = \frac{1}{\ln 2} .
+$$
+
+Tích phân hội tụ nên chuỗi hội tụ. Cùng cách đó, $\sum\frac{1}{n\ln n}$ phân kỳ vì $\int\frac{du}{u} = \ln u \to +\infty$: logarit làm chậm đi một chút, nhưng không đủ bù cho số mũ $p = 1$.
+
+</ViDu>
+
+<ViDu tieu_de="so sánh giới hạn: tìm bậc của số hạng">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\frac{n + 1}{n^3 + 2}$ và $\displaystyle\sum_{n=1}^{\infty}\sin\frac1n$.
+
+**Lời giải.** (a) Giữ số hạng trội: $a_n \approx \frac{n}{n^3} = \frac{1}{n^2}$. Với $b_n = \frac{1}{n^2}$: $\dfrac{a_n}{b_n} = \dfrac{n^3 + n^2}{n^3 + 2} \to 1 \in (0; +\infty)$. Vì $\sum\frac{1}{n^2}$ hội tụ nên chuỗi (a) hội tụ.
+
+(b) $\sin\frac1n > 0$ với $n \ge 1$ và $\dfrac{\sin(1/n)}{1/n} \to 1$. Vì $\sum\frac1n$ phân kỳ nên chuỗi (b) phân kỳ, dù $\sin\frac1n \to 0$.
+
+</ViDu>
+
+<ViDu tieu_de="tỉ số với giai thừa">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\frac{n!}{n^n}$.
+
+**Lời giải.**
+
+$$
+\frac{a_{n+1}}{a_n} = \frac{(n + 1)!}{(n + 1)^{n+1}}\cdot\frac{n^n}{n!} = \frac{(n + 1)\,n^n}{(n + 1)^{n+1}} = \left(\frac{n}{n + 1}\right)^n = \frac{1}{\left(1 + \frac1n\right)^n} \to \frac1e .
+$$
+
+$L = \frac1e < 1$ nên chuỗi hội tụ. (Trên minh hoạ, chọn mẫu $\sum n!/n^n$ để thấy tỉ số tiến về $0{,}3679$.)
+
+</ViDu>
+
+<ViDu tieu_de="tiêu chuẩn căn với luỹ thừa bậc n">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\left(\frac{n}{2n + 1}\right)^n$.
+
+**Lời giải.** $\sqrt[n]{a_n} = \dfrac{n}{2n + 1} \to \dfrac12 < 1$, nên chuỗi hội tụ. Dùng tỉ số ở đây sẽ rất cồng kềnh.
+
+</ViDu>
+
+<ViDu tieu_de="tính gần đúng tổng bằng phần dư tích phân">
+
+Ước lượng $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2}$ bằng $10$ số hạng đầu.
+
+**Lời giải.** $S_{10} \approx 1{,}54977$. Với $f(x) = \frac{1}{x^2}$: $\int_N^{+\infty}\frac{dx}{x^2} = \frac1N$, nên
+
+$$
+S_{10} + \frac{1}{11} \le S \le S_{10} + \frac{1}{10}, \qquad\text{tức}\quad 1{,}64068 \le S \le 1{,}64977 .
+$$
+
+Giá trị đúng $\frac{\pi^2}{6} \approx 1{,}64493$ nằm trong khoảng đó. Lấy trung điểm $1{,}6452$ đã đúng tới $3$ chữ số, trong khi riêng $S_{10}$ sai tới $0{,}095$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Chuỗi nào hội tụ?
+
+<TracNghiem lua_chon={["Σ 1/√n", "Σ 1/n", "Σ 1/(n√n)", "Σ 1/n^0,99"]} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Cả bốn là chuỗi Riemann $\sum\frac{1}{n^p}$ với $p$ lần lượt bằng $\frac12$, $1$, $\frac32$, $0{,}99$.
+
+**Bước 2.** Chuỗi Riemann hội tụ khi và chỉ khi $p > 1$; chỉ có $n\sqrt n = n^{3/2}$ thoả. Đáp án: $\sum\frac{1}{n\sqrt n}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{n}{2^n}$, tính $L = \lim\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n}$ và kết luận.
+
+<DapSo gia_tri="1/2" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{a_{n+1}}{a_n} = \dfrac{n + 1}{2^{n+1}}\cdot\dfrac{2^n}{n} = \dfrac{n + 1}{2n} \to \dfrac12$.
+
+**Bước 2.** $L = \frac12 < 1$, chuỗi hội tụ theo tiêu chuẩn tỉ số (tổng của nó bằng $2$, xem bài Chuỗi số).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^2 + 1}$ hội tụ hay phân kỳ?
+
+<TracNghiem lua_chon={["Hội tụ", "Phân kỳ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $0 < \dfrac{1}{n^2 + 1} < \dfrac{1}{n^2}$ với mọi $n \ge 1$.
+
+**Bước 2.** $\sum\frac{1}{n^2}$ hội tụ (chuỗi Riemann $p = 2$), theo tiêu chuẩn so sánh chuỗi đã cho **hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{n + 1}{n^2 + 5}$ hội tụ hay phân kỳ?
+
+<TracNghiem lua_chon={["Hội tụ", "Phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (bậc).** $a_n \approx \frac{n}{n^2} = \frac1n$. Chọn $b_n = \frac1n$.
+
+**Bước 2 (so sánh giới hạn).** $\dfrac{a_n}{b_n} = \dfrac{n^2 + n}{n^2 + 5} \to 1 \in (0; +\infty)$.
+
+**Bước 3.** $\sum\frac1n$ phân kỳ nên chuỗi đã cho **phân kỳ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Với chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{2^n}{n!}$, tính $L = \lim\dfrac{a_{n+1}}{a_n}$ và kết luận.
+
+<DapSo gia_tri="0" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{a_{n+1}}{a_n} = \dfrac{2^{n+1}}{(n + 1)!}\cdot\dfrac{n!}{2^n} = \dfrac{2}{n + 1} \to 0$.
+
+**Bước 2.** $L = 0 < 1$, chuỗi hội tụ. (Ở bài Chuỗi luỹ thừa sẽ thấy tổng của nó là $e^2 - 1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Với chuỗi $\displaystyle\sum_{n=1}^{\infty}\left(\frac{n}{3n - 1}\right)^{2n}$, tính $L = \lim\sqrt[n]{a_n}$ và kết luận.
+
+<DapSo gia_tri="1/9" />
+
+<LoiGiai>
+
+**Bước 1.** $\sqrt[n]{a_n} = \left(\dfrac{n}{3n - 1}\right)^2 \to \left(\dfrac13\right)^2 = \dfrac19$.
+
+**Bước 2.** $L = \frac19 < 1$, chuỗi hội tụ theo tiêu chuẩn căn.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tìm mọi $p > 0$ để $\displaystyle\sum_{n=2}^{\infty}\frac{1}{n(\ln n)^p}$ hội tụ.
+
+<LoiGiai>
+
+**Bước 1 (điều kiện).** $f(x) = \dfrac{1}{x(\ln x)^p}$ liên tục, dương và giảm trên $[2; +\infty)$ khi $p > 0$ (cả $x$ lẫn $(\ln x)^p$ đều tăng). Dùng được tiêu chuẩn tích phân (bắt đầu từ $2$ thay cho $1$ không ảnh hưởng).
+
+**Bước 2 (đổi biến).** $u = \ln x$, $du = \frac{dx}{x}$:
+
+$$
+\int_2^{+\infty}\frac{dx}{x(\ln x)^p} = \int_{\ln 2}^{+\infty}\frac{du}{u^p} .
+$$
+
+**Bước 3.** Tích phân mẫu loại 1 này hội tụ khi và chỉ khi $p > 1$.
+
+**Kết luận.** Chuỗi hội tụ khi và chỉ khi $p > 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Xét sự hội tụ của $\displaystyle\sum_{n=1}^{\infty}\left(1 - \cos\frac1n\right)$.
+
+<TracNghiem lua_chon={["Hội tụ", "Phân kỳ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1 (dấu).** $1 - \cos\frac1n \ge 0$: chuỗi dương.
+
+**Bước 2 (tương đương).** $1 - \cos t = 2\sin^2\frac t2 \sim \frac{t^2}{2}$ khi $t \to 0$, nên với $b_n = \frac{1}{n^2}$:
+
+$$
+\frac{1 - \cos(1/n)}{1/n^2} \to \frac12 \in (0; +\infty) .
+$$
+
+**Bước 3.** $\sum\frac{1}{n^2}$ hội tụ nên chuỗi đã cho **hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Với chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{(n!)^2}{(2n)!}$, tính $L = \lim\dfrac{a_{n+1}}{a_n}$ và kết luận.
+
+<DapSo gia_tri="1/4" />
+
+<LoiGiai>
+
+**Bước 1 (rút gọn tỉ số).** $(2n + 2)! = (2n + 2)(2n + 1)\cdot(2n)!$ và $((n + 1)!)^2 = (n + 1)^2(n!)^2$, nên
+
+$$
+\frac{a_{n+1}}{a_n} = \frac{(n + 1)^2}{(2n + 1)(2n + 2)} = \frac{n + 1}{2(2n + 1)} .
+$$
+
+**Bước 2.** Giới hạn bằng $\frac{1}{4}$. $L = \frac14 < 1$, chuỗi hội tụ.
+
+**Kiểm tra bằng số.** $a_1 = \frac12$, $a_2 = \frac{4}{24} = \frac16$, tỉ số $\frac13$, khớp công thức $\frac{2}{2\cdot 3}$ với $n = 1$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Muốn tính $\sum_{n=1}^{\infty}\frac{1}{n^3}$ bằng tổng riêng $S_N$ với phần dư $r_N < 0{,}005$. Dùng cận $r_N \le \int_N^{+\infty}\frac{dx}{x^3}$, tìm $N$ nhỏ nhất bảo đảm điều đó.
+
+<DapSo gia_tri="11" />
+
+<LoiGiai>
+
+**Bước 1 (điều kiện tiêu chuẩn tích phân).** $f(x) = x^{-3}$ liên tục, dương, giảm trên $[1; +\infty)$, nên $r_N \le \int_N^{+\infty}f$.
+
+**Bước 2 (tính cận).** $\displaystyle\int_N^{+\infty}\frac{dx}{x^3} = \left[-\frac{1}{2x^2}\right]_N^{+\infty} = \frac{1}{2N^2}$.
+
+**Bước 3 (giải bất phương trình).** $\frac{1}{2N^2} < 0{,}005 \iff N^2 > 100 \iff N > 10$. $N$ nhỏ nhất là $11$.
+
+**Kiểm tra bằng số.** $S_{11} \approx 1{,}19828$, còn $\sum\frac{1}{n^3} \approx 1{,}20206$: phần dư thật $\approx 0{,}0038 < 0{,}005$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Với chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{n^n}{n!\,3^n}$, tính $L = \lim\dfrac{a_{n+1}}{a_n}$ và kết luận.
+
+<DapSo gia_tri="e/3" />
+
+<LoiGiai>
+
+**Bước 1.**
+
+$$
+\frac{a_{n+1}}{a_n} = \frac{(n + 1)^{n+1}}{(n + 1)!\,3^{n+1}}\cdot\frac{n!\,3^n}{n^n} = \frac{(n + 1)^{n+1}}{(n + 1)\,3\,n^n} = \frac13\left(\frac{n + 1}{n}\right)^n = \frac13\left(1 + \frac1n\right)^n .
+$$
+
+**Bước 2.** $\left(1 + \frac1n\right)^n \to e$, nên $L = \frac e3 \approx 0{,}906 < 1$: chuỗi **hội tụ**.
+
+**Ghi chú.** Thay $3$ bằng $2$ thì $L = \frac e2 > 1$: phân kỳ. Ranh giới đúng ở $e$, nghĩa là $n^n/n!$ tăng gần như $e^n$ (công thức Stirling).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+Cho $a_n \ge 0$ và $\sum a_n$ hội tụ. Chứng minh rằng $\sum a_n^2$ và $\sum\dfrac{\sqrt{a_n}}{n}$ cũng hội tụ.
+
+<LoiGiai>
+
+**Bước 1 ($\sum a_n^2$).** Vì $\sum a_n$ hội tụ nên $a_n \to 0$, do đó có $n_0$ để $0 \le a_n \le 1$ khi $n \ge n_0$. Khi đó $a_n^2 \le a_n$. Theo tiêu chuẩn so sánh, $\sum a_n^2$ hội tụ.
+
+**Bước 2 ($\sum\sqrt{a_n}/n$).** Bất đẳng thức Cô-si cho hai số không âm $a_n$ và $\frac{1}{n^2}$:
+
+$$
+\frac{\sqrt{a_n}}{n} = \sqrt{a_n\cdot\frac{1}{n^2}} \le \frac12\left(a_n + \frac{1}{n^2}\right) .
+$$
+
+**Bước 3.** $\sum\left(a_n + \frac{1}{n^2}\right)$ hội tụ (tổng của hai chuỗi hội tụ), theo tiêu chuẩn so sánh $\sum\frac{\sqrt{a_n}}{n}$ hội tụ.
+
+**Ghi chú.** Chiều ngược lại sai: $\sum\frac{1}{n^2}$ hội tụ nhưng $\sum\sqrt{1/n^2} = \sum\frac1n$ phân kỳ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{1}{n^{1 + 1/n}}$ hội tụ hay phân kỳ? (Số mũ luôn lớn hơn $1$.)
+
+<TracNghiem lua_chon={["Hội tụ vì số mũ 1 + 1/n > 1", "Phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (không phải chuỗi Riemann).** Tiêu chuẩn Riemann cần số mũ $p$ **cố định** $> 1$. Ở đây số mũ $1 + \frac1n$ tiến về $1$, nên không áp dụng được.
+
+**Bước 2 (so sánh giới hạn với $\frac1n$).**
+
+$$
+\frac{a_n}{1/n} = \frac{n}{n^{1 + 1/n}} = \frac{1}{n^{1/n}} = \frac{1}{\sqrt[n]{n}} \to 1 ,
+$$
+
+vì $\sqrt[n]{n} = e^{\ln n/n} \to e^0 = 1$.
+
+**Bước 3.** $\sum\frac1n$ phân kỳ nên chuỗi đã cho **phân kỳ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="kết luận khi L = 1">
+
+$\lim\frac{a_{n+1}}{a_n} = 1$ (hay $\lim\sqrt[n]{a_n} = 1$) **không** cho kết luận gì. Mọi chuỗi phân thức của $n$ đều rơi vào trường hợp này; hãy chuyển sang so sánh với $\frac{1}{n^p}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tỉ số dưới 1 với giới hạn dưới 1">
+
+Với $\sum\frac1n$, mọi tỉ số $\frac{a_{n+1}}{a_n} = \frac{n}{n + 1}$ đều $< 1$, nhưng chuỗi phân kỳ. Tiêu chuẩn đòi **giới hạn** $L < 1$ (hay tỉ số $\le q$ với một $q < 1$ cố định), không phải từng tỉ số $< 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="so sánh sai chiều">
+
+Biết $a_n \le b_n$ và $\sum b_n$ **phân kỳ** thì không kết luận được gì về $\sum a_n$. Muốn chứng minh phân kỳ, phải chặn **dưới** bởi một chuỗi phân kỳ; muốn chứng minh hội tụ, phải chặn **trên** bởi một chuỗi hội tụ.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng tiêu chuẩn chuỗi dương cho chuỗi có dấu">
+
+So sánh, tích phân, tỉ số (dạng không có trị tuyệt đối) chỉ áp dụng cho chuỗi **dương**. Với $\sum\frac{(-1)^n}{n}$, ước lượng "$\frac{(-1)^n}{n} \le \frac1n$" chẳng chứng minh gì. Chuỗi có dấu thay đổi: xem bài sau.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng tiêu chuẩn tích phân khi hàm không giảm">
+
+Tiêu chuẩn tích phân cần $f$ dương và **giảm** (ít nhất từ một chỗ nào đó). Với $a_n = \frac{\sin^2 n}{n^2}$, hàm $\frac{\sin^2 x}{x^2}$ không giảm; hãy so sánh với $\frac{1}{n^2}$ thay vì tích phân.
+
+</SaiLam>

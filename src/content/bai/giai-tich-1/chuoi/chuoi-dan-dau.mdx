@@ -1,0 +1,489 @@
+---
+mo_ta: Chuỗi có dấu thay đổi. Tiêu chuẩn Leibniz cho chuỗi đan dấu và ước lượng sai số bằng số hạng kế tiếp; hội tụ tuyệt đối, bán hội tụ; tiêu chuẩn tỉ số và căn cho chuỗi bất kỳ; đổi thứ tự số hạng và định lý Riemann.
+thoi_luong: 100
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-2
+    vi_tri: "Chương 3, §3 Chuỗi có dấu bất kỳ, mục 3.1–3.2 (tr. 98–101); §1, mục 1.5 (hội tụ tuyệt đối, tr. 90)"
+cap_nhat: 2026-12-06
+---
+
+import ChuoiDanDau from '../../../../components/tuong-tac/giai-tich-1/ChuoiDanDau.astro';
+
+## Trực giác
+
+Đứng ở $0$, bước tới $1$, lùi $\frac12$, tới $\frac13$, lùi $\frac14$… Mỗi bước ngắn hơn bước trước và đổi chiều liên tục. Vị trí của ta nhảy qua nhảy lại, nhưng biên độ co dần về $0$, nên ta bị "kẹp" vào một điểm. Đó là lý do
+
+$$
+1 - \frac12 + \frac13 - \frac14 + \cdots
+$$
+
+hội tụ, dù $1 + \frac12 + \frac13 + \cdots$ phân kỳ (bài <LienKetBai id="giai-tich-1/chuoi/chuoi-so" />). Hai điều đi kèm rất có ích:
+
+- **Sai số dễ kiểm soát.** Dừng sau $n$ bước thì khoảng cách tới đích không vượt quá độ dài bước kế tiếp.
+- **Hội tụ "mong manh".** Chuỗi trên hội tụ chỉ nhờ các số hạng dương và âm triệt tiêu lẫn nhau. Riêng phần dương $1 + \frac13 + \frac15 + \cdots$ và riêng phần âm đều vô hạn. Vì thế nếu **đổi thứ tự** số hạng, có thể ra một tổng khác, thậm chí bất kỳ số nào ta muốn.
+
+Chuỗi mà tổng các **trị tuyệt đối** vẫn hữu hạn thì vững hơn nhiều: cộng theo thứ tự nào cũng ra cùng một tổng. Đây là lý do trong xác suất, kỳ vọng $E(X) = \sum x_k p_k$ của biến rời rạc chỉ được định nghĩa khi $\sum|x_k|p_k$ hội tụ: các giá trị $x_k$ không có thứ tự tự nhiên, nên tổng không được phụ thuộc thứ tự cộng.
+
+## Minh hoạ tương tác
+
+Chọn chuỗi và kéo "Số số hạng N": tổng riêng nhảy hai phía của đường nét đứt (tổng đúng), và luôn nằm trong dải tô có nửa bề rộng $b_{N+1}$. Với chuỗi $1 - \frac12 + \frac13 - \cdots$, bật "Đổi thứ tự" và chọn "Tổng đích T": vẫn đúng các số hạng ấy, mỗi số hạng dùng một lần, nhưng lấy theo quy tắc "chưa tới $T$ thì lấy số dương kế tiếp, vượt $T$ thì lấy số âm kế tiếp". Tổng riêng bị kéo về $T$.
+
+<ChuoiDanDau preset="ln2" />
+
+## Định nghĩa
+
+### Tiêu chuẩn Leibniz
+
+<DinhNghia tieu_de="chuỗi đan dấu">
+
+Chuỗi đan dấu là chuỗi dạng $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}b_n = b_1 - b_2 + b_3 - \cdots$ (hoặc $\sum(-1)^n b_n$) với $b_n > 0$ mọi $n$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="tiêu chuẩn Leibniz">
+
+Nếu dãy $(b_n)$ **giảm** và $b_n \to 0$ thì chuỗi $\sum_{n=1}^{\infty}(-1)^{n-1}b_n$ hội tụ. Hơn nữa, với tổng $S$ và mọi $n$:
+
+$$
+|S - S_n| \le b_{n+1} ,
+$$
+
+và $S - S_n$ cùng dấu với số hạng đầu tiên bị bỏ đi, $(-1)^n b_{n+1}$.
+
+</DinhLy>
+
+**Chứng minh.**
+
+*Tổng riêng chẵn tăng, bị chặn.* $S_{2m+2} = S_{2m} + (b_{2m+1} - b_{2m+2}) \ge S_{2m}$ vì $(b_n)$ giảm. Mặt khác
+
+$$
+S_{2m} = b_1 - (b_2 - b_3) - \cdots - (b_{2m-2} - b_{2m-1}) - b_{2m} \le b_1 ,
+$$
+
+vì mỗi ngoặc $\ge 0$. Dãy $(S_{2m})$ tăng và bị chặn trên nên có giới hạn $S$.
+
+*Tổng riêng lẻ cùng giới hạn.* $S_{2m+1} = S_{2m} + b_{2m+1} \to S + 0 = S$. Hai dãy con chẵn, lẻ phủ hết các chỉ số và cùng giới hạn $S$, nên $S_n \to S$.
+
+*Ước lượng.* Tương tự, $(S_{2m+1})$ giảm. Vậy $S_2 \le S_4 \le \cdots \le S \le \cdots \le S_3 \le S_1$: $S$ luôn nằm giữa hai tổng riêng liên tiếp $S_n$ và $S_{n+1}$, nên $|S - S_n| \le |S_{n+1} - S_n| = b_{n+1}$. $\square$
+
+<LuuY tieu_de="kiểm tra đủ ba điều kiện">
+
+Đan dấu, $b_n$ **giảm** (ít nhất từ một chỉ số nào đó), $b_n \to 0$. Để kiểm tra giảm, có thể xét đạo hàm của $f(x)$ với $b_n = f(n)$. Nếu $b_n \not\to 0$, chuỗi phân kỳ theo điều kiện cần.
+
+</LuuY>
+
+### Hội tụ tuyệt đối và bán hội tụ
+
+<DinhLy tieu_de="hội tụ tuyệt đối thì hội tụ">
+
+Nếu $\sum|a_n|$ hội tụ thì $\sum a_n$ hội tụ, và $\left|\sum a_n\right| \le \sum|a_n|$.
+
+</DinhLy>
+
+**Chứng minh.** $0 \le a_n + |a_n| \le 2|a_n|$. Theo tiêu chuẩn so sánh, $\sum(a_n + |a_n|)$ hội tụ. Do đó $\sum a_n = \sum(a_n + |a_n|) - \sum|a_n|$ hội tụ (hiệu của hai chuỗi hội tụ). Bất đẳng thức có được bằng cách lấy giới hạn của $|S_n| \le \sum_{k\le n}|a_k|$. $\square$
+
+<DinhNghia tieu_de="hội tụ tuyệt đối, bán hội tụ">
+
+- $\sum a_n$ **hội tụ tuyệt đối** nếu $\sum|a_n|$ hội tụ.
+- $\sum a_n$ **bán hội tụ** (hội tụ có điều kiện) nếu $\sum a_n$ hội tụ nhưng $\sum|a_n|$ phân kỳ.
+
+</DinhNghia>
+
+Quy trình xét một chuỗi có dấu bất kỳ:
+
+<CacBuoc>
+
+<Buoc>
+
+Số hạng có dần về $0$ không? Không thì phân kỳ, dừng.
+
+</Buoc>
+
+<Buoc>
+
+Xét $\sum|a_n|$ (chuỗi dương) bằng các tiêu chuẩn của bài <LienKetBai id="giai-tich-1/chuoi/chuoi-duong" />. Hội tụ thì kết luận **hội tụ tuyệt đối**.
+
+</Buoc>
+
+<Buoc>
+
+Nếu $\sum|a_n|$ phân kỳ và chuỗi đan dấu, thử Leibniz. Thoả thì **bán hội tụ**.
+
+</Buoc>
+
+</CacBuoc>
+
+### Tỉ số và căn cho chuỗi bất kỳ
+
+<DinhLy tieu_de="tiêu chuẩn tỉ số và căn có trị tuyệt đối">
+
+Cho $a_n \ne 0$ và $L = \lim\left|\dfrac{a_{n+1}}{a_n}\right|$ hoặc $L = \lim\sqrt[n]{|a_n|}$.
+
+- $L < 1$: $\sum a_n$ hội tụ tuyệt đối.
+- $L > 1$: $\sum a_n$ **phân kỳ** (không chỉ "không hội tụ tuyệt đối").
+- $L = 1$: không kết luận được.
+
+</DinhLy>
+
+**Chứng minh.** $L < 1$: áp dụng tiêu chuẩn của chuỗi dương cho $\sum|a_n|$. $L > 1$: phần chứng minh ở bài trước cho thấy $|a_n| \not\to 0$, nên $a_n \not\to 0$, phân kỳ theo điều kiện cần. $\square$
+
+### Đổi thứ tự số hạng
+
+<DinhLy tieu_de="đổi thứ tự (Dirichlet và Riemann)">
+
+1. Nếu $\sum a_n$ hội tụ tuyệt đối thì mọi chuỗi nhận được bằng cách đổi thứ tự số hạng cũng hội tụ tuyệt đối và có **cùng tổng**.
+2. (Riemann) Nếu $\sum a_n$ bán hội tụ thì với mọi $T \in \mathbb{R}$ (kể cả $\pm\infty$), có cách đổi thứ tự số hạng để chuỗi mới có tổng $T$.
+
+</DinhLy>
+
+*Ý tưởng chứng minh phần 2.* Gọi $\sum p_k$ là chuỗi các số hạng dương và $\sum q_k$ là chuỗi trị tuyệt đối các số hạng âm. Nếu một trong hai hội tụ thì từ $\sum a_n$ hội tụ suy ra cả hai hội tụ, khi đó $\sum|a_n|$ hội tụ, trái giả thiết. Vậy cả hai bằng $+\infty$. Lấy số dương cho tới khi vượt $T$ (luôn được vì $\sum p_k = +\infty$), rồi lấy số âm cho tới khi xuống dưới $T$, cứ thế. Mỗi lần đổi hướng, tổng riêng cách $T$ không quá số hạng vừa dùng, mà số hạng $\to 0$. Đây đúng là quy tắc trong minh hoạ.
+
+## Ví dụ
+
+<ViDu tieu_de="chuỗi điều hoà đan dấu">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}$.
+
+**Lời giải.** $b_n = \frac1n > 0$, giảm, $\to 0$: theo Leibniz chuỗi hội tụ. $\sum|a_n| = \sum\frac1n$ phân kỳ, nên chuỗi **bán hội tụ**. Ở bài Chuỗi luỹ thừa sẽ thấy tổng bằng $\ln 2 \approx 0{,}6931$. Leibniz cho $|S - S_{10}| \le \frac{1}{11}$; thực tế $S_{10} \approx 0{,}6456$, sai $0{,}0475$.
+
+</ViDu>
+
+<ViDu tieu_de="tính 1/e với sai số cho trước">
+
+Tính $\displaystyle\frac1e = \sum_{n=0}^{\infty}\frac{(-1)^n}{n!}$ với sai số nhỏ hơn $10^{-3}$.
+
+**Lời giải.** Chuỗi đan dấu, $b_n = \frac{1}{n!}$ giảm về $0$. Nếu cộng các số hạng $n = 0, \dots, m$ thì sai số $\le \frac{1}{(m + 1)!}$. Cần $(m + 1)! > 1000$: $6! = 720$ chưa đủ, $7! = 5040$ đủ, nên $m = 6$:
+
+$$
+1 - 1 + \frac12 - \frac16 + \frac1{24} - \frac1{120} + \frac1{720} \approx 0{,}36806 .
+$$
+
+Giá trị đúng $\frac1e \approx 0{,}36788$, sai $0{,}00018 < \frac{1}{5040} \approx 0{,}0002$. Đúng như định lý: $S - S_6 \approx -0{,}00018 < 0$, cùng dấu với số hạng đầu tiên bị bỏ là $-\frac{1}{5040}$.
+
+</ViDu>
+
+<ViDu tieu_de="kiểm tra tính giảm bằng đạo hàm">
+
+Xét $\displaystyle\sum_{n=2}^{\infty}(-1)^n\frac{\ln n}{n}$.
+
+**Lời giải.** $b_n = \frac{\ln n}{n} > 0$ với $n \ge 2$, $b_n \to 0$. Với $f(x) = \frac{\ln x}{x}$: $f'(x) = \frac{1 - \ln x}{x^2} < 0$ khi $x > e$, nên $(b_n)$ giảm từ $n = 3$. Theo Leibniz (bỏ hữu hạn số hạng đầu không sao), chuỗi hội tụ. Với $n \ge 3$, $\frac{\ln n}{n} \ge \frac1n$, mà $\sum\frac1n$ phân kỳ, nên $\sum|a_n|$ phân kỳ: **bán hội tụ**.
+
+</ViDu>
+
+<ViDu tieu_de="hội tụ tuyệt đối nhờ so sánh">
+
+Xét $\displaystyle\sum_{n=1}^{\infty}\frac{\sin n}{n^2}$.
+
+**Lời giải.** Dấu của $\sin n$ thay đổi không theo quy luật đan dấu, nên không dùng được Leibniz. Nhưng $\left|\frac{\sin n}{n^2}\right| \le \frac{1}{n^2}$ và $\sum\frac{1}{n^2}$ hội tụ, nên chuỗi **hội tụ tuyệt đối**, do đó hội tụ.
+
+</ViDu>
+
+<ViDu tieu_de="đổi thứ tự làm tổng giảm một nửa">
+
+Viết lại chuỗi $1 - \frac12 + \frac13 - \cdots$ theo kiểu "một dương, hai âm":
+
+$$
+1 - \frac12 - \frac14 + \frac13 - \frac16 - \frac18 + \frac15 - \frac1{10} - \frac1{12} + \cdots
+$$
+
+**Lời giải.** Nhóm thứ $k$ gồm $\frac{1}{2k - 1} - \frac{1}{4k - 2} - \frac{1}{4k}$. Vì $\frac{1}{2k - 1} - \frac{1}{4k - 2} = \frac{1}{4k - 2}$, nhóm bằng
+
+$$
+\frac{1}{4k - 2} - \frac{1}{4k} = \frac12\left(\frac{1}{2k - 1} - \frac{1}{2k}\right) .
+$$
+
+Tổng các nhóm là $\frac12\left(1 - \frac12 + \frac13 - \frac14 + \cdots\right) = \frac12\ln 2$. (Tổng riêng giữa các nhóm cũng hội tụ về đó vì số hạng $\to 0$.) Cùng các số hạng ấy, chỉ đổi thứ tự, tổng giảm còn một nửa.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Chuỗi nào hội tụ theo tiêu chuẩn Leibniz?
+
+<TracNghiem lua_chon={["Σ (−1)ⁿ/√n", "Σ (−1)ⁿ·n/(n + 1)", "Σ (−1)ⁿ", "Σ (−1)ⁿ·2ⁿ/n"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{1}{\sqrt n} > 0$, giảm và $\to 0$: Leibniz cho $\sum\frac{(-1)^n}{\sqrt n}$ hội tụ.
+
+**Bước 2.** Ba chuỗi còn lại có $|a_n|$ lần lượt $\to 1$, bằng $1$, $\to +\infty$: số hạng không dần về $0$, đều phân kỳ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Dùng $S_4$ để xấp xỉ tổng của $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n^2}$. Theo tiêu chuẩn Leibniz, sai số không vượt quá bao nhiêu?
+
+<DapSo gia_tri="1/25" />
+
+<LoiGiai>
+
+**Bước 1.** Chuỗi đan dấu với $b_n = \frac{1}{n^2}$ giảm về $0$.
+
+**Bước 2.** $|S - S_4| \le b_5 = \frac{1}{25} = 0{,}04$.
+
+**Kiểm tra bằng số.** $S_4 = 1 - \frac14 + \frac19 - \frac1{16} \approx 0{,}7986$, tổng đúng $\frac{\pi^2}{12} \approx 0{,}8225$, sai $0{,}024 < 0{,}04$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n^3}$ là
+
+<TracNghiem lua_chon={["hội tụ tuyệt đối", "bán hội tụ", "phân kỳ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\sum\left|\frac{(-1)^n}{n^3}\right| = \sum\frac{1}{n^3}$, chuỗi Riemann với $p = 3 > 1$, hội tụ.
+
+**Bước 2.** Vậy chuỗi đã cho **hội tụ tuyệt đối**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}(-1)^{n-1}\frac{n}{n^2 + 1}$ là
+
+<TracNghiem lua_chon={["hội tụ tuyệt đối", "bán hội tụ", "phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (trị tuyệt đối).** $\frac{n}{n^2 + 1} \sim \frac1n$, so sánh giới hạn với $\sum\frac1n$ cho $\sum|a_n|$ phân kỳ. Không hội tụ tuyệt đối.
+
+**Bước 2 (Leibniz).** $f(x) = \frac{x}{x^2 + 1}$ có $f'(x) = \frac{1 - x^2}{(x^2 + 1)^2} \le 0$ khi $x \ge 1$: $b_n$ giảm; $b_n \to 0$. Chuỗi hội tụ.
+
+**Kết luận.** **Bán hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Chuỗi $\displaystyle\sum_{n=0}^{\infty}\frac{(-3)^n}{n!}$ là
+
+<TracNghiem lua_chon={["hội tụ tuyệt đối", "bán hội tụ", "phân kỳ"]} dung={0} />
+
+<LoiGiai>
+
+**Bước 1.** $\left|\dfrac{a_{n+1}}{a_n}\right| = \dfrac{3^{n+1}}{(n + 1)!}\cdot\dfrac{n!}{3^n} = \dfrac{3}{n + 1} \to 0$.
+
+**Bước 2.** $L = 0 < 1$: **hội tụ tuyệt đối** (tổng là $e^{-3}$, xem bài Chuỗi luỹ thừa).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Theo ước lượng Leibniz, cần cộng ít nhất bao nhiêu số hạng của $\sum_{n=1}^{\infty}\frac{(-1)^{n-1}}{n}$ để bảo đảm sai số nhỏ hơn $0{,}01$?
+
+<DapSo gia_tri="100" />
+
+<LoiGiai>
+
+**Bước 1.** $|S - S_n| \le b_{n+1} = \frac{1}{n + 1}$.
+
+**Bước 2.** $\frac{1}{n + 1} < 0{,}01 \iff n + 1 > 100 \iff n \ge 100$.
+
+**Ghi chú.** Chuỗi này hội tụ rất chậm. So với bài tập trước ($\sum\frac{(-3)^n}{n!}$): số hạng giảm như giai thừa thì chỉ cần vài số hạng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Biết $\sin 1 = \displaystyle\sum_{n=0}^{\infty}\frac{(-1)^n}{(2n + 1)!}$. Tính $\sin 1$ với sai số nhỏ hơn $10^{-4}$ (ghi $4$ chữ số thập phân).
+
+<DapSo gia_tri="0,8415" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1 (Leibniz).** $b_n = \frac{1}{(2n + 1)!}$ giảm về $0$. Cộng các số hạng $n = 0, \dots, m$ thì sai số $\le \frac{1}{(2m + 3)!}$.
+
+**Bước 2 (chọn $m$).** $7! = 5040 < 10^4$, $9! = 362\,880 > 10^4$, nên cần $2m + 3 = 9$, tức $m = 3$.
+
+**Bước 3 (tính).**
+
+$$
+1 - \frac16 + \frac{1}{120} - \frac{1}{5040} \approx 1 - 0{,}166667 + 0{,}008333 - 0{,}000198 = 0{,}841468 .
+$$
+
+**Kết luận.** $\sin 1 \approx 0{,}8415$ (giá trị đúng $0{,}841471\ldots$).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chuỗi $\displaystyle\sum_{n=1}^{\infty}(-1)^n\left(\sqrt{n + 1} - \sqrt n\right)$ là
+
+<TracNghiem lua_chon={["hội tụ tuyệt đối", "bán hội tụ", "phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (nhân liên hợp).** $b_n = \sqrt{n + 1} - \sqrt n = \dfrac{1}{\sqrt{n + 1} + \sqrt n}$.
+
+**Bước 2 (Leibniz).** Mẫu tăng nên $b_n$ giảm, và $b_n \to 0$: chuỗi hội tụ.
+
+**Bước 3 (trị tuyệt đối).** $b_n \sim \frac{1}{2\sqrt n}$; $\sum\frac{1}{\sqrt n}$ phân kỳ ($p = \frac12$), nên $\sum b_n$ phân kỳ.
+
+**Kết luận.** **Bán hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung">
+
+Với $p \in \mathbb{R}$, khi nào $\displaystyle\sum_{n=1}^{\infty}\frac{(-1)^n}{n^p}$ hội tụ tuyệt đối, bán hội tụ, phân kỳ?
+
+<LoiGiai>
+
+**Bước 1 ($p > 1$).** $\sum\frac{1}{n^p}$ hội tụ: **hội tụ tuyệt đối**.
+
+**Bước 2 ($0 < p \le 1$).** $\sum\frac{1}{n^p}$ phân kỳ, nhưng $b_n = \frac{1}{n^p}$ giảm về $0$: Leibniz cho hội tụ. **Bán hội tụ**.
+
+**Bước 3 ($p \le 0$).** $|a_n| = n^{-p} \ge 1$, số hạng không dần về $0$: **phân kỳ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung">
+
+Chuỗi $\displaystyle\sum_{n=2}^{\infty}\frac{\cos(n\pi)}{n\ln n}$ là
+
+<TracNghiem lua_chon={["hội tụ tuyệt đối", "bán hội tụ", "phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (nhận dạng).** $\cos(n\pi) = (-1)^n$, chuỗi là $\sum_{n\ge2}\frac{(-1)^n}{n\ln n}$: đan dấu.
+
+**Bước 2 (Leibniz).** $b_n = \frac{1}{n\ln n}$ giảm (mẫu tăng) và $\to 0$: hội tụ.
+
+**Bước 3 (trị tuyệt đối).** $\sum\frac{1}{n\ln n}$: $f(x) = \frac{1}{x\ln x}$ dương, giảm, $\int_2^{+\infty}\frac{dx}{x\ln x} = \lim_{b\to+\infty}\left(\ln\ln b - \ln\ln 2\right) = +\infty$. Theo tiêu chuẩn tích phân, phân kỳ.
+
+**Kết luận.** **Bán hội tụ**.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-11" muc="van-dung-cao">
+
+Xếp lại chuỗi $1 - \frac12 + \frac13 - \cdots$ theo kiểu "hai dương, một âm": $1 + \frac13 - \frac12 + \frac15 + \frac17 - \frac14 + \cdots$. Dùng kết quả $H_m = 1 + \frac12 + \cdots + \frac1m = \ln m + \gamma + \varepsilon_m$ với $\varepsilon_m \to 0$ ($\gamma$ là hằng số Euler), tính tổng của chuỗi mới.
+
+<DapSo gia_tri="3*ln(2)/2" />
+
+<LoiGiai>
+
+**Bước 1 (tổng riêng sau $n$ nhóm).** Sau $n$ nhóm đã dùng $2n$ số dương $1, \frac13, \dots, \frac{1}{4n - 1}$ và $n$ số âm $-\frac12, \dots, -\frac{1}{2n}$:
+
+$$
+T_{3n} = \sum_{k=1}^{2n}\frac{1}{2k - 1} - \sum_{k=1}^{n}\frac{1}{2k} .
+$$
+
+**Bước 2 (viết qua $H_m$).** Tổng các nghịch đảo lẻ tới $4n - 1$ bằng $H_{4n} - \frac12 H_{2n}$; tổng các nghịch đảo chẵn tới $2n$ bằng $\frac12 H_n$. Vậy $T_{3n} = H_{4n} - \frac12 H_{2n} - \frac12 H_n$.
+
+**Bước 3 (thay xấp xỉ).** Các $\gamma$ triệt tiêu ($1 - \frac12 - \frac12 = 0$):
+
+$$
+T_{3n} = \ln(4n) - \frac12\ln(2n) - \frac12\ln n + o(1) = \ln 4 - \frac12\ln 2 + o(1) \to \frac32\ln 2 .
+$$
+
+**Bước 4 (tổng riêng giữa các nhóm).** $T_{3n+1}$, $T_{3n+2}$ chỉ khác $T_{3n}$ một hoặc hai số hạng $\to 0$, nên cùng giới hạn.
+
+**Kết luận.** Tổng bằng $\frac32\ln 2 \approx 1{,}0397$, gấp rưỡi tổng ban đầu.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-12" muc="van-dung-cao">
+
+(a) Chứng minh nếu $\sum a_n$ hội tụ tuyệt đối thì $\sum a_n^2$ hội tụ. (b) Cho ví dụ một chuỗi $\sum a_n$ hội tụ mà $\sum a_n^2$ phân kỳ.
+
+<LoiGiai>
+
+**(a) Bước 1.** $\sum|a_n|$ hội tụ nên $|a_n| \to 0$; có $n_0$ để $|a_n| \le 1$ khi $n \ge n_0$.
+
+**(a) Bước 2.** Khi đó $a_n^2 = |a_n|^2 \le |a_n|$; theo tiêu chuẩn so sánh $\sum a_n^2$ hội tụ.
+
+**(b) Bước 1.** Lấy $a_n = \frac{(-1)^n}{\sqrt n}$: theo Leibniz $\sum a_n$ hội tụ (bán hội tụ).
+
+**(b) Bước 2.** $a_n^2 = \frac1n$, $\sum\frac1n$ phân kỳ. Vậy giả thiết **tuyệt đối** ở (a) không bỏ được.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-13" muc="van-dung-cao">
+
+Xét chuỗi $1 - 1 + \frac12 - \frac14 + \frac13 - \frac19 + \cdots + \frac1k - \frac{1}{k^2} + \cdots$. Số hạng đan dấu và dần về $0$. Chuỗi này
+
+<TracNghiem lua_chon={["hội tụ theo tiêu chuẩn Leibniz", "phân kỳ"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1 (Leibniz không áp dụng).** Dãy trị tuyệt đối $1, 1, \frac12, \frac14, \frac13, \frac19, \dots$ **không giảm** ($\frac14 < \frac13$). Leibniz đòi cả tính giảm, nên không dùng được.
+
+**Bước 2 (tổng riêng chẵn).**
+
+$$
+S_{2n} = \sum_{k=1}^{n}\left(\frac1k - \frac{1}{k^2}\right) = H_n - \sum_{k=1}^{n}\frac{1}{k^2} .
+$$
+
+**Bước 3.** $H_n \to +\infty$ còn $\sum_{k\le n}\frac{1}{k^2} < 2$, nên $S_{2n} \to +\infty$.
+
+**Kết luận.** Chuỗi **phân kỳ**. Điều kiện "giảm" trong Leibniz không phải hình thức.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên kiểm tra tính giảm">
+
+Leibniz cần $b_n$ **giảm** và $\to 0$. Đan dấu với số hạng $\to 0$ chưa đủ (bài tập cuối). Với $b_n = f(n)$, xét dấu $f'(x)$ để kiểm tra.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm phân kỳ tuyệt đối thành phân kỳ">
+
+$\sum|a_n|$ phân kỳ **không** suy ra $\sum a_n$ phân kỳ: $\sum\frac{(-1)^n}{n}$ vẫn hội tụ. Ngoại lệ: khi dùng tỉ số hay căn và được $L > 1$ thì chuỗi phân kỳ thật, vì số hạng không về $0$.
+
+</SaiLam>
+
+<SaiLam tieu_de="biến đổi chuỗi bán hội tụ như tổng hữu hạn">
+
+Đổi thứ tự, nhóm lại theo cách khác hay tách thành "phần dương trừ phần âm" có thể làm thay đổi tổng của chuỗi bán hội tụ (ví dụ cuối). Các phép đó chỉ an toàn với chuỗi **hội tụ tuyệt đối**.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng Leibniz cho chuỗi không đan dấu">
+
+$\sum\frac{\sin n}{n^2}$ có dấu thay đổi nhưng không xen kẽ $+, -, +, -$. Không dùng Leibniz; xét hội tụ tuyệt đối.
+
+</SaiLam>
+
+<SaiLam tieu_de="lấy sai số là số hạng cuối đã cộng">
+
+Sai số của $S_n$ được chặn bởi số hạng **kế tiếp** $b_{n+1}$ (số hạng đầu tiên bị bỏ), không phải $b_n$.
+
+</SaiLam>
