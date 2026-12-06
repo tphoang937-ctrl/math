@@ -7,6 +7,7 @@ import {
   doDoTapTren,
   DAY_HAM_MAU,
   tichPhanSo,
+  cacKhoangTren,
 } from '../../../src/components/tuong-tac/giai-tich-thuc/lib/tich-phan';
 
 const binhPhuong = (x: number) => x * x;
@@ -46,6 +47,18 @@ describe('Riemann và Lebesgue cho x² trên [0; 1]', () => {
   });
   it('tichPhanSo của x² trên [0; 2] = 8/3', () => {
     expect(tichPhanSo(binhPhuong, 0, 2)).toBeCloseTo(8 / 3, 5);
+  });
+});
+
+describe('cacKhoangTren', () => {
+  it('{x² > 1/4} trên [0; 1] là một khoảng ≈ (0,5; 1]', () => {
+    const I = cacKhoangTren(binhPhuong, 0, 1, 0.25);
+    expect(I).toHaveLength(1);
+    expect(I[0]![0]).toBeCloseTo(0.5, 2);
+    expect(I[0]![1]).toBeCloseTo(1, 2);
+  });
+  it('{sin(2πx) > 0,5} trên [0; 2] gồm hai khoảng', () => {
+    expect(cacKhoangTren((x) => Math.sin(2 * Math.PI * x), 0, 2, 0.5)).toHaveLength(2);
   });
 });
 
