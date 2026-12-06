@@ -1,0 +1,429 @@
+---
+mo_ta: Chuẩn vectơ và chuẩn ma trận cảm sinh (‖·‖₁, ‖·‖₂, ‖·‖∞); số điều kiện κ(A) đo độ nhạy của nghiệm theo sai số dữ liệu; phần dư nhỏ chưa chắc nghiệm đúng; ma trận Hilbert; liên hệ tới hồi quy và chuẩn hoá dữ liệu.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-solomon
+    vi_tri: "Chương 4 Designing and Analyzing Linear Systems, mục Sensitivity analysis (matrix norms, condition numbers)"
+  - tai_lieu: giai-tich-so-burden-faires
+    vi_tri: "Chương 7, mục 7.1 Norms of vectors and matrices và 7.5 Error bounds and iterative refinement"
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Phụ lục về chuẩn vectơ và chuẩn ma trận"
+cap_nhat: 2026-12-06
+---
+
+import NhieuSoDieuKien from '../../../../components/tuong-tac/giai-tich-so/NhieuSoDieuKien.tsx';
+
+## Trực giác
+
+Bài trước cho thấy khử Gauss chọn trụ là thuật toán **ổn định**: nghiệm máy tính ra là nghiệm đúng của một hệ chỉ hơi
+lệch hệ ban đầu. Nhưng "hơi lệch dữ liệu" có làm nghiệm lệch nhiều không? Điều đó không do thuật toán quyết định mà do
+**chính bài toán**.
+
+Hình dung hệ hai ẩn như hai đường thẳng, nghiệm là giao điểm. Hai đường cắt nhau gần vuông góc: dịch một đường một chút
+thì giao điểm dịch một chút. Hai đường **gần song song**: dịch một đường rất ít, giao điểm trượt dọc theo đường kia đi rất
+xa. Số điều kiện $\kappa(A)$ là con số đo "độ gần song song" đó: sai số tương đối của dữ liệu có thể bị phóng đại tới
+$\kappa(A)$ lần ở nghiệm. Quy tắc thực hành: giải bằng số thực máy (khoảng 16 chữ số) thì nghiệm mất cỡ $\log_{10}\kappa(A)$
+chữ số.
+
+Trong học máy, ma trận $X^TX$ của hồi quy tuyến tính có số điều kiện lớn khi các đặc trưng **gần cộng tuyến** hoặc có
+thang đo chênh lệch nhau: hệ số hồi quy khi đó rất nhạy với nhiễu. Chuẩn hoá dữ liệu (trừ trung bình, chia độ lệch chuẩn)
+và hồi quy ridge ($X^TX + \lambda I$) đều là cách hạ số điều kiện. Tốc độ của phương pháp hạ gradient cũng phụ thuộc số
+điều kiện của ma trận Hessian.
+
+## Minh hoạ tương tác
+
+Kéo thanh δ về gần 0: hai đường thẳng gần trùng nhau và $\kappa$ tăng vọt. Kéo thanh η để thêm nhiễu vào vế phải thứ hai
+(đường nét đứt): giao điểm mới (chấm đỏ) chạy xa nghiệm $(1; 1)$. Bảng so hệ số khuếch đại thật với cận $\kappa$: hệ số thật
+không bao giờ vượt cận.
+
+<NhieuSoDieuKien client:visible delta={0.05} eta={0.01} />
+
+## Định nghĩa
+
+### Chuẩn vectơ
+
+<DinhNghia tieu_de="chuẩn vectơ">
+
+Chuẩn trên $\mathbb R^n$ là hàm $\|\cdot\|$ thoả: $\|x\| \ge 0$ và $\|x\| = 0 \iff x = 0$; $\|\alpha x\| = |\alpha|\,\|x\|$;
+$\|x + y\| \le \|x\| + \|y\|$. Ba chuẩn thường dùng:
+
+$$
+\|x\|_1 = \sum_{i=1}^n |x_i|, \qquad \|x\|_2 = \Big(\sum_{i=1}^n x_i^2\Big)^{1/2}, \qquad \|x\|_\infty = \max_{1 \le i \le n} |x_i| .
+$$
+
+Một số giáo trình Việt Nam viết $\|x\|_0$ cho chuẩn cực đại $\max_i |x_i|$ (tức $\|x\|_\infty$ ở đây). Các chuẩn trên $\mathbb R^n$
+tương đương nhau: $\|x\|_\infty \le \|x\|_2 \le \|x\|_1 \le n\|x\|_\infty$.
+
+</DinhNghia>
+
+### Chuẩn ma trận
+
+<DinhNghia tieu_de="chuẩn ma trận cảm sinh">
+
+Với một chuẩn vectơ, chuẩn ma trận cảm sinh (chuẩn toán tử) là
+
+$$
+\|A\| = \max_{x \ne 0} \frac{\|Ax\|}{\|x\|} = \max_{\|x\| = 1} \|Ax\| ,
+$$
+
+tức hệ số phóng đại lớn nhất mà $A$ tác động lên độ dài vectơ. Từ định nghĩa: $\|Ax\| \le \|A\|\,\|x\|$, $\|AB\| \le \|A\|\,\|B\|$,
+$\|I\| = 1$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="công thức tính ba chuẩn ma trận">
+
+$$
+\|A\|_1 = \max_{j} \sum_{i=1}^n |a_{ij}| \ \text{(tổng cột lớn nhất)}, \qquad
+\|A\|_\infty = \max_{i} \sum_{j=1}^n |a_{ij}| \ \text{(tổng hàng lớn nhất)}, \qquad
+\|A\|_2 = \sqrt{\lambda_{\max}(A^TA)} .
+$$
+
+</DinhLy>
+
+**Chứng minh cho $\|\cdot\|_\infty$.** Đặt $R = \max_i \sum_j |a_{ij}|$. Với $\|x\|_\infty \le 1$:
+$|(Ax)_i| \le \sum_j |a_{ij}||x_j| \le \sum_j |a_{ij}| \le R$, nên $\|A\|_\infty \le R$. Ngược lại, gọi $i_0$ là hàng đạt $R$, chọn
+$x_j = \operatorname{sign}(a_{i_0 j})$ thì $\|x\|_\infty = 1$ (nếu $A \ne 0$) và $(Ax)_{i_0} = \sum_j |a_{i_0 j}| = R$. Vậy $\|A\|_\infty = R$.
+Chuẩn $\|\cdot\|_1$ chứng minh tương tự với $x = e_{j_0}$. Với chuẩn 2: $\|Ax\|_2^2 = x^T(A^TA)x$, và ma trận đối xứng
+nửa xác định dương $A^TA$ đạt giá trị lớn nhất của $x^T(A^TA)x$ trên mặt cầu đơn vị tại vectơ riêng ứng với trị riêng lớn
+nhất. $\blacksquare$
+
+<TinhChat tieu_de="chuẩn và bán kính phổ">
+
+Với mọi chuẩn cảm sinh, mọi trị riêng $\lambda$ của $A$ thoả $|\lambda| \le \|A\|$ (lấy $x$ là vectơ riêng: $|\lambda|\,\|x\| = \|Ax\| \le \|A\|\,\|x\|$).
+Vậy bán kính phổ $\rho(A) = \max |\lambda_i| \le \|A\|$. Kết quả này dùng ngay ở bài phương pháp lặp.
+
+</TinhChat>
+
+### Số điều kiện
+
+<DinhNghia tieu_de="số điều kiện">
+
+Với $A$ khả nghịch, số điều kiện của $A$ (ứng với một chuẩn) là
+
+$$
+\kappa(A) = \|A\|\,\|A^{-1}\| .
+$$
+
+Luôn có $\kappa(A) \ge \|AA^{-1}\| = 1$. Ma trận có $\kappa$ gần 1 gọi là **điều kiện tốt**, $\kappa$ rất lớn gọi là **điều kiện
+xấu**. Với ma trận đối xứng xác định dương: $\kappa_2(A) = \lambda_{\max}/\lambda_{\min}$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="sai số của nghiệm theo sai số dữ liệu">
+
+Cho $Ax = b$ với $b \ne 0$.
+
+1. Nếu vế phải bị nhiễu, $A(x + \delta x) = b + \delta b$, thì
+
+   $$
+   \frac{\|\delta x\|}{\|x\|} \le \kappa(A)\,\frac{\|\delta b\|}{\|b\|} .
+   $$
+
+2. Nếu ma trận bị nhiễu, $(A + \delta A)(x + \delta x) = b$, thì
+
+   $$
+   \frac{\|\delta x\|}{\|x + \delta x\|} \le \kappa(A)\,\frac{\|\delta A\|}{\|A\|} .
+   $$
+
+3. Với nghiệm gần đúng $\hat x$ bất kỳ và phần dư $r = b - A\hat x$:
+
+   $$
+   \frac{\|x - \hat x\|}{\|x\|} \le \kappa(A)\,\frac{\|r\|}{\|b\|} .
+   $$
+
+</DinhLy>
+
+**Chứng minh.** (1) Trừ hai phương trình: $A\,\delta x = \delta b$, nên $\|\delta x\| = \|A^{-1}\delta b\| \le \|A^{-1}\|\,\|\delta b\|$. Mặt
+khác $\|b\| = \|Ax\| \le \|A\|\,\|x\|$, tức $\frac{1}{\|x\|} \le \frac{\|A\|}{\|b\|}$. Nhân hai bất đẳng thức. (3) là (1) với $\delta b = -r$
+(vì $A(\hat x - x) = -r$). (2) Khai triển: $A\,\delta x = -\delta A\,(x + \delta x)$, nên
+$\|\delta x\| \le \|A^{-1}\|\,\|\delta A\|\,\|x + \delta x\| = \kappa(A)\frac{\|\delta A\|}{\|A\|}\|x + \delta x\|$. $\blacksquare$
+
+Các cận này **đạt được**: với mỗi $A$ có $b$ và $\delta b$ làm dấu bằng xảy ra. Hệ quả quan trọng nhất là ý (3): **phần dư nhỏ
+không bảo đảm nghiệm đúng** khi $\kappa$ lớn.
+
+<HeQua tieu_de="quy tắc mất chữ số">
+
+Khử Gauss chọn trụ cho nghiệm của hệ với $\|\delta A\|/\|A\|$ cỡ đơn vị làm tròn $u \approx 1{,}1 \cdot 10^{-16}$. Theo định lý,
+sai số tương đối của nghiệm cỡ $\kappa(A) \cdot 10^{-16}$: nghiệm còn khoảng $16 - \log_{10}\kappa(A)$ chữ số đúng.
+
+</HeQua>
+
+## Ví dụ
+
+<ViDu tieu_de="tính chuẩn">
+
+$x = (3, -4, 1)$: $\|x\|_1 = 8$, $\|x\|_2 = \sqrt{26} \approx 5{,}099$, $\|x\|_\infty = 4$.
+
+$A = \begin{pmatrix} 1 & -2 \\ 3 & 4 \end{pmatrix}$: tổng cột $1 + 3 = 4$, $2 + 4 = 6$ nên $\|A\|_1 = 6$; tổng hàng $1 + 2 = 3$, $3 + 4 = 7$
+nên $\|A\|_\infty = 7$. $A^TA = \begin{pmatrix} 10 & 10 \\ 10 & 20 \end{pmatrix}$ có trị riêng $15 \pm 5\sqrt5$, nên
+$\|A\|_2 = \sqrt{15 + 5\sqrt5} \approx 5{,}117$.
+
+</ViDu>
+
+<ViDu tieu_de="hệ gần suy biến">
+
+$A = \begin{pmatrix} 1 & 1 \\ 1 & 1{,}0001 \end{pmatrix}$, $b = (2;\ 2{,}0001)$, nghiệm $x = (1; 1)$.
+
+**Số điều kiện.** $\det A = 0{,}0001$, $A^{-1} = 10^4\begin{pmatrix} 1{,}0001 & -1 \\ -1 & 1 \end{pmatrix}$, $\|A^{-1}\|_\infty = 20\,001$,
+$\|A\|_\infty = 2{,}0001$, nên $\kappa_\infty(A) \approx 40\,004$.
+
+**Nhiễu.** Đổi $b_2$ thành $2{,}0002$ (sai số tương đối $\approx 5 \cdot 10^{-5}$): nghiệm mới là $(0; 2)$, sai số tương đối
+$\|\delta x\|_\infty/\|x\|_\infty = 1$. Khuếch đại $2 \cdot 10^4$ lần, nằm dưới cận $40\,004$.
+
+**Phần dư đánh lừa.** Với $\hat x = (2; 0)$: $r = b - A\hat x = (0;\ 0{,}0001)$, rất nhỏ, nhưng $\hat x$ sai 100%.
+
+</ViDu>
+
+<ViDu tieu_de="ma trận Hilbert">
+
+Ma trận Hilbert $H_n = \left(\frac{1}{i + j - 1}\right)$ là ví dụ kinh điển của điều kiện xấu (nó xuất hiện khi khớp đa thức bậc
+cao bằng bình phương tối thiểu trên $[0; 1]$ với cơ sở $1, x, x^2, \ldots$). Giải $H_nx = b$ với $b = H_n(1, \ldots, 1)^T$ bằng khử
+Gauss chọn trụ trên số thực máy:
+
+| $n$ | $\kappa_2(H_n)$ | sai số lớn nhất của nghiệm tính được |
+|---|---|---|
+| 4 | $1{,}6 \cdot 10^{4}$ | $6 \cdot 10^{-13}$ |
+| 6 | $1{,}5 \cdot 10^{7}$ | $5 \cdot 10^{-10}$ |
+| 8 | $1{,}5 \cdot 10^{10}$ | $4 \cdot 10^{-7}$ |
+| 10 | $1{,}6 \cdot 10^{13}$ | $3 \cdot 10^{-4}$ |
+| 12 | $\approx 1{,}6 \cdot 10^{16}$ | $0{,}36$ |
+
+Đúng như quy tắc: mỗi lần $\kappa$ tăng 1000 lần thì mất khoảng 3 chữ số; tới $n = 12$ không còn chữ số đúng nào, dù thuật
+toán ổn định và ma trận khả nghịch. (Riêng cột $\kappa_2(H_{12})$ cũng chỉ ước lượng được bậc độ lớn, vì chính việc tính
+$H_{12}^{-1}$ cũng bị sai số như vậy.)
+
+</ViDu>
+
+<ViDu tieu_de="chuẩn hoá dữ liệu hạ số điều kiện">
+
+Hồi quy $y = a + bt$ với ba quan sát tại $t = 1000, 1001, 1002$. Ma trận thiết kế có cột $(1, 1, 1)$ và $(1000, 1001, 1002)$:
+
+$$
+X^TX = \begin{pmatrix} 3 & 3003 \\ 3003 & 3\,006\,005 \end{pmatrix}, \qquad \kappa_\infty(X^TX) \approx 1{,}5 \cdot 10^{12} .
+$$
+
+Hai cột gần cộng tuyến (cột thứ hai gần bằng 1001 lần cột thứ nhất). Đổi biến $s = t - 1001 \in \{-1, 0, 1\}$ (trừ trung
+bình): $X^TX = \begin{pmatrix} 3 & 0 \\ 0 & 2 \end{pmatrix}$, $\kappa = 1{,}5$. Cùng một mô hình, nhưng hệ phương trình chuẩn từ chỗ
+mất 12 chữ số còn gần như không mất chữ số nào.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính $\|x\|_2$ với $x = (1, -2, 2)$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $\|x\|_2^2 = 1 + 4 + 4 = 9$.
+
+**Bước 2.** $\|x\|_2 = 3$. (Đối chiếu: $\|x\|_1 = 5$, $\|x\|_\infty = 2$, đúng thứ tự $\|x\|_\infty \le \|x\|_2 \le \|x\|_1$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\|A\|_\infty$ với $A = \begin{pmatrix} 2 & -1 & 0 \\ 1 & 3 & -1 \\ 0 & -2 & 4 \end{pmatrix}$.
+
+<DapSo gia_tri="6" />
+
+<LoiGiai>
+
+**Bước 1.** Tổng trị tuyệt đối theo hàng: $2 + 1 + 0 = 3$; $1 + 3 + 1 = 5$; $0 + 2 + 4 = 6$.
+
+**Bước 2.** $\|A\|_\infty = \max(3, 5, 6) = 6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Với $A = \begin{pmatrix} 1 & -3 \\ 2 & 5 \end{pmatrix}$, tính $\|A\|_1$.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $\|A\|_1$ là tổng **cột** lớn nhất: cột 1: $1 + 2 = 3$; cột 2: $3 + 5 = 8$.
+
+**Bước 2.** $\|A\|_1 = 8$. (Còn $\|A\|_\infty = \max(4, 7) = 7$: hai chuẩn khác nhau.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tính $\kappa_\infty(A)$ với $A = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$.
+
+<DapSo gia_tri="9" />
+
+<LoiGiai>
+
+**Bước 1.** $\det A = 1$, $A^{-1} = \begin{pmatrix} 1 & -1 \\ -1 & 2 \end{pmatrix}$.
+
+**Bước 2.** $\|A\|_\infty = \max(3, 2) = 3$; $\|A^{-1}\|_\infty = \max(2, 3) = 3$.
+
+**Bước 3.** $\kappa_\infty(A) = 3 \cdot 3 = 9$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Khẳng định nào **sai**?
+
+<TracNghiem lua_chon={['κ(A) ≥ 1 với mọi A khả nghịch', 'κ(αA) = κ(A) với mọi số α ≠ 0', 'det A rất nhỏ thì κ(A) rất lớn', 'κ(A) = κ(A⁻¹)']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** $\kappa(A) \ge \|AA^{-1}\| = \|I\| = 1$: đúng. $\kappa(\alpha A) = |\alpha|\|A\| \cdot |\alpha|^{-1}\|A^{-1}\| = \kappa(A)$: đúng.
+$\kappa(A^{-1}) = \|A^{-1}\|\,\|A\|$: đúng.
+
+**Bước 2.** Khẳng định thứ ba sai: $A = 0{,}1 \cdot I_{10}$ có $\det A = 10^{-10}$ nhưng $\kappa(A) = 1$. Định thức đổi theo thang đo
+($\det(\alpha A) = \alpha^n \det A$), còn số điều kiện thì không.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Ma trận $A$ có $\kappa(A) = 10^4$. Vế phải $b$ được đo với sai số tương đối $10^{-6}$. Cận trên của sai số tương đối của nghiệm là
+bao nhiêu? Kết quả đáng tin khoảng mấy chữ số?
+
+<DapSo gia_tri="0,01" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{\|\delta x\|}{\|x\|} \le \kappa(A)\dfrac{\|\delta b\|}{\|b\|} = 10^4 \cdot 10^{-6} = 10^{-2}$.
+
+**Bước 2.** Sai số tương đối $1\%$: chỉ tin được khoảng 2 chữ số có nghĩa, dù dữ liệu có 6 chữ số. Muốn nghiệm có 4 chữ số
+đúng thì phải đo $b$ với sai số tương đối cỡ $10^{-8}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tính $\kappa_\infty(A)$ với $A = \begin{pmatrix} 1 & 2 \\ 1{,}001 & 2 \end{pmatrix}$.
+
+<DapSo gia_tri="6002" sai_so={1} />
+
+<LoiGiai>
+
+**Bước 1.** $\det A = 1 \cdot 2 - 2 \cdot 1{,}001 = -0{,}002$.
+
+**Bước 2.** $A^{-1} = \dfrac{1}{-0{,}002}\begin{pmatrix} 2 & -2 \\ -1{,}001 & 1 \end{pmatrix} = \begin{pmatrix} -1000 & 1000 \\ 500{,}5 & -500 \end{pmatrix}$,
+$\|A^{-1}\|_\infty = \max(2000;\ 1000{,}5) = 2000$.
+
+**Bước 3.** $\|A\|_\infty = \max(3;\ 3{,}001) = 3{,}001$; $\kappa_\infty = 3{,}001 \cdot 2000 = 6002$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Với $A$ của bài trước và $b = (3;\ 3{,}001)$ (nghiệm đúng $(1; 1)$), một người báo nghiệm $\hat x = (3; 0)$. Tính phần dư
+$r = b - A\hat x$, rồi tính cận trên $\kappa_\infty(A)\,\|r\|_\infty/\|b\|_\infty$ cho sai số tương đối. So với sai số thật.
+
+<DapSo gia_tri="4" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $A\hat x = (3;\ 3{,}003)$, $r = (0;\ -0{,}002)$, $\|r\|_\infty = 0{,}002$.
+
+**Bước 2.** Cận: $6002 \cdot \dfrac{0{,}002}{3{,}001} = \dfrac{12{,}004}{3{,}001} = 4{,}000$.
+
+**Bước 3.** Sai số thật: $\|\hat x - x\|_\infty/\|x\|_\infty = \|(2; -1)\|_\infty/1 = 2 \le 4$. Phần dư chỉ $0{,}07\%$ của $b$, nhưng nghiệm sai
+$200\%$: đúng như định lý cảnh báo.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh $\|A\|_1 = \max_j \sum_i |a_{ij}|$ (tổng cột lớn nhất).
+
+<LoiGiai>
+
+**Bước 1.** Đặt $C = \max_j \sum_i |a_{ij}|$. Với mọi $x$:
+$\|Ax\|_1 = \sum_i \left|\sum_j a_{ij}x_j\right| \le \sum_j |x_j| \sum_i |a_{ij}| \le C\sum_j |x_j| = C\|x\|_1$. Vậy $\|A\|_1 \le C$.
+
+**Bước 2.** Gọi $j_0$ là cột đạt $C$, lấy $x = e_{j_0}$ ($\|x\|_1 = 1$): $Ax$ là cột $j_0$ của $A$, nên $\|Ax\|_1 = C$. Vậy $\|A\|_1 \ge C$.
+
+**Kết luận.** $\|A\|_1 = C$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh rằng với $A$ đối xứng xác định dương, $\kappa_2(A) = \lambda_{\max}/\lambda_{\min}$. Áp dụng tính $\kappa_2$ của
+$A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** $A$ đối xứng nên $A^TA = A^2$ có trị riêng $\lambda_i^2$; do đó $\|A\|_2 = \sqrt{\max \lambda_i^2} = \lambda_{\max}$ (các $\lambda_i > 0$).
+
+**Bước 2.** $A^{-1}$ cũng đối xứng xác định dương, trị riêng $1/\lambda_i$, nên $\|A^{-1}\|_2 = 1/\lambda_{\min}$.
+
+**Bước 3.** $\kappa_2(A) = \lambda_{\max}/\lambda_{\min}$.
+
+**Áp dụng.** Đa thức đặc trưng $(2 - \lambda)^2 - 1 = 0$ cho $\lambda = 1$ và $3$. $\kappa_2 = 3/1 = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm chuẩn 1 với chuẩn vô cùng">
+
+$\|A\|_\infty$ là tổng theo **hàng**, $\|A\|_1$ là tổng theo **cột** (mẹo: $\infty$ nằm ngang như một hàng). Với ma trận không đối
+xứng hai số này thường khác nhau.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng định thức để đo độ gần suy biến">
+
+Định thức nhỏ không có nghĩa là điều kiện xấu, và ngược lại: $\det(0{,}1 I_{10}) = 10^{-10}$ nhưng $\kappa = 1$. Hãy dùng $\kappa(A)$.
+
+</SaiLam>
+
+<SaiLam tieu_de="thấy phần dư nhỏ là yên tâm">
+
+Phần dư $\|b - A\hat x\|$ nhỏ chỉ chứng tỏ $\hat x$ thoả hệ "gần đúng". Sai số của chính $\hat x$ có thể lớn hơn tới $\kappa(A)$ lần.
+
+</SaiLam>
+
+<SaiLam tieu_de="trộn chuẩn khi tính κ">
+
+$\kappa(A) = \|A\|\,\|A^{-1}\|$ phải dùng **cùng một chuẩn** cho cả hai thừa số, và cũng là chuẩn dùng cho vectơ trong đánh giá sai số.
+
+</SaiLam>
+
+<SaiLam tieu_de="đổ lỗi cho thuật toán">
+
+Chọn trụ, tăng độ chính xác số học chỉ chữa sai số do **thuật toán**. Khi chính bài toán có $\kappa$ lớn (dữ liệu cộng tuyến, mô
+hình đặt sai), cách chữa là đổi bài toán: chuẩn hoá biến, bỏ biến thừa, thêm điều chuẩn.
+
+</SaiLam>

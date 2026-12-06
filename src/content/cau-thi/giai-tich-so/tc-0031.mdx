@@ -1,0 +1,61 @@
+---
+bai: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 2.5
+bo_de: bo-005
+thu_tu: 2
+nguon_noi_bo: giai-tich-so-sgu-ck-2020-2021-hk1-de1
+---
+
+Dùng phương pháp phần tử trụ tối đại giải hệ phương trình tuyến tính sau:
+
+$$
+\begin{cases}
+2{,}75x_1 + 1{,}78x_2 + 1{,}11x_3 = 13{,}62 \\
+3{,}28x_1 + 0{,}71x_2 + 1{,}15x_3 = 17{,}98 \\
+1{,}15x_1 + 2{,}70x_2 + 3{,}58x_3 = 39{,}72
+\end{cases}
+$$
+
+<LoiGiai>
+
+**Bước 1: chọn trụ thứ nhất.** Phần tử có trị tuyệt đối lớn nhất trong ma trận hệ số là $a_{33} = 3{,}58$. Hàng 3 là hàng
+trụ, khử $x_3$ khỏi hàng 1 và hàng 2 với
+
+$$
+m_1 = \frac{1{,}11}{3{,}58} = 0{,}31006, \qquad m_2 = \frac{1{,}15}{3{,}58} = 0{,}32123 .
+$$
+
+- Hàng 1 mới $=$ hàng 1 $- m_1 \cdot$ hàng 3: $x_1$: $2{,}75 - 0{,}31006 \cdot 1{,}15 = 2{,}39344$; $x_2$: $1{,}78 - 0{,}31006 \cdot 2{,}70 = 0{,}94285$;
+  vế phải: $13{,}62 - 0{,}31006 \cdot 39{,}72 = 1{,}30458$.
+- Hàng 2 mới $=$ hàng 2 $- m_2 \cdot$ hàng 3: $x_1$: $3{,}28 - 0{,}32123 \cdot 1{,}15 = 2{,}91059$; $x_2$: $0{,}71 - 0{,}32123 \cdot 2{,}70 = -0{,}15732$;
+  vế phải: $17{,}98 - 0{,}32123 \cdot 39{,}72 = 5{,}22078$.
+
+**Bước 2: chọn trụ thứ hai.** Bỏ hàng 3 và cột $x_3$, còn hệ
+
+$$
+\begin{cases}
+2{,}39344x_1 + 0{,}94285x_2 = 1{,}30458 \\
+2{,}91059x_1 - 0{,}15732x_2 = 5{,}22078
+\end{cases}
+$$
+
+Phần tử lớn nhất là $2{,}91059$ (hàng 2, cột $x_1$). $m = \dfrac{2{,}39344}{2{,}91059} = 0{,}82232$. Hàng 1 trừ $m$ lần hàng 2:
+
+$$
+\big(0{,}94285 + 0{,}82232 \cdot 0{,}15732\big)x_2 = 1{,}30458 - 0{,}82232 \cdot 5{,}22078
+\ \Longleftrightarrow\ 1{,}07222\,x_2 = -2{,}98858 .
+$$
+
+**Bước 3: giải ngược theo thứ tự hàng trụ.**
+
+- $x_2 = -2{,}98858/1{,}07222 = -2{,}78729$.
+- Từ hàng trụ thứ hai: $x_1 = \dfrac{5{,}22078 + 0{,}15732\,x_2}{2{,}91059} = \dfrac{4{,}78228}{2{,}91059} = 1{,}64307$.
+- Từ hàng trụ thứ nhất: $x_3 = \dfrac{39{,}72 - 1{,}15x_1 - 2{,}70x_2}{3{,}58} = \dfrac{45{,}35615}{3{,}58} = 12{,}66932$.
+
+**Kết luận.** $x \approx (1{,}64307;\ -2{,}78729;\ 12{,}66932)$. Thử lại phương trình 1:
+$2{,}75 \cdot 1{,}64307 + 1{,}78 \cdot (-2{,}78729) + 1{,}11 \cdot 12{,}66932 = 13{,}6200$. (Nếu làm tròn mọi kết quả trung gian
+tới 5 chữ số, chữ số cuối của $x_2$ có thể lệch một đơn vị.)
+
+</LoiGiai>
