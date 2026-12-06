@@ -1,0 +1,43 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-tuong-duong]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 3
+bo_de: bo-006
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk2-d2
+---
+
+Trên tập hợp các số nguyên $\mathbb{Z}$ xét quan hệ $\mathcal{S}$ xác định như sau: Với $a, b \in \mathbb{Z}$, ký hiệu $a \mathcal{S} b$ được hiểu là $a - b$ chia hết cho $5$.
+
+i) Chứng tỏ $\mathcal{S}$ là một quan hệ tương đương.
+
+ii) Tìm tập hợp các lớp tương đương của $\mathbb{Z}$ theo quan hệ $\mathcal{S}$.
+
+<LoiGiai>
+
+**Bước 1 (phản xạ).** Với mọi $a \in \mathbb{Z}$: $a - a = 0 = 5 \cdot 0$ chia hết cho $5$, nên $a \mathcal{S} a$.
+
+**Bước 2 (đối xứng).** Nếu $a \mathcal{S} b$ thì $a - b = 5k$ với $k \in \mathbb{Z}$; khi đó $b - a = 5(-k)$ cũng chia hết cho $5$, nên $b \mathcal{S} a$.
+
+**Bước 3 (bắc cầu).** Nếu $a - b = 5k$ và $b - c = 5l$ ($k, l \in \mathbb{Z}$) thì $a - c = (a - b) + (b - c) = 5(k + l)$, nên $a \mathcal{S} c$.
+
+Vậy $\mathcal{S}$ là quan hệ tương đương (quan hệ đồng dư modulo $5$, viết $a \equiv b \pmod 5$).
+
+**Bước 4 (các lớp).** Theo phép chia có dư, mỗi $a \in \mathbb{Z}$ viết duy nhất được dưới dạng $a = 5q + r$ với $r \in \{0, 1, 2, 3, 4\}$. Khi đó $a - r = 5q$, nên $a \in [r]$. Hai số dư khác nhau $r \ne s$ trong $\{0, \dots, 4\}$ có $0 < |r - s| < 5$, không chia hết cho $5$, nên $[r] \ne [s]$. Vậy có đúng năm lớp:
+
+$$
+[r] = \{5k + r \mid k \in \mathbb{Z}\} = \{\dots, r - 10, r - 5, r, r + 5, r + 10, \dots\}, \quad r = 0, 1, 2, 3, 4,
+$$
+
+ví dụ $[2] = \{\dots, -8, -3, 2, 7, 12, \dots\}$.
+
+**Bước 5 (tập thương).** Tập các lớp tương đương là
+
+$$
+\mathbb{Z} / \mathcal{S} = \{[0], [1], [2], [3], [4]\},
+$$
+
+năm lớp đôi một rời nhau và hợp lại bằng $\mathbb{Z}$ (một phân hoạch của $\mathbb{Z}$), thường ký hiệu $\mathbb{Z}_5$.
+
+</LoiGiai>

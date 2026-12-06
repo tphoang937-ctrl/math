@@ -1,0 +1,43 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: thong-hieu
+loai_loi_giai: tu-soan
+diem: 2
+bo_de: bo-004
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2023-2024-hk1-d2
+---
+
+Giả sử $X$ là một tập hợp khác $\varnothing$, $\wp(X)$ là tập hợp các tập hợp con của $X$. Xét quan hệ hai ngôi $R$ trên $\wp(X)$ như sau:
+
+$$
+\forall A, B \in \wp(X), \quad A \,R\, B \iff A \subseteq B.
+$$
+
+a. Chứng minh $R$ là một quan hệ thứ tự trên $\wp(X)$.
+
+b. Nếu $X = \{a, b, c\}$, hãy tìm phần tử nhỏ nhất, lớn nhất, inf và sup của tập $M = \{\{b\}, \{c\}, \{b, c\}\}$ theo quan hệ thứ tự $R$.
+
+<LoiGiai>
+
+**a.**
+
+- Phản xạ: mọi tập là tập con của chính nó, $A \subseteq A$.
+- Phản xứng: $A \subseteq B$ và $B \subseteq A$ thì $A = B$ (định nghĩa hai tập bằng nhau).
+- Bắc cầu: nếu $A \subseteq B$, $B \subseteq C$ thì mọi $x \in A$ thuộc $B$, rồi thuộc $C$; vậy $A \subseteq C$.
+
+Vậy $R$ là quan hệ thứ tự trên $\wp(X)$.
+
+**b.**
+
+**Bước 1.** $\{b\} \subseteq \{b, c\}$, $\{c\} \subseteq \{b, c\}$; $\{b\}$ và $\{c\}$ không so sánh được.
+
+**Bước 2.** Phần tử lớn nhất: $\{b, c\}$ (chứa mọi phần tử của $M$). Phần tử nhỏ nhất: **không có** (nó phải nằm trong cả $\{b\}$ và $\{c\}$, mà thuộc $M$).
+
+**Bước 3 (sup).** Chặn trên của $M$ là các tập chứa $\{b\} \cup \{c\} \cup \{b, c\} = \{b, c\}$; nhỏ nhất là $\{b, c\}$. Vậy $\sup M = \{b, c\} = \max M$.
+
+**Bước 4 (inf).** Chặn dưới là các tập con của $\{b\} \cap \{c\} \cap \{b, c\} = \varnothing$, tức chỉ có $\varnothing$. Vậy $\inf M = \varnothing$ (không thuộc $M$).
+
+Tổng quát, trong $(\wp(X), \subseteq)$: sup là hợp, inf là giao.
+
+</LoiGiai>

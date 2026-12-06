@@ -1,0 +1,54 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-thu-tu]
+muc: van-dung
+loai_loi_giai: tu-soan
+diem: 3
+bo_de: bo-012
+thu_tu: 12
+nguon_noi_bo: cau-truc-roi-rac-de-gk-2026-2027-hk1-d1
+---
+
+Cho $\mathcal{R}$ là quan hệ trên tập tất cả các cặp có thứ tự hai số nguyên dương sao cho $(a, b) \,\mathcal{R}\, (c, d)$ nếu và chỉ nếu $a \le c$ và $b$ là ước số của $d$.
+
+1. Chứng minh rằng $\mathcal{R}$ là một quan hệ thứ tự. $\mathcal{R}$ là một quan hệ thứ tự toàn phần hay bộ phận?
+2. Cho tập $A = \{(1, 2), (3, 4), (2, 3), (2, 5), (4, 8), (3, 16)\}$, hãy vẽ biểu đồ Hasse của $A$ với quan hệ thứ tự trên.
+3. Tìm phần tử lớn nhất, bé nhất, tối đại, tối tiểu, sup và inf của $A$.
+
+<LoiGiai>
+
+**1.**
+
+**Bước 1 (phản xạ).** $a \le a$ và $b \mid b$, nên $(a, b) \,\mathcal{R}\, (a, b)$.
+
+**Bước 2 (phản xứng).** Giả sử $(a, b) \,\mathcal{R}\, (c, d)$ và $(c, d) \,\mathcal{R}\, (a, b)$. Từ $a \le c$ và $c \le a$ được $a = c$. Từ $b \mid d$ và $d \mid b$: $d = kb$, $b = ld$ với $k, l$ nguyên dương, nên $b = lkb$, $lk = 1$, $k = l = 1$, tức $b = d$. Vậy $(a, b) = (c, d)$.
+
+**Bước 3 (bắc cầu).** Nếu $(a, b) \,\mathcal{R}\, (c, d)$ và $(c, d) \,\mathcal{R}\, (e, f)$ thì $a \le c \le e$ và $d = kb$, $f = ld$ nên $f = (lk) b$, tức $b \mid f$. Vậy $(a, b) \,\mathcal{R}\, (e, f)$.
+
+Ba tính chất phản xạ, phản xứng, bắc cầu cho thấy $\mathcal{R}$ là quan hệ thứ tự. (Phản xứng của "chia hết" cần các số **dương**: trên $\mathbb{Z}$ có $2 \mid -2$ và $-2 \mid 2$ mà $2 \ne -2$.)
+
+$\mathcal{R}$ là thứ tự **bộ phận** (không toàn phần): $(2, 3)$ và $(2, 5)$ không so sánh được vì $3 \nmid 5$ và $5 \nmid 3$.
+
+**2.** Xét từng cặp ($x \prec y$ nghĩa là $x \,\mathcal{R}\, y$, $x \ne y$):
+
+- $(1, 2) \prec (3, 4)$, $(1, 2) \prec (4, 8)$, $(1, 2) \prec (3, 16)$ (vì $1 \le 3, 4$ và $2 \mid 4, 8, 16$).
+- $(3, 4) \prec (4, 8)$ và $(3, 4) \prec (3, 16)$ (vì $4 \mid 8$, $4 \mid 16$).
+- $(4, 8)$ và $(3, 16)$ không so sánh được ($4 > 3$, còn $16 \nmid 8$).
+- $(2, 3)$ không so sánh được với phần tử nào khác (không thành phần sau nào khác là bội hay ước của $3$); tương tự $(2, 5)$.
+
+Bỏ các cặp suy ra được nhờ bắc cầu (ví dụ $(1, 2) \prec (4, 8)$ đi qua $(3, 4)$), biểu đồ Hasse có ba cạnh:
+
+- $(1, 2)$ nối lên $(3, 4)$;
+- $(3, 4)$ nối lên $(4, 8)$ và lên $(3, 16)$;
+- $(2, 3)$ và $(2, 5)$ là hai điểm đứng riêng, không có cạnh.
+
+**3.**
+
+- **Lớn nhất, bé nhất:** không có (đã có hai phần tử cô lập $(2, 3)$, $(2, 5)$ không so sánh được với nhau).
+- **Tối đại:** các phần tử không có gì lớn hơn trong $A$: $(2, 3)$, $(2, 5)$, $(4, 8)$, $(3, 16)$.
+- **Tối tiểu:** $(1, 2)$, $(2, 3)$, $(2, 5)$.
+- **sup:** $(c, d)$ là chặn trên $\iff c \ge \max(1, 3, 2, 2, 4, 3) = 4$ và $d$ là bội chung của $2, 4, 3, 5, 8, 16$, tức $\text{BCNN} = 240 \mid d$. Chặn trên nhỏ nhất là $(4, 240)$: $\sup A = (4, 240)$.
+- **inf:** $(c, d)$ là chặn dưới $\iff c \le 1$ và $d$ là ước chung của $2, 4, 3, 5, 8, 16$, tức $d = 1$. Vậy $\inf A = (1, 1)$.
+
+sup và inf tìm trong tập nền (mọi cặp số nguyên dương) nên không bắt buộc thuộc $A$; ở đây cả hai đều nằm ngoài $A$.
+
+</LoiGiai>

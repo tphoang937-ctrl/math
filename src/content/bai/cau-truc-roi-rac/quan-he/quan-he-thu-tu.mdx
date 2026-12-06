@@ -1,0 +1,455 @@
+---
+mo_ta: Quan hệ thứ tự bộ phận và toàn phần, thứ tự từ điển, biểu đồ Hasse; phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu; chặn trên, chặn dưới, sup và inf trong tập nền; sắp xếp tô pô.
+thoi_luong: 110
+nguon:
+  - tai_lieu: cau-truc-roi-rac-bg-c3
+    vi_tri: "Chương 3, §3.2.5 (tính phản xứng, quan hệ thứ tự bộ phận và toàn phần), §3.2.6 (thứ tự từ điển)"
+  - tai_lieu: cau-truc-roi-rac-sach-rosen
+    vi_tri: "Chương Quan hệ: thứ tự bộ phận, biểu đồ Hasse, phần tử cực đại và cực tiểu, cận trên, cận dưới, dàn, sắp xếp tô pô"
+cap_nhat: 2026-12-06
+---
+
+import HasseThuTu from '../../../../components/tuong-tac/cau-truc-roi-rac/HasseThuTu.astro';
+import BieuDoHasse from '../../../../components/tuong-tac/co-so-toan/BieuDoHasse.tsx';
+
+## Trực giác
+
+Thứ tự quen thuộc nhất là $\le$ trên các số: hai số bất kỳ luôn so sánh được. Nhưng nhiều "thứ tự" trong thực tế **không** so sánh được mọi cặp:
+
+- Bài học có quan hệ "phải học trước": "Mệnh đề" phải trước "Quy nạp", nhưng "Tập hợp" và "Vị từ" thì không bài nào bắt buộc trước bài nào. Trang này dựng lộ trình học đúng bằng một quan hệ như vậy.
+- Tập con với bao hàm: $\{1\} \subseteq \{1, 2\}$, nhưng $\{1\}$ và $\{2\}$ không tập nào chứa tập nào.
+- So sánh hai mô hình theo **hai** tiêu chí (độ chính xác và tốc độ): mô hình $A$ "trội hơn" $B$ khi $A$ không kém $B$ ở cả hai tiêu chí. Hai mô hình mỗi cái giỏi một mặt thì không so sánh được. Những mô hình không bị mô hình nào trội hơn tạo thành **biên Pareto**, chính là các phần tử **tối đại** của bài này.
+
+Một **quan hệ thứ tự** chỉ đòi: phản xạ (mỗi thứ "không kém" chính nó), phản xứng (hai thứ "không kém" nhau thì trùng nhau) và bắc cầu. Khi mọi cặp so sánh được, thứ tự là **toàn phần**; nói chung chỉ là **bộ phận**.
+
+Vì có cặp không so sánh được, các khái niệm "lớn nhất" tách làm hai: **lớn nhất** (lớn hơn hay bằng mọi phần tử) và **tối đại** (không có gì lớn hơn hẳn nó). Biểu đồ Hasse giúp nhìn thấy ngay sự khác nhau.
+
+## Minh hoạ tương tác
+
+**Biểu đồ Hasse, sup, inf.** Chọn quan hệ và gõ tập $A$ (số hoặc cặp số, cách nhau bằng dấu phẩy). Biểu đồ đặt phần tử nhỏ hơn ở thấp hơn và chỉ nối hai phần tử kề nhau. Bên dưới là phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu (tìm **trong $A$**) và sup, inf (tìm **trong tập nền**, có thể nằm ngoài $A$). Thử:
+
+- quan hệ chia hết với $A = 4, 6, 8, 12$ rồi thêm số $24$: phần tử lớn nhất xuất hiện và trùng với sup;
+- quan hệ $(a \le c$ và $b \mid d)$ với tập mặc định: hai điểm $(2, 3)$, $(2, 5)$ đứng riêng, không nối với ai;
+- quan hệ từ điển: biểu đồ luôn là một đường thẳng (một xích).
+
+<HasseThuTu thu_tu="le-chia" />
+
+**Tập con và bao hàm.** Biểu đồ Hasse của $\mathcal{P}(\{1, 2, 3\})$ là một hình lập phương. Chọn vài tập con làm $A$ để thấy sup là hợp, inf là giao.
+
+<BieuDoHasse client:visible tap="tap-con" k={3} />
+
+## Định nghĩa
+
+### Quan hệ thứ tự
+
+<DinhNghia tieu_de="quan hệ thứ tự, tập sắp thứ tự">
+
+Quan hệ $\preceq$ trên tập $A$ là **quan hệ thứ tự** (thứ tự bộ phận) nếu nó phản xạ, phản xứng và bắc cầu. Cặp $(A, \preceq)$ gọi là **tập sắp thứ tự**. Viết $a \prec b$ khi $a \preceq b$ và $a \ne b$.
+
+- $a, b$ **so sánh được** nếu $a \preceq b$ hoặc $b \preceq a$.
+- $\preceq$ là **thứ tự toàn phần** (tuyến tính) nếu mọi cặp phần tử đều so sánh được; ngược lại là thứ tự **bộ phận**.
+- Một tập con mà mọi cặp phần tử của nó so sánh được gọi là một **xích**.
+
+</DinhNghia>
+
+Ví dụ chuẩn: $\le$ trên $\mathbb{R}$ (toàn phần); chia hết $\mid$ trên $\mathbb{N}^*$ (bộ phận: $2 \nmid 3$, $3 \nmid 2$); bao hàm $\subseteq$ trên $\mathcal{P}(X)$ (bộ phận khi $|X| \ge 2$); **thứ tự tích** trên $\mathbb{Z} \times \mathbb{Z}$: $(a, b) \preceq (c, d) \iff a \le c$ và $b \le d$ (bộ phận). Chú ý: chia hết trên $\mathbb{Z}$ **không** là thứ tự, vì $2 \mid -2$ và $-2 \mid 2$ mà $2 \ne -2$.
+
+<DinhNghia tieu_de="thứ tự từ điển">
+
+Cho $(A, \le_A)$, $(B, \le_B)$ là hai tập sắp thứ tự. **Thứ tự từ điển** trên $A \times B$:
+
+$$
+(a, b) \preceq (a', b') \iff a <_A a' \ \lor\ \big(a = a' \land b \le_B b'\big).
+$$
+
+So sánh thành phần đầu; chỉ khi thành phần đầu bằng nhau mới xét thành phần sau. Với các xâu ký tự, so lần lượt từng ký tự; nếu một xâu là đoạn đầu của xâu kia thì xâu ngắn hơn đứng trước. Đây là cách sắp xếp từ trong từ điển và cách sắp các bộ khi gọi `sorted` trong Python.
+
+</DinhNghia>
+
+<DinhLy tieu_de="thứ tự từ điển là thứ tự; toàn phần nếu hai thành phần toàn phần">
+
+Thứ tự từ điển trên $A \times B$ là một quan hệ thứ tự. Nếu $\le_A$ và $\le_B$ đều toàn phần thì nó toàn phần.
+
+</DinhLy>
+
+**Chứng minh.** Phản xạ: $a = a$ và $b \le_B b$.
+Phản xứng: giả sử $(a, b) \preceq (a', b')$ và $(a', b') \preceq (a, b)$. Nếu $a \ne a'$ thì phải có $a <_A a'$ và $a' <_A a$, mâu thuẫn với phản xứng của $\le_A$. Vậy $a = a'$, rồi $b \le_B b'$, $b' \le_B b$ nên $b = b'$.
+Bắc cầu: giả sử $(a, b) \preceq (a', b') \preceq (a'', b'')$. Nếu một trong hai bước có thành phần đầu tăng thực sự thì $a <_A a''$ (vì $a \le_A a' \le_A a''$ với ít nhất một dấu thực sự, và phản xứng loại trừ $a = a''$). Nếu cả hai bước có $a = a' = a''$ thì $b \le_B b' \le_B b''$.
+Toàn phần: với $(a, b)$, $(a', b')$: nếu $a \ne a'$ thì $a <_A a'$ hoặc $a' <_A a$; nếu $a = a'$ thì $b, b'$ so sánh được theo $\le_B$. $\blacksquare$
+
+### Biểu đồ Hasse
+
+<DinhNghia tieu_de="phủ trực tiếp, biểu đồ Hasse">
+
+Trong tập sắp thứ tự hữu hạn, $b$ **phủ** $a$ nếu $a \prec b$ và không có $c$ nào với $a \prec c \prec b$. **Biểu đồ Hasse** vẽ mỗi phần tử một điểm, đặt $b$ cao hơn $a$ khi $a \prec b$, và nối $a$ với $b$ bằng một đoạn thẳng khi $b$ phủ $a$.
+
+</DinhNghia>
+
+So với đồ thị có hướng của quan hệ, biểu đồ Hasse bỏ ba thứ suy ra được: các khuyên (phản xạ), các cạnh tắt (bắc cầu) và chiều mũi tên (luôn hướng lên). Từ biểu đồ khôi phục được quan hệ: $a \preceq b$ khi và chỉ khi có đường đi **đi lên** từ $a$ tới $b$ (kể cả đường độ dài $0$).
+
+### Phần tử đặc biệt
+
+<DinhNghia tieu_de="lớn nhất, nhỏ nhất, tối đại, tối tiểu">
+
+Cho $(A, \preceq)$ và $S \subseteq A$, $S \ne \varnothing$.
+
+- $m \in S$ là phần tử **lớn nhất** của $S$ nếu $x \preceq m$ với mọi $x \in S$; **nhỏ nhất** nếu $m \preceq x$ với mọi $x \in S$. Ký hiệu $\max S$, $\min S$.
+- $m \in S$ là phần tử **tối đại** của $S$ nếu không có $x \in S$ với $m \prec x$; **tối tiểu** nếu không có $x \in S$ với $x \prec m$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="quan hệ giữa các phần tử đặc biệt">
+
+1. Phần tử lớn nhất (nhỏ nhất), nếu có, là duy nhất; khi đó nó là phần tử tối đại (tối tiểu) **duy nhất**.
+2. Mọi tập con hữu hạn khác rỗng có ít nhất một phần tử tối đại và một phần tử tối tiểu.
+3. Trong một xích (thứ tự toàn phần), tối đại $\iff$ lớn nhất và tối tiểu $\iff$ nhỏ nhất.
+
+</DinhLy>
+
+**Chứng minh.**
+
+1. Nếu $m, m'$ cùng lớn nhất thì $m \preceq m'$ và $m' \preceq m$, nên $m = m'$ (phản xứng). Nếu $m$ lớn nhất và $m \prec x$ với $x \in S$ thì cũng có $x \preceq m$, phản xứng cho $x = m$, mâu thuẫn; vậy $m$ tối đại. Nếu $m'$ là một phần tử tối đại khác thì $m' \preceq m$ và $m' \ne m$ cho $m' \prec m$, trái với $m'$ tối đại.
+2. Lấy $x_1 \in S$. Nếu $x_1$ không tối đại, có $x_2 \in S$ với $x_1 \prec x_2$; tiếp tục được dãy $x_1 \prec x_2 \prec \cdots$. Các phần tử trong dãy đôi một khác nhau (nếu $x_i = x_j$ với $i < j$ thì bắc cầu cho $x_i \prec x_j = x_i$, vô lý), nên dãy dừng sau không quá $|S|$ bước, tại một phần tử tối đại.
+3. Nếu $m$ tối đại trong một xích thì với mọi $x$: $x \preceq m$ hoặc $m \prec x$; khả năng thứ hai bị loại, nên $m$ lớn nhất. $\blacksquare$
+
+Ý 2 sai với tập vô hạn: $(\mathbb{Z}, \le)$ không có phần tử tối đại nào.
+
+<DinhNghia tieu_de="chặn trên, chặn dưới, sup, inf">
+
+Cho $(A, \preceq)$ và $S \subseteq A$.
+
+- $u \in A$ là một **chặn trên** (cận trên) của $S$ nếu $x \preceq u$ với mọi $x \in S$; **chặn dưới** nếu $u \preceq x$ với mọi $x \in S$.
+- **Cận trên đúng** $\sup S$ là phần tử **nhỏ nhất** của tập các chặn trên (nếu có); **cận dưới đúng** $\inf S$ là phần tử **lớn nhất** của tập các chặn dưới (nếu có).
+
+Chặn trên, sup tìm trong **toàn bộ $A$**, không đòi thuộc $S$. Nếu $S$ có phần tử lớn nhất thì $\sup S = \max S$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="sup và inf trong các thứ tự quen thuộc">
+
+| Tập sắp thứ tự | $\sup\{a, b\}$ | $\inf\{a, b\}$ |
+|---|---|---|
+| $(\mathbb{N}^*, \mid)$ | BCNN$(a, b)$ | ƯCLN$(a, b)$ |
+| $(\mathcal{P}(X), \subseteq)$ | $a \cup b$ | $a \cap b$ |
+| $(\mathbb{Z}^2$, thứ tự tích$)$ | (max từng thành phần) | (min từng thành phần) |
+| $(\mathbb{R}, \le)$ | $\max(a, b)$ | $\min(a, b)$ |
+
+Với tập hữu hạn nhiều phần tử, lấy BCNN, ƯCLN, hợp, giao, max, min của **tất cả** các phần tử.
+
+</TinhChat>
+
+Lấy dòng đầu làm ví dụ: chặn trên của $\{a, b\}$ là các bội chung; $m = \mathrm{BCNN}(a, b)$ là một bội chung và **chia hết** mọi bội chung khác, tức $m \mid u$ với mọi chặn trên $u$. Đó đúng là "chặn trên nhỏ nhất **theo quan hệ chia hết**", không chỉ nhỏ nhất về độ lớn. Một tập sắp thứ tự mà mọi cặp phần tử đều có sup và inf gọi là một **dàn**; bốn ví dụ trên đều là dàn.
+
+### Sắp xếp tô pô
+
+<DinhLy tieu_de="mở rộng thành thứ tự toàn phần">
+
+Mọi thứ tự $\preceq$ trên tập hữu hạn $A$ đều mở rộng được thành một thứ tự toàn phần $\le^*$ (nghĩa là $a \preceq b \Rightarrow a \le^* b$). Cách làm, gọi là **sắp xếp tô pô**: lặp lại "lấy ra một phần tử tối tiểu của phần còn lại, xếp vào cuối danh sách".
+
+</DinhLy>
+
+**Chứng minh.** Theo ý 2 của định lý về phần tử đặc biệt, phần còn lại (khác rỗng) luôn có phần tử tối tiểu, nên thủ tục chạy đến hết, cho danh sách $a_1, a_2, \dots, a_n$. Nếu $a_i \prec a_j$ thì $a_j$ không thể được lấy ra trước $a_i$: lúc $a_j$ được lấy, nếu $a_i$ còn trong phần còn lại thì $a_j$ không tối tiểu. Vậy $i < j$. $\blacksquare$
+
+Đây là cách một trình quản lý gói cài thư viện theo thứ tự phụ thuộc, một hệ thống chạy các bước của một đường ống dữ liệu (pipeline) dạng đồ thị không chu trình, hay một người học chọn thứ tự học các bài khi đã biết bài nào cần học trước.
+
+## Ví dụ
+
+<ViDu tieu_de="chia hết là thứ tự trên số nguyên dương, không trên số nguyên">
+
+Chứng minh $\mid$ là quan hệ thứ tự bộ phận trên $\mathbb{N}^*$, và không là quan hệ thứ tự trên $\mathbb{Z}$.
+
+**Lời giải.**
+
+**Bước 1.** Phản xạ: $a = 1 \cdot a$. Bắc cầu: $b = ka$, $c = lb$ cho $c = (lk)a$.
+
+**Bước 2 (phản xứng trên $\mathbb{N}^*$).** Nếu $b = ka$ và $a = lb$ với $k, l \in \mathbb{N}^*$ thì $a = lka$, nên $lk = 1$, $k = l = 1$, $a = b$.
+
+**Bước 3 (bộ phận).** $2$ và $3$ không so sánh được.
+
+**Bước 4 (trên $\mathbb{Z}$).** $2 = (-1)(-2)$ nên $-2 \mid 2$, và $2 \mid -2$, nhưng $2 \ne -2$: phản xứng sai. Chỗ hỏng ở Bước 2: $lk = 1$ trong $\mathbb{Z}$ còn cho $k = l = -1$.
+
+Thêm một điều bất ngờ: trên $\mathbb{N} = \{0, 1, 2, \dots\}$ thì $\mid$ vẫn là thứ tự, và vì $n \mid 0$ với mọi $n$ nên $0$ là phần tử **lớn nhất**, $1$ là phần tử nhỏ nhất.
+
+</ViDu>
+
+<ViDu tieu_de="biểu đồ Hasse của các ước của 12">
+
+Vẽ biểu đồ Hasse của $A = \{1, 2, 3, 4, 6, 12\}$ với quan hệ chia hết và tìm các phần tử đặc biệt.
+
+**Lời giải.**
+
+**Bước 1 (quan hệ phủ).** $2$ phủ $1$; $3$ phủ $1$; $4$ phủ $2$; $6$ phủ $2$ và $3$; $12$ phủ $4$ và $6$. (Ví dụ $12$ không phủ $2$ vì $2 \mid 4 \mid 12$.)
+
+**Bước 2 (vẽ).** Ba tầng giữa: tầng dưới cùng $1$; tầng 1: $2$, $3$; tầng 2: $4$, $6$; trên cùng $12$. Bảy đoạn nối: $1\!-\!2$, $1\!-\!3$, $2\!-\!4$, $2\!-\!6$, $3\!-\!6$, $4\!-\!12$, $6\!-\!12$.
+
+**Bước 3.** Nhỏ nhất $1$, lớn nhất $12$ (cũng là tối tiểu, tối đại duy nhất). Thứ tự không toàn phần: $4$ và $6$ không so sánh được; $4$ và $3$ cũng vậy.
+
+</ViDu>
+
+<ViDu tieu_de="sup và inf có thể nằm ngoài tập">
+
+Trong $(\mathbb{N}^*, \mid)$ cho $S = \{6, 10, 15\}$. Tìm phần tử lớn nhất, nhỏ nhất, tối đại, tối tiểu, $\sup S$, $\inf S$.
+
+**Lời giải.**
+
+**Bước 1.** Không cặp nào trong $S$ chia hết cho nhau ($6 \nmid 10$, $6 \nmid 15$, $10 \nmid 15$ và ngược lại). Vậy $S$ gồm ba phần tử đôi một không so sánh được: cả ba vừa tối đại vừa tối tiểu; không có lớn nhất, nhỏ nhất.
+
+**Bước 2.** Chặn trên là bội chung của $6, 10, 15$, tức bội của $\mathrm{BCNN} = 30$. Trong các bội của $30$, $30$ chia hết mọi số khác: $\sup S = 30$.
+
+**Bước 3.** Chặn dưới là ước chung: chỉ có $1$ (vì ƯCLN$(6, 10, 15) = 1$). Vậy $\inf S = 1$.
+
+Thử trong minh hoạ (quan hệ chia hết, gõ $6, 10, 15$): biểu đồ là ba điểm rời nhau, nhưng sup và inf vẫn tồn tại trong $\mathbb{N}^*$.
+
+</ViDu>
+
+<ViDu tieu_de="biên Pareto là tập phần tử tối đại">
+
+Năm mô hình được đánh giá bằng cặp (độ chính xác %, tốc độ xử lý nghìn mẫu/giây): $M_1 = (80, 5)$, $M_2 = (85, 3)$, $M_3 = (78, 6)$, $M_4 = (85, 4)$, $M_5 = (70, 2)$. Với thứ tự tích (cả hai càng lớn càng tốt), tìm các phần tử tối đại, nhỏ nhất và $\sup$.
+
+**Lời giải.**
+
+**Bước 1 (so sánh).** $M_5 \preceq$ mọi mô hình khác (cả hai thành phần nhỏ nhất). $M_2 \prec M_4$ ($85 = 85$, $3 < 4$). Các cặp $M_1, M_3, M_4$ không so sánh được: ví dụ $M_1$ có độ chính xác thấp hơn $M_4$ nhưng nhanh hơn.
+
+**Bước 2.** Tối đại: $M_1, M_3, M_4$ (không ai trội hơn họ); $M_2$ không tối đại vì bị $M_4$ trội. Đây là **biên Pareto**: chọn mô hình nào trong ba cái là đánh đổi giữa hai tiêu chí, còn chọn $M_2$ hay $M_5$ thì luôn có lựa chọn tốt hơn.
+
+**Bước 3.** Nhỏ nhất: $M_5$. Không có lớn nhất. $\sup = (\max, \max) = (85, 6)$: một "mô hình lý tưởng" không có trong danh sách.
+
+</ViDu>
+
+<ViDu tieu_de="sắp xếp tô pô một lộ trình học">
+
+Sáu bài học với quan hệ "học trước": $a \prec b$ gồm: Mệnh đề $\prec$ Tương đương logic; Mệnh đề $\prec$ Vị từ; Tương đương logic $\prec$ Suy luận; Suy luận $\prec$ Chứng minh; Vị từ $\prec$ Chứng minh; Chứng minh $\prec$ Quy nạp (cùng các cặp suy ra nhờ bắc cầu). Tìm một thứ tự học hợp lệ.
+
+**Lời giải.** Lặp lại "lấy một bài tối tiểu":
+
+- Ban đầu chỉ Mệnh đề không cần bài nào trước: lấy Mệnh đề.
+- Còn lại, tối tiểu: Tương đương logic, Vị từ. Lấy Tương đương logic.
+- Tối tiểu: Vị từ, Suy luận. Lấy Vị từ, rồi Suy luận.
+- Tiếp theo Chứng minh, cuối cùng Quy nạp.
+
+Một thứ tự: Mệnh đề, Tương đương logic, Vị từ, Suy luận, Chứng minh, Quy nạp. Thứ tự khác cũng hợp lệ: Mệnh đề, Vị từ, Tương đương logic, Suy luận, Chứng minh, Quy nạp. Có nhiều mở rộng toàn phần vì Vị từ không so sánh được với Tương đương logic và Suy luận. Đây đúng là chương đầu của môn này.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Quan hệ nào là quan hệ thứ tự trên $\{1, 2, 3\}$?
+
+<TracNghiem lua_chon={['{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)}', '{(1, 1), (2, 2), (3, 3), (1, 2), (2, 3)}', '{(1, 1), (2, 2), (3, 3), (1, 3), (3, 2), (1, 2)}', '{(1, 2), (2, 3), (1, 3)}']} dung={2} />
+
+<LoiGiai>
+
+**Bước 1.** Phương án 1 không phản xứng ($(1, 2)$, $(2, 1)$). Phương án 2 không bắc cầu (có $(1, 2)$, $(2, 3)$ mà thiếu $(1, 3)$). Phương án 4 không phản xạ.
+
+**Bước 2.** Phương án 3: phản xạ; phản xứng (không có cặp hai chiều ngoài đường chéo); bắc cầu (các chuỗi ngoài đường chéo: $1 \to 3 \to 2$ cần $(1, 2)$, có). Đây là thứ tự toàn phần $1 \prec 3 \prec 2$.
+
+Kết luận: phương án 3.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Biểu đồ Hasse của tập các ước dương của $18$ với quan hệ chia hết có bao nhiêu đoạn nối?
+
+<DapSo gia_tri="7" />
+
+<LoiGiai>
+
+**Bước 1.** Ước của $18$: $1, 2, 3, 6, 9, 18$.
+
+**Bước 2 (phủ trực tiếp).** $b$ phủ $a$ khi $b / a$ là số nguyên tố: $1\!-\!2$, $1\!-\!3$, $2\!-\!6$, $3\!-\!6$, $3\!-\!9$, $6\!-\!18$, $9\!-\!18$.
+
+Kết luận: $7$ đoạn. (Không nối $1\!-\!6$, $2\!-\!18$… vì có phần tử ở giữa.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Biểu đồ Hasse của $(\mathcal{P}(\{1, 2, 3\}), \subseteq)$ có bao nhiêu đoạn nối?
+
+<DapSo gia_tri="12" />
+
+<LoiGiai>
+
+**Bước 1.** $T$ phủ $S$ khi $S \subseteq T$ và $T$ có đúng thêm một phần tử: $T = S \cup \{x\}$, $x \notin S$.
+
+**Bước 2.** Đếm theo $S$: mỗi tập $S$ có $|S| = k$ phần tử được phủ bởi $3 - k$ tập. Tổng $\sum_k C_3^k (3 - k) = 1 \cdot 3 + 3 \cdot 2 + 3 \cdot 1 + 1 \cdot 0 = 12$.
+
+**Kiểm tra.** Biểu đồ là hình lập phương: $8$ đỉnh, $12$ cạnh (minh hoạ thứ hai).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Trong $(\mathbb{N}^*, \mid)$ cho $S = \{2, 4, 5, 10, 12, 20, 25\}$. $S$ có bao nhiêu phần tử tối đại?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** Phần tử tối đại là phần tử không chia hết phần tử nào khác của $S$.
+
+**Bước 2.** $2 \mid 4$; $4 \mid 12$; $5 \mid 10$; $10 \mid 20$: bốn số này không tối đại. $12$, $20$, $25$ không chia hết số nào khác trong $S$.
+
+**Bước 3.** Tối đại: $12, 20, 25$, tức $3$ phần tử. (Tối tiểu: $2, 5$. Không có lớn nhất, nhỏ nhất.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Sắp xếp các cặp $(2, 5), (1, 9), (2, 1), (1, 10), (3, 0)$ theo thứ tự từ điển trên $\mathbb{Z} \times \mathbb{Z}$ (tăng dần). Cặp $(2, 1)$ đứng ở vị trí thứ mấy?
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1.** So thành phần đầu: nhóm $1$: $(1, 9), (1, 10)$; nhóm $2$: $(2, 5), (2, 1)$; nhóm $3$: $(3, 0)$.
+
+**Bước 2.** Trong mỗi nhóm so thành phần sau: $(1, 9) \prec (1, 10)$; $(2, 1) \prec (2, 5)$.
+
+**Bước 3.** Thứ tự: $(1, 9), (1, 10), (2, 1), (2, 5), (3, 0)$. Cặp $(2, 1)$ ở vị trí $3$.
+
+Chú ý $(1, 10) \prec (2, 1)$ dù $10 > 1$: thành phần đầu quyết định.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Trong $(\mathbb{N}^*, \mid)$ cho $S = \{12, 18, 30\}$. Tìm $\sup S$ và $\inf S$; nhập $\sup S$.
+
+<DapSo gia_tri="180" />
+
+<LoiGiai>
+
+**Bước 1.** $12 = 2^2 \cdot 3$, $18 = 2 \cdot 3^2$, $30 = 2 \cdot 3 \cdot 5$.
+
+**Bước 2.** $\sup S =$ BCNN $= 2^2 \cdot 3^2 \cdot 5 = 180$ (số mũ lớn nhất của từng thừa số nguyên tố).
+
+**Bước 3.** $\inf S =$ ƯCLN $= 2 \cdot 3 = 6$ (số mũ nhỏ nhất).
+
+**Kiểm tra.** $180 / 12 = 15$, $180 / 18 = 10$, $180 / 30 = 6$ đều nguyên; $12 / 6$, $18 / 6$, $30 / 6$ đều nguyên. Cả sup lẫn inf đều nằm ngoài $S$, và $S$ không có lớn nhất, nhỏ nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Trên $\mathbb{Z} \times \mathbb{Z}$ với thứ tự tích, cho $S = \{(1, 4), (2, 2), (3, 1), (2, 3)\}$. Tìm các phần tử tối tiểu, tối đại, $\inf S$, $\sup S$. Nhập số phần tử tối đại.
+
+<DapSo gia_tri="3" />
+
+<LoiGiai>
+
+**Bước 1 (so sánh).** $(2, 2) \preceq (2, 3)$. Các cặp còn lại: $(1, 4)$ với $(2, 2)$: $1 < 2$ nhưng $4 > 2$, không so sánh được; $(1, 4)$ với $(2, 3)$: $4 > 3$, không; $(1, 4)$ với $(3, 1)$: không; $(3, 1)$ với $(2, 2)$, $(2, 3)$: $3 > 2$ nhưng $1 < 2$, không.
+
+**Bước 2.** Tối tiểu: $(1, 4)$, $(2, 2)$, $(3, 1)$. Tối đại: $(1, 4)$, $(3, 1)$, $(2, 3)$, tức $3$ phần tử. ($(1, 4)$ và $(3, 1)$ vừa tối đại vừa tối tiểu.)
+
+**Bước 3.** $\inf S = (\min, \min) = (1, 1)$, $\sup S = (\max, \max) = (3, 4)$; cả hai không thuộc $S$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh: nếu $(A, \preceq)$ là tập sắp thứ tự, $S \subseteq A$ và $\sup S$ tồn tại thì nó duy nhất; nếu thêm $\sup S \in S$ thì $\sup S = \max S$.
+
+<LoiGiai>
+
+**Bước 1 (duy nhất).** $\sup S$ là phần tử nhỏ nhất của tập $U$ các chặn trên; theo định lý, phần tử nhỏ nhất của một tập nếu có là duy nhất (hai phần tử nhỏ nhất $s, s'$ cho $s \preceq s'$, $s' \preceq s$, nên $s = s'$).
+
+**Bước 2.** Đặt $s = \sup S$ và giả sử $s \in S$. Vì $s$ là chặn trên của $S$ nên $x \preceq s$ với mọi $x \in S$; cùng với $s \in S$, đó chính là định nghĩa $s = \max S$.
+
+**Bước 3 (chiều ngược, bổ sung).** Nếu $m = \max S$ thì $m$ là chặn trên, và mọi chặn trên $u$ thoả $m \preceq u$ (vì $m \in S$). Vậy $m$ là chặn trên nhỏ nhất: $\sup S = \max S$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Có bao nhiêu thứ tự toàn phần trên $\{1, 2, 3, 4, 6, 12\}$ mở rộng quan hệ chia hết (tức bao nhiêu cách sắp xếp tô pô)?
+
+<DapSo gia_tri="5" />
+
+<LoiGiai>
+
+**Bước 1.** $1$ chia hết mọi số nên phải đứng đầu; $12$ là bội của mọi số nên đứng cuối. Cần sắp $2, 3, 4, 6$ sao cho $2$ trước $4$, $2$ trước $6$, $3$ trước $6$.
+
+**Bước 2 (theo phần tử đứng đầu trong bốn số).** Phần tử đầu phải tối tiểu trong $\{2, 3, 4, 6\}$: là $2$ hoặc $3$.
+
+- Bắt đầu bằng $2$: còn $3, 4, 6$ với ràng buộc $3$ trước $6$. Trong $3! = 6$ cách sắp, đúng một nửa có $3$ trước $6$: $3$ cách.
+- Bắt đầu bằng $3$: còn $2, 4, 6$ với $2$ trước $4$ và $2$ trước $6$, nên $2$ đứng đầu, rồi $4, 6$ tuỳ ý: $2$ cách.
+
+**Bước 3.** Tổng $3 + 2 = 5$. Liệt kê: $2, 3, 4, 6$; $2, 3, 6, 4$; $2, 4, 3, 6$; $3, 2, 4, 6$; $3, 2, 6, 4$ (cùng $1$ ở đầu và $12$ ở cuối).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Trên $\mathbb{R}$ xét $x \preceq y \iff (x = y) \lor (|x| < |y|)$. Chứng minh $\preceq$ là quan hệ thứ tự, nó không toàn phần, và tìm các phần tử tối tiểu, tối đại của tập $S = \{-2, -1, 1, 2\}$.
+
+<LoiGiai>
+
+**Bước 1 (thứ tự).** Phản xạ: $x = x$. Phản xứng: nếu $x \preceq y$, $y \preceq x$ và $x \ne y$ thì $|x| < |y|$ và $|y| < |x|$, vô lý; vậy $x = y$. Bắc cầu: nếu $x \preceq y \preceq z$, các trường hợp có dấu bằng là hiển nhiên; còn lại $|x| < |y| < |z|$ nên $x \preceq z$.
+
+**Bước 2 (không toàn phần).** $1$ và $-1$: $1 \ne -1$ và $|1| = |-1|$, nên không ai $\preceq$ ai.
+
+**Bước 3 (trên $S$).** $-1, 1 \prec -2, 2$ (vì $1 < 2$); $1$ và $-1$ không so sánh được; $2$ và $-2$ cũng vậy. Tối tiểu: $-1, 1$; tối đại: $-2, 2$; không có lớn nhất, nhỏ nhất. Biểu đồ Hasse là hình "chữ X kép": cả $-1$ và $1$ đều nối lên cả $-2$ và $2$.
+
+So với quan hệ của một câu Thực chiến trong bài (khi $|x| = |y|$ thì so tiếp $x \ge y$): thêm quy tắc phá thế hoà đó biến thứ tự bộ phận này thành toàn phần, giống hệt cách thứ tự từ điển phá hoà bằng thành phần thứ hai.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="nhầm tối đại với lớn nhất">
+
+Phần tử tối đại chỉ cần "không có gì lớn hơn hẳn nó"; có thể có nhiều phần tử tối đại và không có phần tử lớn nhất (ví dụ $\{6, 10, 15\}$ theo quan hệ chia hết). Phần tử lớn nhất phải lớn hơn hay bằng **mọi** phần tử, nên phải so sánh được với mọi phần tử.
+
+</SaiLam>
+
+<SaiLam tieu_de="tìm sup, inf chỉ trong tập đã cho">
+
+Chặn trên và sup lấy trong **tập nền** (ví dụ cả $\mathbb{N}^*$), không chỉ trong $S$. "Không có phần tử lớn nhất nên không có sup" là sai: $\{4, 6, 8, 12\}$ không có lớn nhất nhưng $\sup = 24$ theo quan hệ chia hết.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng độ lớn thay cho thứ tự đang xét">
+
+Trong $(\mathbb{N}^*, \mid)$, "nhỏ nhất" nghĩa là chia hết mọi phần tử, không phải "bé nhất về giá trị". Tập $\{4, 6\}$ có $4 < 6$ nhưng không có phần tử nhỏ nhất theo $\mid$. Tương tự sup là BCNN, không phải số lớn nhất.
+
+</SaiLam>
+
+<SaiLam tieu_de="vẽ biểu đồ Hasse thừa cạnh">
+
+Không vẽ khuyên, không vẽ mũi tên, và **không** nối hai phần tử nếu có phần tử ở giữa: trong ước của $12$ không nối $1$ với $4$ (đã có $1\!-\!2\!-\!4$). Phần tử không so sánh được với ai vẫn phải vẽ, như một điểm đứng riêng.
+
+</SaiLam>
+
+<SaiLam tieu_de="cho rằng chia hết là thứ tự trên Z">
+
+Trên $\mathbb{Z}$, $2 \mid -2$ và $-2 \mid 2$ mà $2 \ne -2$: không phản xứng. Đề bài thường nói rõ tập nền là số nguyên dương (hoặc số tự nhiên khác $0$) vì lý do này; khi chứng minh phản xứng phải dùng đến tính dương.
+
+</SaiLam>

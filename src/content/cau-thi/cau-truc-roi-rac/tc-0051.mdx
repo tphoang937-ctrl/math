@@ -1,0 +1,38 @@
+---
+bai: [cau-truc-roi-rac/quan-he/quan-he-tuong-duong]
+muc: van-dung
+loai_loi_giai: tu-soan
+bo_de: bo-009
+thu_tu: 11
+nguon_noi_bo: cau-truc-roi-rac-de-ck-2025-2026-hk2-d2
+---
+
+Trên tập hợp $S = \mathbb{Z} \times (\mathbb{Z} \setminus \{0\})$, xét quan hệ $\mathcal{R}$ được xác định như sau:
+
+$$
+(a, b) \,\mathcal{R}\, (c, d) \iff ad = bc.
+$$
+
+Chứng minh $\mathcal{R}$ là một quan hệ tương đương trên $S$. Lớp tương đương của phần tử $(1, 2)$ chứa những phần tử nào?
+
+<LoiGiai>
+
+Trực giác: $(a, b)$ là phân số $\frac{a}{b}$, và $ad = bc \iff \frac{a}{b} = \frac{c}{d}$. Chứng minh dưới đây chỉ dùng phép nhân số nguyên.
+
+**Bước 1 (phản xạ).** $ab = ba$ nên $(a, b) \,\mathcal{R}\, (a, b)$.
+
+**Bước 2 (đối xứng).** Nếu $ad = bc$ thì $cb = da$, tức $(c, d) \,\mathcal{R}\, (a, b)$.
+
+**Bước 3 (bắc cầu).** Giả sử $(a, b) \,\mathcal{R}\, (c, d)$ và $(c, d) \,\mathcal{R}\, (e, f)$: $ad = bc$ và $cf = de$. Nhân đẳng thức thứ nhất với $f$: $adf = bcf = b(cf) = bde$. Suy ra $d(af - be) = 0$. Vì $(c, d) \in S$ nên $d \ne 0$, do đó $af = be$, tức $(a, b) \,\mathcal{R}\, (e, f)$. (Đây là chỗ cần điều kiện thành phần thứ hai khác $0$.)
+
+Vậy $\mathcal{R}$ là quan hệ tương đương.
+
+**Bước 4 (lớp của $(1, 2)$).** $(c, d) \in [(1, 2)] \iff 1 \cdot d = 2 \cdot c \iff d = 2c$. Vì $d \ne 0$ nên $c \ne 0$. Vậy
+
+$$
+[(1, 2)] = \{(k, 2k) \mid k \in \mathbb{Z},\ k \ne 0\} = \{\dots, (-2, -4), (-1, -2), (1, 2), (2, 4), (3, 6), \dots\},
+$$
+
+tức mọi cách viết phân số $\frac12$.
+
+</LoiGiai>
