@@ -1,0 +1,340 @@
+---
+mo_ta: Phân phối chuẩn N(μ; σ²), chuẩn hoá về N(0; 1), hàm Laplace và cách tra bảng, quy tắc 3σ, tổng các biến chuẩn độc lập, phân vị z_α và xấp xỉ chuẩn cho phân phối nhị thức.
+thoi_luong: 80
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 3, mục 3.1 Distributions (normal); Chương 4, mục 4.5 Central Limit Theorem, tr. 95–99"
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương II, §4 Đại lượng ngẫu nhiên liên tục (phân phối chuẩn) và §5 Một số định lí quan trọng dùng trong thống kê"
+cap_nhat: 2026-12-06
+---
+
+import PhanPhoiChuan from '../../../../components/tuong-tac/xac-suat/PhanPhoiChuan.tsx';
+
+## Trực giác
+
+Đo chiều cao của thật nhiều người, cân thật nhiều gói mì cùng loại, ghi sai số của một dụng cụ đo: biểu đồ tần suất gần như luôn có dạng **quả chuông** đối xứng, đỉnh ở giữa, hai đuôi giảm rất nhanh. Lý do sâu xa là **định lý giới hạn trung tâm** (chương 6): đại lượng nào là tổng của rất nhiều ảnh hưởng nhỏ, độc lập thì xấp xỉ có phân phối chuẩn.
+
+- Chỉ cần hai con số: **vị trí** $\mu$ (đỉnh chuông, cũng là kỳ vọng) và **độ rộng** $\sigma$ (độ lệch chuẩn).
+- Mọi phân phối chuẩn là cùng một hình chuông được tịnh tiến và co giãn. Vì vậy chỉ cần **một bảng tra** cho phân phối chuẩn tắc $N(0; 1)$: đổi $x$ thành "cách $\mu$ bao nhiêu lần $\sigma$", tức $z = \frac{x - \mu}{\sigma}$.
+- Quy tắc nhớ nhanh: khoảng $68\%$ giá trị nằm trong $\mu \pm \sigma$, $95\%$ trong $\mu \pm 2\sigma$, $99{,}7\%$ trong $\mu \pm 3\sigma$.
+
+Trong khoa học dữ liệu, phân phối chuẩn có mặt khắp nơi: chuẩn hoá đặc trưng (z-score), giả thiết sai số của hồi quy tuyến tính, khởi tạo trọng số mạng nơ-ron, khoảng tin cậy.
+
+## Minh hoạ tương tác
+
+Kéo $a$ và $b$ để tô $P(a < X < b)$ trên $N(\mu; \sigma^2)$ (trái); bên phải là cùng diện tích trên $N(0; 1)$ sau khi chuẩn hoá. Kéo $\mu$: cả đường cong tịnh tiến và $z$ đổi. Kéo $\sigma$: đường cong bè ra hay nhọn lên, diện tích toàn phần vẫn bằng 1. Bật "các dải μ ± σ, μ ± 2σ, μ ± 3σ" để kiểm chứng quy tắc 68–95–99,7. Dòng in đậm cho biết cách đọc kết quả bằng hàm Laplace như trong bảng tra.
+
+<PhanPhoiChuan client:visible mu={100} sigma={15} a={85} b={130} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phân phối chuẩn">
+
+$X$ có **phân phối chuẩn** với tham số $\mu \in \mathbb R$, $\sigma > 0$, ký hiệu $X \sim N(\mu; \sigma^2)$, nếu có mật độ
+
+$$
+f(x) = \frac{1}{\sigma\sqrt{2\pi}}\, e^{-\frac{(x - \mu)^2}{2\sigma^2}}, \qquad x \in \mathbb R .
+$$
+
+Khi $\mu = 0$, $\sigma = 1$ ta có **phân phối chuẩn tắc** $N(0; 1)$, mật độ $\varphi_0(z) = \frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ và hàm phân phối $\Phi(z) = \int_{-\infty}^{z} \varphi_0(t)\, dt$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="các số đặc trưng và chuẩn hoá">
+
+Nếu $X \sim N(\mu; \sigma^2)$ thì
+
+1. $E(X) = \mu$, $D(X) = \sigma^2$; mật độ đối xứng qua $\mu$, nên kỳ vọng = trung vị = mốt = $\mu$.
+2. $Z = \dfrac{X - \mu}{\sigma} \sim N(0; 1)$. Tổng quát hơn, $aX + b \sim N(a\mu + b;\ a^2\sigma^2)$ với $a \ne 0$.
+
+</DinhLy>
+
+<DinhNghia tieu_de="hàm Laplace">
+
+Nhiều giáo trình và đề thi ở Việt Nam dùng **hàm Laplace**
+
+$$
+\varphi(x) = \frac{1}{\sqrt{2\pi}}\int_0^{x} e^{-t^2/2}\, dt = \Phi(x) - 0{,}5 .
+$$
+
+$\varphi$ là hàm lẻ: $\varphi(-x) = -\varphi(x)$; $\varphi(x) \approx 0{,}5$ khi $x \ge 4$. Một số giá trị hay gặp: $\varphi(1) = 0{,}3413$, $\varphi(1{,}5) = 0{,}4332$, $\varphi(1{,}645) = 0{,}45$, $\varphi(1{,}96) = 0{,}475$, $\varphi(2) = 0{,}4772$, $\varphi(2{,}326) = 0{,}49$, $\varphi(3) = 0{,}4987$.
+
+</DinhNghia>
+
+<LuuY tieu_de="ký hiệu không thống nhất">
+
+Ký hiệu $\varphi$ (hoặc $\Phi_0$) cho hàm Laplace là quy ước của đề thi trong bộ đề của môn này; nhiều sách tiếng Anh dùng $\varphi$ cho **mật độ** chuẩn tắc. Trước khi tra bảng, xem bảng cho $\Phi(x)$ (bắt đầu từ $0{,}5$ tại $x = 0$) hay $\varphi(x) = \Phi(x) - 0{,}5$ (bắt đầu từ $0$).
+
+</LuuY>
+
+<HeQua tieu_de="công thức tính xác suất">
+
+Với $X \sim N(\mu; \sigma^2)$:
+
+$$
+P(a < X < b) = \varphi\!\left(\frac{b - \mu}{\sigma}\right) - \varphi\!\left(\frac{a - \mu}{\sigma}\right), \qquad
+P(|X - \mu| < \varepsilon) = 2\varphi\!\left(\frac{\varepsilon}{\sigma}\right) .
+$$
+
+Đặc biệt $P(|X - \mu| < 3\sigma) = 2\varphi(3) \approx 0{,}9973$ (**quy tắc 3σ**).
+
+</HeQua>
+
+<DinhLy tieu_de="tổng các biến chuẩn độc lập">
+
+Nếu $X_1 \sim N(\mu_1; \sigma_1^2)$, $X_2 \sim N(\mu_2; \sigma_2^2)$ độc lập thì
+
+$$
+X_1 + X_2 \sim N(\mu_1 + \mu_2;\ \sigma_1^2 + \sigma_2^2), \qquad X_1 - X_2 \sim N(\mu_1 - \mu_2;\ \sigma_1^2 + \sigma_2^2) .
+$$
+
+</DinhLy>
+
+<DinhNghia tieu_de="phân vị chuẩn">
+
+**Phân vị trên mức $\alpha$** của $N(0; 1)$ là số $z_\alpha$ với $P(Z > z_\alpha) = \alpha$, tức $\varphi(z_\alpha) = 0{,}5 - \alpha$. Hay dùng: $z_{0{,}05} = 1{,}645$; $z_{0{,}025} = 1{,}96$; $z_{0{,}01} = 2{,}326$; $z_{0{,}005} = 2{,}576$. Chúng là nền tảng của khoảng tin cậy và kiểm định ở môn Thống kê.
+
+</DinhNghia>
+
+<DinhLy tieu_de="xấp xỉ chuẩn cho phân phối nhị thức (Moivre – Laplace)">
+
+Nếu $X \sim B(n, p)$ với $n$ lớn và $p$ không quá gần 0 hay 1 (thường dùng $np \ge 5$ và $n(1 - p) \ge 5$) thì $X \approx N(np;\ npq)$. Với số nguyên $k_1 \le k_2$, dùng **hiệu chỉnh liên tục**:
+
+$$
+P(k_1 \le X \le k_2) \approx \varphi\!\left(\frac{k_2 + 0{,}5 - np}{\sqrt{npq}}\right) - \varphi\!\left(\frac{k_1 - 0{,}5 - np}{\sqrt{npq}}\right) .
+$$
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="chỉ số IQ">
+
+Chỉ số IQ $X \sim N(100;\ 15^2)$. Tỉ lệ người có IQ từ 85 đến 130:
+
+$$
+P(85 < X < 130) = \varphi\!\left(\frac{130 - 100}{15}\right) - \varphi\!\left(\frac{85 - 100}{15}\right) = \varphi(2) - \varphi(-1) = 0{,}4772 + 0{,}3413 = 0{,}8185 .
+$$
+
+Đây là tình huống mặc định của minh hoạ; đọc lại kết quả ở dòng in đậm.
+
+</ViDu>
+
+<ViDu tieu_de="bài toán ngược: tìm ngưỡng">
+
+Muốn chọn $5\%$ người có IQ cao nhất thì ngưỡng $x$ thoả $P(X > x) = 0{,}05$, tức $\frac{x - 100}{15} = z_{0{,}05} = 1{,}645$:
+
+$$
+x = 100 + 1{,}645 \cdot 15 \approx 124{,}7 .
+$$
+
+</ViDu>
+
+<ViDu tieu_de="tổng hai khối lượng">
+
+Hai gói hàng có khối lượng (gam) độc lập, $X_1 \sim N(500;\ 10^2)$ và $X_2 \sim N(300;\ 8^2)$. Tổng $S = X_1 + X_2 \sim N(800;\ 164)$, $\sigma_S = \sqrt{164} \approx 12{,}806$. Xác suất tổng vượt 820 gam:
+
+$$
+P(S > 820) = 0{,}5 - \varphi\!\left(\frac{20}{12{,}806}\right) = 0{,}5 - \varphi(1{,}56) \approx 0{,}5 - 0{,}4406 = 0{,}0594 .
+$$
+
+(Giá trị tính bằng máy: $0{,}0592$; sai khác do làm tròn $z$.) Chú ý cộng **phương sai** chứ không cộng độ lệch chuẩn: $\sigma_S \ne 10 + 8$.
+
+</ViDu>
+
+<ViDu tieu_de="xấp xỉ chuẩn cho nhị thức">
+
+Tung đồng xu cân đối 100 lần; $X \sim B(100;\ 0{,}5)$, $np = 50$, $\sqrt{npq} = 5$. Xác suất có ít nhất 60 lần ngửa:
+
+$$
+P(X \ge 60) \approx 0{,}5 - \varphi\!\left(\frac{59{,}5 - 50}{5}\right) = 0{,}5 - \varphi(1{,}9) = 0{,}5 - 0{,}4713 = 0{,}0287 .
+$$
+
+Giá trị đúng là $0{,}0284$. Không hiệu chỉnh liên tục (dùng $60$ thay cho $59{,}5$) cho $0{,}0228$, sai nhiều hơn.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $Z \sim N(0; 1)$. Tính $P(0 < Z < 1{,}96)$.
+
+<DapSo gia_tri="0.475" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $P(0 < Z < 1{,}96) = \varphi(1{,}96) - \varphi(0)$, với $\varphi(0) = 0$.
+
+**Bước 2.** Tra bảng: $\varphi(1{,}96) = 0{,}475$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X \sim N(50;\ 4^2)$. Tính $P(X < 58)$.
+
+<DapSo gia_tri="0.9772" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Chuẩn hoá: $z = \dfrac{58 - 50}{4} = 2$.
+
+**Bước 2.** $P(X < 58) = 0{,}5 + \varphi(2) = 0{,}5 + 0{,}4772 = 0{,}9772$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $X \sim N(10;\ 2^2)$. Tính $P(|X - 10| < 3)$.
+
+<DapSo gia_tri="0.8664" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $P(|X - \mu| < \varepsilon) = 2\varphi\left(\dfrac{\varepsilon}{\sigma}\right)$ với $\varepsilon = 3$, $\sigma = 2$.
+
+**Bước 2.** $= 2\varphi(1{,}5) = 2 \cdot 0{,}4332 = 0{,}8664$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Cho $X \sim N(\mu; \sigma^2)$ (không biết $\mu$, $\sigma$). Tính $P(X > \mu + 2\sigma)$.
+
+<DapSo gia_tri="0.0228" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Chuẩn hoá: $P(X > \mu + 2\sigma) = P\left(Z > 2\right)$ với $Z = \dfrac{X - \mu}{\sigma} \sim N(0; 1)$. Kết quả không phụ thuộc $\mu$, $\sigma$.
+
+**Bước 2.** $P(Z > 2) = 0{,}5 - \varphi(2) = 0{,}5 - 0{,}4772 = 0{,}0228$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Điểm thi của một môn có phân phối $N(6{,}5;\ 1{,}2^2)$. Tính tỉ lệ thí sinh đạt từ 8 điểm trở lên.
+
+<DapSo gia_tri="0.1056" sai_so={0.0003} />
+
+<LoiGiai>
+
+**Bước 1.** $z = \dfrac{8 - 6{,}5}{1{,}2} = 1{,}25$.
+
+**Bước 2.** $P(X \ge 8) = 0{,}5 - \varphi(1{,}25) = 0{,}5 - 0{,}3944 = 0{,}1056$, khoảng $10{,}6\%$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+$X \sim N(100; \sigma^2)$ và $P(X > 120) = 0{,}025$. Tìm $\sigma$ (2 chữ số thập phân).
+
+<DapSo gia_tri="10.20" sai_so={0.01} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X > 120) = 0{,}5 - \varphi\left(\dfrac{20}{\sigma}\right) = 0{,}025$, nên $\varphi\left(\dfrac{20}{\sigma}\right) = 0{,}475$.
+
+**Bước 2.** Tra ngược bảng: $\dfrac{20}{\sigma} = 1{,}96$, do đó $\sigma = \dfrac{20}{1{,}96} \approx 10{,}20$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chiều cao (cm) của nam $X_1 \sim N(170;\ 6^2)$ và của nữ $X_2 \sim N(160;\ 5^2)$. Chọn ngẫu nhiên, độc lập một nam và một nữ. Tính xác suất người nam cao hơn người nữ.
+
+<DapSo gia_tri="0.8997" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $D = X_1 - X_2 \sim N(170 - 160;\ 6^2 + 5^2) = N(10;\ 61)$, $\sigma_D = \sqrt{61} \approx 7{,}8102$.
+
+**Bước 2.** $P(D > 0) = 0{,}5 + \varphi\left(\dfrac{10}{7{,}8102}\right) = 0{,}5 + \varphi(1{,}28) \approx 0{,}5 + 0{,}3997 = 0{,}8997$.
+
+**Bước 3.** Giá trị tính bằng máy (không làm tròn $z$): $0{,}8998$. Chú ý phương sai của hiệu là **tổng** hai phương sai.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một máy đóng gói đường có khối lượng mỗi gói $X \sim N(\mu;\ 5^2)$ (gam), $\mu$ chỉnh được. Phải chỉnh $\mu$ bằng bao nhiêu để chỉ $1\%$ số gói nhẹ hơn 500 gam? (Dùng $\varphi(2{,}33) \approx 0{,}49$; 2 chữ số thập phân.)
+
+<DapSo gia_tri="511.65" sai_so={0.05} />
+
+<LoiGiai>
+
+**Bước 1.** Cần $P(X < 500) = 0{,}5 - \varphi\left(\dfrac{\mu - 500}{5}\right) = 0{,}01$, tức $\varphi\left(\dfrac{\mu - 500}{5}\right) = 0{,}49$.
+
+**Bước 2.** $\dfrac{\mu - 500}{5} = 2{,}33$, nên $\mu = 500 + 2{,}33 \cdot 5 = 511{,}65$ gam. (Với $z_{0{,}01} = 2{,}3263$ chính xác hơn: $\mu \approx 511{,}63$.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Tung một đồng xu cân đối 400 lần. Dùng xấp xỉ chuẩn có hiệu chỉnh liên tục, tính xác suất số lần ngửa nằm trong khoảng từ 190 đến 215 (kể cả hai đầu).
+
+<DapSo gia_tri="0.7925" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $X \sim B(400;\ 0{,}5)$: $np = 200$, $npq = 100$, $\sqrt{npq} = 10$; $np = n(1 - p) = 200 \ge 5$ nên xấp xỉ chuẩn dùng được.
+
+**Bước 2 – hiệu chỉnh liên tục.** $P(190 \le X \le 215) \approx P(189{,}5 < Y < 215{,}5)$ với $Y \sim N(200;\ 100)$:
+
+$$
+\varphi\!\left(\frac{215{,}5 - 200}{10}\right) - \varphi\!\left(\frac{189{,}5 - 200}{10}\right) = \varphi(1{,}55) + \varphi(1{,}05) = 0{,}4394 + 0{,}3531 = 0{,}7925 .
+$$
+
+**Bước 3.** Giá trị đúng theo nhị thức là $0{,}79263$, khớp tới 3 chữ số. Không hiệu chỉnh liên tục ta được $\varphi(1{,}5) + \varphi(1) = 0{,}7745$, sai gần $0{,}02$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="chia cho phương sai thay vì độ lệch chuẩn">
+
+$N(2000;\ 50^2)$ có $\sigma = 50$; nếu đề viết $N(\mu; \sigma^2) = N(400;\ 2500)$ thì cũng là $\sigma = 50$. Chuẩn hoá luôn chia cho $\sigma$, không chia cho $\sigma^2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên dấu khi tra hàm Laplace với z âm">
+
+$\varphi(-1{,}8) = -\varphi(1{,}8) = -0{,}4641$. Viết $P(X < 1910)$ với $z = -1{,}8$ thành $0{,}5 + \varphi(1{,}8)$ là sai; đúng là $0{,}5 + \varphi(-1{,}8) = 0{,}5 - 0{,}4641 = 0{,}0359$.
+
+</SaiLam>
+
+<SaiLam tieu_de="cộng độ lệch chuẩn khi cộng biến độc lập">
+
+Với biến độc lập, **phương sai** cộng lại: $\sigma_{X+Y} = \sqrt{\sigma_X^2 + \sigma_Y^2}$, nhỏ hơn $\sigma_X + \sigma_Y$. Hiệu $X - Y$ cũng có phương sai $\sigma_X^2 + \sigma_Y^2$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm bảng Φ với bảng Laplace">
+
+Bảng $\Phi$ cho $\Phi(1{,}96) = 0{,}975$, bảng Laplace cho $\varphi(1{,}96) = 0{,}475$. Dùng lẫn hai bảng làm kết quả lệch đúng $0{,}5$; kiểm tra lại bằng cách hỏi "xác suất này có hợp lý không".
+
+</SaiLam>

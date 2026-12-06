@@ -1,0 +1,329 @@
+---
+mo_ta: Phân phối đều U[a; b] và phân phối mũ Exp(λ); tính không nhớ, liên hệ giữa thời gian chờ và dòng Poisson, phương pháp biến đổi ngược để sinh số ngẫu nhiên.
+thoi_luong: 60
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 3, mục 3.1 Distributions (uniform, exponential) và 3.4 Functions of Random Variables, tr. 57–70"
+cap_nhat: 2026-12-06
+---
+
+import MuPoisson from '../../../../components/tuong-tac/xac-suat/MuPoisson.tsx';
+
+## Trực giác
+
+**Phân phối đều.** Xe buýt cứ 15 phút có một chuyến, bạn ra trạm vào một lúc bất kỳ, không biết lịch: thời gian chờ có thể là bất kỳ số nào trong $[0; 15]$ và không có giá trị nào được ưu tiên. Mật độ là một đường nằm ngang: xác suất rơi vào một khoảng tỉ lệ với độ dài khoảng. Hàm `random()` của máy tính cũng mô phỏng phân phối đều trên $[0; 1]$.
+
+**Phân phối mũ.** Ở bài Poisson, khách đến ngẫu nhiên với cường độ $\lambda$ khách mỗi giờ. Câu hỏi khác: **phải chờ bao lâu** tới khách kế tiếp? Thời gian chờ đó có phân phối mũ. Nó cũng mô hình tuổi thọ của linh kiện điện tử không bị hao mòn: linh kiện hỏng vì sự cố ngẫu nhiên chứ không vì "già".
+
+Điều bất ngờ là phân phối mũ **không nhớ**: một bóng đèn loại này đã sáng 1000 giờ vẫn "như mới", khả năng sáng thêm 500 giờ nữa bằng khả năng một bóng mới sáng được 500 giờ. Đây là bản liên tục của tính không nhớ ở phân phối hình học.
+
+## Minh hoạ tương tác
+
+Ở chế độ "Tính không nhớ", kéo $s$ (đã chờ bao lâu) và $t$ (chờ thêm). Miền xanh là phần đuôi $X > s$; đường đỏ đứt là phần đuôi đó chia cho $P(X > s)$ rồi dời về gốc. Nó trùng khít đường mật độ ban đầu, và hai xác suất trong bảng luôn bằng nhau.
+
+Chuyển sang "Dòng Poisson và thời gian chờ": các chấm trên trục là thời điểm khách đến (mô phỏng có hạt giống). Bấm "Lượt mô phỏng khác" nhiều lần và xem biểu đồ khoảng cách giữa hai khách liên tiếp bám theo đường mật độ mũ.
+
+<MuPoisson client:visible che_do="khong-nho" lambda={0.5} s={2} t={1} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="phân phối đều">
+
+$X$ có **phân phối đều** trên $[a; b]$ ($a < b$), ký hiệu $X \sim U[a; b]$, nếu
+
+$$
+f(x) = \begin{cases} \dfrac{1}{b - a}, & a \le x \le b \\ 0, & \text{ngược lại} \end{cases}
+\qquad
+F(x) = \begin{cases} 0, & x < a \\ \dfrac{x - a}{b - a}, & a \le x \le b \\ 1, & x > b. \end{cases}
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="số đặc trưng của phân phối đều">
+
+$$
+E(X) = \frac{a + b}{2}, \qquad D(X) = \frac{(b - a)^2}{12} .
+$$
+
+Với $[c; d] \subset [a; b]$: $P(c \le X \le d) = \dfrac{d - c}{b - a}$ (tỉ lệ độ dài).
+
+</DinhLy>
+
+<DinhNghia tieu_de="phân phối mũ">
+
+$X$ có **phân phối mũ** với tham số $\lambda > 0$, ký hiệu $X \sim \mathrm{Exp}(\lambda)$, nếu
+
+$$
+f(x) = \begin{cases} \lambda e^{-\lambda x}, & x \ge 0 \\ 0, & x < 0 \end{cases}
+\qquad
+F(x) = 1 - e^{-\lambda x} \ (x \ge 0), \qquad P(X > x) = e^{-\lambda x} .
+$$
+
+</DinhNghia>
+
+<DinhLy tieu_de="số đặc trưng của phân phối mũ">
+
+$$
+E(X) = \frac1\lambda, \qquad D(X) = \frac{1}{\lambda^2}, \qquad \text{trung vị} = \frac{\ln 2}{\lambda} .
+$$
+
+</DinhLy>
+
+**Chứng minh kỳ vọng.** Tích phân từng phần: $\int_0^\infty x \lambda e^{-\lambda x} dx = \big[-x e^{-\lambda x}\big]_0^\infty + \int_0^\infty e^{-\lambda x} dx = \frac1\lambda$. Tương tự $E(X^2) = \frac{2}{\lambda^2}$, nên $D(X) = \frac{2}{\lambda^2} - \frac{1}{\lambda^2}$.
+
+<LuuY tieu_de="đọc đúng tham số">
+
+Đề cho "tuổi thọ trung bình 5 năm" thì $E(X) = 5$, tức $\lambda = \tfrac15 = 0{,}2$ (mỗi năm), không phải $\lambda = 5$. Trong phần mềm, `scipy.stats.expon` và `numpy.random.exponential` dùng tham số **thang đo** `scale` $= 1/\lambda$ = trung bình; hàm `rexp` của R dùng `rate` $= \lambda$.
+
+</LuuY>
+
+<DinhLy tieu_de="tính không nhớ">
+
+Nếu $X \sim \mathrm{Exp}(\lambda)$ thì với mọi $s, t \ge 0$:
+
+$$
+P(X > s + t \mid X > s) = P(X > t) .
+$$
+
+Phân phối mũ là phân phối liên tục duy nhất trên $[0; +\infty)$ có tính chất này.
+
+</DinhLy>
+
+**Chứng minh.** $\dfrac{P(X > s + t)}{P(X > s)} = \dfrac{e^{-\lambda(s + t)}}{e^{-\lambda s}} = e^{-\lambda t}$.
+
+<DinhLy tieu_de="liên hệ với dòng Poisson">
+
+Nếu số biến cố trong khoảng thời gian dài $t$ có phân phối $\mathcal P(\lambda t)$ (dòng Poisson cường độ $\lambda$) thì thời gian $T$ tới biến cố đầu tiên có phân phối $\mathrm{Exp}(\lambda)$, vì
+
+$$
+P(T > t) = P(\text{không có biến cố nào trong } [0; t]) = e^{-\lambda t} .
+$$
+
+Khoảng cách giữa hai biến cố liên tiếp cũng có phân phối $\mathrm{Exp}(\lambda)$, độc lập với nhau.
+
+</DinhLy>
+
+<DinhLy tieu_de="phương pháp biến đổi ngược">
+
+Nếu $U \sim U[0; 1]$ và $F$ là một hàm phân phối liên tục, tăng ngặt thì $X = F^{-1}(U)$ có hàm phân phối $F$. Ví dụ $X = -\dfrac{\ln(1 - U)}{\lambda} \sim \mathrm{Exp}(\lambda)$. Đây là cách các thư viện sinh số ngẫu nhiên theo phân phối cho trước (minh hoạ dòng Poisson ở trên dùng đúng công thức này).
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="chờ xe buýt">
+
+Cứ 15 phút có một chuyến; thời gian chờ $X \sim U[0; 15]$ (phút).
+
+- $P(X > 10) = \dfrac{15 - 10}{15} = \dfrac13$.
+- $E(X) = 7{,}5$ phút, $D(X) = \dfrac{15^2}{12} = 18{,}75$, $\sigma \approx 4{,}33$ phút.
+
+</ViDu>
+
+<ViDu tieu_de="tuổi thọ bóng đèn">
+
+Tuổi thọ (giờ) $X \sim \mathrm{Exp}(\lambda)$ với trung bình 1000 giờ, nên $\lambda = 0{,}001$.
+
+- $P(X > 1500) = e^{-1{,}5} \approx 0{,}2231$.
+- Trung vị $= 1000 \ln 2 \approx 693$ giờ: một nửa số bóng hỏng trước 693 giờ, dù trung bình là 1000 giờ (phân phối lệch phải, đuôi dài).
+- Bóng đã sáng 800 giờ: xác suất sáng thêm hơn 500 giờ là $P(X > 1300 \mid X > 800) = e^{-0{,}5} \approx 0{,}6065$, bằng xác suất một bóng mới sáng hơn 500 giờ.
+
+</ViDu>
+
+<ViDu tieu_de="chờ khách kế tiếp">
+
+Khách đến một cửa hàng theo dòng Poisson, trung bình 3 khách mỗi giờ. Xác suất phải chờ hơn 30 phút mới có khách kế tiếp:
+
+$$
+P(T > 0{,}5) = e^{-3 \cdot 0{,}5} = e^{-1{,}5} \approx 0{,}2231 .
+$$
+
+Cách khác: số khách trong nửa giờ là $\mathcal P(1{,}5)$, và "chờ hơn 30 phút" nghĩa là nửa giờ đó không có khách: $P = e^{-1{,}5}$. Thời gian chờ trung bình là $\tfrac13$ giờ $= 20$ phút.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Cho $X \sim U[2; 10]$. Tính $P(X < 5)$.
+
+<DapSo gia_tri="3/8" />
+
+<LoiGiai>
+
+**Bước 1.** $F(x) = \dfrac{x - 2}{10 - 2}$ trên $[2; 10]$.
+
+**Bước 2.** $P(X < 5) = F(5) = \dfrac{3}{8} = 0{,}375$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Cho $X \sim U[2; 10]$. Tính $D(X)$.
+
+<DapSo gia_tri="16/3" />
+
+<LoiGiai>
+
+**Bước 1.** $D(X) = \dfrac{(b - a)^2}{12}$ với $b - a = 8$.
+
+**Bước 2.** $D(X) = \dfrac{64}{12} = \dfrac{16}{3} \approx 5{,}3333$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+Cho $X \sim \mathrm{Exp}(0{,}5)$. Tính $P(X > 2)$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.3679" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X > x) = e^{-\lambda x}$.
+
+**Bước 2.** $P(X > 2) = e^{-0{,}5 \cdot 2} = e^{-1} \approx 0{,}3679$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Thời gian (phút) phục vụ một khách có phân phối mũ với trung bình 4 phút. Tìm trung vị của thời gian phục vụ.
+
+<DapSo gia_tri="2.7726" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Trung bình 4 phút nên $\lambda = \tfrac14$. Trung vị $m$ thoả $1 - e^{-m/4} = \tfrac12$, tức $e^{-m/4} = \tfrac12$.
+
+**Bước 2.** $m = 4 \ln 2 \approx 2{,}7726$ phút, nhỏ hơn trung bình 4 phút.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X$ có phân phối đều trên $[a; b]$ với $E(X) = 5$ và $D(X) = 3$. Tìm $b$.
+
+<DapSo gia_tri="8" />
+
+<LoiGiai>
+
+**Bước 1.** $\dfrac{(b - a)^2}{12} = 3$ nên $b - a = 6$; $\dfrac{a + b}{2} = 5$ nên $a + b = 10$.
+
+**Bước 2.** Giải hệ: $b = 8$, $a = 2$. Kiểm tra: $E = 5$, $D = \dfrac{36}{12} = 3$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+Tuổi thọ (năm) của một linh kiện có phân phối mũ, và 80% linh kiện dùng được hơn 1 năm. Tính tuổi thọ trung bình (4 chữ số thập phân).
+
+<DapSo gia_tri="4.4814" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X > 1) = e^{-\lambda} = 0{,}8$ nên $\lambda = -\ln 0{,}8 \approx 0{,}22314$.
+
+**Bước 2.** $E(X) = \dfrac1\lambda = \dfrac{1}{-\ln 0{,}8} \approx 4{,}4814$ năm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Tuổi thọ của một máy có phân phối mũ với trung bình 10 năm. Một máy đã dùng được 5 năm và vẫn chạy tốt. Tính xác suất máy dùng thêm được ít nhất 3 năm nữa.
+
+<DapSo gia_tri="0.7408" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** $\lambda = \tfrac{1}{10}$. Cần $P(X \ge 8 \mid X \ge 5)$.
+
+**Bước 2.** Theo tính không nhớ, $P(X > 5 + 3 \mid X > 5) = P(X > 3) = e^{-0{,}3} \approx 0{,}7408$. (Dấu $\ge$ hay $>$ như nhau vì $X$ liên tục.)
+
+**Kiểm tra.** $\dfrac{e^{-0{,}8}}{e^{-0{,}5}} = e^{-0{,}3}$. Kết quả không phụ thuộc máy đã dùng 5 năm.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Một hệ gồm 3 linh kiện mắc nối tiếp (hệ hỏng khi có một linh kiện hỏng). Tuổi thọ (năm) các linh kiện độc lập, mỗi cái có phân phối $\mathrm{Exp}(0{,}1)$. Tính xác suất hệ hoạt động hơn 2 năm và tuổi thọ trung bình của hệ.
+
+<DapSo gia_tri="0.5488" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1.** Tuổi thọ hệ $T = \min(X_1, X_2, X_3)$. $T > t$ khi và chỉ khi cả ba linh kiện đều sống quá $t$:
+
+$$
+P(T > t) = P(X_1 > t)\, P(X_2 > t)\, P(X_3 > t) = e^{-0{,}1t} \cdot e^{-0{,}1t} \cdot e^{-0{,}1t} = e^{-0{,}3t} .
+$$
+
+**Bước 2.** Vậy $T \sim \mathrm{Exp}(0{,}3)$: $P(T > 2) = e^{-0{,}6} \approx 0{,}5488$.
+
+**Bước 3.** Tuổi thọ trung bình của hệ $E(T) = \dfrac{1}{0{,}3} \approx 3{,}33$ năm, chỉ bằng một phần ba tuổi thọ trung bình của mỗi linh kiện.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Cho $U \sim U[0; 1]$ và $Y = -\dfrac{\ln(1 - U)}{2}$. Tìm hàm phân phối của $Y$ và tính $P(Y > 1)$.
+
+<DapSo gia_tri="0.1353" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** $Y \ge 0$ vì $1 - U \in (0; 1]$. Với $y \ge 0$: $Y \le y \iff -\ln(1 - U) \le 2y \iff 1 - U \ge e^{-2y} \iff U \le 1 - e^{-2y}$.
+
+**Bước 2.** $F_Y(y) = P(U \le 1 - e^{-2y}) = 1 - e^{-2y}$ (vì $U$ đều trên $[0; 1]$ và $1 - e^{-2y} \in [0; 1)$). Đây là hàm phân phối của $\mathrm{Exp}(2)$.
+
+**Bước 3.** $P(Y > 1) = e^{-2} \approx 0{,}1353$. Kết quả minh hoạ phương pháp biến đổi ngược: từ số ngẫu nhiên đều tạo ra số ngẫu nhiên có phân phối mũ.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="lấy λ bằng trung bình">
+
+"Trung bình 5 năm" cho $\lambda = \tfrac15$. Viết $P(X < 1) = 1 - e^{-5}$ là sai; đúng là $1 - e^{-1/5} \approx 0{,}1813$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ rằng thiết bị đã dùng lâu thì sắp hỏng (với phân phối mũ)">
+
+Phân phối mũ không nhớ: xác suất hỏng trong năm tới không phụ thuộc đã dùng bao lâu. Nếu thực tế thiết bị có hao mòn thì mô hình mũ không phù hợp (cần phân phối khác như Weibull).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên rằng phương sai của U[a; b] chia 12">
+
+$D(X) = \dfrac{(b - a)^2}{12}$, không phải $\dfrac{(b - a)^2}{4}$ hay $\dfrac{b - a}{12}$. Kiểm tra nhanh: $U[0; 1]$ có $E(X^2) = \tfrac13$, $D = \tfrac13 - \tfrac14 = \tfrac{1}{12}$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm trung vị với kỳ vọng ở phân phối mũ">
+
+Phân phối mũ lệch phải: trung vị $\tfrac{\ln 2}{\lambda} \approx 0{,}69 \cdot \tfrac1\lambda$ nhỏ hơn kỳ vọng. "Một nửa số bóng hỏng trước thời điểm trung bình" là sai.
+
+</SaiLam>

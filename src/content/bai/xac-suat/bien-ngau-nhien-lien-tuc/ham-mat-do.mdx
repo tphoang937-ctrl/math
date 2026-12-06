@@ -1,0 +1,314 @@
+---
+mo_ta: Biến ngẫu nhiên liên tục, hàm mật độ (xác suất là diện tích), liên hệ F' = f, kỳ vọng, phương sai, trung vị, mốt và phân phối của hàm một biến liên tục.
+thoi_luong: 75
+nguon:
+  - tai_lieu: xac-suat-durrett-elementary
+    vi_tri: "Chương 3, mục 3.1 Distributions, 3.2 Distribution Functions, 3.3 Means and medians, 3.4 Functions of Random Variables, tr. 57–70"
+  - tai_lieu: xac-suat-giao-trinh-nang-cao
+    vi_tri: "Chương 1, mục 1.3 (biến ngẫu nhiên liên tục) và 1.4 (kỳ vọng, phương sai, mode và phân vị cấp p)"
+cap_nhat: 2026-12-06
+---
+
+import MatDoDienTich from '../../../../components/tuong-tac/xac-suat/MatDoDienTich.tsx';
+
+## Trực giác
+
+Chiều cao, thời gian chờ, khối lượng một con bò: các đại lượng này đo trên một **khoảng liên tục**. Hỏi "xác suất thời gian chờ đúng bằng 3 phút, không sai một phần tỉ giây" thì câu trả lời là 0; câu hỏi có nghĩa là "thời gian chờ nằm **trong khoảng** từ 2 đến 3 phút".
+
+- Vẽ biểu đồ tần suất của rất nhiều lần đo, chia ô ngày càng mịn và chuẩn hoá cho tổng diện tích các cột bằng 1: đỉnh các cột dần thành một đường cong trơn. Đường cong đó là **hàm mật độ** $f$.
+- Xác suất rơi vào một khoảng là **diện tích** dưới đường mật độ trên khoảng đó. Độ cao $f(x)$ không phải là xác suất mà là "xác suất trên một đơn vị độ dài" quanh $x$, nên có thể lớn hơn 1.
+- Hàm phân phối $F(x) = P(X \le x)$ là diện tích tích luỹ từ bên trái; $F$ tăng nhanh ở chỗ mật độ cao. Vì vậy $F' = f$: đây chính là định lý cơ bản của giải tích.
+
+Mọi khái niệm của biến rời rạc đều có bản liên tục: tổng $\sum$ thành tích phân $\int$, xác suất $p_i$ thành $f(x)\,dx$.
+
+## Minh hoạ tương tác
+
+Kéo $a$ và $b$. Bên trái, diện tích tô xanh dưới đường mật độ là $P(a < X < b)$; bên phải, cùng con số đó là độ chênh giữa hai chấm trên đồ thị $F$. Đổi mật độ sang "Mũ" hoặc "Chuẩn tắc" và để ý: chỗ mật độ cao thì $F$ dốc. Đặt $a = b$ để thấy xác suất tại một điểm bằng 0. Đường đỏ đứt đánh dấu kỳ vọng; so sánh nó với trung vị ở mật độ lệch (tuyến tính, mũ).
+
+<MatDoDienTich client:visible mau="tam-giac" a={0.5} b={1.5} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="biến ngẫu nhiên liên tục và hàm mật độ">
+
+Biến ngẫu nhiên $X$ gọi là **liên tục** (chính xác hơn: liên tục tuyệt đối) nếu tồn tại hàm $f \ge 0$ sao cho với mọi $x$,
+
+$$
+F(x) = P(X \le x) = \int_{-\infty}^{x} f(t)\, dt .
+$$
+
+Hàm $f$ gọi là **hàm mật độ** (xác suất) của $X$.
+
+</DinhNghia>
+
+<TinhChat tieu_de="của hàm mật độ">
+
+1. $f(x) \ge 0$ và $\displaystyle\int_{-\infty}^{+\infty} f(x)\, dx = 1$. Ngược lại, mọi hàm thoả hai điều kiện này là mật độ của một biến ngẫu nhiên nào đó.
+2. $P(a < X < b) = \displaystyle\int_a^b f(x)\, dx = F(b) - F(a)$.
+3. $P(X = a) = 0$ với mọi $a$; do đó $P(a < X < b) = P(a \le X \le b) = P(a \le X < b)$: có lấy đầu mút hay không cũng vậy.
+4. $F$ liên tục, và $F'(x) = f(x)$ tại mọi điểm $x$ mà $f$ liên tục.
+
+</TinhChat>
+
+<DinhNghia tieu_de="kỳ vọng và phương sai">
+
+Với $X$ có mật độ $f$ (tích phân hội tụ tuyệt đối):
+
+$$
+E(X) = \int_{-\infty}^{+\infty} x f(x)\, dx, \qquad E\big(g(X)\big) = \int_{-\infty}^{+\infty} g(x) f(x)\, dx ,
+$$
+
+$$
+D(X) = \int_{-\infty}^{+\infty} \big(x - E X\big)^2 f(x)\, dx = E(X^2) - (E X)^2 .
+$$
+
+Mọi tính chất của kỳ vọng và phương sai ở chương 3 (tuyến tính, $D(aX + b) = a^2 D(X)$, …) vẫn đúng.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="trung vị, phân vị và mốt">
+
+- **Phân vị mức $p$** ($0 < p < 1$) là số $x_p$ với $F(x_p) = p$. **Trung vị** là phân vị mức $\tfrac12$: $P(X \le m) = P(X \ge m) = \tfrac12$.
+- **Mốt** là điểm $x$ tại đó $f(x)$ lớn nhất.
+
+Với phân phối đối xứng, có một đỉnh, ba số kỳ vọng, trung vị, mốt trùng nhau. Phân phối lệch phải (đuôi dài bên phải) thường có mốt $<$ trung vị $<$ kỳ vọng.
+
+</DinhNghia>
+
+<DinhLy tieu_de="phân phối của Y = g(X) bằng phương pháp hàm phân phối">
+
+Để tìm mật độ của $Y = g(X)$:
+
+1. Viết $F_Y(y) = P(g(X) \le y)$ thành xác suất theo $X$ rồi tính bằng $F_X$.
+2. Lấy đạo hàm: $f_Y(y) = F_Y'(y)$.
+
+Nếu $g$ đơn điệu tăng, khả vi: $F_Y(y) = F_X\big(g^{-1}(y)\big)$ và $f_Y(y) = f_X\big(g^{-1}(y)\big)\,\big(g^{-1}\big)'(y)$.
+
+</DinhLy>
+
+## Ví dụ
+
+<ViDu tieu_de="xác định hằng số và tính xác suất">
+
+$X$ có mật độ $f(x) = c x^2$ trên $[0; 3]$, bằng 0 ngoài đoạn đó.
+
+- **Hằng số:** $\int_0^3 c x^2\, dx = c \cdot 9 = 1$, nên $c = \tfrac19$.
+- **Xác suất:** $P(1 < X < 2) = \tfrac19 \int_1^2 x^2\, dx = \tfrac19 \cdot \tfrac{8 - 1}{3} = \tfrac{7}{27} \approx 0{,}2593$.
+- **Kỳ vọng:** $E(X) = \tfrac19 \int_0^3 x^3\, dx = \tfrac19 \cdot \tfrac{81}{4} = \tfrac94$.
+- **Phương sai:** $E(X^2) = \tfrac19 \int_0^3 x^4\, dx = \tfrac19 \cdot \tfrac{243}{5} = \tfrac{27}{5}$, nên $D(X) = \tfrac{27}{5} - \tfrac{81}{16} = \tfrac{27}{80} = 0{,}3375$.
+
+</ViDu>
+
+<ViDu tieu_de="từ hàm phân phối ra mật độ; kỳ vọng hữu hạn nhưng phương sai vô hạn">
+
+$X$ có hàm phân phối $F(x) = 1 - \dfrac{1}{x^2}$ với $x \ge 1$ và $F(x) = 0$ với $x < 1$ (phân phối Pareto, hay dùng mô hình thu nhập).
+
+- Mật độ: $f(x) = F'(x) = \dfrac{2}{x^3}$ với $x > 1$.
+- $E(X) = \int_1^{\infty} x \cdot \dfrac{2}{x^3}\, dx = \int_1^{\infty} \dfrac{2}{x^2}\, dx = 2$.
+- $E(X^2) = \int_1^{\infty} \dfrac{2}{x}\, dx = +\infty$: $X$ có kỳ vọng nhưng **không có phương sai hữu hạn**. Đuôi phân phối giảm chậm, giá trị cực lớn tuy hiếm nhưng đủ để làm tích phân phân kỳ.
+
+</ViDu>
+
+<ViDu tieu_de="kỳ vọng, trung vị và mốt của một phân phối lệch">
+
+$X$ có mật độ $f(x) = 2x$ trên $[0; 1]$ (mật độ "Tuyến tính" trong minh hoạ), $F(x) = x^2$ trên $[0; 1]$.
+
+- Kỳ vọng: $\int_0^1 2x^2\, dx = \tfrac23 \approx 0{,}6667$.
+- Trung vị: $m^2 = \tfrac12$, $m = \tfrac{1}{\sqrt2} \approx 0{,}7071$.
+- Mốt: $f$ lớn nhất tại $x = 1$.
+
+Phân phối lệch trái (đuôi dài về phía 0) nên kỳ vọng $<$ trung vị $<$ mốt.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối của Y = X²">
+
+Với $X$ có mật độ $2x$ trên $[0; 1]$, đặt $Y = X^2$. Với $0 \le y \le 1$:
+
+$$
+F_Y(y) = P(X^2 \le y) = P(X \le \sqrt y) = (\sqrt y)^2 = y .
+$$
+
+Vậy $Y$ có mật độ $f_Y(y) = 1$ trên $[0; 1]$: $Y$ có phân phối đều. Đây là ý tưởng của **phương pháp biến đổi ngược** để sinh số ngẫu nhiên: nếu $X$ có hàm phân phối $F$ liên tục, tăng ngặt thì $F(X)$ có phân phối đều trên $[0; 1]$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+$X$ có mật độ $f(x) = c\,x$ trên $[0; 2]$ và bằng 0 ở ngoài. Tìm $c$.
+
+<DapSo gia_tri="0.5" />
+
+<LoiGiai>
+
+**Bước 1.** Điều kiện $\int_{-\infty}^{\infty} f = 1$: $\int_0^2 c x\, dx = c \cdot \dfrac{2^2}{2} = 2c$.
+
+**Bước 2.** $2c = 1$ nên $c = \dfrac12$. Kiểm tra $f \ge 0$ trên $[0; 2]$: đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $X$ ở bài 1, tính $P(X > 1)$.
+
+<DapSo gia_tri="3/4" />
+
+<LoiGiai>
+
+**Bước 1.** $P(X > 1) = \int_1^2 \dfrac{x}{2}\, dx = \dfrac{1}{2} \cdot \dfrac{4 - 1}{2}$.
+
+**Bước 2.** $= \dfrac34$. Kiểm tra bằng hàm phân phối: $F(x) = \dfrac{x^2}{4}$ trên $[0; 2]$, $1 - F(1) = 1 - \dfrac14$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="nhan-biet">
+
+$X$ có mật độ $f(x) = 3x^2$ trên $[0; 1]$. Tính $E(X)$.
+
+<DapSo gia_tri="3/4" />
+
+<LoiGiai>
+
+**Bước 1.** $E(X) = \int_0^1 x \cdot 3x^2\, dx = 3 \int_0^1 x^3\, dx$.
+
+**Bước 2.** $= 3 \cdot \dfrac14 = \dfrac34$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Với $X$ ở bài 3, tính $D(X)$.
+
+<DapSo gia_tri="0.0375" />
+
+<LoiGiai>
+
+**Bước 1.** $E(X^2) = \int_0^1 x^2 \cdot 3x^2\, dx = \dfrac35$.
+
+**Bước 2.** $D(X) = \dfrac35 - \left(\dfrac34\right)^2 = \dfrac{48 - 45}{80} = \dfrac{3}{80} = 0{,}0375$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+$X$ có hàm phân phối $F(x) = x^3$ trên $[0; 1]$ ($F = 0$ khi $x < 0$, $F = 1$ khi $x > 1$). Tìm trung vị của $X$ (4 chữ số thập phân).
+
+<DapSo gia_tri="0.7937" sai_so={0.0001} />
+
+<LoiGiai>
+
+**Bước 1.** Trung vị $m$ thoả $F(m) = \dfrac12$: $m^3 = \dfrac12$.
+
+**Bước 2.** $m = \sqrt[3]{0{,}5} \approx 0{,}7937$. (So với kỳ vọng $E(X) = \int_0^1 x \cdot 3x^2\, dx = 0{,}75$: phân phối lệch trái nên trung vị lớn hơn kỳ vọng.)
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="thong-hieu">
+
+$X$ có hàm phân phối $F(x) = \dfrac{x^2}{4}$ với $0 \le x \le 2$ ($F = 0$ khi $x < 0$, $F = 1$ khi $x > 2$). Tìm mật độ của $X$ và tính $P(0{,}5 \le X \le 1{,}5)$.
+
+<DapSo gia_tri="0.5" />
+
+<LoiGiai>
+
+**Bước 1.** $f(x) = F'(x) = \dfrac{x}{2}$ trên $(0; 2)$, bằng 0 ở ngoài.
+
+**Bước 2.** $P(0{,}5 \le X \le 1{,}5) = F(1{,}5) - F(0{,}5) = \dfrac{2{,}25 - 0{,}25}{4} = 0{,}5$. Dấu "$\le$" hay "$<$" không ảnh hưởng vì $X$ liên tục.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+$X$ có mật độ $f(x) = c(1 - x^2)$ trên $[-1; 1]$. Tìm $c$ và tính $P\left(|X| < \tfrac12\right)$.
+
+<DapSo gia_tri="11/16" />
+
+<LoiGiai>
+
+**Bước 1.** $\int_{-1}^{1} (1 - x^2)\, dx = \left[x - \dfrac{x^3}{3}\right]_{-1}^{1} = \dfrac43$, nên $c = \dfrac34$.
+
+**Bước 2.** $P\left(-\tfrac12 < X < \tfrac12\right) = \dfrac34 \left[x - \dfrac{x^3}{3}\right]_{-1/2}^{1/2} = \dfrac34 \cdot 2\left(\dfrac12 - \dfrac{1}{24}\right) = \dfrac34 \cdot \dfrac{11}{12} = \dfrac{11}{16} = 0{,}6875$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Thời gian chờ (phút) của một khách ở quầy có mật độ $f(x) = \dfrac{2x}{9}$ trên $[0; 3]$. Có 4 khách đến, thời gian chờ của họ độc lập. Tính xác suất có đúng 2 khách phải chờ hơn 2 phút (4 chữ số thập phân).
+
+<DapSo gia_tri="0.3658" sai_so={0.0002} />
+
+<LoiGiai>
+
+**Bước 1 – xác suất cho một khách.** $p = P(X > 2) = \int_2^3 \dfrac{2x}{9}\, dx = \dfrac{9 - 4}{9} = \dfrac59$.
+
+**Bước 2 – số khách chờ lâu.** Gọi $Y$ là số khách (trong 4) chờ hơn 2 phút. Mỗi khách độc lập "chờ lâu" với xác suất $\tfrac59$, nên $Y \sim B\big(4, \tfrac59\big)$.
+
+**Bước 3.** $P(Y = 2) = C_4^2 \left(\dfrac59\right)^2 \left(\dfrac49\right)^2 = 6 \cdot \dfrac{25 \cdot 16}{6561} = \dfrac{2400}{6561} \approx 0{,}3658$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+$X$ có mật độ $f(x) = \tfrac12$ trên $[-1; 1]$. Đặt $Y = X^2$. Tìm mật độ của $Y$ và tính $E(Y)$ bằng hai cách.
+
+<DapSo gia_tri="1/3" />
+
+<LoiGiai>
+
+**Bước 1 – hàm phân phối của $Y$.** Với $0 \le y \le 1$: $F_Y(y) = P(X^2 \le y) = P(-\sqrt y \le X \le \sqrt y) = \dfrac{2\sqrt y}{2} = \sqrt y$. Chú ý $g(x) = x^2$ không đơn điệu trên $[-1; 1]$ nên phải lấy cả hai nhánh $\pm\sqrt y$.
+
+**Bước 2 – mật độ.** $f_Y(y) = \dfrac{1}{2\sqrt y}$ trên $(0; 1]$. Mật độ này không bị chặn gần 0 nhưng tích phân vẫn bằng 1.
+
+**Bước 3 – kỳ vọng bằng hai cách.** Theo mật độ của $Y$: $E(Y) = \int_0^1 y \cdot \dfrac{1}{2\sqrt y}\, dy = \dfrac12 \int_0^1 \sqrt y\, dy = \dfrac13$. Theo công thức $E\,g(X)$: $E(X^2) = \int_{-1}^{1} x^2 \cdot \dfrac12\, dx = \dfrac13$. Hai cách khớp nhau.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="coi f(x) là xác suất">
+
+$f(x)$ là mật độ, có thể lớn hơn 1 (ví dụ $f(x) = 2x$ có $f(1) = 2$). Xác suất là **diện tích**: $P(X = x) = 0$ còn $P(x < X < x + h) \approx f(x)\,h$ khi $h$ nhỏ.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện f ≥ 0 khi tìm hằng số">
+
+Tìm $c$ chỉ từ $\int f = 1$ có thể cho một hàm âm ở đâu đó (ví dụ $c(x - 1)$ trên $[0; 3]$). Luôn kiểm tra lại $f \ge 0$ trên toàn miền.
+
+</SaiLam>
+
+<SaiLam tieu_de="tích phân sai miền">
+
+Mật độ cho theo từng khúc thì cận tích phân phải cắt theo miền mà $f \ne 0$: với $f = kx$ trên $[0; 10]$, $P(X > 5) = \int_5^{10} kx\, dx$, không phải $\int_5^{\infty}$ của biểu thức $kx$.
+
+</SaiLam>
+
+<SaiLam tieu_de="viết f_Y(y) = f_X(g(y)) khi đổi biến">
+
+Đổi biến cần đi qua hàm phân phối (hoặc công thức có đạo hàm của hàm ngược). Với $g$ không đơn điệu như $x^2$, phải cộng các nhánh.
+
+</SaiLam>
