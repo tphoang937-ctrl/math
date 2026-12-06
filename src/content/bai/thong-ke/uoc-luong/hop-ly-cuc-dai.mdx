@@ -1,0 +1,287 @@
+---
+mo_ta: Hàm hợp lý và log-hợp lý; phương trình hợp lý; ước lượng hợp lý cực đại cho Bernoulli, Poisson, mũ, chuẩn, đều; tính bất biến; so với phương pháp mômen; liên hệ với hàm mất mát trong học máy.
+thoi_luong: 70
+nguon:
+  - tai_lieu: thong-ke-dang-hung-thang
+    vi_tri: "Chương III, §1 Ước lượng điểm (các phương pháp tìm ước lượng), tr. 67–72"
+  - tai_lieu: thong-ke-practical-statistics
+    vi_tri: "Chapter 5 Classification, Logistic Regression: fitting the model by maximum likelihood"
+cap_nhat: 2026-12-06
+---
+
+import HamHopLy from '../../../../components/tuong-tac/thong-ke/HamHopLy.tsx';
+
+## Trực giác
+
+Tung một đồng xu 10 lần được 7 mặt ngửa. Xác suất ngửa $p$ là bao nhiêu? Ta thử từng giá trị và hỏi: **với $p$ này, khả năng xảy ra đúng dữ liệu đã thấy là bao nhiêu?**
+
+- $p = 0{,}5$: xác suất ra dãy đó là $0{,}5^{10} \approx 0{,}00098$.
+- $p = 0{,}7$: $0{,}7^7\cdot 0{,}3^3 \approx 0{,}00222$, lớn gấp hơn hai lần.
+
+Coi xác suất của dữ liệu là một hàm của tham số, gọi là **hàm hợp lý**. **Ước lượng hợp lý cực đại** (MLE) chọn giá trị tham số làm hàm này lớn nhất: giá trị "giải thích dữ liệu tốt nhất". Ở đây $\hat p = 0{,}7$, đúng bằng tỉ lệ mẫu như trực giác.
+
+Trong khoa học dữ liệu, MLE có mặt khắp nơi: hồi quy logistic, mô hình ngôn ngữ, phân loại Bayes ngây thơ đều được huấn luyện bằng cách cực đại hoá log-hợp lý, tức cực tiểu hoá **cross-entropy** (log-hợp lý âm). Hồi quy tuyến tính với sai số chuẩn: MLE chính là bình phương tối thiểu.
+
+## Minh hoạ tương tác
+
+Dữ liệu là 10 lần tung với 7 mặt ngửa. Kéo $p$: chấm đỏ trượt trên đường log-hợp lý; đạo hàm dương bên trái đỉnh, âm bên phải. Đỉnh (đường xanh) là $\hat p = 0{,}7$. Minh hoạ thứ hai dùng mô hình Poisson với số cuộc gọi trong 8 phút.
+
+<HamHopLy client:visible mo_hinh="bernoulli" du_lieu={[1, 0, 1, 1, 0, 1, 1, 0, 1, 1]} theta={0.4} />
+
+<HamHopLy client:visible mo_hinh="poisson" du_lieu={[2, 3, 0, 4, 1, 2, 5, 3]} theta={1} />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hàm hợp lý">
+
+Cho mẫu cụ thể $x_1, \ldots, x_n$ từ tổng thể có hàm khối xác suất (hoặc mật độ) $f(x; \theta)$. **Hàm hợp lý** là
+
+$$
+L(\theta) = \prod_{i=1}^{n} f(x_i; \theta),
+$$
+
+xem như hàm của $\theta$ với dữ liệu cố định; **hàm log-hợp lý** $\ell(\theta) = \ln L(\theta) = \sum \ln f(x_i; \theta)$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="ước lượng hợp lý cực đại">
+
+$\hat\theta$ là **ước lượng hợp lý cực đại** nếu $L(\hat\theta) = \max_\theta L(\theta)$. Vì $\ln$ đồng biến, có thể cực đại $\ell$ thay cho $L$. Khi $\ell$ khả vi và cực đại ở trong miền, $\hat\theta$ là nghiệm của **phương trình hợp lý** $\ell'(\theta) = 0$ (kiểm tra thêm $\ell''(\hat\theta) < 0$); nhiều tham số thì giải hệ $\partial \ell/\partial \theta_j = 0$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="MLE của các mô hình thông dụng">
+
+| Mô hình | Tham số | MLE |
+|---|---|---|
+| Bernoulli$(p)$ | $p$ | $\hat p = \bar x$ (tỉ lệ mẫu) |
+| Poisson$(\lambda)$ | $\lambda$ | $\hat\lambda = \bar x$ |
+| Mũ$(\lambda)$, $f = \lambda e^{-\lambda x}$ | $\lambda$ | $\hat\lambda = 1/\bar x$ |
+| Chuẩn $N(\mu; \sigma^2)$ | $\mu$, $\sigma^2$ | $\hat\mu = \bar x$, $\hat\sigma^2 = \frac1n\sum (x_i - \bar x)^2$ |
+| Đều $[0; \theta]$ | $\theta$ | $\hat\theta = \max x_i$ |
+
+</DinhLy>
+
+<TinhChat tieu_de="tính chất của MLE">
+
+1. **Bất biến**: nếu $\hat\theta$ là MLE của $\theta$ thì $g(\hat\theta)$ là MLE của $g(\theta)$.
+2. Với $n$ lớn và mô hình "đủ trơn", MLE vững, xấp xỉ không chệch, xấp xỉ chuẩn và có phương sai nhỏ nhất có thể (tiệm cận hiệu quả).
+3. Với $n$ nhỏ, MLE có thể **chệch**: $\hat\sigma^2$ chia $n$ (khác $S^2$), $\max x_i$ luôn nhỏ hơn $\theta$.
+
+</TinhChat>
+
+## Ví dụ
+
+<ViDu tieu_de="Bernoulli: MLE là tỉ lệ mẫu">
+
+Mẫu $x_i \in \{0, 1\}$ có $m = \sum x_i$ giá trị 1.
+
+**Log-hợp lý.** $L(p) = p^m(1-p)^{n-m}$, $\ell(p) = m\ln p + (n - m)\ln(1-p)$.
+
+**Phương trình hợp lý.** $\ell'(p) = \frac{m}{p} - \frac{n-m}{1-p} = 0 \iff m(1-p) = (n-m)p \iff p = \frac mn$.
+
+**Cực đại.** $\ell''(p) = -\frac{m}{p^2} - \frac{n-m}{(1-p)^2} < 0$. Vậy $\hat p = m/n$; với 7 ngửa trong 10 lần, $\hat p = 0{,}7$.
+
+</ViDu>
+
+<ViDu tieu_de="Poisson">
+
+Số cuộc gọi trong 8 phút: $2, 3, 0, 4, 1, 2, 5, 3$.
+
+**Log-hợp lý.** $\ell(\lambda) = \sum\left(x_i\ln\lambda - \lambda - \ln x_i!\right) = (\textstyle\sum x_i)\ln\lambda - n\lambda - \sum \ln x_i!$.
+
+**Giải.** $\ell'(\lambda) = \frac{\sum x_i}{\lambda} - n = 0 \Rightarrow \hat\lambda = \bar x = 20/8 = 2{,}5$ cuộc gọi mỗi phút.
+
+**Bất biến.** MLE của xác suất một phút không có cuộc gọi nào, $P(X = 0) = e^{-\lambda}$, là $e^{-2{,}5} \approx 0{,}082$.
+
+</ViDu>
+
+<ViDu tieu_de="chuẩn hai tham số: MLE của phương sai chia n">
+
+Mẫu từ $N(\mu; \sigma^2)$.
+
+**Log-hợp lý.** $\ell(\mu, \sigma^2) = -\frac n2\ln(2\pi\sigma^2) - \frac{1}{2\sigma^2}\sum (x_i - \mu)^2$.
+
+**Hệ phương trình.** $\frac{\partial\ell}{\partial\mu} = \frac{1}{\sigma^2}\sum (x_i - \mu) = 0 \Rightarrow \hat\mu = \bar x$. $\frac{\partial\ell}{\partial\sigma^2} = -\frac{n}{2\sigma^2} + \frac{1}{2\sigma^4}\sum (x_i - \mu)^2 = 0 \Rightarrow \hat\sigma^2 = \frac1n\sum (x_i - \bar x)^2$.
+
+**Nhận xét.** $\hat\sigma^2$ là ước lượng chệch (bài Ước lượng điểm), nên SPSS báo cáo $S^2$ chia $n - 1$. Hai cách gần nhau khi $n$ lớn. Cực đại hoá $\ell$ theo $\mu$ chính là cực tiểu hoá $\sum (x_i - \mu)^2$: MLE với sai số chuẩn tương đương bình phương tối thiểu.
+
+</ViDu>
+
+<ViDu tieu_de="phân phối đều: cực đại ở biên">
+
+Thời gian chờ xe buýt đều trên $[0; \theta]$, quan sát $1{,}2;\ 3{,}5;\ 0{,}8;\ 2{,}9;\ 4{,}1$.
+
+**Hàm hợp lý.** $f(x; \theta) = 1/\theta$ khi $0 \le x \le \theta$, nên $L(\theta) = \theta^{-5}$ nếu $\theta \ge \max x_i = 4{,}1$ và $L(\theta) = 0$ nếu $\theta < 4{,}1$.
+
+**Cực đại.** $\theta^{-5}$ giảm theo $\theta$, nên cực đại tại biên trái: $\hat\theta = 4{,}1$. Không giải được bằng đạo hàm bằng 0. Phương pháp mômen cho $\hat\theta = 2\bar x = 5$: hai phương pháp có thể cho kết quả khác nhau.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Kiểm tra 50 sản phẩm thấy 4 phế phẩm. Ước lượng hợp lý cực đại của tỉ lệ phế phẩm?
+
+<DapSo gia_tri="0,08" />
+
+<LoiGiai>
+
+**Bước 1.** Mỗi sản phẩm là một biến Bernoulli; MLE của $p$ là tỉ lệ mẫu $m/n$.
+
+**Bước 2.** $\hat p = 4/50 = 0{,}08$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Số lỗi trên mỗi trang của 5 trang sách: $2, 3, 0, 4, 1$. Giả sử số lỗi có phân phối Poisson. Tìm $\hat\lambda$ hợp lý cực đại.
+
+<DapSo gia_tri="2" />
+
+<LoiGiai>
+
+**Bước 1.** Với Poisson, phương trình hợp lý cho $\hat\lambda = \bar x$.
+
+**Bước 2.** $\bar x = (2 + 3 + 0 + 4 + 1)/5 = 2$. Vậy $\hat\lambda = 2$ lỗi mỗi trang.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Thời gian phục vụ (phút) của 3 khách: $0{,}5;\ 1{,}5;\ 2$, giả sử có phân phối mũ $f(x) = \lambda e^{-\lambda x}$. Tìm $\hat\lambda$ hợp lý cực đại.
+
+<DapSo gia_tri="0,75" />
+
+<LoiGiai>
+
+**Bước 1.** $\ell(\lambda) = n\ln\lambda - \lambda\sum x_i$.
+
+**Bước 2.** $\ell'(\lambda) = \frac{n}{\lambda} - \sum x_i = 0 \Rightarrow \hat\lambda = \frac{n}{\sum x_i} = \frac{1}{\bar x}$.
+
+**Bước 3.** $\sum x_i = 4$, $\hat\lambda = 3/4 = 0{,}75$ khách mỗi phút.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Mẫu $4, 6, 9, 5, 6$ từ tổng thể chuẩn. Tính ước lượng hợp lý cực đại của $\sigma^2$ và so với $S^2$.
+
+<DapSo gia_tri="2,8" />
+
+<LoiGiai>
+
+**Bước 1.** $\hat\mu = \bar x = 6$; độ lệch $-2, 0, 3, -1, 0$; tổng bình phương $= 14$.
+
+**Bước 2.** $\hat\sigma^2 = 14/5 = 2{,}8$ (chia $n$).
+
+**Bước 3.** So sánh: $S^2 = 14/4 = 3{,}5$. MLE nhỏ hơn và chệch xuống.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Số lần tung xúc xắc cho tới khi lần đầu ra mặt 6, lặp lại 4 lượt: $3, 1, 4, 2$. Với phân phối hình học $P(X = k) = (1-p)^{k-1}p$, tìm $\hat p$ hợp lý cực đại.
+
+<DapSo gia_tri="0,4" />
+
+<LoiGiai>
+
+**Bước 1.** $\ell(p) = \sum\left[(x_i - 1)\ln(1-p) + \ln p\right] = (\textstyle\sum x_i - n)\ln(1-p) + n\ln p$.
+
+**Bước 2.** $\ell'(p) = -\frac{\sum x_i - n}{1-p} + \frac np = 0 \Rightarrow n(1-p) = p(\textstyle\sum x_i - n) \Rightarrow \hat p = \frac{n}{\sum x_i} = \frac1{\bar x}$.
+
+**Bước 3.** $\sum x_i = 10$, $\hat p = 4/10 = 0{,}4$ (với xúc xắc cân đối $p = 1/6$; 4 lượt quá ít để ước lượng tốt).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Với dữ liệu Poisson ở bài 2 ($\hat\lambda = 2$), tìm ước lượng hợp lý cực đại của xác suất một trang **không có lỗi nào** (làm tròn 4 chữ số).
+
+<DapSo gia_tri="0,1353" sai_so={0.0005} />
+
+<LoiGiai>
+
+**Bước 1.** $P(X = 0) = e^{-\lambda}$ là một hàm của $\lambda$.
+
+**Bước 2.** Theo tính bất biến, MLE của $e^{-\lambda}$ là $e^{-\hat\lambda} = e^{-2}$.
+
+**Bước 3.** $e^{-2} \approx 0{,}1353$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Thời gian chờ đều trên $[0; \theta]$, sáu quan sát: $2{,}3;\ 7{,}1;\ 4{,}8;\ 0{,}6;\ 5{,}5;\ 3{,}9$. Tìm $\hat\theta$ hợp lý cực đại.
+
+<DapSo gia_tri="7,1" />
+
+<LoiGiai>
+
+**Bước 1.** $L(\theta) = \theta^{-6}$ khi $\theta \ge \max x_i$, bằng 0 khi $\theta < \max x_i$ (một quan sát vượt $\theta$ là không thể).
+
+**Bước 2.** $\theta^{-6}$ giảm nên cực đại tại $\theta$ nhỏ nhất được phép: $\hat\theta = \max x_i = 7{,}1$.
+
+**Nhận xét.** Phương pháp mômen cho $2\bar x = 2\cdot 4{,}033 \approx 8{,}07$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Tỉ lệ thời gian sử dụng máy trong ngày có mật độ $f(x; \theta) = \theta x^{\theta - 1}$ trên $(0; 1)$, $\theta > 0$. Bốn quan sát: $0{,}5;\ 0{,}8;\ 0{,}9;\ 0{,}6$. Tìm $\hat\theta$ hợp lý cực đại (làm tròn 3 chữ số).
+
+<DapSo gia_tri="2,61" sai_so={0.005} />
+
+<LoiGiai>
+
+**Bước 1.** $\ell(\theta) = \sum\left[\ln\theta + (\theta - 1)\ln x_i\right] = n\ln\theta + (\theta - 1)\sum\ln x_i$.
+
+**Bước 2.** $\ell'(\theta) = \frac n\theta + \sum\ln x_i = 0 \Rightarrow \hat\theta = -\dfrac{n}{\sum\ln x_i}$; $\ell''(\theta) = -n/\theta^2 < 0$ nên là cực đại.
+
+**Bước 3.** $\sum \ln x_i = \ln(0{,}5\cdot 0{,}8\cdot 0{,}9\cdot 0{,}6) = \ln 0{,}216 \approx -1{,}5325$.
+
+**Bước 4.** $\hat\theta = 4/1{,}5325 \approx 2{,}610$.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="quên lấy log hoặc lấy đạo hàm sai biến">
+
+Đạo hàm trực tiếp tích $L(\theta)$ rất cồng kềnh; lấy $\ln$ biến tích thành tổng. Nhớ rằng biến là $\theta$, còn $x_i$ là hằng số đã quan sát.
+
+</SaiLam>
+
+<SaiLam tieu_de="giải ℓ′ = 0 khi cực đại nằm ở biên">
+
+Với phân phối đều $[0; \theta]$, $\ell'(\theta) = -n/\theta$ không bao giờ bằng 0; cực đại nằm ở biên $\theta = \max x_i$. Luôn xét miền của tham số.
+
+</SaiLam>
+
+<SaiLam tieu_de="nghĩ MLE luôn không chệch">
+
+MLE của $\sigma^2$ trong mô hình chuẩn chia $n$ và chệch xuống; MLE của $\theta$ trong phân phối đều luôn nhỏ hơn $\theta$. MLE tốt khi $n$ lớn, không nhất thiết không chệch với $n$ nhỏ.
+
+</SaiLam>
