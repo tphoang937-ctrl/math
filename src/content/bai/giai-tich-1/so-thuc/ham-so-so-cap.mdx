@@ -1,0 +1,398 @@
+---
+mo_ta: Hàm số, miền xác định, tập giá trị; hàm chẵn, lẻ, tuần hoàn, đơn điệu; hàm hợp và hàm ngược; các hàm sơ cấp cơ bản, đặc biệt là các hàm lượng giác ngược arcsin, arccos, arctan.
+thoi_luong: 60
+nguon:
+  - tai_lieu: giai-tich-1-gt-phan-1
+    vi_tri: "Chương I, §5 Các hàm số sơ cấp cơ bản (tr. 16–29)"
+cap_nhat: 2026-12-06
+---
+
+import HamNguoc from '../../../../components/mon/giai-tich-1/HamNguoc.astro';
+
+## Trực giác
+
+Một hàm số là một **quy tắc** biến mỗi đầu vào $x$ thành **đúng một** đầu ra $f(x)$. Trong khoa học
+dữ liệu bạn dùng hàm số mỗi ngày: phép biến đổi $\log$ để làm "phẳng" dữ liệu lệch, hàm sigmoid
+$\sigma(x) = \dfrac{1}{1 + e^{-x}}$ để biến một điểm số thành xác suất, chuẩn hoá $z = \dfrac{x - \mu}{\sigma}$.
+
+Câu hỏi tự nhiên: biến đổi xong rồi có **quay ngược lại** được không? Từ xác suất $p$ có tìm lại được
+điểm số $x$ không? Được, khi và chỉ khi mỗi đầu ra chỉ đến từ **một** đầu vào. Khi đó ta có **hàm
+ngược**: với sigmoid, hàm ngược là $\operatorname{logit}(p) = \ln\dfrac{p}{1-p}$.
+
+Về hình học, đồ thị hàm ngược là ảnh đối xứng của đồ thị $f$ qua đường thẳng $y = x$, vì điểm
+$(a, b)$ nằm trên đồ thị $f$ đúng khi $(b, a)$ nằm trên đồ thị hàm ngược.
+
+Với $\sin$, mọi giá trị trong $[-1, 1]$ được nhận vô số lần, nên $\sin$ trên cả $\mathbb{R}$ không có
+hàm ngược. Cách làm: **thu hẹp miền** về một đoạn mà trên đó $\sin$ tăng ngặt, đoạn $[-\pi/2, \pi/2]$.
+Đó là nguồn gốc của $\arcsin$, và cũng là nguồn gốc của các lỗi kiểu "$\arcsin(\sin x) = x$".
+
+## Minh hoạ tương tác
+
+Chọn một hàm. Ban đầu hàm được vẽ trên miền rộng: kéo điểm trên đồ thị và đếm số giao điểm của
+đường ngang với đồ thị. Bật "Thu hẹp miền xác định" để thấy hàm trở thành đơn ánh, và đồ thị hàm
+ngược (màu phụ) hiện ra như ảnh phản chiếu qua đường $y = x$.
+
+<HamNguoc preset="sin" />
+
+## Định nghĩa
+
+<DinhNghia tieu_de="hàm số">
+
+Cho $D \subset \mathbb{R}$ khác rỗng. Một **hàm số** $f: D \to \mathbb{R}$ là một quy tắc cho tương
+ứng mỗi $x \in D$ với **duy nhất** một số thực $f(x)$.
+
+- $D$ là **miền xác định**. Khi hàm cho bằng công thức mà không nói rõ $D$, ta hiểu $D$ là tập mọi
+  $x$ làm công thức có nghĩa.
+- $f(D) = \{f(x) \mid x \in D\}$ là **tập giá trị**.
+- **Đồ thị** của $f$ là tập $\{(x, f(x)) \mid x \in D\}$ trong mặt phẳng.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="một số tính chất của hàm số">
+
+Cho $f: D \to \mathbb{R}$.
+
+- $f$ **chẵn** nếu với mọi $x \in D$ có $-x \in D$ và $f(-x) = f(x)$ (đồ thị đối xứng qua $Oy$);
+  $f$ **lẻ** nếu $-x \in D$ và $f(-x) = -f(x)$ (đồ thị đối xứng qua gốc toạ độ).
+- $f$ **tuần hoàn** với chu kỳ $T > 0$ nếu với mọi $x \in D$ có $x \pm T \in D$ và $f(x + T) = f(x)$.
+- $f$ **tăng** (tương ứng **tăng ngặt**) trên $I \subset D$ nếu với mọi $x_1 < x_2$ trong $I$ có
+  $f(x_1) \le f(x_2)$ (tương ứng $f(x_1) < f(x_2)$). Định nghĩa giảm, giảm ngặt tương tự. Hàm tăng
+  hoặc giảm gọi chung là **đơn điệu**.
+- $f$ **bị chặn** trên $D$ nếu tập giá trị $f(D)$ bị chặn, tức có $K$ với $|f(x)| \le K$ mọi $x \in D$.
+
+</DinhNghia>
+
+<DinhNghia tieu_de="hàm hợp và hàm ngược">
+
+- Cho $g: D \to \mathbb{R}$ và $f: E \to \mathbb{R}$ với $g(D) \subset E$. **Hàm hợp** $f \circ g$ là
+  hàm $x \mapsto f(g(x))$ trên $D$.
+- Nếu $f: D \to f(D)$ là **song ánh** (mỗi $y \in f(D)$ ứng với đúng một $x \in D$ có $f(x) = y$)
+  thì **hàm ngược** $f^{-1}: f(D) \to D$ được xác định bởi $f^{-1}(y) = x \iff f(x) = y$.
+  Khi đó $f^{-1}(f(x)) = x$ với mọi $x \in D$ và $f(f^{-1}(y)) = y$ với mọi $y \in f(D)$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="hàm đơn điệu ngặt có hàm ngược">
+
+Nếu $f$ tăng ngặt (giảm ngặt) trên $D$ thì $f: D \to f(D)$ là song ánh, và $f^{-1}$ cũng tăng ngặt
+(giảm ngặt) trên $f(D)$.
+
+</DinhLy>
+
+Chứng minh: nếu $x_1 \ne x_2$, chẳng hạn $x_1 < x_2$, thì $f(x_1) < f(x_2)$ nên $f(x_1) \ne f(x_2)$:
+$f$ đơn ánh, do đó là song ánh lên $f(D)$. Nếu $y_1 < y_2$ mà $f^{-1}(y_1) \ge f^{-1}(y_2)$ thì do $f$
+tăng, $y_1 = f(f^{-1}(y_1)) \ge f(f^{-1}(y_2)) = y_2$, mâu thuẫn.
+
+### Các hàm sơ cấp cơ bản
+
+| Hàm | Miền xác định | Tập giá trị | Ghi chú |
+|---|---|---|---|
+| $x^\alpha$ | phụ thuộc $\alpha$, luôn chứa $(0, +\infty)$ | phụ thuộc $\alpha$ | $\alpha \in \mathbb{N}$: xác định trên cả $\mathbb{R}$ |
+| $a^x$ ($a > 0$, $a \ne 1$) | $\mathbb{R}$ | $(0, +\infty)$ | tăng nếu $a > 1$, giảm nếu $0 < a < 1$ |
+| $\log_a x$ | $(0, +\infty)$ | $\mathbb{R}$ | hàm ngược của $a^x$; $\ln = \log_e$ |
+| $\sin x$, $\cos x$ | $\mathbb{R}$ | $[-1, 1]$ | chu kỳ $2\pi$ |
+| $\tan x$ | $x \ne \tfrac\pi2 + k\pi$ | $\mathbb{R}$ | chu kỳ $\pi$ |
+| $\cot x$ | $x \ne k\pi$ | $\mathbb{R}$ | chu kỳ $\pi$ |
+
+<DinhNghia tieu_de="các hàm lượng giác ngược">
+
+- $\arcsin: [-1, 1] \to \left[-\dfrac\pi2, \dfrac\pi2\right]$ là hàm ngược của $\sin$ thu hẹp trên
+  $\left[-\dfrac\pi2, \dfrac\pi2\right]$:
+  $\quad y = \arcsin x \iff \left(\sin y = x \text{ và } -\dfrac\pi2 \le y \le \dfrac\pi2\right)$.
+- $\arccos: [-1, 1] \to [0, \pi]$ là hàm ngược của $\cos$ thu hẹp trên $[0, \pi]$:
+  $\quad y = \arccos x \iff (\cos y = x \text{ và } 0 \le y \le \pi)$.
+- $\arctan: \mathbb{R} \to \left(-\dfrac\pi2, \dfrac\pi2\right)$ là hàm ngược của $\tan$ thu hẹp trên
+  $\left(-\dfrac\pi2, \dfrac\pi2\right)$.
+- $\operatorname{arccot}: \mathbb{R} \to (0, \pi)$ là hàm ngược của $\cot$ thu hẹp trên $(0, \pi)$.
+
+</DinhNghia>
+
+$\arcsin$ và $\arctan$ tăng ngặt và là hàm lẻ; $\arccos$ giảm ngặt và
+$\arccos(-x) = \pi - \arccos x$. Hai giới hạn hay dùng:
+$\lim_{x \to +\infty} \arctan x = \tfrac\pi2$, $\lim_{x \to -\infty} \arctan x = -\tfrac\pi2$.
+
+<DinhNghia tieu_de="hàm sơ cấp">
+
+**Hàm sơ cấp** là hàm thu được từ các hàm sơ cấp cơ bản (luỹ thừa, mũ, logarit, lượng giác, lượng
+giác ngược) và hằng số bằng hữu hạn phép cộng, trừ, nhân, chia và phép lấy hàm hợp.
+Ví dụ $f(x) = \dfrac{\sqrt{1 + x^2}}{\ln(2 + \sin x)}$ là hàm sơ cấp.
+
+</DinhNghia>
+
+## Ví dụ
+
+<ViDu tieu_de="tìm miền xác định">
+
+Tìm miền xác định của $f(x) = \dfrac{\sqrt{4 - x^2}}{\ln(x + 1)}$.
+
+**Lời giải.** Cần đồng thời:
+
+1. $4 - x^2 \ge 0 \iff -2 \le x \le 2$ (căn bậc hai);
+2. $x + 1 > 0 \iff x > -1$ (logarit);
+3. $\ln(x + 1) \ne 0 \iff x + 1 \ne 1 \iff x \ne 0$ (mẫu số).
+
+Giao lại: $D = (-1, 0) \cup (0, 2]$.
+
+</ViDu>
+
+<ViDu tieu_de="tìm hàm ngược">
+
+Chứng minh $f(x) = \dfrac{2x + 1}{x - 3}$ ($x \ne 3$) có hàm ngược và tìm $f^{-1}$.
+
+**Lời giải.** Giải $y = \dfrac{2x + 1}{x - 3}$ theo $x$:
+$y(x - 3) = 2x + 1 \iff x(y - 2) = 3y + 1$.
+
+- Nếu $y = 2$: phương trình thành $0 = 7$, vô nghiệm, nên $2$ không thuộc tập giá trị.
+- Nếu $y \ne 2$: có **đúng một** nghiệm $x = \dfrac{3y + 1}{y - 2}$, và nghiệm này $\ne 3$ (vì
+  $x = 3$ cho $3y - 6 = 3y + 1$, vô lý).
+
+Vậy $f: \mathbb{R} \setminus \{3\} \to \mathbb{R} \setminus \{2\}$ là song ánh và
+$f^{-1}(x) = \dfrac{3x + 1}{x - 2}$, $x \ne 2$.
+
+</ViDu>
+
+<ViDu tieu_de="arcsin(sin x) không phải lúc nào cũng bằng x">
+
+Tính $\arcsin(\sin 2)$.
+
+**Lời giải.** $2 \approx 2{,}0 > \tfrac\pi2 \approx 1{,}571$, nên $2$ **không** nằm trong
+$\left[-\tfrac\pi2, \tfrac\pi2\right]$ và kết quả không phải $2$. Ta cần $y \in \left[-\tfrac\pi2, \tfrac\pi2\right]$
+với $\sin y = \sin 2$. Vì $\sin(\pi - 2) = \sin 2$ và $\pi - 2 \approx 1{,}142 \in \left[-\tfrac\pi2, \tfrac\pi2\right]$,
+nên $\arcsin(\sin 2) = \pi - 2$.
+
+</ViDu>
+
+<ViDu tieu_de="hợp của lượng giác và lượng giác ngược">
+
+Rút gọn $\cos(\arctan x)$, $x \in \mathbb{R}$.
+
+**Lời giải.** Đặt $t = \arctan x$, khi đó $\tan t = x$ và $t \in \left(-\tfrac\pi2, \tfrac\pi2\right)$, nên
+$\cos t > 0$. Từ $1 + \tan^2 t = \dfrac{1}{\cos^2 t}$ suy ra $\cos^2 t = \dfrac{1}{1 + x^2}$, và vì
+$\cos t > 0$:
+$$\cos(\arctan x) = \frac{1}{\sqrt{1 + x^2}}.$$
+Thử lại với $x = 1$: $\arctan 1 = \tfrac\pi4$, $\cos\tfrac\pi4 = \tfrac{1}{\sqrt2}$. Đúng.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tìm miền xác định của $f(x) = \sqrt{x - 1} + \dfrac{1}{x - 3}$.
+
+<LoiGiai>
+
+1. Căn bậc hai cần $x - 1 \ge 0$, tức $x \ge 1$.
+2. Mẫu số cần $x - 3 \ne 0$, tức $x \ne 3$.
+3. Giao lại: $D = [1, 3) \cup (3, +\infty)$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Tính $\arcsin\dfrac12 + \arccos\left(-\dfrac12\right)$ (nhập dạng có `pi`, ví dụ `pi/3`).
+
+<DapSo gia_tri="5*pi/6" />
+
+<LoiGiai>
+
+1. $\arcsin\tfrac12 = \tfrac\pi6$ vì $\sin\tfrac\pi6 = \tfrac12$ và $\tfrac\pi6 \in \left[-\tfrac\pi2, \tfrac\pi2\right]$.
+2. $\arccos\left(-\tfrac12\right) = \tfrac{2\pi}{3}$ vì $\cos\tfrac{2\pi}3 = -\tfrac12$ và $\tfrac{2\pi}{3} \in [0, \pi]$.
+   (Cũng có thể dùng $\arccos(-x) = \pi - \arccos x = \pi - \tfrac\pi3$.)
+3. Tổng: $\tfrac\pi6 + \tfrac{2\pi}3 = \tfrac{5\pi}{6}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Xét tính chẵn, lẻ của: a) $f(x) = \ln\dfrac{1 + x}{1 - x}$; b) $g(x) = x\sin x$; c) $h(x) = x^2 + x$.
+
+<LoiGiai>
+
+a) Miền xác định: $\tfrac{1+x}{1-x} > 0 \iff -1 < x < 1$, đối xứng qua $0$.
+$f(-x) = \ln\dfrac{1 - x}{1 + x} = -\ln\dfrac{1 + x}{1 - x} = -f(x)$. Vậy $f$ lẻ.
+
+b) Miền $\mathbb{R}$. $g(-x) = (-x)\sin(-x) = (-x)(-\sin x) = x\sin x = g(x)$. Vậy $g$ chẵn.
+
+c) $h(1) = 2$, $h(-1) = 0$: $h(-1) \ne h(1)$ nên không chẵn, $h(-1) \ne -h(1)$ nên không lẻ.
+$h$ không chẵn cũng không lẻ.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Tìm hàm ngược của $f(x) = e^{2x} + 1$ và chỉ rõ miền xác định của hàm ngược.
+
+<LoiGiai>
+
+1. $f$ tăng ngặt trên $\mathbb{R}$ (hợp của $2x$ và $e^t$ đều tăng ngặt), nên có hàm ngược.
+2. Tập giá trị: $e^{2x} \in (0, +\infty)$ nên $f(\mathbb{R}) = (1, +\infty)$.
+3. Giải $y = e^{2x} + 1$: $e^{2x} = y - 1$ (cần $y > 1$), $2x = \ln(y - 1)$, $x = \tfrac12\ln(y - 1)$.
+4. Vậy $f^{-1}(x) = \tfrac12\ln(x - 1)$ với $x \in (1, +\infty)$.
+
+Thử lại: $f^{-1}(f(0)) = f^{-1}(2) = \tfrac12\ln 1 = 0$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="thong-hieu">
+
+Hàm sigmoid $\sigma(x) = \dfrac{1}{1 + e^{-x}}$ dùng trong hồi quy logistic. Tìm tập giá trị của
+$\sigma$, chứng minh $\sigma$ có hàm ngược và tìm hàm ngược đó.
+
+<LoiGiai>
+
+1. *Tăng ngặt:* $e^{-x}$ giảm ngặt, nên $1 + e^{-x}$ giảm ngặt và dương, do đó
+   $\sigma = \tfrac{1}{1 + e^{-x}}$ tăng ngặt. Vậy $\sigma$ có hàm ngược.
+2. *Tập giá trị:* $e^{-x}$ nhận mọi giá trị trong $(0, +\infty)$ nên $1 + e^{-x} \in (1, +\infty)$ và
+   $\sigma(x) \in (0, 1)$. Ngược lại mọi $p \in (0, 1)$ đều được nhận (xem bước 3). Tập giá trị là $(0, 1)$.
+3. *Giải:* $p = \tfrac{1}{1 + e^{-x}} \iff 1 + e^{-x} = \tfrac1p \iff e^{-x} = \tfrac{1 - p}{p}
+   \iff x = -\ln\tfrac{1-p}{p} = \ln\tfrac{p}{1-p}$.
+4. Vậy $\sigma^{-1}(p) = \ln\dfrac{p}{1 - p}$ (hàm logit), $p \in (0, 1)$.
+
+Ý nghĩa: trong hồi quy logistic, mô hình tuyến tính dự đoán **logit** của xác suất, tức "log tỉ số
+odds" $\ln\frac{p}{1-p}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Tính $\arccos(\cos 5)$ (nhập dạng có `pi`).
+
+<DapSo gia_tri="2*pi - 5" />
+
+<LoiGiai>
+
+1. $\arccos$ nhận giá trị trong $[0, \pi] \approx [0; 3{,}1416]$, mà $5$ không thuộc đoạn này, nên kết quả
+   không phải $5$.
+2. Tìm $y \in [0, \pi]$ với $\cos y = \cos 5$. Vì $\cos$ chẵn và tuần hoàn chu kỳ $2\pi$:
+   $\cos 5 = \cos(5 - 2\pi) = \cos(2\pi - 5)$.
+3. $2\pi - 5 \approx 1{,}2832 \in [0, \pi]$. Vậy $\arccos(\cos 5) = 2\pi - 5$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Chứng minh $\arcsin x + \arccos x = \dfrac\pi2$ với mọi $x \in [-1, 1]$.
+
+<LoiGiai>
+
+1. Đặt $y = \dfrac\pi2 - \arcsin x$. Vì $\arcsin x \in \left[-\tfrac\pi2, \tfrac\pi2\right]$ nên
+   $y \in [0, \pi]$.
+2. $\cos y = \cos\left(\tfrac\pi2 - \arcsin x\right) = \sin(\arcsin x) = x$.
+3. Như vậy $y \in [0, \pi]$ và $\cos y = x$; theo định nghĩa $\arccos$, $y = \arccos x$.
+4. Suy ra $\arccos x = \tfrac\pi2 - \arcsin x$, tức điều phải chứng minh.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung">
+
+Chứng minh $f(x) = x^3 + x$ có hàm ngược trên $\mathbb{R}$, rồi tính $f^{-1}(2)$ và $f^{-1}(10)$.
+
+<LoiGiai>
+
+1. *Tăng ngặt:* với $x_1 < x_2$,
+   $f(x_2) - f(x_1) = (x_2 - x_1)(x_2^2 + x_1x_2 + x_1^2 + 1)$. Biểu thức trong ngoặc
+   $= \left(x_2 + \tfrac{x_1}{2}\right)^2 + \tfrac34x_1^2 + 1 > 0$, nên $f(x_2) > f(x_1)$.
+   Do đó $f$ đơn ánh và có hàm ngược trên $f(\mathbb{R})$.
+2. $f^{-1}(2)$ là số $x$ duy nhất với $x^3 + x = 2$. Thử $x = 1$: $1 + 1 = 2$. Vậy $f^{-1}(2) = 1$.
+3. $x^3 + x = 10$: thử $x = 2$: $8 + 2 = 10$. Vậy $f^{-1}(10) = 2$.
+
+Không cần công thức của $f^{-1}$; tính đơn ánh bảo đảm nghiệm tìm được là duy nhất.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-9" muc="van-dung-cao">
+
+Chứng minh $\arctan\dfrac12 + \arctan\dfrac13 = \dfrac\pi4$.
+
+<LoiGiai>
+
+1. Đặt $a = \arctan\tfrac12$, $b = \arctan\tfrac13$. Vì $\tfrac12, \tfrac13 > 0$ và $\arctan$ tăng với
+   $\arctan 0 = 0$, $\arctan 1 = \tfrac\pi4$, ta có $0 < a, b < \tfrac\pi4$, nên $0 < a + b < \tfrac\pi2$.
+2. $\tan(a + b) = \dfrac{\tan a + \tan b}{1 - \tan a\tan b} = \dfrac{\tfrac12 + \tfrac13}{1 - \tfrac16} = \dfrac{5/6}{5/6} = 1$.
+3. Trong $\left(0, \tfrac\pi2\right)$, $\tan$ tăng ngặt nên chỉ có một góc có $\tan$ bằng $1$, là $\tfrac\pi4$.
+   Vậy $a + b = \tfrac\pi4$.
+
+Bước 1 là bắt buộc: chỉ biết $\tan(a + b) = 1$ thì $a + b$ có thể là $\tfrac\pi4 + k\pi$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-10" muc="van-dung-cao">
+
+Chứng minh $\sin(\arccos x) = \sqrt{1 - x^2}$ với mọi $x \in [-1, 1]$, và tìm biểu thức của
+$\tan(\arcsin x)$ với $x \in (-1, 1)$.
+
+<LoiGiai>
+
+1. Đặt $t = \arccos x \in [0, \pi]$, nên $\cos t = x$ và $\sin t \ge 0$ (sin không âm trên $[0, \pi]$).
+   Từ $\sin^2 t = 1 - \cos^2 t = 1 - x^2$ suy ra $\sin t = \sqrt{1 - x^2}$.
+2. Đặt $u = \arcsin x \in \left(-\tfrac\pi2, \tfrac\pi2\right)$ (vì $|x| < 1$), nên $\sin u = x$ và
+   $\cos u > 0$, do đó $\cos u = \sqrt{1 - x^2}$.
+3. $\tan(\arcsin x) = \dfrac{\sin u}{\cos u} = \dfrac{x}{\sqrt{1 - x^2}}$.
+
+Thử lại: $x = \tfrac12$, $\arcsin\tfrac12 = \tfrac\pi6$, $\tan\tfrac\pi6 = \tfrac{1}{\sqrt3}$ và
+$\dfrac{1/2}{\sqrt{3/4}} = \dfrac{1}{\sqrt3}$. Đúng.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="arcsin(sin x) = x với mọi x">
+
+Chỉ đúng khi $x \in \left[-\tfrac\pi2, \tfrac\pi2\right]$. Ví dụ $\arcsin(\sin \pi) = \arcsin 0 = 0 \ne \pi$.
+Ngược lại $\sin(\arcsin x) = x$ đúng với mọi $x \in [-1, 1]$. Hàm ngược chỉ "hoàn tác" trên đúng miền
+đã thu hẹp.
+
+</SaiLam>
+
+<SaiLam tieu_de="hiểu f⁻¹ là 1/f">
+
+Ký hiệu $f^{-1}$ là hàm ngược, không phải nghịch đảo $\tfrac1f$. Ví dụ $\sin^{-1}x$ trong nhiều sách
+nghĩa là $\arcsin x$, còn $\tfrac{1}{\sin x}$ là $\csc x$. Để tránh nhầm, nên viết $\arcsin$.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm tập giá trị của arccos">
+
+$\arccos$ nhận giá trị trong $[0, \pi]$, không phải $\left[-\tfrac\pi2, \tfrac\pi2\right]$. Vì vậy
+$\arccos\left(-\tfrac12\right) = \tfrac{2\pi}3$, không phải $-\tfrac\pi3$.
+
+</SaiLam>
+
+<SaiLam tieu_de="quên điều kiện khi tìm miền xác định">
+
+Hay quên: mẫu khác 0, biểu thức trong logarit **dương** (không chỉ không âm), $\ln(\dots) \ne 0$ khi
+nó nằm ở mẫu, và $\arcsin u$, $\arccos u$ cần $-1 \le u \le 1$.
+
+</SaiLam>
+
+<SaiLam tieu_de="kết luận có hàm ngược mà không kiểm đơn ánh">
+
+Giải được $x$ theo $y$ chưa đủ: phải kiểm mỗi $y$ cho **đúng một** $x$. Với $y = x^2$, giải ra
+$x = \pm\sqrt y$: hai nghiệm, nên $x^2$ trên $\mathbb{R}$ không có hàm ngược.
+
+</SaiLam>
