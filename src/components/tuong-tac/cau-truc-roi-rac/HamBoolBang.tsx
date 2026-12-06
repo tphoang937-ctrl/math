@@ -1,5 +1,5 @@
-import { useState } from 'preact/hooks';
-import { Demo, Slider, Tex } from '../core';
+import { useRef, useState } from 'preact/hooks';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Slider, Tex } from '../core';
 import { ParseError, parse, variables } from './lib/logic';
 import { bangGiaTri, vietHangTu } from './lib/bool';
 
@@ -18,6 +18,7 @@ export default function HamBoolBang({ bien = ['x', 'y', 'z'], minterms = [], tie
   const [f, setF] = useState<Set<number>>(new Set(minterms));
   const [bt, setBt] = useState('');
   const [loi, setLoi] = useState<string | null>(null);
+  const o = useRef<HTMLInputElement>(null);
   const n = B.length;
   const full = 2 ** n - 1;
   const bit = (i: number, k: number) => (i >> (n - 1 - k)) & 1;
@@ -65,8 +66,9 @@ export default function HamBoolBang({ bien = ['x', 'y', 'z'], minterms = [], tie
           <Slider label="Số biến" value={n} min={2} max={4} step={1} onChange={doiSoBien} format={String} />
           <label class="ctrr-input">
             <span>Điền từ biểu thức (ví dụ x'y + z)</span>
-            <input type="text" value={bt} onInput={(e) => dien((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
+            <input ref={o} type="text" value={bt} onInput={(e) => dien((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
           </label>
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.boole} o_nhap={o} nhac_go_tat />
           {loi && (
             <p role="alert" class="tt-bad">
               {loi}

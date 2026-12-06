@@ -1,5 +1,5 @@
 import { useMemo, useRef, useState } from 'preact/hooks';
-import { Demo, Toggle } from '../core';
+import { BanPhimKyHieu, BO_KY_HIEU, Demo, Toggle } from '../core';
 import { ParseError, parse, variables, type Env } from './lib/logic';
 import { dungMach, tinhMach, type Mach } from './lib/bool';
 
@@ -52,6 +52,7 @@ const TEN_CONG: Record<string, string> = { not: 'NOT', and: 'AND', or: 'OR', xor
 export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_de }: MachLogicProps) {
   const [bt, setBt] = useState(bieu_thuc);
   const [env, setEnv] = useState<Env>({});
+  const o = useRef<HTMLInputElement>(null);
   const kq = useMemo(() => dungTu(bt), [bt]);
   // biểu thức đang gõ dở (lỗi cú pháp) thì giữ mạch hợp lệ gần nhất
   const cu = useRef<{ mach: Mach; bien: string[] }>(dungTu('x') as { mach: Mach; bien: string[] });
@@ -107,9 +108,10 @@ export default function MachLogic({ bieu_thuc = "x'y + xy", goi_y = GOI_Y, tieu_
       controls={
         <>
           <label class="ctrr-input">
-            <span>Biểu thức của mạch (+ là OR, viết liền là AND, ' là NOT, ⊕ là XOR)</span>
-            <input type="text" value={bt} onInput={(e) => setBt((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
+            <span>Biểu thức của mạch</span>
+            <input ref={o} type="text" value={bt} onInput={(e) => setBt((e.target as HTMLInputElement).value)} spellcheck={false} autocomplete="off" />
           </label>
+          <BanPhimKyHieu ky_hieu={BO_KY_HIEU.boole} o_nhap={o} nhac_go_tat />
           {!hopLe && (
             <p role="alert" class="tt-bad">
               {kq.loi}

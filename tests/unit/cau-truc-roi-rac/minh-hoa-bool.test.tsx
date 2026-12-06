@@ -4,6 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/preact';
 import HamBoolBang from '../../../src/components/tuong-tac/cau-truc-roi-rac/HamBoolBang';
 import MachLogic from '../../../src/components/tuong-tac/cau-truc-roi-rac/MachLogic';
 import BiaKarnaugh from '../../../src/components/tuong-tac/cau-truc-roi-rac/BiaKarnaugh';
+import { parse } from '../../../src/components/tuong-tac/cau-truc-roi-rac/lib/logic';
 
 afterEach(() => cleanup());
 const txt = (id: string) => screen.getByTestId(id).textContent ?? '';
@@ -79,5 +80,47 @@ describe('BiaKarnaugh', () => {
   it('hàm vòng: không có nguyên tố cốt yếu', () => {
     render(<BiaKarnaugh n={3} minterms={[0, 1, 2, 5, 6, 7]} />);
     expect(vb('nguyen-to')).toMatch(/không có nguyên tố cốt yếu/i);
+  });
+});
+
+describe('hàng nút ký hiệu ở ô nhập biểu thức Boole', () => {
+  const MAU: Record<string, string> = { "'": "x' + y", '·': 'x · y', '+': 'x + y', '⊕': 'x ⊕ y', '(': '(x + y)z', ')': '(x + y)z', '0': 'x + 0', '1': 'x · 1' };
+  const chen = (c: Element) => [...c.querySelectorAll('[role="group"].tt-ban-phim button')].map((b) => (b as HTMLElement).dataset.chen!);
+  const datConTro = (o: HTMLInputElement, gt: string, vt: number) => {
+    fireEvent.input(o, { target: { value: gt } });
+    o.focus();
+    o.setSelectionRange(vt, vt);
+  };
+
+  it.each([
+    ['MachLogic', () => render(<MachLogic bieu_thuc="xy" />)],
+    ['HamBoolBang', () => render(<HamBoolBang />)],
+  ])('%s: mọi nút chèn chuỗi mà parser chấp nhận, không còn chú thích cách gõ dài', (_, ve) => {
+    const { container } = ve();
+    const ds = chen(container);
+    expect(ds.length).toBeGreaterThan(0);
+    for (const k of ds) {
+      expect(MAU[k], `thiếu mẫu cho "${k}"`).toBeDefined();
+      expect(() => parse(MAU[k]!)).not.toThrow();
+    }
+    expect(container.textContent).not.toMatch(/là OR|là NOT/);
+  });
+
+  it('MachLogic: bấm nút bù sau x thì mạch thêm cổng NOT', () => {
+    render(<MachLogic bieu_thuc="x" />);
+    const o = screen.getByLabelText(/biểu thức/i) as HTMLInputElement;
+    datConTro(o, 'xy', 1);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Chèn dấu bù (viết sau biến, như x′)' })[0]!);
+    expect(o.value).toBe("x'y");
+    expect(txt('so-cong')).toMatch(/2 cổng/);
+  });
+
+  it('HamBoolBang: bấm nút cộng điền bảng theo biểu thức mới', () => {
+    render(<HamBoolBang />);
+    const o = screen.getByLabelText(/điền từ biểu thức/i) as HTMLInputElement;
+    datConTro(o, 'x y', 1);
+    fireEvent.click(screen.getAllByRole('button', { name: 'Chèn phép cộng Boole' })[0]!);
+    expect(o.value).toBe('x+ y');
+    expect(txt('minterm')).toContain('m(2, 3, 4, 5, 6, 7)');
   });
 });
