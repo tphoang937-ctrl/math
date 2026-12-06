@@ -43,3 +43,25 @@ export function daoChieu(n: number, f: number[]) {
   const nguoc = laAnhXa ? taoAnh.map((ds) => ds[0]!) : null;
   return { cap, taoAnh, laAnhXa, thieu, thua, nguoc };
 }
+
+/**
+ * f: X → Y, g: Y → Z (|X| = m, |Y| = n, |Z| = p). Các nhận xét về định lí đơn/toàn ánh của tích
+ * áp dụng được cho cặp (f, g) đang xét, kể cả nhắc chiều ngược không có trong định lí.
+ */
+export function nhanXetHop(m: number, n: number, p: number, f: number[], g: number[]): string[] {
+  const pf = phanLoai(m, n, f);
+  const pg = phanLoai(n, p, g);
+  const ph = phanLoai(m, p, hop(f, g));
+  const ds: string[] = [];
+  if (pf.donAnh && pg.donAnh) ds.push('f, g đơn ánh ⇒ g ∘ f đơn ánh: đúng.');
+  if (pf.toanAnh && pg.toanAnh) ds.push('f, g toàn ánh ⇒ g ∘ f toàn ánh: đúng.');
+  if (ph.donAnh) {
+    ds.push('g ∘ f đơn ánh ⇒ f đơn ánh: đúng, f đơn ánh.');
+    if (!pg.donAnh) ds.push('g ∘ f đơn ánh nhưng g không đơn ánh: chiều "⇒ g đơn ánh" không có trong định lí.');
+  }
+  if (ph.toanAnh) {
+    ds.push('g ∘ f toàn ánh ⇒ g toàn ánh: đúng, g toàn ánh.');
+    if (!pf.toanAnh) ds.push('g ∘ f toàn ánh nhưng f không toàn ánh: chiều "⇒ f toàn ánh" không có trong định lí.');
+  }
+  return ds;
+}

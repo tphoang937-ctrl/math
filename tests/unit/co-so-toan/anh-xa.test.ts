@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { daoChieu, datAnh, duongDi, hop, nhanPhanLoai } from '../../../src/components/tuong-tac/co-so-toan/lib/anh-xa';
+import { daoChieu, datAnh, duongDi, hop, nhanPhanLoai, nhanXetHop } from '../../../src/components/tuong-tac/co-so-toan/lib/anh-xa';
 
 // Ánh xạ giữa tập hữu hạn X = {0..m−1} → Y = {0..n−1} cho bởi mảng f, f[x] = ảnh của x.
 describe('ánh xạ hợp g ∘ f', () => {
@@ -79,5 +79,24 @@ describe('đảo chiều mũi tên', () => {
       [1, 0],
       [0, 1],
     ]);
+  });
+});
+
+describe('nhận xét về hợp (định lí đơn/toàn ánh của tích)', () => {
+  it('g ∘ f đơn ánh ⇒ f đơn ánh; g không cần đơn ánh', () => {
+    // X = {0,1}, Y = {0,1,2}, Z = {0,1}; f đơn, g không đơn, g ∘ f = [0, 1] đơn
+    const ds = nhanXetHop(2, 3, 2, [0, 1], [0, 1, 1]);
+    expect(ds).toContain('g ∘ f đơn ánh ⇒ f đơn ánh: đúng, f đơn ánh.');
+    expect(ds).toContain('g ∘ f đơn ánh nhưng g không đơn ánh: chiều "⇒ g đơn ánh" không có trong định lí.');
+    expect(ds).toContain('g ∘ f toàn ánh ⇒ g toàn ánh: đúng, g toàn ánh.');
+    expect(ds).toContain('g ∘ f toàn ánh nhưng f không toàn ánh: chiều "⇒ f toàn ánh" không có trong định lí.');
+  });
+  it('f, g cùng đơn ánh (toàn ánh) thì g ∘ f cũng vậy', () => {
+    const ds = nhanXetHop(3, 3, 3, [1, 2, 0], [2, 0, 1]);
+    expect(ds).toContain('f, g đơn ánh ⇒ g ∘ f đơn ánh: đúng.');
+    expect(ds).toContain('f, g toàn ánh ⇒ g ∘ f toàn ánh: đúng.');
+  });
+  it('g ∘ f không đơn, không toàn và f, g cũng không: không có nhận xét về định lí', () => {
+    expect(nhanXetHop(2, 2, 2, [0, 0], [0, 0])).toEqual([]);
   });
 });
