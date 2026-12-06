@@ -49,6 +49,11 @@ describe('KiemTraKhongGianCon', () => {
 });
 
 describe('ToHopTuyenTinh', () => {
+  it('ghi nhãn u, v, w trên hình', () => {
+    const { container } = render(<ToHopTuyenTinh u={[2, 1]} v={[1, 2]} w={[4, 5]} />);
+    const nhan = [...container.querySelectorAll('svg .tt-label')].map((e) => e.textContent);
+    expect(nhan).toEqual(expect.arrayContaining(['u', 'v', 'w']));
+  });
   it('u, v không cùng phương: span là cả mặt phẳng, tìm được hệ số của w', () => {
     const { container } = render(<ToHopTuyenTinh u={[2, 1]} v={[1, 2]} w={[4, 5]} />);
     expect(container.textContent).toMatch(/cả mặt phẳng/);
@@ -71,6 +76,10 @@ describe('ToaDoTheoCoSo', () => {
     const { container } = render(<ToaDoTheoCoSo b1={[1, 1]} b2={[-1, 1]} x={[3, 1]} />);
     expect(container.textContent).toContain('[x]_E = (3; 1)');
     expect(container.textContent).toContain('[x]_B = (2; −1)');
+  });
+  it('hiện ma trận chuyển P = (b₁ b₂) với x = P·[x]_B', () => {
+    const { container } = render(<ToaDoTheoCoSo b1={[1, 1]} b2={[-1, 1]} x={[3, 1]} />);
+    expect(container.querySelector('[data-ma-tran-chuyen]')?.getAttribute('data-ma-tran-chuyen')).toBe('1,-1;1,1');
   });
   it('hai vectơ cùng phương thì không phải cơ sở', () => {
     const { container } = render(<ToaDoTheoCoSo b1={[1, 2]} b2={[-2, -4]} x={[3, 1]} />);

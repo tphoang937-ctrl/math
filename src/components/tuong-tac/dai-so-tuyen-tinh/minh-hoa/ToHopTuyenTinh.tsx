@@ -1,5 +1,5 @@
 import { useState } from 'preact/hooks';
-import { Arrow, Demo, DraggablePoint, Plot, Point, Segment, Slider, Toggle, clamp } from '../../core';
+import { Arrow, Demo, DraggablePoint, Label, Plot, Point, Segment, Slider, Toggle, clamp } from '../../core';
 import { am, toNumber, toText, type PhanSo } from '../lib/phan-so';
 import { bieuDienTuyenTinh, hangHe } from '../lib/khong-gian';
 import { diem } from './chung/chu';
@@ -110,6 +110,9 @@ export default function ToHopTuyenTinh({ u: u0 = [2, 1], v: v0 = [-1, 1.5], w: w
         <Arrow to={kq} tone={trung ? 'tot' : 'phu'} width={3} />
         <Arrow to={u} tone="chinh" />
         <Arrow to={v} tone="nhan" />
+        <Label x={u[0] + 0.2} y={u[1] - 0.35} text="u" tone="chinh" />
+        <Label x={v[0] + 0.2} y={v[1] + 0.2} text="v" tone="nhan" />
+        <Label x={w[0] + 0.25} y={w[1] + 0.2} text="w" tone="tot" />
         <DraggablePoint x={u[0]} y={u[1]} label="Đầu vectơ u" tone="chinh" step={0.5} constrain={luoi} onChange={(x, y) => setU([x, y])} />
         <DraggablePoint x={v[0]} y={v[1]} label="Đầu vectơ v" tone="nhan" step={0.5} constrain={luoi} onChange={(x, y) => setV([x, y])} />
         <DraggablePoint x={w[0]} y={w[1]} label="Điểm đích w" tone="tot" r={6} step={0.5} constrain={luoi} onChange={(x, y) => setW([x, y])} />

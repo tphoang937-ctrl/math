@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
-import { Arrow, Demo, DraggablePoint, Label, Plot, Segment, clamp } from '../../core';
-import { toNumber, toText } from '../lib/phan-so';
+import { Arrow, Demo, DraggablePoint, Label, Plot, Segment, Tex, clamp } from '../../core';
+import { toNumber, toTex, toText, type PhanSo } from '../lib/phan-so';
 import { laDocLap, toaDoTheoCoSo } from '../lib/khong-gian';
 import { diem } from './chung/chu';
 import { tuThapPhan } from './chung/thap-phan';
@@ -14,6 +14,9 @@ export interface ToaDoTheoCoSoProps {
 }
 
 const R = 5;
+const soTex = (v: number) => toTex(tuThapPhan(v));
+const pm = (a: number[][]) => `\\begin{pmatrix} ${a.map((h) => h.map(soTex).join(' & ')).join(' \\\\ ')} \\end{pmatrix}`;
+const pmTex = (c: PhanSo[]) => `\\begin{pmatrix} ${c.map(toTex).join(' \\\\ ')} \\end{pmatrix}`;
 const luoi = (x: number, y: number): V2 => [clamp(Math.round(x * 2) / 2, -R, R), clamp(Math.round(y * 2) / 2, -R, R)];
 
 /**
@@ -50,9 +53,23 @@ export default function ToaDoTheoCoSo({ b1: b10 = [2, 1], b2: b20 = [-1, 1], x: 
         <div>
           <p>[x]_E = {diem(x)} (toạ độ theo cơ sở chính tắc e₁, e₂).</p>
           {c ? (
-            <p>
-              [x]_B = ({toText(c[0]!)}; {toText(c[1]!)}), tức là x = {toText(c[0]!)}·b₁ + ({toText(c[1]!)})·b₂.
-            </p>
+            <>
+              <p>
+                [x]_B = ({toText(c[0]!)}; {toText(c[1]!)}), tức là x = {toText(c[0]!)}·b₁ + ({toText(c[1]!)})·b₂.
+              </p>
+              <p data-ma-tran-chuyen={`${b1[0]},${b2[0]};${b1[1]},${b2[1]}`}>
+                Ma trận chuyển từ cơ sở chính tắc sang B có các cột là b₁, b₂:{' '}
+                <Tex
+                  tex={`P = ${pm([
+                    [b1[0], b2[0]],
+                    [b1[1], b2[1]],
+                  ])},\quad x = P\,[x]_B:\ ${pm([[x[0]], [x[1]]])} = ${pm([
+                    [b1[0], b2[0]],
+                    [b1[1], b2[1]],
+                  ])}${pmTex([c[0]!, c[1]!])}.`}
+                />
+              </p>
+            </>
           ) : (
             <p>B = {'{'}b₁, b₂{'}'} không phải cơ sở của ℝ²: hai vectơ cùng phương, không biểu diễn được mọi vectơ.</p>
           )}
