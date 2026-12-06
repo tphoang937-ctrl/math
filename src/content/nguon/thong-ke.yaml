@@ -29,3 +29,33 @@
   trang_thai: da-xac-minh
   duong_dan_drive: "858006 - Lý thuyết thống kê / 04 - Đề thi và đề cương / Thống kê Ứng Dụng"
   ghi_chu: "Đề thi kết thúc học phần Thống kê ứng dụng (848011), HK3 2024–2025, đề số 2; đọc và giải thích bảng kết quả SPSS."
+- id: thong-ke-on-tap-lttk
+  ten: "On_tap_LTTK"
+  loai: bai-giang
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Dự án ôn tập của chủ dự án (kho mã công khai): thư mục Tổng quan (quy trình kiểm định 4 bước, bảng công thức), Dạng bài (10 phép kiểm định), Chỉ số (14 cột của bảng SPSS), Bài thực hành (14 bài), Đề thi. Bài học trên trang tự soạn lại từ đây; số liệu được tính kiểm lại."
+- id: thong-ke-on-tap-de-01
+  ten: "Đề 01 - Đề gốc.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Thư mục Đề thi của dự án ôn tập On_tap_LTTK; đề đọc bảng kết quả SPSS (Binomial, One-Sample T, Paired-Samples T, Chi-Square)."
+- id: thong-ke-on-tap-de-02
+  ten: "Đề 02 - Đề gốc.pdf"
+  loai: de-thi
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Thư mục Đề thi của dự án ôn tập On_tap_LTTK; đề đọc bảng kết quả SPSS (Independent-Samples T và Levene, One-Sample T, Paired-Samples T, Chi-Square)."
+- id: thong-ke-spss-tap-1
+  ten: "2. Phân Tích Dữ Liệu Nghiên Cứu Với Spss - Tập 1 - Hoàng Trọng, Chu Nguyễn Mộng Ngọc.pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Thư mục Sách-Giáo Trình của dự án ôn tập On_tap_LTTK."
+- id: thong-ke-spss-tap-2
+  ten: "3.. Phân Tích Dữ Liệu Nghiên Cứu Với Spss - Tập 2 - Hoàng Trọng, Chu Nguyễn Mộng Ngọc.pdf"
+  loai: sach
+  so_huu: chu-du-an
+  trang_thai: da-xac-minh
+  ghi_chu: "Thư mục Sách-Giáo Trình của dự án ôn tập On_tap_LTTK."
