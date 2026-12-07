@@ -8,10 +8,13 @@ import {
   heSoFourier,
   tongRiengFourier,
   HAM_MAU,
+  HAM_DA_THUC,
+  chuanL2,
+  tongBessel,
 } from "../../../src/components/tuong-tac/giai-tich-ham/lib/hilbert";
 
 describe("tichPhan", () => {
-  it("Simpson chính xác với đa thức bậc 3", () => {
+  it("chính xác với đa thức bậc 3", () => {
     expect(tichPhan((x) => x ** 3 + x, 0, 2, 10)).toBeCloseTo(6, 10);
   });
 });
@@ -62,5 +65,31 @@ describe("Fourier", () => {
     );
     expect(e[0]).toBeGreaterThan(e[1]!);
     expect(e[1]).toBeGreaterThan(e[2]!);
+  });
+});
+
+describe("hàm có bước nhảy tại 0 (tích phân không lấy giá trị tại điểm nhảy)", () => {
+  it("sóng vuông: ‖f‖² = 2π đúng tới 1e-9", () => {
+    expect(chuanL2(HAM_MAU.vuong.f, -Math.PI, Math.PI) ** 2).toBeCloseTo(
+      2 * Math.PI,
+      9,
+    );
+  });
+  it("sóng vuông, N = 1: ‖f − S₁‖² = 2π − 16/π", () => {
+    const f = HAM_MAU.vuong.f;
+    const h = heSoFourier(f, 1);
+    const S = tongRiengFourier(h);
+    expect(saiSoL2(f, S, -Math.PI, Math.PI) ** 2).toBeCloseTo(
+      2 * Math.PI - 16 / Math.PI,
+      9,
+    );
+    expect(tongBessel(h)).toBeCloseTo(16 / Math.PI, 9);
+  });
+  it("bậc thang lên đa thức bậc ≤ 3: c₀ = 1/2, c₁ = 3/4, c₂ = 0, c₃ = −7/16", () => {
+    const c = chieuLegendre(HAM_DA_THUC["bac-thang"]!.f, 3).heSo;
+    expect(c[0]).toBeCloseTo(0.5, 9);
+    expect(c[1]).toBeCloseTo(0.75, 9);
+    expect(c[2]).toBeCloseTo(0, 9);
+    expect(c[3]).toBeCloseTo(-7 / 16, 9);
   });
 });
