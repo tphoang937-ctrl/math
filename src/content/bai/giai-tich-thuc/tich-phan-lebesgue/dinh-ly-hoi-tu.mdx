@@ -67,7 +67,7 @@ $$
 
 1. Với $f, g \ge 0$ đo được: $\int (f + g) = \int f + \int g$ (lấy dãy hàm đơn giản tăng $\varphi_n \uparrow f$, $\psi_n \uparrow g$, khi đó $\varphi_n + \psi_n \uparrow f + g$, và tích phân hàm đơn giản cộng tính).
 2. Với $g_k \ge 0$ đo được: $\int \sum_{k=1}^\infty g_k\,d\mu = \sum_{k=1}^\infty \int g_k\,d\mu$ (áp hội tụ đơn điệu cho tổng riêng, dùng ý 1 cho tổng hữu hạn).
-3. Từ ý 1 suy ra tích phân trên $L^1$ tuyến tính: $\int (af + bg) = a\int f + b\int g$.
+3. Từ ý 1 suy ra tích phân trên $L^1$ tuyến tính: $\int (af + bg) = a\int f + b\int g$. Với tổng $h = f + g$: từ $h^+ - h^- = f^+ - f^- + g^+ - g^-$ được $h^+ + f^- + g^- = h^- + f^+ + g^+$, lấy tích phân hai vế theo ý 1 rồi chuyển vế (mọi số hạng hữu hạn). Với $af$: khi $a \ge 0$ thì $(af)^\pm = af^\pm$, khi $a < 0$ thì $(af)^\pm = |a| f^\mp$.
 
 </HeQua>
 
@@ -217,7 +217,7 @@ Dãy $f_n = (1 - x/n)^n\,\mathbf{1}_{[0; n]}$ hội tụ về $e^{-x}$ trên $[0
 
 **Bước 1.** $f_n \ge 0$, đo được, tăng theo $n$ (bất đẳng thức $\left(1 - \tfrac xn\right)^n \le \left(1 - \tfrac{x}{n+1}\right)^{n+1}$ khi $0 \le x \le n$) và hội tụ từng điểm về $e^{-x}$.
 
-**Bước 2.** Đúng giả thiết hội tụ đơn điệu, nên $\int f_n \to \int e^{-x} = 1$. Fatou chỉ cho bất đẳng thức; hội tụ ở đây không đều trên $[0; \infty)$ theo nghĩa đủ cho Riemann.
+**Bước 2.** Đúng giả thiết hội tụ đơn điệu, nên $\int f_n \to \int e^{-x} = 1$. Fatou chỉ cho bất đẳng thức. Hội tụ ở đây thật ra đều trên $[0; \infty)$, nhưng trên miền không bị chặn hội tụ đều **không** đủ để đổi chỗ giới hạn với tích phân: $\tfrac1n \mathbf{1}_{[0; n]}$ hội tụ đều về $0$ mà tích phân luôn bằng $1$.
 
 </LoiGiai>
 
