@@ -35,6 +35,8 @@ export interface HamMau {
   gradTex: string;
   f: HamVecto;
   grad: (x: number[]) => number[];
+  /** bậc đa thức nếu f là đa thức bậc ≤ 2: bậc 1 thì cả hai sai phân, bậc 2 thì sai phân trung tâm không có sai số cắt cụt */
+  bac?: 1 | 2;
   /** khung vẽ */
   x: [number, number];
   y: [number, number];
@@ -58,6 +60,7 @@ export const HAM_MAU: Record<string, HamMau> = {
     gradTex: '\\nabla f = a',
     f: (x) => x[0] + 2 * x[1],
     grad: () => [1, 2],
+    bac: 1,
     x: [-3, 3],
     y: [-3, 3],
   },
@@ -65,6 +68,7 @@ export const HAM_MAU: Record<string, HamMau> = {
     ten: 'xᵀAx với A không đối xứng',
     tex: 'f(x) = x^TAx,\\ A = \\begin{pmatrix} 2 & 1 \\\\ 0 & 1 \\end{pmatrix}',
     gradTex: '\\nabla f = (A + A^T)x',
+    bac: 2,
     f: (x) => x[0] * (A2[0][0] * x[0] + A2[0][1] * x[1]) + x[1] * (A2[1][0] * x[0] + A2[1][1] * x[1]),
     grad: (x) => [(2 * A2[0][0]) * x[0] + (A2[0][1] + A2[1][0]) * x[1], (A2[0][1] + A2[1][0]) * x[0] + 2 * A2[1][1] * x[1]],
     x: [-3, 3],
@@ -74,6 +78,7 @@ export const HAM_MAU: Record<string, HamMau> = {
     ten: '‖Bx − b‖² (bình phương tối thiểu)',
     tex: 'f(x) = \\lVert Bx - b\\rVert^2,\\ B = \\begin{pmatrix} 1 & 2 \\\\ 3 & 1 \\end{pmatrix},\\ b = (1;\\ 2)',
     gradTex: '\\nabla f = 2B^T(Bx - b)',
+    bac: 2,
     f: (x) => (B[0][0] * x[0] + B[0][1] * x[1] - b[0]) ** 2 + (B[1][0] * x[0] + B[1][1] * x[1] - b[1]) ** 2,
     grad: (x) => {
       const r = [B[0][0] * x[0] + B[0][1] * x[1] - b[0], B[1][0] * x[0] + B[1][1] * x[1] - b[1]];

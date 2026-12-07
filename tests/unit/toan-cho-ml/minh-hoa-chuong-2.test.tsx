@@ -27,6 +27,22 @@ describe('KiemTraGradient', () => {
     fireEvent.change(screen.getByLabelText(/^Hàm/), { target: { value: 'bac-hai' } });
     expect(json(container, 'data-grad')).toEqual([5, 3]);
   });
+  it('tại điểm dừng (gradient = 0) không phán "lệch rõ" theo sai số tương đối mà dùng sai số tuyệt đối', () => {
+    const { container } = render(<KiemTraGradient ham="bac-hai" x={[0, 0]} />);
+    fireEvent.change(screen.getByLabelText(/Cách sai phân/), { target: { value: 'tien' } });
+    const doc = container.querySelector('[data-sai-so]')!.textContent!;
+    expect(doc).not.toMatch(/lệch rõ/);
+    expect(doc).toMatch(/điểm dừng/);
+    expect(doc).toMatch(/tuyệt đối/);
+  });
+  it('hàm bậc hai: báo sai phân trung tâm đúng tuyệt đối (chỉ còn sai số làm tròn); log-sum-exp thì không', () => {
+    const { container } = render(<KiemTraGradient ham="bac-hai" />);
+    fireEvent.input(screen.getByRole('slider', { name: /log₁₀ h/ }), { target: { value: '-1' } });
+    expect(so(container, 'data-sai-so')).toBeLessThan(1e-12);
+    expect(container.textContent).toMatch(/bậc hai.*trung tâm.*không có sai số cắt cụt/);
+    fireEvent.change(screen.getByLabelText(/^Hàm/), { target: { value: 'log-sum-exp' } });
+    expect(container.textContent).not.toMatch(/không có sai số cắt cụt/);
+  });
   it('kéo điểm x thì gradient cập nhật', () => {
     const { container } = render(<KiemTraGradient ham="bac-hai" x={[1, 1]} />);
     fireEvent.keyDown(screen.getByRole('slider', { name: /Điểm x/ }), { key: 'ArrowRight' });

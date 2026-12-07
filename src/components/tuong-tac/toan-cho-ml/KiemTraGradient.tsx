@@ -29,6 +29,10 @@ export default function KiemTraGradient({ ham: h0 = 'bac-hai', x: x0 = [1, 0.5] 
   const g = H.grad(x);
   const sp = cach === 'tien' ? saiPhanTien(H.f, x, h) : saiPhanTrungTam(H.f, x, h);
   const e = saiSoTuongDoi(sp, g);
+  // tại điểm dừng (‖g‖ ≈ 0) sai số tương đối không có nghĩa: dùng sai số tuyệt đối
+  const diemDung = Math.hypot(g[0], g[1]) < 1e-9;
+  const eTuyetDoi = Math.hypot(sp[0] - g[0], sp[1] - g[1]);
+  const khongCatCut = H.bac === 1 || (H.bac === 2 && cach === 'trung-tam');
 
   const luoi = useMemo(() => luoiMat((a, b) => H.f([a, b]), H.x, H.y, 60), [ham]);
   const chuanG = Math.hypot(g[0], g[1]);
@@ -80,9 +84,25 @@ export default function KiemTraGradient({ ham: h0 = 'bac-hai', x: x0 = [1, 0.5] 
             Tại x = ({so(x[0])}; {so(x[1])}): gradient giải tích ({so(g[0], 4)}; {so(g[1], 4)}), gradient sai phân với h = {soMu(h)}: ({so(sp[0], 4)}; {so(sp[1], 4)}).
           </p>
           <p data-sai-so={String(e)}>
-            Sai số tương đối ‖g_sp − g‖ / ‖g‖ = <strong>{soMu(e)}</strong>
-            {e < 1e-6 ? ' – gradient đúng.' : e < 1e-3 ? ' – chấp nhận được.' : ' – lệch rõ: hoặc h chưa hợp lý, hoặc gradient viết sai.'}
+            {diemDung ? (
+              <>
+                x là điểm dừng (gradient bằng 0) nên sai số tương đối không có nghĩa; sai số tuyệt đối ‖g_sp − g‖ = <strong>{soMu(eTuyetDoi)}</strong>
+                {cach === 'tien' ? ' (sai phân tiến lệch cỡ h, đúng như định lý sai số).' : '.'}
+              </>
+            ) : (
+              <>
+                Sai số tương đối ‖g_sp − g‖ / ‖g‖ = <strong>{soMu(e)}</strong>
+                {e < 1e-6 ? ' – gradient đúng.' : e < 1e-3 ? ' – chấp nhận được.' : ' – lệch rõ: hoặc h chưa hợp lý, hoặc gradient viết sai.'}
+              </>
+            )}
           </p>
+          {khongCatCut && (
+            <p>
+              {H.bac === 1
+                ? 'Hàm tuyến tính: cả hai cách sai phân không có sai số cắt cụt (đạo hàm cấp hai bằng 0), chỉ còn sai số làm tròn, nên đường sai số không có đoạn dốc đi xuống.'
+                : 'Hàm bậc hai: sai phân trung tâm không có sai số cắt cụt (đạo hàm cấp ba bằng 0), chỉ còn sai số làm tròn. Muốn thấy độ dốc 2, chọn hàm log-sum-exp.'}
+            </p>
+          )}
         </div>
       }
       note="Kéo điểm x trên bản đồ đường mức: mũi tên liền là gradient giải tích (vuông góc với đường mức), chấm cuối nét đứt là gradient sai phân. Trên đồ thị phải: giảm h thì sai số giảm theo đường thẳng (độ dốc 1 với sai phân tiến, 2 với trung tâm) cho tới khi sai số làm tròn của số thực máy tính lấn át và đường đi lên lại."
