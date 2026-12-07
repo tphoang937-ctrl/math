@@ -49,9 +49,11 @@ export default function AnhXaCo() {
           </>
         ) : (
           <p>
-            q = 1: T chỉ quay rồi tịnh tiến, giữ nguyên khoảng cách, nên T không phải ánh xạ co và nguyên lý không áp dụng được. Dãy lặp
-            chạy vòng quanh mãi, khoảng cách giữa hai quỹ đạo không giảm: d(x{chiSo(n)}, y{chiSo(n)}) ={' '}
-            {fmt(khoangCachP(xn, ys[n]!, 2), 4)}.
+            q = 1: T giữ nguyên khoảng cách nên không phải ánh xạ co, nguyên lý không áp dụng được.{' '}
+            {th === 0
+              ? 'Với θ = 0, T là phép tịnh tiến theo b: không có điểm bất động, dãy lặp chạy ra xa mãi theo hướng b.'
+              : 'Với θ ≠ 0, T là phép quay góc θ quanh một điểm: điểm đó cố định nhưng dãy lặp từ điểm khác chạy vòng quanh mãi, không hội tụ.'}{' '}
+            Khoảng cách giữa hai quỹ đạo không giảm: d(x{chiSo(n)}, y{chiSo(n)}) = {fmt(khoangCachP(xn, ys[n]!, 2), 4)}.
           </p>
         )
       }

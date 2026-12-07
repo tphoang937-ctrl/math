@@ -41,4 +41,17 @@ describe('AnhXaCo', () => {
     setSlider(/hệ số co/i, 1);
     expect(screen.getByText(/không phải ánh xạ co/)).toBeTruthy();
   });
+  it('q = 1, θ = 0: T là phép tịnh tiến, không có điểm bất động, dãy lặp chạy ra xa (không quay vòng)', () => {
+    render(<AnhXaCo />);
+    setSlider(/hệ số co/i, 1);
+    setSlider(/góc quay/i, 0);
+    expect(screen.getByText(/phép tịnh tiến/)).toBeTruthy();
+    expect(screen.queryByText(/chạy vòng quanh/)).toBeNull();
+  });
+  it('q = 1, θ ≠ 0: T là phép quay quanh một điểm, dãy lặp quay vòng, khoảng cách hai quỹ đạo không đổi', () => {
+    render(<AnhXaCo />);
+    setSlider(/hệ số co/i, 1);
+    expect(screen.getByText(/phép quay/)).toBeTruthy();
+    expect(screen.getByText(/chạy vòng quanh/)).toBeTruthy();
+  });
 });
