@@ -76,7 +76,7 @@ export interface OHam {
   f: Ham | null;
   dangCho: boolean;
   loi: string | null;
-  ref: RefObject<HTMLInputElement>;
+  ref: RefObject<HTMLInputElement | null>;
 }
 
 export function useOHam(
