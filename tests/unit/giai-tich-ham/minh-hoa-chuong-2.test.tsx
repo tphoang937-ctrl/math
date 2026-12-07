@@ -53,4 +53,17 @@ describe("AnhHinhCauMaTran", () => {
     );
     expect(readout(container)).toMatch(/suy biến/);
   });
+  it("A = 0: ảnh là một điểm, không phải đoạn thẳng", () => {
+    const { container } = render(
+      <AnhHinhCauMaTran
+        matran={[
+          [0, 0],
+          [0, 0],
+        ]}
+      />,
+    );
+    expect(readout(container)).toMatch(/A = 0/);
+    expect(readout(container)).toMatch(/một điểm/);
+    expect(readout(container)).not.toMatch(/đoạn thẳng/);
+  });
 });

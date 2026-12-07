@@ -6,7 +6,7 @@ import { useState } from "preact/hooks";
 import { Plot, usePlot, Segment, Point, Slider, Select, Demo } from "../core";
 import { fmt } from "../../../lib/math/format";
 import { chuanP, duongDonViP } from "./lib/chuan";
-import { moRong, soMuLienHop, sToiUu } from "./lib/hahn-banach";
+import { moRong, soMuLienHop, sToiUu, trungCanh } from "./lib/hahn-banach";
 
 type KieuP = "1" | "2" | "inf";
 const GIA_TRI_P: Record<KieuP, number> = { "1": 1, "2": 2, inf: Infinity };
@@ -140,7 +140,9 @@ export default function MoRongHahnBanach({
           </p>
           <p class={giu ? "tt-ok" : "tt-bad"}>
             {giu
-              ? "F giữ nguyên chuẩn: đường F = 1 chỉ tựa vào hình cầu đơn vị tại u, không cắt vào trong."
+              ? trungCanh(w, pp)
+                ? "F giữ nguyên chuẩn: đường F = 1 tựa vào hình cầu đơn vị dọc cả một cạnh (chứa u), không cắt vào trong."
+                : "F giữ nguyên chuẩn: đường F = 1 chỉ chạm hình cầu đơn vị tại u, không cắt vào trong."
               : "‖F‖ lớn hơn ‖f‖ = 1: đường F = 1 cắt vào trong hình cầu đơn vị, nên có x với ‖x‖ < 1 mà F(x) = 1."}
           </p>
         </>

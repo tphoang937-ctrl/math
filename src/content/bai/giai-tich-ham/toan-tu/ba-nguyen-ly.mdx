@@ -4,7 +4,7 @@ thoi_luong: 100
 nguon:
   - tai_lieu: giai-tich-ham-kreyszig
     vi_tri: "Chương 4, mục 4.2–4.3 (Hahn–Banach), 4.7 (bị chặn đều, bổ đề Baire), 4.9 (hội tụ của công thức cầu phương), 4.12–4.13 (ánh xạ mở, đồ thị đóng)"
-cap_nhat: 2026-12-06
+cap_nhat: 2026-12-07
 ---
 
 import MoRongHahnBanach from '../../../../components/tuong-tac/giai-tich-ham/MoRongHahnBanach.astro';
@@ -84,7 +84,7 @@ Cho $M$ là không gian con của $X$, $x_0 \in X$ với $d = \inf_{m \in M}\|x_
 
 </HeQua>
 
-**Chứng minh.** Bài Thực chiến của bài này đi theo đúng hướng: trên $M_1 = \{m + tx_0\}$ (biểu diễn duy nhất vì $x_0 \notin M$, do $d > 0$) đặt $f(m + tx_0) = t$. Với $t \ne 0$: $\|m + tx_0\| = |t|\,\|x_0 - (-\tfrac mt)\| \ge |t|\,d$, nên $|f(y)| \le \frac1d\|y\|$. Ngược lại, chọn $m_k \in M$ với $\|x_0 - m_k\| \to d$: $f(x_0 - m_k) = 1$, nên $\|f\| \ge \frac{1}{\|x_0 - m_k\|} \to \frac1d$. Mở rộng $f$ bằng Hahn–Banach. $\blacksquare$
+**Chứng minh.** (Một câu Thực chiến của bài đi theo đúng hướng này.) trên $M_1 = \{m + tx_0\}$ (biểu diễn duy nhất vì $x_0 \notin M$, do $d > 0$) đặt $f(m + tx_0) = t$. Với $t \ne 0$: $\|m + tx_0\| = |t|\,\|x_0 - (-\tfrac mt)\| \ge |t|\,d$, nên $|f(y)| \le \frac1d\|y\|$. Ngược lại, chọn $m_k \in M$ với $\|x_0 - m_k\| \to d$: $f(x_0 - m_k) = 1$, nên $\|f\| \ge \frac{1}{\|x_0 - m_k\|} \to \frac1d$. Mở rộng $f$ bằng Hahn–Banach. $\blacksquare$
 
 Nếu $M$ là không gian con **đóng** và $x_0 \notin M$ thì tự động $d > 0$. Hệ quả: một không gian con $M$ trù mật trong $X$ khi và chỉ khi phiếm hàm liên tục nào triệt tiêu trên $M$ cũng triệt tiêu trên $X$. Đây là cách thường dùng để chứng minh một họ hàm (đa thức, tổ hợp các hàm kernel, các nơ-ron) **xấp xỉ được** mọi hàm liên tục.
 
@@ -133,7 +133,13 @@ Cho $X, Y$ là các không gian **Banach** và $T \in L(X, Y)$.
 
 **Chứng minh (2) từ (1).** $T^{-1}$ tuyến tính (nghịch đảo của song ánh tuyến tính). Với $U$ mở trong $X$, tạo ảnh của $U$ qua $T^{-1}$ là $T(U)$, mở theo (1). Vậy $T^{-1}$ liên tục, do đó bị chặn; lấy $c = 1/\|T^{-1}\|$. $\blacksquare$
 
-Chứng minh (1) dùng bổ đề Baire cho $Y = \bigcup_n \overline{T(B(0, n))}$, tương tự nguyên lý bị chặn đều nhưng dài hơn; xem sách tham khảo (Kreyszig, mục 4.12). Một hệ quả tương đương là **định lý đồ thị đóng**: toán tử tuyến tính $T : X \to Y$ giữa hai không gian Banach có đồ thị $\{(x, Tx)\}$ đóng trong $X \times Y$ thì bị chặn.
+**Về (1): chỉ phác thảo.** Bài này không chứng minh đầy đủ (1); chi tiết ở sách tham khảo (Kreyszig, mục 4.12). Ba bước chính:
+
+- (a) $T$ toàn ánh nên $Y = \bigcup_n \overline{T(B(0, n))}$. $Y$ đầy đủ, theo bổ đề Baire có $n$ để $\overline{T(B(0, n))}$ chứa một hình cầu; co giãn và dùng tính đối xứng, lồi của tập này suy ra $\overline{T(B(0, 1))}$ chứa một hình cầu $B(0, \varepsilon)$ của $Y$.
+- (b) Bỏ dấu bao đóng nhờ $X$ đầy đủ: với $\|y\| < \frac\varepsilon2$, chọn lần lượt $x_k$ với $\|x_k\| < 2^{-k}$ sao cho $\|y - T(x_1 + \cdots + x_k)\| < \varepsilon 2^{-k-1}$; chuỗi $\sum x_k$ hội tụ tuyệt đối nên hội tụ tới $x$ với $\|x\| < 1$ và $Tx = y$. Vậy $T(B(0, 1)) \supset B(0, \frac\varepsilon2)$.
+- (c) Nếu $U$ mở và $B(x, r) \subset U$ thì $T(U) \supset Tx + r\,T(B(0, 1)) \supset B(Tx, \frac{r\varepsilon}{2})$, nên $T(U)$ mở.
+
+Một hệ quả tương đương là **định lý đồ thị đóng**: toán tử tuyến tính $T : X \to Y$ giữa hai không gian Banach có đồ thị $\{(x, Tx)\}$ đóng trong $X \times Y$ thì bị chặn.
 
 <LuuY tieu_de="bài toán ổn định và bài toán đặt không chỉnh">
 

@@ -36,3 +36,30 @@ export function sToiUu(alpha: number, p: number): number {
   }
   return (lo + hi) / 2;
 }
+
+/**
+ * Đường {x : ⟨w, x⟩ = 1} có chứa cả một cạnh của hình cầu đơn vị không? Chỉ xảy ra với p = 1 (hình thoi)
+ * và p = ∞ (hình vuông): khi ít nhất hai đỉnh nằm trên đường. Hình tròn (p = 2) không có cạnh.
+ */
+export function trungCanh(w: [number, number], p: number): boolean {
+  const dinh: [number, number][] =
+    p === 1
+      ? [
+          [1, 0],
+          [0, 1],
+          [-1, 0],
+          [0, -1],
+        ]
+      : p === Infinity
+        ? [
+            [1, 1],
+            [-1, 1],
+            [-1, -1],
+            [1, -1],
+          ]
+        : [];
+  return (
+    dinh.filter(([a, b]) => Math.abs(w[0] * a + w[1] * b - 1) < 1e-6).length >=
+    2
+  );
+}
