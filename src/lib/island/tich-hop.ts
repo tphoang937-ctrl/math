@@ -4,14 +4,18 @@
  */
 import type { AstroIntegration } from 'astro';
 import preact from '@astrojs/preact';
+import { fileURLToPath } from 'node:url';
 
 type Setup = NonNullable<AstroIntegration['hooks']['astro:config:setup']>;
 type Renderer = Parameters<Parameters<Setup>[0]['addRenderer']>[0];
 
+// Chuỗi đường dẫn tuyệt đối, không phải URL: Astro chỉ đưa clientEntrypoint dạng chuỗi vào bản build
+// trình duyệt (truyền URL thì build lỗi "Cannot find the built path").
+const duongDan = (f: string) => fileURLToPath(new URL(f, import.meta.url));
 export const DAU_RENDERER = {
-  server: new URL('./may-chu.ts', import.meta.url),
-  client: new URL('./trinh-duyet.ts', import.meta.url),
-  clientDev: new URL('./trinh-duyet-dev.ts', import.meta.url),
+  server: duongDan('./may-chu.ts'),
+  client: duongDan('./trinh-duyet.ts'),
+  clientDev: duongDan('./trinh-duyet-dev.ts'),
 };
 
 export default function preactIsland(opts?: Parameters<typeof preact>[0]): AstroIntegration {
