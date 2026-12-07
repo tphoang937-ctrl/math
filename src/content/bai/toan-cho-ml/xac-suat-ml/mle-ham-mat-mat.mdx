@@ -159,7 +159,7 @@ Tiên nghiệm càng hẹp ($\tau$ nhỏ) thì $\lambda$ càng lớn, trọng s�
 
 <DinhLy tieu_de="gradient và tính lồi của hồi quy logistic">
 
-Với $X \in \mathbb R^{n \times p}$, $y \in \{0, 1\}^n$, $p = \sigma(Xw)$ (áp dụng từng phần tử) và $L(w) = -\sum_i\big[y_i\log p_i + (1 - y_i)\log(1 - p_i)\big]$:
+Với $X \in \mathbb R^{n \times d}$, $y \in \{0, 1\}^n$, $p = \sigma(Xw)$ (áp dụng từng phần tử) và $L(w) = -\sum_i\big[y_i\log p_i + (1 - y_i)\log(1 - p_i)\big]$:
 
 $$
 \nabla L(w) = X^T\big(\sigma(Xw) - y\big), \qquad \nabla^2L(w) = X^TDX, \quad D = \operatorname{diag}\big(p_i(1 - p_i)\big).
@@ -385,7 +385,7 @@ Biến định tính nhận $K$ giá trị, mô hình $q = (q_1, \dots, q_K)$ v�
 
 **Bước 2.** Theo định lý MLE và KL, $H(\hat p, q) = D_{KL}(\hat p\,\|\,q) + H(\hat p)$.
 
-**Bước 3.** Theo bất đẳng thức Gibbs, $D_{KL}(\hat p\,\|\,q) \ge 0$ với dấu bằng khi và chỉ khi $q = \hat p$. (Nếu có $n_k = 0$ thì $\hat p_k = 0$; mô hình tốt nhất cũng cho $q_k \to 0$, nên trong miền $q_k \gt 0$ cực tiểu chỉ đạt khi mọi $n_k \gt 0$; khi đó $q = \hat p$ hợp lệ.)
+**Bước 3.** Theo bất đẳng thức Gibbs, $D_{KL}(\hat p\,\|\,q) \ge 0$ với dấu bằng khi và chỉ khi $q = \hat p$. (Ở đây giả sử mọi $n_k \gt 0$, để $\hat p$ thuộc miền $q_k \gt 0$. Nếu có $n_k = 0$ thì $\hat p_k = 0$ nằm ngoài miền đó: NLL không đạt cực tiểu trong miền, chỉ tiến tới cận dưới khi $q \to \hat p$; nếu cho phép $q_k \ge 0$ thì $q = \hat p$ vẫn là MLE, vì bất đẳng thức Gibbs chỉ cần $q \gt 0$ ở nơi $\hat p \gt 0$.)
 
 **Bước 4.** Vậy $\mathrm{NLL}(q) \ge n\,H(\hat p) = \mathrm{NLL}(\hat p)$, dấu bằng duy nhất khi $q = \hat p$: MLE là các tần suất $\hat q_k = n_k/n$. $\square$
 

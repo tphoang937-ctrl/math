@@ -21,6 +21,20 @@ describe('HopLyTheoThamSo', () => {
     fireEvent.click(screen.getByRole('button', { name: /Đặt tham số theo MLE/ }));
     expect(so(container, 'data-mu')).toBeCloseTo(3);
   });
+  it('dữ liệu dồn sát, thang đo nhỏ: NLL âm vẫn nằm trong khung đồ thị (trục không cắt ở 0)', () => {
+    const { container } = render(<HopLyTheoThamSo du_lieu={[3, 3, 3.25, 3, 3]} mu={3} />);
+    fireEvent.input(screen.getByRole('slider', { name: /Thang đo σ/ }), { target: { value: '0.2' } });
+    const nll = so(container, 'data-nll-min');
+    expect(nll).toBeLessThan(0);
+    const [lo, hi] = JSON.parse(container.querySelector('[data-truc-nll]')!.getAttribute('data-truc-nll')!);
+    expect(lo).toBeLessThan(nll);
+    expect(hi).toBeGreaterThan(nll);
+  });
+  it('mọi điểm trùng nhau: báo σ̂ = 0 (hợp lý không bị chặn) thay vì lặng lẽ đặt σ = 0,2', () => {
+    const { container } = render(<HopLyTheoThamSo du_lieu={[4, 4, 4, 4, 4]} />);
+    fireEvent.click(screen.getByRole('button', { name: /Đặt tham số theo MLE/ }));
+    expect(container.textContent).toMatch(/không bị chặn/);
+  });
   it('kéo một điểm ra xa: MLE Gauss dịch, MLE Laplace đứng yên', () => {
     const { container } = render(<HopLyTheoThamSo du_lieu={[1, 2, 3, 4, 5]} />);
     const g0 = so(container, 'data-mle-gauss');
@@ -61,6 +75,21 @@ describe('HoiQuyBaGocNhin', () => {
     expect(so(container, 'data-sigma') ** 2).toBeCloseTo(1 / 18);
     fireEvent.input(screen.getByRole('slider', { name: /^σ/ }), { target: { value: '0.5' } });
     expect(so(container, 'data-log-hop-ly')).toBeLessThan(l);
+  });
+  it('góc nhìn tối ưu: η sát ngưỡng (dao động tắt chậm) thì khuyên giảm η, không khuyên tăng', () => {
+    const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 4]} goc_nhin="toi-uu" />);
+    fireEvent.input(screen.getByRole('slider', { name: /Tốc độ học/ }), { target: { value: '0.41' } });
+    const p = container.querySelector('[data-trang-thai]')!;
+    expect(p.getAttribute('data-trang-thai')).toBe('chua-xong');
+    expect(p.textContent).not.toMatch(/tăng η/);
+    expect(p.textContent).toMatch(/giảm η/);
+  });
+  it('góc nhìn xác suất: ba điểm thẳng hàng (RSS = 0) thì báo không có MLE của σ, log-hợp lý không thành NaN', () => {
+    const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 3]} goc_nhin="xac-suat" />);
+    fireEvent.click(screen.getByRole('button', { name: /Đặt σ theo MLE/ }));
+    expect(Number.isFinite(so(container, 'data-log-hop-ly'))).toBe(true);
+    expect(so(container, 'data-sigma')).toBeGreaterThan(0);
+    expect(container.textContent).toMatch(/không bị chặn/);
   });
   it('đổi y thì nghiệm đổi', () => {
     const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 4]} />);
