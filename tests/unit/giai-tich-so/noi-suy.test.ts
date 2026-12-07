@@ -14,6 +14,7 @@ import {
   mocChebyshev,
   omega,
   saiSoCucDai,
+  hoanhDoHopLe,
 } from '../../../src/components/tuong-tac/giai-tich-so/lib/noi-suy';
 
 const f4 = (x: number) => x ** 4 - 3 * x ** 2 + 2;
@@ -153,5 +154,23 @@ describe('viết đa thức thành chữ', () => {
     expect(vietDaThuc([0, 1, 0, 0, -0.5])).toBe('x − 0,5x⁴');
     expect(vietDaThuc([0, 0, 0])).toBe('0');
     expect(vietDaThuc([1e-13, -1])).toBe('−x');
+  });
+});
+
+describe('hoanhDoHopLe: giữ các mốc kéo được có hoành độ phân biệt', () => {
+  const xaNhau = (x: number, khac: number[], d: number) => khac.every((t) => Math.abs(x - t) >= d - 1e-12);
+  it('không trùng mốc khác khi hai mốc khác cách nhau đúng khoảng tối thiểu (lỗi cũ: đẩy qua lại rồi trùng)', () => {
+    const khac = [0.1, 0, 2];
+    const x = hoanhDoHopLe(khac, 0.05, -2.5, 2.5, 0.1);
+    expect(x).not.toBeNull();
+    expect(xaNhau(x!, khac, 0.1)).toBe(true);
+  });
+  it('vị trí hợp lệ thì giữ nguyên; bị chặn trong đoạn cho phép; chọn chỗ hợp lệ gần nhất', () => {
+    expect(hoanhDoHopLe([0, 1], 0.5, -2, 2, 0.1)).toBe(0.5);
+    expect(hoanhDoHopLe([0], 5, -2, 2, 0.1)).toBe(2);
+    expect(hoanhDoHopLe([0, 1], 0.96, -2, 2, 0.1)).toBeCloseTo(0.9, 12);
+  });
+  it('không còn chỗ thì trả null', () => {
+    expect(hoanhDoHopLe([0, 0.1, 0.2], 0.1, 0, 0.2, 0.1)).toBeNull();
   });
 });

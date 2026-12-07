@@ -34,14 +34,14 @@ describe('NoiSuyLagrange', () => {
 
 describe('BangTySaiPhan', () => {
   it('f = x⁴ − 3x² + 2 tại −1, 0, 1, 2: hệ số Newton 0, 2, −2, 2', () => {
-    const { container } = render(<BangTySaiPhan preset="umd" buoc={4} />);
+    const { container } = render(<BangTySaiPhan preset="bac-bon" buoc={4} />);
     expect(q(container, 'he-so')).toBe('0; 2; −2; 2');
     const hang = container.querySelectorAll('tbody tr[data-hang]');
     expect(hang).toHaveLength(4);
     expect(hang[3]!.textContent).toContain('6');
   });
   it('mỗi bước thêm một mốc và một số hạng Newton (không tính lại các hệ số cũ)', () => {
-    const { container } = render(<BangTySaiPhan preset="umd" buoc={2} />);
+    const { container } = render(<BangTySaiPhan preset="bac-bon" buoc={2} />);
     expect(q(container, 'he-so')).toBe('0; 2');
     fireEvent.click(screen.getByRole('button', { name: /bước tiếp/i }));
     expect(q(container, 'he-so')).toBe('0; 2; −2');
@@ -64,7 +64,7 @@ describe('HienTuongRunge', () => {
 describe('SplineBacBa', () => {
   it('ba mốc (−1; 1), (0; 0), (1; 1): mômen 0; 3; 0', async () => {
     const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
-    const { container } = render(<SplineBacBa preset="umd" />);
+    const { container } = render(<SplineBacBa preset="ba-moc" />);
     expect(q(container, 'mo-men')).toBe('0; 3; 0');
     expect(container.querySelectorAll('.tt-drag')).toHaveLength(3);
   });
@@ -76,7 +76,7 @@ describe('SplineBacBa', () => {
   });
   it('kéo một mốc làm đổi mômen', async () => {
     const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
-    const { container } = render(<SplineBacBa preset="umd" />);
+    const { container } = render(<SplineBacBa preset="ba-moc" />);
     fireEvent.keyDown(container.querySelectorAll('.tt-drag')[1]!, { key: 'ArrowDown', shiftKey: true });
     expect(q(container, 'mo-men')).not.toBe('0; 3; 0');
   });
@@ -100,5 +100,17 @@ describe('CongThucThucNghiem', () => {
     const { container } = render(<C preset="don-gian" dang="tuyen-tinh" />);
     fireEvent.keyDown(container.querySelectorAll('.tt-drag')[0]!, { key: 'ArrowUp', shiftKey: true });
     expect(q(container, 'tong-binh-phuong')).not.toBe('1');
+  });
+});
+
+describe('id preset không mã hoá nguồn đề', () => {
+  it('preset của BangTySaiPhan và SplineBacBa không dùng tên viết tắt của trường', async () => {
+    const { default: SplineBacBa } = await import('../../../src/components/tuong-tac/giai-tich-so/SplineBacBa');
+    for (const C of [BangTySaiPhan, SplineBacBa]) {
+      const { container } = render(<C preset="umd" />);
+      // id cũ không còn: rơi về preset mặc định, nhưng id mặc định cũng không được là 'umd'
+      expect(container.innerHTML).not.toMatch(/value="umd"/);
+      cleanup();
+    }
   });
 });
