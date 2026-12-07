@@ -18,6 +18,18 @@ const X5: [number, number][] = [
 ];
 
 describe('BangDuLieu', () => {
+  it('một đặc trưng hằng: báo tương quan và chuẩn hoá không xác định thay vì in số', () => {
+    const hang: [number, number][] = [
+      [2, 5],
+      [2, 6],
+      [2, 8],
+    ];
+    const { container } = render(<BangDuLieu diem={hang} />);
+    expect(container.textContent).toMatch(/không xác định/);
+    expect(container.querySelector('[data-r]')!.textContent).not.toMatch(/pmatrix/);
+    fireEvent.change(screen.getByLabelText(/Dạng dữ liệu/), { target: { value: 'chuan-hoa' } });
+    expect(container.textContent).toMatch(/độ lệch chuẩn bằng 0/);
+  });
   it('dữ liệu gốc: bảng có đủ hàng, vectơ trung bình và S đúng', () => {
     const { container } = render(<BangDuLieu diem={X5} />);
     expect(container.querySelectorAll('tbody tr').length).toBe(5);

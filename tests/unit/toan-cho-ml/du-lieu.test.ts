@@ -52,6 +52,17 @@ describe('thống kê mô tả dạng ma trận', () => {
     ]);
     expect(Z.every((h) => Number.isFinite(h[1]) && h[1] === 0)).toBe(true);
   });
+  it('cột hằng: hệ số tương quan với cột đó không xác định (NaN), không ghi 0 hay 1', () => {
+    const R = tuongQuan([
+      [1, 2],
+      [3, 2],
+      [4, 2],
+    ]);
+    expect(R[0][0]).toBeCloseTo(1);
+    expect(Number.isNaN(R[0][1])).toBe(true);
+    expect(Number.isNaN(R[1][0])).toBe(true);
+    expect(Number.isNaN(R[1][1])).toBe(true);
+  });
 });
 
 describe('khoảng cách và độ tương tự', () => {

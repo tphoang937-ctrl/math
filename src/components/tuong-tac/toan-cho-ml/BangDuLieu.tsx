@@ -40,6 +40,7 @@ export default function BangDuLieu({ diem: d0 = MAC_DINH, ten = ['đặc trưng 
   const tb = trungBinhCot(X);
   const S = hiepPhuongSai(X);
   const R = tuongQuan(goc);
+  const coCotHang = R.some((h) => h.some((v) => Number.isNaN(v)));
   const [i, j] = chon;
   const kc = khoangCach(X[i], X[j]);
   const cos = doTuongTuCosin(X[i], X[j]);
@@ -78,8 +79,17 @@ export default function BangDuLieu({ diem: d0 = MAC_DINH, ten = ['đặc trưng 
             Ma trận hiệp phương sai của dạng đang xem <Tex tex={`S = \\tfrac{1}{n-1}X_c^TX_c = ${maTranTex(S)}`} />
           </p>
           <p data-r={JSON.stringify(R)}>
-            Ma trận tương quan của dữ liệu gốc <Tex tex={`R = ${maTranTex(R)}`} />
+            {coCotHang ? (
+              'Ma trận tương quan của dữ liệu gốc không xác định: có một đặc trưng hằng (độ lệch chuẩn bằng 0), không chia được cho nó.'
+            ) : (
+              <>
+                Ma trận tương quan của dữ liệu gốc <Tex tex={`R = ${maTranTex(R)}`} />
+              </>
+            )}
           </p>
+          {coCotHang && cheDo === 'chuan-hoa' && (
+            <p>Có đặc trưng có độ lệch chuẩn bằng 0 nên phép chuẩn hoá không xác định cho đặc trưng đó; cột của nó đang được vẽ tạm bằng 0.</p>
+          )}
           <p data-chon={JSON.stringify(chon)} data-kc={String(kc)} data-cos={String(cos)}>
             Mẫu {i + 1} và mẫu {j + 1}: khoảng cách <strong>{so(kc)}</strong>, độ tương tự cosin <strong>{so(cos, 3)}</strong>.
           </p>
