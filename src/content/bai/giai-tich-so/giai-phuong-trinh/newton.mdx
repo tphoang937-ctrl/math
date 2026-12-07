@@ -219,7 +219,7 @@ $x_0 = 0{,}3$, tính $x_2$.
 
 <LoiGiai>
 
-**Bước 1.** $f'(x) = -\dfrac{1}{x^2}$, nên $x_{n+1} = x_n - \dfrac{1/x_n - a}{-1/x_n^2} = x_n + x_n - a x_n^2 = x_n(2 - a x_n)$: chỉ có
+**Bước 1.** $f'(x) = -\frac{1}{x^2}$, nên $x_{n+1} = x_n - \frac{1/x_n - a}{-1/x_n^2} = x_n + x_n - a x_n^2 = x_n(2 - a x_n)$: chỉ có
 nhân và trừ.
 
 **Bước 2.** $x_1 = 0{,}3(2 - 0{,}9) = 0{,}33$; $x_2 = 0{,}33(2 - 0{,}99) = 0{,}33 \cdot 1{,}01 = 0{,}3333$.
@@ -340,7 +340,10 @@ Sau đó lặp công thức sửa $x_{n+1} = x_n - 2\dfrac{f(x_n)}{f'(x_n)}$ t�
 <LoiGiai>
 
 **Bước 1.** $f'(x) = (x - 1)(3x + 3)$, nên $\dfrac{f(x)}{f'(x)} = \dfrac{(x-1)(x+2)}{3(x+1)}$. Với $e = x - 1$:
-$e_{n+1} = e_n - \dfrac{e_n(x_n + 2)}{3(x_n + 1)} = e_n\cdot\dfrac{3x_n + 3 - x_n - 2}{3(x_n + 1)} = e_n\cdot\dfrac{2x_n + 1}{3(x_n + 1)}$.
+
+$$
+e_{n+1} = e_n - \frac{e_n(x_n + 2)}{3(x_n + 1)} = e_n\cdot\frac{3x_n + 3 - x_n - 2}{3(x_n + 1)} = e_n\cdot\frac{2x_n + 1}{3(x_n + 1)} .
+$$
 
 **Bước 2.** Khi $x_n \to 1$: $\dfrac{e_{n+1}}{e_n} \to \dfrac{3}{6} = \dfrac12 = 1 - \dfrac1m$ với $m = 2$. Hội tụ tuyến tính.
 
