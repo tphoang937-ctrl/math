@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'preact/hooks';
 import { Plot, FunctionGraph, DraggablePoint, Select, Toggle, Demo } from '../core';
-import { lagrange, coSoLagrange, heSoLuyThua, vietDaThuc } from './lib/noi-suy';
+import { lagrange, coSoLagrange, heSoLuyThua, vietDaThuc, hoanhDoHopLe } from './lib/noi-suy';
 
 type Diem = [number, number];
 const PRESET: { id: string; ten: string; diem: Diem[] }[] = [
@@ -35,9 +35,14 @@ export default function NoiSuyLagrange({ preset = 'parabol' }: { preset?: string
 
   /** Giữ hoành độ các mốc phân biệt (cách nhau ít nhất 0,1) để bài toán nội suy có nghiệm duy nhất. */
   const dat = (i: number, x: number, y: number) => {
-    const khac = xs.filter((_, j) => j !== i);
-    let nx = Math.min(VX[1] - 0.1, Math.max(VX[0] + 0.1, x));
-    for (const t of khac) if (Math.abs(nx - t) < 0.1) nx = t + (nx >= t ? 0.1 : -0.1);
+    const nx = hoanhDoHopLe(
+      xs.filter((_, j) => j !== i),
+      x,
+      VX[0] + 0.1,
+      VX[1] - 0.1,
+      0.1,
+    );
+    if (nx === null) return;
     const ny = Math.min(VY[1] - 0.1, Math.max(VY[0] + 0.1, y));
     setDiem(diem.map((d, j) => (j === i ? [nx, ny] : d)));
   };
