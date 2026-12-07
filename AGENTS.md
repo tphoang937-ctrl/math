@@ -18,6 +18,7 @@ Repo này là khung tự học toán: trang tĩnh Astro, bài viết bằng MDX,
 | Minh hoạ dựng sẵn (`<GioiHanHamSo>` …) và `preset` của chúng | Ổn định về tên; có thể **thêm** preset/props | Không xoá preset đã dùng. |
 | Thư viện lõi `src/components/tuong-tac/core` | Có thể mở rộng | Đổi chữ ký hàm sẽ ghi ở mục 11. |
 | Giao diện, CSS, trang tổng quan | Có thể đổi | Không ảnh hưởng nội dung. |
+| Trang ẩn (`/lo-trinh/do-thi/`, `/thanh-phan/`) | Chỉ dựng khi dev | Mục 12. |
 
 Mọi thay đổi phá vỡ tương thích được ghi ở **mục 11 – Nhật ký thay đổi**.
 
@@ -233,7 +234,7 @@ Lệnh cấp id tuần tự không trùng trong môn (câu `tc-0001`, `tc-0002`�
 
 ## 7. Thành phần tương tác
 
-Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ mới) và trang `/thanh-phan/` (chạy thật). Tóm tắt:
+Xem `docs/thanh-phan-tuong-tac.md` (cách dùng, props, cách viết minh hoạ mới) và trang `/thanh-phan/` (chạy thật, chỉ có khi `npm run dev`, mục 12). Tóm tắt:
 
 - Dùng ngay trong MDX, không cần import: `<DoThiHam>`, `<GioiHanHamSo>`, `<EpsilonDelta>`, `<GioiHanDaySo>`, `<CatTuyenTiepTuyen>`, `<TongRiemann>`, `<BienDoiTuyenTinh>`, `<PhanPhoiNhiThuc>`.
 - Hàm số truyền dưới dạng **chuỗi biểu thức** (`"sin(x)/x"`, `"x < 1 ? x : x + 1"`), vì props phải tuần tự hoá được. Cú pháp: `src/lib/expr.ts`.
@@ -296,6 +297,10 @@ Kiểu dùng chung nằm ở `src/styles/global.css`, dựng theo nguyên tắc 
 - Mỗi token màu khai báo **một lần** dạng `--ten: light-dark(<sáng>, <tối>)`. Thêm token chữ mới thì thêm vào `tests/unit/tuong-phan.test.ts` (kiểm AA cả hai giao diện).
 - Không đổi tên token đã có: thành phần tương tác của các môn đọc thẳng `--chinh`, `--nen`… nên hưởng theo khi đổi giá trị.
 - Thành phần mới: chỉ dùng token, không viết mã màu cứng (trừ bảng màu phân loại cố định như màu các lớp trong một phân hoạch, khi đó tự kiểm tương phản).
+
+### Trang ẩn khỏi bản công khai
+
+Trang "Đồ thị kiến thức" (`/lo-trinh/do-thi/`) và "Thành phần" (`/thanh-phan/`, mẫu thành phần cho người viết) không dành cho người học: mã ở `src/trang-an/`, **chỉ dựng khi `npm run dev`** (gõ thẳng đường dẫn), không có trong bản build công khai và không có liên kết nào trỏ tới. Bật lại hẳn (dựng trang, hiện mục trên thanh điều hướng và liên kết ở trang chủ): biến môi trường `HIEN_TRANG_AN=1` lúc build/dev (`src/lib/trang-an.ts`). Đừng thêm liên kết cứng tới hai trang này.
 
 ### Giao diện sáng/tối
 
