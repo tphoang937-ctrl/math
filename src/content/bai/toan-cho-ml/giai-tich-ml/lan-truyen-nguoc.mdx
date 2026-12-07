@@ -21,7 +21,7 @@ Vì đi từ đầu ra (một số duy nhất) về các tham số, mọi kết 
 
 ## Minh hoạ tương tác
 
-Bấm **Bước sau** để chạy lượt xuôi (giá trị hiện trong từng nút) rồi lượt ngược (gradient màu cam ở dòng dưới của nút). Ở mỗi bước ngược, khung chữ ghi rõ: đạo hàm cục bộ nhân gradient từ trên. Với đồ thị $(x + y)z$, để ý nút cộng **chia đều** gradient cho hai đầu vào, nút nhân **hoán đổi** giá trị hai đầu vào. Chọn đồ thị **rẽ nhánh**: $x$ đi tới đầu ra theo hai đường, gradient của nó là tổng hai đóng góp. Đổi đầu vào bằng thanh trượt, bấm **Chạy hết** và so với cột sai phân.
+Bấm **Bước sau** để chạy lượt xuôi (giá trị hiện trong từng nút) rồi lượt ngược (gradient màu cam ở dòng dưới của nút). Ở mỗi bước ngược, khung chữ ghi rõ: đạo hàm cục bộ nhân gradient từ trên. Với đồ thị $(x + y)z$, để ý nút cộng **chuyển nguyên** gradient cho cả hai đầu vào (không chia đôi), nút nhân **hoán đổi** giá trị hai đầu vào. Chọn đồ thị **rẽ nhánh**: $x$ đi tới đầu ra theo hai đường, gradient của nó là tổng hai đóng góp. Đổi đầu vào bằng thanh trượt, bấm **Chạy hết** và so với cột sai phân.
 
 <DoThiTinhToan do_thi="co-ban" />
 
@@ -93,7 +93,7 @@ Công thức truy hồi tính được theo thứ tự $N, N - 1, \dots, 1$, vì
 
 Với $\bar u$ là gradient từ trên của nút $u$:
 
-1. Cổng cộng $u = a + b$: $\bar a \mathrel{+}= \bar u$, $\bar b \mathrel{+}= \bar u$ (chia đều, nguyên giá trị).
+1. Cổng cộng $u = a + b$: $\bar a \mathrel{+}= \bar u$, $\bar b \mathrel{+}= \bar u$ (mỗi đầu vào nhận nguyên giá trị, không chia đôi).
 2. Cổng nhân $u = ab$: $\bar a \mathrel{+}= \bar u\,b$, $\bar b \mathrel{+}= \bar u\,a$ (hoán đổi giá trị).
 3. Cổng hàm một biến $u = \varphi(a)$: $\bar a \mathrel{+}= \bar u\,\varphi'(a)$; riêng sigmoid $\varphi' = u(1 - u)$, dùng luôn giá trị $u$ của lượt xuôi.
 
@@ -144,7 +144,7 @@ Mỗi dòng đúng cỡ của biến tương ứng; ma trận trọng số đư�
 
 <LuuY tieu_de="mất gradient">
 
-Qua mỗi lớp, gradient bị nhân với $W^T$ và với $\varphi'(z)$. Với sigmoid, $\varphi' \le \frac14$; qua 10 lớp, thừa số này có thể nhỏ tới $4^{-10} \approx 10^{-6}$: các lớp đầu gần như không học được (**mất gradient**). Hàm ReLU $\max(0, z)$ có đạo hàm bằng 1 trên miền dương nên giảm hẳn hiện tượng này; ngược lại, nếu các ma trận trọng số có chuẩn lớn, gradient có thể **bùng nổ**. Cách khởi tạo trọng số và kiến trúc mạng hiện đại được thiết kế để giữ tích này cỡ 1.
+Qua mỗi lớp, gradient bị nhân với $W^T$ và với $\varphi'(z)$. Với sigmoid, $\varphi' \le \frac14$, nên qua 10 lớp tích các thừa số $\varphi'$ không vượt quá $4^{-10} \approx 10^{-6}$; nếu các ma trận trọng số không đủ lớn để bù lại, các lớp đầu gần như không học được (**mất gradient**). Hàm ReLU $\max(0, z)$ có đạo hàm bằng 1 trên miền dương nên giảm hẳn hiện tượng này; ngược lại, nếu các ma trận trọng số có chuẩn lớn, gradient có thể **bùng nổ**. Cách khởi tạo trọng số và kiến trúc mạng hiện đại được thiết kế để giữ tích này cỡ 1.
 
 </LuuY>
 

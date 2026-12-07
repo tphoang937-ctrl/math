@@ -14,7 +14,7 @@ chuong:
     ten: Giải tích cho học máy
     do_kho: 2
     bai:
-      - { id: gradient-dao-ham-ma-tran, ten: Gradient và đạo hàm theo vectơ/ma trận, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient] }
+      - { id: gradient-dao-ham-ma-tran, ten: Gradient và đạo hàm theo vectơ/ma trận, do_kho: 2, tien_quyet: [giai-tich-2/dao-ham-rieng/vi-phan-gradient, giai-tich-2/dao-ham-rieng/dao-ham-ham-hop, giai-tich-2/dao-ham-rieng/dao-ham-cap-cao-taylor] }
       - { id: lan-truyen-nguoc, ten: Quy tắc dây chuyền và lan truyền ngược, do_kho: 2, tien_quyet: [toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran, giai-tich-2/dao-ham-rieng/dao-ham-ham-hop] }
   - id: toi-uu
     ten: Tối ưu

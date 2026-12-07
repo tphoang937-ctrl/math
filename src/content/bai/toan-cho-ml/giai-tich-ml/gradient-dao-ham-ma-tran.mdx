@@ -23,7 +23,7 @@ Bài này cũng trả lời một câu hỏi thực hành: viết xong công th�
 
 ## Minh hoạ tương tác
 
-Chọn hàm, kéo điểm $x$ trên bản đồ đường mức. Mũi tên liền là gradient tính bằng công thức (luôn vuông góc với đường mức); chấm cuối nét đứt là gradient tính bằng sai phân với bước $h$. Với hàm $x^TAx$ ($A$ không đối xứng), tự kiểm tra rằng công thức đúng là $(A + A^T)x$ chứ không phải $2Ax$. Rồi kéo thanh $\log_{10}h$ từ $-1$ xuống $-14$ và nhìn đồ thị bên phải: sai số giảm theo đường thẳng (độ dốc 1 cho sai phân tiến, 2 cho sai phân trung tâm), chạm đáy, rồi **tăng trở lại** khi $h$ quá nhỏ.
+Chọn hàm, kéo điểm $x$ trên bản đồ đường mức. Mũi tên liền là gradient tính bằng công thức (luôn vuông góc với đường mức); chấm cuối nét đứt là gradient tính bằng sai phân với bước $h$. Với hàm $x^TAx$ ($A$ không đối xứng), tự kiểm tra rằng công thức đúng là $(A + A^T)x$ chứ không phải $2Ax$. Rồi chọn hàm log-sum-exp, kéo thanh $\log_{10}h$ từ $-1$ xuống $-14$ và nhìn đồ thị bên phải: sai số giảm theo đường thẳng (độ dốc 1 cho sai phân tiến, 2 cho sai phân trung tâm), chạm đáy, rồi **tăng trở lại** khi $h$ quá nhỏ. (Với hàm bậc hai, sai phân trung tâm không có sai số cắt cụt vì đạo hàm cấp ba bằng 0, nên đường của nó chỉ có phần sai số làm tròn.)
 
 <KiemTraGradient ham="bac-hai" x={[1, 0.5]} />
 
@@ -143,7 +143,7 @@ Với $s = \operatorname{softmax}(z)$: $J_s(z) = \operatorname{diag}(s) - ss^T$,
 
 *Chứng minh.* Đặt $Z = \sum_l e^{z_l}$, $s_i = e^{z_i}/Z$, $\partial Z/\partial z_j = e^{z_j}$. Theo quy tắc thương: $\dfrac{\partial s_i}{\partial z_j} = \dfrac{\delta_{ij}e^{z_i}Z - e^{z_i}e^{z_j}}{Z^2} = s_i\delta_{ij} - s_is_j$. $\square$
 
-Mỗi hàng của ma trận này có tổng bằng 0 (vì $\sum_i s_i = 1$ luôn đúng nên đạo hàm của tổng bằng 0); với hai lớp, softmax quy về sigmoid và công thức quy về $\sigma(1 - \sigma)$.
+Mỗi cột của ma trận này có tổng bằng 0 (vì $\sum_i s_i = 1$ luôn đúng nên đạo hàm của tổng theo $z_j$ bằng 0), và vì ma trận đối xứng nên mỗi hàng cũng vậy; với hai lớp, softmax quy về sigmoid và công thức quy về $\sigma(1 - \sigma)$.
 
 ### Kiểm tra gradient bằng sai phân
 
