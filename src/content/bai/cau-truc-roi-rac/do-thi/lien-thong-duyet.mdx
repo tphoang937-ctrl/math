@@ -210,9 +210,15 @@ Với vòng $C_4$: $a - b - c - d - a$, có bao nhiêu đường đi độ dài 
 **Lời giải.** Thứ tự đỉnh $a, b, c, d$:
 
 $$
-A = \begin{pmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{pmatrix},\quad
-A^2 = \begin{pmatrix} 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \\ 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \end{pmatrix},\quad
-A^3 = \begin{pmatrix} 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \\ 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \end{pmatrix}.
+A = \begin{pmatrix} 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \\ 0 & 1 & 0 & 1 \\ 1 & 0 & 1 & 0 \end{pmatrix} ,
+$$
+
+$$
+A^2 = \begin{pmatrix} 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \\ 2 & 0 & 2 & 0 \\ 0 & 2 & 0 & 2 \end{pmatrix} ,
+$$
+
+$$
+A^3 = \begin{pmatrix} 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \\ 0 & 4 & 0 & 4 \\ 4 & 0 & 4 & 0 \end{pmatrix} .
 $$
 
 Có $(A^3)_{ab} = 4$ đường đi độ dài $3$ từ $a$ đến $b$. Liệt kê để kiểm tra: $a,b,a,b$; $a,b,c,b$; $a,d,a,b$; $a,d,c,b$. Còn $(A^3)_{ac} = 0$: mỗi bước đổi "màu" giữa $\{a, c\}$ và $\{b, d\}$, nên sau số lẻ bước không thể từ $a$ về $c$ (cùng màu). Đây là dấu hiệu của đồ thị hai phía.
@@ -358,8 +364,11 @@ Kết luận: $A, B, E, C, F, G, D$. Phương án thứ hai sai ở chỗ từ $
 **Bước 1: ma trận kề** (thứ tự $a, b, c, d$):
 
 $$
-A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 0 \\ 1 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix},\qquad
-A^2 = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 3 & 0 \\ 1 & 1 & 0 & 1 \end{pmatrix}.
+A = \begin{pmatrix} 0 & 1 & 1 & 0 \\ 1 & 0 & 1 & 0 \\ 1 & 1 & 0 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix} ,
+$$
+
+$$
+A^2 = \begin{pmatrix} 2 & 1 & 1 & 1 \\ 1 & 2 & 1 & 1 \\ 1 & 1 & 3 & 0 \\ 1 & 1 & 0 & 1 \end{pmatrix} .
 $$
 
 **Bước 2.** $(A^3)_{ac} = \sum_l (A^2)_{al}\, a_{lc} = 2 \cdot 1 + 1 \cdot 1 + 1 \cdot 0 + 1 \cdot 1 = 4$.

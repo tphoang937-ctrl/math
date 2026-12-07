@@ -116,7 +116,11 @@ Hằng đẳng thức Pascal là lý do mỗi số trong lưới đường đi b
 
 <DinhLy tieu_de="Vandermonde">
 
-Với $m, n, r$ là số tự nhiên: $\displaystyle C_{m+n}^{r} = \sum_{k=0}^{r} C_m^k\, C_n^{r-k}$.
+Với $m, n, r$ là số tự nhiên:
+
+$$
+C_{m+n}^{r} = \sum_{k=0}^{r} C_m^k\, C_n^{r-k} .
+$$
 
 </DinhLy>
 
@@ -194,7 +198,7 @@ Tìm hệ số của $x^3$ trong khai triển $(2x - 1)^5$.
 
 <ViDu tieu_de="một hằng đẳng thức chứng minh bằng đếm">
 
-Chứng minh $\displaystyle\sum_{k=0}^{n} \left(C_n^k\right)^2 = C_{2n}^{n}$.
+Chứng minh $\sum_{k=0}^{n} \left(C_n^k\right)^2 = C_{2n}^{n}$.
 
 **Lời giải.** Vì $C_n^k = C_n^{n-k}$, vế trái bằng $\sum_k C_n^k C_n^{n-k}$, chính là Vandermonde với $m = n$, $r = n$. Diễn đạt bằng lời: chọn $n$ người từ $n$ nam và $n$ nữ, chia theo số nam $k$ được chọn. Kiểm tra $n = 6$: $1 + 36 + 225 + 400 + 225 + 36 + 1 = 924 = C_{12}^6$.
 
@@ -326,7 +330,7 @@ Xếp 5 nam và 3 nữ (8 người khác nhau) thành một hàng sao cho **khô
 
 <BaiTap id="bt-8" muc="van-dung-cao">
 
-Dùng đẳng thức $k\,C_n^k = n\,C_{n-1}^{k-1}$, chứng minh $\displaystyle\sum_{k=0}^{n} k\,C_n^k = n\,2^{n-1}$ với $n \ge 1$, rồi tính tổng khi $n = 10$.
+Dùng đẳng thức $k\,C_n^k = n\,C_{n-1}^{k-1}$, chứng minh $\sum_{k=0}^{n} k\,C_n^k = n\,2^{n-1}$ với $n \ge 1$, rồi tính tổng khi $n = 10$.
 
 <DapSo gia_tri="5120" />
 

@@ -57,7 +57,11 @@ $$
 \left| \bigcup_{i=1}^n A_i \right| = \sum_{i} |A_i| - \sum_{i < j} |A_i \cap A_j| + \sum_{i < j < k} |A_i \cap A_j \cap A_k| - \dots + (-1)^{n+1} |A_1 \cap \dots \cap A_n|,
 $$
 
-viết gọn: $\displaystyle \left| \bigcup_{i=1}^n A_i \right| = \sum_{\varnothing \ne I \subseteq \{1, \dots, n\}} (-1)^{|I|+1} |A_I|$.
+viết gọn:
+
+$$
+\left| \bigcup_{i=1}^n A_i \right| = \sum_{\varnothing \ne I \subseteq \{1, \dots, n\}} (-1)^{|I|+1} |A_I| .
+$$
 
 </DinhLy>
 
@@ -79,7 +83,11 @@ $$
 \left| U \setminus \bigcup_{i=1}^n A_i \right| = \sum_{I \subseteq \{1, \dots, n\}} (-1)^{|I|} |A_I| = |U| - \sum_i |A_i| + \sum_{i<j} |A_i \cap A_j| - \dots
 $$
 
-Nếu $|A_I|$ chỉ phụ thuộc $|I| = i$, đặt $N_i = |A_I|$, công thức gọn thành $\displaystyle \sum_{i=0}^{n} (-1)^i C_n^i N_i$.
+Nếu $|A_I|$ chỉ phụ thuộc $|I| = i$, đặt $N_i = |A_I|$, công thức gọn thành
+
+$$
+\sum_{i=0}^{n} (-1)^i C_n^i N_i .
+$$
 
 </HeQua>
 
@@ -87,7 +95,11 @@ Nếu $|A_I|$ chỉ phụ thuộc $|I| = i$, đặt $N_i = |A_I|$, công thức 
 
 <HeQua tieu_de="số toàn ánh">
 
-Số toàn ánh từ tập $m$ phần tử lên tập $n$ phần tử là $\displaystyle \sum_{i=0}^{n} (-1)^i C_n^i (n - i)^m$.
+Số toàn ánh từ tập $m$ phần tử lên tập $n$ phần tử là
+
+$$
+\sum_{i=0}^{n} (-1)^i C_n^i (n - i)^m .
+$$
 
 </HeQua>
 
@@ -109,7 +121,13 @@ Vì $\sum_{i \ge 0} (-1)^i / i! = e^{-1}$, tỉ lệ $D_n / n!$ tiến rất nha
 
 <HeQua tieu_de="nghiệm nguyên có nhiều cận trên">
 
-Số nghiệm tự nhiên của $x_1 + \dots + x_k = m$ với $x_j \le b_j$ ($j$ thuộc một tập chỉ số $J$) bằng $\displaystyle \sum_{I \subseteq J} (-1)^{|I|} C_{m - \sum_{j \in I}(b_j + 1) + k - 1}^{k-1}$, với quy ước số hạng bằng 0 khi $m - \sum_{j \in I}(b_j + 1) < 0$.
+Số nghiệm tự nhiên của $x_1 + \dots + x_k = m$ với $x_j \le b_j$ ($j$ thuộc một tập chỉ số $J$) bằng
+
+$$
+\sum_{I \subseteq J} (-1)^{|I|} C_{m - \sum_{j \in I}(b_j + 1) + k - 1}^{k-1} ,
+$$
+
+với quy ước số hạng bằng 0 khi $m - \sum_{j \in I}(b_j + 1) < 0$.
 
 </HeQua>
 
