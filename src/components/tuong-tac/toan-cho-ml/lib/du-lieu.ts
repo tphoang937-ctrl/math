@@ -36,11 +36,11 @@ export function chuanHoa(X: MaTran): MaTran {
   return dinhTam(X).map((h) => h.map((v, j) => (s[j] > 1e-12 ? v / s[j] : 0)));
 }
 
-/** R = D⁻¹SD⁻¹ */
+/** R = D⁻¹SD⁻¹; phần tử dính tới đặc trưng có độ lệch chuẩn 0 không xác định (NaN). */
 export function tuongQuan(X: MaTran): MaTran {
   const S = hiepPhuongSai(X);
   const s = S.map((h, j) => Math.sqrt(h[j]));
-  return S.map((h, j) => h.map((v, k) => (s[j] > 1e-12 && s[k] > 1e-12 ? v / (s[j] * s[k]) : j === k ? 1 : 0)));
+  return S.map((h, j) => h.map((v, k) => (s[j] > 1e-12 && s[k] > 1e-12 ? v / (s[j] * s[k]) : NaN)));
 }
 
 export const tichVoHuong = (a: number[], b: number[]) => a.reduce((s, v, i) => s + v * b[i], 0);

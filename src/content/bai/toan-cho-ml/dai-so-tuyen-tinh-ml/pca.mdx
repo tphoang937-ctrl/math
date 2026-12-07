@@ -59,7 +59,7 @@ $$
 \operatorname{tr}(W^TSW) \le \lambda_1 + \lambda_2 + \dots + \lambda_k,
 $$
 
-và dấu bằng xảy ra khi $W = Q_k$. Các cột của $Q_k$ là $k$ **thành phần chính** đầu tiên.
+và dấu bằng đạt được tại $W = Q_k$. Các cột của $Q_k$ là $k$ **thành phần chính** đầu tiên.
 
 </DinhLy>
 
@@ -161,7 +161,7 @@ Hai cách chọn $k$ phổ biến: lấy $k$ nhỏ nhất với $\rho_k$ vượt
 
 ### Chuẩn hoá và ma trận tương quan
 
-Nếu nhân đặc trưng $j$ với $c_j \gt 0$ (đổi đơn vị), dữ liệu thành $XC$ với $C = \operatorname{diag}(c_1, \dots, c_p)$ và ma trận hiệp phương sai thành $CSC$. Trị riêng và vectơ riêng của $CSC$ nói chung khác của $S$: **PCA trên ma trận hiệp phương sai phụ thuộc đơn vị đo**.
+Nếu nhân đặc trưng $j$ với $\alpha_j \gt 0$ (đổi đơn vị), dữ liệu thành $XC$ với $C = \operatorname{diag}(\alpha_1, \dots, \alpha_p)$ và ma trận hiệp phương sai thành $CSC$. Trị riêng và vectơ riêng của $CSC$ nói chung khác của $S$: **PCA trên ma trận hiệp phương sai phụ thuộc đơn vị đo**.
 
 <TinhChat tieu_de="PCA trên dữ liệu chuẩn hoá">
 
@@ -169,7 +169,7 @@ PCA trên ma trận chuẩn hoá $Z$ là PCA với ma trận tương quan $R$ th
 
 </TinhChat>
 
-*Chứng minh.* Ma trận hiệp phương sai của $Z$ là $\frac{1}{n-1}Z^TZ = R$. Đổi đơn vị $X \mapsto XC$ làm độ lệch chuẩn thành $c_js_j$, nên $Z = X_cD^{-1} \mapsto X_cC(DC)^{-1} = X_cD^{-1}$: $Z$ không đổi. Các phần tử chéo của $R$ bằng 1 nên $\operatorname{tr}R = p$. $\square$
+*Chứng minh.* Ma trận hiệp phương sai của $Z$ là $\frac{1}{n-1}Z^TZ = R$. Đổi đơn vị $X \mapsto XC$ làm độ lệch chuẩn thành $\alpha_js_j$, nên $Z = X_cD^{-1} \mapsto X_cC(DC)^{-1} = X_cD^{-1}$: $Z$ không đổi. Các phần tử chéo của $R$ bằng 1 nên $\operatorname{tr}R = p$. $\square$
 
 Chuẩn hoá hay không là một lựa chọn mô hình: khi các đặc trưng cùng đơn vị và độ lớn có ý nghĩa (ví dụ cường độ các điểm ảnh) thì thường **không** chuẩn hoá; khi đơn vị khác nhau thì gần như luôn chuẩn hoá.
 
@@ -461,7 +461,7 @@ Lấy SVD của $X$ thay vì $X_c$ thì vectơ kỳ dị đầu thường chỉ 
 
 <SaiLam tieu_de="chạy PCA trên đặc trưng khác đơn vị mà không chuẩn hoá">
 
-Đặc trưng có số đo lớn (thu nhập tính bằng đồng) sẽ chiếm trọn PC1 dù không quan trọng hơn đặc trưng khác (tuổi). Ví dụ chiều cao và bàn chân cho thấy chỉ đổi thang đo đã đủ làm thành phần chính quay gần $40^\circ$. Khi đơn vị khác nhau, làm PCA trên ma trận tương quan.
+Đặc trưng có số đo lớn (thu nhập tính bằng đồng) sẽ chiếm trọn PC1 dù không quan trọng hơn đặc trưng khác (tuổi). Ví dụ chiều cao và bàn chân cho thấy chỉ đổi thang đo đã đủ làm thành phần chính đổi hẳn: trên $S$ nó nghiêng khoảng $5{,}9^\circ$ so với trục chiều cao, trên $R$ nó nghiêng $45^\circ$ (đo trong hệ trục của dữ liệu chuẩn hoá). Khi đơn vị khác nhau, làm PCA trên ma trận tương quan.
 
 </SaiLam>
 
