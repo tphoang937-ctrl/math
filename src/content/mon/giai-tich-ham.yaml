@@ -14,7 +14,7 @@ chuong:
     ten: Toán tử tuyến tính bị chặn
     do_kho: 3
     bai:
-      - { id: toan-tu-bi-chan, ten: Toán tử tuyến tính bị chặn và chuẩn toán tử, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh] }
+      - { id: toan-tu-bi-chan, ten: Toán tử tuyến tính bị chặn và chuẩn toán tử, do_kho: 3, tien_quyet: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-banach, dai-so-tuyen-tinh/anh-xa-tuyen-tinh/hat-nhan-anh, dai-so-tuyen-tinh/khong-gian-euclid/svd] }
       - { id: ba-nguyen-ly, ten: Ba nguyên lý cơ bản của giải tích hàm, do_kho: 3, tien_quyet: [giai-tich-ham/toan-tu/toan-tu-bi-chan] }
   - id: khong-gian-hilbert
     ten: Không gian Hilbert

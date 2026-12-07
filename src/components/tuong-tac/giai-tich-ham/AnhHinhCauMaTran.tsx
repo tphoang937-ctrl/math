@@ -162,9 +162,11 @@ export default function AnhHinhCauMaTran({
             ‖Ax‖ / ‖x‖ = {fmt(chuanP(Ax, pp))} ≤ ‖A‖{k}.
           </p>
           <p>
-            {kappa === Infinity
-              ? "A suy biến: ảnh bị ép dẹt thành một đoạn thẳng, không có A⁻¹, số điều kiện κ = ∞."
-              : `Số điều kiện κ${k}(A) = ‖A‖‖A⁻¹‖ = ${fmt(kappa)}: sai số tương đối của b có thể bị khuếch đại tới chừng ấy lần trong nghiệm của Ax = b.`}
+            {kappa === Infinity && A.flat().every((v) => v === 0)
+              ? "A = 0: ảnh của hình cầu đơn vị thu về một điểm (gốc toạ độ), không có A⁻¹, số điều kiện κ = ∞."
+              : kappa === Infinity
+                ? "A suy biến: ảnh bị ép dẹt thành một đoạn thẳng, không có A⁻¹, số điều kiện κ = ∞."
+                : `Số điều kiện κ${k}(A) = ‖A‖‖A⁻¹‖ = ${fmt(kappa)}: sai số tương đối của b có thể bị khuếch đại tới chừng ấy lần trong nghiệm của Ax = b.`}
           </p>
         </>
       }
