@@ -35,7 +35,7 @@ Kéo hai điểm xuất phát $x_0, y_0$ và quan sát:
 
 - hai quỹ đạo xoắn về cùng một điểm bất động $x^*$ (vòng tròn rỗng), dù xuất phát ở đâu;
 - khoảng cách giữa hai quỹ đạo sau $n$ bước đúng bằng $q^n\,d(x_0, y_0)$, và sai số thật luôn nằm dưới đánh giá tiên nghiệm;
-- kéo $q$ lên $1$: phép biến đổi giữ khoảng cách, không còn là ánh xạ co, quỹ đạo quay vòng mãi.
+- kéo $q$ lên $1$: phép biến đổi giữ khoảng cách, không còn là ánh xạ co; với $\theta \ne 0$ quỹ đạo quay vòng mãi quanh tâm quay, với $\theta = 0$ (phép tịnh tiến) quỹ đạo trôi ra xa và không có điểm bất động.
 
 <AnhXaCo />
 
@@ -60,7 +60,7 @@ Không gian $(X, d)$ là **đầy đủ** nếu mọi dãy Cauchy trong $X$ đ�
 </TinhChat>
 
 **Chứng minh.** (1) Nếu $x_n \to x$: $d(x_m, x_n) \le d(x_m, x) + d(x, x_n) < \varepsilon$ khi $m, n$ lớn. (2) Với
-$\varepsilon = 1$ có $N$: $d(x_n, x_N) < 1$ khi $n \ge N$; lấy $R = 1 + \max_{k < N} d(x_k, x_N)$ và $x_0 = x_N$. (3) Cho
+$\varepsilon = 1$ có $N$: $d(x_n, x_N) < 1$ khi $n \ge N$; lấy $R = 1 + \max_{k < N} d(x_k, x_N)$ ($R = 1$ nếu không có chỉ số $k < N$) và $x_0 = x_N$. (3) Cho
 $\varepsilon > 0$, chọn $N$ để $d(x_m, x_n) < \tfrac\varepsilon2$ khi $m, n \ge N$, rồi chọn $k$ với $n_k \ge N$ và
 $d(x_{n_k}, x) < \tfrac\varepsilon2$. Với $n \ge N$: $d(x_n, x) \le d(x_n, x_{n_k}) + d(x_{n_k}, x) < \varepsilon$.
 
@@ -197,7 +197,7 @@ Xét tính đầy đủ của: (a) $[0; 1]$ và $(0; 1]$ với metric thường;
 - (b) Với $m \ne n$ thì $|m - n| \ge 1$, nên dãy Cauchy (lấy $\varepsilon = \tfrac12$) phải dừng từ một chỉ số nào đó, do đó hội tụ: $\mathbb{N}$ đầy đủ.
 - (c) $\rho$ là metric (vì $\arctan$ đơn ánh). Dãy $x_n = n$: $\rho(m, n) = |\arctan m - \arctan n| \to 0$ khi $m, n \to \infty$ (cả hai $\to \tfrac\pi2$), nên là dãy
   Cauchy. Nếu $n \to x$ theo $\rho$ thì $\arctan n \to \arctan x$, tức $\arctan x = \tfrac\pi2$, vô nghiệm. Không đầy đủ, dù $\rho$ cho **cùng các dãy hội tụ**
-  như metric thường. Tính đầy đủ không phải là tính chất tôpô: nó đổi theo metric, chỉ được bảo toàn qua metric tương đương mạnh.
+  như metric thường. Tính đầy đủ không phải là tính chất tôpô: nó đổi theo metric. Metric tương đương mạnh thì bảo toàn nó (cùng dãy Cauchy); chỉ có cùng các dãy hội tụ thì chưa đủ.
 
 </ViDu>
 
