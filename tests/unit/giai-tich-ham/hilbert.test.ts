@@ -14,7 +14,7 @@ import {
 } from "../../../src/components/tuong-tac/giai-tich-ham/lib/hilbert";
 
 describe("tichPhan", () => {
-  it("Simpson chính xác với đa thức bậc 3", () => {
+  it("chính xác với đa thức bậc 3", () => {
     expect(tichPhan((x) => x ** 3 + x, 0, 2, 10)).toBeCloseTo(6, 10);
   });
 });

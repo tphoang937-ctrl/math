@@ -1,13 +1,23 @@
 /** Chiếu trực giao trong L²: lên đa thức bậc ≤ n trên [−1, 1] (đa thức Legendre) và tổng riêng Fourier trên [−π, π]. */
 type F = (x: number) => number;
 
-/** Tích phân Simpson với n khoảng (n chẵn). */
+/**
+ * Tích phân Gauss–Legendre 3 điểm ghép trên n khoảng con bằng nhau (n chẵn): chính xác với đa thức bậc ≤ 5
+ * trên mỗi khoảng và **không lấy giá trị tại đầu mút** của khoảng con. Với đoạn đối xứng [−a, a], điểm 0 là
+ * đầu mút chung của hai khoảng con, nên hàm nhảy hay gãy tại 0 (sóng vuông, bậc thang, |x|) vẫn được tính đúng
+ * (quy tắc Simpson lấy f(0) với trọng số khác 0 và lệch cỡ bước lưới).
+ */
+const GAUSS3_X = Math.sqrt(3 / 5);
 export function tichPhan(f: F, a: number, b: number, n = 2000): number {
   const m = n % 2 ? n + 1 : n;
   const h = (b - a) / m;
-  let s = f(a) + f(b);
-  for (let i = 1; i < m; i++) s += (i % 2 ? 4 : 2) * f(a + i * h);
-  return (s * h) / 3;
+  let s = 0;
+  for (let i = 0; i < m; i++) {
+    const c = a + (i + 0.5) * h;
+    const d = (h / 2) * GAUSS3_X;
+    s += 5 * f(c - d) + 8 * f(c) + 5 * f(c + d);
+  }
+  return (s * h) / 18;
 }
 
 /** Đa thức Legendre Pₖ(x) theo công thức truy hồi (k+1)Pₖ₊₁ = (2k+1)xPₖ − kPₖ₋₁. */
