@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { trungVi, nllGauss, nllLaplace, mleGauss, mleLaplace } from '../../../src/components/tuong-tac/toan-cho-ml/lib/mle';
-import { khopDuongThang, rss, logHopLyGauss, quyDaoGdMse, nguongBuocMse } from '../../../src/components/tuong-tac/toan-cho-ml/lib/hoi-quy-ml';
+import { khopDuongThang, rss, logHopLyGauss, quyDaoGdMse, nguongBuocMse, triRiengHesseMse } from '../../../src/components/tuong-tac/toan-cho-ml/lib/hoi-quy-ml';
 
 describe('MLE và log-hợp lý âm', () => {
   const d = [1, 2, 3, 4, 10];
@@ -64,5 +64,14 @@ describe('hồi quy tuyến tính: ba góc nhìn', () => {
     expect(cuoi[1]).toBeCloseTo(k.a, 3);
     const p = quyDaoGdMse(x, y, [0, 0], 1.1 * ng, 200);
     expect(Math.hypot(...p[p.length - 1])).toBeGreaterThan(100);
+  });
+});
+
+describe('triRiengHesseMse', () => {
+  it('x = (0; 1; 2): trị riêng của (2/n)XᵀX là (2/3)(4 ∓ √10)', () => {
+    const [m, M] = triRiengHesseMse([0, 1, 2]);
+    expect(m).toBeCloseTo((2 / 3) * (4 - Math.sqrt(10)), 12);
+    expect(M).toBeCloseTo((2 / 3) * (4 + Math.sqrt(10)), 12);
+    expect(nguongBuocMse([0, 1, 2])).toBeCloseTo(2 / M, 12);
   });
 });

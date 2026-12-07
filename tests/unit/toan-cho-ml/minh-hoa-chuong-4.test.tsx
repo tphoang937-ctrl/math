@@ -76,6 +76,21 @@ describe('HoiQuyBaGocNhin', () => {
     fireEvent.input(screen.getByRole('slider', { name: /^σ/ }), { target: { value: '0.5' } });
     expect(so(container, 'data-log-hop-ly')).toBeLessThan(l);
   });
+  it('góc nhìn tối ưu: η sát ngưỡng (dao động tắt chậm) thì khuyên giảm η, không khuyên tăng', () => {
+    const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 4]} goc_nhin="toi-uu" />);
+    fireEvent.input(screen.getByRole('slider', { name: /Tốc độ học/ }), { target: { value: '0.41' } });
+    const p = container.querySelector('[data-trang-thai]')!;
+    expect(p.getAttribute('data-trang-thai')).toBe('chua-xong');
+    expect(p.textContent).not.toMatch(/tăng η/);
+    expect(p.textContent).toMatch(/giảm η/);
+  });
+  it('góc nhìn xác suất: ba điểm thẳng hàng (RSS = 0) thì báo không có MLE của σ, log-hợp lý không thành NaN', () => {
+    const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 3]} goc_nhin="xac-suat" />);
+    fireEvent.click(screen.getByRole('button', { name: /Đặt σ theo MLE/ }));
+    expect(Number.isFinite(so(container, 'data-log-hop-ly'))).toBe(true);
+    expect(so(container, 'data-sigma')).toBeGreaterThan(0);
+    expect(container.textContent).toMatch(/không bị chặn/);
+  });
   it('đổi y thì nghiệm đổi', () => {
     const { container } = render(<HoiQuyBaGocNhin y={[1, 2, 4]} />);
     fireEvent.keyDown(screen.getByRole('slider', { name: /Điểm 3/ }), { key: 'ArrowUp' });

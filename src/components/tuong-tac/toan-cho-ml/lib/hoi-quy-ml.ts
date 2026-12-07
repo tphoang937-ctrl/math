@@ -34,14 +34,19 @@ export function gradMse(x: number[], y: number[], b: number, a: number): [number
   return [(2 / n) * gb, (2 / n) * ga];
 }
 
-/** ngưỡng 2/λ_max của Hesse (2/n)XᵀX, X = [1 x] */
-export function nguongBuocMse(x: number[]): number {
+/** [m, M]: trị riêng nhỏ nhất, lớn nhất của Hesse (2/n)XᵀX, X = [1 x] */
+export function triRiengHesseMse(x: number[]): [number, number] {
   const n = x.length;
   const sx = x.reduce((s, t) => s + t, 0);
   const sxx = x.reduce((s, t) => s + t * t, 0);
   const tb = (n + sxx) / 2;
-  const lmax = tb + Math.sqrt(((n - sxx) / 2) ** 2 + sx * sx);
-  return 2 / ((2 / n) * lmax);
+  const r = Math.sqrt(((n - sxx) / 2) ** 2 + sx * sx);
+  return [(2 / n) * (tb - r), (2 / n) * (tb + r)];
+}
+
+/** ngưỡng 2/λ_max của Hesse (2/n)XᵀX, X = [1 x] */
+export function nguongBuocMse(x: number[]): number {
+  return 2 / triRiengHesseMse(x)[1];
 }
 
 export function quyDaoGdMse(x: number[], y: number[], w0: [number, number], eta: number, soBuoc: number): [number, number][] {

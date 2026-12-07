@@ -10,7 +10,7 @@ import BanDoDuongMuc from '../giai-tich-2/BanDoDuongMuc';
 import { DuongGapKhuc } from '../giai-tich-2/ve2d';
 import { luoiMat } from '../giai-tich-2/lib/mat-cong';
 import Khung3D from '../dai-so-tuyen-tinh/minh-hoa/chung/Khung3D';
-import { khopDuongThang, logHopLyGauss, mse, nguongBuocMse, quyDaoGdMse, rss } from './lib/hoi-quy-ml';
+import { khopDuongThang, logHopLyGauss, mse, nguongBuocMse, quyDaoGdMse, rss, triRiengHesseMse } from './lib/hoi-quy-ml';
 import { so } from './lib/chu';
 
 type GocNhin = 'hinh-chieu' | 'toi-uu' | 'xac-suat';
@@ -41,8 +41,16 @@ export default function HoiQuyBaGocNhin({ y: y0 = [1, 2, 4], goc_nhin = 'hinh-ch
   const phanKy = !Number.isFinite(cuoi[0]) || Math.hypot(cuoi[0] - b, cuoi[1] - a) > 1e3;
   const trangThai = phanKy ? 'phan-ky' : Math.hypot(cuoi[0] - b, cuoi[1] - a) < 1e-2 ? 'hoi-tu' : 'chua-xong';
   const luoi = useMemo(() => luoiMat((bb, aa) => mse(X, y, bb, aa), [b - 3, b + 3], [a - 3, a + 3], 50), [y[0], y[1], y[2]]);
+  // η tốt nhất cho hàm bậc hai là 2/(m + M); vượt quá thì hướng dốc dao động và tắt chậm dần khi tới ngưỡng 2/M
+  const [mH, MH] = triRiengHesseMse(X);
+  const etaTotNhat = 2 / (mH + MH);
+  // RSS = 0 (ba điểm thẳng hàng): log-hợp lý tăng không bị chặn khi σ → 0, không có MLE của σ
+  const thangHang = R < 1e-12;
+  const SIGMA_MIN = 0.05;
   const sigmaMle = Math.sqrt(R / X.length);
+  const sigmaDat = Math.max(SIGMA_MIN, sigmaMle);
   const ll = logHopLyGauss(X, y, b, a, sigma);
+  const llMax = logHopLyGauss(X, y, b, a, sigmaDat);
 
   const keo = (i: number) => (_x: number, v: number) => setY((ys) => ys.map((t, j) => (j === i ? clamp(Math.round(v * 4) / 4, -2, 7) : t)));
 
@@ -67,7 +75,7 @@ export default function HoiQuyBaGocNhin({ y: y0 = [1, 2, 4], goc_nhin = 'hinh-ch
           {goc === 'xac-suat' && (
             <>
               <Slider label="σ" value={sigma} min={0.05} max={3} step={0.01} onChange={setSigma} format={(v) => so(v)} />
-              <button type="button" onClick={() => setSigma(sigmaMle)}>
+              <button type="button" onClick={() => setSigma(sigmaDat)}>
                 Đặt σ theo MLE
               </button>
             </>
@@ -91,13 +99,15 @@ export default function HoiQuyBaGocNhin({ y: y0 = [1, 2, 4], goc_nhin = 'hinh-ch
           {goc === 'toi-uu' && (
             <p data-trang-thai={trangThai}>
               Sau {q.length - 1} bước từ ({so(w0[0])}; {so(w0[1])}):{' '}
-              {trangThai === 'phan-ky' ? 'phân kỳ (η vượt ngưỡng 2/λ_max của Hesse).' : `(b; a) ≈ (${so(cuoi[0], 3)}; ${so(cuoi[1], 3)}), MSE = ${so(mse(X, y, cuoi[0], cuoi[1]), 4)}${trangThai === 'hoi-tu' ? ' – đã tới nghiệm của phương trình chuẩn.' : ' – chưa tới, tăng η.'}`}
+              {trangThai === 'phan-ky' ? 'phân kỳ (η vượt ngưỡng 2/λ_max của Hesse).' : `(b; a) ≈ (${so(cuoi[0], 3)}; ${so(cuoi[1], 3)}), MSE = ${so(mse(X, y, cuoi[0], cuoi[1]), 4)}${trangThai === 'hoi-tu' ? ' – đã tới nghiệm của phương trình chuẩn.' : eta > etaTotNhat ? ` – chưa tới: η sát ngưỡng nên hướng dốc dao động, tắt chậm; giảm η về gần ${so(etaTotNhat, 3)} (= 2/(m + M)).` : ' – chưa tới, tăng η.'}`}
             </p>
           )}
           {goc === 'xac-suat' && (
             <p data-log-hop-ly={String(ll)} data-sigma={String(sigma)}>
-              Mô hình yᵢ = b + a xᵢ + εᵢ, εᵢ ~ N(0; σ²). Tại đường bình phương tối thiểu, log L = −(n/2)log(2πσ²) − RSS/(2σ²) = <strong>{so(ll, 3)}</strong>; lớn nhất khi σ̂² = RSS/n ={' '}
-              {so(sigmaMle ** 2, 4)}.
+              Mô hình yᵢ = b + a xᵢ + εᵢ, εᵢ ~ N(0; σ²). Tại đường bình phương tối thiểu, log L = −(n/2)log(2πσ²) − RSS/(2σ²) = <strong>{so(ll, 3)}</strong>;{' '}
+              {thangHang
+                ? 'ba điểm thẳng hàng nên RSS = 0: log L = −(n/2)log(2πσ²) tăng không bị chặn khi σ → 0, không có MLE của σ (nút MLE đặt σ ở mức nhỏ nhất của thanh trượt).'
+                : `lớn nhất khi σ̂² = RSS/n = ${so(sigmaMle ** 2, 4)}.`}
             </p>
           )}
         </div>
@@ -157,9 +167,9 @@ export default function HoiQuyBaGocNhin({ y: y0 = [1, 2, 4], goc_nhin = 'hinh-ch
             </BanDoDuongMuc>
           )}
           {goc === 'xac-suat' && (
-            <Plot x={[0.05, 3]} y={[Math.min(-6, ll - 2), Math.max(logHopLyGauss(X, y, b, a, sigmaMle) + 1, -2)]} width={360} height={300} xLabel="σ" yLabel="log L" label="Log-hợp lý theo σ tại đường bình phương tối thiểu">
+            <Plot x={[SIGMA_MIN, 3]} y={[Math.min(-6, ll - 2), Math.max(llMax + 1, -2)]} width={360} height={300} xLabel="σ" yLabel="log L" label="Log-hợp lý theo σ tại đường bình phương tối thiểu">
               <FunctionGraph f={(s) => logHopLyGauss(X, y, b, a, s)} tone="chinh" />
-              <Point x={sigmaMle} y={logHopLyGauss(X, y, b, a, sigmaMle)} r={5} tone="tot" />
+              {!thangHang && <Point x={sigmaMle} y={llMax} r={5} tone="tot" />}
               <Point x={sigma} y={ll} r={5} tone="nhan" />
             </Plot>
           )}
