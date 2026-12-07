@@ -32,8 +32,12 @@ describe('HinhThangSimpson', () => {
     fireEvent.input(o, { target: { value: 'sin(' } });
     expect(q(container, 'gia-tri')).toBe('1,896119');
     expect(container.querySelectorAll('[data-manh]')).toHaveLength(4);
+    expect(container.querySelector('[data-manh]')!.closest('.tt-khung-cho')!.hasAttribute('data-dang-cho')).toBe(true);
+    expect(container.querySelector('.tt-loi-diu')!.textContent).toMatch(/Đang chờ biểu thức hợp lệ.*kết thúc/);
+    expect(container.querySelector('[role="alert"]')).toBeNull();
     fireEvent.input(o, { target: { value: '1' } });
     expect(q(container, 'gia-tri')).toBe('3,141593');
+    expect(container.querySelectorAll('.tt-khung-cho[data-dang-cho]')).toHaveLength(0);
   });
   it('mọi nút ký hiệu chèn chuỗi mà bộ phân tích biểu thức chấp nhận', () => {
     const { container } = render(<HinhThangSimpson preset="sin" n={4} />);
