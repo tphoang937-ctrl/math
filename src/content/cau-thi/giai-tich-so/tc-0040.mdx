@@ -1,0 +1,56 @@
+---
+bai: [giai-tich-so/tich-phan-so/hinh-thang-simpson]
+muc: van-dung
+bo_de: bo-002
+thu_tu: 4
+diem: 2.5
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-hcmute-ppt-ck-2017-2018-hk2
+---
+
+Cho tích phân $I = \displaystyle\int_0^1 f(x)\,dx = \int_0^1 \left(x^2 + \sqrt{e^x}\right) dx$.
+
+a. Đặt $x_k = 0{,}25k$, $y_k = f(x_k)$, tính $y_1 =$ (1), $y_4 =$ (2).
+
+b. Áp dụng công thức Simpson, 4 đoạn chia, thì $I \approx$ (3).
+
+c. Với $x \in [0; 1]$, tính $M = \max |f^{(4)}(x)| =$ (4) và suy ra sai số tuyệt đối kết quả câu b là $\Delta I \le$ (5).
+
+<LoiGiai>
+
+**Bước 1: bảng giá trị.** Ở đây $\sqrt{e^x} = e^{x/2}$, $h = 0{,}25$, $f(x) = x^2 + e^{x/2}$.
+
+| $k$ | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| $x_k$ | 0 | 0,25 | 0,5 | 0,75 | 1 |
+| $y_k$ | 1 | 1,1956485 | 1,5340254 | 2,0174914 | 2,6487213 |
+
+Vậy (1) $y_1 = 0{,}0625 + e^{0{,}125} \approx 1{,}1956$ và (2) $y_4 = 1 + \sqrt{e} \approx 2{,}6487$.
+
+**Bước 2: Simpson 4 đoạn chia.**
+
+$$
+I \approx \frac{h}{3}\big[y_0 + 4(y_1 + y_3) + 2y_2 + y_4\big] = \frac{0{,}25}{3}\big[1 + 4 \cdot 3{,}2131399 + 2 \cdot 1{,}5340254 + 2{,}6487213\big] \approx 1{,}630778 .
+$$
+
+(3) $I \approx 1{,}6308$.
+
+**Bước 3: chặn đạo hàm cấp bốn.** Phần $x^2$ có đạo hàm cấp bốn bằng 0; $\left(e^{x/2}\right)^{(4)} = \frac{1}{16} e^{x/2}$, đồng biến trên $[0; 1]$, nên
+
+$$
+M = \max_{[0;1]} |f^{(4)}(x)| = \frac{\sqrt{e}}{16} \approx 0{,}10305 .
+$$
+
+(4) $M \approx 0{,}1031$ (làm tròn lên để vẫn là cận trên).
+
+**Bước 4: sai số.** Công thức sai số Simpson tổng hợp:
+
+$$
+\Delta I \le \frac{M (b - a) h^4}{180} = \frac{0{,}1031 \cdot 1 \cdot 0{,}25^4}{180} \approx 2{,}24 \cdot 10^{-6} .
+$$
+
+(5) $\Delta I \le 2{,}3 \cdot 10^{-6}$ (có thể ghi gọn $3 \cdot 10^{-6}$).
+
+**Kiểm tra.** Giá trị đúng $I = \frac{1}{3} + 2(\sqrt{e} - 1) \approx 1{,}6307759$; sai số thật $\approx 1{,}76 \cdot 10^{-6}$, nằm dưới cận vừa tìm.
+
+</LoiGiai>
