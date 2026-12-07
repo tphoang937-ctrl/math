@@ -101,3 +101,76 @@ export const saiPhanCapHai = (f: Ham, x: number, h: number) => (f(x + h) - 2 * f
 export function bacHoiTu(e1: number, e2: number): number {
   return Math.log2(e1 / e2);
 }
+
+/** Làm tròn x tới t chữ số có nghĩa (giả lập máy tính t chữ số). */
+export function lamTron(x: number, t: number): number {
+  if (x === 0 || !Number.isFinite(x)) return x;
+  const mu = Math.floor(Math.log10(Math.abs(x))) - t + 1;
+  const r = 10 ** -mu;
+  return mu < 0 ? Math.round(x * r) / r : Math.round(x / 10 ** mu) * 10 ** mu;
+}
+
+/** Sai phân tiến ba điểm (−3f(x) + 4f(x + h) − f(x + 2h))/(2h), bậc 2. */
+export const saiPhanTien3 = (f: Ham, x: number, h: number) => (-3 * f(x) + 4 * f(x + h) - f(x + 2 * h)) / (2 * h);
+
+/** Sai phân trung tâm năm điểm (f(x − 2h) − 8f(x − h) + 8f(x + h) − f(x + 2h))/(12h), bậc 4. */
+export const saiPhanTrungTam5 = (f: Ham, x: number, h: number) => (f(x - 2 * h) - 8 * f(x - h) + 8 * f(x + h) - f(x + 2 * h)) / (12 * h);
+
+/**
+ * Bước h tối ưu khi mỗi giá trị f có sai số làm tròn ≤ ε:
+ * tiến: tổng sai số ≤ M₂h/2 + 2ε/h, nhỏ nhất tại h* = 2√(ε/M₂);
+ * trung tâm: ≤ M₃h²/6 + ε/h, nhỏ nhất tại h* = ∛(3ε/M₃).
+ */
+export function hToiUu(loai: 'tien' | 'trung-tam', eps: number, M: number): number {
+  return loai === 'tien' ? 2 * Math.sqrt(eps / M) : Math.cbrt((3 * eps) / M);
+}
+
+/** Ngoại suy Richardson: A(h) = A + c·hᵖ + … thì A ≈ A(h/2) + (A(h/2) − A(h))/(2ᵖ − 1). */
+export function richardson(Ah: number, Ah2: number, p: number): number {
+  return Ah2 + (Ah2 - Ah) / (2 ** p - 1);
+}
+
+/** Số chữ số đúng theo sai số tương đối: ⌊−log₁₀(|x − I|/|I|)⌋, kẹp trong [0; 16]. */
+export function soChuSoDung(x: number, I: number): number {
+  const e = Math.abs(x - I) / Math.abs(I);
+  if (e === 0) return 16;
+  return Math.max(0, Math.min(16, Math.floor(-Math.log10(e))));
+}
+
+/** ∫₋₁¹ xᵏ dx */
+const momen = (k: number) => (k % 2 === 1 ? 0 : 2 / (k + 1));
+
+/** Trọng số của công thức nội suy với các nút cho trước trên [−1; 1]: giải Σ wᵢxᵢᵏ = ∫₋₁¹ xᵏ, k = 0, …, n − 1. */
+export function trongSoNoiSuy(x: number[]): number[] {
+  const n = x.length;
+  const A = Array.from({ length: n }, (_, k) => [...x.map((t) => t ** k), momen(k)]);
+  for (let c = 0; c < n; c++) {
+    let p = c;
+    for (let r = c + 1; r < n; r++) if (Math.abs(A[r]![c]!) > Math.abs(A[p]![c]!)) p = r;
+    [A[c], A[p]] = [A[p]!, A[c]!];
+    if (Math.abs(A[c]![c]!) < 1e-14) throw new Error('Các nút phải phân biệt');
+    for (let r = 0; r < n; r++) {
+      if (r === c) continue;
+      const m = A[r]![c]! / A[c]![c]!;
+      for (let j = c; j <= n; j++) A[r]![j]! -= m * A[c]![j]!;
+    }
+  }
+  return A.map((h, i) => h[n]! / h[i]!);
+}
+
+/** Độ chính xác đại số: bậc d lớn nhất để công thức Σ wᵢf(xᵢ) đúng cho 1, x, …, xᵈ trên [−1; 1]. */
+export function bacChinhXac(x: number[], w: number[], toiDa = 15): number {
+  for (let k = 0; k <= toiDa; k++) {
+    const q = x.reduce((s, t, i) => s + w[i]! * t ** k, 0);
+    if (Math.abs(q - momen(k)) > 1e-10) return k - 1;
+  }
+  return toiDa;
+}
+
+/** Giá trị tham chiếu cho minh hoạ: Gauss–Legendre 5 điểm trên m đoạn con (mặc định 200). */
+export function tichPhanThamChieu(f: Ham, a: number, b: number, m = 200): number {
+  const h = (b - a) / m;
+  let s = 0;
+  for (let i = 0; i < m; i++) s += gaussLegendre(f, a + i * h, a + (i + 1) * h, 5);
+  return s;
+}

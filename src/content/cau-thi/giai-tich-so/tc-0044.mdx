@@ -1,0 +1,43 @@
+---
+bai: [giai-tich-so/tich-phan-so/cau-phuong-gauss]
+muc: van-dung-cao
+bo_de: bo-009
+thu_tu: 5
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-ck-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+a) Tìm công thức cầu phương dạng
+
+$$
+\int_{-\infty}^{\infty} f(x)\, e^{-x^2} dx = A_0 f(x_0) + A_1 f(x_1)
+$$
+
+đúng với mọi đa thức bậc không quá 3.
+
+b) Dùng kết quả câu a để tính gần đúng $\displaystyle\int_{-\infty}^{\infty} x^6 e^{-x^2} dx$.
+
+Cho biết: đa thức Hermite $H_0 = 1$, $H_1 = 2x$, $H_{n+1} = 2xH_n - 2nH_{n-1}$, trực giao với trọng $e^{-x^2}$ trên $\mathbb R$; $\int_{-\infty}^{\infty} x^m e^{-x^2} dx = \Gamma\left(\frac{m+1}{2}\right)$ với $m$ chẵn; $\Gamma(1/2) = \sqrt\pi$, $\Gamma(3/2) = \frac12\sqrt\pi$, $\Gamma(5/2) = \frac34\sqrt\pi$.
+
+<LoiGiai>
+
+**a) Bước 1: chọn nút.** Hai nút, bốn ẩn ($A_0, A_1, x_0, x_1$), muốn đúng tới bậc $2 \cdot 2 - 1 = 3$: đó là công thức Gauss với trọng $e^{-x^2}$, nút là nghiệm của đa thức trực giao bậc 2 theo trọng này. $H_2 = 2x \cdot 2x - 2 \cdot 1 = 4x^2 - 2$, nghiệm $x_{0,1} = \mp \frac{1}{\sqrt2}$.
+
+**Bước 2: trọng số.** Cho công thức đúng với $1$ và $x$:
+
+- $A_0 + A_1 = \int e^{-x^2} dx = \Gamma(1/2) = \sqrt\pi$
+- $-\frac{A_0}{\sqrt2} + \frac{A_1}{\sqrt2} = \int x e^{-x^2} dx = 0$
+
+nên $A_0 = A_1 = \frac{\sqrt\pi}{2}$:
+
+$$
+\int_{-\infty}^{\infty} f(x)\,e^{-x^2} dx \approx \frac{\sqrt\pi}{2}\left[f\left(-\frac{1}{\sqrt2}\right) + f\left(\frac{1}{\sqrt2}\right)\right] .
+$$
+
+**Bước 3: kiểm tra bậc 2 và 3.** Với $x^2$: công thức cho $\frac{\sqrt\pi}{2}\cdot\left(\frac12 + \frac12\right) = \frac{\sqrt\pi}{2} = \Gamma(3/2)$, đúng. Với $x^3$: hai vế đều bằng 0 (hàm lẻ, nút đối xứng). Với $x^4$: công thức cho $\frac{\sqrt\pi}{4}$ còn tích phân là $\frac34\sqrt\pi$, sai; vậy bậc chính xác đúng bằng 3.
+
+**b)** $\frac{\sqrt\pi}{2}\left[\left(\frac{1}{\sqrt2}\right)^6 \cdot 2\right] = \frac{\sqrt\pi}{8} \approx 0{,}2216$. Giá trị đúng là $\Gamma(7/2) = \frac{15}{8}\sqrt\pi \approx 3{,}3234$: xấp xỉ rất kém, vì $x^6$ có bậc vượt xa 3 và trọng $e^{-x^2}$ có đuôi dài nơi $x^6$ lớn. Muốn đúng cho $x^6$ cần Gauss–Hermite ít nhất 4 nút.
+
+</LoiGiai>

@@ -1,0 +1,47 @@
+---
+bai: [giai-tich-so/tich-phan-so/dao-ham-so]
+muc: van-dung
+bo_de: bo-009
+thu_tu: 3
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-ck-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+Tìm xấp xỉ chính xác nhất cho đạo hàm cấp hai $f''(x)$ dùng các giá trị $f(x - 2h)$, $f(x)$, $f(x + 4h)$. Bậc chính xác của xấp xỉ này là bao nhiêu?
+
+<LoiGiai>
+
+**Bước 1: phương pháp hệ số bất định.** Tìm $A, B, C$ để $f''(x) \approx A f(x - 2h) + B f(x) + C f(x + 4h)$. Khai triển Taylor tại $x$:
+
+- $f(x - 2h) = f - 2h f' + \frac{4h^2}{2} f'' - \frac{8h^3}{6} f''' + O(h^4)$
+- $f(x + 4h) = f + 4h f' + \frac{16h^2}{2} f'' + \frac{64h^3}{6} f''' + O(h^4)$
+
+**Bước 2: lập hệ.** Hệ số của $f$, $f'$, $f''$ trong tổ hợp phải lần lượt là $0, 0, 1$:
+
+$$
+\begin{cases}
+A + B + C = 0, \\
+-2A + 4C = 0, \\
+\frac{h^2}{2}(4A + 16C) = 1 .
+\end{cases}
+$$
+
+Từ phương trình hai $A = 2C$; thay vào phương trình ba: $\frac{h^2}{2}\cdot 24C = 1$, nên $C = \frac{1}{12h^2}$, $A = \frac{1}{6h^2}$, $B = -(A + C) = -\frac{1}{4h^2}$.
+
+**Bước 3: công thức.**
+
+$$
+f''(x) \approx \frac{2f(x - 2h) - 3f(x) + f(x + 4h)}{12h^2} .
+$$
+
+**Bước 4: bậc chính xác.** Số hạng $h^3$ còn lại trong tổ hợp là
+
+$$
+\left(-\frac{8h^3}{6} A + \frac{64h^3}{6} C\right) f'''(x) = \left(-\frac{2h}{9} + \frac{8h}{9}\right) f'''(x) = \frac{2h}{3} f'''(x) \ne 0 ,
+$$
+
+nên sai số là $\frac{2h}{3} f'''(x) + O(h^2)$: xấp xỉ có **bậc 1**. Ba điểm không đối xứng quanh $x$ nên không khử được số hạng $f'''$ (ba ẩn đã dùng hết cho ba điều kiện). Kiểm tra bằng số: $f = e^x$, $x = 0$, $h = 0{,}01$ cho sai số $0{,}00677$, gần $\frac{2h}{3} = 0{,}00667$.
+
+</LoiGiai>
