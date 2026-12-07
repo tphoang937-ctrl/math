@@ -103,7 +103,11 @@ Trong mọi đồ thị vô hướng, số đỉnh có bậc lẻ là một số
 
 <DinhLy tieu_de="tổng bậc của đồ thị có hướng">
 
-Với mọi đồ thị có hướng $G = (V, E)$: $\displaystyle\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^-(v) = |E|$.
+Với mọi đồ thị có hướng $G = (V, E)$:
+
+$$
+\sum_{v \in V} \deg^+(v) = \sum_{v \in V} \deg^-(v) = |E| .
+$$
 
 **Chứng minh.** Mỗi cung có đúng một đỉnh đầu, nên khi cộng bậc ra của mọi đỉnh, mỗi cung được đếm đúng một lần; tương tự mỗi cung có đúng một đỉnh cuối. $\blacksquare$
 
@@ -235,9 +239,11 @@ Cho đồ thị có đỉnh $a, b, c, d$ và các cạnh $e_1 = ab$, $e_2 = ab$,
 **Ma trận kề** (thứ tự $a, b, c, d$): $a_{ab} = 2$ vì có hai cạnh song song, $a_{cc} = 1$ vì có một khuyên.
 
 $$
-A = \begin{pmatrix} 0 & 2 & 0 & 0 \\ 2 & 0 & 1 & 0 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix},
-\qquad
-M = \begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 2 & 1 \\ 0 & 0 & 0 & 0 & 1 \end{pmatrix}.
+A = \begin{pmatrix} 0 & 2 & 0 & 0 \\ 2 & 0 & 1 & 0 \\ 0 & 1 & 1 & 1 \\ 0 & 0 & 1 & 0 \end{pmatrix} ,
+$$
+
+$$
+M = \begin{pmatrix} 1 & 1 & 0 & 0 & 0 \\ 1 & 1 & 1 & 0 & 0 \\ 0 & 0 & 1 & 2 & 1 \\ 0 & 0 & 0 & 0 & 1 \end{pmatrix} .
 $$
 
 **Ma trận liên thuộc** $M$ (cột $e_1, \dots, e_5$): cột $e_4$ có số $2$ ở hàng $c$ vì khuyên chạm $c$ hai lần. Mỗi cột có tổng $2$.
