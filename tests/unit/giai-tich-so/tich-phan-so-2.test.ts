@@ -14,6 +14,7 @@ import {
   trongSoNoiSuy,
   bacChinhXac,
   nutGauss,
+  tichPhanThamChieu,
 } from '../../../src/components/tuong-tac/giai-tich-so/lib/tich-phan-so';
 
 describe('làm tròn t chữ số có nghĩa', () => {
@@ -102,5 +103,12 @@ describe('trọng số nội suy và độ chính xác đại số trên [−1; 
       const w2 = trongSoNoiSuy(x);
       w2.forEach((v, i) => expect(v).toBeCloseTo(w[i]!, 12));
     }
+  });
+});
+
+describe('tích phân tham chiếu', () => {
+  it('∫₀¹ eˣ và ∫₀^π sin x đúng tới 13 chữ số', () => {
+    expect(tichPhanThamChieu(Math.exp, 0, 1)).toBeCloseTo(Math.E - 1, 13);
+    expect(tichPhanThamChieu(Math.sin, 0, Math.PI)).toBeCloseTo(2, 13);
   });
 });
