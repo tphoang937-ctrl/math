@@ -1,0 +1,36 @@
+---
+bai: [giai-tich-ham/khong-gian-dinh-chuan/khong-gian-dinh-chuan]
+muc: thong-hieu
+bo_de: bo-005
+thu_tu: 1
+diem: 2
+nguon_noi_bo: giai-tich-ham-de-ca-2
+---
+
+Cho $C[a, b]$ là không gian các hàm thực liên tục trên $[a, b]$, giả sử
+
+$$
+M = \big\{x \in C[a, b] : x(t) > x_0(t),\ \forall t \in [a, b]\big\}.
+$$
+
+Chứng minh rằng $M$ là tập mở.
+
+<LoiGiai>
+
+Trên $C[a, b]$ dùng chuẩn $\|x\| = \max_{t \in [a,b]}|x(t)|$ (metric $d(x, y) = \|x - y\|$). Đề không ghi rõ, nhưng cần hiểu $x_0 \in C[a, b]$: điều này được dùng ở Bước 1, và không có nó thì kết luận có thể sai (xem nhận xét cuối).
+
+**Bước 1 (chọn bán kính).** Lấy $x \in M$. Hàm $g = x - x_0$ liên tục trên đoạn đóng $[a, b]$ nên đạt giá trị nhỏ nhất tại một điểm $t_1$; đặt $r = g(t_1) = \min_{[a,b]}(x - x_0)$. Vì $x \in M$, $r = x(t_1) - x_0(t_1) > 0$.
+
+**Bước 2 (hình cầu nằm trong $M$).** Lấy $y \in C[a, b]$ với $\|y - x\| < r$. Với mọi $t \in [a, b]$:
+
+$$
+y(t) - x_0(t) = \big(x(t) - x_0(t)\big) + \big(y(t) - x(t)\big) \ge r - \|y - x\| > 0 .
+$$
+
+Vậy $y(t) > x_0(t)$ với mọi $t$, tức $y \in M$.
+
+**Kết luận.** Mỗi $x \in M$ có hình cầu $B(x, r) \subset M$, nên $M$ là tập mở.
+
+**Nhận xét.** Chỗ mấu chốt là $\min(x - x_0) > 0$, không chỉ $x(t) - x_0(t) > 0$ từng điểm: nếu $x_0$ không liên tục, hiệu có thể dương tại mọi điểm mà inf bằng 0. Chẳng hạn trên $[0, 1]$ với $x_0(0) = -1$, $x_0(t) = -t$ khi $t > 0$, hàm $x \equiv 0$ thuộc $M$, nhưng với mọi $\varepsilon \in (0, 1)$ hàm $x - \varepsilon$ cách $x$ đúng $\varepsilon$ mà không thuộc $M$ (tại $t = \frac\varepsilon2$: $-\varepsilon < -\frac\varepsilon2$). Khi $x_0$ là hằng $-2$ ta được câu Thực chiến về tập $\{x : \min x > -2\}$.
+
+</LoiGiai>

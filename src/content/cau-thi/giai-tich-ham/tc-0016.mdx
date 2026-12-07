@@ -1,0 +1,40 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung
+bo_de: bo-004
+thu_tu: 2
+diem: 3
+nguon_noi_bo: giai-tich-ham-de-ca-6
+---
+
+Cho $X = C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục trên $[0, 1]$ với chuẩn $\|\cdot\|_X : X \to \mathbb{R}$ được xác định bởi $\|x\|_X = \max_{t \in [0,1]}|x(t)|$, với $x \in X$. Giả sử $L(X)$ là không gian định chuẩn gồm các ánh xạ tuyến tính liên tục từ $X$ vào $X$ với chuẩn $\|\cdot\| : L(X) \to \mathbb{R}$ được xác định bởi
+
+$$
+\|T\| = \sup_{x \ne 0}\frac{\|Tx\|_X}{\|x\|_X},
+$$
+
+với $T \in L(X)$. Xét toán tử $A : X \to X$ xác định bởi $Ax(t) = 3x(t) - 4tx(t)$, $t \in [0, 1]$.
+
+Chứng minh rằng:
+
+a) $A$ là một ánh xạ tuyến tính liên tục trên $X$.
+
+b) Tính $\|A\|$.
+
+<LoiGiai>
+
+Đặt $\varphi(t) = 3 - 4t$; khi đó $Ax(t) = \varphi(t)x(t)$ (toán tử nhân).
+
+**a) Bước 1 ($A$ đi vào $X$).** $\varphi$ và $x$ liên tục trên $[0, 1]$ nên tích $Ax = \varphi x$ liên tục, tức $Ax \in X$.
+
+**Bước 2 (tuyến tính).** Với $x, y \in X$ và $\alpha, \beta \in \mathbb{R}$: $A(\alpha x + \beta y)(t) = \varphi(t)\big(\alpha x(t) + \beta y(t)\big) = \alpha Ax(t) + \beta Ay(t)$ với mọi $t$.
+
+**Bước 3 (bị chặn).** $\varphi$ là hàm bậc nhất, giảm từ $\varphi(0) = 3$ xuống $\varphi(1) = -1$, nên $\max_{[0,1]}|\varphi| = \max(|3|, |-1|) = 3$ (giá trị tuyệt đối của hàm bậc nhất đạt max ở một đầu mút). Với mọi $t$: $|Ax(t)| = |\varphi(t)|\,|x(t)| \le 3\|x\|_X$, nên $\|Ax\|_X \le 3\|x\|_X$. Toán tử tuyến tính bị chặn thì liên tục.
+
+**b) Bước 4.** Từ Bước 3, $\|A\| \le 3$.
+
+**Bước 5 (đạt).** Với $x_0 \equiv 1$: $\|x_0\|_X = 1$ và $\|Ax_0\|_X = \max_{[0,1]}|3 - 4t| = 3$ (tại $t = 0$). Vậy $\|A\| \ge 3$.
+
+**Kết luận.** $\|A\| = 3$. Ở đây max của $|\varphi|$ đạt tại đầu $t = 0$, nơi $\varphi$ dương; ở câu tương tự với $\varphi(t) = 2 - 5t$ thì max đạt tại $t = 1$, nơi $\varphi$ âm. Luôn so sánh trị tuyệt đối ở cả hai đầu.
+
+</LoiGiai>

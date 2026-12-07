@@ -1,0 +1,39 @@
+---
+bai: [giai-tich-ham/toan-tu/toan-tu-bi-chan]
+muc: van-dung
+bo_de: bo-006
+thu_tu: 3
+nguon_noi_bo: giai-tich-ham-de-bang
+---
+
+Cho $X = C[0, 1]$ là không gian định chuẩn gồm các hàm thực liên tục trên $[0, 1]$ với chuẩn $\|\cdot\|_X : X \to \mathbb{R}$ được xác định bởi $\|x\|_X = \max_{t \in [0,1]}|x(t)|$, với $x \in X$. Giả sử $L(X)$ là không gian định chuẩn gồm các ánh xạ tuyến tính liên tục từ $X$ vào $X$ với chuẩn $\|\cdot\| : L(X) \to \mathbb{R}$ được xác định bởi
+
+$$
+\|T\| = \sup_{x \ne 0}\frac{\|Tx\|_X}{\|x\|_X},
+$$
+
+với $T \in L(X)$. Xét toán tử $A : X \to X$ xác định bởi $Ax(t) = 4x(t) - 10tx(t)$, $t \in [0, 1]$.
+
+Chứng minh rằng:
+
+a) $A$ là một ánh xạ tuyến tính liên tục trên $X$.
+
+b) Tính $\|A\|$.
+
+<LoiGiai>
+
+Đặt $\varphi(t) = 4 - 10t$; khi đó $Ax(t) = \varphi(t)x(t)$.
+
+**a) Bước 1 ($A$ đi vào $X$).** $\varphi$ và $x$ liên tục nên $Ax = \varphi x$ liên tục trên $[0, 1]$.
+
+**Bước 2 (tuyến tính).** $A(\alpha x + \beta y)(t) = \varphi(t)\big(\alpha x(t) + \beta y(t)\big) = \alpha Ax(t) + \beta Ay(t)$ với mọi $t$.
+
+**Bước 3 (bị chặn).** $\varphi$ bậc nhất, giảm từ $\varphi(0) = 4$ xuống $\varphi(1) = -6$, nên $\max_{[0,1]}|\varphi| = \max(4, 6) = 6$. Với mọi $t$: $|Ax(t)| \le |\varphi(t)|\,|x(t)| \le 6\|x\|_X$, nên $\|Ax\|_X \le 6\|x\|_X$: $A$ bị chặn, do đó liên tục.
+
+**b) Bước 4.** Từ Bước 3, $\|A\| \le 6$.
+
+**Bước 5 (đạt).** Với $x_0 \equiv 1$: $\|x_0\|_X = 1$, $Ax_0(t) = 4 - 10t$ và $\|Ax_0\|_X = |4 - 10 \cdot 1| = 6$. Vậy $\|A\| \ge 6$.
+
+**Kết luận.** $\|A\| = 6$. Lấy $\max(4 - 10t) = 4$ là sai: chuẩn sup dùng trị tuyệt đối, và giá trị âm $-6$ tại $t = 1$ mới lớn nhất về độ lớn.
+
+</LoiGiai>
