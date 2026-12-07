@@ -9,8 +9,13 @@ import { test, expect, type Page } from '@playwright/test';
 
 const BAI_HAI = 'bai/e2e-mau/chuong-mau/bai-hai-minh-hoa/';
 
-/** Cuộn tới từng island (client:visible) và chờ Astro hydrate xong (bỏ thuộc tính ssr). */
+/**
+ * Mở mọi mục chia tab ("Hiện tất cả": island trong ô tab ẩn không bao giờ thấy được), cuộn tới từng
+ * island (client:visible) và chờ Astro hydrate xong (bỏ thuộc tính ssr).
+ */
 async function hydrateHet(page: Page) {
+  const tatCa = page.locator('[data-hien-tat-ca]');
+  for (let i = 0; i < (await tatCa.count()); i++) await tatCa.nth(i).click();
   const islands = page.locator('astro-island');
   const n = await islands.count();
   for (let i = 0; i < n; i++) await islands.nth(i).scrollIntoViewIfNeeded();
