@@ -1,0 +1,500 @@
+---
+mo_ta: Sai phân tiến, lùi, trung tâm và sai phân cấp hai; sai số cắt cụt chứng minh bằng Taylor; đạo hàm từ đa thức nội suy (bảng số, mốc không đều); sai số làm tròn và bước h tối ưu.
+thoi_luong: 90
+nguon:
+  - tai_lieu: giai-tich-so-levy
+    vi_tri: "Chương 5 Numerical Differentiation, mục 5.1–5.3"
+  - tai_lieu: giai-tich-so-burden-faires
+    vi_tri: "Chương 4, §4.1 Numerical Differentiation"
+  - tai_lieu: giai-tich-so-chasnov
+    vi_tri: "Phần Differentiation, bài Finite difference formulas"
+cap_nhat: 2026-12-08
+---
+
+import SaiSoDaoHamSo from '../../../../components/tuong-tac/giai-tich-so/SaiSoDaoHamSo.tsx';
+
+## Trực giác
+
+Đạo hàm là giới hạn của tỷ sai phân $\frac{f(x + h) - f(x)}{h}$ khi $h \to 0$. Máy tính không lấy được giới
+hạn, nên ta dừng ở một $h$ cụ thể và chấp nhận một sai số. Câu hỏi của bài này: **chọn $h$ thế nào**, và
+**dùng những giá trị nào của $f$** để sai số nhỏ nhất.
+
+Có hai lực kéo ngược chiều nhau:
+
+- **Sai số cắt cụt**: tỷ sai phân chỉ là đạo hàm khi $h \to 0$. Bỏ qua phần còn lại của khai triển Taylor
+  gây sai số tỷ lệ với $h$ (hoặc $h^2$). Muốn nó nhỏ thì $h$ phải nhỏ.
+- **Sai số làm tròn**: $f(x + h)$ và $f(x)$ chỉ có khoảng 16 chữ số đúng. Khi $h$ rất nhỏ, hai số này gần
+  bằng nhau, phép trừ làm mất gần hết chữ số có nghĩa (xem bài
+  <LienKetBai id="giai-tich-so/sai-so/dau-phay-dong" />), rồi còn bị chia cho $h$ nhỏ. Sai số này tỷ lệ với $1/h$.
+
+Tổng hai phần có dạng chữ V theo $h$: có một bước $h$ **tối ưu**, không phải càng nhỏ càng tốt.
+
+Cách thứ hai để giảm sai số là **lấy điểm khéo hơn**: sai phân trung tâm $\frac{f(x + h) - f(x - h)}{2h}$ đối
+xứng quanh $x$ nên các số hạng bậc chẵn của Taylor triệt tiêu, sai số chỉ còn cỡ $h^2$.
+
+Trong học máy, đây chính là **kiểm tra gradient** (gradient checking): khi tự viết lan truyền ngược, người ta
+so gradient tính được với sai phân trung tâm theo từng tham số, với $h$ cỡ $10^{-5}$ đến $10^{-6}$ — đúng vùng
+$h$ tối ưu của sai phân trung tâm mà bài này sẽ tính ra. Vì sai phân tốn hai lần tính hàm cho mỗi tham số
+và chỉ chính xác cỡ $10^{-10}$, các thư viện học máy dùng vi phân tự động (autodiff) để huấn luyện, còn sai
+phân chỉ để kiểm tra.
+
+## Minh hoạ tương tác
+
+Đồ thị là $\log_{10}$ sai số theo $\log_{10} h$ của sai phân tiến (chấm đặc) và trung tâm (chấm rỗng). Chọn ví
+dụ hoặc tự gõ hàm, kéo $h$ và số chữ số $t$ của máy.
+
+- Bên phải (h lớn): các chấm nằm trên đường thẳng dốc 1 (tiến) và dốc 2 (trung tâm). Giảm $h$ 10 lần thì
+  sai số giảm 10 lần và 100 lần.
+- Bên trái (h nhỏ): sai số tăng trở lại theo dốc $-1$, lởm chởm vì làm tròn là ngẫu nhiên.
+- Kéo $t$ từ 16 xuống 8: đáy chữ V dịch sang phải và nâng lên. So $h$ tốt nhất trên lưới với $h^*$ lý thuyết ở
+  dòng cuối.
+
+<SaiSoDaoHamSo client:visible preset="exp" mu_h={-2} chu_so={16} />
+
+## Định nghĩa
+
+Trong cả bài, $f$ đủ trơn trên một khoảng chứa các điểm được dùng, $h > 0$ là **bước**.
+
+### Sai phân tiến, lùi, trung tâm
+
+<DinhNghia tieu_de="ba sai phân cấp một">
+
+- Sai phân tiến: $D_+ f(x) = \dfrac{f(x + h) - f(x)}{h}$
+- Sai phân lùi: $D_- f(x) = \dfrac{f(x) - f(x - h)}{h}$
+- Sai phân trung tâm: $D_0 f(x) = \dfrac{f(x + h) - f(x - h)}{2h}$
+
+Một xấp xỉ $D(h)$ của $f'(x)$ có **bậc $p$** nếu $|f'(x) - D(h)| \le C h^p$ với mọi $h$ đủ nhỏ, $C$ không phụ
+thuộc $h$.
+
+</DinhNghia>
+
+<DinhLy tieu_de="sai số cắt cụt của sai phân cấp một">
+
+1. Nếu $f \in C^2$ thì có $\xi$ nằm giữa $x$ và $x + h$ sao cho $f'(x) - D_+ f(x) = -\frac{h}{2} f''(\xi)$. Tương tự $f'(x) - D_- f(x) = \frac{h}{2} f''(\eta)$. Hai sai phân này có bậc 1.
+2. Nếu $f \in C^3$ thì có $\xi \in (x - h; x + h)$ sao cho $f'(x) - D_0 f(x) = -\frac{h^2}{6} f'''(\xi)$. Sai phân trung tâm có bậc 2.
+
+</DinhLy>
+
+**Chứng minh.** *(1)* Khai triển Taylor với phần dư Lagrange:
+$f(x + h) = f(x) + h f'(x) + \frac{h^2}{2} f''(\xi)$. Chuyển vế và chia cho $h$:
+
+$$
+D_+ f(x) = f'(x) + \frac{h}{2} f''(\xi) .
+$$
+
+Sai phân lùi làm tương tự với $f(x - h)$.
+
+*(2)* Khai triển tới bậc ba ở hai phía:
+
+$$
+f(x \pm h) = f(x) \pm h f'(x) + \frac{h^2}{2} f''(x) \pm \frac{h^3}{6} f'''(\xi_\pm) .
+$$
+
+Trừ hai đẳng thức: các số hạng $f(x)$ và $f''(x)$ triệt tiêu (nhờ đối xứng), còn
+
+$$
+f(x + h) - f(x - h) = 2h f'(x) + \frac{h^3}{6}\big[f'''(\xi_+) + f'''(\xi_-)\big] .
+$$
+
+Số $\frac12[f'''(\xi_+) + f'''(\xi_-)]$ nằm giữa hai giá trị của hàm liên tục $f'''$, nên theo định lý giá
+trị trung gian nó bằng $f'''(\xi)$ với $\xi$ nằm giữa $\xi_-$ và $\xi_+$. Chia cho $2h$ được
+$D_0 f(x) = f'(x) + \frac{h^2}{6} f'''(\xi)$. $\blacksquare$
+
+### Sai phân cấp hai
+
+<DinhLy tieu_de="sai phân trung tâm cấp hai">
+
+Nếu $f \in C^4$ thì
+
+$$
+\frac{f(x + h) - 2f(x) + f(x - h)}{h^2} = f''(x) + \frac{h^2}{12} f^{(4)}(\xi), \quad \xi \in (x - h; x + h) .
+$$
+
+Công thức có bậc 2.
+
+</DinhLy>
+
+**Chứng minh.** Khai triển tới bậc bốn: $f(x \pm h) = f \pm h f' + \frac{h^2}{2} f'' \pm \frac{h^3}{6} f''' + \frac{h^4}{24} f^{(4)}(\xi_\pm)$.
+**Cộng** hai đẳng thức: các số hạng bậc lẻ triệt tiêu,
+
+$$
+f(x + h) + f(x - h) = 2f(x) + h^2 f''(x) + \frac{h^4}{24}\big[f^{(4)}(\xi_+) + f^{(4)}(\xi_-)\big] .
+$$
+
+Dùng định lý giá trị trung gian như trên rồi chia cho $h^2$. $\blacksquare$
+
+### Đạo hàm từ đa thức nội suy
+
+Khi $f$ chỉ cho bằng **bảng số**, ta lấy đạo hàm của đa thức nội suy qua vài mốc gần điểm cần tính (bài
+<LienKetBai id="giai-tich-so/noi-suy/noi-suy-newton" />). Với ba mốc $x_0, x_1, x_2$ và đa thức Newton
+
+$$
+P_2(x) = f(x_0) + f[x_0, x_1](x - x_0) + f[x_0, x_1, x_2](x - x_0)(x - x_1) ,
+$$
+
+ta có $P_2'(x) = f[x_0, x_1] + f[x_0, x_1, x_2](2x - x_0 - x_1)$ và $P_2''(x) = 2 f[x_0, x_1, x_2]$. Các mốc
+**không cần cách đều**.
+
+<TinhChat tieu_de="sai số đạo hàm tại một mốc">
+
+Nếu $P_n$ nội suy $f \in C^{n+1}$ tại $x_0, \dots, x_n$ thì tại mỗi mốc $x_i$ có $\xi$ trong khoảng chứa các mốc với
+
+$$
+f'(x_i) - P_n'(x_i) = \frac{f^{(n+1)}(\xi)}{(n+1)!}\prod_{j \ne i}(x_i - x_j) .
+$$
+
+</TinhChat>
+
+**Chứng minh.** Theo công thức sai số nội suy, $f(x) - P_n(x) = \frac{f^{(n+1)}(\xi_x)}{(n+1)!}\,\omega(x)$ với
+$\omega(x) = \prod_j (x - x_j)$. Viết $f(x) - P_n(x) = g(x)\,\omega(x)$; hàm $g$ khả vi (với $f$ đủ trơn). Đạo
+hàm tại $x_i$: $f'(x_i) - P_n'(x_i) = g'(x_i)\,\omega(x_i) + g(x_i)\,\omega'(x_i) = g(x_i)\,\omega'(x_i)$ vì
+$\omega(x_i) = 0$. Mà $\omega'(x_i) = \prod_{j \ne i}(x_i - x_j)$ và $g(x_i) = \frac{f^{(n+1)}(\xi)}{(n+1)!}$
+(giới hạn của $g$ tại $x_i$, theo định lý giá trị trung bình cho tỷ sai phân). $\blacksquare$
+
+Áp dụng cho ba mốc cách đều $x_0, x_0 + h, x_0 + 2h$, đạo hàm tại mốc đầu và mốc cuối của bảng:
+
+<CongThuc tieu_de="các công thức sai phân cần nhớ">
+
+- Tiến hai điểm, bậc 1: $f'(x) \approx \dfrac{f(x + h) - f(x)}{h}$, sai số $-\frac{h}{2} f''(\xi)$
+- Trung tâm, bậc 2: $f'(x) \approx \dfrac{f(x + h) - f(x - h)}{2h}$, sai số $-\frac{h^2}{6} f'''(\xi)$
+- Tiến ba điểm (mút trái của bảng), bậc 2: $f'(x) \approx \dfrac{-3f(x) + 4f(x + h) - f(x + 2h)}{2h}$, sai số $\frac{h^2}{3} f'''(\xi)$
+- Lùi ba điểm (mút phải của bảng), bậc 2: $f'(x) \approx \dfrac{3f(x) - 4f(x - h) + f(x - 2h)}{2h}$, sai số $\frac{h^2}{3} f'''(\xi)$
+- Cấp hai trung tâm, bậc 2: $f''(x) \approx \dfrac{f(x + h) - 2f(x) + f(x - h)}{h^2}$, sai số $-\frac{h^2}{12} f^{(4)}(\xi)$
+
+</CongThuc>
+
+(Sai số ở đây là $f' - $ xấp xỉ. Với công thức tiến ba điểm: $n = 2$, $i = 0$, tích là $(-h)(-2h) = 2h^2$, chia
+$3! = 6$ được $\frac{h^2}{3}$.)
+
+**Phương pháp hệ số bất định.** Muốn xấp xỉ $f^{(k)}(x)$ bằng $\sum A_i f(x + c_i h)$, khai triển Taylor từng
+$f(x + c_i h)$ tại $x$ và đòi hệ số của $f, f', \dots$ bằng $0, \dots, 1, \dots, 0$: được hệ tuyến tính cho
+các $A_i$. Số hạng đầu tiên không triệt tiêu cho bậc chính xác. Đây là cách giải các câu Thực chiến của bài.
+
+### Sai số làm tròn và bước tối ưu
+
+Giả sử máy cho $\tilde f(x) = f(x) + e(x)$ với $|e(x)| \le \varepsilon$ (máy $t$ chữ số và $|f| < 10$ thì
+$\varepsilon \approx 0{,}5 \cdot 10^{1 - t}$; số thực kép: $\varepsilon \approx 10^{-16}|f|$).
+
+<DinhLy tieu_de="sai số toàn phần và bước h tối ưu">
+
+Với $M_2 \ge |f''|$, $M_3 \ge |f'''|$ gần $x$:
+
+$$
+\left|f'(x) - \frac{\tilde f(x + h) - \tilde f(x)}{h}\right| \le \frac{M_2 h}{2} + \frac{2\varepsilon}{h} ,
+$$
+
+vế phải nhỏ nhất tại $h^* = 2\sqrt{\varepsilon / M_2}$, giá trị nhỏ nhất $2\sqrt{\varepsilon M_2}$. Với sai phân trung tâm:
+
+$$
+\left|f'(x) - \frac{\tilde f(x + h) - \tilde f(x - h)}{2h}\right| \le \frac{M_3 h^2}{6} + \frac{\varepsilon}{h} ,
+$$
+
+nhỏ nhất tại $h^* = \sqrt[3]{3\varepsilon / M_3}$.
+
+</DinhLy>
+
+**Chứng minh.** Sai số $= [f' - D_+ f] - \frac{e(x + h) - e(x)}{h}$; phần đầu bị chặn bởi $\frac{M_2 h}{2}$
+(định lý trên), phần sau bởi $\frac{2\varepsilon}{h}$. Hàm $g(h) = \frac{M_2 h}{2} + \frac{2\varepsilon}{h}$ có
+$g'(h) = \frac{M_2}{2} - \frac{2\varepsilon}{h^2} = 0 \iff h = 2\sqrt{\varepsilon / M_2}$, và $g'' > 0$. Thay vào
+được $g(h^*) = 2\sqrt{\varepsilon M_2}$. Trung tâm làm tương tự với $g(h) = \frac{M_3 h^2}{6} + \frac{\varepsilon}{h}$,
+$g'(h) = \frac{M_3 h}{3} - \frac{\varepsilon}{h^2}$. $\blacksquare$
+
+Với số thực kép và $f, f'', f'''$ cỡ 1: sai phân tiến tốt nhất ở $h \approx 10^{-8}$, chính xác khoảng 8 chữ
+số; sai phân trung tâm tốt nhất ở $h \approx 10^{-5}$, chính xác khoảng 10–11 chữ số. Công thức bậc cao hơn
+cho phép dùng $h$ lớn hơn, nên ít bị làm tròn hơn.
+
+## Ví dụ
+
+<ViDu tieu_de="ba sai phân cho ln x">
+
+Tính gần đúng đạo hàm của $f(x) = \ln x$ tại $x = 2$ với $h = 0{,}1$ bằng ba sai phân, so với $f'(2) = 0{,}5$
+và với đánh giá lý thuyết.
+
+**Lời giải.** $\ln 2{,}1 = 0{,}741937$, $\ln 2 = 0{,}693147$, $\ln 1{,}9 = 0{,}641854$.
+
+- Tiến: $(0{,}741937 - 0{,}693147)/0{,}1 = 0{,}487902$, sai số $0{,}0121$.
+- Lùi: $(0{,}693147 - 0{,}641854)/0{,}1 = 0{,}512933$, sai số $0{,}0129$.
+- Trung tâm: $(0{,}741937 - 0{,}641854)/0{,}2 = 0{,}500417$, sai số $0{,}00042$.
+
+Lý thuyết: $f'' = -1/x^2$, $|f''(2)| = 0{,}25$, nên sai số tiến/lùi xấp xỉ $\frac h2 \cdot 0{,}25 = 0{,}0125$.
+$f''' = 2/x^3$, $f'''(2) = 0{,}25$, sai số trung tâm xấp xỉ $\frac{h^2}{6}\cdot 0{,}25 = 0{,}00042$. Khớp cả ba.
+Sai số tiến và lùi trái dấu, gần bằng nhau: trung bình cộng của chúng chính là sai phân trung tâm.
+
+</ViDu>
+
+<ViDu tieu_de="vận tốc và gia tốc từ bảng đo">
+
+Vị trí $s$ (m) của một vật đo theo thời gian $t$ (s):
+
+| $t$ | 0 | 0,5 | 1 | 1,5 | 2 |
+|---|---|---|---|---|---|
+| $s$ | 0 | 6,6360 | 11,8041 | 15,8290 | 18,9636 |
+
+Ước lượng vận tốc tại $t = 1$, $t = 0$, $t = 2$ và gia tốc tại $t = 1$.
+
+**Lời giải.** $h = 0{,}5$.
+
+- $v(1)$, trung tâm: $\frac{15{,}8290 - 6{,}6360}{1} = 9{,}193$ m/s.
+- $v(0)$ là mút trái, không có điểm $t = -0{,}5$: dùng tiến ba điểm $\frac{-3 \cdot 0 + 4 \cdot 6{,}6360 - 11{,}8041}{1} = 14{,}740$ m/s.
+  (Tiến hai điểm chỉ cho $13{,}272$.)
+- $v(2)$ là mút phải: lùi ba điểm $\frac{3 \cdot 18{,}9636 - 4 \cdot 15{,}8290 + 11{,}8041}{1} = 5{,}379$ m/s.
+- $a(1)$: cấp hai $\frac{15{,}8290 - 2 \cdot 11{,}8041 + 6{,}6360}{0{,}25} = -4{,}573$ m/s².
+
+Bảng được lấy từ $s(t) = 30(1 - e^{-t/2})$, nên giá trị đúng là $v(1) = 9{,}098$, $v(0) = 15$, $v(2) = 5{,}518$,
+$a(1) = -4{,}549$. Các công thức bậc 2 sai vài phần trăm vì $h = 0{,}5$ khá lớn; công thức tiến hai điểm ở
+$t = 0$ sai tới 11%.
+
+</ViDu>
+
+<ViDu tieu_de="bước h tối ưu trên máy 8 chữ số">
+
+Một máy tính lưu số với 8 chữ số có nghĩa. Tính $f'(1)$ với $f(x) = e^x$ bằng sai phân tiến. Nên chọn $h$ bao
+nhiêu?
+
+**Lời giải.** Các giá trị $e^x$ gần $x = 1$ nằm trong $[1; 10)$, chữ số thứ 8 ở hàng $10^{-7}$, nên
+$\varepsilon = 0{,}5 \cdot 10^{-7}$. $M_2 \approx e$. Bước tối ưu:
+
+$$
+h^* = 2\sqrt{\frac{0{,}5 \cdot 10^{-7}}{2{,}718}} \approx 2{,}7 \cdot 10^{-4} ,
+$$
+
+sai số tốt nhất không quá $2\sqrt{\varepsilon M_2} \approx 7{,}4 \cdot 10^{-4}$. Thử (giá trị $e^{1 + h}$, $e$ làm tròn 8
+chữ số rồi mới trừ):
+
+| $h$ | $10^{-1}$ | $10^{-2}$ | $10^{-3}$ | $3 \cdot 10^{-4}$ | $10^{-4}$ | $10^{-5}$ | $10^{-6}$ |
+|---|---|---|---|---|---|---|---|
+| sai số | 0,14 | 0,014 | 0,0014 | 0,00038 | 0,00072 | 0,0017 | 0,018 |
+
+Sai số nhỏ nhất ở $h \approx 3 \cdot 10^{-4}$, đúng như lý thuyết; giảm $h$ tiếp thì kết quả **tệ đi**. Với
+sai phân trung tâm, $h^* = \sqrt[3]{3\varepsilon / e} \approx 3{,}8 \cdot 10^{-3}$ và sai số chỉ còn cỡ $2 \cdot 10^{-5}$.
+
+</ViDu>
+
+<ViDu tieu_de="mốc không cách đều">
+
+Bảng $f(x) = 1/x$ tại $x = 1;\ 1{,}2;\ 1{,}5$ cho $1;\ 0{,}833333;\ 0{,}666667$. Ước lượng $f'(1{,}2)$ và $f''$ trên
+đoạn.
+
+**Lời giải.** Tỷ sai phân: $f[x_0, x_1] = \frac{0{,}833333 - 1}{0{,}2} = -0{,}833333$,
+$f[x_1, x_2] = \frac{0{,}666667 - 0{,}833333}{0{,}3} = -0{,}555556$,
+$f[x_0, x_1, x_2] = \frac{-0{,}555556 + 0{,}833333}{0{,}5} = 0{,}555556$.
+
+- $f'(1{,}2) \approx P_2'(1{,}2) = -0{,}833333 + 0{,}555556\,(2{,}4 - 1 - 1{,}2) = -0{,}722222$ (đúng: $-1/1{,}44 = -0{,}694444$).
+- $f'' \approx 2 f[x_0, x_1, x_2] = 1{,}111111$. Ở đây $f[x_0, x_1, x_2] = \frac{f''(\xi)}{2}$ đúng với một $\xi \in (1; 1{,}5)$:
+  $f'' = 2/x^3 = 1{,}111111$ khi $\xi = 1{,}8^{1/3} \approx 1{,}216$.
+
+Kiểm theo tính chất sai số: $f' - P_2'$ tại $x_1$ bằng $\frac{f'''(\xi)}{6}(x_1 - x_0)(x_1 - x_2) = \frac{f'''(\xi)}{6}\cdot(-0{,}06)$;
+với $f''' = -6/x^4$ cỡ $-2$ đến $-6$, sai số cỡ $0{,}01$ đến $0{,}06$, khớp với $0{,}028$.
+
+</ViDu>
+
+## Bài tập
+
+<BaiTap id="bt-1" muc="nhan-biet">
+
+Tính sai phân tiến của $f(x) = x^3$ tại $x = 1$ với $h = 0{,}1$.
+
+<DapSo gia_tri="3,31" sai_so="0.0001" />
+
+<LoiGiai>
+
+**Bước 1.** $f(1{,}1) = 1{,}331$, $f(1) = 1$.
+
+**Bước 2.** $D_+ f(1) = \frac{1{,}331 - 1}{0{,}1} = 3{,}31$. Đúng là $f'(1) = 3$; sai số $0{,}31$, khớp với
+$\frac{h}{2}f''(\xi) = 0{,}05 \cdot 6\xi$ với $\xi \approx 1{,}03$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-2" muc="nhan-biet">
+
+Với $f(x) = x^3$, $x = 1$, $h = 0{,}1$, tính sai phân trung tâm. Sai số so với $f'(1) = 3$ bằng bao nhiêu và vì
+sao đúng bằng $h^2$?
+
+<DapSo gia_tri="3,01" sai_so="0.0001" />
+
+<LoiGiai>
+
+**Bước 1.** $f(0{,}9) = 0{,}729$, nên $D_0 f(1) = \frac{1{,}331 - 0{,}729}{0{,}2} = 3{,}01$.
+
+**Bước 2.** Sai số $= \frac{h^2}{6} f'''(\xi)$, mà $f''' \equiv 6$ là hằng, nên sai số đúng bằng $h^2 = 0{,}01$.
+Kiểm trực tiếp: $\frac{(1 + h)^3 - (1 - h)^3}{2h} = \frac{6h + 2h^3}{2h} = 3 + h^2$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-3" muc="thong-hieu">
+
+Cho $e^{0{,}9} = 2{,}459603$, $e^1 = 2{,}718282$, $e^{1{,}1} = 3{,}004166$. Tính gần đúng $f''(1)$ với $f = e^x$
+bằng sai phân cấp hai, và ước lượng sai số theo lý thuyết.
+
+<DapSo gia_tri="2,7205" sai_so="0.0003" />
+
+<LoiGiai>
+
+**Bước 1.** $\frac{3{,}004166 - 2 \cdot 2{,}718282 + 2{,}459603}{0{,}01} = \frac{0{,}027205}{0{,}01} = 2{,}7205$.
+
+**Bước 2.** Sai số lý thuyết $\frac{h^2}{12} f^{(4)}(\xi) \approx \frac{0{,}01}{12}\cdot 2{,}718 = 0{,}0023$; thật vậy
+$2{,}7205 - 2{,}7183 = 0{,}0022$.
+
+**Lưu ý.** Ở đây mỗi giá trị chỉ có 6 chữ số thập phân, sai số làm tròn tới $\frac{4 \cdot 0{,}5 \cdot 10^{-6}}{0{,}01} = 2 \cdot 10^{-4}$;
+lấy $h$ nhỏ hơn với cùng độ chính xác bảng sẽ không giúp gì.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-4" muc="thong-hieu">
+
+Một công thức đạo hàm số cho sai số $4{,}0 \cdot 10^{-3}$ với $h = 0{,}1$; $1{,}0 \cdot 10^{-3}$ với $h = 0{,}05$;
+$2{,}5 \cdot 10^{-4}$ với $h = 0{,}025$. Công thức có bậc mấy?
+
+<TracNghiem lua_chon={["Bậc 1", "Bậc 2", "Bậc 3", "Bậc 4"]} dung={1} />
+
+<LoiGiai>
+
+**Bước 1.** Nếu sai số $\approx C h^p$ thì chia đôi $h$ làm sai số giảm $2^p$ lần.
+
+**Bước 2.** Ở đây $4{,}0 / 1{,}0 = 4$ và $1{,}0 / 0{,}25 = 4$, nên $2^p = 4$, $p = \log_2 4 = 2$. Công thức bậc 2
+(chẳng hạn sai phân trung tâm).
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-5" muc="van-dung">
+
+Lượng nước (nghìn m³) trong một hồ chứa đo mỗi 2 giờ:
+
+| $t$ (giờ) | 0 | 2 | 4 | 6 |
+|---|---|---|---|---|
+| $V$ | 120,0 | 126,4 | 131,2 | 134,4 |
+
+Ước lượng tốc độ thay đổi $V'(0)$ bằng công thức bậc 2 thích hợp (đơn vị nghìn m³/giờ).
+
+<DapSo gia_tri="3,6" sai_so="0.001" />
+
+<LoiGiai>
+
+**Bước 1.** $t = 0$ là mút trái của bảng, không dùng được sai phân trung tâm; dùng tiến ba điểm với $h = 2$:
+
+$$
+V'(0) \approx \frac{-3V(0) + 4V(2) - V(4)}{2h} = \frac{-360 + 505{,}6 - 131{,}2}{4} = \frac{14{,}4}{4} = 3{,}6 .
+$$
+
+**Bước 2: kiểm tra.** Sai phân tiến hai điểm cho $\frac{126{,}4 - 120}{2} = 3{,}2$: nhỏ hơn, vì tốc độ đang giảm (đồ
+thị lõm) nên dây cung dốc ít hơn tiếp tuyến tại mút trái. Thực ra $V(t) = 120 + 3{,}6t - 0{,}2t^2$ khớp cả bốn
+số đo, và với đa thức bậc hai công thức ba điểm đúng tuyệt đối: $V'(0) = 3{,}6$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-6" muc="van-dung">
+
+Dùng sai phân trung tâm tính $f'(0)$ với $f = e^x$. Tìm $h$ lớn nhất (làm tròn xuống 4 chữ số thập phân) để
+sai số cắt cụt không quá $10^{-6}$, biết sẽ dùng $h \le 0{,}01$.
+
+<DapSo gia_tri="0,0024" sai_so="0.0001" />
+
+<LoiGiai>
+
+**Bước 1.** Sai số cắt cụt $\frac{h^2}{6}|f'''(\xi)|$ với $\xi \in (-h; h)$. Vì $h \le 0{,}01$, $|f'''(\xi)| = e^\xi \le e^{0{,}01} = 1{,}01005$.
+
+**Bước 2.** Đủ để $\frac{h^2}{6}\cdot 1{,}01005 \le 10^{-6}$, tức $h \le \sqrt{6 \cdot 10^{-6} / 1{,}01005} = 0{,}002437$.
+
+**Bước 3.** Làm tròn xuống: $h = 0{,}0024$. Kiểm tra: $\frac{0{,}0024^2}{6}\cdot 1{,}01 = 9{,}7 \cdot 10^{-7} \le 10^{-6}$.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-7" muc="van-dung">
+
+Một chương trình tính $\sin x$ với sai số tuyệt đối không quá $\varepsilon = 0{,}5 \cdot 10^{-10}$. Dùng sai phân
+trung tâm để tính đạo hàm của $\sin$ tại $x = 1$. Tìm bước $h^*$ làm cận sai số toàn phần nhỏ nhất (lấy $M_3 = |\cos 1|$).
+
+<DapSo gia_tri="0,000652" sai_so="0.00001" />
+
+<LoiGiai>
+
+**Bước 1.** Cận sai số $g(h) = \frac{M_3 h^2}{6} + \frac{\varepsilon}{h}$ với $M_3 = |-\cos 1| = 0{,}540302$.
+
+**Bước 2.** $g'(h) = \frac{M_3 h}{3} - \frac{\varepsilon}{h^2} = 0 \iff h^3 = \frac{3\varepsilon}{M_3} = \frac{1{,}5 \cdot 10^{-10}}{0{,}540302} = 2{,}776 \cdot 10^{-10}$.
+
+**Bước 3.** $h^* = \sqrt[3]{2{,}776 \cdot 10^{-10}} \approx 6{,}52 \cdot 10^{-4}$. Khi đó
+$g(h^*) = \frac{0{,}5403 \cdot 4{,}26 \cdot 10^{-7}}{6} + \frac{0{,}5 \cdot 10^{-10}}{6{,}52 \cdot 10^{-4}} \approx 1{,}15 \cdot 10^{-7}$:
+đạo hàm số chính xác khoảng 7 chữ số, dù $\sin$ chính xác 10 chữ số.
+
+</LoiGiai>
+
+</BaiTap>
+
+<BaiTap id="bt-8" muc="van-dung-cao">
+
+Đặt $D(h) = \frac{f(x + h) - f(x - h)}{2h}$.
+
+a) Dùng khai triển $f'(x) = D(h) + c_2 h^2 + c_4 h^4 + \dots$, chứng minh $R(h) = \frac{4D(h/2) - D(h)}{3}$ có sai số $O(h^4)$ và viết $R(h)$ theo các giá trị của $f$.
+
+b) Tính $R(0{,}2)$ cho $f = e^x$ tại $x = 0$ (6 chữ số thập phân).
+
+<DapSo gia_tri="0,999997" sai_so="0.000001" />
+
+<LoiGiai>
+
+**a) Bước 1.** Khai triển Taylor cho $D(h) = f' + \frac{h^2}{6} f''' + \frac{h^4}{120} f^{(5)} + \dots$: chỉ có lũy thừa chẵn của $h$ (vì $D$ là hàm chẵn theo $h$). Do đó $f' = D(h) + c_2 h^2 + c_4 h^4 + \dots$ và $f' = D(h/2) + c_2 \frac{h^2}{4} + c_4 \frac{h^4}{16} + \dots$
+
+**Bước 2.** Nhân đẳng thức sau với 4, trừ đẳng thức trước: $3f' = 4D(h/2) - D(h) + c_4\left(\frac14 - 1\right)h^4 + \dots$, nên
+$f' = R(h) - \frac{c_4}{4} h^4 + \dots$: sai số $O(h^4)$.
+
+**Bước 3.** Thay công thức:
+
+$$
+R(h) = \frac43 \cdot \frac{f(x + h/2) - f(x - h/2)}{h} - \frac13 \cdot \frac{f(x + h) - f(x - h)}{2h} = \frac{f(x - h) - 8f(x - h/2) + 8f(x + h/2) - f(x + h)}{6h} ,
+$$
+
+chính là sai phân trung tâm năm điểm với bước $h/2$.
+
+**b)** $D(0{,}2) = \frac{e^{0,2} - e^{-0,2}}{0{,}4} = 1{,}006680$, $D(0{,}1) = \frac{e^{0,1} - e^{-0,1}}{0{,}2} = 1{,}001668$.
+$R(0{,}2) = \frac{4 \cdot 1{,}0016675 - 1{,}0066800}{3} = 0{,}999997$. Sai số $3{,}3 \cdot 10^{-6}$, so với
+$1{,}7 \cdot 10^{-3}$ của $D(0{,}1)$. Đây là ngoại suy Richardson, chủ đề của bài
+<LienKetBai id="giai-tich-so/tich-phan-so/romberg" />.
+
+</LoiGiai>
+
+</BaiTap>
+
+## Thực chiến
+
+<ThucChien />
+
+## Sai lầm thường gặp
+
+<SaiLam tieu_de="h càng nhỏ càng chính xác">
+
+Chỉ đúng khi tính chính xác tuyệt đối. Trên máy, dưới $h^*$ sai số làm tròn $\sim \varepsilon/h$ lấn át: với số thực
+kép, sai phân tiến ở $h = 10^{-15}$ có thể sai tới 10%. Chọn $h$ cỡ $\sqrt\varepsilon$ (tiến) hoặc $\sqrt[3]\varepsilon$ (trung tâm).
+
+</SaiLam>
+
+<SaiLam tieu_de="quên hệ số 2 ở mẫu sai phân trung tâm">
+
+Khoảng cách giữa $x + h$ và $x - h$ là $2h$, nên mẫu là $2h$. Chia cho $h$ cho kết quả gấp đôi đạo hàm.
+
+</SaiLam>
+
+<SaiLam tieu_de="dùng sai phân trung tâm ở mút bảng">
+
+Tại điểm đầu hoặc cuối bảng không có giá trị ở một phía. Dùng công thức tiến/lùi ba điểm (vẫn bậc 2), không
+phải tiến hai điểm (chỉ bậc 1), và không tự "bịa" thêm giá trị ngoài bảng.
+
+</SaiLam>
+
+<SaiLam tieu_de="nhầm bậc của công thức với số điểm">
+
+Số điểm nhiều hơn không tự động cho bậc cao hơn: ba điểm $x - 2h, x, x + 4h$ chỉ cho $f''$ bậc 1, trong khi ba
+điểm đối xứng $x - h, x, x + h$ cho bậc 2. Muốn biết bậc, khai triển Taylor và tìm số hạng đầu tiên không triệt tiêu.
+
+</SaiLam>
