@@ -180,8 +180,8 @@ Công thức này là cách các thư viện tính khoảng cách giữa hàng n
 
 <TinhChat tieu_de="phép biến đổi nào giữ khoảng cách">
 
-1. Tịnh tiến mọi mẫu bởi cùng một vectơ (ví dụ định tâm) **giữ nguyên** mọi khoảng cách $d_{ij}$, nhưng làm đổi ma trận Gram và độ tương tự cosin.
-2. Nhân một đặc trưng với hằng số $c$ (đổi đơn vị) làm đổi khoảng cách: đặc trưng có số đo lớn áp đảo. Vì vậy các phương pháp dựa trên khoảng cách thường chuẩn hoá dữ liệu trước.
+1. Tịnh tiến mọi mẫu bởi cùng một vectơ $a$ (ví dụ định tâm) **giữ nguyên** mọi khoảng cách $d_{ij}$, nhưng nói chung (khi $a \ne 0$) làm đổi ma trận Gram và độ tương tự cosin.
+2. Nhân một đặc trưng với hằng số $c \ne \pm1$ (đổi đơn vị) làm đổi khoảng cách giữa mọi cặp mẫu khác nhau ở đặc trưng đó: đặc trưng có số đo lớn áp đảo. Vì vậy các phương pháp dựa trên khoảng cách thường chuẩn hoá dữ liệu trước.
 
 </TinhChat>
 
@@ -281,7 +281,7 @@ $$
 \hat y = 0{,}5\begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix} + 0{,}03\begin{pmatrix} 50 \\ 80 \\ 120 \end{pmatrix} + 0{,}2\begin{pmatrix} 2 \\ 3 \\ 4 \end{pmatrix} = \begin{pmatrix} 0{,}5 + 1{,}5 + 0{,}4 \\ 0{,}5 + 2{,}4 + 0{,}6 \\ 0{,}5 + 3{,}6 + 0{,}8 \end{pmatrix} = \begin{pmatrix} 2{,}4 \\ 3{,}5 \\ 4{,}9 \end{pmatrix}.
 $$
 
-Hai cách cho cùng kết quả (cùng một phép nhân, chỉ khác thứ tự cộng). Cách theo cột cho thấy: dù chọn $\tilde w$ thế nào, $\hat y$ luôn nằm trong mặt phẳng sinh bởi ba cột của $\tilde X$ trong $\mathbb R^3$ (ở đây ba cột độc lập nên "mặt phẳng" là cả $\mathbb R^3$; với nhiều mẫu hơn số cột thì không gian cột là một phần nhỏ của $\mathbb R^n$).
+Hai cách cho cùng kết quả (cùng một phép nhân, chỉ khác thứ tự cộng). Cách theo cột cho thấy: dù chọn $\tilde w$ thế nào, $\hat y$ luôn nằm trong không gian cột của $\tilde X$, tức không gian con sinh bởi ba cột của nó (ở đây ba cột độc lập tuyến tính, $\det\tilde X = -10 \ne 0$, nên không gian cột là cả $\mathbb R^3$; khi số mẫu nhiều hơn số cột thì không gian cột chỉ là một không gian con thật sự của $\mathbb R^n$).
 
 </ViDu>
 

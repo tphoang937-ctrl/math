@@ -8,7 +8,7 @@ chuong:
     ten: Đại số tuyến tính cho dữ liệu
     do_kho: 1
     bai:
-      - { id: du-lieu-la-ma-tran, ten: Dữ liệu dưới dạng vectơ và ma trận, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan] }
+      - { id: du-lieu-la-ma-tran, ten: Dữ liệu dưới dạng vectơ và ma trận, do_kho: 1, tien_quyet: [dai-so-tuyen-tinh/ma-tran/ma-tran-va-phep-toan, dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong] }
       - { id: pca, ten: Phân tích thành phần chính (PCA), do_kho: 3, tien_quyet: [dai-so-tuyen-tinh/khong-gian-euclid/svd, thong-ke/thong-ke-mo-ta/mau-thong-ke-mo-ta, toan-cho-ml/dai-so-tuyen-tinh-ml/du-lieu-la-ma-tran] }
   - id: giai-tich-ml
     ten: Giải tích cho học máy
