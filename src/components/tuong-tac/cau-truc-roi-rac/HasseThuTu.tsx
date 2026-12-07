@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from "preact/hooks";
+import { useMemo, useRef, useState } from "preact/hooks";
+import { useIdTT } from "../core/useIdTT";
 import {
   BanPhimKyHieu,
   Demo,
@@ -53,7 +54,7 @@ export default function HasseThuTu({
 }: HasseThuTuProps) {
   const [id, setId] = useState<ThuTu["id"]>(thu_tu);
   const [src, setSrc] = useState(phan_tu ?? MAU[thu_tu]);
-  const inputId = useId();
+  const inputId = useIdTT("nhap");
   const t = THU_TU.find((x) => x.id === id)!;
   const doc = useMemo(() => docPhanTu(src, t.kieu, t.id), [src, t.kieu, t.id]);
   const oNhap = useRef<HTMLInputElement>(null);

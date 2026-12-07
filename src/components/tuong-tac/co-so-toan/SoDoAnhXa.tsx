@@ -1,4 +1,5 @@
-import { useId, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { Demo } from '../core';
 import { phanLoai } from '../cau-truc-roi-rac/lib/anh-xa';
 import { daoChieu, datAnh, duongDi, hop, nhanPhanLoai, nhanXetHop } from './lib/anh-xa';
@@ -40,7 +41,7 @@ export default function SoDoAnhXa({
   const [g, setG] = useState(g0);
   const [chon, setChon] = useState<Chon>(null);
   const [dao, setDao] = useState(false);
-  const id = useId();
+  const id = useIdTT('mui');
 
   const bamNut = (c: number, i: number) => {
     if (chon && chon.cot === c - 1) {

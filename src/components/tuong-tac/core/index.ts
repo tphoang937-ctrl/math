@@ -12,3 +12,4 @@ export { makeScale, niceStep, ticks, type Scale } from './scale';
 export { Tex } from './Tex';
 export { BanPhimKyHieu, chenTaiConTro, KY_HIEU, BO_KY_HIEU, type KyHieu, type BanPhimKyHieuProps } from './BanPhimKyHieu';
 export { useHopLeGanNhat, useGiuChieuCao, KhungCho, KetQuaCho } from './GiuHinh';
+export { useIdTT } from './useIdTT';

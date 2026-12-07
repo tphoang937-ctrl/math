@@ -13,7 +13,8 @@
     "test:watch": "vitest",
     "test:e2e": "playwright test",
     "kiem-tra-noi-dung": "node scripts/kiem-tra-noi-dung.ts",
-    "verify": "npm run kiem-tra-noi-dung && npm run lint && npm run check && npm test && npm run build",
+    "kiem-tra-id-trung": "node scripts/kiem-tra-id-trung.ts",
+    "verify": "npm run kiem-tra-noi-dung && npm run lint && npm run check && npm test && npm run build && npm run kiem-tra-id-trung",
     "chup-anh": "CHUP_ANH=1 playwright test tests/e2e/chup-anh.spec.ts --workers=1",
     "them-thuc-chien": "node scripts/them-thuc-chien.ts",
     "chuyen-doi-thuc-chien": "node scripts/chuyen-doi-thuc-chien.ts"

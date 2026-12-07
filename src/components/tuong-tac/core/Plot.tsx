@@ -1,6 +1,7 @@
 import { createContext, type ComponentChildren } from 'preact';
 import { useContext, useMemo } from 'preact/hooks';
 import { makeScale, ticks, type Scale } from './scale';
+import { useIdTT } from './useIdTT';
 import { fmt } from '../../../lib/math/format';
 
 const PlotCtx = createContext<Scale | null>(null);
@@ -46,6 +47,7 @@ export function Plot({
   label,
   children,
 }: PlotProps) {
+  const clip = useIdTT('clip');
   const s = useMemo(() => makeScale(x, y, width, height), [x[0], x[1], y[0], y[1], width, height]);
   const xt = ticks(x[0], x[1], width / 70);
   const yt = ticks(y[0], y[1], height / 50);
@@ -61,7 +63,7 @@ export function Plot({
         style={{ touchAction: 'none' }}
       >
         <defs>
-          <clipPath id={`clip-${width}-${height}`}>
+          <clipPath id={clip}>
             <rect x="0" y="0" width={width} height={height} />
           </clipPath>
         </defs>
@@ -102,7 +104,7 @@ export function Plot({
             </text>
           </g>
         )}
-        <g clip-path={`url(#clip-${width}-${height})`}>{children}</g>
+        <g clip-path={`url(#${clip})`}>{children}</g>
       </svg>
     </PlotCtx.Provider>
   );

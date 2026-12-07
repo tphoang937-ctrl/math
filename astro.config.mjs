@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
-import preact from '@astrojs/preact';
+// Preact của Astro, kèm useId không trùng giữa các island (src/lib/island/use-id.ts)
+import preact from './src/lib/island/tich-hop.ts';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import rehypeCongThucDai from './src/lib/rehype-cong-thuc-dai.mjs';

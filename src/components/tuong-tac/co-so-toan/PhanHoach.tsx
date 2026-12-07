@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, lopTuongDuong, tuQuyTac } from './lib/quan-he';
 import { range } from './lib/luong-tu';
@@ -26,7 +27,7 @@ export default function PhanHoach({ quy_tac = 'dong-du', m: m0 = 3, tu: tu0 = 0,
   const [den, setDen] = useState(den0);
   const [src, setSrc] = useState(bieu_thuc);
   const [chon, setChon] = useState<number | null>(null);
-  const inputId = useId();
+  const inputId = useIdTT('nhap');
   const oNhap = useRef<HTMLInputElement>(null);
   const X = useMemo(() => range(tu, Math.min(den, tu + 39)), [tu, den]);
 
