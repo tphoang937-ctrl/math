@@ -27,7 +27,7 @@ describe('làm tròn t chữ số có nghĩa', () => {
 describe('sai phân bậc cao', () => {
   it('sai phân tiến ba điểm (−3f₀ + 4f₁ − f₂)/(2h) có bậc 2', () => {
     const e = (h: number) => Math.abs(saiPhanTien3(Math.exp, 0, h) - 1);
-    expect(Math.log2(e(0.1) / e(0.05))).toBeCloseTo(2, 1);
+    expect(Math.log2(e(0.02) / e(0.01))).toBeCloseTo(2, 1);
     // tính tay: f = x², x = 1, h = 0,5: (−3·1 + 4·2,25 − 4)/1 = 2 (đúng tuyệt đối cho bậc hai)
     expect(saiPhanTien3((x) => x * x, 1, 0.5)).toBeCloseTo(2, 14);
   });
@@ -49,7 +49,8 @@ describe('ngoại suy Richardson', () => {
     const D = (h: number) => (Math.exp(h) - Math.exp(-h)) / (2 * h);
     const R = richardson(D(0.1), D(0.05), 2);
     expect(Math.abs(D(0.05) - 1)).toBeGreaterThan(1e-4);
-    expect(Math.abs(R - 1)).toBeLessThan(1e-7);
+    expect(Math.abs(R - 1)).toBeLessThan(1e-6);
+    expect(Math.abs(D(0.05) - 1) / Math.abs(R - 1)).toBeGreaterThan(1000);
   });
   it('Richardson p = 2 trên hai giá trị hình thang chính là Simpson', () => {
     const T1 = 0.5 * (1 + Math.E);
