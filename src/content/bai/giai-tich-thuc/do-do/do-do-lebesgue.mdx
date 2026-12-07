@@ -117,13 +117,25 @@ Ký hiệu $\mathcal{L}$ là họ các tập đo được Lebesgue, và $\lambda
 
 </DinhLy>
 
-Ta không chứng minh đầy đủ (phần kỹ thuật ngoài lộ trình): ý chính là kiểm tra trực tiếp điều kiện Carathéodory cho nửa đường $(a; +\infty)$, rồi chứng minh $\mathcal{L}$
-đóng với phần bù (điều kiện đối xứng theo $E$ và $X \setminus E$) và hợp đếm được. Ý 2 thì ngắn: với $N$ có $\lambda^*(N) = 0$ và $A$ bất kỳ,
-$\lambda^*(A \cap N) + \lambda^*(A \setminus N) \le 0 + \lambda^*(A)$, còn chiều $\ge$ luôn đúng do cộng tính dưới.
+**Chứng minh (ý 1 và 2; tính duy nhất và ý 3 thừa nhận, không chứng minh ở đây).**
+
+1. *Chỉ cần một chiều.* Do cộng tính dưới, luôn có $\lambda^*(A) \le \lambda^*(A \cap E) + \lambda^*(A \setminus E)$. Vậy $E \in \mathcal{L}$ khi và chỉ khi $\lambda^*(A) \ge \lambda^*(A \cap E) + \lambda^*(A \setminus E)$ với mọi $A$.
+2. *Phần bù.* Điều kiện không đổi khi thay $E$ bằng $\mathbb{R} \setminus E$ (hai số hạng đổi chỗ), nên $\mathcal{L}$ đóng với phần bù; hiển nhiên $\mathbb{R} \in \mathcal{L}$.
+3. *Hợp hai tập.* Cho $E, F \in \mathcal{L}$ và $A$ bất kỳ. Áp điều kiện của $E$ cho $A$, rồi của $F$ cho $A \setminus E$:
+   $\lambda^*(A) = \lambda^*(A \cap E) + \lambda^*\big((A \setminus E) \cap F\big) + \lambda^*\big(A \setminus (E \cup F)\big)$.
+   Vì $A \cap (E \cup F) = (A \cap E) \cup \big((A \setminus E) \cap F\big)$, cộng tính dưới cho tổng hai số hạng đầu $\ge \lambda^*\big(A \cap (E \cup F)\big)$, nên $E \cup F \in \mathcal{L}$. Vậy $\mathcal{L}$ là một đại số.
+4. *Hợp đếm được, σ-cộng tính.* Cho $E_1, E_2, \dots \in \mathcal{L}$ đôi một rời nhau, $S_n = E_1 \cup \dots \cup E_n$, $S = \bigcup_k E_k$. Áp điều kiện của $E_n$ cho tập $A \cap S_n$: $\lambda^*(A \cap S_n) = \lambda^*(A \cap E_n) + \lambda^*(A \cap S_{n-1})$, quy nạp được $\lambda^*(A \cap S_n) = \sum_{k \le n} \lambda^*(A \cap E_k)$. Vì $S_n \in \mathcal{L}$ và $A \setminus S_n \supset A \setminus S$:
+   $\lambda^*(A) \ge \sum_{k \le n} \lambda^*(A \cap E_k) + \lambda^*(A \setminus S)$ với mọi $n$.
+   Cho $n \to \infty$ rồi dùng cộng tính dưới: $\lambda^*(A) \ge \sum_k \lambda^*(A \cap E_k) + \lambda^*(A \setminus S) \ge \lambda^*(A \cap S) + \lambda^*(A \setminus S)$, nên $S \in \mathcal{L}$. Lấy $A = S$ được $\lambda(S) = \sum_k \lambda(E_k)$. Hợp đếm được bất kỳ đưa về hợp rời nhau bằng cách đặt $B_n = E_n \setminus (E_1 \cup \dots \cup E_{n-1})$ (dùng bước 2, 3). Vậy $\mathcal{L}$ là σ-đại số và $\lambda$ là độ đo trên nó.
+5. *Nửa đường thuộc $\mathcal{L}$.* Cho $H = (a; +\infty)$, $A$ bất kỳ và một phủ $A \subset \bigcup_k I_k$ bằng khoảng mở. Mỗi $I_k$ tách thành hai khoảng $I_k \cap H$ và $I_k \setminus H$ có tổng độ dài $\ell(I_k)$; theo định lý về độ đo ngoài của khoảng ở trên và cộng tính dưới:
+   $\lambda^*(A \cap H) + \lambda^*(A \setminus H) \le \sum_k \ell(I_k \cap H) + \sum_k \ell(I_k \setminus H) = \sum_k \ell(I_k)$.
+   Lấy inf theo mọi phủ được chiều $\ge$ của bước 1.
+6. *Chứa tập Borel.* $\mathcal{L}$ là σ-đại số chứa mọi $(a; +\infty)$, nên chứa $(a; b) = (a; +\infty) \setminus \bigcap_n \left(b - \tfrac1n; +\infty\right)$, và chứa mọi tập mở (hợp đếm được các khoảng mở đầu mút hữu tỷ). Do đó $\mathcal{B}(\mathbb{R}) \subset \mathcal{L}$, và $\lambda(I) = \ell(I)$ theo định lý về độ đo ngoài của khoảng.
+7. *Ý 2.* Với $\lambda^*(N) = 0$ và $A$ bất kỳ: $\lambda^*(A \cap N) + \lambda^*(A \setminus N) \le 0 + \lambda^*(A)$, đúng chiều cần ở bước 1. Tập con của $N$ cũng có độ đo ngoài $0$.
 
 <LuuY tieu_de="có tập không đo được">
 
-$\mathcal{L} \ne \mathcal{P}(\mathbb{R})$. Tập Vitali: chọn (bằng tiên đề chọn) từ mỗi lớp của quan hệ $x \sim y \iff x - y \in \mathbb{Q}$ đúng một đại diện trong $[0; 1]$. Các bản tịnh tiến của tập đó theo số hữu tỷ trong $[-1; 1]$ rời nhau, nằm trong $[-1; 2]$ và phủ $[0; 1]$; nếu nó đo được với độ đo $m$ thì tổng đếm được các bản sao bằng nhau phải vừa $\ge 1$ vừa $\le 3$, không thể với cả $m = 0$ lẫn $m > 0$. Trong thực hành không bao giờ gặp tập như vậy: mọi tập dựng được tường minh đều đo được.
+$\mathcal{L} \ne \mathcal{P}(\mathbb{R})$. Tập Vitali: chọn (bằng tiên đề chọn) từ mỗi lớp của quan hệ $x \sim y \iff x - y \in \mathbb{Q}$ đúng một đại diện trong $[0; 1]$. Gọi tập đó là $V$ và xét các bản tịnh tiến $V + q$, $q \in \mathbb{Q} \cap [-1; 1]$ (đếm được). Chúng rời nhau: $v + q = v' + q'$ kéo theo $v - v' \in \mathbb{Q}$, tức $v, v'$ cùng lớp, nên $v = v'$ và $q = q'$. Chúng nằm trong $[-1; 2]$. Chúng phủ $[0; 1]$: với $x \in [0; 1]$, đại diện $v$ của lớp chứa $x$ thoả $q = x - v \in \mathbb{Q} \cap [-1; 1]$. Nếu $V$ đo được với độ đo $m$ thì tổng đếm được các bản sao (mỗi bản có độ đo $m$ do bất biến tịnh tiến) phải vừa $\ge 1$ vừa $\le 3$, không thể với cả $m = 0$ lẫn $m > 0$. Trong thực hành không bao giờ gặp tập như vậy: mọi tập dựng được tường minh đều đo được.
 
 </LuuY>
 
@@ -145,7 +157,11 @@ $\mathcal{L} \ne \mathcal{P}(\mathbb{R})$. Tập Vitali: chọn (bằng tiên đ
 
 **Chứng minh.** (1) Mỗi $C_k$ đóng, bị chặn, chứa $0$; giao các tập đóng là đóng, nên $C$ compact và $0 \in C$. $C \subset C_k$ nên $\lambda(C) \le 2^k \cdot 3^{-k} = (2/3)^k \to 0$.
 
-(2) Bước $k$ giữ lại đúng những $x$ mà chữ số tam phân thứ $k$ có thể chọn khác $1$: đoạn thứ ba ở giữa bỏ đi là các số mà mọi khai triển đều có chữ số $1$ ở vị trí đó (đầu mút như $\tfrac13 = 0{,}1_3 = 0{,}0222\ldots_3$ vẫn có một khai triển hợp lệ).
+(2) Với mỗi dãy chữ số $d_1, \dots, d_k \in \{0, 2\}$ đặt $s = \sum_{i \le k} d_i 3^{-i}$ và đoạn $J_{d_1 \dots d_k} = [s; s + 3^{-k}]$. Quy nạp theo $k$: $2^k$ đoạn này rời nhau và hợp của chúng là $C_k$, vì bỏ một phần ba mở ở giữa của $J_{d_1 \dots d_k}$ còn lại đúng $J_{d_1 \dots d_k 0} \cup J_{d_1 \dots d_k 2}$.
+
+*Nếu $x \in C$:* với mỗi $k$ có đúng một từ $d_1 \dots d_k$ với $x \in J_{d_1 \dots d_k}$ (các đoạn rời nhau), và từ ứng với $k + 1$ kéo dài từ ứng với $k$ (vì $J_{d_1 \dots d_{k+1}} \subset J_{d_1 \dots d_k}$). Được một dãy vô hạn $(d_i)$ với $0 \le x - \sum_{i \le k} d_i 3^{-i} \le 3^{-k}$ cho mọi $k$, nên $x = \sum_i d_i 3^{-i}$.
+
+*Ngược lại* nếu $x = \sum_i d_i 3^{-i}$ với mọi $d_i \in \{0, 2\}$ thì phần đuôi $\sum_{i > k} d_i 3^{-i} \in [0; 3^{-k}]$, nên $x \in J_{d_1 \dots d_k} \subset C_k$ với mọi $k$, tức $x \in C$. (Ví dụ đầu mút $\tfrac13 = 0{,}0222\ldots_3$ có khai triển hợp lệ dù còn khai triển khác $0{,}1_3$.)
 
 (3) Ánh xạ $(d_i) \mapsto \sum d_i 3^{-i}$ từ tập các dãy trong $\{0, 2\}$ vào $C$ là đơn ánh (hai dãy khác nhau ở vị trí đầu tiên $j$ cho hai số cách nhau ít nhất $2 \cdot 3^{-j} - \sum_{i > j} 2 \cdot 3^{-i} = 3^{-j} > 0$) và toàn ánh theo (2). Tập dãy $\{0, 2\}^{\mathbb{N}}$ không đếm được theo lập luận đường chéo (<LienKetBai id="co-so-toan/anh-xa/luc-luong" />).
 
@@ -159,7 +175,7 @@ Vậy "độ đo $0$" và "đếm được" là hai khái niệm khác nhau: đ�
 
 </DinhNghia>
 
-Luôn có $\underline{c}(A) \le \lambda(A) \le \lambda^*(A) \le \overline{c}(A)$ (phủ hữu hạn là phủ đếm được đặc biệt). Với $A = \mathbb{Q} \cap [0; 1]$: hợp hữu hạn khoảng đóng phủ $A$ là tập đóng chứa $A$, nên chứa bao đóng $[0; 1]$, do đó $\overline{c}(A) = 1$; còn $\underline{c}(A) = 0$ vì $A$ không chứa khoảng nào. $A$ không có thể tích Jordan, nhưng có độ đo Lebesgue $0$.
+Với $A$ bị chặn luôn có $\lambda^*(A) \le \overline{c}(A)$ (phủ hữu hạn là phủ đếm được đặc biệt), và nếu $A$ đo được thì thêm $\underline{c}(A) \le \lambda(A)$ (hợp hữu hạn khoảng rời nhau nằm trong $A$ có độ đo bằng tổng độ dài). Với $A = \mathbb{Q} \cap [0; 1]$: hợp hữu hạn khoảng đóng phủ $A$ là tập đóng chứa $A$, nên chứa bao đóng $[0; 1]$, do đó $\overline{c}(A) = 1$; còn $\underline{c}(A) = 0$ vì $A$ không chứa khoảng nào. $A$ không có thể tích Jordan, nhưng có độ đo Lebesgue $0$.
 
 ## Ví dụ
 
