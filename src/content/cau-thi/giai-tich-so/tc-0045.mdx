@@ -1,0 +1,48 @@
+---
+bai: [giai-tich-so/tich-phan-so/dao-ham-so]
+muc: van-dung
+bo_de: bo-010
+thu_tu: 2
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-gk2-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+a) Giả sử $h > 0$. Tìm xấp xỉ chính xác nhất của $f''(x)$ dùng $f(x - h)$, $f(x + h)$ và $f(x + 2h)$.
+
+b) Bậc chính xác của xấp xỉ này là bao nhiêu?
+
+<LoiGiai>
+
+**a) Bước 1.** Tìm $f''(x) \approx A f(x - h) + B f(x + h) + C f(x + 2h)$. Khai triển Taylor tại $x$:
+
+- $f(x - h) = f - h f' + \frac{h^2}{2} f'' - \frac{h^3}{6} f''' + O(h^4)$
+- $f(x + h) = f + h f' + \frac{h^2}{2} f'' + \frac{h^3}{6} f''' + O(h^4)$
+- $f(x + 2h) = f + 2h f' + 2h^2 f'' + \frac{8h^3}{6} f''' + O(h^4)$
+
+**Bước 2.** Hệ số của $f$, $f'$, $f''$ là $0, 0, 1$:
+
+$$
+\begin{cases}
+A + B + C = 0, \\
+-A + B + 2C = 0, \\
+\frac{h^2}{2}(A + B + 4C) = 1 .
+\end{cases}
+$$
+
+Trừ hai phương trình đầu: $2A - C = 0$, tức $C = 2A$, rồi $B = -3A$. Phương trình ba: $\frac{h^2}{2}\cdot 6A = 1$, nên $A = \frac{1}{3h^2}$, $B = -\frac{1}{h^2}$, $C = \frac{2}{3h^2}$.
+
+$$
+f''(x) \approx \frac{f(x - h) - 3f(x + h) + 2f(x + 2h)}{3h^2} .
+$$
+
+**b)** Số hạng $h^3$ còn lại:
+
+$$
+\frac{h^3}{6}\left(-A + B + 8C\right) f'''(x) = \frac{h}{6}\left(-\frac13 - 1 + \frac{16}{3}\right) f'''(x) = \frac{2h}{3} f'''(x) \ne 0 ,
+$$
+
+nên sai số là $\frac{2h}{3} f'''(x) + O(h^2)$: **bậc 1**. Kiểm tra bằng số: $f = e^x$, $x = 0$, $h = 0{,}01$ và $0{,}005$ cho sai số $0{,}00671$ và $0{,}00334$, giảm đúng một nửa khi $h$ giảm một nửa.
+
+</LoiGiai>

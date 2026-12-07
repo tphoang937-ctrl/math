@@ -1,0 +1,44 @@
+---
+bai: [giai-tich-so/tich-phan-so/romberg]
+muc: van-dung
+bo_de: bo-009
+thu_tu: 4
+loai_loi_giai: tu-soan
+nguon_noi_bo: giai-tich-so-umd-amsc460-ck-2019
+---
+
+*(Bản dịch từ tiếng Anh.)*
+
+Cho $D(h)$ là một xấp xỉ bậc một của $f'(x)$ sao cho
+
+$$
+f'(x) = D(h) + C_1 h + C_2 h^2 + \dots
+$$
+
+a) Dùng ngoại suy Richardson để tìm một xấp xỉ bậc hai của $f'(x)$.
+
+b) Kết quả của câu a là gì nếu $D(h) = \dfrac{f(x + h) - f(x - 3h)}{4h}$?
+
+<LoiGiai>
+
+**a) Bước 1.** Viết khai triển với bước $2h$: $f'(x) = D(2h) + 2C_1 h + 4C_2 h^2 + \dots$
+
+**Bước 2.** Nhân khai triển với bước $h$ cho 2 rồi trừ khai triển với bước $2h$ để khử $C_1 h$:
+
+$$
+f'(x) = 2D(h) - D(2h) - 2C_2 h^2 + \dots = 2D(h) - D(2h) + O(h^2) .
+$$
+
+Đây là công thức Richardson $R = D(h) + \frac{D(h) - D(2h)}{2^p - 1}$ với $p = 1$.
+
+**b) Bước 1: kiểm tra $D(h)$ đúng là bậc một.** Taylor: $f(x + h) - f(x - 3h) = 4h f' + \frac{h^2 - 9h^2}{2} f'' + O(h^3) = 4h f' - 4h^2 f'' + O(h^3)$, nên $D(h) = f'(x) - h f''(x) + O(h^2)$.
+
+**Bước 2.** $D(2h) = \frac{f(x + 2h) - f(x - 6h)}{8h}$, do đó
+
+$$
+2D(h) - D(2h) = \frac{f(x + h) - f(x - 3h)}{2h} - \frac{f(x + 2h) - f(x - 6h)}{8h} = \frac{4f(x + h) - 4f(x - 3h) - f(x + 2h) + f(x - 6h)}{8h} .
+$$
+
+**Kiểm tra bằng số.** $f = \sin$, $x = 1$: với $h = 0{,}1$ và $0{,}05$, sai số của $D(h)$ là $0{,}077$ và $0{,}040$ (giảm 2 lần, bậc 1), sai số của công thức mới là $0{,}0164$ và $0{,}0037$ (giảm khoảng 4,5 lần, bậc 2).
+
+</LoiGiai>
