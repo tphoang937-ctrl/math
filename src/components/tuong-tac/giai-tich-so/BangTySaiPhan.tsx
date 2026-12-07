@@ -7,7 +7,7 @@ import { bangTySaiPhan, giaTriNewton } from './lib/noi-suy';
 import { BangLap, NutBuoc } from './BangLap';
 
 const PRESET = [
-  { id: 'umd', ten: 'f(x) = x⁴ − 3x² + 2 tại −1; 0; 1; 2; 3', f: 'x^4 - 3*x^2 + 2', xs: [-1, 0, 1, 2, 3], vx: [-1.6, 3.4] as [number, number], vy: [-3, 12] as [number, number] },
+  { id: 'bac-bon', ten: 'f(x) = x⁴ − 3x² + 2 tại −1; 0; 1; 2; 3', f: 'x^4 - 3*x^2 + 2', xs: [-1, 0, 1, 2, 3], vx: [-1.6, 3.4] as [number, number], vy: [-3, 12] as [number, number] },
   { id: 'exp', ten: 'g(x) = e^(−x²) tại 0,6; 0,8; 1; 1,2; 0,4', f: 'exp(-x^2)', xs: [0.6, 0.8, 1, 1.2, 0.4], vx: [0, 1.6] as [number, number], vy: [-0.1, 1.1] as [number, number] },
   { id: 'can', ten: 'f(x) = √x tại 1; 4; 9; 16; 0,25', f: 'sqrt(x)', xs: [1, 4, 9, 16, 0.25], vx: [0, 18] as [number, number], vy: [-1, 5.5] as [number, number] },
 ];
@@ -17,7 +17,7 @@ const TONE = ['nhat', 'phu', 'nhan', 'tot', 'chinh'] as const;
  * Bảng tỷ sai phân và đa thức Newton dựng dần: mỗi bước thêm một mốc, thêm một hàng vào bảng
  * và một số hạng cₖ(x − x₀)…(x − xₖ₋₁); các hệ số cũ (đường chéo, in đậm) giữ nguyên.
  */
-export default function BangTySaiPhan({ preset = 'umd', buoc = 2 }: { preset?: string; buoc?: number }) {
+export default function BangTySaiPhan({ preset = 'bac-bon', buoc = 2 }: { preset?: string; buoc?: number }) {
   const [id, setId] = useState(preset);
   const P = PRESET.find((p) => p.id === id) ?? PRESET[0]!;
   const f = useMemo(() => compileFn(P.f), [P.f]);

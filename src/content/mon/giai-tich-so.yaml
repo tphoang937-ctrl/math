@@ -41,8 +41,8 @@ chuong:
       - { id: noi-suy-da-thuc, ten: Bài toán nội suy và đa thức nội suy Lagrange, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
       - { id: noi-suy-newton, ten: Tỷ sai phân, sai phân và đa thức nội suy Newton, do_kho: 2, tien_quyet: [giai-tich-so/noi-suy/noi-suy-da-thuc] }
       - { id: sai-so-noi-suy, ten: Sai số nội suy, hiện tượng Runge và mốc Chebyshev, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/noi-suy-newton, giai-tich-1/dao-ham/dinh-ly-gia-tri-trung-binh] }
-      - { id: spline, ten: Nội suy spline bậc ba, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/sai-so-noi-suy, giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep] }
-      - { id: binh-phuong-toi-thieu, ten: Phương pháp bình phương tối thiểu và công thức thực nghiệm, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/noi-suy-da-thuc, giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa] }
+      - { id: spline, ten: Nội suy spline bậc ba, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/sai-so-noi-suy, giai-tich-so/he-phuong-trinh/phan-tich-lu, giai-tich-1/tich-phan/dinh-ly-co-ban] }
+      - { id: binh-phuong-toi-thieu, ten: Phương pháp bình phương tối thiểu và công thức thực nghiệm, do_kho: 3, tien_quyet: [giai-tich-so/noi-suy/noi-suy-da-thuc, giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu] }
   - id: tich-phan-so
     ten: Đạo hàm số và tích phân số
     do_kho: 2

@@ -7,7 +7,7 @@ import { splineBacBa, giaTriSpline } from './lib/spline';
 type Diem = [number, number];
 const runge = (x: number) => 1 / (1 + 25 * x * x);
 const PRESET: { id: string; ten: string; diem: Diem[]; f?: (x: number) => number; vx: [number, number]; vy: [number, number] }[] = [
-  { id: 'umd', ten: '3 mốc: (−1; 1), (0; 0), (1; 1)', diem: [[-1, 1], [0, 0], [1, 1]], vx: [-1.3, 1.3], vy: [-0.6, 1.6] },
+  { id: 'ba-moc', ten: '3 mốc: (−1; 1), (0; 0), (1; 1)', diem: [[-1, 1], [0, 0], [1, 1]], vx: [-1.3, 1.3], vy: [-0.6, 1.6] },
   { id: 'runge', ten: '11 mốc đều của 1/(1 + 25x²)', diem: mocDeu(10, -1, 1).map((x) => [x, runge(x)] as Diem), f: runge, vx: [-1.1, 1.1], vy: [-1, 2.2] },
   { id: 'bac-thang', ten: '7 mốc dạng bậc thang', diem: [[0, 0], [1, 0], [2, 0], [3, 1], [4, 1], [5, 1], [6, 1]], vx: [-0.4, 6.4], vy: [-1, 2] },
 ];
@@ -16,7 +16,7 @@ const PRESET: { id: string; ten: string; diem: Diem[]; f?: (x: number) => number
  * Spline bậc ba tự nhiên qua các mốc kéo được, so với đa thức nội suy cùng mốc.
  * Mômen Mᵢ = s''(xᵢ) là nghiệm hệ ba đường chéo; spline tự nhiên có M₀ = Mₙ = 0.
  */
-export default function SplineBacBa({ preset = 'umd' }: { preset?: string }) {
+export default function SplineBacBa({ preset = 'ba-moc' }: { preset?: string }) {
   const P0 = PRESET.find((p) => p.id === preset) ?? PRESET[0]!;
   const [id, setId] = useState(P0.id);
   const P = PRESET.find((p) => p.id === id)!;

@@ -120,3 +120,15 @@ export function vietDaThuc(a: number[], chuSo = 4): string {
   });
   return kq === '' ? '0' : kq;
 }
+
+/**
+ * Hoành độ cho một mốc đang kéo: gần x nhất, nằm trong [min; max] và cách mọi mốc khác ít nhất d
+ * (để bài toán nội suy vẫn có nghiệm duy nhất). Không còn chỗ thì trả null (giữ vị trí cũ).
+ */
+export function hoanhDoHopLe(khac: number[], x: number, min: number, max: number, d: number): number | null {
+  const hopLe = (v: number) => v >= min - 1e-12 && v <= max + 1e-12 && khac.every((t) => Math.abs(v - t) >= d - 1e-12);
+  const ungVien = [Math.min(max, Math.max(min, x)), min, max, ...khac.flatMap((t) => [t - d, t + d])];
+  let tot: number | null = null;
+  for (const v of ungVien) if (hopLe(v) && (tot === null || Math.abs(v - x) < Math.abs(tot - x))) tot = v;
+  return tot;
+}
