@@ -21,6 +21,20 @@ describe('HopLyTheoThamSo', () => {
     fireEvent.click(screen.getByRole('button', { name: /Đặt tham số theo MLE/ }));
     expect(so(container, 'data-mu')).toBeCloseTo(3);
   });
+  it('dữ liệu dồn sát, thang đo nhỏ: NLL âm vẫn nằm trong khung đồ thị (trục không cắt ở 0)', () => {
+    const { container } = render(<HopLyTheoThamSo du_lieu={[3, 3, 3.25, 3, 3]} mu={3} />);
+    fireEvent.input(screen.getByRole('slider', { name: /Thang đo σ/ }), { target: { value: '0.2' } });
+    const nll = so(container, 'data-nll-min');
+    expect(nll).toBeLessThan(0);
+    const [lo, hi] = JSON.parse(container.querySelector('[data-truc-nll]')!.getAttribute('data-truc-nll')!);
+    expect(lo).toBeLessThan(nll);
+    expect(hi).toBeGreaterThan(nll);
+  });
+  it('mọi điểm trùng nhau: báo σ̂ = 0 (hợp lý không bị chặn) thay vì lặng lẽ đặt σ = 0,2', () => {
+    const { container } = render(<HopLyTheoThamSo du_lieu={[4, 4, 4, 4, 4]} />);
+    fireEvent.click(screen.getByRole('button', { name: /Đặt tham số theo MLE/ }));
+    expect(container.textContent).toMatch(/không bị chặn/);
+  });
   it('kéo một điểm ra xa: MLE Gauss dịch, MLE Laplace đứng yên', () => {
     const { container } = render(<HopLyTheoThamSo du_lieu={[1, 2, 3, 4, 5]} />);
     const g0 = so(container, 'data-mle-gauss');
