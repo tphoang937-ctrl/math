@@ -144,8 +144,9 @@ không bảo đảm nghiệm đúng** khi $\kappa$ lớn.
 
 <HeQua tieu_de="quy tắc mất chữ số">
 
-Khử Gauss chọn trụ cho nghiệm của hệ với $\|\delta A\|/\|A\|$ cỡ đơn vị làm tròn $u \approx 1{,}1 \cdot 10^{-16}$. Theo định lý,
-sai số tương đối của nghiệm cỡ $\kappa(A) \cdot 10^{-16}$: nghiệm còn khoảng $16 - \log_{10}\kappa(A)$ chữ số đúng.
+Nghiệm $\hat x$ do khử Gauss chọn trụ tính ra là nghiệm đúng của một hệ lệch $(A + \delta A)\hat x = b$ với $\|\delta A\|/\|A\|$
+cỡ đơn vị làm tròn $u \approx 1{,}1 \cdot 10^{-16}$ (bài trước). Theo ý (2) của định lý, sai số tương đối của nghiệm cỡ
+$\kappa(A) \cdot 10^{-16}$: nghiệm còn khoảng $16 - \log_{10}\kappa(A)$ chữ số đúng.
 
 </HeQua>
 
@@ -187,11 +188,11 @@ Gauss chọn trụ trên số thực máy:
 | 6 | $1{,}5 \cdot 10^{7}$ | $5 \cdot 10^{-10}$ |
 | 8 | $1{,}5 \cdot 10^{10}$ | $4 \cdot 10^{-7}$ |
 | 10 | $1{,}6 \cdot 10^{13}$ | $3 \cdot 10^{-4}$ |
-| 12 | $\approx 1{,}6 \cdot 10^{16}$ | $0{,}36$ |
+| 12 | $1{,}7 \cdot 10^{16}$ | $0{,}36$ |
 
 Đúng như quy tắc: mỗi lần $\kappa$ tăng 1000 lần thì mất khoảng 3 chữ số; tới $n = 12$ không còn chữ số đúng nào, dù thuật
-toán ổn định và ma trận khả nghịch. (Riêng cột $\kappa_2(H_{12})$ cũng chỉ ước lượng được bậc độ lớn, vì chính việc tính
-$H_{12}^{-1}$ cũng bị sai số như vậy.)
+toán ổn định và ma trận khả nghịch. (Cột $\kappa_2$ tính bằng số học nhiều chữ số; tính trên số thực máy thì chính
+$\kappa_2(H_{12})$ cũng chỉ ra đúng bậc độ lớn. Cột sai số đổi chút ít theo thứ tự phép tính của từng thư viện.)
 
 </ViDu>
 

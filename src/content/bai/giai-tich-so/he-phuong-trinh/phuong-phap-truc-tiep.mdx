@@ -22,7 +22,7 @@ mà phân số đúng che mất:
 
 1. **Tốn bao nhiêu phép tính?** Hệ $n$ ẩn khử Gauss tốn khoảng $\frac{2}{3}n^3$ phép tính. Hệ một nghìn ẩn: chưa tới
    một tỷ phép tính, máy tính làm trong chưa đầy một giây. Còn quy tắc Cramer tính bằng khai triển định thức thì
-   cần cỡ $n!$ phép tính: với $n = 25$ đã vượt tuổi của vũ trụ.
+   cần cỡ $n!$ phép tính: với $n = 30$, một máy làm $10^{10}$ phép tính mỗi giây cũng cần lâu hơn tuổi của vũ trụ.
 2. **Sai số làm tròn đi đâu?** Máy chỉ giữ hữu hạn chữ số. Mỗi bước khử nhân hàng trụ với hệ số $m = a_{ik}/a_{kk}$.
    Nếu phần tử trụ $a_{kk}$ rất nhỏ thì $m$ rất lớn, hàng trụ bị phóng đại và **nuốt mất** các chữ số của hàng bị
    khử, giống phép trừ hai số gần nhau ở chương 1. Cách chữa rẻ tiền: **đổi hàng** để trụ là số lớn nhất có thể,
@@ -168,7 +168,7 @@ Hàng 2 mới $= (-3, -1, 2, -11) - (-1{,}5)(2, 1, -1, 8)$; hàng 3 mới $= (-2
 
 **Bước 2** (trụ $0{,}5$): $m_{32} = 2/0{,}5 = 4$, hàng 3 cuối $= (0, 2, 1, 5) - 4(0; 0{,}5; 0{,}5; 1) = (0, 0, -1, 1)$.
 
-**Thế ngược:** $x_3 = 1/(-1) = -1$; $x_2 = (1 - 0{,}5 \cdot (-1))/0{,}5 = 3$; $x_1 = (8 - 3 - (-1)\cdot(-1)\cdot(-1))/2$, cụ thể
+**Thế ngược:** $x_3 = 1/(-1) = -1$; $x_2 = (1 - 0{,}5 \cdot (-1))/0{,}5 = 3$; từ hàng 1,
 $x_1 = (8 - x_2 + x_3)/2 = (8 - 3 - 1)/2 = 2$. Nghiệm $(2; 3; -1)$, thử lại đúng cả ba phương trình.
 Kiểm tra định lý: $\det A = 2 \cdot 0{,}5 \cdot (-1) = -1$.
 

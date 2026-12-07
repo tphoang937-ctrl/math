@@ -31,8 +31,8 @@ chuong:
     do_kho: 2
     bai:
       - { id: phuong-phap-truc-tiep, ten: Phương pháp khử Gauss và chọn phần tử trụ, do_kho: 2, tien_quyet: [dai-so-tuyen-tinh/ma-tran/he-phuong-trinh-tuyen-tinh, giai-tich-so/sai-so/dau-phay-dong] }
-      - { id: phan-tich-lu, ten: Phân tích LU và phân tích Cholesky, do_kho: 2, tien_quyet: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc] }
-      - { id: so-dieu-kien, ten: Chuẩn vectơ, chuẩn ma trận và số điều kiện, do_kho: 3, tien_quyet: [giai-tich-so/he-phuong-trinh/phan-tich-lu, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao, dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong] }
+      - { id: phan-tich-lu, ten: Phân tích LU và phân tích Cholesky, do_kho: 2, tien_quyet: [giai-tich-so/he-phuong-trinh/phuong-phap-truc-tiep, dai-so-tuyen-tinh/dinh-thuc/dinh-thuc, dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong] }
+      - { id: so-dieu-kien, ten: Chuẩn vectơ, chuẩn ma trận và số điều kiện, do_kho: 3, tien_quyet: [giai-tich-so/he-phuong-trinh/phan-tich-lu, dai-so-tuyen-tinh/ma-tran/ma-tran-nghich-dao, dai-so-tuyen-tinh/khong-gian-euclid/tich-vo-huong, dai-so-tuyen-tinh/khong-gian-euclid/dang-toan-phuong] }
       - { id: phuong-phap-lap, ten: Phương pháp lặp Jacobi và Gauss–Seidel, do_kho: 3, tien_quyet: [giai-tich-so/he-phuong-trinh/so-dieu-kien, giai-tich-so/giai-phuong-trinh/lap-don] }
   - id: noi-suy
     ten: Nội suy và xấp xỉ hàm
