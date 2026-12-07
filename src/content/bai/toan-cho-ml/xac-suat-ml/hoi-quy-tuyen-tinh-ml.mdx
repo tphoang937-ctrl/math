@@ -85,11 +85,11 @@ $$
 \log L(w, \sigma^2) = -\frac n2\log(2\pi\sigma^2) - \frac{\|y - Xw\|^2}{2\sigma^2},
 $$
 
-và các ước lượng hợp lý cực đại là: $\hat w$ là nghiệm của phương trình chuẩn (với **mọi** $\sigma$), và $\hat\sigma^2 = \dfrac{\mathrm{RSS}(\hat w)}{n}$.
+và các ước lượng hợp lý cực đại là: $\hat w$ là nghiệm của phương trình chuẩn (với **mọi** $\sigma$), và, khi $\mathrm{RSS}(\hat w) \gt 0$, $\hat\sigma^2 = \dfrac{\mathrm{RSS}(\hat w)}{n}$. (Nếu $\mathrm{RSS}(\hat w) = 0$, tức $y \in \operatorname{Col}(X)$, thì $\log L(\hat w, \sigma^2) \to +\infty$ khi $\sigma \to 0$: không có MLE của $\sigma^2$.)
 
 </DinhLy>
 
-*Chứng minh.* Mật độ của $y_i$ là $\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - x_i^Tw)^2}{2\sigma^2}\right)$ (ở đây $x_i^T$ là hàng $i$ của $X$); các $y_i$ độc lập nên log-hợp lý là tổng, được công thức trên. Với $\sigma$ cố định, $\log L$ lớn nhất khi và chỉ khi $\|y - Xw\|^2$ nhỏ nhất, tức $w = \hat w$ theo góc nhìn tối ưu; điều này không phụ thuộc $\sigma$. Thay $w = \hat w$ và đặt $s = \sigma^2$: $g(s) = -\frac n2\log(2\pi s) - \frac{R}{2s}$ với $R = \mathrm{RSS}(\hat w)$, $g'(s) = -\frac{n}{2s} + \frac{R}{2s^2}$ bằng 0 tại $s = R/n$, dương trước và âm sau, nên đó là cực đại. $\square$
+*Chứng minh.* Mật độ của $y_i$ là $\frac{1}{\sqrt{2\pi\sigma^2}}\exp\left(-\frac{(y_i - x_i^Tw)^2}{2\sigma^2}\right)$ (ở đây $x_i^T$ là hàng $i$ của $X$); các $y_i$ độc lập nên log-hợp lý là tổng, được công thức trên. Với $\sigma$ cố định, $\log L$ lớn nhất khi và chỉ khi $\|y - Xw\|^2$ nhỏ nhất, tức $w = \hat w$ theo góc nhìn tối ưu; điều này không phụ thuộc $\sigma$. Thay $w = \hat w$ và đặt $s = \sigma^2$: $g(s) = -\frac n2\log(2\pi s) - \frac{R}{2s}$ với $R = \mathrm{RSS}(\hat w)$, $g'(s) = \frac{R - ns}{2s^2}$; với $R \gt 0$ nó bằng 0 tại $s = R/n$, dương trước và âm sau, nên đó là cực đại. Cuối cùng, với mọi $(w, s)$: $\log L(w, s) \le \log L(\hat w, s) \le \log L(\hat w, R/n)$, nên $(\hat w, R/n)$ là điểm cực đại chung. $\square$
 
 Đây là trường hợp riêng của định lý "bốn hàm mất mát là bốn log-hợp lý âm". Góc nhìn xác suất cho thêm thông tin mà hai góc nhìn kia không có:
 

@@ -26,5 +26,5 @@ chuong:
     ten: Mô hình xác suất trong học máy
     do_kho: 3
     bai:
-      - { id: mle-ham-mat-mat, ten: Hợp lý cực đại và hàm mất mát, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/hop-ly-cuc-dai] }
-      - { id: hoi-quy-tuyen-tinh-ml, ten: Hồi quy tuyến tính – ba góc nhìn, do_kho: 3, tien_quyet: [toan-cho-ml/xac-suat-ml/mle-ham-mat-mat, dai-so-tuyen-tinh/khong-gian-euclid/truc-giao-hoa, toan-cho-ml/toi-uu/gradient-descent] }
+      - { id: mle-ham-mat-mat, ten: Hợp lý cực đại và hàm mất mát, do_kho: 2, tien_quyet: [thong-ke/uoc-luong/hop-ly-cuc-dai, toan-cho-ml/giai-tich-ml/gradient-dao-ham-ma-tran] }
+      - { id: hoi-quy-tuyen-tinh-ml, ten: Hồi quy tuyến tính – ba góc nhìn, do_kho: 3, tien_quyet: [toan-cho-ml/xac-suat-ml/mle-ham-mat-mat, dai-so-tuyen-tinh/khong-gian-euclid/binh-phuong-toi-thieu, dai-so-tuyen-tinh/khong-gian-euclid/svd, toan-cho-ml/toi-uu/gradient-descent] }
