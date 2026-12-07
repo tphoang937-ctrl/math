@@ -166,3 +166,11 @@ export function bacChinhXac(x: number[], w: number[], toiDa = 15): number {
   }
   return toiDa;
 }
+
+/** Giá trị tham chiếu cho minh hoạ: Gauss–Legendre 5 điểm trên m đoạn con (mặc định 200). */
+export function tichPhanThamChieu(f: Ham, a: number, b: number, m = 200): number {
+  const h = (b - a) / m;
+  let s = 0;
+  for (let i = 0; i < m; i++) s += gaussLegendre(f, a + i * h, a + (i + 1) * h, 5);
+  return s;
+}
