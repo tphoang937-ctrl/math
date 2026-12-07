@@ -18,10 +18,11 @@ async function hydrateHet(page: Page) {
   const tatCa = page.locator('[data-hien-tat-ca]');
   for (let i = 0; i < (await tatCa.count()); i++) await tatCa.nth(i).click();
   await page.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
-  const islands = page.locator('astro-island');
+  // chỉ island đang hiển thị (island trong vùng ẩn khác của trang không bao giờ hydrate)
+  const islands = page.locator('astro-island:visible');
   const n = await islands.count();
-  for (let i = 0; i < n; i++) await islands.nth(i).scrollIntoViewIfNeeded();
-  await expect(page.locator('astro-island[ssr]')).toHaveCount(0);
+  for (let i = 0; i < n; i++) await islands.nth(i).scrollIntoViewIfNeeded({ timeout: 5000 });
+  await expect(page.locator('astro-island[ssr]:visible')).toHaveCount(0);
   return n;
 }
 
@@ -66,7 +67,7 @@ for (const [ten, url] of [
 test('bấm nhãn ở minh hoạ thứ hai điều khiển đúng minh hoạ thứ hai', async ({ page }) => {
   await page.goto(BAI_HAI);
   await hydrateHet(page);
-  const minhHoa = page.locator('astro-island').filter({ has: page.getByRole('combobox', { name: 'Ví dụ' }) });
+  const minhHoa = page.locator('[data-thanh-phan="EpsilonDelta"] astro-island');
   await expect(minhHoa).toHaveCount(2);
   const [m1, m2] = [minhHoa.nth(0), minhHoa.nth(1)];
 
