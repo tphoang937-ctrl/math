@@ -1,6 +1,6 @@
 # Thư viện thành phần tương tác
 
-Xem chạy thật ở trang `/thanh-phan/`. Mọi thành phần dưới đây dùng trực tiếp trong MDX bài học, **không cần import** (đăng ký tại `src/components/mdx/co-ban.ts`).
+Xem chạy thật ở trang `/thanh-phan/` (chỉ có khi `npm run dev`, không có trong bản build công khai; mã ở `src/trang-an/thanh-phan.astro`). Mọi thành phần dưới đây dùng trực tiếp trong MDX bài học, **không cần import** (đăng ký tại `src/components/mdx/co-ban.ts`).
 
 ## 1. Minh hoạ dựng sẵn
 
@@ -65,7 +65,7 @@ Quy trình (TDD):
 1. Viết logic thuần trong `src/lib/math/*.ts` và test trong `tests/unit/` trước (ví dụ `findDeltaMax`, `riemannSum`).
 2. Viết test thành phần (`@testing-library/preact`, môi trường jsdom) – xem `tests/unit/components.test.tsx`.
 3. Viết TSX trong `src/components/tuong-tac/demos/`, chỉ nhận props tuần tự hoá được (số, chuỗi, mảng, object), hàm truyền dạng chuỗi biểu thức.
-4. Bọc `.astro` trong `src/components/mdx/` (`<C client:visible {...props} />` trong `<div class="tt-dao" data-thanh-phan="Ten">`), đăng ký trong `co-ban.ts`, thêm vào trang `/thanh-phan/` và bảng ở trên.
+4. Bọc `.astro` trong `src/components/mdx/` (`<C client:visible {...props} />` trong `<div class="tt-dao" data-thanh-phan="Ten">`), đăng ký trong `co-ban.ts`, thêm vào trang `/thanh-phan/` (`src/trang-an/thanh-phan.astro`) và bảng ở trên.
 5. Thêm kiểm tra e2e nếu minh hoạ có tương tác quan trọng.
 
 Thành phần chỉ một môn dùng: đặt ở `src/components/tuong-tac/<mon>/` và import trực tiếp trong MDX (xem AGENTS.md).

@@ -1,9 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import DoThiPhuThuoc from '../../components/lo-trinh/DoThiPhuThuoc.astro';
-import TienDoClient from '../../components/lo-trinh/TienDoClient.astro';
-import { loadCurriculum } from '../../lib/curriculum';
-import { lessonHref } from '../../lib/url';
+import Base from '../layouts/Base.astro';
+import DoThiPhuThuoc from '../components/lo-trinh/DoThiPhuThuoc.astro';
+import TienDoClient from '../components/lo-trinh/TienDoClient.astro';
+import { loadCurriculum } from '../lib/curriculum';
+import { lessonHref } from '../lib/url';
 const { lessons } = await loadCurriculum();
 const nodes = lessons.map((l) => ({ id: l.id, label: l.title, sub: l.subjectName, href: lessonHref(l.id), classes: l.written ? 'co-noi-dung' : '' }));
 const edges = lessons.flatMap((l) => l.prereqs.map((p) => [p, l.id] as [string, string]));

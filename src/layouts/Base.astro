@@ -5,6 +5,7 @@ import { href } from '../lib/url';
 import ChonMon from '../components/lo-trinh/ChonMon.astro';
 import ChonGiaoDien from '../components/khung/ChonGiaoDien.astro';
 import { apDungGiaoDienSom } from '../lib/giao-dien';
+import { coHienLienKet, navChinh } from '../lib/trang-an';
 // áp dụng giao diện người học đã chọn trước khi vẽ trang (không nháy sai màu); chèn nguyên văn hàm đã test
 const scriptGiaoDien = `(${apDungGiaoDienSom.toString()})(window, document)`;
 interface Props {
@@ -13,14 +14,8 @@ interface Props {
   wide?: boolean;
 }
 const { title, description = 'Hệ thống tự học toán có trực quan và tương tác.', wide = false } = Astro.props;
-const nav = [
-  ['', 'Lộ trình'],
-  ['lo-trinh/do-thi/', 'Đồ thị kiến thức'],
-  ['de-thi/', 'Luyện đề'],
-  ['tien-do/', 'Tiến độ'],
-  ['on-tap/', 'Ôn tập'],
-  ['thanh-phan/', 'Thành phần'],
-];
+// Đồ thị kiến thức, Thành phần: ẩn khỏi bản công khai, bật lại bằng HIEN_TRANG_AN=1 (src/lib/trang-an.ts)
+const nav = navChinh(coHienLienKet(process.env));
 const here = Astro.url.pathname;
 ---
 <!doctype html>

@@ -5,6 +5,7 @@ import TienDoClient from '../components/lo-trinh/TienDoClient.astro';
 import { loadCurriculum, subjectEdges } from '../lib/curriculum';
 import { NHOM_MON as NHOM, baiTheoChuong, nhomMon } from '../lib/dieu-huong';
 import { subjectHref, href } from '../lib/url';
+import { TRANG_AN, coHienLienKet } from '../lib/trang-an';
 
 const { subjects, lessons } = await loadCurriculum();
 const edges = subjectEdges(lessons);
@@ -27,7 +28,7 @@ const nhom = nhomMon(subjects.map((s) => ({ ...s, nhom: s.data.nhom })));
   <h2>Học môn nào trước?</h2>
   <p>Mũi tên A → B nghĩa là có bài của môn B cần kiến thức của môn A. Bấm vào một môn để xem chương và bài.</p>
   <DoThiPhuThuoc nodes={nodes} edges={edges} dir="LR" label="Đồ thị phụ thuộc giữa các môn" />
-  <p><a href={href('lo-trinh/do-thi/')}>Xem đồ thị đầy đủ theo từng bài →</a></p>
+  {coHienLienKet(process.env) && <p><a href={href(TRANG_AN[0].duong_dan)}>Xem đồ thị đầy đủ theo từng bài →</a></p>}
 
   {Object.entries(NHOM).map(([k, ten]) => {
     const ms = subjects.filter((s) => s.data.nhom === k);
