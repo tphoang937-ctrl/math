@@ -44,9 +44,17 @@ test('trang môn có chương, bài và đồ thị phụ thuộc bấm được
   await expect(page).toHaveURL(new RegExp(LESSON));
 });
 
-test('đồ thị đầy đủ hiển thị mọi bài', async ({ page }) => {
-  await page.goto('lo-trinh/do-thi/');
-  expect(await page.locator('svg.do-thi-phu-thuoc a[data-lesson-id]').count()).toBeGreaterThan(100);
+test('bản build công khai không có trang Đồ thị kiến thức và Thành phần, không liên kết tới chúng', async ({ page }) => {
+  await page.goto('./');
+  const nav = page.getByRole('navigation', { name: 'Điều hướng chính' });
+  await expect(nav.getByRole('link', { name: 'Lộ trình' })).toBeVisible();
+  await expect(nav.getByRole('link', { name: 'Đồ thị kiến thức' })).toHaveCount(0);
+  await expect(nav.getByRole('link', { name: 'Thành phần' })).toHaveCount(0);
+  await expect(page.locator('a[href*="lo-trinh/do-thi"], a[href*="thanh-phan"]')).toHaveCount(0);
+  for (const url of ['lo-trinh/do-thi/', 'thanh-phan/']) {
+    const res = await page.goto(url);
+    expect(res?.status(), url).toBe(404);
+  }
 });
 
 for (const path of SAMPLES) {
@@ -183,9 +191,7 @@ test('đại số tuyến tính: sửa ma trận làm đổi định thức', as
   await expect(demo.locator('tr', { hasText: 'det A' })).toContainText('1,5');
 });
 
-test('trang thành phần và ôn tập tồn tại', async ({ page }) => {
-  await page.goto('thanh-phan/');
-  expect(await page.locator('.tt-demo').count()).toBeGreaterThanOrEqual(7);
+test('trang ôn tập tồn tại', async ({ page }) => {
   await page.goto('on-tap/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Ôn tập');
 });
