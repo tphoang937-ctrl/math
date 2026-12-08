@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { QUY_TAC, compileQuanHe, kiemTra, tuQuyTac, type KetQua, type MaTran } from './lib/quan-he';
 import './co-so-toan.css';
@@ -50,7 +51,7 @@ function DoThi({ X, M }: { X: number[]; M: MaTran }) {
     const t = -Math.PI / 2 + (2 * Math.PI * i) / n;
     return { x: C + R * Math.cos(t), y: C + R * Math.sin(t), t };
   });
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const id = useIdTT('mui');
   return (
     <svg class="cst-do-thi-qh" viewBox="-14 -14 248 248" role="img" aria-label="Đồ thị có hướng của quan hệ">
       <defs>
@@ -105,7 +106,7 @@ export default function MaTranQuanHe({ n: n0 = 4, quy_tac = 'nho-hon-bang', m: m
   const [m, setM] = useState(m0);
   const [src, setSrc] = useState(bieu_thuc);
   const [sua, setSua] = useState<{ key: string; M: MaTran } | null>(null);
-  const inputId = useId();
+  const inputId = useIdTT('nhap');
   const oNhap = useRef<HTMLInputElement>(null);
   const X = useMemo(() => [...Array(n).keys()].map((i) => i + 1), [n]);
 

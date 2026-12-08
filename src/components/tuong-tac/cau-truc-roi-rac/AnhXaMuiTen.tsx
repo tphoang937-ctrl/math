@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'preact/hooks';
-import { Demo } from '../core';
+import { Demo, useIdTT } from '../core';
 import { anhQuanHe, taoAnhQuanHe, xetTrenTapCon } from './lib/anh-xa';
 
 export interface AnhXaMuiTenProps {
@@ -14,6 +14,7 @@ const tap = (ds: string[]) => (ds.length ? `{${ds.join(', ')}}` : '∅');
 const tatCa = (n: number) => Array.from({ length: n }, () => true);
 
 export default function AnhXaMuiTen({ X = ['1', '2', '3'], Y = ['a', 'b', 'c'], cap = [], tieu_de }: AnhXaMuiTenProps) {
+  const mui = useIdTT('mui');
   const [ds, setDs] = useState<[number, number][]>(cap);
   const [chonX, setChonX] = useState<number | null>(null);
   const [S, setS] = useState<number[]>([]);
@@ -171,7 +172,7 @@ export default function AnhXaMuiTen({ X = ['1', '2', '3'], Y = ['a', 'b', 'c'], 
     >
       <svg class="ctrr-svg ctrr-anh-xa" viewBox={`0 0 ${W} ${h}`} style={{ maxWidth: '420px', margin: '0 auto' }}>
         <defs>
-          <marker id="ctrr-mui" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <marker id={mui} viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" class="mui" />
           </marker>
         </defs>
@@ -184,7 +185,7 @@ export default function AnhXaMuiTen({ X = ['1', '2', '3'], Y = ['a', 'b', 'c'], 
           Y
         </text>
         {ds.map(
-          ([x, y], i) => hienMui(x, y) && <line key={i} x1={92} y1={yX(x)} x2={266} y2={yY(y)} class={`mui-ten ${kt.thua.includes(x) ? 'loi' : ''}`} marker-end="url(#ctrr-mui)" />,
+          ([x, y], i) => hienMui(x, y) && <line key={i} x1={92} y1={yX(x)} x2={266} y2={yY(y)} class={`mui-ten ${kt.thua.includes(x) ? 'loi' : ''}`} marker-end={`url(#${mui})`} />,
         )}
         {X.map((t, i) => (
           <g

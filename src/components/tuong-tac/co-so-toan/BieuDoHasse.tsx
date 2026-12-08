@@ -1,4 +1,5 @@
-import { useId, useMemo, useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { Demo, KetQuaCho, KhungCho, NumberInput, Select, useHopLeGanNhat } from '../core';
 import { dacBiet, phuTrum, posetChiaHet, posetTapCon, posetUoc, tang, type Poset } from './lib/quan-he';
 import './co-so-toan.css';
@@ -28,7 +29,7 @@ export default function BieuDoHasse({ tap: tap0 = 'uoc', n: n0 = 12, k: k0 = 3, 
   const [k, setK] = useState(k0);
   const [src, setSrc] = useState(ds.join(', '));
   const [A, setA] = useState<number[]>([]);
-  const inputId = useId();
+  const inputId = useIdTT('nhap');
 
   const Pmoi = useMemo((): Poset | null => {
     if (tap === 'tap-con') return posetTapCon([...Array(k).keys()].map((i) => String(i + 1)));

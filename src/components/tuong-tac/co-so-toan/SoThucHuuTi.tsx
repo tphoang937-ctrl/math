@@ -1,4 +1,5 @@
-import { useId, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, KY_HIEU, Demo, KhungCho, Slider, Tex, useHopLeGanNhat } from '../core';
 import { buocGanCan2, dauBinhPhuongTru2, docHuuTi, phanSoTrongKhoang, vietHuuTi, vietThapPhan, xapXiCan2, type HuuTi } from './lib/so-thuc';
 import './co-so-toan.css';
@@ -25,7 +26,7 @@ const thapPhan = (v: number, d: number) => v.toFixed(d).replace('.', ',');
 const CHU_SO_BINH_PHUONG = 8;
 
 function LoHong({ r0 }: { r0: string }) {
-  const id = useId();
+  const id = useIdTT('nhap');
   const oNhap = useRef<HTMLInputElement>(null);
   const [k, setK] = useState(3);
   const [chu, setChu] = useState(r0);

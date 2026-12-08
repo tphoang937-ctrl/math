@@ -1,6 +1,6 @@
 /** Điều khiển HTML dùng chung: thanh trượt, chọn ví dụ, công tắc, ô số. */
 import type { ComponentChildren } from 'preact';
-import { useId } from 'preact/hooks';
+import { useIdTT } from './useIdTT';
 import { fmt } from '../../../lib/math/format';
 
 export interface SliderProps {
@@ -17,7 +17,7 @@ export interface SliderProps {
 }
 
 export function Slider({ label, value, min, max, step, onChange, format = (v) => fmt(v), log }: SliderProps) {
-  const id = useId();
+  const id = useIdTT('thanh-truot');
   const toPos = (v: number) => (log ? Math.log10(v) : v);
   const fromPos = (p: number) => (log ? 10 ** p : p);
   const lo = toPos(min);
@@ -52,7 +52,7 @@ export function Select<T extends string>({
   options: { value: T; label: string }[];
   onChange: (v: T) => void;
 }) {
-  const id = useId();
+  const id = useIdTT('chon');
   return (
     <div class="tt-select">
       <label for={id}>{label}</label>

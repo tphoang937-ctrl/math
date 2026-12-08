@@ -2,7 +2,8 @@
  * Khung SVG vẽ một đồ thị (dùng chung cho các minh hoạ chương Lý thuyết đồ thị).
  * Không giữ trạng thái đồ thị: nhận đồ thị, vị trí đỉnh và các hàm đặt lớp CSS; báo lại thao tác bấm / kéo.
  */
-import { useId, useRef } from 'preact/hooks';
+import { useRef } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import type { DoThi } from './lib/do-thi';
 import { hinhCanh, type Diem } from './lib/ve-do-thi';
 
@@ -55,7 +56,7 @@ export default function KhungDoThi({
   tinh,
   nhanCanh,
 }: KhungDoThiProps) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const id = useIdTT('mui');
   const svg = useRef<SVGSVGElement>(null);
   const keo = useRef<{ i: number; x: number; y: number; daDi: boolean } | null>(null);
   const vuaKeo = useRef(false);
@@ -101,7 +102,7 @@ export default function KhungDoThi({
       onPointerLeave={() => (keo.current = null)}
     >
       <defs>
-        <marker id={`mui-${id}`} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <marker id={id} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
           <path d="M0,0 L10,5 L0,10 z" class="mui" />
         </marker>
       </defs>
@@ -125,7 +126,7 @@ export default function KhungDoThi({
             e{i + 1}
           </text>
         ) : null;
-        const duong = <path d={h.d} class="duong" marker-end={g.coHuong ? `url(#mui-${id})` : undefined} />;
+        const duong = <path d={h.d} class="duong" marker-end={g.coHuong ? `url(#${id})` : undefined} />;
         if (!onBamCanh)
           return (
             <g key={i} class={`canh ${lop}`} data-canh={i}>

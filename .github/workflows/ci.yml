@@ -20,6 +20,8 @@ jobs:
       - name: Test đơn vị
         run: npm test
       - run: npm run build
+      - name: Không id trùng trên trang (bản build)
+        run: npm run kiem-tra-id-trung
       - name: Cài Chromium cho Playwright
         run: npx playwright install --with-deps chromium
       - name: Test đầu-cuối

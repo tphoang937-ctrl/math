@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, useHopLeGanNhat } from '../core';
 import { bangPhan, parseTapHop, tenMien } from './lib/tap-hop';
 
@@ -33,7 +34,7 @@ function thu(s: string) {
 }
 
 function SoDo({ phan, n, nhan }: { phan: boolean[]; n: 2 | 3; nhan: string }) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, '');
+  const id = useIdTT('venn');
   const c = HINH[n];
   return (
     <svg class="ctrr-svg ctrr-venn" viewBox="0 0 320 240" role="img" aria-label={`Biểu đồ Venn của ${nhan}`}>

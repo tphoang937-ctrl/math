@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Select, Toggle, NumberInput, useHopLeGanNhat } from '../core';
 import { Tex } from '../core';
 import {
@@ -66,7 +67,7 @@ function MotBien(props: { menh_de: string; bieu_thuc: string; tu: number; den: n
   const [b, setB] = useState(props.den);
   const [q, setQ] = useState<Quant>(props.luong_tu);
   const [neg, setNeg] = useState(false);
-  const inputId = useId();
+  const inputId = useIdTT('nhap');
   const oNhap = useRef<HTMLInputElement>(null);
 
   const custom = id === 'tu-nhap';

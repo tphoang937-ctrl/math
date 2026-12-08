@@ -1,4 +1,5 @@
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, Demo, KetQuaCho, KhungCho, Tex, useHopLeGanNhat } from '../core';
 import { bu, docTap, giao, hieu, hop, texTap, vietTap, type TapSo } from './lib/khoang';
 import './co-so-toan.css';
@@ -65,8 +66,8 @@ export default function TrucSoKhoang({ a = 'x^2 - 1 < 0', b = 'x^2 - 2*x <= 0', 
   const [sa, setSa] = useState(a);
   const [sb, setSb] = useState(b);
   const [p, setP] = useState<PhepKhoang>(phep);
-  const idA = useId();
-  const idB = useId();
+  const idA = useIdTT('tap-a');
+  const idB = useIdTT('tap-b');
   const oA = useRef<HTMLInputElement>(null);
   const oB = useRef<HTMLInputElement>(null);
   const ra = useMemo(() => thu(sa), [sa]);

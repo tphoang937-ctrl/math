@@ -1,5 +1,6 @@
 import type { ComponentChildren } from 'preact';
-import { useId, useMemo, useRef, useState } from 'preact/hooks';
+import { useMemo, useRef, useState } from 'preact/hooks';
+import { useIdTT } from '../core/useIdTT';
 import { BanPhimKyHieu, BO_KY_HIEU, KY_HIEU, Demo, KetQuaCho, KhungCho, Toggle, useHopLeGanNhat } from '../core';
 import { Tex } from '../core';
 import { parseFormula, truthTable, classify, compare, toTex, LogicError, type Formula, type Env } from './lib/logic';
@@ -145,7 +146,7 @@ function useParsed(src: string): { f?: Formula; error?: string } {
 }
 
 function FormulaInput({ label, value, onInput, oRef }: { label: string; value: string; onInput: (v: string) => void; oRef: { current: HTMLInputElement | null } }) {
-  const id = useId();
+  const id = useIdTT('nhap');
   return (
     <div class="cst-nhap">
       <label for={id}>{label}</label>
