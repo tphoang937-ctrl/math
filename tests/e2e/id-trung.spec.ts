@@ -21,8 +21,13 @@ async function hydrateHet(page: Page) {
   // chỉ island đang hiển thị (island trong vùng ẩn khác của trang không bao giờ hydrate)
   const islands = page.locator('astro-island:visible');
   const n = await islands.count();
-  for (let i = 0; i < n; i++) await islands.nth(i).scrollIntoViewIfNeeded({ timeout: 5000 });
-  await expect(page.locator('astro-island[ssr]:visible')).toHaveCount(0);
+  // cuộn tới từng island rồi chờ chính nó hydrate (cuộn lướt qua cả loạt thì IntersectionObserver có thể bỏ sót)
+  for (let i = 0; i < n; i++) {
+    const isl = islands.nth(i);
+    const ten = await isl.getAttribute('component-url');
+    await isl.scrollIntoViewIfNeeded({ timeout: 5000 });
+    await expect(isl, `island ${i}: ${ten}`).not.toHaveAttribute('ssr', { timeout: 10_000 });
+  }
   return n;
 }
 
